@@ -2,6 +2,8 @@
 
 [Open the library](https://decodellms.com/) · [Paper inventory and sources](coverage.json) · [Deployment](DEPLOYMENT.md)
 
+[Brand kit](https://decodellms.com/branding) · [Interactive introduction](https://decodellms.com/marketing) · [Animated logo](https://decodellms.com/launch) · [Asset guide](docs/BRAND.md)
+
 Explore AI research through animated illustrations, short explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
 
 ## Run locally

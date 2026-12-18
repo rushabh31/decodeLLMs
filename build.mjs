@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {studio} from './src/studio.mjs'
 import crypto from 'node:crypto'
 import {home,mark} from './src/home.mjs'
 import {header,crumb,end,article,addOutline} from './src/article.mjs'
@@ -13,6 +14,7 @@ for(const f of fs.readdirSync('assets')){
  if(!['article.css','reader.js','graphics.js'].includes(f))files.set(f,fs.readFileSync('assets/'+f))
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
+for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/identity.css'))
 files.set('figure6.jpg',fs.readFileSync('pilot/fig6.jpg'))
 const runs=JSON.parse(read('pilot/runs.json'))
 for (let r of runs)delete r.estimate
@@ -64,8 +66,10 @@ fs.writeFileSync(dist+'_headers',`/*
 fs.writeFileSync('coverage.json',JSON.stringify({version,articles:meta.map((p,i)=>({...p,...coverage[i]}))},null,2))
 console.log(version,meta.length,'papers',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
 fs.writeFileSync(dist+'favicon.svg',mark)
+fs.copyFileSync('src/share.png',dist+'share.png')
 fs.writeFileSync(dist+'robots.txt','User-agent: *\nAllow: /\nSitemap: https://decodellms.com/sitemap.xml\n')
-const urls=['/',...meta.map(({id})=>'/papers/'+id)]
+for (const [file,content] of Object.entries(studio(meta))) fs.writeFileSync(dist+file,content)
+const urls=['/','/branding','/marketing','/launch',...meta.map(({id})=>'/papers/'+id)]
 fs.writeFileSync(dist+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>https://decodellms.com'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
 fs.writeFileSync(dist+'_redirects',`/lessons/* / 302
 /course/* / 302

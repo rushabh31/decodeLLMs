@@ -1,4 +1,5 @@
-export const mark = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 22 17 32 35 22" stroke="#543cbd" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M1 16 17 26 35 16" stroke="#9882fa" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M0 10 17 0 36 10 17 20Z" fill="#7456e4"/><path d="M18 10 36 10 17 20Z" fill="#4529a6"/></svg>'
+import {icon as mark,logo} from './identity.mjs'
+export {mark}
 const paths = {
   book: 'M2 5q5-2.5 10 0 5-2.5 10 0v15q-5-2.5-10 0-5-2.5-10 0ZM12 5v15',
   save: 'M5 5Q5 3 7 3H17Q19 3 19 5V21L12 16.5 5 21Z',
@@ -16,7 +17,7 @@ const icon = key => `<svg class="icon ${key}" width="20" height="20" viewBox="0 
 // decodeLLMs's fox, taking a closer look. The book and glasses are drawn
 // around the same muzzle and tufts as the fox in the diffusion lesson.
 const star = (x,y,size,color) => `<path transform="translate(${x} ${y}) scale(${size})" fill="${color}" d="M0 -13Q1 -2 11 0Q1 1 0 13Q-1 1 -11 0Q-1 -2 0 -13Z"/>`
-const readingFox = `<svg class="scene" viewBox="0 0 490 246" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+export const readingFox = `<svg class="scene" viewBox="0 0 490 246" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="240" cy="224" rx="226" ry="9" fill="#ede9ff"/>
 <g stroke-linecap="round" stroke-linejoin="round">
   <g transform="translate(354 44) rotate(-13 52 35)">
@@ -149,6 +150,9 @@ export function home(catalog) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>decodeLLMs · AI papers, illustrated</title>
   <meta name="description" content="Learn the ideas behind landmark AI research papers with interactive diagrams, worked examples and step-by-step visual guides. Browse by category or publication year.">
+  <meta property="og:image" content="https://decodellms.com/share.png">
+  <meta property="og:title" content="decodeLLMs · AI papers, illustrated">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/home.css">
@@ -159,7 +163,7 @@ export function home(catalog) {
   <a class="skip" href="#library">Skip to papers</a>
   <header>
     <nav class="wrap" aria-label="Main">
-      <a class="logo" href="index.html">${mark}decodeLLMs</a>
+      <a class="logo" href="index.html" aria-label="decodeLLMs home">${logo}</a>
       <div class="tools">
         <a id="all" href="index.html" aria-current="page">${icon('book')}Library</a>
         <a id="saved" href="?saved=1">${icon('save')}Saved<span id="savedCount" hidden></span></a>
@@ -226,7 +230,7 @@ export function home(catalog) {
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Selected from <a href="https://github.com/awelist/awesome-ai-research-papers">Awesome AI Research Papers</a></span><a href="#top">Back to top ${icon('up')}</a></footer>
+  <footer class="wrap"><span>Selected from <a href="https://github.com/awelist/awesome-ai-research-papers">Awesome AI Research Papers</a></span><div class="more"><a href="branding.html">Brand kit</a><a href="marketing.html">About the library</a><a href="#top">Back to top ${icon('up')}</a></div></footer>
   <div role="status" id="message" aria-live="polite"></div>
 </body></html>`
 }

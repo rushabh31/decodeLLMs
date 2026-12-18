@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "npm run validate && npm run build && python3 qa/home-test.py && python3 qa/verify.py && python3 qa/reading.py",
+    "test": "npm run validate && npm run build && python3 qa/home-test.py && python3 qa/verify.py && python3 qa/reading.py && python3 qa/brand.py",
     "validate": "node qa/validate.mjs"
   },
   "engines": {

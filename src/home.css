@@ -180,3 +180,6 @@ footer .icon{width:16px}
 #category{opacity:0}
 @media(max-width:870px){#label{left:38px;right:29px}}
 @media(max-width:370px){#label{left:10px}}
+footer.wrap .more{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){footer.wrap{flex-wrap:wrap}}
+@media(max-width:400px){.logo{font-size:19px}footer.wrap .more{gap:13px}}

@@ -3,9 +3,9 @@ import catalog from '../catalog.mjs'
 const esc=PI.escape
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
 const para=t=>t?String(t).split(/\n+/).map(s=>'<p>'+inline(s)+'</p>').join(''):''
-const logo='<svg width="29" height="32" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 22 17 32 35 22" stroke="#543cbd" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M1 16 17 26 35 16" stroke="#9882fa" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M0 10 17 0 36 10 17 20Z" fill="#7456e4"/><path d="M18 10 36 10 17 20Z" fill="#4529a6"/></svg>'
+import {logo} from './identity.mjs'
 export function header(c,p){return `<header id="top" class="mast"><nav>
-<a class="logo" href="../index.html">${logo}decodeLLMs</a>
+<a class="logo" href="../index.html" aria-label="decodeLLMs home">${logo}</a>
 <div class="tools"><button id="motion" aria-pressed="false">Pause motion</button><i></i><button id="mark" aria-pressed="false" aria-label="Save guide" title="Save guide"><svg width="19" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 3H18V21L11 16L4 21Z"/></svg><span>Save</span></button><i></i><a href="${esc(p.source)}" target="_blank" rel="noopener"><span>Read </span>paper ↗</a></div></nav></header>`}
 export function crumb(c){return `<div class="crumb"><a href="../index.html" id="back">← Library</a><span>/</span><a href="../index.html?category=${encodeURIComponent(c.category)}">${esc(c.category)}</a><span>·</span>${c.year}</div>`}
 export function end(c,p) {
