@@ -1,4 +1,5 @@
 // Fast structural and SVG checks, also usable while editing a single new paper.
+import {clarification} from '../src/clarify.mjs'
 import {compile} from '../src/guide.mjs'
 import {newGuides} from '../src/collection.mjs'
 import assert from 'node:assert/strict'
@@ -53,7 +54,7 @@ for (const c of selected) {
     sections=p.sections
     for(const s of sections)if(s.heading)assert(s.figure?.label,c.id+' missing interactive concept diagram in '+s.heading)
   }
-  for (const [i,s] of [...sections,...depth,...depth.flatMap(s=>s.art.map(figure=>({figure})))].entries()) {
+  for (const [i,s] of [...sections,...depth,clarification(c.id),...depth.flatMap(s=>s.art.map(figure=>({figure})))].entries()) {
     const f=s.figure
     if (!f) continue
     const label = c.id + ' figure in section ' + (i+1)

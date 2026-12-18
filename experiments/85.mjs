@@ -1,6 +1,6 @@
 export default {
   heading: "Spend extra attempts on one problem",
-  text: "A toy generator independently solves a particular problem on one quarter of its attempts. Change the number of attempts to see the chance that at least one succeeds.\nImagine each attempt verifies the same receipt in a different way. At the first setting there is one independent chance. Increase to two and think about the chance both attempts fail. Each fails three quarters of the time, so multiplying gives nine sixteenths jointly. The control draws the complementary event, at least one success. Predict the bar before moving to three attempts. Watch it grow without simply adding another 25 percentage points.",
+  text: "A toy generator independently solves a particular problem on one quarter of its attempts. Change the number of attempts to see the chance that at least one succeeds.\nImagine each attempt searches for a meeting time in a different way. At the first setting there is one independent chance. Increase to two and think about the chance both attempts fail. Each fails three quarters of the time, so multiplying gives nine sixteenths jointly. The control draws the complementary event, at least one success. Predict the bar before moving to three attempts. Watch it grow without simply adding another 25 percentage points.",
   figure: {
     label: "Independent attempts",
     alt: "More attempts fill the display and raise the cumulative success bar.",

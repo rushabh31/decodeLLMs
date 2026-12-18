@@ -22,7 +22,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   t.goto(root+slug+'.html')
   t.evaluate('document.fonts.ready')
   assert t.locator('#motion').get_attribute('aria-pressed')=='true',slug
-  assert t.locator('.outline a').count()==t.locator('article section h2').count(),slug
+  assert t.locator('.outline a').count()==t.locator('article section h2').count()+1,slug
+  detail=guide['clarification']
+  inset=t.locator('#'+detail['at']+' > #closer-look')
+  assert inset.locator('h3').text_content()==detail['heading'],slug
+  assert inset.locator('figure#closer-diagram label').text_content()==detail['label'],slug
+  assert t.locator('.outline .closer-link').get_attribute('href')=='#'+detail['anchor'],slug
   assert t.locator('.outline a').count()>=5
   assert t.locator('.study').count()==len(guide['topics'])>=4,slug
   assert guide['figures']>=14,slug
@@ -71,7 +76,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.url.endswith('#inside'),slug
   t.locator('.divider a').click()
   assert t.url.endswith('#contents') and t.locator('.outline').evaluate('(el)=>el.open'),slug
-  assert t.evaluate("Array.from(document.querySelectorAll('.outline a')).every(a=>document.querySelector(a.hash)?.querySelector('h2')?.textContent===a.textContent)"),slug
+  assert t.evaluate("Array.from(document.querySelectorAll('.outline a')).every(a=>document.querySelector(a.hash)?.querySelector('h2,h3')?.textContent===a.textContent)"),slug
   t.locator('.outline a').last.click()
   assert t.url.endswith('#check'),slug
   t.locator('#check summary').press('Enter')

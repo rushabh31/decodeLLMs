@@ -17,7 +17,7 @@ export default [
   },
   {
     id:'dqn',topic:2,heading:'When should the next score disappear?',
-    text:'A game move earns two points. The target network estimates that the best following move is worth six. With a discount of one half, how much should the model aim to predict for the original move? Try it once during play and once when the game ends.',
+    text:'A game move earns two points. The network estimates that the best following move is worth six. With a discount of one half, how much should the model aim to predict for the original move? Try it once during play and once when the game ends.',
     figure:{kind:'grid',label:'Target for the same reward',names:['Playing','Game over'],rows:['Reward','Future','Target'],
       frames:[[[2,2],[null,null],[null,null]],[[2,2],[3,0],[null,null]],[[2,2],[3,0],[5,2]]],
       captions:['Both moves pay the same two points immediately.','While playing, half of six adds three. After a true game ending there is no future move.','Add the rows. The two targets are five and two.'],

@@ -1,3 +1,4 @@
+import {closerLook} from './clarify.mjs'
 import {visualReading} from './visual-reading.mjs'
 import {links} from './visuals.mjs'
 import {themeButton,themeHead} from './theme.mjs'
@@ -51,7 +52,7 @@ export function article(p,depth=[],example='') {
  if(!c)throw Error('Bad id '+p.id)
  const {figure,scripts}=illustrations(p)
  const opening=p.intro.trim().split(/\n+/)
- const section=(s,i)=>`<section id="step-${i+1}">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}</section>`
+ const section=(s,i)=>`<section id="step-${i+1}">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}${closerLook(c.id,'step-'+(i+1),figure)}</section>`
  let words=c.headline.split(' '),at=words.findIndex(w=>w.length>=5)
  if(at<0)at=0
  const heading=words.map((s,i)=>i===at&&s.length<=15?'<span>'+esc(s)+'</span>':esc(s)).join(' ')
@@ -71,7 +72,13 @@ export function article(p,depth=[],example='') {
 export function addOutline(html) {
  const type=workType({id:html.match(/data-paper="([^"]+)"/)?.[1]})
  const sections = [...html.matchAll(/<section[^>]* id="([^"]+)"[^>]*>\s*<h2>([^<]+)<\/h2>/g)]
- const links = sections.map(([,id,title])=>`<li><a href="#${id}">${title}</a></li>`)
+ const inset=html.match(/<div id="closer-look" class="closer-look"><h3>([^<]+)<\/h3>/)
+ const links = sections.map((section,i)=>{
+   const [,id,title]=section
+   const nested=inset && inset.index>section.index && inset.index<(sections[i+1]?.index??html.length)
+   const sublink=nested?`<a class="closer-link" href="#closer-look">${inset[1]}</a>`:''
+   return `<li><a href="#${id}">${title}</a>${sublink}</li>`
+ })
  const index=sections.findIndex(([,id])=>id.startsWith('paper-'))
  const marker=html.indexOf('id="worked"')
  const start=sections.findIndex(s=>s.index>marker&&marker>=0)

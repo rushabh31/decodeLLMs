@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Find the exact token that completes a repeated span",
-      "text": "An invented reasoning trace contains the phrase “divide both sides” twice. Start with its first occurrence, then advance to the second symptom. The paper’s n-gram penalty targets the token that completes a repeated span, so a long answer can contain many useful steps before one local penalty appears.\nThe penalty is triggered by the completion of the repeated sequence, not by each word that ever appeared before. In arithmetic, a necessary quantity may legitimately recur. A useful diagnostic compares repeated spans with the intermediate purpose of the repetition, such as restating a subtotal in a final check.",
+      "text": "An invented reasoning trace contains the phrase “divide both sides” twice. Start with the first occurrence and advance until the same three words appear again. The paper’s n-gram penalty targets the token that completes a repeated span, so a long answer can contain many useful steps before one local penalty appears.\nThe penalty is triggered by the completion of the repeated sequence, not by each word that ever appeared before. In arithmetic, a necessary quantity may legitimately recur. A useful diagnostic compares repeated spans with the intermediate purpose of the repetition, such as restating a subtotal in a final check.",
       "page": 6,
       "ref": "§4.5 · Repetition penalty, Algorithm 1 on page 18",
       "figure": {

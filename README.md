@@ -41,6 +41,8 @@ Start with [Astra’s illustrated paper design system](docs/DESIGN-SYSTEM.md) or
 
 Follow [the Transformer guide](papers/attention.mjs) from translation to one numerical attention row and back. Keep the original paper, worked calculations and invented examples clearly distinguished. The page automatically builds an outline from each section heading. Give each interactive figure a readout and include a short takeaway before the final question.
 
+The indented question in each guide’s outline opens a [closer look](https://decodellms.com/papers/attention#closer-look) at a step that can trip up a first-time reader. The [paper map](docs/PAPER-MAP.md) links to each one.
+
 Run `npm run validate -- attention` to check one module, replacing `attention` with its catalog ID. Run `npm run validate` for the full library and `npm test` for the browser suite.
 
 ### Source files
@@ -52,6 +54,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
 - For the original guides, add a [worked example](practice/) using the guide ID and the one-based number of the deeper topic that explains the method. The [renderer](src/practice.mjs) links back to that source. Start with a question, keep the units and labels stable across three captioned states, and show how to interpret the answer. Mark invented data explicitly. The first example is reachable at `#worked`. See [the data diagram format](docs/COLLECTION.md#work-through-the-hard-parts).
+- Add a [clarification](clarify/) for a step where a new reader might get stuck. Use the stable guide ID and the section anchor in `at`. Write a concrete question, walk through the missing reasoning in `text`, supply a three-step `figure` in the worked example format and use `after` to interpret the result. Check the preceding and following examples for changes in notation or units. [The renderer](src/clarify.mjs) places the explanation at the end of that section and adds a direct outline link.
 - Read a visual explanation of the paper or a specific technique. Add its title, URL, lesson and matching interactive control label to `research/visual-readings.json`. The build will check the match and rebuild the illustrated reading index.
 - Inventory all original figures and appendix panels using [the paper brief](docs/PAPER-BRIEF.md). Add a record in `research/figures.json` and an animation array in `visuals/<id>.mjs`. Chapters 10 and 11 of the [author guide](docs/DESIGN-SYSTEM.md) include the source mapping format, a complete animation and publication checks. Rebuild the indexes instead of editing them by hand.
 - The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.

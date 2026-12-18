@@ -156,7 +156,7 @@
       "17.72%"
     ]
   ],
-  "intro": "Your new function calls a helper whose name lives in another file. How can a model learn to look for the right dependency before completing the call?\nIn the invoice example the helper can take values in cents while the surrounding function speaks in dollars. Reading the helper’s declaration can prevent a call that looks ordinary but quietly makes the total a hundred times too small.",
+  "intro": "Your new function calls a helper whose name lives in another file. How can a model learn to look for the right dependency before completing the call?\nIn the invoice example the helper can take values in cents while the surrounding function speaks in dollars. Reading the helper’s declaration can prevent a call that looks ordinary but quietly calculates only one hundredth of the tax due.",
   "aside": [
     "Interpret edit similarity separately",
     "A completion with the correct helper but a different local name may differ by only a few characters. It can have high edit similarity and still have an exact-match score of zero."

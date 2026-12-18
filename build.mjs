@@ -1,3 +1,4 @@
+import {clarification} from './src/clarify.mjs'
 import {compile} from './src/guide.mjs'
 import {newGuides,listMap} from './src/collection.mjs'
 import {validateReading,readingMap} from './src/visual-reading.mjs'
@@ -75,10 +76,12 @@ for(const c of catalog){
  const page=pilot?diffusion(c,depth,reading,example):article({...p,reading},depth,example)
  const html=addOutline(page).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
  validateReading(c.id,reading,html)
+ const {at,heading,figure:detail}=clarification(c.id)
+ if(html.split('id="closer-look"').length!==2||!html.includes('href="#closer-look"'))throw Error('Check clarification location for '+c.id)
  const anchor=depth.flatMap(s=>s.art).find(f=>f.label===reading.label)?.anchor||'worked-example'
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
- coverage.push({id:p.id,everyday:{anchor:'everyday',question:examples[p.id][0]},reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+ coverage.push({id:p.id,clarification:{at,heading,anchor:'closer-look',label:detail.label},everyday:{anchor:'everyday',question:examples[p.id][0]},reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)

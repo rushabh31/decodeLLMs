@@ -93,7 +93,7 @@
     ],
     [
       "What the systematic review measures",
-      "The authors use a systematic screening pipeline to assemble their source corpus. Figure 2.1 reports 4,247 unique records and 1,565 included records. For the screening classifier operating point reported in §2.1, precision was 89% and recall 75%. The review catalogues 58 text techniques. These are counts and screening metrics. They do not say which prompt would best route tickets.\nPrecision and recall here describe literature screening. A precision of 89 percent means that of 100 records marked relevant at that operating point, about 89 would actually be relevant under the reviewers’ definition. Recall of 75 percent means that of 100 relevant records, about 75 would be retrieved by that screening step. The denominators differ. Neither figure measures the success rate of a technique from the taxonomy, and there is no single performance estimate across all the studies.",
+      "The authors use a systematic screening pipeline to assemble their source corpus. Figure 2.1 reports 4,247 unique records and 1,565 included records. For the screening classifier operating point reported in §2.1, precision was 89% and recall 75%. The review catalogues 58 text techniques. These are counts and screening metrics. They do not say which prompt would best route tickets.\nPrecision and recall here describe literature screening. A precision of 89 percent means that of 100 records marked relevant at that operating point, about 89 would actually be relevant under the reviewers’ definition. Recall of 75 percent means that of 100 relevant records, about 75 would be retrieved by that screening step. The denominators differ. Neither figure measures the success rate of a technique from the taxonomy, and there is no single performance estimate across all the studies.\nSubtracting 1,565 included from 4,247 unique records gives 2,682 unique records outside the final corpus. The difference measures scope and screening, rather than which prompt performed best.",
       "Some papers can be missed and techniques can be classified differently. Comparisons across models, tasks, examples and scoring rules need care.",
       "filter",
       [
@@ -129,8 +129,8 @@
     ]
   ],
   "aside": [
-    "How much did screening remove?",
-    "Subtracting 1,565 included from 4,247 unique records gives 2,682 unique records outside the final corpus. The difference measures scope and screening, rather than which prompt performed best."
+    "What makes an example relevant?",
+    "The ordinary late return anchors the Borrowing label. The jammed return slot anchors Facilities. Putting the contrast in the prompt gives the model a reason to look for the reported fault instead of matching the word “book.”"
   ],
   "takeaway": "The Prompt Report organizes prompting into separately testable choices about instructions, examples, reasoning and answer extraction.",
   "evidence": [

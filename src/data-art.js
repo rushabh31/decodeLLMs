@@ -11,22 +11,27 @@
    return art.replace('<rect ','<rect class="measure-shift" style="--old-x:'+oldX+'px;--old-w:'+oldWidth+'px" ')
  }
  const draw=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ function textUnits(s){
+   return Array.from(String(s)).reduce((sum,c)=>sum+(/[MW@%]/.test(c)?1:/[ilI1. ,]/.test(c)?.36:/[A-Z0-9]/.test(c)?.74:.64),0)
+ }
  function label(x,y,s,w,size=24,color=ink,anchor='middle'){
-   const units=Array.from(String(s)).reduce((sum,c)=>sum+(/[MW@%]/.test(c)?1:/[ilI1. ,]/.test(c)?.36:/[A-Z0-9]/.test(c)?.74:.64),0)
-   return text(x,y,s,Math.min(size,Math.floor(w/(units||1))),color,700,anchor)
+   return text(x,y,s,Math.min(size,Math.floor(w/(textUnits(s)||1))),color,700,anchor)
  }
  PI.dataArt=(step,{kind,names,frames,rows,h})=>{
    const values=frames[step-1],n=names.length,all=frames.flat(2).filter(x=>x!==null)
    const before=frames[step-2]
    const high=Math.max(...all)||1
    if(kind==='grid'){
-     const w=502/n
-     return draw(n,i=>label(122+(i+.5)*w,39,names[i],w-7))+
+     // Reserve space for the longest row name before shrinking any letters.
+     // Measure once across all rows, so revealing values never moves the grid.
+     const left=Math.max(122,Math.min(224,624-88*n,Math.ceil(Math.max(...rows.map(textUnits))*23)+14))
+     const w=(624-left)/n
+     return draw(n,i=>label(left+(i+.5)*w,39,names[i],w-7))+
        draw(rows.length,i=>{
          const y=56+i*54
-         return label(114,y+31,rows[i],108,23,ink,'end')+
+         return label(left-8,y+31,rows[i],left-14,23,ink,'end')+
            draw(n,j=>{
-             const x=122+j*w,v=values[i][j],share=v/high
+             const x=left+j*w,v=values[i][j],share=v/high
              return focus(v!==null&&before?.[i][j]!==v,rect(x,y,w-6,48,v==null?'#efeff7':'#eae6fe',9)+
                (v===null?'':'<g opacity="'+share+'">'+rect(x,y,w-6,48,violet,9)+'</g>'+
                  label(x+w/2-3,y+32,v,w-15,24,share>.62?'white':ink)))

@@ -112,7 +112,7 @@ export default [
   },
   {
     id:'illustrated',topic:6,heading:'Which answer words may the decoder see?',
-    text:'Train a translator to produce “le chat dort.” It receives a start symbol followed by earlier answer words. Imagine predicting each next word from a separate row. Mark the information available just before the prediction.',
+    text:'Switch from Spanish to a French example. Train a translator to produce “le chat dort,” meaning “the cat sleeps.” It receives a start symbol followed by earlier answer words. Imagine predicting each next word from a separate row. Mark the information available just before the prediction.',
     figure:{kind:'grid',label:'Visible answer positions',names:['Start','le','chat'],rows:['le','chat','dort'],
       frames:[[[1,0,0],[null,null,null],[null,null,null]],[[1,0,0],[1,1,0],[null,null,null]],[[1,0,0],[1,1,0],[1,1,1]]],
       captions:['To predict le, the answer side supplies only the start symbol.','To predict chat, the decoder may use the start symbol and le.','To predict dort, it may now also use chat. No row receives its own answer.'],

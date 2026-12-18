@@ -463,3 +463,13 @@ details.fig-sources{background:none!important;margin:5px auto 0;padding:0}
 .jump-worked:hover{text-decoration:underline}
 .worked-start{color:var(--purple);font:600 35px/1.2 Pen,cursive;margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line);scroll-margin-top:95px}
 .worked-start+.study{margin-top:20px}
+
+/* A closer look shares the lesson's column and stays open for scroll playback. */
+.closer-look{margin:36px 0 26px;scroll-margin-top:98px;overflow-wrap:anywhere}
+.closer-look h3{font-size:clamp(22px,2.2vw,26px);line-height:1.23;letter-spacing:-.032em;margin-bottom:15px}
+.closer-look h3::before{content:"";display:inline-block;width:.66em;height:.45em;border-radius:.13em;background:#ffc447;margin:0 .38em .07em 0}
+.closer-look .lesson-figure{max-width:630px;margin:26px auto 28px}
+.closer-look .art-scroll,.closer-look .lesson-figure>svg{border-radius:16px;background:#faf9ff}
+.guide-nav .closer-link{display:block;position:relative;margin:4px 0 8px;padding-left:1.4em}
+.guide-nav .closer-link::before{content:"↳";position:absolute;left:0}
+@media print{.closer-look h3{break-after:avoid}}

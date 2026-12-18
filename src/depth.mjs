@@ -1,3 +1,4 @@
+import {closerLook} from './clarify.mjs'
 // References are tied to the edition used for each guide. Page numbers count PDF sheets.
 import './graphics.js'
 const esc=PI.escape
@@ -49,7 +50,7 @@ export function deepDive(p,depth,figure=()=> ''){
    const marker=i===start?'<div class="worked-start" id="worked"><b>'+title+'</b></div>':''
    return `${marker}<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
      <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${!p.web&&!s.fragment&&p.id!=='illustrated'&&s.page?' · PDF p. '+s.page:''} ↗</a>
-     ${paragraphs(s.text)}${figure(s.figure)}${(s.art??[]).map(figure).join('')}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
+     ${paragraphs(s.text)}${figure(s.figure)}${(s.art??[]).map(figure).join('')}${comparison(s.table,s.heading)}${paragraphs(s.after)}${closerLook(p.id,'paper-'+(i+1),figure)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
  }).join('\n')
  return `<div id="inside" class="inside"><div class="divider"><b>Inside the ${workType(p)}</b><a href="#contents">Contents ↑</a></div>
  <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p>${start<0?'':'<a class="jump-worked" href="#worked">Jump to ' + title.toLowerCase() + ' ↓</a>'}${visualIndex(depth,p)}</div>${sections}`

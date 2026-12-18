@@ -14,6 +14,7 @@ export function paperMap(articles){
      const url='https://decodellms.com/papers/'+a.id
      map.push('### ['+a.title+']('+url+')','',a.authors+' · '+a.year+' · [Original source]('+a.source+')','')
      map.push('Everyday example · ['+a.everyday.question+']('+url+'#'+a.everyday.anchor+')','')
+     map.push('A closer look · ['+a.clarification.heading+']('+url+'#'+a.clarification.anchor+')','')
      for(const t of a.topics)map.push('- ['+t.heading+']('+url+'#'+t.anchor+') — ['+t.ref+(t.source.includes('#page=')?' · PDF p. '+t.source.split('#page=')[1]:'')+']('+t.source+')')
      map.push('')
    }

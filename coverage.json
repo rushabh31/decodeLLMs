@@ -1,5 +1,5 @@
 {
-  "version": "6f74ca69bc3f",
+  "version": "5144cc9a428c",
   "articles": [
     {
       "id": "attention",
@@ -11,6 +11,12 @@
       "title": "Attention Is All You Need",
       "authors": "Ashish Vaswani et al.",
       "source": "https://arxiv.org/abs/1706.03762v5",
+      "clarification": {
+        "at": "step-3",
+        "heading": "If one word looks at another, must it look back?",
+        "anchor": "closer-look",
+        "label": "Direction of the raw word score"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Whose tail is it?"
@@ -267,8 +273,8 @@
           "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
         }
       ],
-      "figures": 31,
-      "controls": 29
+      "figures": 32,
+      "controls": 30
     },
     {
       "id": "diffusion",
@@ -280,6 +286,12 @@
       "title": "Denoising Diffusion Probabilistic Models",
       "authors": "Jonathan Ho, Ajay Jain and Pieter Abbeel",
       "source": "https://arxiv.org/abs/2006.11239v2",
+      "clarification": {
+        "at": "paper-1",
+        "heading": "Why does a noise coefficient get squared?",
+        "anchor": "closer-look",
+        "label": "Signal and noise variance"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could you draw a fox from static?"
@@ -582,8 +594,8 @@
           "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
         }
       ],
-      "figures": 29,
-      "controls": 26
+      "figures": 30,
+      "controls": 27
     },
     {
       "id": "forest",
@@ -595,6 +607,12 @@
       "title": "Random Forests",
       "authors": "Leo Breiman",
       "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Does a repeated apple get repeated votes?",
+        "anchor": "closer-look",
+        "label": "Rows in a leaf or votes?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would you keep this apple?"
@@ -745,8 +763,8 @@
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "rag",
@@ -758,6 +776,12 @@
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "authors": "Patrick Lewis et al.",
       "source": "https://arxiv.org/abs/2005.11401v4",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How does a gap of 0.4 turn into a 60–40 split?",
+        "anchor": "closer-look",
+        "label": "Retrieval shares as the score gap grows"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which planet has a moon with methane lakes?"
@@ -900,8 +924,8 @@
           "source": "https://arxiv.org/pdf/2005.11401v4#page=3"
         }
       ],
-      "figures": 16,
-      "controls": 14
+      "figures": 17,
+      "controls": 15
     },
     {
       "id": "yolo",
@@ -913,6 +937,12 @@
       "title": "You Only Look Once: Unified, Real-Time Object Detection",
       "authors": "Joseph Redmon et al.",
       "source": "https://arxiv.org/abs/1506.02640v5",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What if two objects land in the same cell?",
+        "anchor": "closer-look",
+        "label": "Centers inside neighboring cells"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you spot the bike and the tree at once?"
@@ -1058,8 +1088,8 @@
           "source": "https://arxiv.org/pdf/1506.02640v5#page=2"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "ppo",
@@ -1071,6 +1101,12 @@
       "title": "Proximal Policy Optimization Algorithms",
       "authors": "John Schulman et al.",
       "source": "https://arxiv.org/abs/1707.06347v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "The same four points can be a very different ratio",
+        "anchor": "closer-look",
+        "label": "Keep the increase at four points"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How much should one good catch change your game?"
@@ -1229,8 +1265,8 @@
           "source": "https://arxiv.org/pdf/1707.06347v2#page=3"
         }
       ],
-      "figures": 17,
-      "controls": 16
+      "figures": 18,
+      "controls": 17
     },
     {
       "id": "shannon",
@@ -1242,6 +1278,12 @@
       "title": "A Mathematical Theory of Communication",
       "authors": "Claude E. Shannon",
       "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why can’t every forecast have a one-bit code?",
+        "anchor": "closer-look",
+        "label": "Reserved code slots"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How can a weather station send shorter reports?"
@@ -1458,8 +1500,8 @@
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=20"
         }
       ],
-      "figures": 18,
-      "controls": 17
+      "figures": 19,
+      "controls": 18
     },
     {
       "id": "backprop",
@@ -1471,6 +1513,12 @@
       "title": "Learning Representations by Back-Propagating Errors",
       "authors": "David E. Rumelhart, Geoffrey E. Hinton & Ronald J. Williams",
       "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
+      "clarification": {
+        "at": "step-3",
+        "heading": "What makes the gradient point the other way?",
+        "anchor": "closer-look",
+        "label": "Which target is used?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which knob should you turn?"
@@ -1603,8 +1651,8 @@
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 13
     },
     {
       "id": "svm",
@@ -1616,6 +1664,12 @@
       "title": "Support-Vector Networks",
       "authors": "Corinna Cortes & Vladimir Vapnik",
       "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which ruler measures the gap?",
+        "anchor": "closer-look",
+        "label": "Margins under new units"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Where would you paint a dividing line?"
@@ -1782,8 +1836,8 @@
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=8"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "xgboost",
@@ -1795,6 +1849,12 @@
       "title": "XGBoost: A Scalable Tree Boosting System",
       "authors": "Tianqi Chen & Carlos Guestrin",
       "source": "https://arxiv.org/abs/1603.02754v3",
+      "clarification": {
+        "at": "step-5",
+        "heading": "Where can a sorted search put a split?",
+        "anchor": "closer-look",
+        "label": "Move the sorted cutoff"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why did the delivery estimate change twice?"
@@ -2004,8 +2064,8 @@
           "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
         }
       ],
-      "figures": 17,
-      "controls": 16
+      "figures": 18,
+      "controls": 17
     },
     {
       "id": "resnet",
@@ -2017,6 +2077,12 @@
       "title": "Deep Residual Learning for Image Recognition",
       "authors": "Kaiming He et al.",
       "source": "https://arxiv.org/abs/1512.03385v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which numbers actually meet at the shortcut?",
+        "anchor": "closer-look",
+        "label": "Values paired before the sum"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would you rewrite the whole shopping list?"
@@ -2175,8 +2241,8 @@
           "source": "https://arxiv.org/pdf/1512.03385v1#page=3"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "gan",
@@ -2188,6 +2254,12 @@
       "title": "Generative Adversarial Nets",
       "authors": "Ian Goodfellow et al.",
       "source": "https://arxiv.org/abs/1406.2661v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How can the reader win for the wrong reason?",
+        "anchor": "closer-look",
+        "label": "Source among dark-edge cards"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could a handwriting game teach someone to draw?"
@@ -2316,8 +2388,8 @@
           "source": "https://arxiv.org/pdf/1406.2661v1#page=4"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "bert",
@@ -2329,6 +2401,12 @@
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "authors": "Jacob Devlin et al.",
       "source": "https://arxiv.org/abs/1810.04805v2",
+      "clarification": {
+        "at": "step-5",
+        "heading": "What if the two highest boundary scores cannot form a span?",
+        "anchor": "closer-look",
+        "label": "Boundary pairs that form spans"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What word did the rain wash away?"
@@ -2477,8 +2555,8 @@
           "source": "https://arxiv.org/pdf/1810.04805v2#page=7"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "word2vec",
@@ -2490,6 +2568,12 @@
       "title": "Efficient Estimation of Word Representations in Vector Space",
       "authors": "Tomas Mikolov et al.",
       "source": "https://arxiv.org/abs/1301.3781v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "When does the same neighbor count twice?",
+        "anchor": "closer-look",
+        "label": "Exercises for the center word chase"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could you learn two words without a dictionary?"
@@ -2600,8 +2684,8 @@
           "source": "https://arxiv.org/pdf/1301.3781v3#page=4"
         }
       ],
-      "figures": 15,
-      "controls": 13
+      "figures": 16,
+      "controls": 14
     },
     {
       "id": "glove",
@@ -2613,6 +2697,12 @@
       "title": "GloVe: Global Vectors for Word Representation",
       "authors": "Jeffrey Pennington et al.",
       "source": "https://aclanthology.org/D14-1162/",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Can improving one count prediction hurt another?",
+        "anchor": "closer-look",
+        "label": "Two scores sharing the ice vector"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why does “solid” help distinguish ice from steam?"
@@ -2753,8 +2843,8 @@
           "source": "https://aclanthology.org/D14-1162.pdf#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "elmo",
@@ -2766,6 +2856,12 @@
       "title": "Deep Contextualized Word Representations",
       "authors": "Matthew E. Peters et al.",
       "source": "https://arxiv.org/abs/1802.05365v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can a clue survive several intervening words?",
+        "anchor": "closer-look",
+        "label": "A clue in the forward state"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What does “play” mean tonight?"
@@ -2896,8 +2992,8 @@
           "source": "https://arxiv.org/pdf/1802.05365v2#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "lora",
@@ -2909,6 +3005,12 @@
       "title": "LoRA: Low-Rank Adaptation of Large Language Models",
       "authors": "Edward J. Hu et al.",
       "source": "https://arxiv.org/abs/2106.09685v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What does the adapter’s scale change?",
+        "anchor": "closer-look",
+        "label": "Strength of one branch"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you customize a cookbook without reprinting it?"
@@ -3071,8 +3173,8 @@
           "source": "https://arxiv.org/pdf/2106.09685v2#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gpt3",
@@ -3084,6 +3186,12 @@
       "title": "Language Models are Few-Shot Learners",
       "authors": "Tom B. Brown et al.",
       "source": "https://arxiv.org/abs/2005.14165v4",
+      "clarification": {
+        "at": "step-4",
+        "heading": "What would isolate the effect of worked examples?",
+        "anchor": "closer-look",
+        "label": "Compare matched prompt conditions"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What belongs after “fox”?"
@@ -3801,8 +3909,8 @@
           "source": "https://arxiv.org/pdf/2005.14165v4#page=23"
         }
       ],
-      "figures": 33,
-      "controls": 32
+      "figures": 34,
+      "controls": 33
     },
     {
       "id": "nerf",
@@ -3814,6 +3922,12 @@
       "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
       "authors": "Ben Mildenhall et al.",
       "source": "https://arxiv.org/abs/2003.08934v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "How can a second camera constrain depth?",
+        "anchor": "closer-look",
+        "label": "Same point from two cameras"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What would the mug look like from the other side?"
@@ -3990,8 +4104,8 @@
           "source": "https://arxiv.org/pdf/2003.08934v2#page=6"
         }
       ],
-      "figures": 17,
-      "controls": 16
+      "figures": 18,
+      "controls": 17
     },
     {
       "id": "vit",
@@ -4003,6 +4117,12 @@
       "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
       "authors": "Alexey Dosovitskiy et al.",
       "source": "https://arxiv.org/abs/2010.11929v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Do identical brightness values always make the same patch?",
+        "anchor": "closer-look",
+        "label": "Rearrange pixels inside one patch"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you recognize a bird from puzzle pieces?"
@@ -4210,8 +4330,8 @@
           "source": "https://arxiv.org/pdf/2010.11929v2#page=4"
         }
       ],
-      "figures": 18,
-      "controls": 17
+      "figures": 19,
+      "controls": 18
     },
     {
       "id": "vae",
@@ -4223,6 +4343,12 @@
       "title": "Auto-Encoding Variational Bayes",
       "authors": "Diederik P. Kingma and Max Welling",
       "source": "https://arxiv.org/abs/1312.6114v11",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why can the center hide what nearby draws do?",
+        "anchor": "closer-look",
+        "label": "Oval widths around one center"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why do two handwritten zeros look different?"
@@ -4376,8 +4502,8 @@
           "source": "https://arxiv.org/pdf/1312.6114v11#page=4"
         }
       ],
-      "figures": 16,
-      "controls": 15
+      "figures": 17,
+      "controls": 16
     },
     {
       "id": "clip",
@@ -4389,6 +4515,12 @@
       "title": "Learning Transferable Visual Models From Natural Language Supervision",
       "authors": "Alec Radford et al.",
       "source": "https://arxiv.org/abs/2103.00020v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can the longer arrow win for the wrong reason?",
+        "anchor": "closer-look",
+        "label": "Raw and length-adjusted scores"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which caption belongs in the photo album?"
@@ -4664,8 +4796,8 @@
           "source": "https://arxiv.org/pdf/2103.00020v1#page=4"
         }
       ],
-      "figures": 20,
-      "controls": 19
+      "figures": 21,
+      "controls": 20
     },
     {
       "id": "latent",
@@ -4677,6 +4809,12 @@
       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
       "authors": "Robin Rombach et al.",
       "source": "https://arxiv.org/abs/2112.10752v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What gets smaller when a latent cell has more features?",
+        "anchor": "closer-look",
+        "label": "Positions and entries in each grid"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why start a mural with a small sketch?"
@@ -5026,8 +5164,8 @@
           "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
         }
       ],
-      "figures": 22,
-      "controls": 21
+      "figures": 23,
+      "controls": 22
     },
     {
       "id": "dqn",
@@ -5039,6 +5177,12 @@
       "title": "Playing Atari with Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
       "source": "https://arxiv.org/abs/1312.5602v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Four pictures and one decision use different clocks",
+        "anchor": "closer-look",
+        "label": "Step the game clock"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which turn should the delivery robot take?"
@@ -5167,8 +5311,8 @@
           "source": "https://arxiv.org/pdf/1312.5602v1#page=3"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "dreamer",
@@ -5180,6 +5324,12 @@
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
       "authors": "Danijar Hafner et al.",
       "source": "https://arxiv.org/abs/1912.01603v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "An average landing can describe a landing that never happens",
+        "anchor": "closer-look",
+        "label": "Compare possible landings"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a robot practice without moving?"
@@ -5390,8 +5540,8 @@
           "source": "https://arxiv.org/pdf/1912.01603v3#page=4"
         }
       ],
-      "figures": 20,
-      "controls": 19
+      "figures": 21,
+      "controls": 20
     },
     {
       "id": "shades",
@@ -5403,6 +5553,12 @@
       "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
       "authors": "Joy Buolamwini and Timnit Gebru",
       "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+      "clarification": {
+        "at": "step-2",
+        "heading": "When are a hundred tests a hundred opportunities?",
+        "anchor": "closer-look",
+        "label": "Scans and distinct items"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a 90% success rate hide a problem?"
@@ -5543,8 +5699,8 @@
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "datasheets",
@@ -5556,6 +5712,12 @@
       "title": "Datasheets for Datasets",
       "authors": "Timnit Gebru et al.",
       "source": "https://arxiv.org/abs/1803.09010v8",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Did a blank label mean “no bird”?",
+        "anchor": "closer-look",
+        "label": "Why no label appears"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Where did all the owls go?"
@@ -5689,8 +5851,8 @@
           "source": "https://arxiv.org/pdf/1803.09010v8#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "cards",
@@ -5702,6 +5864,12 @@
       "title": "Model Cards for Model Reporting",
       "authors": "Margaret Mitchell et al.",
       "source": "https://arxiv.org/abs/1810.03993v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "If the score says 78%, are 78% actually dented?",
+        "anchor": "closer-look",
+        "label": "Score versus dents"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would this parcel scanner work on the night shift?"
@@ -5838,8 +6006,8 @@
           "source": "https://arxiv.org/pdf/1810.03993v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "matching",
@@ -5851,6 +6019,12 @@
       "title": "Matching Networks for One Shot Learning",
       "authors": "Oriol Vinyals et al.",
       "source": "https://arxiv.org/abs/1606.04080v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Cosine can stay the same when an embedding grows",
+        "anchor": "closer-look",
+        "label": "Change the reference embedding"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which workshop made the mystery tile?"
@@ -5973,8 +6147,8 @@
           "source": "https://arxiv.org/pdf/1606.04080v2#page=2"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "maml",
@@ -5986,6 +6160,12 @@
       "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
       "authors": "Chelsea Finn et al.",
       "source": "https://arxiv.org/abs/1703.03400v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A perfect fit on the practice reading can fail the next reading",
+        "anchor": "closer-look",
+        "label": "Fit the noisy tide reading"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Where should a sailing school keep its boat?"
@@ -6135,8 +6315,8 @@
           "source": "https://arxiv.org/pdf/1703.03400v3#page=2"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "proto",
@@ -6148,6 +6328,12 @@
       "title": "Prototypical Networks for Few-shot Learning",
       "authors": "Jake Snell et al.",
       "source": "https://arxiv.org/abs/1703.05175v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "The prototype can hide how spread out a class is",
+        "anchor": "closer-look",
+        "label": "Change the fan class spread"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which family does this seashell belong to?"
@@ -6275,8 +6461,8 @@
           "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gcn",
@@ -6288,6 +6474,12 @@
       "title": "Semi-Supervised Classification with Graph Convolutional Networks",
       "authors": "Thomas N. Kipf and Max Welling",
       "source": "https://arxiv.org/abs/1609.02907v4",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A degree-scaled sum is different from an average",
+        "anchor": "closer-look",
+        "label": "Change degrees beyond Sensors"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a citation help you classify a paper?"
@@ -6433,8 +6625,8 @@
           "source": "https://arxiv.org/pdf/1609.02907v4#page=2"
         }
       ],
-      "figures": 16,
-      "controls": 14
+      "figures": 17,
+      "controls": 15
     },
     {
       "id": "sage",
@@ -6446,6 +6638,12 @@
       "title": "Inductive Representation Learning on Large Graphs",
       "authors": "William L. Hamilton et al.",
       "source": "https://arxiv.org/abs/1706.02216v4",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A new sample can change a decision on the same post",
+        "anchor": "closer-look",
+        "label": "Choose a two-post sample"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you tag a brand-new post?"
@@ -6574,8 +6772,8 @@
           "source": "https://arxiv.org/pdf/1706.02216v4#page=12"
         }
       ],
-      "figures": 15,
-      "controls": 13
+      "figures": 16,
+      "controls": 14
     },
     {
       "id": "gat",
@@ -6587,6 +6785,12 @@
       "title": "Graph Attention Networks",
       "authors": "Petar Veličković et al.",
       "source": "https://arxiv.org/abs/1710.10903v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "An unlinked station has no share to normalize",
+        "anchor": "closer-look",
+        "label": "Decide who enters softmax"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which delay matters most for your train?"
@@ -6703,8 +6907,8 @@
           "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
         }
       ],
-      "figures": 15,
-      "controls": 13
+      "figures": 16,
+      "controls": 14
     },
     {
       "id": "dpo",
@@ -6716,6 +6920,12 @@
       "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
       "authors": "Rafael Rafailov et al.",
       "source": "https://arxiv.org/abs/2305.18290v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What happens when both summaries begin the same way?",
+        "anchor": "closer-look",
+        "label": "Raise the shared opening"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which help-desk reply would you rather receive?"
@@ -6855,8 +7065,8 @@
           "source": "https://arxiv.org/pdf/2305.18290v3#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "alphago",
@@ -6868,6 +7078,12 @@
       "title": "Mastering the game of Go with deep neural networks and tree search",
       "authors": "David Silver, Aja Huang et al.",
       "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf",
+      "clarification": {
+        "at": "step-4",
+        "heading": "Whose chances does the plus sign describe?",
+        "anchor": "closer-look",
+        "label": "Align both estimates to Black"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which move deserves a closer look?"
@@ -7022,8 +7238,8 @@
           "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "alexnet",
@@ -7035,6 +7251,12 @@
       "title": "ImageNet Classification with Deep Convolutional Neural Networks",
       "authors": "Alex Krizhevsky, Ilya Sutskever and Geoffrey E. Hinton",
       "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What changes when the filter skips positions?",
+        "anchor": "closer-look",
+        "label": "Filter moves along the row"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do little lines turn into a landscape?"
@@ -7177,8 +7399,8 @@
           "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "cot",
@@ -7190,6 +7412,12 @@
       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
       "authors": "Jason Wei et al.",
       "source": "https://arxiv.org/abs/2201.11903v6",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which parts of a worked example carry over?",
+        "anchor": "closer-look",
+        "label": "Reuse the method"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How many cupcakes should you pack?"
@@ -7361,8 +7589,8 @@
           "source": "https://arxiv.org/pdf/2201.11903v6#page=16"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "dartmouth",
@@ -7374,6 +7602,12 @@
       "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
       "authors": "John McCarthy, Marvin L. Minsky, Nathaniel Rochester and Claude E. Shannon",
       "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can the helper run a language rule backward?",
+        "anchor": "closer-look",
+        "label": "Direction of the rule"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could a machine fetch your library book?"
@@ -7492,8 +7726,8 @@
           "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gin",
@@ -7505,6 +7739,12 @@
       "title": "How Powerful are Graph Neural Networks?",
       "authors": "Keyulu Xu et al.",
       "source": "https://arxiv.org/abs/1810.00826v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A count can hide which device is the hub",
+        "anchor": "closer-look",
+        "label": "Swap the hub and neighbor roles"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How many people brought a chair?"
@@ -7639,8 +7879,8 @@
           "source": "https://arxiv.org/pdf/1810.00826v3#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "flamingo",
@@ -7652,6 +7892,12 @@
       "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
       "authors": "Jean-Baptiste Alayrac et al.",
       "source": "https://arxiv.org/abs/2204.14198v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can more visual tokens recover a missing instant?",
+        "anchor": "closer-look",
+        "label": "Sampled frames and token slots"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What fills the gap under a photo?"
@@ -7897,8 +8143,8 @@
           "source": "https://arxiv.org/pdf/2204.14198v1#page=13"
         }
       ],
-      "figures": 20,
-      "controls": 19
+      "figures": 21,
+      "controls": 20
     },
     {
       "id": "mythos",
@@ -7910,6 +8156,12 @@
       "title": "The Mythos of Model Interpretability",
       "authors": "Zachary C. Lipton",
       "source": "https://arxiv.org/abs/1606.03490v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Can a patch matter more when the rest of the image changes?",
+        "anchor": "closer-look",
+        "label": "Same edit, new context"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Should you trust a frost warning?"
@@ -8040,8 +8292,8 @@
           "source": "https://arxiv.org/pdf/1606.03490v3#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "lottery",
@@ -8053,6 +8305,12 @@
       "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
       "authors": "Jonathan Frankle and Michael Carbin",
       "source": "https://arxiv.org/abs/1803.03635v5",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Does a large weight always do more work?",
+        "anchor": "closer-look",
+        "label": "Weights versus path effects"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could a smaller band learn the same song?"
@@ -8459,8 +8717,8 @@
           "source": "https://arxiv.org/pdf/1803.03635v5#page=4"
         }
       ],
-      "figures": 21,
-      "controls": 20
+      "figures": 22,
+      "controls": 21
     },
     {
       "id": "hog",
@@ -8472,6 +8730,12 @@
       "title": "Histograms of Oriented Gradients for Human Detection",
       "authors": "Navneet Dalal and Bill Triggs",
       "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How can one window cover people of different sizes?",
+        "anchor": "closer-look",
+        "label": "Width across scales"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you recognize a walker in a silhouette?"
@@ -8618,8 +8882,8 @@
           "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=2"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "gpt2",
@@ -8631,6 +8895,12 @@
       "title": "Language Models are Unsupervised Multitask Learners",
       "authors": "Alec Radford et al.",
       "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Did the answer follow the notice or just its usual pattern?",
+        "anchor": "closer-look",
+        "label": "Expected answer as the prompt changes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How does a phone finish a sentence?"
@@ -8770,8 +9040,8 @@
           "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "chinchilla",
@@ -8783,6 +9053,12 @@
       "title": "Training Compute-Optimal Large Language Models",
       "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al.",
       "source": "https://arxiv.org/abs/2203.15556v1",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Does the training rectangle tell you the cost of answering?",
+        "anchor": "closer-look",
+        "label": "Training versus answering"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you spend a fixed study budget?"
@@ -9092,8 +9368,8 @@
           "source": "https://arxiv.org/pdf/2203.15556v1#page=3"
         }
       ],
-      "figures": 24,
-      "controls": 23
+      "figures": 25,
+      "controls": 24
     },
     {
       "id": "a3c",
@@ -9105,6 +9381,12 @@
       "title": "Asynchronous Methods for Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
       "source": "https://arxiv.org/abs/1602.01783v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A good delivery can get a negative update",
+        "anchor": "closer-look",
+        "label": "Change the critic expectation"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can three couriers teach each other on the go?"
@@ -9281,8 +9563,8 @@
           "source": "https://arxiv.org/pdf/1602.01783v2#page=14"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "faster-rcnn",
@@ -9294,6 +9576,12 @@
       "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
       "authors": "Shaoqing Ren et al.",
       "source": "https://arxiv.org/abs/1506.01497v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can two anchor shapes cover the same area?",
+        "anchor": "closer-look",
+        "label": "Width and height at one area"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Where should you look for the sun?"
@@ -9447,8 +9735,8 @@
           "source": "https://arxiv.org/pdf/1506.01497v3#page=10"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "abstraction",
@@ -9460,6 +9748,12 @@
       "title": "Fairness and Abstraction in Sociotechnical Systems",
       "authors": "Andrew D. Selbst et al.",
       "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Did four awards give both routes the same chance?",
+        "anchor": "closer-look",
+        "label": "Award rates by route"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Do equal room bookings mean equal access?"
@@ -9564,8 +9858,8 @@
           "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=2"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "perceptron",
@@ -9577,6 +9871,12 @@
       "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
       "authors": "Frank Rosenblatt",
       "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can a lit sensor make a unit less active?",
+        "anchor": "closer-look",
+        "label": "Excitation and inhibition"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Should you pack an umbrella?"
@@ -9760,8 +10060,8 @@
           "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=75"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "l2l",
@@ -9773,6 +10073,12 @@
       "title": "Learning to learn by gradient descent by gradient descent",
       "authors": "Marcin Andrychowicz et al.",
       "source": "https://arxiv.org/abs/1606.04474v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "What a new problem keeps from the last one",
+        "anchor": "closer-look",
+        "label": "Start a fresh optimization run"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How far should you turn the brightness dial?"
@@ -9979,8 +10285,8 @@
           "source": "https://arxiv.org/pdf/1606.04474v2#page=3"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "react",
@@ -9992,6 +10298,12 @@
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "authors": "Shunyu Yao et al.",
       "source": "https://arxiv.org/abs/2210.03629v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why does the same lookup return a different sentence?",
+        "anchor": "closer-look",
+        "label": "Which page does lookup inspect?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What happens when the library shelf is empty?"
@@ -10140,8 +10452,8 @@
           "source": "https://arxiv.org/pdf/2210.03629v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "scaling",
@@ -10153,6 +10465,12 @@
       "title": "Scaling Laws for Neural Language Models",
       "authors": "Jared Kaplan, Sam McCandlish et al.",
       "source": "https://arxiv.org/abs/2001.08361v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why can one unlikely token outweigh several easy ones?",
+        "anchor": "closer-look",
+        "label": "Mean surprise so far"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Is another hour of practice worth it?"
@@ -10482,8 +10800,8 @@
           "source": "https://arxiv.org/pdf/2001.08361v1#page=16"
         }
       ],
-      "figures": 22,
-      "controls": 21
+      "figures": 23,
+      "controls": 22
     },
     {
       "id": "illustrated",
@@ -10495,6 +10813,12 @@
       "title": "The Illustrated Transformer",
       "authors": "Jay Alammar",
       "source": "https://jalammar.github.io/illustrated-transformer/",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why do the guesses change when the English stays fixed?",
+        "anchor": "closer-look",
+        "label": "Next-word guesses as Spanish grows"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why ask two readers about the same word?"
@@ -10641,8 +10965,8 @@
           "source": "https://jalammar.github.io/illustrated-transformer/#the-decoder-side"
         }
       ],
-      "figures": 16,
-      "controls": 15
+      "figures": 17,
+      "controls": 16
     },
     {
       "id": "patchy-san",
@@ -10654,6 +10978,12 @@
       "title": "Learning Convolutional Neural Networks for Graphs",
       "authors": "Mathias Niepert et al.",
       "source": "https://arxiv.org/abs/1605.05273v4",
+      "clarification": {
+        "at": "step-3",
+        "heading": "An empty slot and a zero reading can look alike",
+        "anchor": "closer-look",
+        "label": "Fill the last patch slot"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How can you compare two different street maps?"
@@ -10802,8 +11132,8 @@
           "source": "https://arxiv.org/pdf/1605.05273v4#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "meta-lstm",
@@ -10815,6 +11145,12 @@
       "title": "Optimization as a Model for Few-Shot Learning",
       "authors": "Sachin Ravi and Hugo Larochelle",
       "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll",
+      "clarification": {
+        "at": "step-3",
+        "heading": "A flat loss can still leave a smaller weight",
+        "anchor": "closer-look",
+        "label": "Isolate the retention gate"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What should you remember after seeing two leaves?"
@@ -10951,8 +11287,8 @@
           "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "esl",
@@ -10964,6 +11300,12 @@
       "title": "The Elements of Statistical Learning",
       "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
       "source": "https://hastie.su.domains/ElemStatLearn/",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What if the shop rents every bike it has?",
+        "anchor": "closer-look",
+        "label": "Rental record under a cap"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How many bikes should the shop prepare?"
@@ -13164,8 +13506,8 @@
           "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=238"
         }
       ],
-      "figures": 90,
-      "controls": 89
+      "figures": 91,
+      "controls": 90
     },
     {
       "id": "gpt1",
@@ -13177,6 +13519,12 @@
       "title": "Improving Language Understanding by Generative Pre-Training",
       "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans and Ilya Sutskever",
       "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why does the order of the two notices matter?",
+        "anchor": "closer-look",
+        "label": "Relationship for each ordered pair"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could a new dispatcher train with old timetables?"
@@ -13341,8 +13689,8 @@
           "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "t5",
@@ -13354,6 +13702,12 @@
       "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
       "authors": "Colin Raffel et al.",
       "source": "https://arxiv.org/abs/1910.10683v4",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How can a text answer represent a numerical score?",
+        "anchor": "closer-look",
+        "label": "Round similarity into a text target"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could one repair form serve different jobs?"
@@ -13506,8 +13860,8 @@
           "source": "https://arxiv.org/pdf/1910.10683v4#page=39"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "roberta",
@@ -13519,6 +13873,12 @@
       "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
       "authors": "Yinhan Liu et al.",
       "source": "https://arxiv.org/abs/1907.11692v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which comparison tells us whether the extra target helped?",
+        "anchor": "closer-look",
+        "label": "Which RoBERTa settings were tested?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could you make one map useful for many quizzes?"
@@ -13659,8 +14019,8 @@
           "source": "https://arxiv.org/pdf/1907.11692v1#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "codex",
@@ -13672,6 +14032,12 @@
       "title": "Evaluating Large Language Models Trained on Code",
       "authors": "Mark Chen et al.",
       "source": "https://arxiv.org/abs/2107.03374v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Where does a function send its answer?",
+        "anchor": "closer-look",
+        "label": "Follow the receipt total"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could two clerks sort receipts differently and both succeed?"
@@ -13853,8 +14219,8 @@
           "source": "https://arxiv.org/pdf/2107.03374v2#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "instructgpt",
@@ -13866,6 +14232,12 @@
       "title": "Training language models to follow instructions with human feedback",
       "authors": "Long Ouyang et al.",
       "source": "https://arxiv.org/abs/2203.02155v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which change earned the preference?",
+        "anchor": "closer-look",
+        "label": "Hold one reply feature fixed"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you coach a colleague to write minutes?"
@@ -14024,8 +14396,8 @@
           "source": "https://arxiv.org/pdf/2203.02155v1#page=11"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gpt4",
@@ -14037,6 +14409,12 @@
       "title": "GPT-4 Technical Report",
       "authors": "OpenAI",
       "source": "https://arxiv.org/abs/2303.08774v6",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What does a preference comparison teach that a next-word target does not?",
+        "anchor": "closer-look",
+        "label": "From text target to reply preference"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could trial batches predict baking progress?"
@@ -14212,8 +14590,8 @@
           "source": "https://arxiv.org/pdf/2303.08774v6#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "deliberative-alignment",
@@ -14225,6 +14603,12 @@
       "title": "Deliberative Alignment: Reasoning Enables Safer Language Models",
       "authors": "Melody Y. Guan et al.",
       "source": "https://arxiv.org/abs/2412.16339v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What if only one part of a request calls for a limit?",
+        "anchor": "closer-look",
+        "label": "Resolve each part of the request"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could two visitors carry the same-sized box for different reasons?"
@@ -14406,8 +14790,8 @@
           "source": "https://arxiv.org/pdf/2412.16339v2#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "emergent-abilities",
@@ -14419,6 +14803,12 @@
       "title": "Emergent Abilities of Large Language Models",
       "authors": "Jason Wei et al.",
       "source": "https://arxiv.org/abs/2206.07682v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which guessing baseline belongs next to a new skill?",
+        "anchor": "closer-look",
+        "label": "Compare simple baselines"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "When does a violin student pass the whole piece?"
@@ -14595,8 +14985,8 @@
           "source": "https://arxiv.org/pdf/2206.07682v2#page=23"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "emergence-mirage",
@@ -14608,6 +14998,12 @@
       "title": "Are Emergent Abilities of Large Language Models a Mirage?",
       "authors": "Rylan Schaeffer, Brando Miranda and Sanmi Koyejo",
       "source": "https://arxiv.org/abs/2304.15004v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which mistake looks small to which grader?",
+        "anchor": "closer-look",
+        "label": "Compare numeric mistakes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Does one wrong seat number spoil an usher’s quiz?"
@@ -14799,8 +15195,8 @@
           "source": "https://arxiv.org/pdf/2304.15004v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "data-constrained-scaling",
@@ -14812,6 +15208,12 @@
       "title": "Scaling Data-Constrained Language Models",
       "authors": "Niklas Muennighoff et al.",
       "source": "https://arxiv.org/abs/2305.16264v5",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Does 2.5 epochs mean every position was read 2.5 times?",
+        "anchor": "closer-look",
+        "label": "Visits to each passage"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Should a language student reread the same shelf?"
@@ -14994,8 +15396,8 @@
           "source": "https://arxiv.org/pdf/2305.16264v5#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "llama",
@@ -15007,6 +15409,12 @@
       "title": "LLaMA: Open and Efficient Foundation Language Models",
       "authors": "Hugo Touvron et al.",
       "source": "https://arxiv.org/abs/2302.13971v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How many visits pay for the extra training?",
+        "anchor": "closer-look",
+        "label": "Small model cost minus large"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Should a library rehearse a smaller reference desk?"
@@ -15153,8 +15561,8 @@
           "source": "https://arxiv.org/pdf/2302.13971v1#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "llama2",
@@ -15166,6 +15574,12 @@
       "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
       "authors": "Hugo Touvron et al.",
       "source": "https://arxiv.org/abs/2307.09288v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Why does generating more replies eventually buy less?",
+        "anchor": "closer-look",
+        "label": "Chance the candidate set has a match"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a receptionist remember a rule through a call?"
@@ -15336,8 +15750,8 @@
           "source": "https://arxiv.org/pdf/2307.09288v2#page=28"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "llama3",
@@ -15349,6 +15763,12 @@
       "title": "The Llama 3 Herd of Models",
       "authors": "Llama Team at AI, Meta",
       "source": "https://arxiv.org/abs/2407.21783v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why do longer examples cost more even when the token count is fixed?",
+        "anchor": "closer-look",
+        "label": "Legal pairs within and across excerpts"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do archivists learn to compare distant records?"
@@ -15518,8 +15938,8 @@
           "source": "https://arxiv.org/pdf/2407.21783v3#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "mistral7b",
@@ -15531,6 +15951,12 @@
       "title": "Mistral 7B",
       "authors": "Albert Q. Jiang et al.",
       "source": "https://arxiv.org/abs/2310.06825v1",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Why must the cache remember positions as well as slots?",
+        "anchor": "closer-look",
+        "label": "Slot address and token age"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could a dispatcher handle a logbook with four slots?"
@@ -15707,8 +16133,8 @@
           "source": "https://arxiv.org/pdf/2310.06825v1#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "mixtral",
@@ -15720,6 +16146,12 @@
       "title": "Mixtral of Experts",
       "authors": "Albert Q. Jiang et al.",
       "source": "https://arxiv.org/abs/2401.04088v1",
+      "clarification": {
+        "at": "step-3",
+        "heading": "If a batch visits every expert, is the calculation still sparse?",
+        "anchor": "closer-look",
+        "label": "Tokens sent to each expert"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Must every technician inspect each repair ticket?"
@@ -15896,8 +16328,8 @@
           "source": "https://arxiv.org/pdf/2401.04088v1#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "deepseek-v2",
@@ -15909,6 +16341,12 @@
       "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
       "authors": "DeepSeek-AI",
       "source": "https://arxiv.org/abs/2405.04434v5",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can two heads recover different clues from one cached code?",
+        "anchor": "closer-look",
+        "label": "One code yields two content scores"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a law office file one digest per page?"
@@ -16073,8 +16511,8 @@
           "source": "https://arxiv.org/pdf/2405.04434v5#page=13"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "deepseek-v3",
@@ -16086,6 +16524,12 @@
       "title": "DeepSeek-V3 Technical Report",
       "authors": "DeepSeek-AI",
       "source": "https://arxiv.org/abs/2412.19437v2",
+      "clarification": {
+        "at": "paper-4",
+        "heading": "When can a token suggested by the extra predictor survive?",
+        "anchor": "closer-look",
+        "label": "Check the draft against the main model"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How could a warehouse prevent two stations from clogging?"
@@ -16248,8 +16692,8 @@
           "source": "https://arxiv.org/pdf/2412.19437v2#page=26"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "deepseekr1",
@@ -16261,6 +16705,12 @@
       "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
       "authors": "DeepSeek-AI",
       "source": "https://arxiv.org/abs/2501.12948v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How much does the update favor a good sample?",
+        "anchor": "closer-look",
+        "label": "Positive update ratio"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a theater volunteer learn by checking counts?"
@@ -16407,8 +16857,8 @@
           "source": "https://arxiv.org/pdf/2501.12948v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "qwen3",
@@ -16420,6 +16870,12 @@
       "title": "Qwen3 Technical Report",
       "authors": "Qwen Team",
       "source": "https://arxiv.org/abs/2505.09388v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How much room does the final reply need?",
+        "anchor": "closer-look",
+        "label": "Allocate room for the rota reply"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Do all library requests need scratch paper?"
@@ -16572,8 +17028,8 @@
           "source": "https://arxiv.org/pdf/2505.09388v1#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gemma2",
@@ -16585,6 +17041,12 @@
       "title": "Gemma 2: Improving Open Language Models at a Practical Size",
       "authors": "Gemma Team, Google DeepMind",
       "source": "https://arxiv.org/abs/2408.00118v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can two students agree on “noon” and still learn differently?",
+        "anchor": "closer-look",
+        "label": "Loss when the top answer is tied"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How can a tutor grade a fill-in-the-blank?"
@@ -16725,8 +17187,8 @@
           "source": "https://arxiv.org/pdf/2408.00118v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "flashattention",
@@ -16738,6 +17200,12 @@
       "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
       "authors": "Tri Dao et al.",
       "source": "https://arxiv.org/abs/2205.14135v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What if each value carries more than one number?",
+        "anchor": "closer-look",
+        "label": "Two coordinates, one weight total"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a cashier total a long receipt without keeping every line?"
@@ -16896,8 +17364,8 @@
           "source": "https://arxiv.org/pdf/2205.14135v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "flashattention2",
@@ -16909,6 +17377,12 @@
       "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
       "authors": "Tri Dao",
       "source": "https://arxiv.org/abs/2307.08691v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why can two rows finish independently?",
+        "anchor": "closer-look",
+        "label": "Each query owns its denominator"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which crew should total the stockroom?"
@@ -17067,8 +17541,8 @@
           "source": "https://arxiv.org/pdf/2307.08691v1#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gqa",
@@ -17080,6 +17554,12 @@
       "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
       "authors": "Joshua Ainslie et al.",
       "source": "https://arxiv.org/abs/2305.13245v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How does one saved token turn into a memory bill?",
+        "anchor": "closer-look",
+        "label": "Bytes in two conversation caches"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can editors share copies of the same archive?"
@@ -17261,8 +17741,8 @@
           "source": "https://arxiv.org/pdf/2305.13245v3#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "rope",
@@ -17274,6 +17754,12 @@
       "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
       "authors": "Jianlin Su et al.",
       "source": "https://arxiv.org/abs/2104.09864v5",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Do old arrows turn again when the model adds a word?",
+        "anchor": "closer-look",
+        "label": "One saved key, changing queries"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can two clocks keep the same difference?"
@@ -17432,8 +17918,8 @@
           "source": "https://arxiv.org/pdf/2104.09864v5#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "mamba",
@@ -17445,6 +17931,12 @@
       "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
       "authors": "Albert Gu and Tri Dao",
       "source": "https://arxiv.org/abs/2312.00752v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What can disappear when two histories leave the same state?",
+        "anchor": "closer-look",
+        "label": "Two histories reach the same total"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What should you write down during a station announcement?"
@@ -17603,8 +18095,8 @@
           "source": "https://arxiv.org/pdf/2312.00752v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "ringattention",
@@ -17616,6 +18108,12 @@
       "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
       "authors": "Hao Liu, Matei Zaharia and Pieter Abbeel",
       "source": "https://arxiv.org/abs/2310.01889v4",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Does every query read a block just because it arrives?",
+        "anchor": "closer-look",
+        "label": "Which pages may the middle read?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can three proofreaders share one book?"
@@ -17774,8 +18272,8 @@
           "source": "https://arxiv.org/pdf/2310.01889v4#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "modernbert",
@@ -17787,6 +18285,12 @@
       "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
       "authors": "Benjamin Warner et al.",
       "source": "https://arxiv.org/abs/2412.13663v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Why does packing need separate attention squares?",
+        "anchor": "closer-look",
+        "label": "Attention pairs before and after boundaries"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you scan a long troubleshooting booklet?"
@@ -17927,8 +18431,8 @@
           "source": "https://arxiv.org/pdf/2412.13663v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "hh-rlhf",
@@ -17940,6 +18444,12 @@
       "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
       "authors": "Yuntao Bai et al.",
       "source": "https://arxiv.org/abs/2204.05862v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can the score tell you how good one answer is by itself?",
+        "anchor": "closer-look",
+        "label": "Shift both scores"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you train a community information desk?"
@@ -18121,8 +18631,8 @@
           "source": "https://arxiv.org/pdf/2204.05862v1#page=15"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "constitutional-ai",
@@ -18134,6 +18644,12 @@
       "title": "Constitutional AI: Harmlessness from AI Feedback",
       "authors": "Yuntao Bai et al.",
       "source": "https://arxiv.org/abs/2212.08073v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which words does the writer actually practice?",
+        "anchor": "closer-look",
+        "label": "Pair the prompt with a revision"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a privacy checklist improve a desk reply?"
@@ -18298,8 +18814,8 @@
           "source": "https://arxiv.org/pdf/2212.08073v1#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "grpo",
@@ -18311,6 +18827,12 @@
       "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
       "authors": "Zhihong Shao et al.",
       "source": "https://arxiv.org/abs/2402.03300v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Does giving every reward more points change the update signal?",
+        "anchor": "closer-look",
+        "label": "Change the reward scale"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a coach grade drills relative to each other?"
@@ -18463,8 +18985,8 @@
           "source": "https://arxiv.org/pdf/2402.03300v3#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "spin",
@@ -18476,6 +18998,12 @@
       "title": "Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models",
       "authors": "Zixiang Chen et al.",
       "source": "https://arxiv.org/abs/2401.01335v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can the old model write the exact saved reply?",
+        "anchor": "closer-look",
+        "label": "Match the saved wording"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How can a tutor reuse one model answer?"
@@ -18622,8 +19150,8 @@
           "source": "https://arxiv.org/pdf/2401.01335v3#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "dapo",
@@ -18635,6 +19163,12 @@
       "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
       "authors": "ByteDance Seed, Tsinghua AIR, The University of Hong Kong and SIA-Lab",
       "source": "https://arxiv.org/abs/2503.14476v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can you get a useful group by trying the same question more times?",
+        "anchor": "closer-look",
+        "label": "Sample more shelf replies"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which practice drills give a useful comparison?"
@@ -18793,8 +19327,8 @@
           "source": "https://arxiv.org/pdf/2503.14476v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "verify-step-by-step",
@@ -18806,6 +19340,12 @@
       "title": "Let’s Verify Step by Step",
       "authors": "Hunter Lightman et al.",
       "source": "https://arxiv.org/abs/2305.20050v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Why stop human review at the first error?",
+        "anchor": "closer-look",
+        "label": "Find the first error"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would you audit a receipt by looking only at the total?"
@@ -18976,8 +19516,8 @@
           "source": "https://arxiv.org/pdf/2305.20050v1#page=21"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "zero-shot-cot",
@@ -18989,6 +19529,12 @@
       "title": "Large Language Models are Zero-Shot Reasoners",
       "authors": "Takeshi Kojima et al.",
       "source": "https://arxiv.org/abs/2205.11916v4",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What happens if the scratch work cuts off?",
+        "anchor": "closer-look",
+        "label": "First-pass progress"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a librarian ask for scratch work without giving an example?"
@@ -19135,8 +19681,8 @@
           "source": "https://arxiv.org/pdf/2205.11916v4#page=42"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "tree-of-thoughts",
@@ -19148,6 +19694,12 @@
       "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
       "authors": "Shunyu Yao et al.",
       "source": "https://arxiv.org/abs/2305.10601v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can two cards have the same value and still be different resources?",
+        "anchor": "closer-look",
+        "label": "Available operands"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you plan a rainy picnic?"
@@ -19341,8 +19893,8 @@
           "source": "https://arxiv.org/pdf/2305.10601v2#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "self-consistency",
@@ -19354,6 +19906,12 @@
       "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
       "authors": "Xuezhi Wang et al.",
       "source": "https://arxiv.org/abs/2203.11171v4",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Does a new vote get to read the previous vote?",
+        "anchor": "closer-look",
+        "label": "What each attempt sees"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can two grocery counts confirm the total?"
@@ -19518,8 +20076,8 @@
           "source": "https://arxiv.org/pdf/2203.11171v4#page=6"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "prompt-report",
@@ -19531,6 +20089,12 @@
       "title": "The Prompt Report: A Systematic Survey of Prompt Engineering Techniques",
       "authors": "Sander Schulhoff et al.",
       "source": "https://arxiv.org/abs/2406.06608v6",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Where does the ticket end and the instruction begin?",
+        "anchor": "closer-look",
+        "label": "Ticket prompt assembly"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do two clerks use the same script?"
@@ -19728,8 +20292,8 @@
           "source": "https://arxiv.org/pdf/2406.06608v6#page=34"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "test-time-compute",
@@ -19741,6 +20305,12 @@
       "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
       "authors": "Charlie Snell et al.",
       "source": "https://arxiv.org/abs/2408.03314v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Does one revision cost the same as one restart?",
+        "anchor": "closer-look",
+        "label": "Call budget breakdown"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would you ask for a rewrite or a new sketch?"
@@ -19899,8 +20469,8 @@
           "source": "https://arxiv.org/pdf/2408.03314v1#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "star",
@@ -19912,6 +20482,12 @@
       "title": "STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning",
       "authors": "Eric Zelikman et al.",
       "source": "https://arxiv.org/abs/2203.14465v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "When does the hint stop being available?",
+        "anchor": "closer-look",
+        "label": "Where hints appear"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can an answer key help build a study sheet?"
@@ -20064,8 +20640,8 @@
           "source": "https://arxiv.org/pdf/2203.14465v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "qlora",
@@ -20077,6 +20653,12 @@
       "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
       "authors": "Tim Dettmers et al.",
       "source": "https://arxiv.org/abs/2305.14314v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can training repair an output without editing its stored code?",
+        "anchor": "closer-look",
+        "label": "Follow a frozen contribution"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you carry a heavy manual to every repair?"
@@ -20223,8 +20805,8 @@
           "source": "https://arxiv.org/pdf/2305.14314v1#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "dora",
@@ -20236,6 +20818,12 @@
       "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
       "authors": "Shih-Yang Liu et al.",
       "source": "https://arxiv.org/abs/2402.09353v6",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Can a scale-only change affect more than one independent direction?",
+        "anchor": "closer-look",
+        "label": "Scale two columns"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you change a flashlight’s reach without turning it?"
@@ -20388,8 +20976,8 @@
           "source": "https://arxiv.org/pdf/2402.09353v6#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "prefix-tuning",
@@ -20401,6 +20989,12 @@
       "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
       "authors": "Xiang Lisa Li and Percy Liang",
       "source": "https://arxiv.org/abs/2101.00190v1",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which positions are teaching targets?",
+        "anchor": "closer-look",
+        "label": "Find the graded token"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can an editor switch house styles without relearning grammar?"
@@ -20565,8 +21159,8 @@
           "source": "https://arxiv.org/pdf/2101.00190v1#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "peft-guide",
@@ -20578,6 +21172,12 @@
       "title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
       "authors": "Vladislav Lialin et al.",
       "source": "https://arxiv.org/abs/2303.15647v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How do you store which weights changed?",
+        "anchor": "closer-look",
+        "label": "Delta storage choices"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you tailor a shared form for different desks?"
@@ -20724,8 +21324,8 @@
           "source": "https://arxiv.org/pdf/2303.15647v2#page=31"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "llamafactory",
@@ -20737,6 +21337,12 @@
       "title": "LLaMAFACTORY: Unified Efficient Fine-Tuning of 100+ Language Models",
       "authors": "Yaowei Zheng et al.",
       "source": "https://arxiv.org/abs/2403.13372v4",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can the same tickets require different work in a batch?",
+        "anchor": "closer-look",
+        "label": "Count padded positions"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Why do two kitchens weigh ingredients first?"
@@ -20883,8 +21489,8 @@
           "source": "https://arxiv.org/pdf/2403.13372v4#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "mteb",
@@ -20896,6 +21502,12 @@
       "title": "MTEB: Massive Text Embedding Benchmark",
       "authors": "Niklas Muennighoff et al.",
       "source": "https://arxiv.org/abs/2210.07316v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "How can different numbers earn perfect rank agreement?",
+        "anchor": "closer-look",
+        "label": "Similarity ranks from low to high"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Should one ruler measure every job in the archive?"
@@ -21054,8 +21666,8 @@
           "source": "https://arxiv.org/pdf/2210.07316v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "colbert",
@@ -21067,6 +21679,12 @@
       "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
       "authors": "Omar Khatab and Matei Zaharia",
       "source": "https://arxiv.org/abs/2004.12832v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Can one passage word win two rows?",
+        "anchor": "closer-look",
+        "label": "Which word wins each query row?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a repair-shop assistant track three clues?"
@@ -21219,8 +21837,8 @@
           "source": "https://arxiv.org/pdf/2004.12832v2#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "graphrag",
@@ -21232,6 +21850,12 @@
       "title": "From Local to Global: A GraphRAG Approach to Query-Focused Summarization",
       "authors": "Darren Edge et al.",
       "source": "https://arxiv.org/abs/2404.16130v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What if two towns both have a River Bridge?",
+        "anchor": "closer-look",
+        "label": "Check each link against its town"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you brief a new neighborhood volunteer?"
@@ -21384,8 +22008,8 @@
           "source": "https://arxiv.org/pdf/2404.16130v2#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "ragas",
@@ -21397,6 +22021,12 @@
       "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
       "authors": "Shahul Es et al.",
       "source": "https://arxiv.org/abs/2309.15217v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can a note support an answer it never says word for word?",
+        "anchor": "closer-look",
+        "label": "Follow the opening-time evidence"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you check a bulletin-board answer?"
@@ -21537,8 +22167,8 @@
           "source": "https://arxiv.org/pdf/2309.15217v2#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "self-rag",
@@ -21550,6 +22180,12 @@
       "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
       "authors": "Akari Asai et al.",
       "source": "https://arxiv.org/abs/2310.11511v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What is the retrieval threshold comparing?",
+        "anchor": "closer-look",
+        "label": "Probability available to each marker"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would a ferry clerk look up every sentence?"
@@ -21720,8 +22356,8 @@
           "source": "https://arxiv.org/pdf/2310.11511v1#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "extrinsic-hallucinations",
@@ -21733,6 +22369,12 @@
       "title": "Extrinsic Hallucinations in LLMs",
       "authors": "Lilian Weng",
       "source": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What exactly happened in 1910?",
+        "anchor": "closer-look",
+        "label": "Match the event in the record"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you verify a plaque draft?"
@@ -21873,8 +22515,8 @@
           "source": "https://lilianweng.github.io/posts/2024-07-07-hallucination/"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "toolformer",
@@ -21886,6 +22528,12 @@
       "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
       "authors": "Timo Schick et al.",
       "source": "https://arxiv.org/abs/2302.04761v1",
+      "clarification": {
+        "at": "step-3",
+        "heading": "How does a more likely word turn into a smaller loss?",
+        "anchor": "closer-look",
+        "label": "Loss on the original number token"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would you interrupt a stock count to use a calculator?"
@@ -22032,8 +22680,8 @@
           "source": "https://arxiv.org/pdf/2302.04761v1#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "voyager",
@@ -22045,6 +22693,12 @@
       "title": "VOYAGER: An Open-Ended Embodied Agent with Large Language Models",
       "authors": "Guanzhi Wang et al.",
       "source": "https://arxiv.org/abs/2305.16291v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Do five planks add up to a pickaxe?",
+        "anchor": "closer-look",
+        "label": "Resources through two recipes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What can you carry into a new kitchen?"
@@ -22239,8 +22893,8 @@
           "source": "https://arxiv.org/pdf/2305.16291v2#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "memgpt",
@@ -22252,6 +22906,12 @@
       "title": "MemGPT: Towards LLMs as Operating Systems",
       "authors": "Charles Packer et al.",
       "source": "https://arxiv.org/abs/2310.08560v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Should “mint today” replace “usually jasmine”?",
+        "anchor": "closer-look",
+        "label": "Which tea is the standing choice?"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How does a small desk handle a large project?"
@@ -22443,8 +23103,8 @@
           "source": "https://arxiv.org/pdf/2310.08560v2#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "swe-bench",
@@ -22456,6 +23116,12 @@
       "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
       "authors": "Carlos E. Jimenez et al.",
       "source": "https://arxiv.org/abs/2310.06770v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What does it mean for a patch to apply?",
+        "anchor": "closer-look",
+        "label": "From a proposed edit to a runnable checkout"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you verify a repaired appliance?"
@@ -22608,8 +23274,8 @@
           "source": "https://arxiv.org/pdf/2310.06770v3#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "swe-agent",
@@ -22621,6 +23287,12 @@
       "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
       "authors": "John Yang et al.",
       "source": "https://arxiv.org/abs/2405.15793v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Why can deleting the legend look like a fix?",
+        "anchor": "closer-look",
+        "label": "Legend visible under each setting"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Would clearer directions help you fix a cabinet?"
@@ -22818,8 +23490,8 @@
           "source": "https://arxiv.org/pdf/2405.15793v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "effective-agents",
@@ -22831,6 +23503,12 @@
       "title": "Building Effective Agents",
       "authors": "Erik Schluntz and Barry Zhang",
       "source": "https://www.anthropic.com/research/building-effective-agents",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What if one message needs two routes?",
+        "anchor": "closer-look",
+        "label": "Coverage of a two-part request"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Who should handle a missing grocery item?"
@@ -22971,8 +23649,8 @@
           "source": "https://www.anthropic.com/research/building-effective-agents"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "generative-agents",
@@ -22984,6 +23662,12 @@
       "title": "Generative Agents: Interactive Simulacra of Human Behavior",
       "authors": "Joon Sung Park et al.",
       "source": "https://arxiv.org/abs/2304.03442v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can a memory be old and recently used?",
+        "anchor": "closer-look",
+        "label": "Hours since each memory was used"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you remember a plan made last week?"
@@ -23160,8 +23844,8 @@
           "source": "https://arxiv.org/pdf/2304.03442v2#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "starcoder",
@@ -23173,6 +23857,12 @@
       "title": "StarCoder: may the source be with you!",
       "authors": "Raymond Li et al.",
       "source": "https://arxiv.org/abs/2305.06161v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can a wrong variable name still produce a number?",
+        "anchor": "closer-look",
+        "label": "Read the name on the return line"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can you fill a recipe's missing instruction?"
@@ -23319,8 +24009,8 @@
           "source": "https://arxiv.org/pdf/2305.06161v2#page=32"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "deepseek-coder",
@@ -23332,6 +24022,12 @@
       "title": "DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence",
       "authors": "Daya Guo et al.",
       "source": "https://arxiv.org/abs/2401.14196v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How can a valid tax call be off by a factor of 100?",
+        "anchor": "closer-look",
+        "label": "Check the units at the file boundary"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Where would you find a shop's tax rules?"
@@ -23484,8 +24180,8 @@
           "source": "https://arxiv.org/pdf/2401.14196v2#page=13"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "alphacode",
@@ -23497,6 +24193,12 @@
       "title": "Competition-Level Code Generation with AlphaCode",
       "authors": "Yujia Li et al.",
       "source": "https://arxiv.org/abs/2203.07814v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What does a long list cost before the first repeat?",
+        "anchor": "closer-look",
+        "label": "Work before a repeated word appears"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which recipes should enter the bake-off?"
@@ -23649,8 +24351,8 @@
           "source": "https://arxiv.org/pdf/2203.07814v1#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "qwen25-coder",
@@ -23662,6 +24364,12 @@
       "title": "Qwen2.5-Coder Technical Report",
       "authors": "Binyuan Hui et al.",
       "source": "https://arxiv.org/abs/2409.12186v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How can a complete file teach the next token?",
+        "anchor": "closer-look",
+        "label": "Move the next-token target"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you finish an instruction in a binder?"
@@ -23825,8 +24533,8 @@
           "source": "https://arxiv.org/pdf/2409.12186v3#page=11"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "alphacodium",
@@ -23838,6 +24546,12 @@
       "title": "Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering",
       "authors": "Tal Ridnik et al.",
       "source": "https://arxiv.org/abs/2401.08500v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Should we change case before or after counting?",
+        "anchor": "closer-look",
+        "label": "Entries left after each operation"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you adjust a new cake recipe?"
@@ -23996,8 +24710,8 @@
           "source": "https://arxiv.org/pdf/2401.08500v1#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "llava",
@@ -24009,6 +24723,12 @@
       "title": "Visual Instruction Tuning",
       "authors": "Haotian Liu et al.",
       "source": "https://arxiv.org/abs/2304.08485v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What can the teacher infer from rectangles alone?",
+        "anchor": "closer-look",
+        "label": "Horizontal clues from object boxes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How could a cycling instructor quiz a learner?"
@@ -24161,8 +24881,8 @@
           "source": "https://arxiv.org/pdf/2304.08485v2#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gemini",
@@ -24174,6 +24894,12 @@
       "title": "Gemini: A Family of Highly Capable Multimodal Models",
       "authors": "Gemini Team, Google",
       "source": "https://arxiv.org/abs/2312.11805v5",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which part of the prompt makes a force negative?",
+        "anchor": "closer-look",
+        "label": "Signs under the chosen convention"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you answer a workshop group chat?"
@@ -24332,8 +25058,8 @@
           "source": "https://arxiv.org/pdf/2312.11805v5#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "colpali",
@@ -24345,6 +25071,12 @@
       "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
       "authors": "Manuel Faysse et al.",
       "source": "https://arxiv.org/abs/2407.01449v6",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can one extra query word reorder the pages?",
+        "anchor": "closer-look",
+        "label": "Best scores before ranking"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you find a receipt in a crowded folder?"
@@ -24497,8 +25229,8 @@
           "source": "https://arxiv.org/pdf/2407.01449v6#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "pixtral",
@@ -24510,6 +25242,12 @@
       "title": "Pixtral 12B",
       "authors": "Mistral AI Science team",
       "source": "https://arxiv.org/abs/2410.07073v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How do shape and pixel detail affect the patch count?",
+        "anchor": "closer-look",
+        "label": "Image size and patch positions"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you compare two restaurant signs?"
@@ -24692,8 +25430,8 @@
           "source": "https://arxiv.org/pdf/2410.07073v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "molmo",
@@ -24705,6 +25443,12 @@
       "title": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
       "authors": "Matt Deitke et al.",
       "source": "https://arxiv.org/abs/2409.17146v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Can two crops point to the same carton?",
+        "anchor": "closer-look",
+        "label": "From crop positions to picture positions"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How could you check a friend's grocery count?"
@@ -24868,8 +25612,8 @@
           "source": "https://arxiv.org/pdf/2409.17146v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "alibi",
@@ -24881,6 +25625,12 @@
       "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
       "authors": "Ofir Press et al.",
       "source": "https://arxiv.org/abs/2108.12409v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How can the best match receive less than half the attention?",
+        "anchor": "closer-look",
+        "label": "Add nearby contenders"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How do you find a useful message in a group chat?"
@@ -25051,8 +25801,8 @@
           "source": "https://arxiv.org/pdf/2108.12409v2#page=16"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "yarn",
@@ -25064,6 +25814,12 @@
       "title": "YaRN: Efficient Context Window Extension of Large Language Models",
       "authors": "Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole",
       "source": "https://arxiv.org/abs/2309.00071v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What was on each clock before it turned?",
+        "anchor": "closer-look",
+        "label": "Try different key angles"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you fit a longer trip on one map?"
@@ -25222,8 +25978,8 @@
           "source": "https://arxiv.org/pdf/2309.00071v3#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "longbench-v2",
@@ -25235,6 +25991,12 @@
       "title": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks",
       "authors": "Yushi Bai et al.",
       "source": "https://arxiv.org/abs/2412.15204v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What does a partially informed guess earn?",
+        "anchor": "closer-look",
+        "label": "Guessing after elimination"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can the birthday cake be served to everyone?"
@@ -25387,8 +26149,8 @@
           "source": "https://arxiv.org/pdf/2412.15204v2#page=26"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "self-route",
@@ -25400,6 +26162,12 @@
       "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
       "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei and Michael Bendersky",
       "source": "https://arxiv.org/abs/2407.16833v2",
+      "clarification": {
+        "at": "step-3",
+        "heading": "What happens if the first reader stops too soon?",
+        "anchor": "closer-look",
+        "label": "Audit six route choices"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Is a receipt enough to settle the refund?"
@@ -25584,8 +26352,8 @@
           "source": "https://arxiv.org/pdf/2407.16833v2#page=7"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "michelangelo",
@@ -25597,6 +26365,12 @@
       "title": "Michelangelo: Long Context Evaluations Beyond Haystacks via Latent Structure Queries",
       "authors": "Kiran Vodrahalli et al.",
       "source": "https://arxiv.org/abs/2409.12640v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What if a reply quotes another kind of request?",
+        "anchor": "closer-look",
+        "label": "Count requests in order"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which receipt did you mean?"
@@ -25749,8 +26523,8 @@
           "source": "https://arxiv.org/pdf/2409.12640v2#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "reinforced-reasoning-survey",
@@ -25762,6 +26536,12 @@
       "title": "Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models",
       "authors": "Fengli Xu et al.",
       "source": "https://arxiv.org/abs/2501.09686v3",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Who uses the reward, and when?",
+        "anchor": "closer-look",
+        "label": "Where feedback goes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How should you plan a reunion?"
@@ -25938,8 +26718,8 @@
           "source": "https://arxiv.org/pdf/2501.09686v3#page=22"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "reasoning-blueprint",
@@ -25951,6 +26731,12 @@
       "title": "Reasoning Language Models: A Blueprint",
       "authors": "Maciej Besta et al.",
       "source": "https://arxiv.org/abs/2501.11223v5",
+      "clarification": {
+        "at": "step-1",
+        "heading": "When a branch changes, what does its neighbor retain?",
+        "anchor": "closer-look",
+        "label": "Seats in each branch"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you arrange a busy dining room?"
@@ -26097,8 +26883,8 @@
           "source": "https://arxiv.org/pdf/2501.11223v5#page=43"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "s1",
@@ -26110,6 +26896,12 @@
       "title": "s1: Simple test-time scaling",
       "authors": "Niklas Muennighoff et al.",
       "source": "https://arxiv.org/abs/2501.19393v3",
+      "clarification": {
+        "at": "step-3",
+        "heading": "Does a ten-token cap buy a ten-token reply?",
+        "anchor": "closer-look",
+        "label": "Tokens in each part of the exchange"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Do you submit a crossword now?"
@@ -26274,8 +27066,8 @@
           "source": "https://arxiv.org/pdf/2501.19393v3#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "kimi-k15",
@@ -26287,6 +27079,12 @@
       "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
       "authors": "Kimi Team",
       "source": "https://arxiv.org/abs/2501.12599v4",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why does a shared wall cost two corrections?",
+        "anchor": "closer-look",
+        "label": "Meters counted on each walk"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Do you redo an entire jigsaw puzzle?"
@@ -26450,8 +27248,8 @@
           "source": "https://arxiv.org/pdf/2501.12599v4#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "limo",
@@ -26463,6 +27261,12 @@
       "title": "LIMO: Less is More for Reasoning",
       "authors": "Yixin Ye et al.",
       "source": "https://arxiv.org/abs/2502.03387v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Which line makes the familiar formula useful?",
+        "anchor": "closer-look",
+        "label": "From the sketch to the squared lengths"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What belongs in a chess practice book?"
@@ -26627,8 +27431,8 @@
           "source": "https://arxiv.org/pdf/2502.03387v3#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "long-cot",
@@ -26640,6 +27444,12 @@
       "title": "Demystifying Long Chain-of-Thought Reasoning in LLMs",
       "authors": "Edward Yeo et al.",
       "source": "https://arxiv.org/abs/2502.03373v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can the right total hide two mistakes?",
+        "anchor": "closer-look",
+        "label": "Reconcile the aisle counts"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "When should you recount the boxes?"
@@ -26803,8 +27613,8 @@
           "source": "https://arxiv.org/pdf/2502.03373v1#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gptq",
@@ -26816,6 +27626,12 @@
       "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers",
       "authors": "Elias Frantar et al.",
       "source": "https://arxiv.org/abs/2210.17323v2",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What number is actually stored?",
+        "anchor": "closer-look",
+        "label": "Quantization code path"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can an estimate preserve the dinner bill?"
@@ -26968,8 +27784,8 @@
           "source": "https://arxiv.org/pdf/2210.17323v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "awq",
@@ -26981,6 +27797,12 @@
       "title": "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration",
       "authors": "Ji Lin et al.",
       "source": "https://arxiv.org/abs/2306.00978v6",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why look at magnitude when activations change sign?",
+        "anchor": "closer-look",
+        "label": "Activation summary"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Which mark matters most on a recipe scale?"
@@ -27162,8 +27984,8 @@
           "source": "https://arxiv.org/pdf/2306.00978v6#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "vllm",
@@ -27175,6 +27997,12 @@
       "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
       "authors": "Woosuk Kwon et al.",
       "source": "https://arxiv.org/abs/2309.06180v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "How much history does one cached token add?",
+        "anchor": "closer-look",
+        "label": "Cached bytes by layer"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you store growing notebooks?"
@@ -27362,8 +28190,8 @@
           "source": "https://arxiv.org/pdf/2309.06180v1#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "speculative-decoding",
@@ -27375,6 +28203,12 @@
       "title": "Fast Inference from Transformers via Speculative Decoding",
       "authors": "Yaniv Leviathan, Matan Kalman, and Yossi Matias",
       "source": "https://arxiv.org/abs/2211.17192v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "Which prefix supplies each check?",
+        "anchor": "closer-look",
+        "label": "Prefix for each check"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What can a junior editor prepare?"
@@ -27527,8 +28361,8 @@
           "source": "https://arxiv.org/pdf/2211.17192v2#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "medusa",
@@ -27540,6 +28374,12 @@
       "title": "MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
       "authors": "Tianle Cai et al.",
       "source": "https://arxiv.org/abs/2401.10774v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Why can the extra head favor a word a branch rejects?",
+        "anchor": "closer-look",
+        "label": "Second word context"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How can a crossword solver prepare alternatives?"
@@ -27698,8 +28538,8 @@
           "source": "https://arxiv.org/pdf/2401.10774v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "fineweb",
@@ -27711,6 +28551,12 @@
       "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
       "authors": "Guilherme Penedo et al.",
       "source": "https://arxiv.org/abs/2406.17557v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "How many matching windows can one word disrupt?",
+        "anchor": "closer-look",
+        "label": "Compare three-word windows"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "How would you archive a repair forum?"
@@ -27886,8 +28732,8 @@
           "source": "https://arxiv.org/pdf/2406.17557v2#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "mmlu",
@@ -27899,6 +28745,12 @@
       "title": "Measuring Massive Multitask Language Understanding",
       "authors": "Dan Hendrycks et al.",
       "source": "https://arxiv.org/abs/2009.03300v3",
+      "clarification": {
+        "at": "step-1",
+        "heading": "Can the answer move while the knowledge stays the same?",
+        "anchor": "closer-look",
+        "label": "Choice order test"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "What should a school report from its exams?"
@@ -28080,8 +28932,8 @@
           "source": "https://arxiv.org/pdf/2009.03300v3#page=5"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gpqa",
@@ -28093,6 +28945,12 @@
       "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
       "authors": "David Rein et al.",
       "source": "https://arxiv.org/abs/2311.12022v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What makes a distractor worth including?",
+        "anchor": "closer-look",
+        "label": "Clues behind a choice"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Can a quiz judge a mechanic’s expertise?"
@@ -28239,8 +29097,8 @@
           "source": "https://arxiv.org/pdf/2311.12022v1#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "ifeval",
@@ -28252,6 +29110,12 @@
       "title": "Instruction-Following Evaluation for Large Language Models",
       "authors": "Jeffrey Zhou et al.",
       "source": "https://arxiv.org/abs/2311.07911v1",
+      "clarification": {
+        "at": "step-1",
+        "heading": "What exactly will the checker count?",
+        "anchor": "closer-look",
+        "label": "List checker outcomes"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Is a recipe card ready to print?"
@@ -28398,8 +29262,8 @@
           "source": "https://arxiv.org/pdf/2311.07911v1#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "arc",
@@ -28411,6 +29275,12 @@
       "title": "On the Measure of Intelligence",
       "authors": "François Chollet",
       "source": "https://arxiv.org/abs/1911.01547v2",
+      "clarification": {
+        "at": "step-2",
+        "heading": "What if a reflected cell is already filled?",
+        "anchor": "closer-look",
+        "label": "Make or keep a mark"
+      },
       "everyday": {
         "anchor": "everyday",
         "question": "Could you infer the pattern on a new quilt?"
@@ -28574,8 +29444,8 @@
           "source": "https://arxiv.org/pdf/1911.01547v2#page=45"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     }
   ]
 }
