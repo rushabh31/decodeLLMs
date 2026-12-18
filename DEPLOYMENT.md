@@ -4,20 +4,19 @@ The production origin is [decodellms.com](https://decodellms.com). Publish only 
 
 ## Release process
 
-1. Run `npm test` with Node.js 22 or later, Python Playwright and Chromium. Check the inventory and inspect the desktop and phone views. Push the reviewed commit to this repository.
-2. Publish the clean build directly to the existing Cloudflare Pages project. After signing into the correct Cloudflare account with Pages deployment access, use the following command from the root of this repository with Wrangler 4 installed.
+1. Run `npm test` from a clean checkout with Node.js 22 or later, Python Playwright and Chromium. Check the inventory and inspect desktop and phone views in light and dark themes.
+2. Push the reviewed commit to `main` in [rushabh31/decodeLLMs](https://github.com/rushabh31/decodeLLMs). Wait for the Cloudflare Pages check on that exact commit. The Pages project builds the site and publishes `dist/`.
+3. Check the production URL after the build finishes. Verify HTTPS, the asset version from `coverage.json`, a filtered URL, all guide routes, the brand pages, static assets and retired URLs. Allow for edge propagation. If necessary, roll back to a known good deployment in Cloudflare Pages.
+
+### Fallback release
+
+The initial releases required a manual upload. Automatic deployment to the production domain was confirmed for [ce8d5c1](https://github.com/rushabh31/decodeLLMs/commit/ce8d5c12b9aac054f7cf7b4c71144de4409cd478). Use the direct method only if needed. From the repository root of a tested clean build, with Wrangler 4 signed into the correct account, run the following command.
 
 ```sh
 wrangler pages deploy dist --project-name decodellms --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
 
-3. Verify HTTPS on the apex domain, a filtered link, the sitemap, all guide routes, static asset responses and retired URLs. If necessary, roll back to a known good library deployment in Cloudflare Pages.
-
-### Git integration
-
-The initial library release was deployed directly. The existing Pages project has the repository name `decodeLLMs` but the repository ID for [rushabh31/learnLLMs](https://github.com/rushabh31/learnLLMs). Its automated build failed while fetching the commit, before any build steps ran. A push alone does not confirm deployment. Verify the repository identity and a successful build in Cloudflare before relying on automatic releases.
-
-The hosting repository retains the former course for local development. Its Cloudflare build entry point pins library release `4224af3`. The current library also builds independently with `npm run build` and output directory `dist`.
+Repeat the production checks after any manual rollout. The old course remains in the previous hosting repository for historical reference.
 
 ## Capacity planning
 

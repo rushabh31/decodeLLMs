@@ -81,7 +81,8 @@ export default {
         readout: v => `Error weight ${Math.min(1, (v / 100) ** 0.75).toFixed(2)}`,
         draw: (v, g) => {
           const {text, line, path, circle} = g;
-          const point = n => [86 + 3.2 * n, 177 - 125 * Math.min(1, (n / 100) ** 0.75)];
+          // Bound SVG precision so different JavaScript runtimes emit identical coordinates.
+          const point = n => [86 + 3.2 * n, +(177 - 125 * Math.min(1, (n / 100) ** 0.75)).toFixed(6)];
           const [x, y] = point(v);
           const d = Array.from({length: 31}, (_, i) => `${i === 0 ? 'M' : 'L'}${point(i * 5).join(' ')}`).join(' ');
           let svg = text(21, 29, 'Error weight', 23, '#202238', 650, 'start');
