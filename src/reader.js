@@ -1,6 +1,13 @@
 (()=>{
   const mark=document.getElementById('mark'),motion=document.getElementById('motion')
   const id=document.body.dataset.paper
+  // Let the browser anchor an incoming link immediately as fonts settle.
+  // Restore the reader's scroll preference before any in-page link runs.
+  if(location.hash){
+    const root=document.documentElement
+    root.style.scrollBehavior='auto'
+    document.addEventListener('click',()=>root.style.removeProperty('scroll-behavior'),{capture:true,once:true})
+  }
   const read=(k,def)=>{try{return JSON.parse(localStorage.getItem('decodeLLMs.'+k))??def}catch{return def}}
   const write=(k,v)=>{try{localStorage.setItem('decodeLLMs.'+k,JSON.stringify(v));return true}catch{return false}}
   const saved=()=>{const v=read('saved',[]);return Array.isArray(v)?v:[]}
@@ -32,15 +39,21 @@
     if(outline)outline.open=true
   }))
   // Give narrow screens a visible cue even when the OS hides scrollbars.
-  for(const region of document.querySelectorAll('.comparison')){
+  // Measure before inserting any hints. A late hidden hint would move the
+  // destination of an incoming fragment link by one line per table.
+  const tables=Array.from(document.querySelectorAll('.comparison'))
+  const fits=region=>region.scrollWidth<=region.clientWidth+1
+  const initialFit=tables.map(fits)
+  tables.forEach((region,index)=>{
     const hint=document.createElement('span')
     hint.className='scroll-hint'
     hint.textContent='Scroll across the table →'
+    hint.hidden=initialFit[index]
     region.before(hint)
-    const check=()=>{hint.hidden=region.scrollWidth<=region.clientWidth+1}
+    const check=()=>{hint.hidden=fits(region)}
     new ResizeObserver(check).observe(region)
     document.fonts.ready.then(check)
-  }
+  })
   // Keep the slider in place and the original SVG live when zooming on small screens.
   const narrow=matchMedia('(max-width:670px)')
   document.querySelectorAll('.lesson-figure').forEach((box,index)=>{

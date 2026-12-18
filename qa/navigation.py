@@ -34,14 +34,25 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=sys.argv[1] i
         t=browser.new_page(viewport={'width':width,'height':800},reduced_motion=motion)
         errors=[]
         t.on('pageerror',lambda e:errors.append(str(e)))
-        # A cold link must stay aligned when the sampler decodes above it.
-        t.goto(url+'papers/diffusion.html#everyday')
-        t.evaluate('document.fonts.ready')
-        t.wait_for_function("document.querySelector('#checkpoint').textContent.includes('steps')")
-        t.wait_for_function("""()=>{
-            const top=document.querySelector('#everyday').getBoundingClientRect().top
-            return top>=75 && top<=101
-        }""",timeout=5000)
+        # Check the final position after the sampler loads and table hints settle.
+        for slug in ('diffusion','cards','attention'):
+            t.goto(url+f'papers/{slug}.html#everyday')
+            t.evaluate('document.fonts.ready')
+            if slug=='diffusion':
+                t.wait_for_function("document.querySelector('#checkpoint').textContent.includes('steps')")
+            t.wait_for_function("""()=>{
+                const top=document.querySelector('#everyday').getBoundingClientRect().top
+                return top<=101
+            }""",timeout=5000)
+            top=t.locator('#everyday').evaluate("""async el=>{
+                for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)
+                return el.getBoundingClientRect().top
+            }""")
+            assert 75<=top<=101,(slug,width,top)
+            if slug=='cards':
+                start,end,positions,_=t.locator('a[href="#top"]').last.evaluate(jump)
+                assert start>1500 and end==0,(slug,width,start,end)
+                assert (positions==2 if motion=='reduce' else positions>2),(slug,width,positions)
         for route,selector in [('index','footer a[href="#top"]'),('papers/diffusion','.guide-end a[href="#top"]'),('papers/esl','.return-link')]:
             t.goto(url+route+'.html')
             t.evaluate('document.fonts.ready')
