@@ -45,6 +45,6 @@ Table 2 switches off individual RPN heads at test time with the same Selective S
 On VOC 2007, the shared VGG-16 variant reaches 69.9 mAP using 2007 trainval and 73.2 with additional VOC 2012 trainval. Figure 5 shows selected detections rather than a representative random sample. On COCO test-dev with COCO train only, Table 11 reports 42.1 mAP at IoU 0.5 and 21.5 averaged over thresholds 0.50–0.95 for Faster R-CNN. The authors’ Fast R-CNN baseline reaches 39.3 and 19.3. COCO’s stricter averaged metric rewards precise rectangles. Figure 6 shows labeled outputs from that harder dataset.
 
 The authors also transfer from COCO to PASCAL, reaching 78.8 on VOC 2007 and 75.9 on VOC 2012 with the indicated additional VOC training data. This demonstrates the benefit of the larger training source within their recipe. It does not isolate system architecture from the amount and quality of supervision.`,
-    table:[['COCO test-dev, train only','AP@0.50','AP@[0.50–0.95]'],['Fast R-CNN, Selective Search','39.3','19.3'],['Faster R-CNN, 300 RPN proposals','42.1','21.5']]
+    table:[['COCO test-dev, train only','AP at IoU 0.50','Mean AP over IoU 0.50–0.95'],['Fast R-CNN, Selective Search','39.3','19.3'],['Faster R-CNN, 300 RPN proposals','42.1','21.5']]
   }
 ];
