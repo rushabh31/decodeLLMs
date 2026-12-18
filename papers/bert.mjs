@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Read past the gap',
-      text:'“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it. It uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers. These layers make up the **Transformer encoder**, which returns an updated list of numbers for every token position.',
+      text:'“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it.\nIt uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers. These layers make up the **Transformer encoder**, which returns an updated list of numbers for every token position.',
       figure:{
         alt:'A hidden word receives clues from words on the left and a progressively revealed phrase on the right.',
         label:'Words visible after the gap',min:0,max:4,step:1,value:3,h:213,
@@ -36,7 +36,7 @@ export default {
     },
     {
       heading:'Make the gap a practice problem',
-      text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target. In our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first, using the first position, marked [CLS], to score the pair.',
+      text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target.\nIn our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first, using the first position, marked [CLS], to score the pair.',
       figure:{
         alt:'Of 100 token positions, 15 are selected. Twelve display a mask, one and a half are replaced at random on average, and one and a half stay unchanged on average.',
         h:249,
@@ -87,7 +87,7 @@ export default {
     },
     {
       heading:'Find the answer inside the passage',
-      text:'A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together. For “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.” The token vectors for “river” and “bank” can already take account of the question because the question and the passage were provided together.',
+      text:'A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together.\nFor “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.” The token vectors for “river” and “bank” can already take account of the question because the question and the passage were provided together.',
       figure:{
         alt:'A highlight in the passage marks a candidate answer span from the fixed starting word to a selectable end word.',
         label:'Words in the answer span',min:1,max:3,step:1,value:2,h:190,

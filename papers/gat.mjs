@@ -134,7 +134,7 @@ export default {
     {
       heading:'Compare learned and equal shares',
       text:'Would learned shares help on a real graph? The authors tested on protein interaction graphs, where each node represents a protein and each protein can have several labels. Two complete graphs were held out for testing. The authors also tested the same architecture with equal weight for every permitted neighbor. Table 3 shows what changed when the only difference in that comparison was the ability to learn the shares.',
-      after:'GAT scored 0.973 micro-F1 against 0.934 with equal shares. Micro-F1 pools decisions across labels, rewarding both a high share of predicted labels being right and a high share of correct labels being found. The gain depends on the task. In Table 2 the earlier GCN scored 81.5% accuracy on Cora versus 83.0% for GAT, and both scored 79.0% on Pubmed. The shares show how this layer mixed its inputs. They alone do not identify what caused a real delay or a biological outcome.',
+      after:'GAT scored 0.973 micro-F1 against 0.934 with equal shares. Micro-F1 pools decisions across labels, rewarding both a high share of predicted labels being right and a high share of correct labels being found. The gain depends on the task.\nIn Table 2 the earlier GCN scored 81.5% accuracy on Cora versus 83.0% for GAT, and both scored 79.0% on Pubmed. The shares show how this layer mixed its inputs. They alone do not identify what caused a real delay or a biological outcome.',
       figure:{
         alt:'Protein interaction benchmarks from Table 3 compare GraphSAGE variant, constant-attention GAT and learned-attention GAT.',
         h:214,

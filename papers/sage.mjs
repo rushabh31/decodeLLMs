@@ -111,7 +111,7 @@ export default {
     {
       heading:'Test the recipe on later posts',
       text:'Using the same learned operations on posts that were absent during training is **inductive learning**. The paper tested this by training on the first 20 days of September 2014 and evaluating on later Reddit posts from the same selection of 50 communities. Links came from shared commenters, and post features included clues from titles and comments.',
-      after:'Table 1 reports a micro-F1 of 0.950 for GraphSAGE-mean trained with labels, compared with 0.585 using the post features alone. Micro-F1 pools decisions across the communities before combining precision, the share of predictions that were right, and recall, the share of actual labels found. Figure 2B shows how larger samples improved results in the citation experiment while adding computation. A newly posted message may still have no comments or useful links. In that situation the method cannot bring in the same neighboring clues that were available in this evaluation.',
+      after:'Table 1 reports a micro-F1 of 0.950 for GraphSAGE-mean trained with labels, compared with 0.585 using the post features alone. Micro-F1 pools decisions across the communities before combining precision, the share of predictions that were right, and recall, the share of actual labels found.\nFigure 2B shows how larger samples improved results in the citation experiment while adding computation. A newly posted message may still have no comments or useful links. In that situation the method cannot bring in the same neighboring clues that were available in this evaluation.',
       figure:{
         alt:'Reddit results from Table 1 show 0.585 micro-F1 using raw features and 0.950 using supervised GraphSAGE-mean.',
         h:205,

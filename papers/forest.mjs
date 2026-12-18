@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Ask several trees about one apple',
-      text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote. A tree’s decision depends on which questions it was trained to ask and what examples reached its leaves. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.',
+      text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote.\nA tree’s decision depends on which questions it was trained to ask and what examples reached its leaves. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.',
       figure: {
         alt: 'Three decision trees route the same apple to keep, reject and keep. The keep majority wins.',
         h: 262,
@@ -107,7 +107,7 @@ export default {
     },
     {
       heading: 'A majority helps when errors differ',
-      text: 'If every tree mistakes speckles for bruising, a larger forest will repeat the mistake. Trees trained with different data and split options can make different errors. An ensemble improves most when individual trees are reasonably good and their errors do not line up. Breiman links test error to both the strength of the trees and **correlation**, a measure of how their votes tend to move together. His sonar experiment in Figure 1 shows strength leveling off while correlation keeps rising as more measurements are allowed at each split.',
+      text: 'If every tree mistakes speckles for bruising, a larger forest will repeat the mistake. Trees trained with different data and split options can make different errors. An ensemble improves most when individual trees are reasonably good and their errors do not line up.\nBreiman links test error to both the strength of the trees and **correlation**, a measure of how their votes tend to move together. His sonar experiment in Figure 1 shows strength leveling off while correlation keeps rising as more measurements are allowed at each split.',
       figure: {
         alt: 'As votes are added for a toy apple, the keep and reject totals change and the majority can switch.',
         label: 'Number of trees voting', min: 1, max: 7, step: 2, value: 3,
@@ -142,7 +142,7 @@ export default {
     },
     {
       heading: 'How did the forest do on real data?',
-      text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar. Breiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task. The forest compared two shortlist sizes and used its out-of-bag measurements to choose between them, leaving the held-out test sets for evaluation.',
+      text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar.\nBreiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task. The forest compared two shortlist sizes and used its out-of-bag measurements to choose between them, leaving the held-out test sets for evaluation.',
       figure: {
         alt: 'A dot plot compares lower-is-better test errors for forests and AdaBoost on vowels and sonar.',
         h: 252,

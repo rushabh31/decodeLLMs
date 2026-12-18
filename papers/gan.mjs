@@ -145,7 +145,7 @@ export default {
     },
     {
       heading:'What did the researchers actually draw?',
-      text:'Figure 2 shows random samples, including MNIST handwritten digits. A neighboring training example lets the reader look for copying. Figure 3 blends seeds and shows the digits change along the path. In Table 1, the adversarial model reached 225 ± 2 in estimated mean test log-likelihood on MNIST, and Deep GSN reached 214 ± 1.1. Higher values mean the estimate assigns greater likelihood to held-out digits. The authors built it by placing smooth Gaussian bumps over generated samples. The ± values are standard errors across test examples. The estimation method itself can be noisy, especially for complex images.',
+      text:'Figure 2 shows random samples, including MNIST handwritten digits. A neighboring training example lets the reader look for copying. Figure 3 blends seeds and shows the digits change along the path. In Table 1, the adversarial model reached 225 ± 2 in estimated mean test log-likelihood on MNIST, and Deep GSN reached 214 ± 1.1.\nHigher values mean the estimate assigns greater likelihood to held-out digits. The authors built it by placing smooth Gaussian bumps over generated samples. The ± values are standard errors across test examples. The estimation method itself can be noisy, especially for complex images.',
       figure:{
         alt:'Three points on a line between two seeds produce schematic handwritten digit variations.',
         h:192,

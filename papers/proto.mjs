@@ -34,7 +34,7 @@ export default {
     },
     {
       heading: 'Find the average position',
-      text: 'Shrink the map to one number for now. Three fan shells land at 0, 2 and 4, so the fan center is (0 + 2 + 4) ÷ 3 = 2. If you add a fan shell at 6, the center moves to 3. The average can fall where there is no actual shell. If the map has more coordinates, average each coordinate separately. If you have only one labeled shell of a class, its own position becomes the prototype.',
+      text: 'Shrink the map to one number for now. Three fan shells land at 0, 2 and 4, so the fan center is (0 + 2 + 4) ÷ 3 = 2. If you add a fan shell at 6, the center moves to 3.\nThe average can fall where there is no actual shell. If the map has more coordinates, average each coordinate separately. If you have only one labeled shell of a class, its own position becomes the prototype.',
       figure: {
         alt: 'Adding support examples at positions zero, two, four and six shifts their mean from zero to three.',
         label: 'Fan support examples', min: 1, max: 4, step: 1, value: 3, h: 249,
@@ -86,7 +86,7 @@ export default {
     },
     {
       heading: 'Turn distances into confidence scores',
-      text: 'Leave the query at 4. Its squared distances are 4 to the fan center at 2 and 1 to the spiral center at 5. Prototypical Networks put a minus sign in front of each distance so closer centers get larger scores. Then they use **softmax**. Exponentiate −4 and −1, and divide each result by their sum. This gives the fan class about 5% and the spiral class about 95%. Move the query halfway between the centers and the two scores tie.',
+      text: 'Leave the query at 4. Its squared distances are 4 to the fan center at 2 and 1 to the spiral center at 5. Prototypical Networks put a minus sign in front of each distance so closer centers get larger scores.\nThen they use **softmax**. Exponentiate −4 and −1, and divide each result by their sum. This gives the fan class about 5% and the spiral class about 95%. Move the query halfway between the centers and the two scores tie.',
       figure: {
         alt: 'Two bars display class probabilities from a softmax over negative squared distances as the query slides across the embedding map.',
         label: 'Query position for scoring', min: 2, max: 5, step: .25, value: 4, h: 217,

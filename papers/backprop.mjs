@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'The answer key gives one bit',
-      text: 'The lights read 101 on the left and 101 on the right. Compare the two outer lights, then work toward the middle. All three pairs match, so the correct label is 1. Change an outer light and the label becomes 0. The training data gives the network the six inputs and that one label. The network sees many cases like this. Its **hidden units**, the units between the lights and the answer, receive no separate labels. Their weights have to change in ways that make the final answer more accurate.',
+      text: 'The lights read 101 on the left and 101 on the right. Compare the two outer lights, then work toward the middle. All three pairs match, so the correct label is 1. Change an outer light and the label becomes 0. The training data gives the network the six inputs and that one label.\nThe network sees many cases like this. Its **hidden units**, the units between the lights and the answer, receive no separate labels. Their weights have to change in ways that make the final answer more accurate.',
       figure: {
         alt: 'Six lights are paired across a mirror line. A slider can break the outermost match.',
         label: 'Rightmost light', min: 0, max: 1, step: 1, value: 1,
@@ -37,7 +37,7 @@ export default {
     },
     {
       heading: 'Run the network forward',
-      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit. In this toy calculation, we set the other incoming weights to zero and leave them alone. We also fix the hidden-to-output weight at 2 and the output’s starting offset at −1. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap. Here that is ½ × 0.50², or 0.125. A good change to the adjustable weight should make this loss smaller.',
+      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit. In this toy calculation, we set the other incoming weights to zero and leave them alone.\nWe also fix the hidden-to-output weight at 2 and the output’s starting offset at −1. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap. Here that is ½ × 0.50², or 0.125. A good change to the adjustable weight should make this loss smaller.',
       figure: {
         alt: 'A single adjustable weight on the path from a lit input changes the hidden activation, the guess, and the resulting loss.',
         label: 'Weight into hidden unit', min: -4, max: 4, step: 0.5, value: 0,
@@ -74,7 +74,7 @@ export default {
     },
     {
       heading: 'Trace the loss back to a weight',
-      text: 'Should the hidden weight go up or down? **Backpropagation** starts at the loss and computes a gradient, a number that says how a tiny change to the weight would change the loss. The chain rule multiplies the effects along the path. Here a larger weight raises the hidden activation and the guess, which lowers the loss. At weight 0, the loss slope at the guess is −0.5. The guess changes at 0.25 per unit of its input, its incoming weight is 2, and the hidden unit also has local slope 0.25. Multiply them to get −0.0625. The negative sign means a small increase in this weight should help.',
+      text: 'Should the hidden weight go up or down? **Backpropagation** starts at the loss and computes a gradient, a number that says how a tiny change to the weight would change the loss. The chain rule multiplies the effects along the path. Here a larger weight raises the hidden activation and the guess, which lowers the loss.\nAt weight 0, the loss slope at the guess is −0.5. The guess changes at 0.25 per unit of its input, its incoming weight is 2, and the hidden unit also has local slope 0.25. Multiply them to get −0.0625. The negative sign means a small increase in this weight should help.',
       figure: {
         alt: 'The loss sensitivity travels backward through the output, the hidden unit and the adjustable weight.',
         h: 220,

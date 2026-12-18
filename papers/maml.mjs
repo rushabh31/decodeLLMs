@@ -34,7 +34,7 @@ export default {
     },
     {
       heading: 'Try a single correction',
-      text: 'Give the toy forecast known timing and one adjustable number, the height above the midpoint at high tide. Suppose the starting model predicts 2 and the harbor’s one practice reading is 4. A **gradient** says how a tiny change in the adjustable number changes the error. Here a higher forecast reduces that error. Our **inner step** closes one quarter of the gap. One quarter of 4 − 2 is 0.5, so the adapted model predicts a peak of 2.5. The original paper adjusts many network weights at once.',
+      text: 'Give the toy forecast known timing and one adjustable number, the height above the midpoint at high tide. Suppose the starting model predicts 2 and the harbor’s one practice reading is 4. A **gradient** says how a tiny change in the adjustable number changes the error.\nHere a higher forecast reduces that error. Our **inner step** closes one quarter of the gap. One quarter of 4 − 2 is 0.5, so the adapted model predicts a peak of 2.5. The original paper adjusts many network weights at once.',
       figure: {
         alt: 'A tide forecast moves one quarter of the way from its starting amplitude toward the reading of four units.',
         label: 'Starting tide amplitude', min: 0, max: 6, step: .5, value: 2, h: 250,

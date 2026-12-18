@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Cut the photograph into a row',
-      text:'Draw a grid over a bird photograph, then read each row from left to right. A patch might contain the beak, part of a wing or only sky. ViT flattens the pixels in each square into a list and uses a learned conversion to make a **patch embedding**, a new list of numbers for the Transformer to process. ViT applies the same conversion to every patch. The conversion gives the beak and wing numeric descriptions with the same length, even though their pixel contents differ. A 224 × 224 image yields 196 patch tokens when each patch is 16 × 16 pixels.',
+      text:'Draw a grid over a bird photograph, then read each row from left to right. A patch might contain the beak, part of a wing or only sky. ViT flattens the pixels in each square into a list and uses a learned conversion to make a **patch embedding**, a new list of numbers for the Transformer to process.\nViT applies the same conversion to every patch. The conversion gives the beak and wing numeric descriptions with the same length, even though their pixel contents differ. A 224 × 224 image yields 196 patch tokens when each patch is 16 × 16 pixels.',
       figure:{
         alt:'A bird illustration is divided into patches, with an adjustable grid and three example crops on the right.',
         label:'Patch size setting',min:1,max:3,step:1,value:2,h:286,
@@ -107,7 +107,7 @@ export default {
     },
     {
       heading:'Connect a wing to a distant clue',
-      text:'A wing alone might be hard to identify. Through **self-attention**, a patch can draw information from distant patches, such as a beak across the image. Each patch can use different weights for the other positions. Attention turns those weights into a mixture of information from the patches. The model computes new weights for each image from the current token vectors. If the next photo has the beak on the other side, the beak may influence the wing from a different grid position.',
+      text:'A wing alone might be hard to identify. Through **self-attention**, a patch can draw information from distant patches, such as a beak across the image. Each patch can use different weights for the other positions.\nAttention turns those weights into a mixture of information from the patches. The model computes new weights for each image from the current token vectors. If the next photo has the beak on the other side, the beak may influence the wing from a different grid position.',
       figure:{
         alt:'Select a patch in a small bird scene to see illustrative attention links from that patch to other patches.',
         label:'Patch to inspect',min:1,max:3,step:1,value:1,h:264,
@@ -169,7 +169,7 @@ export default {
     },
     {
       heading:'Scale changed the comparison',
-      text:'In **Table 2**, ViT-L/16 reached 87.76% top-1 ImageNet accuracy after pre-training on JFT-300M. BiT-L, a convolutional model pre-trained on the same dataset, reached 87.54%. ViT-L/16 pre-trained on the smaller public ImageNet-21k dataset reached 85.30%. Figure 3 shows that after pre-training on the standard, smaller ImageNet dataset, larger ViTs trailed smaller ViTs. In these experiments, model size paid off with enough training data. The paper also reports that the two JFT runs in this comparison used different amounts of pre-training compute. ViT-L/16 used about 680 TPUv3 core-days, and BiT-L used about 9,900. A core-day is one TPU core running for a day.',
+      text:'In **Table 2**, ViT-L/16 reached 87.76% top-1 ImageNet accuracy after pre-training on JFT-300M. BiT-L, a convolutional model pre-trained on the same dataset, reached 87.54%. ViT-L/16 pre-trained on the smaller public ImageNet-21k dataset reached 85.30%. Figure 3 shows that after pre-training on the standard, smaller ImageNet dataset, larger ViTs trailed smaller ViTs.\nIn these experiments, model size paid off with enough training data. The paper also reports that the two JFT runs in this comparison used different amounts of pre-training compute. ViT-L/16 used about 680 TPUv3 core-days, and BiT-L used about 9,900. A core-day is one TPU core running for a day.',
       figure:{
         alt:'A dot plot shows ImageNet top-one accuracy for ViT-L/16 with ImageNet-21k pre-training, BiT-L with JFT-300M and ViT-L/16 with JFT-300M.',
         h:254,

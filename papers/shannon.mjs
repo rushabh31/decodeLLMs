@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'A message takes a trip',
-      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report. Shannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably?',
+      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report.\nShannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably?',
       figure: {
         alt: 'A weather report becomes a stream of bits. Radio noise flips the middle bit on the way to town.',
         h: 230,
@@ -40,7 +40,7 @@ export default {
     },
     {
       heading: 'Give everyday reports shorter codes',
-      text: 'Suppose the toy station draws each report independently. It gets clear half the time, cloudy a quarter, and rain or snow an eighth each. A fixed code costs two bits per report because it needs four different patterns. If a report is common, a shorter code saves a bit many times over. Give clear the code 0, cloudy 10, rain 110 and snow 111. The receiver can spot the end of each code because no code begins with another whole code. A long stream now averages 1.75 bits per report. For these probabilities, that hits the source’s **entropy**, the average uncertainty per report.',
+      text: 'Suppose the toy station draws each report independently. It gets clear half the time, cloudy a quarter, and rain or snow an eighth each. A fixed code costs two bits per report because it needs four different patterns. If a report is common, a shorter code saves a bit many times over.\nGive clear the code 0, cloudy 10, rain 110 and snow 111. The receiver can spot the end of each code because no code begins with another whole code. A long stream now averages 1.75 bits per report. For these probabilities, that hits the source’s **entropy**, the average uncertainty per report.',
       figure: {
         alt: 'A fixed weather code shows probabilities as colored bars and the bit strings 0, 10, 110 and 111.',
         label: 'Chance of clear skies', min: 25, max: 75, step: 5, value: 50,
@@ -144,7 +144,7 @@ export default {
     {
       heading: 'Find the radio’s speed limit',
       text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second and flips each bit independently with probability 1%. The missing information is about 81 bits per second. Knowing that about ten bits flipped tells the receiver far less than knowing their positions. There are many ways to scatter ten flips through a second’s worth of bits, and the decoder needs information to tell those patterns apart. The channel’s capacity is about 919 bits per second.',
-      after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. To see why a long code helps, imagine putting legal messages far apart among all possible bit strings. A few flips then tend to land a received string close to the intended legal message. The theorem gives an achievable rate in the limit of long codes. A short weather packet can still arrive wrong, and sending every bit three times spends two thirds of the radio’s transmissions on copies.',
+      after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. To see why a long code helps, imagine putting legal messages far apart among all possible bit strings.\nA few flips then tend to land a received string close to the intended legal message. The theorem gives an achievable rate in the limit of long codes. A short weather packet can still arrive wrong, and sending every bit three times spends two thirds of the radio’s transmissions on copies.',
       figure: {
         alt: 'A capacity curve falls from 1000 bits per second with no flips to zero when bits flip half the time.',
         label: 'Chance a bit flips (%)', min: 0, max: 50, step: 1, value: 1,

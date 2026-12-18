@@ -39,7 +39,7 @@ export default {
     },
     {
       heading: 'Size the correction using the mistakes',
-      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add five minutes if it only tried to fit the past. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks. At a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.',
+      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add five minutes if it only tried to fit the past. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks.\nAt a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.',
       figure: {
         alt: 'Two past delivery misses average five minutes. The learned leaf correction shrinks as the penalty increases.',
         label: 'Penalty on large leaf scores (λ)', min: 0, max: 8, step: 1, value: 2,
@@ -99,7 +99,7 @@ export default {
     },
     {
       heading: 'Learn a route for missing measurements',
-      text: 'A delivery might have no bridge reading. When XGBoost considers a split, it tries sending all missing readings left and then right. In our example the missing delivery took four minutes longer than predicted. Grouping it with the other late deliveries yields a larger **gain**, the improvement in the training objective. It can scan only the entries that are present. Subtract their combined statistics from the total to get the statistics for the missing group. The same split stores its chosen direction for future missing readings.',
+      text: 'A delivery might have no bridge reading. When XGBoost considers a split, it tries sending all missing readings left and then right. In our example the missing delivery took four minutes longer than predicted. Grouping it with the other late deliveries yields a larger **gain**, the improvement in the training objective.\nIt can scan only the entries that are present. Subtract their combined statistics from the total to get the statistics for the missing group. The same split stores its chosen direction for future missing readings.',
       figure: {
         alt: 'Several known bridge readings take their normal branches. One missing reading follows the selectable default branch which changes the split gain.',
         label: 'Default branch for missing readings', min: 0, max: 1, step: 1, value: 0,
@@ -130,7 +130,7 @@ export default {
     },
     {
       heading: 'Make the split search fast enough',
-      text: 'XGBoost can sort feature values in advance and store them in blocks, so later trees can scan those values in order. An exact search tests each candidate gap between sorted values. An approximate search groups values into ranges and tests fewer dividing points. These choices matter because training repeats the search at many branches across many trees. In Table 3, both XGBoost and scikit-learn used exact greedy split search on a one-million-example Higgs event dataset. XGBoost took 0.6841 seconds per tree versus 28.51 on that machine, with nearly identical test AUC, a measure of how well the model ranks examples across decision thresholds.',
+      text: 'XGBoost can sort feature values in advance and store them in blocks, so later trees can scan those values in order. An exact search tests each candidate gap between sorted values. An approximate search groups values into ranges and tests fewer dividing points. These choices matter because training repeats the search at many branches across many trees.\nIn Table 3, both XGBoost and scikit-learn used exact greedy split search on a one-million-example Higgs event dataset. XGBoost took 0.6841 seconds per tree versus 28.51 on that machine, with nearly identical test AUC, a measure of how well the model ranks examples across decision thresholds.',
       figure: {
         alt: 'Two horizontal bars show 0.6841 seconds per XGBoost tree and 28.51 seconds per scikit-learn tree.',
         h: 236,

@@ -119,7 +119,7 @@ export default {
     },
     {
       heading: 'Turn a match into a share',
-      text: 'Repeat that comparison between the “make” query and every key. To keep the arithmetic readable we’ll show only “make,” “voting,” “more” and “difficult.” In the full sentence, “New” and “laws” would have scores too. These four scores are 0, 1, 0.5 and 2. To get shares, **softmax** raises the fixed number e (about 2.72) to each score, then divides each result by their sum. At score 2, “difficult” gets e², about 7.39, out of a total of 12.76. That is about 58%.',
+      text: 'Repeat that comparison between the “make” query and every key. To keep the arithmetic readable we’ll show only “make,” “voting,” “more” and “difficult.” In the full sentence, “New” and “laws” would have scores too.\nThese four scores are 0, 1, 0.5 and 2. To get shares, **softmax** raises the fixed number e (about 2.72) to each score, then divides each result by their sum. At score 2, “difficult” gets e², about 7.39, out of a total of 12.76. That is about 58%.',
       figure: {
         alt: 'Four example attention scores become percentages. The weight for difficult grows when its score increases.',
         label: 'Score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
@@ -325,7 +325,7 @@ export default {
     },
     {
       heading: 'Turn one hidden row into a next-token prediction',
-      text: 'The last decoder row is another list of numbers. A learned output calculation turns it into one score, or **logit**, per token in the vocabulary. Another softmax turns these scores into probabilities. If the scores for “das,” “den” and “der” were 2, 1 and 0, their shares would be about 67%, 24% and 9%. Picking the highest gives “das.” The paper’s translation system uses **beam search**, which keeps several promising prefixes in play instead of picking just one at each step.',
+      text: 'The last decoder row is another list of numbers. A learned output calculation turns it into one score, or **logit**, per token in the vocabulary. Another softmax turns these scores into probabilities.\nIf the scores for “das,” “den” and “der” were 2, 1 and 0, their shares would be about 67%, 24% and 9%. Picking the highest gives “das.” The paper’s translation system uses **beam search**, which keeps several promising prefixes in play instead of picking just one at each step.',
       figure: {
         alt: 'A decoder row becomes three candidate logits and then three output probabilities. Increasing the das logit makes it more likely.',
         label: 'Output logit for “das”', min: -1, max: 4, step: 0.5, value: 2,

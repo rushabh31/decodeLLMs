@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'One look across the street',
-      text:'A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it. A bicycle can cross several boundaries and still belong to one cell. The grid assigns responsibility for each object. The network still takes in the whole image at once, so the cell near the bicycle frame can use evidence from both wheels.',
+      text:'A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it.\nA bicycle can cross several boundaries and still belong to one cell. The grid assigns responsibility for each object. The network still takes in the whole image at once, so the cell near the bicycle frame can use evidence from both wheels.',
       figure:{
         alt:'A bicycle moves across a seven by seven grid. Its center determines which cell is highlighted.',
         label:'Bicycle center column',min:2,max:6,step:1,value:4,h:287,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Score a box by how well it fits',
-      text:'Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center and size. The center is measured relative to its cell, so a center of (0.5, 0.5) lies right in the middle. Width and height are measured relative to the whole image, which allows the box to extend beyond the cell. Each box also gets a confidence score, while the cell supplies one shared set of class probabilities. During training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0. Slide the prediction 35 units to the right. The overlap is 105 units wide and the union is 175 units wide. The height cancels because both rectangles have the same height, giving 105 ÷ 175 = 0.60.',
+      text:'Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center and size. The center is measured relative to its cell, so a center of (0.5, 0.5) lies right in the middle. Width and height are measured relative to the whole image, which allows the box to extend beyond the cell. Each box also gets a confidence score, while the cell supplies one shared set of class probabilities.\nDuring training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0. Slide the prediction 35 units to the right. The overlap is 105 units wide and the union is 175 units wide. The height cancels because both rectangles have the same height, giving 105 ÷ 175 = 0.60.',
       figure:{
         alt:'Sliding a predicted box across a fixed reference rectangle changes the striped intersection and overlap score.',
         label:'Distance between boxes',min:0,max:140,step:5,value:35,h:250,
@@ -116,7 +116,7 @@ export default {
     },
     {
       heading:'How much speed did that buy?',
-      text:'On the PASCAL VOC 2007 test set, **Table 1** reports 45 frames per second and 63.4 mAP for standard YOLO, versus 7 frames per second and 73.2 mAP for Faster R-CNN VGG-16. Mean average precision summarizes the trade-off between how many predictions are correct and how many labeled objects are found, across confidence levels and object classes. Figure 4 shows another trade-off against Fast R-CNN. YOLO made fewer background errors but more mistakes in box placement among the top detections. For each class, that analysis kept as many top detections as there were labeled objects.',
+      text:'On the PASCAL VOC 2007 test set, **Table 1** reports 45 frames per second and 63.4 mAP for standard YOLO, versus 7 frames per second and 73.2 mAP for Faster R-CNN VGG-16. Mean average precision summarizes the trade-off between how many predictions are correct and how many labeled objects are found, across confidence levels and object classes.\nFigure 4 shows another trade-off against Fast R-CNN. YOLO made fewer background errors but more mistakes in box placement among the top detections. For each class, that analysis kept as many top detections as there were labeled objects.',
       figure:{
         alt:'A speed and accuracy scatter plot compares Faster R-CNN VGG-16, YOLO and Fast YOLO.',
         h:316,

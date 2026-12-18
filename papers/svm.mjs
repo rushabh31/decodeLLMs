@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Leave room on both sides',
-      text: 'Plot each grain at its measured weight and color. Weight goes across the page and color goes up. In this first tray, healthy grains and damaged grains sit apart, so several vertical lines sort them correctly. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples. This gap is the **margin**, measured at right angles to the line. Leave one edge of the empty band on each side of the line. If the line slides closer to a grain, the band must narrow. At the widest spot, the two marked grains touch the band’s edges. Those examples are the **support vectors**. Shifting a farther point a little need not change the answer at all.',
+      text: 'Plot each grain at its measured weight and color. Weight goes across the page and color goes up. In this first tray, healthy grains and damaged grains sit apart, so several vertical lines sort them correctly. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples.\nThis gap is the **margin**, measured at right angles to the line. Leave one edge of the empty band on each side of the line. If the line slides closer to a grain, the band must narrow. At the widest spot, the two marked grains touch the band’s edges. Those examples are the **support vectors**. Shifting a farther point a little need not change the answer at all.',
       figure: {
         alt: 'A vertical decision line slides between two groups of grains. Its symmetric margin band reaches nearest points from both classes at the midpoint.',
         label: 'Boundary position', min: 4, max: 6, step: 0.1, value: 5,
@@ -65,7 +65,7 @@ export default {
     },
     {
       heading: 'Let a few points cross the margin',
-      text: 'Now add a damaged grain that looks a lot like healthy ones. Forcing the boundary to classify every sample perfectly can produce a tiny margin or no straight-line solution. The paper’s **soft margin** gives each point a penalty for going inside the gap or crossing to the wrong side. A damaged grain near the boundary can be classified correctly and still be inside the band. That earns a small penalty. The damaged grain on the healthy side in the diagram falls even farther short. A tuning number C sets how expensive it is to accept such violations. A higher C leans toward fitting the training points.',
+      text: 'Now add a damaged grain that looks a lot like healthy ones. Forcing the boundary to classify every sample perfectly can produce a tiny margin or no straight-line solution. The paper’s **soft margin** gives each point a penalty for going inside the gap or crossing to the wrong side.\nA damaged grain near the boundary can be classified correctly and still be inside the band. That earns a small penalty. The damaged grain on the healthy side in the diagram falls even farther short. A tuning number C sets how expensive it is to accept such violations. A higher C leans toward fitting the training points.',
       figure: {
         alt: 'A damaged grain on the healthy side is marked as crossing a soft margin while the other samples remain separated.',
         h: 216,
@@ -93,7 +93,7 @@ export default {
     },
     {
       heading: 'Make a curved rule from a straight one',
-      text: 'Suppose healthy grains tend to cluster near a typical weight and color, with damaged grains scattered all around. Add a new feature that measures squared distance from that center. A single cutoff in the new feature draws a circle on the original plot. For example, a grain two units heavier and one unit darker than the center has squared distance 2² + 1² = 5. A cutoff at squared distance 9 places it inside a circle of radius 3. A **kernel** lets the SVM use a richer version of this idea. It computes the dot product between two points as if they had extra features, without filling out all those coordinates.',
+      text: 'Suppose healthy grains tend to cluster near a typical weight and color, with damaged grains scattered all around. Add a new feature that measures squared distance from that center. A single cutoff in the new feature draws a circle on the original plot.\nFor example, a grain two units heavier and one unit darker than the center has squared distance 2² + 1² = 5. A cutoff at squared distance 9 places it inside a circle of radius 3. A **kernel** lets the SVM use a richer version of this idea. It computes the dot product between two points as if they had extra features, without filling out all those coordinates.',
       figure: {
         alt: 'A circular boundary on the original plot matches a cutoff along a new squared-distance feature.',
         label: 'Radius of the cutoff', min: 30, max: 75, step: 1, value: 48,
@@ -129,7 +129,7 @@ export default {
     },
     {
       heading: 'Try it on handwritten digits',
-      text: 'The authors trained ten classifiers, one per digit, and chose the digit with the largest output. On 2,000 US Postal Service test images, Table 2 reports 12.0% error with a linear boundary and 4.7% with a second-degree polynomial kernel. The inputs were 16-by-16 digit images preprocessed by centering, de-slanting and smoothing. With the second-degree kernel, about 94 of the 2,000 images were wrong, compared with about 240 for the linear case. Degree six reached 4.2%, a much smaller gain over degree two. The change in boundary family mattered in this test, and increasing the degree had diminishing returns.',
+      text: 'The authors trained ten classifiers, one per digit, and chose the digit with the largest output. On 2,000 US Postal Service test images, Table 2 reports 12.0% error with a linear boundary and 4.7% with a second-degree polynomial kernel. The inputs were 16-by-16 digit images preprocessed by centering, de-slanting and smoothing.\nWith the second-degree kernel, about 94 of the 2,000 images were wrong, compared with about 240 for the linear case. Degree six reached 4.2%, a much smaller gain over degree two. The change in boundary family mattered in this test, and increasing the degree had diminishing returns.',
       figure: {
         alt: 'US Postal Service test error is 12 percent at polynomial degree one, 4.7 at degree two and 4.2 at degree six.',
         h: 231,
