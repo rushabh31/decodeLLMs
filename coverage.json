@@ -1,5 +1,5 @@
 {
-  "version": "268bf1cdd947",
+  "version": "2c54926babe8",
   "articles": [
     {
       "id": "attention",
@@ -15,78 +15,228 @@
         {
           "heading": "What did attention replace?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "paper-1",
+              "label": "Positions in the sequence",
+              "alt": "A recurrent chain links the endpoints through each intervening position. Below it, full self-attention has a direct link between the same two endpoints.",
+              "refs": []
+            }
+          ],
           "ref": "§§1–2, 4 · Table 1",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=6"
         },
         {
           "heading": "Why divide by eight before mixing?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "First dot product, with the other fixed at 0",
+              "alt": "Two curves compare the weight of the first key with and without scaling. The unscaled curve flattens much earlier.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3.2.1 · Figure 2, Equation 1, note 4",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
         },
         {
           "heading": "Where do all eight heads fit?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Attention route",
+              "alt": "An encoder and a decoder meet through cross-attention. A companion grid highlights the keys available to one query as the route changes.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=3"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Head to follow",
+              "alt": "Eight parallel attention heads feed eight adjoining 64-number strips. A highlighted strip enters a shared output projection.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.1–3.2.3 · Figures 1–2",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=5"
         },
         {
           "heading": "What happens inside the other half of the block?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "First input coordinate",
+              "alt": "A two-entry row expands into three intermediate signals. ReLU cuts off negative signals before a projection and a shortcut sum.",
+              "refs": []
+            }
+          ],
           "ref": "§§3.1, 3.3 · Equation 2",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=5"
         },
         {
           "heading": "How can a word keep track of its position?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "paper-5",
+              "label": "Position index, starting at zero",
+              "alt": "Two hands rotate through angles p and p divided by ten. The horizontal and vertical projections report cosine and sine for each position.",
+              "refs": []
+            }
+          ],
           "ref": "§§3.4–3.5 · Position equations",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=6"
         },
         {
           "heading": "How did they train on millions of sentences?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "paper-6",
+              "label": "Training step, in thousands",
+              "alt": "The base learning rate climbs in a straight line to step 4,000 and then falls along an inverse square root curve.",
+              "refs": []
+            }
+          ],
           "ref": "§§5.1–5.3 · Equation 3",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=7"
         },
         {
           "heading": "Why train the model to leave room for doubt?",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Probability given to “das” (%)",
+              "alt": "Two loss curves use the same three-word predictions. The smoothed loss reaches its minimum at 90% confidence, then increases while the single-answer loss keeps falling.",
+              "refs": []
+            }
+          ],
           "ref": "§§5.2, 5.4 · Table 3(D)",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=7"
         },
         {
           "heading": "Can the second choice become the best translation?",
           "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "paper-8",
+              "label": "Chance of “Wahl” after “die” (%)",
+              "alt": "Two branches start at machen. The das branch ends with Wählen. The die branch ends with Wahl. Each displayed path is scored by multiplying its two probabilities.",
+              "refs": []
+            }
+          ],
           "ref": "§6.1 · Inference settings",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=8"
         },
         {
           "heading": "How much computation bought that improvement?",
           "anchor": "paper-9",
+          "animations": [
+            {
+              "anchor": "visual-9-1",
+              "label": "Training budget, in units of 10¹⁸ operations",
+              "alt": "A scatterplot places six English-to-German translation systems by training work and BLEU. A vertical budget cutoff highlights affordable systems.",
+              "refs": []
+            }
+          ],
           "ref": "§§5.2, 6.1 · Table 2, note 5",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=8"
         },
         {
           "heading": "Was eight the right number of heads?",
           "anchor": "paper-10",
+          "animations": [
+            {
+              "anchor": "visual-10-1",
+              "label": "Head setting, from 1 to 32 heads",
+              "alt": "The same strip of 512 coordinates splits into different numbers of heads. The highlighted dot shows the corresponding measured development score.",
+              "refs": []
+            }
+          ],
           "ref": "§6.2 · Table 3, groups A–E",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=9"
         },
         {
           "heading": "Could the decoder write a tree?",
           "anchor": "paper-11",
+          "animations": [
+            {
+              "anchor": "visual-11-1",
+              "label": "Symbols written by the decoder",
+              "alt": "A bracketed sentence appears piece by piece. The stack below records which phrases still need a closing bracket.",
+              "refs": []
+            }
+          ],
           "ref": "§6.3 · Table 4",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=9"
         },
         {
           "heading": "What do the colored lines actually show?",
           "anchor": "paper-12",
+          "animations": [
+            {
+              "anchor": "visual-12-1",
+              "label": "Words to the right directly available to “making”",
+              "alt": "Curved links from “making” reach “more” and “difficult” only when the teaching window includes the distant words.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 13,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=13"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-12-2",
+              "label": "Toy share on “Law” (%)",
+              "alt": "The query “its” points to “Law” on the left and “application” on the right. A second row mixes two invented value coordinates.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 14,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=14"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-12-3",
+              "label": "Query word in “this is what we are”",
+              "alt": "Two attention heads read the same phrase. One groups “this is what” separately from “we are”, while another sends all five queries toward “missing”.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/1706.03762v5#page=15"
+                }
+              ]
+            }
+          ],
           "ref": "Appendix · Figures 3–5, §7",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=13"
         }
       ],
-      "figures": 17,
-      "controls": 10
+      "figures": 28,
+      "controls": 21
     },
     {
       "id": "diffusion",
@@ -102,54 +252,256 @@
         {
           "heading": "Why the training target is available",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Chain direction",
+              "alt": "A chain of four increasingly noisy pictures. Forward arrows add noise. One training arrow uses the starting image. The sampler reverses without it.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2 · Equations 1–7",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
         },
         {
           "heading": "A likelihood bound with three kinds of cost",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Reverse cost",
+              "alt": "The three terms in the bound highlight the prior mismatch, middle distribution comparisons and final pixel decoding.",
+              "refs": []
+            }
+          ],
           "ref": "§§2–3.1 · Equation 5",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
         },
         {
           "heading": "Turn one noise prediction into a sample",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Fresh random draw",
+              "alt": "A fixed Gaussian centered at 0.593 and a point that moves by the fresh draw times 0.1.",
+              "refs": []
+            }
+          ],
           "ref": "§3.2 · Equation 11 and Algorithm 2",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=4"
         },
         {
           "heading": "Why denoising resembles following a slope",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Noisy position",
+              "alt": "An arrow points toward the peak of a Gaussian. Its length grows as the noisy position moves away from the peak.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Stored pixel",
+              "alt": "The area under a continuous likelihood between two rounding thresholds is assigned to one pixel value.",
+              "refs": []
+            }
+          ],
           "ref": "§§3.2–3.4 · Equations 12–14",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=4"
         },
         {
           "heading": "Which change actually improved the samples?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Training change",
+              "alt": "A growing comparison of three FID scores separates changing the prediction target from changing the weighting.",
+              "refs": [
+                {
+                  "number": "10",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=16"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Reverse progress",
+              "alt": "An image gains coarse shapes and then detail during denoising. Two miniature trends show rising Inception Score and declining FID.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=7"
+                },
+                {
+                  "number": "10",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=16"
+                },
+                {
+                  "number": "14",
+                  "page": 20,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=20"
+                }
+              ]
+            }
+          ],
           "ref": "Tables 1–2 · CIFAR-10",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=5"
         },
         {
           "heading": "How one network handles a thousand times",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "U-Net stage",
+              "alt": "The working spatial grid contracts from 32 to four, then expands to 32. Arches connect equal-resolution layers.",
+              "refs": []
+            }
+          ],
           "ref": "Appendix B · Architecture and training",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=14"
         },
         {
           "heading": "How many bits buy the last details?",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Hundreds of steps",
+              "alt": "A pair of rate and distortion bars reveal the disproportionate bit cost near the end of reconstruction.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§4.3 · Table 4",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=13"
         },
         {
           "heading": "What can two faces and a bedroom tell us?",
           "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Starting noise",
+              "alt": "Three alternate completions of one face share most details at low starting noise and differ more at high starting noise.",
+              "refs": [
+                {
+                  "number": "7",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-8-2",
+              "label": "Blend",
+              "alt": "A middle face sketch changes with the mixture of two endpoint codes.",
+              "refs": [
+                {
+                  "number": "8",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=8"
+                },
+                {
+                  "number": "9",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=16"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-8-3",
+              "label": "Sample sheet",
+              "alt": "Four original thumbnail drawings per row represent different samples in the paper’s galleries. The last two bedroom rows compare model sizes.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=1"
+                },
+                {
+                  "number": "3",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=6"
+                },
+                {
+                  "number": "4",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=6"
+                },
+                {
+                  "number": "11",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=17"
+                },
+                {
+                  "number": "13",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=19"
+                },
+                {
+                  "number": "16",
+                  "page": 22,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=22"
+                },
+                {
+                  "number": "17",
+                  "page": 23,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=23"
+                },
+                {
+                  "number": "18",
+                  "page": 24,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=24"
+                },
+                {
+                  "number": "19",
+                  "page": 25,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=25"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-8-4",
+              "label": "Neighbor metric",
+              "alt": "A face and landscape change order as color similarity gives way to a feature comparison that favors similar shapes.",
+              "refs": [
+                {
+                  "number": "12",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=18"
+                },
+                {
+                  "number": "15",
+                  "page": 21,
+                  "source": "https://arxiv.org/pdf/2006.11239v2#page=21"
+                }
+              ]
+            }
+          ],
           "ref": "§4.4 · Figure 8 and Table 3",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=8"
         }
       ],
-      "figures": 10,
-      "controls": 6
+      "figures": 23,
+      "controls": 19
     },
     {
       "id": "forest",
@@ -165,42 +517,122 @@
         {
           "heading": "How does a tree compare two splits?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Split to score",
+              "alt": "A five-draw sample splits into two leaves. The display weights each leaf impurity by its share of the sample.",
+              "refs": []
+            }
+          ],
           "ref": "§§3–4 · Forest-RI",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=9"
         },
         {
           "heading": "What changes as the forest grows?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Number of trees counted",
+              "alt": "Votes from a sequence of toy trees accumulate. The margin changes when a tree votes for or against the correct label.",
+              "refs": []
+            }
+          ],
           "ref": "§§2.1–2.2 · Theorems 1.2 and 2.3",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=6"
         },
         {
           "heading": "Use out-of-bag votes to choose a feature budget",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Feature-budget experiment",
+              "alt": "Compare the trends in strength, correlation and error as candidate feature counts increase in the sonar, breast and satellite experiments.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 30,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=30"
+                },
+                {
+                  "number": "2",
+                  "page": 31,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=31"
+                },
+                {
+                  "number": "3",
+                  "page": 32,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=32"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.1, 4 and 6 · Figure 1 · Table 2",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=10"
         },
         {
           "heading": "What if inputs are weak or training labels are wrong?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Training-label noise experiment",
+              "alt": "Compare reported relative percentage changes in test error when five percent of labels are corrupted.",
+              "refs": []
+            }
+          ],
           "ref": "§§7–9 · Table 4",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=16"
         },
         {
           "heading": "What does shuffling one column tell us?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Permutation experiment",
+              "alt": "Approximate point plots show the relative increase in error when individual features are shuffled on two diabetes runs and one votes run.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 19,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=19"
+                },
+                {
+                  "number": "5",
+                  "page": 20,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=20"
+                },
+                {
+                  "number": "6",
+                  "page": 21,
+                  "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=21"
+                }
+              ]
+            }
+          ],
           "ref": "§10 · Figures 4–6",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=19"
         },
         {
           "heading": "Predict a number by averaging the trees",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Regression trees averaged",
+              "alt": "Toy tree outputs accumulate to an average weight estimate, which moves as new trees are added.",
+              "refs": []
+            }
+          ],
           "ref": "§§11–12 · Theorems 11.1–11.2 · Table 6",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=23"
         }
       ],
-      "figures": 5,
-      "controls": 3
+      "figures": 11,
+      "controls": 9
     },
     {
       "id": "rag",
@@ -216,42 +648,114 @@
         {
           "heading": "Build the library before a query arrives",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Pipeline step",
+              "alt": "A query matches stored Wikipedia vectors, then a generator reads a selected passage together with the question.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/2005.11401v4#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.2–2.3, 3 · Figure 1",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=4"
         },
         {
           "heading": "The correct answer gives credit to a helpful source",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Position in the generated clue",
+              "alt": "Illustrates why passages about separate Hemingway novels can dominate different generated tokens.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2005.11401v4#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.1, 2.4 · Figure 2",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=3"
         },
         {
           "heading": "Find an answer without enumerating every sentence",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Search stage",
+              "alt": "Beam candidates from different passages are collected and rescored under RAG-Sequence.",
+              "refs": []
+            }
+          ],
           "ref": "§2.5 · Appendix A",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=4"
         },
         {
           "heading": "Compare open questions, generated clues and verification",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Factuality judgment",
+              "alt": "A toy pair shows how a blinded human reviewer can choose between two clues or record that the pair is tied or unclear.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2005.11401v4#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.1–4.4 · Tables 1–4",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=6"
         },
         {
           "heading": "Does learning retrieval help every kind of query?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Test-time retrieval measure",
+              "alt": "Switch between answer accuracy, retrieval recall, and answer overlap as the number of retrieved passages grows.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§4.5 · Tables 5–6 and Figure 3",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
         },
         {
           "heading": "Can you update an answer by changing the index?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Wikipedia snapshot",
+              "alt": "Swapping indices changes how often the same model answers leadership questions for the two historical years.",
+              "refs": []
+            }
+          ],
           "ref": "§4.5 · Index hot-swapping",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 12,
+      "controls": 8
     },
     {
       "id": "yolo",
@@ -267,36 +771,117 @@
         {
           "heading": "Where the single-pass detector gets its features",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Network stage",
+              "alt": "Selected stages progress from street photo through convolutional maps to a seven-by-seven output.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1–2.2 · Figure 3",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=3"
         },
         {
           "heading": "Decode all thirty numbers in each cell",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Detection pipeline",
+              "alt": "A resized street photo becomes a grid of candidate boxes, then a filtered set of detections.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=1"
+                },
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2 · Figure 2",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=2"
         },
         {
           "heading": "Learn from the winning box and lightly penalize empty boxes",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Candidate A overlap (%)",
+              "alt": "Changing the overlap of candidate A can change which box receives coordinate training.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 · Equation 3",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=4"
         },
         {
           "heading": "Count what went wrong at a fixed cutoff",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Error category",
+              "alt": "Two bars compare the share of top detections in a chosen outcome category for Fast R-CNN and YOLO.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
+                }
+              ]
+            }
+          ],
           "ref": "§4.2 · Figure 4",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
         },
         {
           "heading": "Combine complementary detectors and test outside photos",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Person detection dataset",
+              "alt": "Three model bars show average precision on VOC 2007, Picasso, or People-Art.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=8"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Example outcome",
+              "alt": "The same person-shaped artwork silhouette has either a correct person label or an erroneous airplane label.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1506.02640v5#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§4.3–4.5 · Tables 2–3 · Figure 5",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
         }
       ],
-      "figures": 5,
-      "controls": 2
+      "figures": 11,
+      "controls": 8
     },
     {
       "id": "ppo",
@@ -312,36 +897,130 @@
         {
           "heading": "Why does the ratio refer to the policy that collected the data?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "New-to-old probability ratio",
+              "alt": "Move the probability ratio along the positive and negative advantage plots and see which score is credited.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§2–3 · Equations 1–7",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=3"
         },
         {
           "heading": "How does PPO estimate an advantage from a short trajectory?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Later error weight λ",
+              "alt": "A bar shows a fixed 0.6 contribution from the first error and a changing contribution from the later error.",
+              "refs": []
+            }
+          ],
           "ref": "§5 · Equations 9–12 and Algorithm 1",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=5"
         },
         {
           "heading": "What does optimizing the policy also involve?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Position along the update",
+              "alt": "Moving farther along the update raises the unclipped objective, but clipped credit eventually falls.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3 and §5 · Equation 9 and Algorithm 1",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=5"
         },
         {
           "heading": "What if you penalize overall change instead?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Measured KL, thousandths",
+              "alt": "Compare measured policy change with a target of 0.01 and see how the adaptive penalty moves.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 and §4 · Equations 3–5 and 8",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=4"
         },
         {
           "heading": "What changes when success means learning sooner?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "MuJoCo task",
+              "alt": "Cycle through the seven MuJoCo benchmarks and compare selected paper curves for PPO, TRPO and A2C.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Humanoid task",
+              "alt": "Cycle through Roboschool humanoid learning curves for running, tracking a changing target and tracking under disturbances.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Humanoid movement step",
+              "alt": "A stick figure starts toward one flag, then redirects when a second flag becomes the target.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=8"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-4",
+              "label": "Atari game in paper order",
+              "alt": "Browse all 49 Atari games and see their exact final scores for A2C, ACER and PPO.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 11,
+                  "source": "https://arxiv.org/pdf/1707.06347v2#page=11"
+                }
+              ]
+            }
+          ],
           "ref": "§6.2–6.4 · Figures 3–4 and Table 2",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=8"
         }
       ],
-      "figures": 7,
-      "controls": 3
+      "figures": 14,
+      "controls": 10
     },
     {
       "id": "shannon",
@@ -357,48 +1036,188 @@
         {
           "heading": "Why do long blocks compress better?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Source rule",
+              "alt": "Switch between independent letters, three preceding-letter states and a source that emits whole words.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 8,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=8"
+                },
+                {
+                  "number": "4",
+                  "page": 8,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=8"
+                },
+                {
+                  "number": "5",
+                  "page": 9,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=9"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Chance of taking the two-outcome branch (%)",
+              "alt": "A two-stage choice splits probability between one direct outcome and two sub-outcomes. An entropy curve updates with the first split.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 10,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=10"
+                },
+                {
+                  "number": "7",
+                  "page": 11,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11"
+                }
+              ]
+            }
+          ],
           "ref": "§7 · Theorems 3–4",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=13"
         },
         {
           "heading": "The channel can have a speed limit even without noise",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Previous symbol was a space",
+              "alt": "The legal next symbols in a noiseless telegraph depend on whether the last symbol was a space.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 4,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§§1, 8–9 · Theorems 1, 8 and 9",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=16"
         },
         {
           "heading": "Define information by what the receiver learns",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Turn on the correction link",
+              "alt": "A source and receiver carry a message with an illustrative error. An observer with access to both sends a correction.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=2"
+                },
+                {
+                  "number": "8",
+                  "page": 21,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=21"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Input rate (bits per use)",
+              "alt": "A rate and residual uncertainty chart marks the impossibility boundary. A fan illustrates multiple plausible causes for one received sequence.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 22,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=22"
+                },
+                {
+                  "number": "10",
+                  "page": 23,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=23"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-3",
+              "label": "Channel example",
+              "alt": "Four transition matrices compare Shannon’s three-symbol asymmetric example and the three symmetric patterns in Figure 12.",
+              "refs": [
+                {
+                  "number": "11",
+                  "page": 25,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=25"
+                },
+                {
+                  "number": "12",
+                  "page": 27,
+                  "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=27"
+                }
+              ]
+            }
+          ],
           "ref": "§§12–16 · Theorems 10–11",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=20"
         },
         {
           "heading": "Correct a flip without repeating every bit",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "paper-4",
+              "label": "Flipped position, or 0 for no flip",
+              "alt": "A seven-bit Hamming code block has at most one bit changed. Three parity checks identify the flipped position.",
+              "refs": []
+            }
+          ],
           "ref": "§17 · Hamming’s seven-symbol example",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=28"
         },
         {
           "heading": "What changes when signals are continuous?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Samples per cycle of the illustrated wave",
+              "alt": "Sampling points are scheduled more densely across an illustrative analog wave.",
+              "refs": []
+            }
+          ],
           "ref": "§§19–24 · Table I · Theorem 16",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=40"
         },
         {
           "heading": "How much can a noisy analog radio carry?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Signal power ÷ noise power",
+              "alt": "A capacity curve climbs with signal power relative to noise, with diminishing gains.",
+              "refs": []
+            }
+          ],
           "ref": "§§24–26 · Theorems 16–17 and 19–20",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=43"
         },
         {
           "heading": "How many bits buy an acceptable reconstruction?",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Allowed mean squared error",
+              "alt": "A source’s minimum rate drops as the allowed mean squared error increases.",
+              "refs": []
+            }
+          ],
           "ref": "§§27–29 · Theorems 21–23",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=50"
         }
       ],
-      "figures": 6,
-      "controls": 5
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "backprop",
@@ -414,36 +1233,104 @@
         {
           "heading": "Why does a hidden unit make symmetry possible?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Switch on the rightmost light",
+              "alt": "Six input lights feed two units that detect opposite signs of a mismatch. Their activations determine the final symmetry score.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "Figure 1 · discussion on p. 535",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         },
         {
           "heading": "Add the slopes when a unit has two downstream effects",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Sensitivity of second unit (tenths)",
+              "alt": "Two signed contributions combine at a hidden unit. Turning down the second contribution can reverse the total.",
+              "refs": []
+            }
+          ],
           "ref": "Equations 5–7",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         },
         {
           "heading": "Why start with different weights, and why use momentum?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Momentum coefficient (tenths)",
+              "alt": "The new weight change combines a fixed gradient step with a varying fraction of the previous step.",
+              "refs": []
+            }
+          ],
           "ref": "Equations 8–9 · Figure 1",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         },
         {
           "heading": "Read the family-tree experiment as a generalization test",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "View of the family-tree experiment",
+              "alt": "Switch between matching family branches, the actual layer widths and qualitative learned representations from the family-tree task.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=2"
+                },
+                {
+                  "number": "3",
+                  "page": 2,
+                  "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=2"
+                },
+                {
+                  "number": "4",
+                  "page": 3,
+                  "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "Figures 2–4",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         },
         {
           "heading": "Reuse one weight over several time steps",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Number of unfolded transitions",
+              "alt": "Reusing a recurrent multiplication unfolds into successive copies of the same weight. Each step uses the output of the previous step.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 3,
+                  "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "Figure 5 · Equations 5–7",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 11,
+      "controls": 8
     },
     {
       "id": "svm",
@@ -459,36 +1346,138 @@
         {
           "heading": "Why does a wider margin mean smaller weights?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Tilt the separating line (degrees)",
+              "alt": "Two classes of points sit on either side of a movable line. The closest point limits the width of its empty symmetric band.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 3,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1 · Equations 6–14 · Figure 2",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=5"
         },
         {
           "heading": "How much does a mistake cost?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Score for a damaged grain",
+              "alt": "A damaged example moves along the score axis. Slack begins at 0 when its score reaches 1.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "Quadratic shape",
+              "alt": "A quadratic decision boundary can form an oval or two separate curves, with influential samples and misclassified points marked.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 14,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=14"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Equations 21–24",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=8"
         },
         {
           "heading": "How do support vectors become the prediction rule?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Network view",
+              "alt": "Compare a multilayer perceptron with two equivalent ways of describing a support-vector prediction.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=2"
+                },
+                {
+                  "number": "3",
+                  "page": 5,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=5"
+                },
+                {
+                  "number": "4",
+                  "page": 6,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=6"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.1–2.2 and 5.1 · Figures 3–4",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=6"
         },
         {
           "heading": "Compute an expanded dot product without expanding the points",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Second coordinate of grain u",
+              "alt": "A linear dot product of two grain measurements feeds a squared polynomial kernel. Both comparisons update.",
+              "refs": []
+            }
+          ],
           "ref": "§§4–5.2 · Equation 39",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=13"
         },
         {
           "heading": "What did the digit studies establish?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Digit panel",
+              "alt": "Stylized handwritten digit examples compare USPS inputs, USPS training mistakes and selected NIST digit-one test mistakes.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 15,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=15"
+                },
+                {
+                  "number": "7",
+                  "page": 17,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=17"
+                },
+                {
+                  "number": "8",
+                  "page": 18,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=18"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Benchmark classifier to highlight",
+              "alt": "Compare the original NIST benchmark’s five test-error figures on a single unbroken scale.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 18,
+                  "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=18"
+                }
+              ]
+            }
+          ],
           "ref": "§§5.3, 6.2.1 and 6.2.2 · Tables 2–3 · Figure 9",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=16"
         }
       ],
-      "figures": 6,
-      "controls": 4
+      "figures": 12,
+      "controls": 10
     },
     {
       "id": "xgboost",
@@ -504,42 +1493,181 @@
         {
           "heading": "Fit a correction to the shape of the loss",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Number of corrections applied",
+              "alt": "Two trees send the same delivery down different branches and add their leaf scores to the current estimate.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2.2 · Equations 2–5",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=2"
         },
         {
           "heading": "Check one split using the aggregated derivatives",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Regularization strength λ",
+              "alt": "Each leaf displays its aggregated slopes and curvatures. Increasing regularization shrinks the fitted scores and changes split gain.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§2.2 · Equations 4–7 · Figure 2",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
         },
         {
           "heading": "Make many small changes and sometimes use fewer features",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Shrinkage (tenths)",
+              "alt": "A tree fits a correction of 3.50 minutes. The learning rate controls how much of that correction enters the ensemble.",
+              "refs": []
+            }
+          ],
           "ref": "§2.3 · Table 3",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
         },
         {
           "heading": "Choose candidate cutoffs by weighted rank",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Show a split proposal strategy",
+              "alt": "The selected curve is highlighted among four test AUC curves for exact and approximate split proposals on Higgs data.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.1–3.3 · Algorithms 1–2 · Figure 3",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=4"
         },
         {
           "heading": "Make the scans fit the hardware",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Inspect the sparsity-aware approach",
+              "alt": "Trace three examples through the original missing-value tree, or compare the reported speed of the sparse and basic scans.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=4"
+                },
+                {
+                  "number": "5",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=5"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Sorted rows scanned",
+              "alt": "Feature values are scanned in sorted order while their gradient statistics are retrieved by original row index.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=5"
+                },
+                {
+                  "number": "8",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Cache and block comparison",
+              "alt": "Compare how caching changes the benefit from prefetching, and how block sizes trade off locality and parallel work.",
+              "refs": [
+                {
+                  "number": "7",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=6"
+                },
+                {
+                  "number": "9",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=6"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.4, 4.1–4.3 · Figures 4–9",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=5"
         },
         {
           "heading": "What did the benchmarks measure?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Thread-count setting",
+              "alt": "Approximate Yahoo ranking runtimes for XGBoost and pGBRT decline as the number of threads increases.",
+              "refs": [
+                {
+                  "number": "10",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=8"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Large-data scaling experiment",
+              "alt": "Switch between storage improvements, distributed benchmark capacity and a scaling curve for the full click-log dataset.",
+              "refs": [
+                {
+                  "number": "11",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=9"
+                },
+                {
+                  "number": "12",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=9"
+                },
+                {
+                  "number": "13",
+                  "page": 10,
+                  "source": "https://arxiv.org/pdf/1603.02754v3#page=10"
+                }
+              ]
+            }
+          ],
           "ref": "§§6.2–6.6 · Tables 2–4 · Figures 11–13",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=8"
         }
       ],
-      "figures": 5,
-      "controls": 3
+      "figures": 14,
+      "controls": 12
     },
     {
       "id": "resnet",
@@ -555,42 +1683,130 @@
         {
           "heading": "Why did the deeper plain network train worse?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Comparison",
+              "alt": "Schematic training and evaluation curves compare shallow and deep plain nets with residual nets.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=1"
+                },
+                {
+                  "number": "4",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§1 · Figure 1 · §4.1 · Figure 4",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=5"
         },
         {
           "heading": "What does a shortcut contribute during backpropagation?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Slope of learned branch",
+              "alt": "Backward gradients from the original block split at its sum and join at the block input.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1–3.2 · Equations 1–2 · Figure 2",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=3"
         },
         {
           "heading": "Follow the feature map through the image network",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "ImageNet stage",
+              "alt": "The image grid halves in width at each stage while feature channels grow.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3.3–3.4 · Figure 3 · Table 1",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=4"
         },
         {
           "heading": "Make room for more layers with a bottleneck",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Bottleneck operation",
+              "alt": "The residual bottleneck narrows 256 channels to 64, runs the spatial layer, then restores 256.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=6"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 · Figure 5 · Tables 1 and 3",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=6"
         },
         {
           "heading": "When did an extra thousand layers stop helping?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "CIFAR-10 evidence",
+              "alt": "Toggle between real CIFAR-10 test errors and a schematic of relative residual response spread.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
+                },
+                {
+                  "number": "7",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§4.2 · Table 6 · Figures 6–7",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=7"
         },
         {
           "heading": "Reuse the learned visual features for detection",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Detection benchmark",
+              "alt": "Two bars compare a VGG-16 feature backbone and a ResNet-101 backbone in Faster R-CNN.",
+              "refs": []
+            }
+          ],
           "ref": "§4.3 · Tables 7–8 · Appendix A",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 12,
+      "controls": 9
     },
     {
       "id": "gan",
@@ -606,36 +1822,100 @@
         {
           "heading": "Write the game as two measurable goals",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Fake card’s real probability (%)",
+              "alt": "Positive loss bars show how the discriminator penalty changes when it rates a fake card as real.",
+              "refs": []
+            }
+          ],
           "ref": "§3 · Equation 1 · Algorithm 1",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=3"
         },
         {
           "heading": "Why did the generator need a stronger signal?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Discriminator score for a fake (%)",
+              "alt": "Two bars compare the magnitude of the generator gradient signals as the discriminator’s score for a fake changes.",
+              "refs": []
+            }
+          ],
           "ref": "§3 · Equation 1 and following discussion",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=3"
         },
         {
           "heading": "Why does a perfect discriminator settle on fifty-fifty?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Adversarial training phase",
+              "alt": "Real and generated densities, discriminator scores, and transformed seeds move through four alternating phases.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1406.2661v1#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 · Proposition 1 · Theorem 1 · Equations 2–6",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=4"
         },
         {
           "heading": "Check fidelity and variety with the experiments",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Dataset panel",
+              "alt": "A schematic generated sample sits beside a similar training image, with selectable dataset panels.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1406.2661v1#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Position between two seeds",
+              "alt": "A schematic digit changes as the seed moves along a line between two endpoints.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§5 · Table 1 · Figures 2–3",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=6"
         },
         {
           "heading": "What the method makes easy, and what it leaves hard",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Fraction of generated 1s (%)",
+              "alt": "Two stacks visualize missing digit variety as the generator produces too many sevens.",
+              "refs": []
+            }
+          ],
           "ref": "§6 · Table 2 · §7",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
         }
       ],
-      "figures": 6,
-      "controls": 4
+      "figures": 12,
+      "controls": 10
     },
     {
       "id": "bert",
@@ -651,42 +1931,120 @@
         {
           "heading": "Pack both sides of a task into one sequence",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Input position",
+              "alt": "A selected token gets its own word-piece, segment, and position embedding.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1810.04805v2#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Figure 2 · Appendix A.5",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=5"
         },
         {
           "heading": "What exactly does pre-training optimize?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Training phase",
+              "alt": "The same BERT encoder is followed by different pre-training or fine-tuning output heads.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1810.04805v2#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Appendix A.1–A.2",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=13"
         },
         {
           "heading": "Test what bidirectionality and next-sentence prediction add",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Context architecture",
+              "alt": "The center token receives information from both directions in BERT or from differently restricted paths in GPT and ELMo.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 13,
+                  "source": "https://arxiv.org/pdf/1810.04805v2#page=13"
+                }
+              ]
+            }
+          ],
           "ref": "§5.1 · Table 5",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=8"
         },
         {
           "heading": "Teach the reader to withhold an answer",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Null answer score × 10",
+              "alt": "A span score of 3.7 is compared with the null score plus a threshold of 0.5.",
+              "refs": []
+            }
+          ],
           "ref": "§4.2–4.3 · Tables 2–3",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=7"
         },
         {
           "heading": "How broadly did the same encoder transfer?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Downstream task panel",
+              "alt": "Choose between sentence-pair classification, single-sentence classification, question answering, and token tagging.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/1810.04805v2#page=15"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 and §4.4 · Tables 1 and 4",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=6"
         },
         {
           "heading": "Choose between updating the encoder and freezing it",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Pre-training steps (thousands)",
+              "alt": "Schematic curves show downstream MNLI accuracy for masked and left-to-right BERT over pre-training checkpoints.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/1810.04805v2#page=16"
+                }
+              ]
+            }
+          ],
           "ref": "§5.2–5.3 · Tables 6–7",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=9"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 12,
+      "controls": 9
     },
     {
       "id": "word2vec",
@@ -702,36 +2060,82 @@
         {
           "heading": "What did the authors remove from a language model?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Prediction direction",
+              "alt": "Choose between several context words predicting a center word and a center word predicting each neighbor.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1301.3781v3#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.1–3.2 · Equations 2–5",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=3"
         },
         {
           "heading": "A tree scores the word without visiting every word",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Chance of first branch (%)",
+              "alt": "Two tree branches multiply to give the probability of the word chase.",
+              "refs": []
+            }
+          ],
           "ref": "§2.1 · Hierarchical softmax",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=3"
         },
         {
           "heading": "Distant words get fewer chances to teach",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Sampled radius",
+              "alt": "As the sampled radius widens, more nearby positions enter the current skip-gram exercise.",
+              "refs": []
+            }
+          ],
           "ref": "§3.2 · Figure 1",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=4"
         },
         {
           "heading": "Where did extra training time pay off?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "One-epoch skip-gram run",
+              "alt": "Vary the amount of text or vector width to compare three observed Word2Vec runs.",
+              "refs": []
+            }
+          ],
           "ref": "§4.2–4.4 · Tables 2, 5 and 6",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=8"
         },
         {
           "heading": "Analogy and sentence completion test different skills",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Share of recurrent score (%)",
+              "alt": "A toy sentence completion combines competing recurrent and skip-gram candidate scores.",
+              "refs": []
+            }
+          ],
           "ref": "§§4.1, 4.5, 5 · Tables 1, 7 and 8",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=9"
         }
       ],
-      "figures": 7,
-      "controls": 3
+      "figures": 12,
+      "controls": 8
     },
     {
       "id": "glove",
@@ -747,36 +2151,98 @@
         {
           "heading": "Why does a difference between vectors encode a ratio?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Context clue",
+              "alt": "A ratio selects a clue about ice or steam and its log is positioned on either side of zero.",
+              "refs": []
+            }
+          ],
           "ref": "§3 · Equations 3–8 and Table 1",
           "source": "https://aclanthology.org/D14-1162.pdf#page=3"
         },
         {
           "heading": "Why train on pairs that were actually seen?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Observed count",
+              "alt": "A cursor runs along the original GloVe error-weight function, rising as a three-quarter power and then flattening.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 4,
+                  "source": "https://aclanthology.org/D14-1162.pdf#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Equations 7–9 and Figure 1",
           "source": "https://aclanthology.org/D14-1162.pdf#page=4"
         },
         {
           "heading": "What changes when counts are collected first?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Corpus position",
+              "alt": "Repeated observations collapse into two count-table cells while a stream still contains every observation.",
+              "refs": []
+            }
+          ],
           "ref": "§§3.1–3.2 · Equations 10–21",
           "source": "https://aclanthology.org/D14-1162.pdf#page=5"
         },
         {
           "heading": "Corpus, window and width move different scores",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Experiment panel",
+              "alt": "Switch between vector size, context width, corpus, and training time comparisons in the GloVe experiments.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://aclanthology.org/D14-1162.pdf#page=7"
+                },
+                {
+                  "number": "3",
+                  "page": 9,
+                  "source": "https://aclanthology.org/D14-1162.pdf#page=9"
+                },
+                {
+                  "number": "4",
+                  "page": 10,
+                  "source": "https://aclanthology.org/D14-1162.pdf#page=10"
+                }
+              ]
+            }
+          ],
           "ref": "§§4.2, 4.4–4.7 · Figures 2–4 and Table 2",
           "source": "https://aclanthology.org/D14-1162.pdf#page=9"
         },
         {
           "heading": "Similar words and useful features are separate tests",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Evaluation question",
+              "alt": "Compare exact analogy accuracy, context-dependent word similarity and named entity recognition under the original metrics.",
+              "refs": []
+            }
+          ],
           "ref": "§§4.1–4.3 · Tables 3–4",
           "source": "https://aclanthology.org/D14-1162.pdf#page=8"
         }
       ],
-      "figures": 5,
-      "controls": 2
+      "figures": 10,
+      "controls": 7
     },
     {
       "id": "elmo",
@@ -792,36 +2258,88 @@
         {
           "heading": "What travels through the two language models?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Encoding step",
+              "alt": "Trace the spelling of play through character features and then the forward and backward recurrent states.",
+              "refs": []
+            }
+          ],
           "ref": "§§3.1–3.4 · Appendix A",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=4"
         },
         {
           "heading": "Learn a mix, a scale and a place to insert it",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Insertion point",
+              "alt": "Switch between ELMo insertion at the input and output for question answering, and input for role labeling.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1802.05365v2#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.2–3.3, 5.1–5.2 · Equation 1 and Tables 2–3",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=6"
         },
         {
           "heading": "How do you test what a layer knows?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Probe",
+              "alt": "A selector compares first and second recurrent layers on word senses and parts of speech.",
+              "refs": []
+            }
+          ],
           "ref": "§5.3 · Tables 4–6",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=7"
         },
         {
           "heading": "Pretraining changes how much labeled data you need",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Training set share",
+              "alt": "A schematic mark moves through log-spaced labeled data shares, where ELMo helps most with limited labels.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1802.05365v2#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.4, 5.4–5.5 · Figures 1–2 and Appendix Table 7",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=8"
         },
         {
           "heading": "Read the six task scores in their own units",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Downstream task",
+              "alt": "Selecting a downstream task shows the original baseline and its test score with ELMo.",
+              "refs": []
+            }
+          ],
           "ref": "§4 · Table 1",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=5"
         }
       ],
-      "figures": 5,
-      "controls": 3
+      "figures": 10,
+      "controls": 8
     },
     {
       "id": "lora",
@@ -837,36 +2355,120 @@
         {
           "heading": "Why start one factor at zero and the other at random?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Training state",
+              "alt": "The frozen branch remains fixed, and the low-rank branch begins at zero before its learned correction joins the output.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=1"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 · Figure 1 and Equation 3",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=4"
         },
         {
           "heading": "Where to spend one budget across the attention layer",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Where to spend the same budget",
+              "alt": "Choose attention projections and see rank per projection and held-budget validation accuracy.",
+              "refs": []
+            }
+          ],
           "ref": "§§4.2, 7.1–7.2 · Tables 5–6",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=10"
         },
         {
           "heading": "Optimizer memory, stored changes and latency differ",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Batch and input length",
+              "alt": "Choose among three tested usage settings to compare latency of the two inserted adapters against the no-adapter baseline.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "§§3, 4.1–4.2 · Table 1 and footnotes 4–5",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=5"
         },
         {
           "heading": "How the comparisons span classification and generation",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Validation task",
+              "alt": "Selected LoRA, prefix and full fine-tuning points plotted against trainable parameter count for two validation tasks.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§§5.1–5.5 · Tables 2–4 and Figure 2",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=8"
         },
         {
           "heading": "Which directions does a small correction recover?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Subspace comparison",
+              "alt": "Switch among rank comparisons, comparisons across random seeds or layers, and projection onto frozen weight directions.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 11,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=11"
+                },
+                {
+                  "number": "4",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=12"
+                },
+                {
+                  "number": "6",
+                  "page": 25,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=25"
+                },
+                {
+                  "number": "7",
+                  "page": 26,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=26"
+                },
+                {
+                  "number": "8",
+                  "page": 26,
+                  "source": "https://arxiv.org/pdf/2106.09685v2#page=26"
+                }
+              ]
+            }
+          ],
           "ref": "§§7.2–7.3 · Figures 3–4 and Table 7",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=11"
         }
       ],
-      "figures": 5,
-      "controls": 3
+      "figures": 10,
+      "controls": 8
     },
     {
       "id": "gpt3",
@@ -882,54 +2484,689 @@
         {
           "heading": "What actually scaled from the smallest model to 175B?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "View of model scaling",
+              "alt": "Switch between training budget, qualitative validation performance over compute, and full versus local attention.",
+              "refs": [
+                {
+                  "number": "2.2",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=9"
+                },
+                {
+                  "number": "3.1",
+                  "page": 11,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=11"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "In-context learning comparison",
+              "alt": "Compare schematic learning trajectories across example counts or model size.",
+              "refs": [
+                {
+                  "number": "1.2",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=4"
+                },
+                {
+                  "number": "1.3",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.1, 2.3 · Table 2.1 and Figures 2.2, 3.1",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=8"
         },
         {
           "heading": "How the training mix sampled 300 billion tokens",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Training source",
+              "alt": "Choose a training corpus to compare its share of the sample mix and the number of equivalent passes.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 · Table 2.2 and Appendix A",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=9"
         },
         {
           "heading": "How were prompts and answers scored?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "How the task is specified",
+              "alt": "Comparing fine-tuning with zero-, one-, and few-shot prompting separates weight updates from examples shown in the input.",
+              "refs": [
+                {
+                  "number": "1.1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=3"
+                },
+                {
+                  "number": "2.1",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Multiple-choice and completion case",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.1",
+                  "page": 50,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=50"
+                },
+                {
+                  "number": "G.3",
+                  "page": 51,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=51"
+                },
+                {
+                  "number": "G.4",
+                  "page": 52,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=52"
+                },
+                {
+                  "number": "G.5",
+                  "page": 52,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=52"
+                },
+                {
+                  "number": "G.8",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.9",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.11",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.12",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.16",
+                  "page": 54,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=54"
+                },
+                {
+                  "number": "G.17",
+                  "page": 55,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=55"
+                },
+                {
+                  "number": "G.21",
+                  "page": 56,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=56"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-3",
+              "label": "Inference and reference case",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.2",
+                  "page": 51,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=51"
+                },
+                {
+                  "number": "G.7",
+                  "page": 52,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=52"
+                },
+                {
+                  "number": "G.10",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.13",
+                  "page": 53,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=53"
+                },
+                {
+                  "number": "G.14",
+                  "page": 54,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=54"
+                },
+                {
+                  "number": "G.30",
+                  "page": 58,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=58"
+                },
+                {
+                  "number": "G.31",
+                  "page": 59,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=59"
+                },
+                {
+                  "number": "G.32",
+                  "page": 59,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=59"
+                },
+                {
+                  "number": "G.33",
+                  "page": 59,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=59"
+                }
+              ]
+            }
+          ],
           "ref": "§2.4 · Figure 2.1 and Appendix G",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=10"
         },
         {
           "heading": "Examples helped on several tasks and barely moved others",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Reading and factual answer case",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.6",
+                  "page": 52,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=52"
+                },
+                {
+                  "number": "G.15",
+                  "page": 54,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=54"
+                },
+                {
+                  "number": "G.18",
+                  "page": 55,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=55"
+                },
+                {
+                  "number": "G.20",
+                  "page": 56,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=56"
+                },
+                {
+                  "number": "G.24",
+                  "page": 56,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=56"
+                },
+                {
+                  "number": "G.25",
+                  "page": 57,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=57"
+                },
+                {
+                  "number": "G.28",
+                  "page": 58,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=58"
+                },
+                {
+                  "number": "G.29",
+                  "page": 58,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=58"
+                },
+                {
+                  "number": "G.34",
+                  "page": 59,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=59"
+                },
+                {
+                  "number": "G.35",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Translation direction",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.36",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                },
+                {
+                  "number": "G.37",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                },
+                {
+                  "number": "G.38",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                },
+                {
+                  "number": "G.39",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                },
+                {
+                  "number": "G.40",
+                  "page": 60,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=60"
+                },
+                {
+                  "number": "G.41",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-3",
+              "label": "Completion benchmark",
+              "alt": "Switch completion benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.2",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=12"
+                },
+                {
+                  "number": "H.5",
+                  "page": 65,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=65"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-4",
+              "label": "Closed-book QA benchmark",
+              "alt": "Switch closed-book qa benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.3",
+                  "page": 14,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=14"
+                },
+                {
+                  "number": "H.7",
+                  "page": 66,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=66"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-5",
+              "label": "Translation score and direction",
+              "alt": "Switch translation score and direction and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.4",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=15"
+                },
+                {
+                  "number": "H.11",
+                  "page": 67,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=67"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-6",
+              "label": "Coreference benchmark",
+              "alt": "Switch coreference benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.5",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=16"
+                },
+                {
+                  "number": "H.3",
+                  "page": 64,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=64"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-7",
+              "label": "Commonsense benchmark",
+              "alt": "Switch commonsense benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.6",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=17"
+                },
+                {
+                  "number": "H.6",
+                  "page": 66,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=66"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-8",
+              "label": "Reading comprehension benchmark",
+              "alt": "Switch reading comprehension benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.7",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=19"
+                },
+                {
+                  "number": "H.8",
+                  "page": 66,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=66"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-9",
+              "label": "SuperGLUE benchmark",
+              "alt": "Switch superglue benchmark and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.8",
+                  "page": 20,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=20"
+                },
+                {
+                  "number": "H.1",
+                  "page": 64,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=64"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-10",
+              "label": "Adversarial inference round",
+              "alt": "Switch adversarial inference round and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.9",
+                  "page": 21,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=21"
+                },
+                {
+                  "number": "H.9",
+                  "page": 66,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=66"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.1–3.8 · Tables 3.1–3.8",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=19"
         },
         {
           "heading": "Synthetic tasks probe what a prompt can teach on the spot",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Word manipulation case",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.19",
+                  "page": 55,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=55"
+                },
+                {
+                  "number": "G.22",
+                  "page": 56,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=56"
+                },
+                {
+                  "number": "G.23",
+                  "page": 56,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=56"
+                },
+                {
+                  "number": "G.26",
+                  "page": 57,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=57"
+                },
+                {
+                  "number": "G.27",
+                  "page": 57,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=57"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Arithmetic prompt",
+              "alt": "Select a task to see a concrete, original example of the input prefix and the intended answer format.",
+              "refs": [
+                {
+                  "number": "G.42",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.43",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.44",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.45",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.46",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.47",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.48",
+                  "page": 61,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=61"
+                },
+                {
+                  "number": "G.49",
+                  "page": 62,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=62"
+                },
+                {
+                  "number": "G.50",
+                  "page": 62,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=62"
+                },
+                {
+                  "number": "G.51",
+                  "page": 62,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=62"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Arithmetic evaluation",
+              "alt": "Switch arithmetic evaluation and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.10",
+                  "page": 22,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=22"
+                },
+                {
+                  "number": "H.4",
+                  "page": 65,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=65"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-4",
+              "label": "String manipulation evaluation",
+              "alt": "Switch string manipulation evaluation and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.11",
+                  "page": 24,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=24"
+                },
+                {
+                  "number": "H.10",
+                  "page": 67,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=67"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-5",
+              "label": "Evaluation score",
+              "alt": "Switch evaluation score and compare zero-, one-, and few-shot scores across the eight GPT-3 model sizes.",
+              "refs": [
+                {
+                  "number": "3.12",
+                  "page": 25,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=25"
+                },
+                {
+                  "number": "H.2",
+                  "page": 64,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=64"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.9.1–3.9.3 · Tables 3.9–3.10 and Figure 3.12",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=23"
         },
         {
           "heading": "A convincing continuation can still change the facts",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "News-detection view",
+              "alt": "Switch between model-detection rates, the hardest and easiest generated articles to detect, and time spent deciding.",
+              "refs": [
+                {
+                  "number": "3.13",
+                  "page": 27,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=27"
+                },
+                {
+                  "number": "3.14",
+                  "page": 28,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=28"
+                },
+                {
+                  "number": "3.15",
+                  "page": 28,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=28"
+                },
+                {
+                  "number": "E.1",
+                  "page": 47,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=47"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Generation example",
+              "alt": "Toy novel-word, grammar-edit and poem prompts illustrate three forms of open-ended generation in the paper.",
+              "refs": [
+                {
+                  "number": "3.16",
+                  "page": 29,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=29"
+                },
+                {
+                  "number": "3.17",
+                  "page": 30,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=30"
+                },
+                {
+                  "number": "F.1",
+                  "page": 49,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=49"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.9.4–3.9.6 · Tables 3.11–3.12 and Figure 3.17",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=27"
         },
         {
           "heading": "Audit what was already in the training set",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Generalization check",
+              "alt": "Switch between a schematic training and validation loss view, and exact full and filtered accuracy on three audited tasks.",
+              "refs": [
+                {
+                  "number": "4.1",
+                  "page": 31,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=31"
+                },
+                {
+                  "number": "4.2",
+                  "page": 32,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=32"
+                }
+              ]
+            }
+          ],
           "ref": "§§4–5 · Figures 4.1–4.2 and Appendix C",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=32"
         },
         {
           "heading": "Scale leaves questions about bias, misuse and cost",
           "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Sentiment audit step",
+              "alt": "Follow the racial-sentiment audit from controlled prompts to word scoring and comparison across models.",
+              "refs": [
+                {
+                  "number": "6.1",
+                  "page": 38,
+                  "source": "https://arxiv.org/pdf/2005.14165v4#page=38"
+                }
+              ]
+            }
+          ],
           "ref": "§§6.1–6.3 · Figure 6.1 and Tables 6.1–6.2",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=39"
         }
       ],
-      "figures": 5,
-      "controls": 3
+      "figures": 30,
+      "controls": 28
     },
     {
       "id": "nerf",
@@ -945,42 +3182,148 @@
         {
           "heading": "One position, different looks",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Virtual view angle",
+              "alt": "Two marked scene positions remain fixed while a moving camera sees different colored reflections.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Field output to trace",
+              "alt": "A position-only trunk predicts density, while a direction vector joins the position features on the color path.",
+              "refs": [
+                {
+                  "number": "7",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=18"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Figures 2–3 · Appendix A, Figure 7",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=5"
         },
         {
           "heading": "Derive the color weights along a camera ray",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Ray rendering step",
+              "alt": "Stratified points on a ray receive density and color, then contribute to one rendered pixel.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§4 · Equations 1–3",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=6"
         },
         {
           "heading": "Give the network coordinates at several scales",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Fine-detail variant",
+              "alt": "A stylized reflective tread exposes the different effects of removing directional color and coordinate encoding.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§5.1 · Equation 4 · Figure 4",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=7"
         },
         {
           "heading": "Train both passes, then render with the fine pass",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Sampling pass",
+              "alt": "The coarse and fine passes select points along the same ray, with more points in a high-weight region on the fine pass.",
+              "refs": []
+            }
+          ],
           "ref": "§5.2–5.3 · Equations 5–6",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=9"
         },
         {
           "heading": "Check what each component contributed",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Ablation to compare",
+              "alt": "The full model’s PSNR is compared with an ablation or a smaller set of training views.",
+              "refs": []
+            }
+          ],
           "ref": "§6.4 · Table 2",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=14"
         },
         {
           "heading": "Understand which views the test actually holds out",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Novel-view demonstration stage",
+              "alt": "A toy object is seen by several input cameras and then along a ray from a different virtual camera.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=2"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Held-out scene type",
+              "alt": "Select a synthetic rigging, a real fern, or a diffuse pedestal to see schematic comparison details and an exact test-set PSNR.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 11,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=11"
+                },
+                {
+                  "number": "6",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=12"
+                },
+                {
+                  "number": "8",
+                  "page": 22,
+                  "source": "https://arxiv.org/pdf/2003.08934v2#page=22"
+                }
+              ]
+            }
+          ],
           "ref": "§6.1–6.3 · Table 1 · Appendix A",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=10"
         }
       ],
-      "figures": 6,
-      "controls": 4
+      "figures": 14,
+      "controls": 12
     },
     {
       "id": "vit",
@@ -996,36 +3339,179 @@
         {
           "heading": "Follow one turn through a ViT encoder block",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Vision Transformer stage",
+              "alt": "A gridded bird scene becomes patch tokens, enters the encoder with a class token, and yields a bird label.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Equations 1–4 · Appendix A",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=3"
         },
         {
           "heading": "Change the resolution while preserving the patch rule",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Input resolution",
+              "alt": "Increasing input image resolution expands the patch grid and its pairwise attention map.",
+              "refs": [
+                {
+                  "number": "12",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=19"
+                }
+              ]
+            }
+          ],
           "ref": "§3.2 · Appendix B.1",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=4"
         },
         {
           "heading": "Measure how scale changes the useful model size",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Pre-training data scale",
+              "alt": "Exact ViT-Base and ViT-Large ImageNet transfer accuracies are paired with a schematic few-shot curve comparison.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=7"
+                },
+                {
+                  "number": "4",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Scaling choice",
+              "alt": "A schematic plot highlights reported few-shot trends for depth, patch size, width and increasing all dimensions.",
+              "refs": [
+                {
+                  "number": "8",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=16"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 and §4.3 · Figures 3–4 · Appendix D.1, Table 5",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=15"
         },
         {
           "heading": "Compare pure, hybrid, and convolutional models",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "VTAB group",
+              "alt": "Three bars compare Vision Transformer variants on the chosen group of VTAB tasks.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Efficiency comparison",
+              "alt": "Schematic model frontier plots contrast total pre-training compute, axial compute, and measured inference speed.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=7"
+                },
+                {
+                  "number": "13",
+                  "page": 20,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=20"
+                }
+              ]
+            }
+          ],
           "ref": "§4.2 and §4.4 · Tables 1–2 · Figure 5",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=7"
         },
         {
           "heading": "Inspect what the model learned about flat images",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Attention map example",
+              "alt": "A heat map over an original illustration moves its strongest region with the pictured object.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=8"
+                },
+                {
+                  "number": "14",
+                  "page": 21,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=21"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Learned representation view",
+              "alt": "Toggle among schematic projection filters, learned position similarities, and attention distances by layer.",
+              "refs": [
+                {
+                  "number": "7",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=9"
+                },
+                {
+                  "number": "10",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=18"
+                },
+                {
+                  "number": "11",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=18"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Classifier readout",
+              "alt": "The final classifier reads either only the class token or an average of the patch vectors.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2010.11929v2#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "§4.5 · Figures 6–7 · Appendix D.3–D.4",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 15,
+      "controls": 11
     },
     {
       "id": "vae",
@@ -1041,42 +3527,125 @@
         {
           "heading": "Which way does the model run?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Direction",
+              "alt": "An observed digit is used to infer a distribution over latent codes. In the generative direction a shared decoder makes an image from a code.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1312.6114v11#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1 · Figure 1",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=2"
         },
         {
           "heading": "Two KL divergences do different jobs",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Posterior gap in nats",
+              "alt": "A lower bound approaches a fixed log likelihood as the discrepancy to the true posterior falls.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 · Equations 1–3",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=3"
         },
         {
           "heading": "How to differentiate a random draw",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Encoder mean μ",
+              "alt": "Three samples all move with the mean while the same three noise draws remain fixed.",
+              "refs": []
+            }
+          ],
           "ref": "§§2.3–2.4 · Algorithm 1",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=4"
         },
         {
           "heading": "What does the decoder predict?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Predicted value",
+              "alt": "One predicted brightness controls a binary probability bar and the location of a continuous bell curve.",
+              "refs": []
+            }
+          ],
           "ref": "§3 · Appendix C",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=11"
         },
         {
           "heading": "What did the wake-sleep comparison test?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Compute checkpoint",
+              "alt": "A moving point follows two schematic training curves, comparing the same compute budget across learning methods.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1312.6114v11#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§5 · Figure 2",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=7"
         },
         {
           "heading": "A second experiment checks the bound",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Training set",
+              "alt": "Two small data comparisons and a missing Monte Carlo EM run in the full data comparison.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1312.6114v11#page=8"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Latent traversal",
+              "alt": "Smooth changes across adjacent codes are compared to sampling unrelated codes from the same grid.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 10,
+                  "source": "https://arxiv.org/pdf/1312.6114v11#page=10"
+                },
+                {
+                  "number": "5",
+                  "page": 10,
+                  "source": "https://arxiv.org/pdf/1312.6114v11#page=10"
+                }
+              ]
+            }
+          ],
           "ref": "Figure 3 · Appendices D–F",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=8"
         }
       ],
-      "figures": 7,
-      "controls": 5
+      "figures": 13,
+      "controls": 11
     },
     {
       "id": "clip",
@@ -1092,48 +3661,247 @@
         {
           "heading": "Why match captions instead of writing them?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Learning objective",
+              "alt": "At comparable zero-shot performance the normalized work falls from 12 units for captions to four for a bag of words and one for matching.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.2–2.3 · Figure 2",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=3"
         },
         {
           "heading": "How one batch produces a billion comparisons",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Pairs in a miniature batch",
+              "alt": "An expanding square of pairwise scores. Only the diagonal cells are the original pairings.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "Softmax direction",
+              "alt": "Select a row to compare descriptions or a column to compare images. One high-scoring cell is shared between directions.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=2"
+                },
+                {
+                  "number": "3",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "Figure 3 · §§2.4–2.5",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=4"
         },
         {
           "heading": "What is trained and what can be reused?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Feature comparison",
+              "alt": "The experiment changes from a five-model compute sweep to a 27-task feature comparison, then to a test on tasks outside ImageNet.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 11,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=11"
+                },
+                {
+                  "number": "10",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=12"
+                },
+                {
+                  "number": "11",
+                  "page": 13,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=13"
+                },
+                {
+                  "number": "12",
+                  "page": 14,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=14"
+                },
+                {
+                  "number": "20",
+                  "page": 41,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=41"
+                }
+              ]
+            }
+          ],
           "ref": "§§2.4–2.5 · Training",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=5"
         },
         {
           "heading": "Can a sentence make a better classifier?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Description set",
+              "alt": "An image is matched with raw labels, multiple prompts for one class, or rendered text for a sentiment task.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=7"
+                },
+                {
+                  "number": "19",
+                  "page": 38,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=38"
+                },
+                {
+                  "number": "21",
+                  "page": 42,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=42"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Benchmark",
+              "alt": "A diverging bar compares a zero-shot classifier with a supervised ResNet-50 probe on five datasets.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=8"
+                },
+                {
+                  "number": "22",
+                  "page": 43,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=43"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-3",
+              "label": "Task for the same frozen features",
+              "alt": "One bar extends along a log scale of labeled examples per class needed to match a zero-shot predictor. The task changes the crossover point.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=9"
+                },
+                {
+                  "number": "7",
+                  "page": 10,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=10"
+                },
+                {
+                  "number": "8",
+                  "page": 10,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=10"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Figures 4–5",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=8"
         },
         {
           "heading": "Will the accuracy travel to new photos?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Adaptation stage",
+              "alt": "A point moves right as standard test accuracy rises but downward as performance on unfamiliar images drops. The vertical distance from the trend shrinks.",
+              "refs": [
+                {
+                  "number": "13",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=15"
+                },
+                {
+                  "number": "14",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=16"
+                },
+                {
+                  "number": "15",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "§3.3 · Figures 14–15",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=15"
         },
         {
           "heading": "What did the evaluation rule out?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Study question",
+              "alt": "A pet recognition comparison changes into an audit of 35 datasets for significant overlap effects.",
+              "refs": [
+                {
+                  "number": "16",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=18"
+                },
+                {
+                  "number": "17",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=19"
+                }
+              ]
+            }
+          ],
           "ref": "§4 · Table 2 and §5",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=17"
         },
         {
           "heading": "How a label list changes who gets hurt",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Add the child category",
+              "alt": "A bar chart compares harmful assignment rates across three younger age groups when one option changes.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-7-2",
+              "label": "Group denominator",
+              "alt": "Two groups with four images assigned a given label have different percentages when the number of pictures changes.",
+              "refs": [
+                {
+                  "number": "18",
+                  "page": 24,
+                  "source": "https://arxiv.org/pdf/2103.00020v1#page=24"
+                }
+              ]
+            }
+          ],
           "ref": "§7 · Table 7",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=22"
         }
       ],
-      "figures": 7,
-      "controls": 5
+      "figures": 17,
+      "controls": 15
     },
     {
       "id": "latent",
@@ -1149,48 +3917,321 @@
         {
           "heading": "Which details survive compression?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Downsampling stages",
+              "alt": "The same mountain scene is sampled into successively coarser square cells. Small ripples and a distant sun disappear before the horizon.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=1"
+                },
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Perceptual image compression",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=3"
         },
         {
           "heading": "What gets updated during denoising?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Conditioning signal",
+              "alt": "A box locates the cat, a mask marks unknown pixels, or a text query supplies a feature. Each steers spatial locations on the latent grid.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=4"
+                },
+                {
+                  "number": "8",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=7"
+                },
+                {
+                  "number": "16",
+                  "page": 21,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=21"
+                }
+              ]
+            }
+          ],
           "ref": "§§3.2–3.3 · Equations 2–3 and Figure 3",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=4"
         },
         {
           "heading": "How small should the grid be?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Compression experiment",
+              "alt": "A fixed grid budget is compared with a decoder’s ability to preserve the mountain scene at four compression factors.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
+                },
+                {
+                  "number": "7",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
+                },
+                {
+                  "number": "17",
+                  "page": 22,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=22"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1 · Figures 6–7",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
         },
         {
           "heading": "How strongly should a prompt steer the picture?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "paper-4",
+              "label": "Guidance scale",
+              "alt": "A moving dot shows the guided prediction as a multiple of the difference between a blank prompt and a text prediction.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-4-1",
+              "label": "Prompt expansion",
+              "alt": "The same prompt grows from mountains to mountains at sunset, then extends the scene across a wider grid.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
+                },
+                {
+                  "number": "13",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=15"
+                }
+              ]
+            }
+          ],
           "ref": "§4.3 · Table 2",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
         },
         {
           "heading": "Which pictures disappear when scores improve?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "ImageNet setting",
+              "alt": "Two bars for precision and recall move in opposite directions as classifier-free guidance is added.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Gallery guidance scale",
+              "alt": "At guidance three and five a long purple arrow amplifies the same small difference between two predictions.",
+              "refs": [
+                {
+                  "number": "26",
+                  "page": 37,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=37"
+                },
+                {
+                  "number": "27",
+                  "page": 38,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=38"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Training collection",
+              "alt": "Four draws share a type of scene but differ in details. The slider changes which population supplies the examples.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=5"
+                },
+                {
+                  "number": "28",
+                  "page": 39,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=39"
+                },
+                {
+                  "number": "29",
+                  "page": 40,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=40"
+                },
+                {
+                  "number": "30",
+                  "page": 41,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=41"
+                },
+                {
+                  "number": "31",
+                  "page": 42,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=42"
+                }
+              ]
+            }
+          ],
           "ref": "Tables 1 and 3 · ImageNet",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=7"
         },
         {
           "heading": "What does it mean to restore an image?",
           "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Wide-canvas condition",
+              "alt": "Four adjacent strips initially have conflicting horizons. A coarse guide aligns them. A semantic map assigns land, water and sky.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=7"
+                },
+                {
+                  "number": "12",
+                  "page": 14,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=14"
+                },
+                {
+                  "number": "14",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=18"
+                },
+                {
+                  "number": "23",
+                  "page": 34,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=34"
+                },
+                {
+                  "number": "24",
+                  "page": 35,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=35"
+                },
+                {
+                  "number": "25",
+                  "page": 36,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=36"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Latent standard deviation",
+              "alt": "A rescaled signal bar grows with the square of standard deviation while the noise bar remains fixed.",
+              "refs": [
+                {
+                  "number": "15",
+                  "page": 20,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=20"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-6-3",
+              "label": "Recovered texture",
+              "alt": "A single small image patch can become smooth or acquire fine stripes in more than one arrangement.",
+              "refs": [
+                {
+                  "number": "10",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=8"
+                },
+                {
+                  "number": "18",
+                  "page": 23,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=23"
+                },
+                {
+                  "number": "19",
+                  "page": 30,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=30"
+                },
+                {
+                  "number": "20",
+                  "page": 31,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=31"
+                }
+              ]
+            }
+          ],
           "ref": "§§4.4–4.5 · Tables 4–6",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=8"
         },
         {
           "heading": "When does the first stage become a liability?",
           "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Object removal",
+              "alt": "A spire is selected, covered by a mask and replaced with two different possible mountain backgrounds.",
+              "refs": [
+                {
+                  "number": "11",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=9"
+                },
+                {
+                  "number": "21",
+                  "page": 32,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=32"
+                },
+                {
+                  "number": "22",
+                  "page": 33,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=33"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-7-2",
+              "label": "Neighbor search",
+              "alt": "One generated example is separated by a divider from three similar but different images in the training collection.",
+              "refs": [
+                {
+                  "number": "32",
+                  "page": 43,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=43"
+                },
+                {
+                  "number": "33",
+                  "page": 44,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=44"
+                },
+                {
+                  "number": "34",
+                  "page": 45,
+                  "source": "https://arxiv.org/pdf/2112.10752v2#page=45"
+                }
+              ]
+            }
+          ],
           "ref": "Table 7 · Limitations and societal impact",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=9"
         }
       ],
-      "figures": 7,
-      "controls": 5
+      "figures": 19,
+      "controls": 17
     },
     {
       "id": "dqn",
@@ -1206,36 +4247,100 @@
         {
           "heading": "What counts as the same situation?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Recent camera frame",
+              "alt": "A parcel robot moves across four camera frames. Each frame appears in a four-layer input stack.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1312.5602v1#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2 and §4.1",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=5"
         },
         {
           "heading": "Why does the target use the best next move?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Chance of clear road (%)",
+              "alt": "Two possible post-turn views give sample targets of 7.2 or 1.8. The expected target weights them by how likely each view is.",
+              "refs": []
+            }
+          ],
           "ref": "§2 · Equations 1–3",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=3"
         },
         {
           "heading": "Who tried the move and who gets credit?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Transition step",
+              "alt": "Three highlighted steps separate the action that was recorded from the future value used in its update.",
+              "refs": []
+            }
+          ],
           "ref": "§4 · Algorithm 1",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=5"
         },
         {
           "heading": "What made the seven-game experiment comparable?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Evidence to inspect",
+              "alt": "Four selectable schematic trend lines cover recorded reward or estimated action value for Breakout and Seaquest.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1312.5602v1#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Moment in the value trace",
+              "alt": "The value rises when a reward becomes possible, peaks just before it arrives and falls afterward.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1312.5602v1#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§5–5.2 · Figures 2–3",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=6"
         },
         {
           "heading": "How much did the result vary by game?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Game to compare",
+              "alt": "Compare the reported agent scores and human median one Atari game at a time.",
+              "refs": []
+            }
+          ],
           "ref": "§5.3 · Table 1",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=8"
         }
       ],
-      "figures": 7,
-      "controls": 4
+      "figures": 12,
+      "controls": 9
     },
     {
       "id": "dreamer",
@@ -1251,36 +4356,182 @@
         {
           "heading": "What does the world model remember?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Dreamer loop phase",
+              "alt": "A three-part loop distinguishes fitting a model from real experience, training in imagination, and acting in the real environment.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=3"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Observation or predicted step",
+              "alt": "Five context camera frames are followed by five checkpoints during 45 predicted steps.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 5,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=5"
+                }
+              ]
+            }
+          ],
           "ref": "§2 and §4 · Equations 1 and 9–10",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=6"
         },
         {
           "heading": "What does the critic add to an imagined return?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Two-step weight λ",
+              "alt": "The blended return moves on a line between the one-step estimate of 0.54 and the two-step estimate of 1.224.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "Control task",
+              "alt": "Switch between the four imagination-horizon experiments and compare Dreamer, an actor without a value model and PlaNet.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Equations 4–6 and Figure 4",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=4"
         },
         {
           "heading": "How can a future imagined reward change an early push?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Steps for credit to travel back",
+              "alt": "A reward forecast at the end of imagined states sends a gradient back to an early action.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 1,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=1"
+                }
+              ]
+            }
+          ],
           "ref": "§3 · Equations 3 and 7–8",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=5"
         },
         {
           "heading": "Why learn an actor if the model can already plan?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Which control problem?",
+              "alt": "Toggle between a delayed-reward hop and a steady walk to compare the information available to a short planning horizon.",
+              "refs": [
+                {
+                  "number": "7",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=7"
+                },
+                {
+                  "number": "10",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "§2–3, §6 and Appendix D · Figures 4 and 10",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=17"
         },
         {
           "heading": "Which parts of the evidence concern experience, compute or representation?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Control scene",
+              "alt": "Five original icons represent the Cup, Acrobot, Hopper, Walker and Quadruped visual benchmarks.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=2"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Compare suite mean or select a task",
+              "alt": "Compare exact reported values of Dreamer, PlaNet and D4PG for the aggregate and four individual control tasks.",
+              "refs": [
+                {
+                  "number": "6",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Training signal",
+              "alt": "See which training targets the state model is asked to preserve under reconstruction, contrastive learning and reward-only training.",
+              "refs": [
+                {
+                  "number": "8",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=8"
+                },
+                {
+                  "number": "11",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=18"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-4",
+              "label": "Still active at this imagined step (%)",
+              "alt": "A toy continuation probability changes how much a late predicted score counts in a discrete action task.",
+              "refs": [
+                {
+                  "number": "9",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=16"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-5",
+              "label": "Action-repeat setting",
+              "alt": "Eight simulator steps show decisions held for one, two or four steps at a time.",
+              "refs": [
+                {
+                  "number": "12",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/1912.01603v3#page=19"
+                }
+              ]
+            }
+          ],
           "ref": "§6 · Figures 6 and 8",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=8"
         }
       ],
-      "figures": 7,
-      "controls": 3
+      "figures": 17,
+      "controls": 13
     },
     {
       "id": "shades",
@@ -1296,36 +4547,112 @@
         {
           "heading": "The benchmark was built for an audit",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Country pair",
+              "alt": "Three pairs of countries contributing posed portraits to Pilot Parliaments, with selectable country names and schematic portrait framing.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 4,
+                  "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=4"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Highlight audit region",
+              "alt": "Schematic geography places study countries in Africa and northern Europe, without assigning skin-type labels to anyone.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 5,
+                  "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=5"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-1-3",
+              "label": "Benchmark in focus",
+              "alt": "Composition of the Adience, IJB-A and Pilot Parliaments benchmarks by the four intersectional categories.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 6,
+                  "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=6"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1–3.5 · Tables 1–3 · Figure 3",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=7"
         },
         {
           "heading": "Follow the denominator through the audit",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Denominator view",
+              "alt": "The same 94 IBM errors divided by either all 271 cases in the darker female group or all 154 classification errors.",
+              "refs": []
+            }
+          ],
           "ref": "§4.2–4.4 · Table 4 · Supplement Tables 1–2",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
         },
         {
           "heading": "The three products showed different error patterns",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Audited service",
+              "alt": "Select one of the audited services to compare the four PPB classification error rates.",
+              "refs": []
+            }
+          ],
           "ref": "§4.4–4.5 · Table 4",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
         },
         {
           "heading": "What did the more consistent photos test?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Benchmark subset",
+              "alt": "Compare error in the darker female group on the full benchmark and the South African subset at a fixed bar scale.",
+              "refs": []
+            }
+          ],
           "ref": "§4.4, §4.7 · Table 5",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=10"
         },
         {
           "heading": "What a confidence score could and could not reveal",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Reported group in focus",
+              "alt": "Compare approximate box bands of IBM confidence scores between the four annotated benchmark groups.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 11,
+                  "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11"
+                }
+              ]
+            }
+          ],
           "ref": "§4.6–5 · Figure 4",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 12,
+      "controls": 9
     },
     {
       "id": "datasheets",
@@ -1341,36 +4668,105 @@
         {
           "heading": "Start the questions before collecting the first file",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "When staff use the datasheet",
+              "alt": "The trail-camera team uses the datasheet before capture, during preparation and after publishing files.",
+              "refs": []
+            }
+          ],
           "ref": "§1–3 · Development process and workflow",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=3"
         },
         {
           "heading": "Design the composition and collection records together",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Select a collection filter",
+              "alt": "Trace archival movie reviews through retrieval, extractable ratings and a cap on reviews per author.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 16,
+                  "source": "https://arxiv.org/pdf/1803.09010v8#page=16"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1–3.3 · Motivation, composition and collection",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=5"
         },
         {
           "heading": "Reconstruct the movie-review example",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Full star scale",
+              "alt": "A toy negative review becomes a text-and-label example after explicit ratings are removed. Compare the four- and five-star labeling rules.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 15,
+                  "source": "https://arxiv.org/pdf/1803.09010v8#page=15"
+                },
+                {
+                  "number": "3",
+                  "page": 17,
+                  "source": "https://arxiv.org/pdf/1803.09010v8#page=17"
+                }
+              ]
+            }
+          ],
           "ref": "Appendix · Figures 1–3",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=17"
         },
         {
           "heading": "Distribution and maintenance matter after publication",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "paper-4",
+              "label": "Release",
+              "alt": "Two versioned dataset releases remain traceable through the corresponding benchmark runs and datasheets.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-4-1",
+              "label": "Maintenance question",
+              "alt": "Select a maintenance decision documented for Pang and Lee’s movie-review polarity dataset.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 18,
+                  "source": "https://arxiv.org/pdf/1803.09010v8#page=18"
+                }
+              ]
+            }
+          ],
           "ref": "§3.6–3.7 · Appendix, Figures 3–4",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=9"
         },
         {
           "heading": "Use unknowns to improve the next release",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Add field records",
+              "alt": "Adding camera operating hours and rejected-frame counts makes a new release more useful for dusk activity surveys.",
+              "refs": []
+            }
+          ],
           "ref": "§3.5, §4 · Impact and challenges",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=10"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 11,
+      "controls": 8
     },
     {
       "id": "cards",
@@ -1386,36 +4782,94 @@
         {
           "heading": "Build a card that another team can use",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Model card section",
+              "alt": "Interactive guide to the nine sections in the paper’s model card template, with a practical question for each.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 3,
+                  "source": "https://arxiv.org/pdf/1810.03993v2#page=3"
+                }
+              ]
+            }
+          ],
           "ref": "§4.1–4.3, §4.5–4.9 · Figure 1",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=3"
         },
         {
           "heading": "The same four cells answer four different questions",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "paper-2",
+              "label": "Read the test by",
+              "alt": "Choose whether to read the test by true dents or by parcels flagged, producing different denominators.",
+              "refs": []
+            }
+          ],
           "ref": "§4.4.1 · Classification systems",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=5"
         },
         {
           "heading": "How much evidence is there for a difference?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Error measure at threshold 0.50",
+              "alt": "Approximate values and bootstrap confidence intervals for the four intersectional age and gender groups in the smile classifier card.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1810.03993v2#page=7"
+                }
+              ]
+            }
+          ],
           "ref": "§4.4.3, §4.7, §5.1 · Figure 2",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=7"
         },
         {
           "heading": "A rating curve can test separation without choosing a threshold",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Identity-term breakdown",
+              "alt": "Selected unitary and intersectional groups of identity terms comparing versions 1 and 5 of Perspective’s toxicity model.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1810.03993v2#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§4.4.2, §5.2 · Figure 3",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=8"
         },
         {
           "heading": "Make room for missing evidence and ethical questions",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "New warehouse evidence",
+              "alt": "A placement evaluation adds a matched test and deliberate low-light stress test before the team chooses how to route parcels.",
+              "refs": []
+            }
+          ],
           "ref": "§4.3–4.9, §6",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=6"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 10,
+      "controls": 7
     },
     {
       "id": "matching",
@@ -1431,36 +4885,94 @@
         {
           "heading": "Which part is learned and which part comes from the examples?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Example to follow",
+              "alt": "A query is compared with three support images. The highlighted example’s attention weight flows to its studio label.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1606.04080v2#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1–2.1.1 · Equation 1 and Figure 1",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=2"
         },
         {
           "heading": "How can a reference set change what the model notices?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Context read",
+              "alt": "Three successive query states are linked to a support row, highlighting that each read revises the next state.",
+              "refs": []
+            }
+          ],
           "ref": "§2.1.2 and Appendix A · Equations 3–6",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=10"
         },
         {
           "heading": "What exactly does a training episode optimize?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Vote for the correct label (%)",
+              "alt": "A support-based prediction earns a larger log loss when its probability for the correct label is small.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 · Equation 2",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=4"
         },
         {
           "heading": "When did full context and more examples help?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Held-out image example",
+              "alt": "In a five-choice comparison, arrows show that Matching Networks and Inception can select different support images.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1606.04080v2#page=6"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "ImageNet evaluation split",
+              "alt": "Switch between random held-out ImageNet categories and held-out dog breeds to see matching and Inception accuracies.",
+              "refs": []
+            }
+          ],
           "ref": "§4.1.1–4.1.2 · Tables 1–3",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=7"
         },
         {
           "heading": "Does the same scheme work when the examples are sentences?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Support sentences per word",
+              "alt": "A blank in a toy query sentence is linked to daily contexts, with measured accuracy shown for one, two or three support examples.",
+              "refs": []
+            }
+          ],
           "ref": "§4.1.3 · One-shot language modeling",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 12,
+      "controls": 8
     },
     {
       "id": "maml",
@@ -1476,36 +4988,121 @@
         {
           "heading": "What is a training example at the outer level?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Task adaptation step",
+              "alt": "Three task-specific models begin at a shared parameter position and move toward different task optima.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1–2.2 · Figure 1 and Algorithm 1",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=2"
         },
         {
           "heading": "What changes when you differentiate through the inner step?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Shift in the shared start",
+              "alt": "Moving the shared start by a small amount shifts the adapted forecast by three quarters as much.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2–3.1 · Equation 1 and Algorithm 2",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=3"
         },
         {
           "heading": "What does the sine-wave trial actually test?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Adaptation progress",
+              "alt": "The forecast approaches the true sine wave over adaptation steps, including points on the far side of the observed interval.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=6"
+                },
+                {
+                  "number": "7",
+                  "page": 13,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=13"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Steps after five observations",
+              "alt": "Select one, five or ten gradient steps and compare reported squared errors for MAML and ordinary pretraining.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=6"
+                },
+                {
+                  "number": "6",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=12"
+                }
+              ]
+            }
+          ],
           "ref": "§5.1 · Figures 2–3 and Appendix C Table 2",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=6"
         },
         {
           "heading": "How does fast adaptation show up in image recognition?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Support images per class",
+              "alt": "Compare exact miniImageNet accuracy for full MAML, first-order MAML and ordinary fine-tuning at one or five shots.",
+              "refs": []
+            }
+          ],
           "ref": "§5.2 · Table 1",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=7"
         },
         {
           "heading": "What replaces the support examples for a controller?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Policy adaptation updates",
+              "alt": "A two-panel view shows measured mean returns after each update on point-mass navigation and half-cheetah direction control.",
+              "refs": [
+                {
+                  "number": "4",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=7"
+                },
+                {
+                  "number": "5",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1703.03400v3#page=8"
+                }
+              ]
+            }
+          ],
           "ref": "§3.2 and §5.3 · Algorithm 3 and Figures 4–5",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 12,
+      "controls": 8
     },
     {
       "id": "proto",
@@ -1521,36 +5118,99 @@
         {
           "heading": "Why does averaging work with squared distance?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Embedded query",
+              "alt": "Four example queries can be closer to their own class center or to another class center in a schematic embedding map.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/1703.05175v2#page=12"
+                }
+              ]
+            }
+          ],
           "ref": "§2.2–2.3 · Equations 1–6",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
         },
         {
           "heading": "How does a distance rule become a linear classifier?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Query coordinate",
+              "alt": "The distance scores and equivalent linear scores change together as the query coordinate moves.",
+              "refs": []
+            }
+          ],
           "ref": "§2.4 · Equations 7–8",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=4"
         },
         {
           "heading": "What does a training episode change?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Stage of one episode",
+              "alt": "Two groups of supports build class centers, then a separate query is scored and its true label guides training.",
+              "refs": []
+            }
+          ],
           "ref": "§2.2 and §2.5–2.6 · Algorithm 1",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
         },
         {
           "heading": "Why can training with more choices help a five-way test?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Metric or episode setting",
+              "alt": "Compare reported five-shot miniImageNet scores by metric and by the number of training classes.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 6,
+                  "source": "https://arxiv.org/pdf/1703.05175v2#page=6"
+                },
+                {
+                  "number": "4",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/1703.05175v2#page=12"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1–3.2 and Appendix B · Figure 2 and Table 5",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=13"
         },
         {
           "heading": "Where does a prototype come from with zero labeled photographs?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Support mode",
+              "alt": "Switch between averaging labeled photos and embedding attributes to obtain a single class prototype.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1703.05175v2#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§2.7 and §3.3 · Figure 1 and Table 3",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=7"
         }
       ],
-      "figures": 6,
-      "controls": 3
+      "figures": 11,
+      "controls": 8
     },
     {
       "id": "gcn",
@@ -1566,36 +5226,117 @@
         {
           "heading": "Why call it a convolution?",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Polynomial degree",
+              "alt": "A polynomial of degree zero to three allows a graph signal to travel progressively farther from the target.",
+              "refs": []
+            }
+          ],
           "ref": "§2.1–2.2 · Equations 3–8",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=2"
         },
         {
           "heading": "What can the network learn from two labels?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "From features to representations",
+              "alt": "Progressive schematic of graph input features, hidden representations and subject groupings in a two-layer GCN.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1609.02907v4#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Equations 9–10",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=4"
         },
         {
           "heading": "How did the authors test different kinds of links?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "How the relation is stored",
+              "alt": "Transform a typed directed knowledge-graph edge into two undirected entity–relation-node pairs.",
+              "refs": []
+            }
+          ],
           "ref": "§5.1–5.2 · Table 1",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=5"
         },
         {
           "heading": "What did the graph and renormalization each add?",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Propagation experiment",
+              "alt": "Compare how three ways of combining information change test accuracy on Citeseer, Cora and Pubmed.",
+              "refs": []
+            }
+          ],
           "ref": "§6.1–6.2 · Tables 2–3",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=7"
         },
         {
           "heading": "Sparse computation can still run out of memory",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Edges in the simulated graph",
+              "alt": "CPU and graphics processor training time per epoch on a logarithmic scale, with out-of-memory at ten million edges on the graphics processor.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 8,
+                  "source": "https://arxiv.org/pdf/1609.02907v4#page=8"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Representation stage",
+              "alt": "Schematic movement from club-network links to a random embedding and to progressively separated representations during supervised training.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 12,
+                  "source": "https://arxiv.org/pdf/1609.02907v4#page=12"
+                },
+                {
+                  "number": "4",
+                  "page": 13,
+                  "source": "https://arxiv.org/pdf/1609.02907v4#page=13"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Depth experiment dataset",
+              "alt": "Compare approximately read held-out accuracy when plain and residual GCNs are trained with two to ten layers on Citeseer, Cora or Pubmed.",
+              "refs": [
+                {
+                  "number": "5",
+                  "page": 14,
+                  "source": "https://arxiv.org/pdf/1609.02907v4#page=14"
+                }
+              ]
+            }
+          ],
           "ref": "§6.3–7.2 · Figure 2 · Appendix B",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 13,
+      "controls": 9
     },
     {
       "id": "sage",
@@ -1611,36 +5352,100 @@
         {
           "heading": "Follow the computation in a real batch",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "GraphSAGE step",
+              "alt": "Sample posts from two hops, combine from the outside in, and predict a label only after creating the target embedding.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 2,
+                  "source": "https://arxiv.org/pdf/1706.02216v4#page=2"
+                }
+              ]
+            }
+          ],
           "ref": "§3.1 · Algorithm 1 · Appendix A, Algorithm 2",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=12"
         },
         {
           "heading": "What can max pooling pick up that a mean dilutes?",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Neighborhood summary",
+              "alt": "Mean and max pooling summarize the same three transformed running cues differently.",
+              "refs": []
+            }
+          ],
           "ref": "§3.3 · Equations 2–3",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=5"
         },
         {
           "heading": "Learn the recipe even without community labels",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Training pair",
+              "alt": "A random walk finds a positive pair and a background sample supplies a negative pair for unsupervised graph embedding training.",
+              "refs": []
+            }
+          ],
           "ref": "§3.2 · Equation 1",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=5"
         },
         {
           "heading": "Test both later nodes and wholly new graphs",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "What the model has to generalize to",
+              "alt": "Contrast inductive evaluation on later posts in an evolving graph with evaluation on entirely held-out protein graphs.",
+              "refs": []
+            }
+          ],
           "ref": "§4.1–4.2 · Table 1",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=7"
         },
         {
           "heading": "How far should the model look?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Timing and sample-size view",
+              "alt": "Compare Reddit runtime for GraphSAGE and DeepWalk, then explore the citation task’s neighborhood size against F1 and runtime.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 7,
+                  "source": "https://arxiv.org/pdf/1706.02216v4#page=7"
+                }
+              ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Fraction replaced by feature noise (%)",
+              "alt": "Approximate citation micro-F1 curves for raw features, GraphSAGE-GCN and GraphSAGE-pool as node features are replaced by random noise.",
+              "refs": [
+                {
+                  "number": "3",
+                  "page": 19,
+                  "source": "https://arxiv.org/pdf/1706.02216v4#page=19"
+                }
+              ]
+            }
+          ],
           "ref": "§4.3–5 · Figure 2 · Theorem 1",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=8"
         }
       ],
-      "figures": 6,
-      "controls": 2
+      "figures": 12,
+      "controls": 8
     },
     {
       "id": "gat",
@@ -1656,36 +5461,88 @@
         {
           "heading": "Open up the pair-scoring rule",
           "anchor": "paper-1",
+          "animations": [
+            {
+              "anchor": "visual-1-1",
+              "label": "Attention operation",
+              "alt": "A pair of projected feature lists produces a score, then the graph combines permissible neighbors for more than one attention head.",
+              "refs": [
+                {
+                  "number": "1",
+                  "page": 4,
+                  "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
+                }
+              ]
+            }
+          ],
           "ref": "§2.1 · Equations 1–4",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=3"
         },
         {
           "heading": "Compare graph attention with equal shares",
           "anchor": "paper-2",
+          "animations": [
+            {
+              "anchor": "visual-2-1",
+              "label": "Equally scored neighbors",
+              "alt": "Increasing the number of equally scored senders divides the unit attention budget among more nodes.",
+              "refs": []
+            }
+          ],
           "ref": "§2.1–2.2 · Equations 2, 4–6 · Figure 1",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
         },
         {
           "heading": "Why use softmax for papers and sigmoid for proteins?",
           "anchor": "paper-3",
+          "animations": [
+            {
+              "anchor": "visual-3-1",
+              "label": "Final prediction rule",
+              "alt": "Hold three output scores fixed and compare mutually exclusive softmax probabilities with independent sigmoid outputs.",
+              "refs": []
+            }
+          ],
           "ref": "§3.1, §3.3 · Table 1",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=6"
         },
         {
           "heading": "Read the citation and protein results together",
           "anchor": "paper-4",
+          "animations": [
+            {
+              "anchor": "visual-4-1",
+              "label": "Benchmark comparison",
+              "alt": "Read the numerical comparison between earlier methods, an equal-attention model and GAT across the four benchmarks.",
+              "refs": []
+            }
+          ],
           "ref": "§3.4 · Tables 2–3",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=8"
         },
         {
           "heading": "What does the picture of attention show?",
           "anchor": "paper-5",
+          "animations": [
+            {
+              "anchor": "visual-5-1",
+              "label": "Attention-link display",
+              "alt": "Illustrative Cora feature projection with seven colored topic groups and increasingly visible attention links.",
+              "refs": [
+                {
+                  "number": "2",
+                  "page": 9,
+                  "source": "https://arxiv.org/pdf/1710.10903v3#page=9"
+                }
+              ]
+            }
+          ],
           "ref": "§3.4 · Figure 2 · §4",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=9"
         }
       ],
-      "figures": 7,
-      "controls": 2
+      "figures": 12,
+      "controls": 7
     }
   ]
 }

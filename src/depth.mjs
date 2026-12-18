@@ -20,16 +20,25 @@ function comparison(rows,label) {
   }).join('')+'</tr>'
   return `<div class="comparison" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead>${row(rows[0],true)}</thead><tbody>${rows.slice(1).map(r=>row(r)).join('')}</tbody></table></div>`
 }
+function visualIndex(depth){
+ const links=depth.flatMap(s=>s.art??[]).filter(f=>f.refs.length)
+ if(!links.length)return ''
+ const rows=links.sort((a,b)=>String(a.refs[0][0]).localeCompare(String(b.refs[0][0]),'en',{numeric:true})).map(f=>{
+   const ids=f.refs.map(([n])=>esc(n))
+   return '<li><a href="#'+f.anchor+'"><b>'+(ids.length>1?'Figs. ':'Fig. ')+ids.join(', ')+'</b><span>'+esc(f.label)+'</span></a></li>'
+ })
+ return '<details class="visual-index"><summary>Find a figure from the paper</summary><ul>'+rows.join('')+'</ul></details>'
+}
 export function deepDive(p,depth,figure=()=> ''){
  if(!depth.length)return ''
  const sections=depth.map((s,i)=>{
    const ref=reference(p,s)
    return `<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
      <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${s.page?' · PDF p. '+s.page:''} ↗</a>
-     ${paragraphs(s.text)}${figure(s.figure)}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
+     ${paragraphs(s.text)}${figure(s.figure)}${(s.art??[]).map(figure).join('')}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
  }).join('\n')
  return `<div id="inside" class="inside"><div class="divider"><b>Inside the paper</b><a href="#contents">Contents ↑</a></div>
- <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p></div>${sections}`
+ <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p>${visualIndex(depth)}</div>${sections}`
 }
 export function checkDepth(p,depth){
  const ids=new Set()

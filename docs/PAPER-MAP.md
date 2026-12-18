@@ -2,7 +2,9 @@
 
 Start with an illustrated guide or jump to a specific question. Each question has a companion source link. The page numbers count PDF sheets from the first page of the cited edition. Some PDF readers ignore the page link, so the section or figure label is included too.
 
-34 papers · 196 deeper sections · 59 tables · 220 illustrations · 115 controls
+34 papers · 196 deeper sections · 59 tables · 471 illustrations · 366 controls
+
+An [index of the original figures](FIGURE-MAP.md) pairs each PDF page with its interactive illustration. The [visual review](VISUAL-REVIEW.md) explains the teaching goals.
 
 These are teaching guides. Worked examples illustrate the methods. Experimental results come from the cited publications. See the [Transformer audit](TRANSFORMER-AUDIT.md) for a section-by-section comparison.
 

@@ -202,6 +202,9 @@ For the worked example, [the foundations notes](../research/foundations.md) loca
 | --- | --- |
 | `catalog.mjs` | Stable ID, short name, human headline, year, category and library order. |
 | `papers/<id>.mjs` | Default export with metadata, prose, figure functions, explanatory notes, takeaway and check. |
+| `depth/<id>.mjs` | Follow-up topics with references, tables and additional explanations. |
+| `visuals/<id>.mjs` | Animated redraws and teaching exercises linked to deeper topics. |
+| `research/figures.json` | Original figure IDs and PDF sheets checked by the builder. |
 | `covers.mjs` | Original 2.2 to 1 art. Show the article’s object or operation without requiring a caption to identify it. |
 | `src/article.mjs` | Shared header, category link, heading, numbered section anchors, outline, figures, optional details, transfer check and source. |
 | `src/graphics.js` | Shared drawing primitives available as `g` inside a figure. |
@@ -271,7 +274,7 @@ export default {
 
 ## 8. Review and hand off
 
-From the repository root, use Node 22+ for the fast guide validation. Run `npm run validate -- attention` while editing the Transformer, substituting the relevant ID for another guide. Run `npm run validate` to check the full catalog. Validation exercises serialized controls at their endpoints and defaults. The browser suite requires Python Playwright and Chromium. See the [project instructions](../README.md) for setup.
+From the repository root, use Node 22+ for the fast guide validation. Run `npm run validate -- attention` while editing the Transformer, substituting the relevant ID for another guide. Run `npm run validate` to check the full catalog. Validation checks serialized walkthrough controls at their endpoints and defaults, and all steps of companion animations. The browser suite requires Python Playwright and Chromium. See the [project instructions](../README.md) for setup.
 
 ```sh
 npm run build
@@ -304,3 +307,107 @@ For numerical comparisons, identify the dataset, denominator, split, metric dire
 ### Theme and identity
 
 Set decodeLLMs upright throughout. Use violet for LLMs and gold for the prediction tile. The dark theme uses a deep indigo surface, pale text and lighter violet links. Keep diagram ink and paper together to preserve the meaning of each color. Preview both themes on mobile and desktop. Provide keyboard controls for wide tables, diagrams, the theme and motion.
+
+## 10. Turn a paper figure into a lesson
+
+Start with a specific edition. Read the abstract, argument, footnotes, figures, tables, limitations and appendices. Write a one-line answer to “What would I misunderstand if I skipped this panel?” for **every** diagram. Mark the objects, relation, controls, units and conclusion directly against the original. Check scans visually. Caption extraction can miss labels inside images, duplicate references from the body or include a second article.
+
+In [the paper brief](PAPER-BRIEF.md), make one row per original figure. Include lettered panels in the notes. Record the first PDF sheet containing the relevant figure, counting from one. Preserve identifiers such as G.14. A repeated axis across panels can become one control if each setting has an identifiable interpretation. Separate panels that test different hypotheses. Cover unnumbered illustrations in the appropriate topic and name their source location in the caption.
+
+For a paper with no figures, use its equations, records, proof steps or experimental comparisons. Keep the original figure inventory empty. A drawing made for teaching still needs a caption explaining which values are invented. Do not assign a fictional source number.
+
+### Choose the visual operation
+
+| Source material | What to move | What must stay visible |
+| --- | --- | --- |
+| Architecture | Trace one token or message through each route. | Input, current position, destination and any bypass. |
+| Equation or proof | Change one term and carry its effect to the output. | Assumptions, zero, units and one boundary case. |
+| Learning curve | Trace a checkpoint across methods. | Same horizontal budget, axis scale and uncertainty. |
+| Ablation | Switch a single design choice. | Baseline, fixed conditions and direction of improvement. |
+| Sample sheet | Select a seed, mask or source condition. | What is observed, generated or merely illustrative. |
+| Audit or dataset | Move one item across a threshold or population. | Numerator, denominator and what the labels mean. |
+
+**Try the three attention routes.** Start with the same six source words. A self-attention query can read them all. Switch to the decoder and count the visible prefix. Cross-attention opens the source again. The learner should be able to explain why the two masks differ. Compare [the animation](https://decodellms.com/papers/attention#visual-3-1) with [Figure 1](https://arxiv.org/pdf/1706.03762v5#page=3).
+
+### Make a faithful redraw
+
+Draw the idea with the library’s own shapes. Keep the original order of operations, direction of information, signs, labels, scale conventions and exceptions. If the figure is too dense, offer a controlled view of one row, head or dataset. State exactly what was selected and what remains in the PDF. Avoid passing an illustrative thumbnail off as a generated sample.
+
+**Choose an evidence level before drawing.** Replot reported table values when possible. For measurements read from curves, state that positions are approximate and record how you read them. For a schematic, remove misleading ticks and describe the trend only. For a toy calculation, show the inputs and formula. Do not smooth between measurements in a way that implies unobserved results.
+
+**Example.** In the [diffusion rate exercise](https://decodellms.com/papers/diffusion#visual-7-1), the horizontal control advances one hundred reverse steps at a time. At 900 and 1,000 steps the rate rises from 0.11994 to 1.77581 bits per dimension. Error drops from 12.02 to 0.95. Two bars use separate scales. The caption identifies Table 4, the source behind Figure 5. This measures theoretical information cost. The paper did not produce a working file compressor.
+
+## 11. Author a new guide end to end
+
+Use a short lowercase ID throughout. Work in a clean checkout and pair each new file with the corresponding Transformer example. Read [the annotated review](VISUAL-REVIEW.md) for examples across other fields.
+
+1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `category`, numeric `year` and a headline. Choose an existing category unless updating the category rules and filters too. Add an original `save(id, background, artwork)` call in `covers.mjs`. The drawing area is 440 × 200.
+2. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Include at least three walkthrough figures, two interactive examples, a math or evidence aside, a takeaway and a transfer question with an answer.
+3. Add `depth/<id>.mjs`. Export an array of at least four substantial, uniquely headed topics. Cover the full argument even when this needs many more sections. Include at least one comparison table with a header and consistent columns.
+4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.
+5. Export the new animations from `visuals/<id>.mjs`. Every deeper topic needs a working interactive visual. Map every registered figure to an animation. When a topic has two distinct operations, give each space to be read separately.
+
+### Wire a deeper topic to a drawing
+
+This excerpt adapts the overlap calculation in a toy set. The two references below are fictitious. Substitute the real topic number, source figure and PDF page. The section number is the **one-based position** in the depth array. Its page is the source for the prose. A drawing may cite another page.
+
+```js
+// One entry in depth/<id>.mjs
+{
+  heading: 'How many cases belong to both groups?',
+  ref: 'Section 2 · Set overlap', page: 2,
+  text: 'Keep five cases fixed. Mark two as shared.',
+  table: [['Shared', 'Fraction'], ['2 of 5', '40%']],
+  after: 'Would two still be 40% in a group of ten?'
+}
+```
+
+A deep topic can also use `figure` for an additional illustration. The shared renderer places it after the explanatory text. Companion animations follow in array order, then the table and `after` text. Keep each experiment beside the claim it explains. The same files feed the guide, figure lookup and reference maps.
+
+A single original produces `refs: [['1', 2]]`. Two related originals might use `refs: [['1', 2], ['2', 6]]`. A teaching exercise with no directly adapted drawing uses `refs: []`. When you reorder the topics, update the section numbers and check every link in the regenerated maps.
+
+### A complete animated example
+
+```js
+// visuals/<id>.mjs · teaching example for topic 1
+export default [{
+  section: 1, refs: [], h: 168,
+  label: 'Shared cases', min: 0, max: 5, step: 1, value: 2,
+  alt: 'Five boxes stay in place. A check marks each shared case.',
+  draw(v, g) {
+    let svg = g.text(320, 33, 'Five cases', 24)
+    for (let i = 0; i < 5; i++) {
+      const x = 50 + 112 * i
+      svg += g.rect(x, 60, 88, 76,
+        i < v ? '#c8f2e6' : '#e6ddff', 12)
+      if (i < v) svg += g.path(
+        'M' + (x + 20) + ' 99l16 16 31 -34', '#00796e', 6)
+    }
+    return svg
+  },
+  readout(v) {
+    return v + ' of 5 cases overlap. That is ' + v * 20 + '%.'
+  },
+  note: 'Invented cases. Only the numerator changes.'
+}]
+```
+
+Recompute the three key frames independently. At zero, all boxes are empty. At two, exactly two marks appear and the readout says 40%. At five, every box has a check. An implementation changing only the percentage, with no visual change to the boxes, fails the teaching test.
+
+### Playback and verification
+
+The standard reader renders the default frame before JavaScript, then demonstrates the deeper animation once when visible. Ordered comparisons visit each short step. Continuous illustrations sweep the range. Replay starts at the low end. Manual slider input takes over. Avoid separate clocks. Use meaningful native units, whole steps for categories, and align the default and endpoints with the step size. Keep the dynamic result legible when the animation stops.
+
+Run the following from the repository root after replacing `attention` with the catalog ID. Use Node 22 or later and Python with Playwright, Chromium and Markdown installed.
+
+```sh
+npm run validate -- attention
+npm test
+python3 qa/design-pdf.py
+```
+
+- Open the built page with a local web server. Find a source figure from the index, jump to its control, then open the PDF. Verify the caption and page by eye. Count lettered panels separately in the review.
+- Check clipping at 320, 390, 768 and 1280 px in both themes. Pause and replay with a keyboard. Enlarge the drawing on a phone. Verify reduced motion, focus and an explanation usable without animation.
+- Recheck the [paper map](PAPER-MAP.md), [figure map](FIGURE-MAP.md) and `coverage.json`. Commit the source, tests and generated indexes. Rebuild the guide PDF when the instructions change. Use [the deployment guide](../DEPLOYMENT.md) to verify the release.
+
+A passing test establishes structure and behavior. It takes a reader to catch a misleading axis, a wrong unit or a missing argument. Have a second reader explain the example without the paper, then compare that explanation with the authors’ actual claim.

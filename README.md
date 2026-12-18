@@ -19,6 +19,10 @@ python3 -m http.server 8080 --directory dist
 
 Open http://localhost:8080/. For a production release, use a clean checkout. The builder writes generated covers to `assets/`, a machine-readable inventory to `coverage.json` and the static website to `dist/`.
 
+## Following an original figure
+
+Open **Inside the paper** and choose **Find a figure from the paper**. Follow a numbered entry to its animation and compare the original PDF using the links below the drawing. The [figure map](docs/FIGURE-MAP.md) lists these links across the entire library. One animation may compare several related panels. The [visual review](docs/VISUAL-REVIEW.md) records the learning questions behind this pass.
+
 ## Writing and reviewing a guide
 
 Start with [Astra’s illustrated paper design system](docs/DESIGN-SYSTEM.md) or its [printable edition](docs/DESIGN-SYSTEM.pdf). Copy the [paper brief](docs/PAPER-BRIEF.md) to plan the learner’s question, a worked example, evidence and a transfer question. The [34-guide review](docs/REVIEW.md) records what was missing in each original explanation and what a good revision should let readers do. A [printable review](docs/REVIEW.pdf) is also available.
@@ -32,6 +36,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 - Edit the reading order, introduction on the card, year and topic in `catalog.mjs`.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
+- Inventory all original figures and appendix panels using [the paper brief](docs/PAPER-BRIEF.md). Add a record in `research/figures.json` and an animation array in `visuals/<id>.mjs`. Chapters 10 and 11 of the [author guide](docs/DESIGN-SYSTEM.md) include the source mapping format, a complete animation and publication checks. Rebuild the indexes instead of editing them by hand.
 - The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.
 - `covers.mjs` draws the card artwork. Shared layout, accessibility controls and illustration primitives live in `src/`.
 - If adding categories, update category coverage in the builder and tests. Rebuild and commit the refreshed `coverage.json` with the source.
@@ -46,6 +51,8 @@ python3 -m playwright install chromium
 npm test
 python3 qa/home-screen.py
 ```
+
+To regenerate the printable manual after changing the design instructions, run `npm run build`, install Python Markdown with `python3 -m pip install Markdown` and run `python3 qa/design-pdf.py`. The script renders current artwork from the built articles and checks the page boundaries before saving the PDF.
 
 The tests start local HTTP servers. They exercise the paper filters, browser history, saved papers, keyboard navigation, small screens, diagrams and slider states. Set `SHOTS=1` when running `python3 qa/verify.py` for sample article screenshots.
 

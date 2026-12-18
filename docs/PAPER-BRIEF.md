@@ -37,3 +37,21 @@ Use this worksheet with [the design system](DESIGN-SYSTEM.md). Complete the reas
 - **Reader feedback** — Where did the reader pause? What did they predict? What changed after review?
 - **Browser checks** — Keyboard, phone, zoom, reduced motion, closed and expanded notes, alternate text.
 - **Outstanding questions**
+
+## Source figure inventory
+
+Count PDF sheets from one. Include figures embedded in scans and appendices. Check that no material belongs to an adjacent publication.
+
+| Figure and panel | Sheet | Question answered | Evidence level and units | Control and fixed quantity | What changes on screen | Limit and omitted details | Target section |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | |
+
+## Deeper topic storyboard
+
+Repeat for each topic, including topics without a published figure.
+
+- **Claim and source** — Identify the section, page and relevant equation or result.
+- **Prediction** — What can a reader predict before touching the control?
+- **Scene** — Choose a stable object or axis. Mark the changing quantity with position or shape as well as color.
+- **Frames** — Sketch the minimum, default, a boundary case and maximum. Record the expected readout for each.
+- **Checks** — Inspect the paused default, replay, user takeover, narrow screen, dark mode, source links and the final explanation.

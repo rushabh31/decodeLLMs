@@ -79,6 +79,7 @@
   let paused=read('motion',matchMedia('(prefers-reduced-motion: reduce)').matches)
   function sync(){
     document.body.classList.toggle('still',!!paused)
+    document.dispatchEvent(new CustomEvent('guide-motion',{detail:paused}))
     motion.setAttribute('aria-pressed',String(paused))
     motion.innerHTML='<svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">'+(paused?'<path d="M4 2L16 9 4 16Z"/>':'<rect x="3" y="2" width="4" height="14" rx="1"/><rect x="11" y="2" width="4" height="14" rx="1"/>')+'</svg>'+(paused?'Resume motion':'Pause motion')
   }
@@ -86,8 +87,22 @@
   motion.onclick=()=>{paused=!paused;sync();write('motion',paused)}
   document.querySelectorAll('[data-widget]').forEach(box=>{
    const {draw,readout}=window.widgets[+box.dataset.widget],slider=box.querySelector('input'),svg=box.querySelector('svg')
-   const touched=()=>{manual=true;obs?.disconnect()}
-   let manual=false,live=false,obs,time=0,last=0,frame
+   const button=document.createElement('button')
+   button.type='button'
+   button.className='play-figure'
+   box.querySelector('.control').append(button)
+   const name=box.querySelector('label').textContent
+   const start=+slider.value,lo=+slider.min,hi=+slider.max,steps=Math.round((hi-lo)/+slider.step)
+   const ordered=!!box.closest('.study')
+   const duration=ordered?Math.max(5800,Math.min(13600,1550*(steps+1))):6200
+   let live=false,frame,elapsed=0,last=0,playing=!paused,requested=false,done=false
+   function display(){
+     const action=playing?'Pause':elapsed&&!done?'Continue':'Replay'
+     button.title=action+' animation'
+     button.setAttribute('aria-label',button.title+' · '+name)
+     button.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">'+(playing?'<path d="M5 3H8V17H5ZM12 3H15V17H12Z"/>':action==='Replay'?'<path d="M4 8A7 7 0 1 1 4 13M4 3V8H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M5 3L17 10 5 17Z"/>')+'</svg>'
+   }
+   function touched(){requested=true;playing=false;done=true;cancelAnimationFrame(frame);display()}
    const update=()=>{
      const v=+slider.value
      box.querySelector('output').textContent=slider.value
@@ -101,27 +116,50 @@
    if(readout)slider.setAttribute('aria-valuetext',slider.value+'. '+readout(+slider.value))
    for(const name of ['pointerdown','focus','keydown'])slider.addEventListener(name,touched)
    slider.oninput=()=>{touched();update()}
-   const start=+slider.value,lo=+slider.min,hi=+slider.max
    const delta=(start-lo>hi-start?lo-start:hi-start)
    function demo(now){
-     if(!live||manual)return
-     if(!paused)time+=Math.min(now-last,70)
+     if(!playing||!live)return
+     if(last)elapsed+=Math.min(100,now-last)
      last=now
-     if(time>1150&&!paused){
-       const p=Math.min(1,(time-1150)/6200),previous=slider.value
-       slider.value=p>=1?start:start+delta*Math.sin(Math.PI*p)**2
-       if(slider.value!==previous)update()
-       if(p>=1){obs.disconnect();return}
+     const p=Math.min(1,Math.max(0,(elapsed-850)/duration))
+     if(p>0){
+       const previous=slider.value
+       if(ordered){
+         // A discrete sequence must visit the first and last stages, even if the
+         // author's initial still is in the middle. Let each short step linger.
+         const f=steps<12?Math.min(steps,Math.floor(p*(steps+1)))/steps:p
+         slider.value=lo+f*(hi-lo)
+       }else slider.value=p===1?start:start+delta*Math.sin(Math.PI*p)**2
+       if(previous!==slider.value)update()
+       if(p===1){playing=false;done=true;display();return}
      }
      frame=requestAnimationFrame(demo)
    }
-   if('IntersectionObserver' in window){
-    obs=new IntersectionObserver(entries=>{
-      live=entries[0].isIntersecting
-      cancelAnimationFrame(frame)
-      if(live){last=performance.now();frame=requestAnimationFrame(demo)}
-    },{threshold:.35})
-    obs.observe(box)
+   function schedule(){
+     cancelAnimationFrame(frame)
+     last=0
+     if(live&&playing)frame=requestAnimationFrame(demo)
+     display()
    }
+   button.onclick=()=>{
+     requested=true
+     if(done){elapsed=0;done=false}
+     if(!playing&&elapsed===0){slider.value=ordered?lo:start;update()}
+     playing=!playing
+     schedule()
+   }
+   document.addEventListener('guide-motion',e=>{
+     if(e.detail)playing=false
+     else if(!requested&&!done)playing=true
+     schedule()
+   })
+   display()
+   if('IntersectionObserver' in window){
+    const obs=new IntersectionObserver(([e])=>{
+      live=e.isIntersecting&&e.intersectionRatio>=.18
+      schedule()
+    },{threshold:[0,.18]})
+    obs.observe(box)
+   }else{live=true;playing=false;display()}
   })
 })()

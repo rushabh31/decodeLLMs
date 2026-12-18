@@ -1,3 +1,4 @@
+import {links} from './visuals.mjs'
 import {themeButton,themeHead} from './theme.mjs'
 import {deepDive} from './depth.mjs'
 import './graphics.js'
@@ -18,9 +19,8 @@ export function end(c,p) {
  <div class="pair">${other.map(z=>`<a href="${z.id}.html"><img width="440" height="200" loading="lazy" src="../assets/${z.id}.svg" alt=""><b>${esc(z.name)}</b><span>${esc(z.headline)} →</span></a>`).join('')}</div>
  <a href="../index.html" class="allpapers">← All illustrated papers</a></aside>`
 }
-export function article(p,depth=[]) {
- const c=catalog.find(x=>x.id===p.id)
- if(!c)throw Error('Bad id '+p.id)
+export function illustrations(p) {
+ const c=p
  const functions=[]
  const fn=f=>f.toString().replace(/^(draw|readout)\s*\(/,'function(')
  function figure(f){
@@ -29,10 +29,16 @@ export function article(p,depth=[]) {
   let svg=f.draw(f.value??0,PI)
   if(!svg||typeof svg!=='string'||/NaN|undefined|Infinity/.test(svg))throw Error('Bad SVG '+c.id+' '+id)
   if(dynamic)functions.push(`{draw:${fn(f.draw)},readout:${f.readout?fn(f.readout):'null'}}`)
-  return `<figure class="lesson-figure"${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
+  return `<figure class="lesson-figure"${f.anchor?' id="'+f.anchor+'"':''}${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
   ${dynamic?`<div class="control"><label for="knob${id}">${esc(f.label)}</label><input id="knob${id}" type="range" step="${f.step??1}" min="${f.min}" max="${f.max}" value="${f.value}"><output for="knob${id}">${f.value}</output></div>${f.readout?`<div class="result">${esc(f.readout(f.value))}</div>`:''}`:''}
-  ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}</figure>`
+  ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}${links(p,f)}</figure>`
  }
+ return {figure,scripts:()=>`<script src="../assets/graphics.js"></script><script>window.widgets=[${functions.join(',\n')}]</script><script src="../assets/reader.js"></script>`}
+}
+export function article(p,depth=[]) {
+ const c=catalog.find(x=>x.id===p.id)
+ if(!c)throw Error('Bad id '+p.id)
+ const {figure,scripts}=illustrations(p)
  const section=(s,i)=>`<section id="step-${i+1}">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}</section>`
  let words=c.headline.split(' '),at=words.findIndex(w=>w.length>=5)
  if(at<0)at=0
@@ -45,7 +51,7 @@ export function article(p,depth=[]) {
  ${p.takeaway?`<p class="takeaway"><b>In short</b> ${inline(p.takeaway)}</p>`:''}
  ${deepDive(p,depth,figure)}
  <section class="check" id="check"><h2>Try it yourself</h2>${para(p.check.question)}<details><summary>Check your thinking</summary>${para(p.check.answer)}</details></section>
- </article>${end(c,p)}</main><script src="../assets/graphics.js"></script><script>window.widgets=[${functions.join(',\n')}]</script><script src="../assets/reader.js"></script></body></html>`
+ </article>${end(c,p)}</main>${scripts()}</body></html>`
 }
 
 // Build these links from the rendered sections, including the custom diffusion guide.

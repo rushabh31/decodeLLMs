@@ -1,10 +1,11 @@
+import {visualTopics,record,checkInventory,figureMap} from './src/visuals.mjs'
 import {paperMap} from './src/paper-map.mjs'
 import {checkDepth,deepDive,reference} from './src/depth.mjs'
 import fs from 'node:fs'
 import {studio} from './src/studio.mjs'
 import crypto from 'node:crypto'
 import {home,mark} from './src/home.mjs'
-import {header,crumb,end,article,addOutline} from './src/article.mjs'
+import {header,crumb,end,article,addOutline,illustrations} from './src/article.mjs'
 import catalog from './catalog.mjs'
 import './covers.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
@@ -30,27 +31,30 @@ fs.mkdirSync(dist+'papers',{recursive:true})
 for(const [name,data] of files) fs.writeFileSync(dist+assets+name,typeof data==='string'?data.replaceAll('../assets/','../'+assets):data)
 const DDPM={title:'Denoising Diffusion Probabilistic Models',authors:'Jonathan Ho, Ajay Jain and Pieter Abbeel',source:'https://arxiv.org/abs/2006.11239v2',year:2020,id:'diffusion'}
 function diffusion(c,depth){
+ const {figure,scripts}=illustrations(DDPM)
  return read('pilot/article.html')
  .replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"><meta name="description" content="Experiment with a denoising model and see how predicted noise helps create a picture of a fox.">')
  .replace(/<header[\s\S]*?<\/header>/,header(c,DDPM))
  .replace('<body>','<body data-paper="diffusion">')
  .replace('<article>','<article>'+crumb(c,DDPM))
- .replace('<section id="check"',deepDive(DDPM,depth)+'<section id="check"')
+ .replace('<section id="check"',deepDive(DDPM,depth,figure)+'<section id="check"')
  .replace('</article>','</article>'+end(c,DDPM))
- .replace(/<script>[\s\S]*?<\/script>/,'<script src="../assets/reader.js"></script><script src="../assets/diffusion.js"></script>')
+ .replace(/<script>[\s\S]*?<\/script>/,()=>scripts()+'<script src="../assets/diffusion.js"></script>')
 }
+const inventory=JSON.parse(read('research/figures.json'))
 const meta=[],coverage=[]
 for(const c of catalog){
  const pilot=c.id==='diffusion',p=pilot?DDPM:(await import('./papers/'+c.id+'.mjs')).default
  if(p.year!==c.year||p.id!==c.id||!p.source.startsWith('https:')||!files.has(c.id+'.svg'))throw Error(c.id)
  const f=pilot?[]:p.sections.filter(s=>s.figure).map(s=>s.figure)
  if(!pilot&&(f.length<3||f.filter(f=>f.label).length<2||!p.check?.answer||!p.sections.find(s=>s.aside)))throw Error('Incomplete guide '+p.id)
- const depth=(await import('./depth/'+p.id+'.mjs')).default
+ const depth=await visualTopics(p.id)
  checkDepth(p,depth)
+ checkInventory(p.id,depth,inventory[p.id])
  const html=addOutline(pilot?diffusion(c,depth):article(p,depth)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
- coverage.push({id:p.id,tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+ coverage.push({id:p.id,tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)
@@ -71,6 +75,7 @@ fs.writeFileSync(dist+'_headers',`/*
 const articles=meta.map((p,i)=>({...p,...coverage[i]}))
 fs.writeFileSync('coverage.json',JSON.stringify({version,articles},null,2))
 fs.writeFileSync('docs/PAPER-MAP.md',paperMap(articles))
+fs.writeFileSync('docs/FIGURE-MAP.md',figureMap(articles))
 console.log(version,meta.length,'papers',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
 fs.writeFileSync(dist+'favicon.svg',mark)
 fs.copyFileSync('src/share.png',dist+'share.png')

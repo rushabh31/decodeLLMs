@@ -6,13 +6,7 @@ const frames=runs.map(run=>Object.fromEntries(Object.entries(run.state).map(([k,
 })))
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 try{paused=JSON.parse(localStorage.getItem('decodeLLMs.motion'))??paused}catch{}
-function updateMotion(){
- $('motion').innerHTML='<svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">'+(paused?'<path d="M4 2L16 9 4 16Z"/>':'<rect x="3" y="2" width="4" height="14" rx="1"/><rect x="11" y="2" width="4" height="14" rx="1"/>')+'</svg>'+(paused?'Resume':'Pause motion')
- $('motion').setAttribute('aria-pressed',String(paused))
- document.body.classList.toggle('still',paused)
-}
-$('motion').onclick=()=>{paused=!paused;updateMotion();try{localStorage.setItem('decodeLLMs.motion',JSON.stringify(paused))}catch{}}
-updateMotion()
+document.addEventListener('guide-motion',e=>{paused=e.detail})
 const live=new Set(),tasks=[]
 const view=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target)),{threshold:.18})
 function animation(el,fn){

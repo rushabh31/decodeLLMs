@@ -27,6 +27,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.locator('.comparison table').count()==guide['tables']>=1,slug
   assert t.locator('.study .citation').evaluate_all('(els)=>els.map(a=>a.href)')==[s['source'] for s in guide['topics']],slug
   assert t.locator('.study h2').all_text_contents()==[s['heading'] for s in guide['topics']],slug
+  assert t.evaluate('''() => Array.from(document.querySelectorAll('.study')).every(s=>s.querySelector('.lesson-figure[data-widget] .play-figure'))'''),slug
+  assert t.evaluate('''() => Array.from(document.querySelectorAll('.visual-index a')).every(a=>document.querySelector(a.hash)?.matches('figure[data-widget]'))'''),slug
+  expected=[r['source'] for s in guide['topics'] for f in s['animations'] for r in f['refs']]
+  assert t.locator('.fig-refs a').evaluate_all('(els)=>els.map(a=>a.href)')==expected,slug
+  assert all(i['anchor'] for topic in guide['topics'] for i in topic['animations']),slug
   t.locator('.guide-nav a[href="#inside"]').click()
   assert t.url.endswith('#inside'),slug
   t.locator('.divider a').click()
@@ -53,9 +58,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),slug
  t.goto(root+'attention.html')
  mix=t.locator('#step-6')
- assert '[1.24, 0.43]' in mix.locator('svg').text_content()
+ assert '[1.24, 0.43]' in mix.locator('.art-scroll svg').text_content()
  mix.locator('input').fill('0')
- assert '[0.47, 0.85]' in mix.locator('svg').text_content()
+ assert '[0.47, 0.85]' in mix.locator('.art-scroll svg').text_content()
  assert '25.9%' in mix.locator('.result').inner_text()
  t.locator('#motion').click()
  t.goto(root+'diffusion.html')

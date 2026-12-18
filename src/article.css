@@ -301,3 +301,34 @@ body.guide main{margin-top:clamp(32px,4vw,61px)}
 .scroll-hint{font-size:14px;color:var(--dim)}
 .scroll-hint:not([hidden])+.comparison{margin-top:7px}
 @media print{.scroll-hint,.return-link{display:none}}
+.study .lesson-figure{width:100%;scroll-margin-top:95px;margin:29px auto 35px;max-width:660px}
+.study .art-scroll,.study .lesson-figure>svg{background:#faf9ff;border-radius:16px}
+.fig-refs{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 18px;margin:8px auto;max-width:600px}
+.fig-refs a,.fig-sources summary{font-size:14px;line-height:1.5;text-decoration:none;color:var(--purple);padding:5px 0;font-weight:600}
+.fig-sources summary{justify-content:center}
+.fig-refs a:hover{text-decoration:underline}
+details.fig-sources{background:none!important;margin:5px auto 0;padding:0}
+.lesson-figure .control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px auto 0;max-width:610px;font-size:16px}
+.lesson-figure .control label{max-width:54%;line-height:1.3}
+.lesson-figure .control input{width:80px}
+.lesson-figure .control output{font-variant-numeric:tabular-nums}
+.lesson-figure .play-figure{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--purple);flex:none;padding:0}
+.play-figure:hover{box-shadow:inset 0 0 0 1px var(--purple)}
+.lesson-figure .result{text-align:center;text-wrap:pretty}
+@media(max-width:580px){
+ .lesson-figure .control{gap:3px 10px}
+ .lesson-figure .control label{max-width:none;width:100%;font-size:15px}
+ .lesson-figure .result{text-align:left}
+}
+@media print{.play-figure,.enlarge{display:none!important}}
+
+.visual-index{margin:16px 0 0;padding:0 16px}
+.visual-index summary{font-size:16px}
+.visual-index ul{list-style:none;padding:0 0 8px;margin:0}
+.visual-index li{border-top:1px solid var(--line)}
+.visual-index a{display:flex;gap:12px;align-items:baseline;text-align:left;text-decoration:none;padding:10px 0;font-size:15px;line-height:1.4}
+.visual-index b{min-width:5em;max-width:38%;overflow-wrap:anywhere}
+.visual-index span{color:var(--ink)}
+.visual-index a:hover span{text-decoration:underline}
+@media(max-width:510px){.visual-index a{display:block}.visual-index b{display:block;max-width:none;margin-bottom:3px;font-size:14px}}
+@media print{.visual-index{display:none}}
