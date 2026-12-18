@@ -11,9 +11,10 @@ export default {
       text:'Imagine a stack of cards marked 1 or 7. The **generator** turns a random list of numbers, called a seed, into a picture. The **discriminator** gets pictures from both the real stack and the generator. It scores how likely each picture is to have come from the real stack.\n\nHere, “real” only means that a person wrote the card. The generator has no digit label attached to its seed, so it has to learn both how the marks look and how often each digit appears.',
       figure:{
         alt:'A real handwritten card and a card drawn from a random seed feed the same discriminator.',
-        h:265,
+        h:265,label:'Card presented to the discriminator',min:1,max:2,step:1,value:1,
         draw:(v,g)=>{
           const {text,rect,path,circle,arrow,flow}=g;
+          const fromStack=v===1, real=fromStack?'#00796e':'#b9b3ca', fake=fromStack?'#b9b3ca':'#6746ce';
           let out=text(101,31,'Real stack',24,'#00796e')+text(96,164,'Random seed',23,'#6746ce')+
             text(294,164,'Generated card',23,'#6746ce');
           out+=rect(49,54,89,81,'#c8f2e6',10,'#00796e',2)+rect(58,49,89,81,'#e8fbf4',10,'#00796e',2)+
@@ -24,12 +25,13 @@ export default {
             out+=circle(60+j*11,211+14*Math.sin(j*2.3),3.8,'#6746ce');
           });
           out+=flow(155,211,237,211,'#6746ce')+
-            path('M159 88 H365 Q394 88 394 119 V145','#00796e',3)+
-            path('M349 213 H367 Q394 213 394 185 V145','#6746ce',3)+
-            arrow(395,145,423,145)+rect(427,100,191,90,'#dceaff',16)+text(522,135,'Discriminator',24,'#285db5')+
+            path('M159 88 H365 Q394 88 394 119 V145',real,fromStack?4:2)+
+            path('M349 213 H367 Q394 213 394 185 V145',fake,fromStack?2:4)+
+            arrow(395,145,423,145,fromStack?real:fake)+rect(427,100,191,90,fromStack?'#c8f2e6':'#e6ddff',16)+text(522,135,'Discriminator',24,'#285db5')+
             text(522,169,'How real?',22,'#285db5');
           return out;
         },
+        readout:v=>v===1?'A person wrote this card. The discriminator receives only the image.':'The generator drew this card from a seed. The discriminator receives only the image.',
         note:'Original card drawings illustrating the two inputs to the discriminator in Section 3.'
       }
     },
@@ -147,23 +149,19 @@ export default {
       heading:'What did the researchers actually draw?',
       text:'Figure 2 shows random samples, including MNIST handwritten digits. A neighboring training example lets the reader look for copying. Figure 3 blends seeds and shows the digits change along the path. In Table 1, the adversarial model reached 225 ± 2 in estimated mean test log-likelihood on MNIST, and Deep GSN reached 214 ± 1.1.\nHigher values mean the estimate assigns greater likelihood to held-out digits. The authors built it by placing smooth Gaussian bumps over generated samples. The ± values are standard errors across test examples. The estimation method itself can be noisy, especially for complex images.',
       figure:{
-        alt:'Three points on a line between two seeds produce schematic handwritten digit variations.',
-        h:192,
-        draw:(v,g)=>{
-          const {text,rect,path,line,circle}=g;
-          let out=line(145,39,495,39,'#aa94e9',4);
-          [145,320,495].forEach((x,i)=>{
-            out+=circle(x,39,8,'#6746ce')+line(x,48,x,61,'#aa94e9',2.5)+rect(x-42,63,84,79,'#f2edff',10);
-            const shapes=[
-              `M${x-13} 99 Q${x-3} 93 ${x+4} 85 Q${x+1} 105 ${x+1} 127`,
-              `M${x-21} 96 Q${x} 91 ${x+14} 86 Q${x+6} 105 ${x-2} 127`,
-              `M${x-22} 87 Q${x+2} 82 ${x+24} 88 Q${x+12} 101 ${x-4} 127`
-            ];
-            out+=path(shapes[i],'#6746ce',5.5);
-          });
-          return out+text(145,174,'Seed A',22)+text(320,174,'Halfway',22)+text(495,174,'Seed B',22);
+        alt:'A point moves continuously between two toy seeds. The bend and stroke of the generated handwritten digit change.',
+        h:215,label:'Blend from seed A to B',min:0,max:10,step:1,value:5,
+        draw(v,g){
+          const {text,rect,path,line,circle}=g
+          const t=v/10, x=145+350*t
+          return line(145,42,495,42,'#aa94e9',4)+circle(145,42,7,'#aa94e9')+circle(495,42,7,'#aa94e9')
+            +circle(x,42,12,'#6746ce')+line(x,54,320,83,'#aa94e9',2)
+            +rect(267,83,106,87,'#f2edff',10)
+            +path(`M${305-9*t} ${122-12*t} Q313 ${116-11*t} ${325+20*t} ${105+5*t} Q${325+9*t} 131 ${325-9*t} 153`,'#6746ce',5.5)
+            +text(145,197,'Seed A',22)+text(320,197,`${10*v}% from B`,22,'#6746ce')+text(495,197,'Seed B',22)
         },
-        note:'A schematic of Figure 3’s seed interpolation experiment. The drawings here are illustrative.'
+        readout:v=>`The blend uses ${100-10*v}% of seed A and ${10*v}% of seed B. The toy generator draws a digit for that blend.`,
+        note:'A schematic inspired by Figure 3’s seed interpolation. The control blends seed coordinates. The toy strokes are illustrative.'
       }
     }
   ],

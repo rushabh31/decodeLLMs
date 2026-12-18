@@ -92,5 +92,26 @@ export default [
     },
     readout(v){return v===1?'AlphaGo won by 2.5 points as White.':'The formal game ended with Fan Hui resigning.';},
     note:'Figure 6 shows the five formal move histories. This interactive view presents the result and side assignments from Extended Data Table 1 instead of recreating match positions.'
+  },
+  {
+    section:4,refs:[],label:'Parallel search event',min:1,max:4,step:1,value:2,h:294,
+    alt:'A temporary cost marks an edge while a search work item is pending. A second worker has more reason to try the other edge.',
+    note:'Toy scores include all search terms in one number. The paper uses virtual loss while a thread evaluates a position. The actual score also depends on the prior and counts, and a temporary loss is replaced once the result arrives.',
+    draw:(v,g)=>{
+      const {text,rect,circle,path,arrow}=g;
+      const busy=v===2||v===3, a=busy?.40:v===4?.57:.70,b=.60, violet='#6141c8',green='#00796e';
+      const x=260;
+      return text(320,28,'Which branch looks better to another worker?',23)
+        +circle(68,133,20,'#dceaff','#235cb4',3)
+        +path('M89 128Q119 86 190 86',v<=2?violet:'#a09aaf',v<=2?5:2)
+        +path('M89 138Q119 184 190 184',v===3||v===4?green:'#a09aaf',v>=3?5:2)
+        +text(215,94,'A',25,violet)+text(215,192,'B',25,green)
+        +rect(x,65,270,42,'#f6f5fb',6)+rect(x,163,270,42,'#f6f5fb',6)
+        +rect(x,65,270*a,42,violet,6)+rect(x,163,270*b,42,green,6)
+        +text(563,95,a.toFixed(2),23,violet)+text(563,193,b.toFixed(2),23,green)
+        +(busy?rect(367,66,82,39,'#ffdeeb',5)+text(408,94,'Busy',21,'#ba3863'):'')
+        +text(320,269,['First worker selects A.','A carries a temporary cost.','Second worker selects B.','A’s evaluation replaces its temporary cost.'][v-1],22);
+    },
+    readout:v=>['A starts ahead at 0.70 versus 0.60, so the first worker selects A.','While A is pending, the toy search score falls to 0.40.','With A temporarily at 0.40, the second worker takes B at 0.60.','A’s true result comes back and replaces the temporary cost. Its next score is 0.57.'][v-1]
   }
 ];

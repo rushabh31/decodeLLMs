@@ -10,39 +10,46 @@ export default {
       heading: 'Learn a compact picture of the room',
       text: 'The robot wants the cup to reach the tray without tipping. Its camera sees the cup, the table and the furniture behind it. Dreamer learns a shortcut called a **world model**. It learns to turn recent observations and actions into a **latent state**, a compact collection of numbers that carries clues about what could happen next. Cup position and speed are helpful ways to picture those numbers. In the paper the model learns its own features.\nDreamer alternates three jobs. It learns the world model from recorded experience, trains its behavior by using the model to imagine what happens, and takes real actions to collect more experience.',
       figure: {
-        alt: 'A camera scene with a cup moving toward a tray is encoded as a compact state that can be projected forward.',
-        h: 207,
-        draw: (_, g) => {
-          const {rect,circle,path,line,text,flow} = g;
-          return rect(20,32,220,120,'#dceaff',14)+path('M27 119h204','#285db5',3)
-            +rect(30,53,59,55,'#fff',3)+line(60,53,60,108,'#b9d3f8',3)+line(30,80,89,80,'#b9d3f8',3)
-            +path('M107 84h42l-6 34h-30Z','#c34e0e',2,'#ffe1bd')+path('M149 89h7q12 6 0 15h-9','#c34e0e',3)
-            +path('M174 107v11h51v-11','#00796e',5)+flow(250,95,317,95)
-            +circle(374,95,48,'#e6ddff')+circle(356,84,7,'#6746ce')+circle(379,104,8,'#285db5')+circle(390,79,6,'#00796e')
-            +flow(431,95,490,95)+circle(548,95,48,'#c8f2e6')
-            +circle(532,103,7,'#6746ce')+circle(548,82,8,'#285db5')+circle(568,103,6,'#00796e')
-            +text(130,190,'Camera view',23)+text(374,190,'State now',23,'#6746ce')+text(548,190,'Predicted state',23,'#00796e');
+        label: 'World model stage', min: 1, max: 3, step: 1, value: 2, h: 244,
+        alt: 'A cup scene enters a compact representation, which can be used to predict a future state after a push.',
+        draw: (v,g) => {
+          const {text,rect,circle,arrow,line,path}=g;
+          const blue='#235cb4',violet='#6141c8',green='#00796e', active=['#dceaff','#e6ddff','#c8f2e6'];
+          let svg='';
+          for(let i=0;i<3;i++){
+            const x=24+205*i;
+            svg+=rect(x,38,182,135,v===i+1?active[i]:'#f6f5fb',12,v===i+1?[blue,violet,green][i]:'#d4d0df',v===i+1?3:1)
+              +text(x+91,71,['Camera frame','Current code','Possible next code'][i],21);
+            if(i<2) svg+=arrow(x+183,113,x+203,113,'#a19aaa',2.5);
+          }
+          svg+=line(40,143,188,143,blue,2)+rect(76,109,33,33,'#fff',5,blue,2)
+            +path('M109 115q18 4 0 18',blue,2)+path('M145 127v13h29v-13',green,2);
+          [44,26,53].forEach((h,i)=>{const x=261+i*46;svg+=rect(x,145-h,24,h,v>=2?violet:'#d5d1df',4);});
+          [32,43,53].forEach((h,i)=>{const x=466+i*46;svg+=rect(x,145-h,24,h,v===3?green:'#d5d1df',4);});
+          return svg+text(320,224,['Observe the cup and tray.','Summarize the observation and recent history.','Forecast the effect of one push.'][v-1],23);
         },
-        note: 'Toy illustration of Figure 3a. The dots stand for learned features rather than a new camera image.'
+        readout: v => ['The camera supplies pixels, including details the robot might never need.','The learned state can preserve clues about the cup and its motion.','The transition model predicts a new state given the current state and a push.'][v-1],
+        note: 'Toy world-model stages based on Figure 3a. The bars stand for learned numbers. They do not assign a named feature to each coordinate.'
       }
     },
     {
       heading: 'Check the forecast against the camera',
       text: 'Suppose the robot pushes and predicts the cup will slide 10 centimeters. The next camera frame puts it only 6 centimeters away. Dreamer has two routes to a new state. The **transition model** predicts from the previous state and the push. The **representation model** also sees the latest image, so it can revise that prediction. The paper calls these the prior and the posterior.',
       figure: {
-        alt: 'A push predicts a cup at 10 centimeters. The camera sees it at 6 centimeters and the observation-informed state shifts toward the actual cup.',
-        h: 218,
-        draw: (_,g)=>{
-          const {text,line,path,circle,flow}=g;
-          const cup=(x,y,ink,fill)=>path('M'+(x-20)+' '+y+'h40l-6 31h-28Z',ink,2,fill)
-            +path('M'+(x+20)+' '+(y+5)+'h6q12 5 0 14h-9',ink,2);
-          return text(112,35,'Before push',23)+text(321,35,'Camera sees 6 cm',23,'#00796e')
-            +text(530,35,'Predicted 10 cm',23,'#6746ce')
-            +line(54,134,586,134,'#c2b7e2',3)+cup(112,102,'#c34e0e','#ffe1bd')
-            +cup(321,102,'#00796e','#c8f2e6')+cup(530,102,'#6746ce','#e6ddff')
-            +flow(490,166,358,166,'#00796e')+text(424,207,'Revise with observation',23,'#00796e');
+        label: 'Information available after the push', min: 1, max: 2, step: 1, value: 2, h: 265,
+        alt: 'A model predicts a ten-centimeter slide. The next camera frame reveals that the cup moved six centimeters.',
+        draw: (v,g) => {
+          const {text,rect,circle,line,arrow}=g;
+          const x=n=>66+42*n,blue='#235cb4',violet='#6141c8',green='#00796e';
+          let svg=text(320,31,'One push on the same table',24)+rect(42,95,556,68,'#f6f5fb',9)
+            +line(x(0),128,x(12),128,'#8e8b9e',2)+circle(x(10),128,11,violet,'#fff',2)
+            +text(x(10),77,'Forecast',23,violet);
+          for(const n of [0,2,4,6,8,10,12]) svg+=line(x(n),151,x(n),164,'#8e8b9e',2)+text(x(n),193,String(n),21);
+          if(v===2) svg+=arrow(x(10),104,x(6),104,blue,4)+circle(x(6),128,13,blue,'#fff',3)+text(x(6),77,'Camera',23,blue);
+          return svg+text(320,238,v===1?'Prior uses the push and earlier state.':'Posterior also uses what the camera sees.',23,v===1?violet:green);
         },
-        note: 'Illustrative positions. In the paper both paths describe distributions over learned state features.'
+        readout: v => v===1?'Before the next image, the model predicts a 10 cm slide.':'The camera shows a 6 cm slide, 4 cm shorter. The posterior can use this evidence.',
+        note: 'Toy centimeter scale. The paper’s prior and posterior are distributions over learned latent features. The figure isolates the difference in information they receive.'
       },
       after: 'To learn the state, Dreamer can train a decoder to reconstruct the frame and a reward predictor to match the reward it saw. The two state predictions also learn to agree. This makes the transition model useful on its own when there is no new camera frame.',
       aside: {
@@ -111,18 +118,23 @@ export default {
       heading: 'Take one real action and look again',
       text: 'The actor now tries a real push. If it expected the cup to slide easily but the cup stuck, the new camera frame brings the estimated state back in line with what happened. The robot can choose a different next action using that fresh information. Real camera frames, actions and rewards go back into memory to improve the world model.',
       figure: {
-        alt: 'The actor nudges a cup in the room, looks at where it actually stopped, and saves the action and new observation for training.',
-        h: 216,
-        draw: (_,g)=>{
-          const {text,path,circle,rect,flow}=g;
-          return rect(24,51,170,87,'#e6ddff',12)+path('M57 113h85m-11-10 11 10-11 10','#6746ce',3)
-            +text(110,81,'Push',24,'#6746ce')+flow(208,94,245,94)
-            +rect(258,51,148,87,'#c8f2e6',12)+circle(332,93,24,'#fff','#00796e',3)+circle(332,93,10,'#00796e')
-            +text(328,175,'Observe again',23,'#00796e')+flow(417,94,454,94)
-            +rect(469,58,140,65,'#dceaff',10)+path('M493 76h92m-92 13h81m-81 13h62','#285db5',3)
-            +text(539,175,'Save the result',23,'#285db5');
+        label: 'Real interaction stage', min: 1, max: 3, step: 1, value: 2, h: 258,
+        alt: 'A chosen push moves the real cup. A new image updates state, and the interaction is saved for model training.',
+        draw: (v,g) => {
+          const {text,rect,circle,arrow,line,path}=g;
+          const x=[104,281,281][v-1],ink='#235cb4';
+          let svg=text(320,30,'Close the loop in the real room',24)
+            +rect(44,67,356,112,'#dceaff',11)+line(59,153,376,153,ink,2)
+            +rect(x-16,111,35,41,'#fff',5,ink,2)+path('M'+(x+19)+' 120q22 5 0 22',ink,2)
+            +path('M320 140v12h49v-12','#00796e',3)
+            +rect(462,87,129,74,v===3?'#c8f2e6':'#f6f5fb',11)+text(526,132,'Memory',23,v===3?'#00796e':'#61667a');
+          if(v===1) svg+=arrow(126,95,237,95,'#6141c8',4);
+          if(v===2) svg+=rect(252,102,77,59,'none',6,'#6141c8',3);
+          if(v===3) svg+=arrow(405,122,450,122,'#00796e',4);
+          return svg+text(320,224,['Choose and apply a push.','Camera sees where the cup stops.','Save the real action, frame and reward.'][v-1],22);
         },
-        note: 'Toy behavior loop from Figure 3c. When acting, the actor chooses from the current state without searching over imagined futures at every move.'
+        readout: v => ['The trained actor turns the current latent state into one real push.','The next image revises the state before the actor chooses again.','The saved experience can improve the world model in later training.'][v-1],
+        note: 'Toy loop based on Figure 3c. Real observations return after each action. The actor can choose a move directly from the updated state.'
       },
       after: 'A learned model can be wrong away from the situations it has seen. An actor trained inside that model can learn to take advantage of those mistakes. Continuing to test and learn from real interactions gives the system another chance to correct them.'
     },
@@ -130,19 +142,22 @@ export default {
       heading: 'Compare scores and real practice',
       text: 'Figure 6 compares 20 visual control tasks in simulation. Dreamer averaged an episode return of 823 after five million environment steps, compared with 332 for PlaNet at the same step count. The model-free D4PG agent scored 786 after 100 million steps. The authors averaged results over five seeds, or repeated runs with different random starts. These are simulated movement tasks. Useful rehearsal depends on the world model making good predictions in states the new policy reaches.',
       figure: {
-        alt: 'Dreamer scored 823 at five million steps, PlaNet scored 332 at five million, and D4PG scored 786 at 100 million.',
-        h: 219,
-        draw: (_,g) => {
-          const {text,rect} = g;
-          let svg=text(20,28,'Average episode return',23,'#202238',650,'start')+text(608,28,'Task steps',22,'#202238',600,'end');
-          [['Dreamer',823,'5M','#6746ce'],['PlaNet',332,'5M','#285db5'],['D4PG',786,'100M','#00796e']].forEach(([name,score,steps,color],i)=>{
-            const y=55+i*53;
-            svg+=text(123,y+24,name,23,'#202238',600,'end')+rect(142,y,score*.407,29,color,5)
-              +text(152+score*.407,y+23,String(score),22,color,650,'start')+text(607,y+23,steps,22,'#202238',600,'end');
+        label: 'Aggregate result to inspect', min: 1, max: 3, step: 1, value: 1, h: 253,
+        alt: 'Dreamer scored 823 at five million steps, PlaNet scored 332 at five million, and D4PG scored 786 at one hundred million.',
+        draw: (v,g) => {
+          const {text,rect,line,circle}=g;
+          const labels=['Dreamer','PlaNet','D4PG'],returns=[823,332,786],steps=[5,5,100];
+          let svg=text(320,28,'Visual control return',24)+line(159,43,159,191,'#686982',2);
+          returns.forEach((score,i)=>{
+            const y=54+47*i, color=i===v-1?'#6141c8':'#e6ddff', w=300*score/1000;
+            svg+=text(145,y+23,labels[i],22,'#202238',600,'end')+rect(159,y,w,30,color,5)
+              +text(173+w,y+23,score+' at '+steps[i]+'M steps',21,'#202238',600,'start');
+            if(i===v-1) svg+=circle(27,y+15,7,'#6141c8');
           });
-          return svg;
+          return svg+text(320,229,'Steps count real simulator interactions.',22,'#61667a');
         },
-        note: 'Selected aggregate results from Figure 6. The step counts refer to simulator interactions.'
+        readout:v=>['Dreamer: average return 823 after five million environment steps.','PlaNet: average return 332 after five million environment steps.','D4PG: average return 786 after one hundred million environment steps, 20 times the steps of the other shown results.'][v-1],
+        note:'Selected aggregate results from Figure 6. Bar length measures return. The labels give the number of environment steps when each return was measured.'
       }
     }
   ],

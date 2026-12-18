@@ -1223,4 +1223,26 @@ const part15 = [
   }
 ];
 
-export default [...basics,...part9,...part14,...part15]
+export default [...basics,...part9,...part14,...part15,
+  {
+    section:6, refs:[],label:'Temperature forecast in °C',min:14,max:16,step:.25,value:14.5,h:302,
+    alt:'Moving a temperature marker between two rental observations changes the shares under inverse-distance weighting. The equally weighted prediction stays fixed.',
+    draw(v,g){
+      const {text,circle,line,rect,path}=g
+      const x=111+209*(v-14),y=161-10*(v-14)*4.5,w=(16-v)/2
+      let s=text(111,29,'14°C · 14 bikes',22,'#235cb4')+text(529,29,'16°C · 23 bikes',22,'#4935a0')
+        +line(111,116,529,116,'#9092ae',3)
+        +line(111,161,529,71,'#00796e',4)+line(x,59,x,182,'#202238',2)
+        +circle(111,161,8,'#235cb4')+circle(529,71,8,'#4935a0')
+        +rect(x-10,106,20,20,'#555571',1)+circle(x,y,8,'#00796e','#fff',2)
+        +text(151,213,'■  Equal weights',22,'#555571')+text(471,213,'●  Inverse distance',22,'#00796e')
+        +rect(58,234,524*w,22,'#235cb4',2)+rect(58+524*w,234,524*(1-w),22,'#6141c8',2)
+      return s+text(320,289,'Distance weights · '+(100*w)+'% and '+(100-100*w)+'%',21)
+    },
+    readout(v){
+      const w=(16-v)/2
+      return 'The equal-weight average is 18.5. Using distance gives '+w+' × 14 + '+(1-w)+' × 23 = '+Number((14*w+23*(1-w)).toFixed(3))+' bikes.'+(v===15?' The two rules agree because each day is one degree away.':'')
+    },
+    note:'A two-neighbor comparison for Chapter 6. The square marks the equal average. The circle follows the inverse-distance estimate. At an exact match, the observed response gets all the weight.'
+  }
+]

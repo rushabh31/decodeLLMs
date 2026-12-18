@@ -5,13 +5,13 @@ export default {
  sections:[
   {heading:'Send the flash through three groups of units',
    text:'Light switches on part of a simulated retina. Those sensory points send signals to **association units**, then active association units support possible responses. Rosenblatt uses a system with largely statistical wiring to ask how learning can be stored through changes in the effectiveness of connected units. His perceptron is a family of models. We’ll follow a tiny example of the simplified three-stage design.',
-   figure:{h:205,alt:'Light sensors activate association units whose signals support a square or circle response.',draw(_,g){
+   figure:{h:205,alt:'Light sensors activate association units whose signals support a square or circle responses.',label:'Parts of the signal path revealed',min:1,max:3,step:1,value:3,draw(v,g){
     const {text,line,circle,tag}=g, y=i=>76+i*33
     return text(109,33,'Sensors',23)+text(307,33,'Associate',23)+text(531,33,'Responses',23)
-     +[0,1,2,3].map(i=>line(122,y(i),284,y(Math.min(i,2)),'#d9d2ee',2)+circle(107,y(i),11,i<2?'#285db5':'#dceaff')).join('')
-     +[0,1,2].map(i=>line(319,y(i),453,i===0?96:144,i===0?'#00796e':'#ded7ef',i===0?4:2)+circle(303,y(i),12,i===0?'#6746ce':'#e6ddff')).join('')
-     +tag(530,96,'Square','#c8f2e6','#00796e',139,39,22)+tag(530,145,'Circle','#f2f0f7','#555571',139,39,22)
-   },note:'Toy network inspired by Figures 1–2. Only a few of the possible links are drawn.'}},
+     +[0,1,2,3].map(i=>(v>=2?line(122,y(i),284,y(Math.max(0,i-1)),i<2?'#285db5':'#d9d2ee',i<2?3:2):'')+circle(107,y(i),11,i<2?'#285db5':'#dceaff')).join('')
+     +[0,1,2].map(i=>(v===3?line(319,y(i),453,i===0?96:144,i===0?'#00796e':'#ded7ef',i===0?4:2):'')+circle(303,y(i),12,v>=2&&i===0?'#6746ce':'#e6ddff')).join('')
+     +tag(530,96,'Square',v===3?'#c8f2e6':'#f2f0f7',v===3?'#00796e':'#555571',139,39,22)+tag(530,145,'Circle','#f2f0f7','#555571',139,39,22)
+   },readout:v=>['The first two sensors pick up the flash.','The lit sensors give enough input to activate the first association unit.','The active association unit passes support to the square response.'][v-1],note:'Toy network inspired by Figures 1–2. Only a few of the possible links are drawn.'}},
   {heading:'Turn a pattern of light into active clues',
    text:'Each association unit receives input from its own set of sensory points. Some inputs can excite a unit and others inhibit it. In Rosenblatt’s fixed-threshold model, the unit fires when the net signal reaches its threshold. In our toy, the three association units each need two lights from one designated pair. Shift the light pattern and see which pair is satisfied.',
    figure:{h:237,alt:'A pair of lights moves along a sensor row and activates the association unit that reads the matching pair.',label:'Lit pair of sensors',min:1,max:3,step:1,value:1,
@@ -45,11 +45,18 @@ export default {
    aside:{title:'What changes when a unit becomes more effective?',ref:'Table 1 and the organization of a perceptron',formula:'Toy input to square = 1 × A1 value + 0 × A3 value',body:'An inactive unit contributes zero at that moment even when it has a stored value. An active unit with a greater value has more influence on the response. Different models in the paper allocate reinforcement gains differently.'}},
   {heading:'Ask why learning should carry over',
    text:'A square and a new square need to share useful active clues more often than a square and a circle do. Rosenblatt calls a setting with this kind of systematic similarity a **differentiated environment**. In the randomized setting used for comparison, class labels offer no such pattern for a new example. The paper derives probability curves for these settings under assumed wiring, stimulus statistics and learning rules. Its curves help explain the conditions for success rather than measuring a general-purpose image classifier.',
-   figure:{h:204,alt:'Two bands distinguish same-class and different-class overlap, with a middle reference for typical activity.',draw(_,g){
-    const {text,line,circle}=g
-    return line(92,110,556,110,'#c8c2da',3)+[[138,'Other class','#b52e62'],[322,'Usual activity','#285db5'],[507,'Same class','#00796e']].map(([x,n,c])=>circle(x,110,14,c)+text(x,156,n,22,c)).join('')
-     +text(320,41,'Illustrative probabilities of shared activity',23)
-   },note:'Schematic of a favorable ordering in the differentiated-environment analysis. The positions do not represent measured rates.'}}
+   figure:{h:207,alt:'The same-class marker moves relative to a fixed other-class overlap marker and a reference for usual association activity.',
+    label:'Same-class overlap (toy level)',min:1,max:9,step:1,value:8,
+    draw(v,g){
+     const {text,line,circle}=g
+     return line(92,97,548,97,'#c8c2da',3)+circle(184,97,9,'#b52e62')
+       +line(322,77,322,118,'#285db5',2)+circle(92+v*46,97,15,'none','#00796e',3.5)
+       +text(184,142,'Other class',22,'#b52e62')+text(320,142,'Usual activity',22,'#285db5')
+       +text(320,185,v>2?'Same-class overlap is greater':v===2?'The two overlaps are equal':'Other-class overlap is greater',23,'#00796e')
+       +text(320,35,'Move the green ring to vary shared activity',22,'#00796e')
+    },
+    readout:v=>`Same-class overlap is level ${v} and other-class overlap is level 2. ${v>5?'Same-class overlap also exceeds usual activity, matching the favorable ordering.':v>2?'Same-class overlap is higher than other-class overlap but does not exceed usual activity.':v===2?'Shared activity gives no class preference in this toy comparison.':'The comparison favors the other class.'}`,
+    note:'Schematic of the differentiated-environment analysis. The red marker is level 2 and the blue usual-activity reference is level 5. The levels are separate from Rosenblatt’s reported curves.'}}
  ],
  takeaway:'Rosenblatt’s models learn by altering the influence of active connections, and they generalize when related inputs tend to reuse useful activity.',
  check:{question:'What happens if every new square lights association units that never fired during any square training example?',answer:'The reinforced units have no effect on that new input. The toy learner needs some overlap in useful activity between old and new examples for the square response to carry over.'}

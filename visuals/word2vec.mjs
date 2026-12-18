@@ -71,5 +71,31 @@ export default [
       }
       return svg;
     }
+  },
+  {
+    section:2,
+    refs:[],
+    label:"Predicted probability for the observed branch (%)",
+    min:10,
+    max:90,
+    step:10,
+    value:20,
+    h:266,
+    alt:"A probability bar and error bracket precede a one-step increase in the score for the observed branch.",
+    note:"Toy update at one internal tree node. A real update changes vector entries. Here the node’s scalar score is treated as the trainable quantity to isolate the signal.",
+    draw(v,g){
+    const {text,rect,line,circle}=g,p=v/100,z=Math.log(p/(1-p)),next=1/(1+Math.exp(-(z+1-p)));
+    const x=64,w=512;
+    return text(320,29,'The observed word takes this branch',24)+
+      text(x,72,'Before',22,'#6141c8',650,'start')+rect(x,87,w,20,'#efedf5',7)+rect(x,87,w*p,20,'#6141c8',7)+
+      line(x+w*p,123,x+w,123,'#ba3863',3)+line(x+w*p,115,x+w*p,131,'#ba3863',3)+line(x+w,115,x+w,131,'#ba3863',3)+
+      text(320,156,'Training signal: '+(1-p).toFixed(2),23,'#ba3863')+
+      text(x,195,'After',22,'#00796e',650,'start')+rect(x,210,w,20,'#efedf5',7)+rect(x,210,w*next,20,'#00796e',7)+
+      circle(x+w*p,220,6,'#fff','#6141c8',2)+text(320,257,Math.round(100*next)+'% on the same branch',23,'#00796e');
+  },
+    readout(v){
+    const p=v/100,z=Math.log(p/(1-p)),update=1-p;
+    return 'The observed branch has target 1. Its loss gradient is p − 1, or '+(-update).toFixed(2)+'. A unit step in the opposite direction raises the score from '+z.toFixed(2)+' to '+(z+update).toFixed(2)+'.';
+  }
   }
 ];

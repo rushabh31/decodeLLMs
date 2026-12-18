@@ -100,5 +100,23 @@ export default [
       return svg+text(320,196,'Measured accuracy '+score+'%',25);
     },
     readout:v=>'Accuracy was '+[32.4,36.1,38.2][v-1]+'% across the paper’s test examples.'
+  },
+  {
+    section:2,refs:[],label:'Attention weight on Reed’s feature (%)',min:0,max:100,step:5,value:75,h:277,
+    alt:'Two reference feature vectors are scaled by complementary read weights, then added to form a query-context vector.',
+    note:'Toy context read with reference features Reed [1, 0] and Cove [0, 1]. Both weights sum to one. This intermediate weighted sum refines the query; the classifier votes on labels afterward.',
+    draw:(v,g)=>{
+      const {text,rect,line,circle,arrow}=g;
+      const x=438+v*.95,y=207-(100-v)*1.34;
+      return text(320,30,'Read features from the support set',24)
+        +text(130,88,'Reed [1, 0]',22,'#235cb4')+text(130,177,'Cove [0, 1]',22,'#00796e')
+        +rect(47,101,165,26,'#dceaff',5)+rect(47,101,165*v/100,26,'#235cb4',5)
+        +rect(47,190,165,26,'#c8f2e6',5)+rect(47,190,165*(100-v)/100,26,'#00796e',5)
+        +arrow(226,120,333,139,'#235cb4')+arrow(226,199,333,145,'#00796e')
+        +text(382,145,'Add',24,'#6141c8')+line(438,207,552,207,'#235cb4',2)+line(438,207,438,52,'#00796e',2)
+        +line(438,207,x,y,'#6141c8',3)+circle(x,y,11,'#6141c8','white',2)
+        +text(515,251,'Context vector',22,'#6141c8');
+    },
+    readout:v=>'Reed contributes ['+(v/100).toFixed(2)+', 0] and Cove contributes [0, '+(1-v/100).toFixed(2)+']. Their sum is the new context feature.'
   }
 ];

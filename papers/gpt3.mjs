@@ -38,23 +38,33 @@ export default {
       heading: 'Before prompting, practice continuing real text',
       text: 'Before it receives our prompt, GPT-3 trains on a large collection of text. The input is broken into **tokens**, such as word pieces and punctuation. Given “It,” the model scores possible next tokens. If “rained” is next in the training text, it is the target for that prediction. The prefix “It rained” then supplies another exercise, with the period as an answer.\nDuring training, the model’s errors change its weights. Repeating this at many positions teaches it patterns at different scales, from punctuation to what tends to happen after rain begins. At test time, GPT-3 uses the same next-token prediction machinery with the weights already learned.',
       figure: {
-        alt: 'Training prefixes grow by one token at a time. It predicts rained, It rained predicts a period, and It rained period predicts Noor.',
-        h: 220,
-        note: 'Toy token boundaries. Training text provides the target at each position.',
-        draw: (v, g) => {
-          const {text, tag, flow, rect} = g;
-          let svg = text(24, 31, 'Prefix', 25, '#202238', 700, 'start') + text(527, 31, 'Next target', 23, '#00796e');
-          const rows = [['It', 'rained'], ['It rained', '.'], ['It rained.', 'Noor']];
-          for (const [i, [context, answer]] of rows.entries()) {
-            const y = 70 + 58 * i;
-            svg += rect(24, y - 18, 345, 42, '#e6ddff', 8);
-            svg += text(48, y + 11, context, 24, '#6746ce', 650, 'start');
-            svg += flow(382, y + 3, 440, y + 3, '#00796e');
-            svg += tag(527, y + 3, answer, '#c8f2e6', '#00796e', 147, 40, 23);
+        alt: 'A moving boundary splits a sentence into visible input, the next training target and hidden future tokens. The target probability determines the loss.',
+        label:'Last visible token in training',min:1,max:5,step:1,value:2,h:300,
+        draw(v,g){
+          const {text,tag,rect,path,flow}=g
+          const words=['It','rained','.','Noor','opened','her']
+          const w=[54,109,45,99,116,76],p=[.1,.5,.02,.3,.6][v-1]
+          let a=text(320,29,'Which token comes next?',24),x=40,center
+          for(let i=0;i<words.length;i++){
+            const c=x+w[i]/2
+            if(i===v)center=c
+            a+=tag(c,79,i<=v?words[i]:'·',i===v?'#c8f2e6':i<v?'#e6ddff':'#efeff5',i===v?'#00796e':'#4935a0',w[i],50,22)
+            if(i===v)a+=path('M'+(x-4)+' 44v68','#202238',3)
+            x+=w[i]+8
           }
-          return svg;
-        }
+          return a+flow(center,111,320,152,'#00796e')
+            +text(320,183,'Score the target “'+words[v]+'”',24,'#00796e')
+            +rect(52,205,403,28,'#efeff5',5)+rect(52,205,403*p,28,'#6141c8',5)
+            +text(535,228,Math.round(100*p)+'%',24,'#4935a0')
+            +text(320,276,'Loss = −ln('+p+') = '+(-Math.log(p)).toFixed(2)+' nats',23)
+        },
+        readout:v=>{
+          const p=[.1,.5,.02,.3,.6][v-1]
+          return 'After “'+['It','It rained','It rained.','It rained. Noor','It rained. Noor opened'][v-1]+'”, the target is '+['“rained”','a period','“Noor”','“opened”','“her”'][v-1]+'. Its '+Math.round(100*p)+'% probability costs '+(-Math.log(p)).toFixed(2)+' nats.'
+        },
+        note:'Invented probabilities and simplified token boundaries. Only words left of the line enter this prediction. The green target is shown for scoring. A full bar is 100%.'
       },
+      after:'The penalty is minus the natural logarithm of the probability assigned to the actual next token. At 50% it is about 0.69 nats. At 2% it grows to 3.91. Training combines these penalties and uses their gradients to adjust the weights. A causal mask lets the model calculate many positions at once while keeping each future answer out of its own input.',
       aside: {
         title: 'Where earlier answers enter the prediction',
         formula: 'p(y₁, y₂ | prompt) = p(y₁ | prompt) × p(y₂ | prompt, y₁)',
@@ -116,7 +126,8 @@ export default {
       after: 'The benefit depended on the task. On HellaSwag, which asks for a plausible next event, Table 3.2 reports 78.9% zero-shot and 79.3% few-shot for the largest model. The earlier benchmark leader reached 85.6%. A worked example can communicate how to answer without making finding the actual answer easy.',
       figure: {
         alt: 'HellaSwag accuracy was 78.9 percent for GPT-3 zero-shot and 79.3 for few-shot, with the prior benchmark leader at 85.6.',
-        h: 228,
+        h: 228,label:'Scores to compare',min:1,max:3,value:2,
+        readout:v=>['The few-shot score exceeds zero-shot by 0.4 percentage points.','The prior leader is 6.3 points above few-shot GPT-3.','The prior leader is 6.7 points above zero-shot GPT-3.'][v-1],
         note: 'HellaSwag accuracy in Table 3.2. The dots zoom in on the 75–90% segment so the two GPT-3 scores can be told apart.',
         draw: (v, g) => {
           const {text, line, circle} = g;
@@ -128,6 +139,8 @@ export default {
             const y = 70 + 41 * i;
             svg += text(23, y + 7, label, 23, ink, 650, 'start') + circle(x(score), y, 8, ink) + text(x(score) + 16, y + 7, `${score}%`, 22, ink, 650, 'start');
           }
+          const [a,b]=[[78.9,79.3],[79.3,85.6],[78.9,85.6]][v-1]
+          svg+=line(x(a),46,x(b),46,'#6141c8',5)+line(x(a),39,x(a),53,'#6141c8',3)+line(x(b),39,x(b),53,'#6141c8',3)
           return svg;
         }
       }

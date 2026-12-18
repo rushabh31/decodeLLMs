@@ -93,5 +93,21 @@ export default [
         rect(382,76,171,49,correct?'#c8f2e6':'#ffdeeb',9)+text(467,109,correct?'Person':'Airplane',25,c);
     },
     readout(v){return v===1?'A person detection can transfer to artwork.':'The paper also shows a false airplane label on a person.';}
+  },
+  {
+    section:3,refs:[],h:260,label:'True box width (% of image)',min:4,max:64,step:4,value:4,
+    alt:'The same width overestimate is drawn on small or large boxes, and its penalty changes after taking square roots.',
+    note:'Equation 3, isolated toy calculation. The prediction always overshoots width by 0.04. Ignore height, centers, and the outer coordinate weight.',
+    draw(v,g){
+      const {text,rect,line}=g,a=v/100,b=a+.04,err=(Math.sqrt(b)-Math.sqrt(a))**2;
+      let out=text(320,32,'The same width error costs more on small boxes',23);
+      out+=rect(194,65,538*a,28,'#c8f2e6',5)+text(179,87,'True width',22,'#00796e',650,'end');
+      out+=rect(194,108,538*b,28,'#e6ddff',5)+text(179,130,'Predicted',22,'#6746ce',650,'end');
+      out+=line(194+538*a,61,194+538*a,142,'#00796e',2.5);
+      out+=rect(195,167,err*47800,25,'#ba3863',5)+text(180,187,'Width cost',22,'#ba3863',650,'end')+
+        text(208+err*47800,187,err.toFixed(5),22,'#ba3863',700,'start');
+      return out+text(320,234,'Width overestimate stays at 4 percentage points',22);
+    },
+    readout(v){const n=(Math.sqrt(v/100+.04)-Math.sqrt(v/100))**2;return 'True width '+v+'%, predicted width '+(v+4)+'%. The squared difference between their square roots is '+n.toFixed(5)+'.';}
   }
 ];

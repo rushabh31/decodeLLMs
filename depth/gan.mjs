@@ -30,7 +30,7 @@ Plug that optimal D back into the game and the generator objective becomes −lo
     page:6,
     text:`The authors trained generators on MNIST handwritten digits, the Toronto Face Database, and CIFAR-10. Noise entered only at the bottom of the generator, whose activations combined rectifiers and sigmoids. The discriminator used maxout units, which choose the maximum among several learned responses, and dropout during training. Figure 2 shows random draws and places a nearest training example beside each row. This can reveal obvious copying in the illustrated examples. Figure 3 varies the seed along straight paths and shows the marks changing as it moves.
 
-For a quantitative check, the authors fit a smooth density estimate by placing a Gaussian bump around each generated sample. They selected the bump width using a validation split and scored held-out real examples. Higher numbers indicate more probability assigned under that estimate. They are proxy scores because the method does not directly return the probability of an image.`,
+For a quantitative check, the authors fit a smooth density estimate by placing a Gaussian bump around each generated sample. They selected the bump width using a validation split and scored held-out real examples. Changing the width changes the overlap between bumps. In the toy plot, the point between generated samples gets very little density when the bumps are narrow. Higher held-out scores indicate more probability assigned under that estimate. They are proxy scores because the method does not directly return the probability of an image.`,
     table:[
       ['Method','MNIST estimated log likelihood','Toronto Faces estimate'],
       ['Deep belief net','138 ± 2','1909 ± 66'],

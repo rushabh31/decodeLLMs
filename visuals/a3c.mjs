@@ -109,5 +109,27 @@ export default [
     },
     readout(v){return v<=4?'The driving study changes speed and other traffic.':'The continuous-control study included versions with pixel observations.';},
     note:'Original condition sketches for Figures S6–S8. TORCS compares all four learning methods. MuJoCo tests A3C and includes additional physical-state tasks as well as the three pictured pixel tasks.'
+  },
+  {
+    section:3,refs:[],label:'Which worker event has happened',min:1,max:4,step:1,value:2,h:284,
+    alt:'Worker A computes a delta at weight 1.0. Worker B then updates the shared weight to 1.4 before A applies its delta.',
+    note:'Toy scalar weight and fixed precomputed deltas of +0.4 from B and −0.1 from A. The workers in the paper compute gradients on local copies and apply them asynchronously to shared parameters.',
+    draw:(v,g)=>{
+      const {text,rect,circle,line,arrow}=g;
+      const colors=['#235cb4','#6141c8','#00796e'];
+      const before=[1,1.4,1.3,1.3][v-1],local=v===4?1.3:1;
+      let svg=text(320,31,'Global weight and A’s local copy',24);
+      [1,1.1,1.2,1.3,1.4,1.5].forEach((n,i)=>{
+        const pos=149+84*i;
+        svg+=line(pos,96,pos,217,'#dad7e4',2)+text(pos,245,n.toFixed(1),21);
+      });
+      const p=n=>149+840*(n-1);
+      svg+=text(128,121,'Shared',23,colors[1],600,'end')+text(128,198,'A’s copy',23,colors[0],600,'end')
+        +rect(149,105,420,24,'#e6ddff',6)+rect(149,182,420,24,'#dceaff',6)
+        +circle(p(before),117,13,colors[1],'white',3)+circle(p(local),194,13,colors[0],'white',3);
+      if(v===2||v===3) svg+=arrow(p(local),163,p(before),143,colors[2],3);
+      return svg+text(320,276,['A computes a delta at 1.0.','B applies an update.','A applies its earlier delta.','A refreshes its local copy.'][v-1],23);
+    },
+    readout:v=>['A computes −0.1 using its local weight 1.0.','B adds 0.4. Shared becomes 1.4 while A’s copy is still 1.0.','A applies −0.1 to shared 1.4, giving 1.3. Its delta was based on 1.0.','A refreshes to shared 1.3 before a later rollout.'][v-1]
   }
 ];

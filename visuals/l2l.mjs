@@ -100,5 +100,23 @@ export default [
     },
     readout(v){return v===1?'Multiply memory by a read vector and return the result to the controller.':'Add an outer product to the memory matrix.';},
     note:'Original adaptation of Appendix E Figures 14–15. Learned vectors determine the read and write; the matrix structure enables exchange across coordinates.'
+  },
+  {
+    section:2,refs:[],label:'Paths included in outer differentiation',min:1,max:2,step:1,value:2,h:282,
+    alt:'A two-step toy optimizer has the same forward states under two differentiation rules. Dropping a dependence through the second gradient changes the outer derivative.',
+    note:'Toy fixed-rate rule replacing the LSTM. Both passes use a rate of 0.25 and loss (θ − 2)² ÷ 2. The reported numbers differentiate the final setting with respect to that rate, before multiplying by the slope of the outer loss.',
+    draw:(v,g)=>{
+      const {text,rect,path,arrow}=g;
+      const full=v===1,gray='#a09aaf',violet='#6141c8';
+      return text(320,29,'Same forward settings in both modes',24)
+        +rect(45,57,152,56,'#dceaff',8)+text(121,92,'θ₀ = 0',23,'#235cb4')+arrow(199,84,238,84,violet)
+        +rect(244,57,152,56,'#e6ddff',8)+text(320,92,'θ₁ = 0.50',23,violet)+arrow(399,84,438,84,violet)
+        +rect(444,57,152,56,'#c8f2e6',8)+text(520,92,'θ₂ = 0.875',23,'#00796e')
+        +path('M320 113V146Q320 165 341 165H501Q520 165 520 144V113',full?violet:gray,full?5:2)
+        +arrow(520,144,520,117,full?violet:gray,full?5:2)
+        +rect(61,208,518,48,'#f6f5fb',8)+text(320,240,'Final-setting derivative: '+(full?'3.0':'3.5'),24,violet)
+        +text(320,196,full?'Include how θ₁ changes the next slope.':'Treat the next slope as a fixed input.',22);
+    },
+    readout:v=>v===1?'Full derivative: the direct terms 2 and 1.5 gain a −0.5 correction through the second slope. Result 3.0.':'Detached slope: keep the direct terms 2 and 1.5. Result 3.5. The forward calculation still uses both gradients.'
   }
 ];

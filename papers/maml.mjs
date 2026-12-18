@@ -10,26 +10,21 @@ export default {
       heading: 'Start with a model you can adjust',
       text: 'Tides have a repeating shape, but their height and timing vary between harbors. For any given time, a model trained to make one prediction for all harbors may just give you the average. To forecast at an unfamiliar harbor, you want a starting model that can change quickly after seeing a few local readings. That’s what **Model-Agnostic Meta-Learning**, or MAML, trains.\nDuring training, each harbor is a separate task. Train by making a copy of the shared start, adapting that copy to the harbor, then checking how well its forecast works. Later, use the shared start and a few readings at a harbor it hasn’t seen.',
       figure: {
-        alt: 'One starting tide curve branches into two different adapted curves for two harbors.',
-        h: 255,
-        draw: (_,g) => {
-          const {text,rect,line,path,circle,flow}=g;
-          const wave=(x,y,w,a,phase,color)=>{
-            let d='';
-            for(let i=0;i<=40;i++) d+=(i===0?'M':'L')+(x+w*i/40).toFixed(1)+' '+(y-a*Math.sin(i/40*2*Math.PI+phase)).toFixed(1)+' ';
-            return path(d,color,3.5);
-          };
-          return rect(24,64,220,123,'#f1ebff',12)+line(39,132,229,132,'#c2afe9',2)+wave(44,132,177,16,0,'#6746ce')
-            +text(134,38,'Starting curve',24,'#6746ce')
-            +flow(257,117,372,64,'#6746ce',3)+flow(257,154,372,196,'#6746ce',3)
-            +rect(390,32,220,85,'#eaf6ff',12)+line(400,77,598,77,'#b1cef3',2)+wave(407,77,179,24,.6,'#285db5')
-            +circle(448,54,6,'#285db5','#fff',2)+circle(478,76,6,'#285db5','#fff',2)
-            +rect(390,156,220,85,'#e9f9f4',12)+line(400,199,598,199,'#a1d7ca',2)+wave(407,199,179,27,3.5,'#00796e')
-            +circle(452,226,6,'#00796e','#fff',2)+circle(486,199,6,'#00796e','#fff',2)
-            +text(499,23,'North harbor',22,'#285db5')+text(499,148,'South harbor',22,'#00796e')
-            +text(133,222,'Shared weights',23);
+        label: 'Local harbor for adaptation', min: 1, max: 2, step: 1, value: 2, h: 274,
+        alt: 'The shared tide forecast peaks at 3. In one step toward harbor A it drops to 2.75, while a step toward harbor B lifts it to 3.25.',
+        draw: (v,g) => {
+          const {text,line,path,circle,arrow}=g;
+          const local=v===1?2:4, after=3+.25*(local-3),blue='#235cb4',violet='#6141c8',green='#00796e';
+          const y=n=>204-35*n;
+          const wave=a=>Array.from({length:41},(_,i)=>(i?'L':'M')+(51+i*13.45)+' '+y(a*Math.sin(Math.PI*i/40))).join(' ');
+          return line(51,204,589,204,'#9b93aa',2)+path(wave(3),'#a098b6',2)+path(wave(after),violet,4)
+            +circle(320,y(local),11,blue,'white',2)+arrow(350,y(3),350,y(after),green,3)
+            +text(64,36,'Shared peak 3',22,'#61667a',600,'start')
+            +text(578,36,'Harbor '+(v===1?'A':'B')+' reads '+local,22,blue,600,'end')
+            +text(320,254,'Local peak '+after.toFixed(2)+' after one step',23,violet);
         },
-        note: 'Toy curves. The dots represent the few readings supplied at each harbor.'
+        readout: v => v===1?'Harbor A reads 2. A quarter correction moves its copy from 3 to 2.75.':'Harbor B reads 4. A quarter correction moves its copy from 3 to 3.25.',
+        note: 'Toy tide curves with one adjustable peak and fixed timing. Both local forecasts begin from the same shared model.'
       }
     },
     {
@@ -92,26 +87,36 @@ export default {
       heading: 'Move the shared start, then make fresh copies',
       text: 'Compare two shared starts. At 2, the adapted forecasts for harbors A and B peak at 2 and 2.5. The squared misses on their separate test readings are 0 and 2.25, giving an average loss of 1.125. At 3, the adapted peaks are 2.75 and 3.25. Both miss by 0.75, and the average squared loss falls to 0.5625.',
       figure: {
-        alt: 'A toy outer gradient step moves the shared start from 2 to about 2.56, reducing the mean held-out squared error from about 1.13 to 0.67.',
-        h: 231,
-        draw: (_,g)=>{
-          const {text,rect,path,circle,flow}=g;
-          const x=n=>70+110*n;
-          let svg=text(321,31,'Held-out loss after the inner step',23);
-          const y=n=>135-(.5625*((n-2)**2+(n-4)**2)/2-.5625)*35;
-          let d='';
-          for(let i=0;i<=40;i++){
-            const n=1+i*.1;
-            d+=(i===0?'M':'L')+x(n).toFixed(1)+' '+y(n).toFixed(1)+' ';
-          }
-          return svg+path(d,'#b5a8d7',3)+circle(x(2),y(2),9,'#6746ce','#fff',2)
-            +circle(x(2.5625),y(2.5625),9,'#00796e','#fff',2)
-            +flow(x(2)+2,175,x(2.5625)-2,175,'#00796e')
-            +text(151,65,'Before 1.13',22,'#6746ce')+path('M185 69L279 107','#6746ce',2)
-            +text(513,65,'After 0.67',22,'#00796e')+path('M479 69L364 125','#00796e',2)
-            +text(242,216,'Start at 2',22,'#6746ce')+text(476,216,'Move to 2.56',22,'#00796e');
+        label: 'Size of outer update', min: 0, max: 1, step: 0.05, value: 0.5, h: 369,
+        alt: 'An outer step moves the shared start along a curve showing the mean held-out loss after both local forecasts adapt.',
+        draw: (v,g) => {
+          const {text,circle,line,path,arrow,rect}=g;
+          const x=n=>67+248*(n-2),loss=n=>.5625*((n-3)**2+1),y=n=>222-132*n;
+          const w=2+1.125*v,curve=Array.from({length:41},(_,i)=>{
+            const n=2+i*.05;return (i?'L':'M')+x(n)+' '+y(loss(n));
+          }).join(' ');
+          let svg=text(320,31,'Mean held-out squared error after adaptation',23)
+            +line(67,204,563,204,'#8e8b9e',2)+path(curve,'#6141c8',4)+circle(x(2),y(loss(2)),8,'#235cb4')
+            +circle(x(w),y(loss(w)),10,'#00796e','#fff',2)
+            +text(67,232,'2',21)+text(315,232,'3',21)+text(563,232,'4',21)
+            +text(148,106,'Old start',21,'#235cb4')+text(465,102,'Loss '+loss(w).toFixed(3),23,'#00796e');
+          if(v>0) svg+=arrow(x(2),176,x(w),176,'#00796e',3);
+          const errors=[(.75*w+.5-2)**2,(.75*w+1-4)**2];
+          svg+=text(320,267,'Fresh copies: held-out squared error',23);
+          errors.forEach((error,i)=>{
+            const y=287+40*i;
+            svg+=text(138,y+20,i===0?'Harbor A':'Harbor B',21,'#235cb4',600,'end')
+              +rect(154,y,328,26,'#dceaff',5)+rect(154,y,error*140,26,'#235cb4',5)
+              +text(502,y+20,error.toFixed(3),21,'#235cb4',600,'start');
+          });
+          return svg;
         },
-        note: 'Toy loss curve. An outer step of size 0.5 moves the start from 2 to 2.5625. Labels are rounded.'
+        readout: v => {
+          const w=2+1.125*v, a=.75*w+.5,b=.75*w+1;
+          const loss=((a-2)**2+(b-4)**2)/2;
+          return 'Shared start '+w.toFixed(3)+' → fresh peaks '+a.toFixed(3)+' and '+b.toFixed(3)+'. Their mean squared miss is '+loss.toFixed(3)+'.';
+        },
+        note: 'Toy outer gradient held at −1.125 from the old shared start 2. Each slider setting makes new adapted copies before measuring their two held-out errors.'
       },
       after: 'MAML differentiates this held-out loss with respect to the common starting weights. It accounts for how changing the start changes each task’s inner step. In the toy model the slope at 2 is −1.125. Subtracting half that slope moves the shared start up to 2.5625. In the next round, every harbor gets a fresh copy of that improved start.'
     },
@@ -119,18 +124,20 @@ export default {
       heading: 'Adapt once more at a harbor the model has never seen',
       text: 'Bring the learned shared start to an unfamiliar harbor. Now the new readings tell the model how to adapt. In our toy example, start at 3 and use one reading of 5. Closing a quarter of the gap moves the adapted forecast to 3.5. The next prediction uses that new curve. Updating the shared starting weights was part of meta-training. Making a local correction is what happens at test time.',
       figure: {
-        alt: 'An unfamiliar harbor starts at tide amplitude 3 and a reading of 5 moves the adapted forecast just partway to 3.5.',
-        h: 179,
-        draw: (_,g)=>{
-          const {text,rect,circle,line,flow}=g;
-          return rect(27,49,585,64,'#f3efff',12)+line(62,82,581,82,'#aa9acb',2)
-            +circle(160,82,13,'#6746ce','#fff',2)+circle(258,82,13,'#00796e','#fff',2)
-            +circle(552,82,13,'#285db5','#fff',2)+flow(178,82,239,82,'#00796e')
-            +text(103,31,'Learned start',23,'#6746ce')+text(313,31,'Adapted',23,'#00796e')
-            +text(542,31,'New reading',23,'#285db5')+text(160,151,'3',23,'#6746ce')
-            +text(258,151,'3.5',23,'#00796e')+text(552,151,'5',23,'#285db5');
+        label: 'Reading at the new harbor', min: 1, max: 5, step: 0.25, value: 5, h: 241,
+        alt: 'A new local reading moves the adapted peak a quarter of the way from the learned shared peak toward the observation.',
+        draw: (v,g) => {
+          const {text,line,path,circle,arrow}=g;
+          const revised=3+.25*(v-3), y=n=>184-28*n;
+          const wave=a=>Array.from({length:41},(_,i)=>(i?'L':'M')+(46+i*13.7)+' '+y(a*Math.sin(Math.PI*i/40))).join(' ');
+          return line(46,184,594,184,'#9b93aa',2)+path(wave(3),'#a098b6',2)
+            +path(wave(revised),'#6141c8',4)+circle(320,y(v),10,'#235cb4','white',2)
+            +(v===3?'':arrow(350,y(3),350,y(revised),'#00796e',3))
+            +text(131,32,'Shared peak: 3',22,'#61667a')+text(514,32,'Local reading: '+v,22,'#235cb4')
+            +text(320,222,'Adapted peak: '+revised.toFixed(2),24,'#6141c8');
         },
-        note: 'Toy adaptation on a held-out harbor. The learned starting model is reusable on another harbor.'
+        readout: v => 'The shared start stays at 3. A reading of '+v+' gives a local peak of '+(3+.25*(v-3)).toFixed(2)+'.',
+        note: 'Toy test-time step on a harbor unseen during training. The shared start stays available for the next harbor.'
       },
       after: '“Model-agnostic” means MAML changes how the starting weights are trained. It can use different models and tasks as long as a gradient can tell the model how to change its weights. A new task is easier when the earlier tasks taught a starting point it can use.'
     },
@@ -138,19 +145,24 @@ export default {
       heading: 'Check adaptation on unfamiliar tasks',
       text: 'Figure 2 shows that with five samples, MAML could fit parts of a toy sine wave where it had no readings. A supervised model pretrained on the same range of waves extrapolated poorly in the example. Table 1 tests adaptation on images. Given one example per class and five candidate classes, MAML reached 48.70% on held-out miniImageNet tasks, versus 28.86% for the fine-tuning baseline. The authors meta-trained on related tasks before testing on new ones.',
       figure: {
-        alt: 'In five-way one-shot miniImageNet tasks, MAML reached 48.70 percent and the fine-tuning baseline reached 28.86 percent.',
-        h: 188,
-        draw: (_,g)=>{
-          const {text,rect}=g;
-          let svg=text(20,29,'miniImageNet · 5-way, 1-shot',23,'#202238',650,'start');
-          [['MAML',48.70,'#6746ce'],['Fine-tuning',28.86,'#285db5'],['Chance',20,'#686982']].forEach(([name,score,color],i)=>{
-            const y=48+i*46;
-            svg+=text(142,y+22,name,22,'#202238',600,'end')+rect(161,y,score*7.4,27,color,5)
-              +text(171+score*7.4,y+22,score.toFixed(i===2?0:2)+'%',22,color,650,'start');
+        label: "Examples per class", min: 1, max: 5, step: 4, value: 1, h: 253,
+        alt: "A five-way miniImageNet comparison shows how accuracy changes when each label gets one or five support examples.",
+        draw: (v,g) => {
+          const {text,rect,line}=g;
+          const category=["miniImageNet · 1 shot", "miniImageNet · 5 shots"][v===1?0:1], values=[[48.7, 28.86, 20], [63.11, 49.79, 20]][v===1?0:1];
+          const names=["MAML", "Fine-tuning", "Chance"], colors=['#6141c8','#235cb4','#00796e'];
+          const scale=330/100;
+          let svg=text(320,26,category,24)+line(190,46,190,206,'#686982',2);
+          values.forEach((n,i)=>{
+            const y=55+i*50;
+            svg+=text(175,y+24,names[i],21,'#202238',600,'end')
+              +rect(190,y,n*scale,31,colors[i],5)
+              +text(200+n*scale,y+24,n.toLocaleString('en-US')+"%",21,colors[i],650,'start');
           });
-          return svg;
+          return svg+text(190,226,'0',21,'#61667a');
         },
-        note: 'Selected results from Table 1. The paper reports 95% confidence intervals of ±1.84 and ±0.54 percentage points, respectively.'
+        readout: v => ["With 1 example per class: MAML 48.70%, supervised fine-tuning 28.86%.", "With 5 examples per class: MAML 63.11%, supervised fine-tuning 49.79%."][v===1?0:1],
+        note: "Selected five-way tasks from Table 1. Chance is 20%. The one-shot 95% confidence intervals are ±1.84 and ±0.54 percentage points, respectively."
       }
     }
   ],

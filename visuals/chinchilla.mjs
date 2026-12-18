@@ -408,5 +408,28 @@ export default [
     },
     readout:v=>'Accuracy rises by '+[3.2,8.3,9.2,3.3,10][v-1].toFixed(1)+' percentage points. This describes one benchmark condition.',
     note:'Table 10, zero-shot pronoun resolution. The input categories come from Winogender. Colors identify models.'
+  },
+  {
+    section:8,refs:[],h:322,label:'Source in the 1.4 trillion-token mixture',min:1,max:6,step:1,value:6,
+    alt:'A hundred tiles show the selected source’s share of all training tokens. A second strip counts passes through that source.',
+    draw(v,g){
+      const {text,rect,line}=g
+      const i=v-1,n=[45,30,10,10,4,1][i],passes=[1.24,.75,.77,.21,.13,3.40][i]
+      let s=text(320,30,['MassiveWeb','Books','C4','News','GitHub','Wikipedia'][i]+' · '+n+'% of training tokens',24)
+      for(let j=0;j<100;j++)s+=rect(53+27*(j%20),47+23*Math.floor(j/20),23,19,j<n?'#6141c8':'#dedeea',4)
+      s+=text(320,203,'Passes through this source',23)
+      for(let j=0;j<4;j++){
+        const width=125*Math.min(1,Math.max(0,passes-j))
+        s+=rect(52+j*136,221,125,36,'#dedeea',5)
+        if(width)s+=rect(52+j*136,221,width,36,'#00796e',5)
+        s+=text(114+j*136,292,'Pass '+(j+1),21)
+      }
+      return s
+    },
+    readout(v){
+      const i=v-1,p=[1.24,.75,.77,.21,.13,3.4][i]
+      return [630,420,140,140,56,14][i]+' billion token presentations, about '+p.toFixed(2)+' passes. '+(p>1?'Some text from this source recurs.':'The allowance is less than one full pass.')
+    },
+    note:'Table A1. Each tile represents 1% of the full run. Each lower segment represents one pass through the selected subset. Token counts multiply the reported shares by 1.4 trillion.'
   }
 ]

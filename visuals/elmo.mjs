@@ -72,5 +72,35 @@ export default [
       }
       return svg+text(320,185,`Gain ${(b-a).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')} points`,23,'#00796e');
     }
+  },
+  {
+    section:2,
+    refs:[],
+    label:"Whole-feature scale γ (tenths)",
+    min:5,
+    max:15,
+    step:1,
+    value:5,
+    h:233,
+    alt:"Three colored weighted layer contributions join in one ELMo coordinate. The slider expands or contracts all three together.",
+    note:"Toy coordinate for “play.” The layer entries are 0.50, 0.70 and 0.90, and the learned layer weights are 0.20, 0.30 and 0.50.",
+    draw(v,g){
+    const {text,rect,flow}=g;
+    const pieces=[[.10,'#2458ac'],[.21,'#6141c8'],[.45,'#00796e']];
+    let svg=text(320,28,'Same layer proportions, different strength',23)+text(29,74,'Mixture',22,'#292540',650,'start')+
+      text(29,163,'Delivered',22,'#292540',650,'start')+flow(525,87,525,133,'#b52e62');
+    for(const [row,scale] of [1,v/10].entries()){
+      const y=84+row*89;
+      let x=30;
+      svg+=rect(x,y,510,21,'#f4f0f9',5);
+      for(const [number,ink] of pieces){
+        const width=425*number*scale;
+        svg+=rect(x,y,width,21,ink,4); x+=width;
+      }
+      svg+=text(608,y+19,(.76*scale).toFixed(2),22,'#292540',700,'end');
+    }
+    return svg+text(320,224,'Blue: spelling   ·   Violet: lower   ·   Teal: upper',21);
+  },
+    readout(v){return '0.10 + 0.21 + 0.45 gives 0.76. Multiplying the entire sum by '+(v/10).toFixed(1)+' gives '+(.076*v).toFixed(2)+' for this coordinate.';}
   }
 ];

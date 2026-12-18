@@ -72,23 +72,22 @@ export default {
     },
     {
       heading:'Turn the bicycle cell’s outputs into scores',
-      text:'Our bicycle cell proposes two boxes. Suppose their box confidences are 0.80 and 0.60, and the cell gives “bicycle” a probability of 0.90 if an object is present. For a bicycle detection, multiply each box’s confidence by that 0.90. The two rectangles now have comparable bicycle scores of 0.72 and 0.54. On the full grid, the network proposes 49 × 2 = 98 boxes before filtering.',
+      text:'Our bicycle cell proposes two boxes. Suppose their box confidences are 0.80 and 0.60, and the cell gives “bicycle” a probability of 0.90 if an object is present. For a bicycle detection, multiply each box’s confidence by that 0.90. The two rectangles now have comparable bicycle scores of 0.72 and 0.54. Predict what happens to their order if the cell halves the bicycle probability. On the full grid, the network proposes 49 × 2 = 98 boxes before filtering.',
       figure:{
-        alt:'One cell’s bicycle probability of 0.90 multiplies the individual box confidences to give bicycle scores of 0.72 and 0.54.',
-        h:266,
-        draw:(v,g)=>{
-          const {text,rect,arrow,path}=g;
-          let art=text(107,32,'Predicted boxes',24)+text(316,32,'Bicycle class',24)+text(532,32,'Bicycle scores',24);
-          art+=rect(30,54,153,155,'#f1f5fe',14)+rect(52,79,97,79,'none',5,'#00796e',4)+rect(68,102,100,82,'none',5,'#6746ce',4);
-          art+=text(70,107,'A',23,'#00796e')+text(151,175,'B',23,'#6746ce');
-          art+=rect(247,68,136,35,'#ffe1bd',7)+text(315,93,'Shared 0.90',23,'#a84912');
-          [[142,'A · 0.80','0.72','#00796e','#c8f2e6'],[198,'B · 0.60','0.54','#6746ce','#e6ddff']].forEach(([y,label,score,ink,fill])=>{
-            art+=rect(218,y-21,197,37,fill,8)+text(315,y+5,label+' × 0.90',22,ink);
-            art+=arrow(425,y-3,469,y-3)+rect(480,y-21,105,37,fill,8)+text(533,y+6,score,24,ink);
+        h:241,label:'Bicycle probability given an object (%)',min:0,max:100,step:10,value:90,
+        alt:'A shared bicycle class probability changes the two final class scores while individual box confidences stay fixed.',
+        note:'Toy numbers based on Section 2. The two candidate box confidences remain 0.80 and 0.60.',
+        draw(v,g){
+          const {text,rect}=g;const prob=v/100;
+          let out=text(320,33,'Shared bicycle probability '+v+'%',24);
+          [[65,'A',.8,'#00796e'],[133,'B',.6,'#6746ce']].forEach(([y,name,c,ink])=>{
+            const score=c*prob,x=252,w=326;
+            out+=text(231,y+25,name+' · '+c.toFixed(2)+' × '+prob.toFixed(2),22,ink,650,'end')+
+              rect(x,y,w,32,'#f0ecf7',8)+rect(x,y,w*score,32,ink,8)+text(x+w*score+13,y+25,score.toFixed(2),22,ink,700,'start');
           });
-          return art+text(314,250,'Each box gets its own class score',23);
+          return out+text(320,221,'One multiplier changes both bicycle scores',22);
         },
-        note:'Teaching numbers. The multiplier is shared by the two candidates from the same cell.'
+        readout(v){return 'A scores '+(.008*v).toFixed(2)+', and B scores '+(.006*v).toFixed(2)+'. '+(v===0?'They tie at zero.':'A remains higher because its box confidence is higher.');}
       },
       after:'During training, the labeled bicycle supplies a real box and class. For that object the model trains the coordinates of the candidate with the higher overlap. That candidate’s confidence learns to estimate its overlap. A cell with no labeled object is trained toward zero box confidence. For a photo at test time, YOLO estimates confidences from the image and has no labeled rectangle to calculate overlap against.'
     },
@@ -96,21 +95,23 @@ export default {
       heading:'Keep the strongest box for each bicycle',
       text:'Our two boxes may both cover the same bicycle. **Non-maximum suppression** ranks candidates by their scores for each class. Keep the highest-scoring box, then drop lower-scoring boxes that overlap it more than a chosen cutoff. Repeat with the remaining boxes.\n\nSay the two boxes from our cell overlap by 0.70 IoU and the cutoff is 0.50. A’s score of 0.72 ranks first, so B is suppressed. A box on a second bicycle across the street could have an IoU of 0.10 with A. It stays because the boxes cover separate parts of the image.',
       figure:{
-        alt:'Three candidate bicycle boxes become one after the highest-scoring box is kept and overlapping alternatives are suppressed.',
-        h:212,
-        draw:(v,g)=>{
-          const {text,rect,circle,path,flow}=g;
-          const bike=(x,y)=>`<g transform="translate(${x} ${y})">`+
-            circle(-31,17,16,'#fff','#285db5',3)+circle(31,17,16,'#fff','#285db5',3)+
-            path('M-31 17 -13 -12 8 17 Z M-13 -12 H19 L8 17 H-31 M31 17 L18 -23 H29 M-20 -15 H-7','#285db5',3)+'</g>';
-          return text(159,34,'Three proposals',24)+text(481,34,'Keep the top score',24)+
-            rect(76,65,155,109,'#f4efff',10)+rect(404,65,155,109,'#eefaf6',10)+
-            bike(159,117)+bike(481,117)+rect(91,77,126,80,'none',4,'#b52e62',3)+
-            rect(111,89,118,77,'none',4,'#6746ce',3)+rect(106,83,108,76,'none',4,'#00796e',3)+
-            flow(255,116,386,116)+rect(428,83,108,76,'none',4,'#00796e',4)+
-            text(159,200,'Same object',22)+text(481,200,'One detection',22,'#00796e');
+        h:266,label:'Shift candidate B to the right',min:0,max:120,step:10,value:30,
+        alt:'Moving the second bicycle box reduces its overlap with the strongest box and can change whether suppression keeps it.',
+        note:'Toy equal-sized boxes. A scores 0.72, B scores 0.54 and the cutoff stays at IoU 0.50. The separate bicycle on the right has no overlap with A.',
+        draw(v,g){
+          const {text,rect,circle,path}=g;const overlap=(140-v)/(140+v),removed=overlap>.5;
+          let out=text(320,33,'Same-class duplicate check',25);
+          [111,503].forEach(x=>{
+            out+=circle(x-25,135,14,'#fff','#285db5',3)+circle(x+25,135,14,'#fff','#285db5',3)+
+              path('M'+(x-25)+' 135 l15 -26 14 26Z m15 -26 h20 l-6 26 m21 0 l-7 -31','#285db5',3);
+          });
+          out+=rect(44,82,140,77,'none',5,'#00796e',4)+text(56,72,'A',24,'#00796e')+
+            rect(44+v,82,140,77,'none',5,removed?'#ba3863':'#6746ce',3)+text(170+v,178,'B',24,removed?'#ba3863':'#6746ce')+
+            rect(431,82,145,77,'none',5,'#00796e',4);
+          return out+text(208,230,'IoU '+overlap.toFixed(2)+' · '+(removed?'B removed':'B survives'),23,removed?'#ba3863':'#6746ce')+
+            text(503,230,'Other bike stays',22,'#00796e');
         },
-        note:'Toy candidates for one class. Suppression compares predicted boxes with one another, while training overlap is measured against a labeled rectangle.'
+        readout(v){const n=(140-v)/(140+v);return 'Overlap between A and B is '+n.toFixed(2)+'. '+(n>.5?'B is removed because it overlaps A too much.':'B is kept because its overlap is at or below the cutoff.');}
       },
       after:'Crowds pose a different problem. A cell has two box slots and one shared class distribution, so several small objects whose centers gather in the same cell are difficult to detect.'
     },
@@ -118,24 +119,22 @@ export default {
       heading:'How much speed did that buy?',
       text:'On the PASCAL VOC 2007 test set, **Table 1** reports 45 frames per second and 63.4 mAP for standard YOLO, versus 7 frames per second and 73.2 mAP for Faster R-CNN VGG-16. Mean average precision summarizes the trade-off between how many predictions are correct and how many labeled objects are found, across confidence levels and object classes.\nFigure 4 shows another trade-off against Fast R-CNN. YOLO made fewer background errors but more mistakes in box placement among the top detections. For each class, that analysis kept as many top detections as there were labeled objects.',
       figure:{
-        alt:'A speed and accuracy scatter plot compares Faster R-CNN VGG-16, YOLO and Fast YOLO.',
-        h:316,
-        draw:(v,g)=>{
-          const {text,line,circle}=g;
-          const x=f=>88+f*3.23, y=a=>239-(a-50)*7.6;
-          let out=text(320,30,'VOC 2007 test results',25)+text(53,60,'mAP',22,'#554f68');
-          [50,60,70].forEach(a=>{
-            out+=line(83,y(a),605,y(a),'#e5e0ef',2)+text(73,y(a)+7,String(a),21,'#554f68',600,'end');
+        h:319,label:'Detector to inspect',min:1,max:3,step:1,value:2,
+        alt:'A highlighted point selects Faster R-CNN VGG-16, YOLO, or Fast YOLO on a VOC 2007 speed and accuracy plot.',
+        note:'Table 1 on VOC 2007. The vertical range begins at 50 mAP. The paper reports running YOLO on a Titan X GPU.',
+        draw(v,g){
+          const {text,line,circle}=g,x=f=>88+f*3.23,y=a=>237-(a-50)*7.6;
+          let out=text(320,30,'VOC 2007 speed and accuracy',25)+text(57,57,'mAP',21);
+          [50,60,70].forEach(a=>{out+=line(85,y(a),600,y(a),'#e5e0ef',2)+text(74,y(a)+7,String(a),21,'#554f68',600,'end');});
+          [0,50,100,150].forEach(f=>{out+=line(x(f),237,x(f),244,'#777088',2)+text(x(f),264,String(f),21,'#554f68');});
+          [[7,73.2,'Faster R-CNN VGG-16','#b52e62'],[45,63.4,'YOLO','#00796e'],[155,52.7,'Fast YOLO','#6746ce']].forEach(([f,a,name,c],i)=>{
+            const tx=x(f),ty=y(a),on=i===v-1;
+            if(on)out+=circle(tx,ty,14,'none',c,2.5);
+            out+=circle(tx,ty,on?7:5,c)+text(tx+(i===2?-21:21),ty+(i===0?10:-9),name,21,c,on?800:550,i===2?'end':'start');
           });
-          [0,50,100,150].forEach(f=>{
-            out+=line(x(f),239,x(f),246,'#777088',2)+text(x(f),267,String(f),21,'#554f68');
-          });
-          return out+text(344,301,'Frames per second',21,'#554f68')+
-            circle(x(7),y(73.2),8,'#b52e62')+text(x(7)+16,y(73.2)+7,'Faster R-CNN VGG-16',22,'#b52e62',650,'start')+
-            circle(x(45),y(63.4),8,'#00796e')+text(x(45)+17,y(63.4)+7,'YOLO',23,'#00796e',650,'start')+
-            circle(x(155),y(52.7),8,'#6746ce')+text(x(155)-15,y(52.7)-9,'Fast YOLO',22,'#6746ce',650,'end');
+          return out+text(336,302,'Frames per second',21,'#554f68');
         },
-        note:'Table 1. Fast YOLO has fewer layers and reached 155 frames per second with 52.7 mAP. The authors report evaluating YOLO on a Titan X GPU.'
+        readout(v){return ['Faster R-CNN VGG-16: 7 frames per second and 73.2 mAP.','YOLO: 45 frames per second and 63.4 mAP.','Fast YOLO: 155 frames per second and 52.7 mAP.'][v-1];}
       }
     }
   ],

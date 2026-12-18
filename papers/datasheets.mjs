@@ -11,9 +11,11 @@ export default {
       text:'A park installs cameras along its main trail to make a field guide. A photograph is one **example** in the dataset. A name such as “wren,” added by a reviewer, is its **label**. The released folder contains selected photos and their labels. A **datasheet** gives the folder a record of why, where and how it was made.\n\nMonths later, someone asks whether birds visit the trail more often at dusk. The photos look relevant. To see whether they can answer that question, follow one capture through to the release.',
       figure:{
         alt:'A bird photo travels from a trail camera through human labeling to a published photo collection.',
+        label:'Record stage',min:1,max:3,step:1,value:1,
         h:220,
         draw:(v,g)=>{
           const {text,rect,circle,path,line,flow}=g;
+          const active=[112,320,544][v-1];
           let svg=path('M18 155 Q61 146 102 153 T200 153','#00796e',3);
           svg+=rect(31,40,18,112,'#c34e0e',5)+rect(46,67,56,40,'#202238',7)+circle(81,87,11,'#dceaff')+circle(81,87,4,'#285db5');
           svg+=path('M101 78 L188 53 M101 96 L188 116','#7152dc',2)+path('M145 122 Q133 105 154 97 Q168 69 181 81 Q187 84 184 93 L193 96 L182 100 Q171 123 145 122 L133 128 Z','#00796e',2,'#c8f2e6')+circle(178,88,2.5,'#202238');
@@ -23,9 +25,10 @@ export default {
           svg+=flow(402,91,451,91);
           svg+=path('M471 151 L471 60 Q471 52 481 52 H516 L532 65 H607 Q615 65 615 73 V151 Z','#6746ce',2,'#e6ddff');
           svg+=rect(493,80,92,66,'#ffffff',5,'#6746ce',2)+line(506,101,571,101,'#6746ce',3)+line(506,116,565,116,'#6746ce',3)+line(506,130,550,130,'#6746ce',3);
-          return svg+text(112,190,'Capture',24)+text(320,190,'Label',24)+text(544,190,'Release',24);
+          return svg+line(active-58,201,active+58,201,'#6141c8',5)+text(112,190,'Capture',24)+text(320,190,'Label',24)+text(544,190,'Release',24);
         },
-        note:'Fictional bird-photo dataset. A record of how it was made helps readers interpret the files.'
+        note:'Fictional bird-photo dataset. A record of how it was made helps readers interpret the files.',
+        readout:v=>['Capture one photograph under a particular trail condition.','Name the bird and record who made that judgment.','Release the selected data with the datasheet that describes its preparation.'][v-1]
       }
     },
     {
@@ -58,6 +61,7 @@ export default {
       text:'One dim frame makes it through the filter. A ranger supports a “wren” label by looking at the bird’s shape. The other dim frames are too faint for an identification. The park leaves out the unidentifiable frames and records that reason. It also records the reviewers’ instructions, who applied the labels and where someone can request a correction. Those details let later users decide whether a label fits their task.',
       figure:{
         alt:'A dim trail camera image becomes a labeled wren record, with capture time and who identified the bird.',
+        label:'Information revealed',min:1,max:3,step:1,value:3,
         h:216,
         draw:(v,g)=>{
           const {rect,text,path,circle,line,flow}=g;
@@ -65,11 +69,13 @@ export default {
           svg+=path('M44 135 Q57 96 91 105 Q99 75 122 84 L141 97 L126 107 Q111 136 44 135 Z','#202238',2,'#202238');
           svg+=line(40,140,187,140,'#285db5',3)+text(115,187,'Original frame',23,'#285db5',700);
           svg+=flow(222,95,312,95)+text(267,72,'Review',21,'#4935a0',700)+rect(332,29,282,140,'#f6f2ff',10,'#6746ce',2);
-          svg+=text(351,63,'20:18 · Main trail',23,'#4935a0',700,'start')+line(352,77,589,77,'#e6ddff',2);
-          svg+=text(352,108,'Species: wren',23,'#202238',650,'start')+text(352,138,'Checked by ranger',22,'#00796e',650,'start');
-          return svg+text(473,198,'Released record',23,'#4935a0',700);
+          if(v>=2)svg+=text(351,63,'20:18 · Main trail',23,'#4935a0',700,'start')+line(352,77,589,77,'#e6ddff',2);
+          if(v>=2)svg+=text(352,108,'Species: wren',23,'#202238',650,'start');
+          if(v===3)svg+=rect(342,115,252,33,'#c8f2e6',5)+text(352,138,'Checked by ranger',22,'#00796e',650,'start');
+          return svg+text(473,198,v===1?'Record still empty':'Released record',23,'#4935a0',700);
         },
-        note:'Fictional record. The label, its source and basic collection context travel with this example.'
+        note:'Fictional record. The label, its source and basic collection context travel with this example.',
+        readout:v=>['The original image is one observation.','The release records the time and location beside a species label.','Knowing who checked the label helps a later reader interpret it.'][v-1]
       },
       after:'The time tells us when this picture was taken. To compare activity by time of day, we would also need camera operating hours and the number of unusable frames in each time window. No amount of detail on a single kept photo can restore those counts.'
     },
@@ -90,6 +96,8 @@ export default {
           svg+=path('M518 29 V63 H553','#6746ce',2,'#e6ddff');
           svg+=line(109,100,522,100,'#c5afea',2);
           svg+=text(111,82,'Trail-camera photos',25,'#4935a0',700,'start');
+          const stamps=['M464 63 h25 v18 h-25 z M469 61 l4 -5 h9 l4 5','M463 59 l12 3 l12 -3 v20 l-12 3 l-12 -3 z M475 62 v20','M463 70 q8 -13 19 -4 l4 4 m0 -9 v9 h-9 m-14 2 q8 13 19 4'];
+          svg+=path(stamps[v-1],'#00796e',2.5);
           svg+=circle(110,127,5,'#00796e')+text(128,134,['Collection','Uses','Maintenance'][v-1],23,'#00796e',700,'start');
           const body=[['Main trail cameras only.','Two of four dim photos were removed.'],['Practice identifying trail birds.','No test for dusk activity.'],['Park staff review label corrections.','Cite the version used in your study.']][v-1];
           svg+=text(110,165,body[0],22,'#202238',600,'start')+text(110,193,body[1],22,'#202238',600,'start');
@@ -105,6 +113,7 @@ export default {
       after:'The datasheet authors could recover the labeling rule from existing documentation. They marked the collection timeframe as unknown to them. These are distinct kinds of evidence. The rule explains a known selection effect, while the unknown timeframe leaves open whether the reviews represent the period your project covers.',
       figure:{
         alt:'Five-star review scores split into two labeled groups and an omitted middle, following the appendix.',
+        label:'Stars in an incoming review',min:1,max:5,step:1,value:3,
         h:188,
         draw:(v,g)=>{
           const {text,rect,arrow}=g;
@@ -112,14 +121,16 @@ export default {
           const fill=['#ffdeeb','#ffdeeb','#eee8ff','#c8f2e6','#c8f2e6'];
           for(let i=0;i<5;i++){
             const x=20+122*i;
+            if(i===v-1)svg+=rect(x-4,14,120,69,'none',9,'#6141c8',3);
             svg+=rect(x,18,112,61,fill[i],8)+text(x+56,57,(i+1)+' / 5',25);
-            svg+=arrow(x+56,90,x+56,113);
+            svg+=arrow(x+56,90,x+56,113,i===v-1?'#6141c8':'#b5afc3',i===v-1?4:2);
           }
           svg+=rect(20,121,234,45,'#ffdeeb',8)+text(137,151,'Negative',23,'#b52e62',700);
           svg+=rect(264,121,112,45,'#eee8ff',8)+text(320,151,'Omit',23,'#4935a0',700);
           return svg+rect(386,121,234,45,'#c8f2e6',8)+text(503,151,'Positive',23,'#00796e',700);
         },
-        note:'Whole-star examples of the five-star rating rule in Appendix Figure 3. The appendix describes a separate rule for reviews scored out of four.'
+        note:'Whole-star examples of the five-star rating rule in Appendix Figure 3. The appendix describes a separate rule for reviews scored out of four.',
+        readout:v=>v+' out of 5 stars '+(v<=2?'becomes a negative label.':v===3?'is omitted from this dataset.':'becomes a positive label.')
       }
     }
   ],

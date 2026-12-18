@@ -172,4 +172,27 @@ export default [
     readout(v) {return 'The minimum rate is '+Math.log2(16/v).toFixed(2)+' times the bandwidth.'},
     note:'Teaching graph for a white Gaussian source of power 16 under squared error, from Theorem 22.'
   },
+  {
+    section:1,refs:[],label:'Reports encoded in this eight-report sample',min:1,max:8,step:1,value:8,h:332,
+    alt:'Each column is a weather report. A common two-bit code always transmits two tiles. The prefix code transmits one, two or three according to the weather.',
+    draw(v,g){
+      const {text,rect,line}=g,codes=['0','0','0','0','10','10','110','111']
+      const x=i=>56+75*i
+      let s=text(320,27,'Fixed code · '+2*v+' bits sent',23,'#235cb4')
+      for(let i=0;i<8;i++){
+        const on=i<v,fixed=['00','00','00','00','01','01','10','11'][i]
+        for(let j=0;j<2;j++)s+=rect(x(i)-28,43+30*j,56,27,on?'#dceaff':'#efeff5',4)+text(x(i),64+30*j,on?fixed[j]:'·',20,'#235cb4')
+        s+=text(x(i),138,['Clear','Clear','Clear','Clear','Cloud','Cloud','Rain','Snow'][i],20,on?'#202238':'#74778b')
+        for(let j=0;j<codes[i].length;j++)s+=rect(x(i)-28,159+33*j,56,30,on?'#e6ddff':'#efeff5',4)+text(x(i),182+33*j,on?codes[i][j]:'·',21,'#4935a0')
+      }
+      const n=codes.slice(0,v).join('').length
+      return s+line(19,273,x(v-1)+34,273,'#6141c8',3)
+        +text(320,310,'Prefix code · '+n+' bits sent',23,'#4935a0')
+    },
+    readout(v){
+      const n=[1,2,3,4,6,8,11,14][v-1]
+      return 'After '+v+' reports the prefix code costs '+n+' ÷ '+v+' = '+(n/v).toFixed(2)+' bits per report on average. The fixed code costs 2.'
+    },
+    note:'Read each column downward. The eight reports are arranged to match the opening probabilities exactly, with “Cloud” standing for cloudy. This demonstration encodes reports individually before considering a code for a whole block.'
+  }
 ]

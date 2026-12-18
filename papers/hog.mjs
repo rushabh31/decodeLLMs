@@ -106,16 +106,19 @@ export default {
     },
     {
       heading:'Measure mistakes at the same false-alarm rate',
-      text:'The authors used misses and **false positives per window** to compare detectors. Their MIT test set contained 200 pedestrian images, mostly front or back. HOG nearly separated those pedestrians from background. INRIA’s harder set included more varied street photos. Figure 3 reports at least an order-of-magnitude reduction in false positives per window for HOG on INRIA against the compared alternatives at comparable miss rates.',
+      text:'The authors used misses and **false positives per window** to compare detectors. Their MIT test set contained 200 pedestrian images, mostly front or back. HOG nearly separated those pedestrians from background. INRIA’s harder set included more varied street photos. Figure 3 reports at least an order-of-magnitude reduction in false positives per window for HOG on INRIA against the compared alternatives at comparable miss rates. Switch the derivative setting below and notice what happens to misses when the false-alarm rate stays fixed.',
       figure:{
-        h:215,alt:'At the same false-positive rate per window, smoothing raises the measured percentage of missed people.',
-        note:'INRIA derivative-scale experiment, §6.2 and Figure 4a. Both readings are at 10⁻⁴ false positives per window.',
+        h:244,label:'Derivative setting',min:1,max:2,step:1,value:1,
+        alt:'Changing the derivative setting selects a measured pedestrian miss rate and changes the size of the missed share.',
+        note:'INRIA derivative-scale experiment, §6.2 and Figure 4a. These are measured percentages, not a count from a 100-person study. False positives remain fixed at 10⁻⁴ per window.',
         draw(v,g){
-          const {text,rect}=g;
-          return text(320,33,'Misses at a fixed false-alarm rate',24)+
-            text(177,94,'No smoothing',21,'#00796e',650,'end')+rect(190,68,176,32,'#00796e',6)+text(381,94,'11%',24,'#00796e',700,'start')+
-            text(177,157,'Blur σ = 2',21,'#ba3863',650,'end')+rect(190,131,320,32,'#ba3863',6)+text(526,157,'20%',24,'#ba3863',700,'start');
-        }
+          const {text,rect,line}=g,n=v===1?11:20,x=55,y=84,w=530,b=w*n/100;
+          return text(320,33,v===1?'No smoothing':'Gaussian derivative · σ = 2',24)+
+            rect(x,y,w,47,'#c8f2e6',7)+rect(x+w-b,y,b,47,'#ba3863',5)+
+            text(186,170,(100-n)+'% found',25,'#00796e')+text(482,170,n+'% missed',25,'#ba3863')+
+            line(57,194,583,194,'#d4cbdf',2)+text(320,228,'Same false-positive rate per window',22);
+        },
+        readout(v){return (v===1?'No smoothing: 89% found and 11% missed.':'At smoothing σ = 2: 80% found and 20% missed.')+' The false-positive rate stays at 10⁻⁴ per window.';}
       },
       after:'In a focused derivative experiment, blurring dropped recall from 89% to 80% at the same false-positive rate. The blur result applies to the tested filters and mostly upright people. The paper did not establish the detector’s performance on arbitrary poses or heavily occluded crowds.'
     }

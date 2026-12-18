@@ -436,4 +436,34 @@ const sentiment = {
   }
 };
 
-export default [architecture,patterns,sampling,settings,...promptDecks,...plots,news,generation,contamination,sentiment];
+export default [architecture,patterns,sampling,settings,...promptDecks,...plots,news,generation,contamination,sentiment,
+  {
+    section:3, refs:[],label:'Chance of the second token after the first (%)',min:10,max:100,step:5,value:50,h:324,
+    alt:'Two competing answers are scored by their joint probability and by their geometric mean per token. Markers show which rule chooses which answer.',
+    draw(v,g){
+      const {text,tag,line,rect,flow,circle}=g
+      const p=.8*v/100,q=Math.sqrt(p)
+      let s=tag(99,41,'A · 80%','#e6ddff','#4935a0',145,46,23)
+        +flow(182,41,221,41)+tag(311,41,'Then '+v+'%','#e6ddff','#4935a0',159,46,22)
+        +tag(521,41,'B · 55%','#dceaff','#235cb4',154,46,23)
+        +line(30,83,610,83,'#d7d8e8',2)
+      for(let i=0;i<2;i++){
+        const a=i?q:p,y=126+i*105
+        s+=text(95,y+13,i?'Per token':'Product',22)
+        for(let j=0;j<2;j++){
+          const score=j?.55:a,c=j?'#235cb4':'#6141c8',r=y+j*38
+          s+=text(195,r+5,j?'B':'A',22,c)+rect(222,r-15,260,25,'#efeff5',4)
+            +rect(222,r-15,260*score,25,c,4)
+            +text(539,r+5,(100*score).toFixed(1)+'%',22,c)
+          if(j?score>a:score>.55)s+=circle(601,r-3,7,c)
+        }
+      }
+      return s
+    },
+    readout(v){
+      const p=.8*v/100
+      return 'Answer A has probability '+p.toFixed(3)+' and per-token geometric mean '+Math.sqrt(p).toFixed(3)+'. Answer B scores 0.55 either way. '+(p>.55?'Both rules favor A.':Math.sqrt(p)>.55?'The product favors B. The per-token score favors A.':'Both rules favor B.')
+    },
+    note:'Invented choices for §2.4. A takes two tokens and B takes one. The dot identifies each winner. Exponentiating mean log probability gives the geometric mean and preserves the ranking.'
+  }
+];

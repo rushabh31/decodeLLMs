@@ -38,22 +38,19 @@ export default {
       heading:'Make the gap a practice problem',
       text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target.\nIn our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first, using the first position, marked [CLS], to score the pair.',
       figure:{
-        alt:'Of 100 token positions, 15 are selected. Twelve display a mask, one and a half are replaced at random on average, and one and a half stay unchanged on average.',
-        h:249,
+        alt:'The input at a selected position changes between mask, replacement and unchanged. The answer key remains bank.',
+        label:'Input at the selected position',min:1,max:3,step:1,value:1,h:254,
+        readout:v=>['[MASK] · about 80% of selected positions','Random replacement · about 10% of selected positions','Unchanged · about 10% of selected positions'][v-1],
         draw:(v,g)=>{
-          const {text,rect,path,line}=g;
-          let out=text(126,33,'100 tokens',24)+text(446,33,'15 prediction targets',24);
-          for(let i=0;i<100;i++){
-            const picked=(i*37)%100<15;
-            out+=rect(31+(i%10)*20,53+Math.floor(i/10)*17,14,12,picked?'#6746ce':'#e7e3f1',3);
-          }
-          out+=g.flow(232,136,283,136);
-          [[71,'[MASK]',80,'#6746ce'],[125,'Random token',10,'#b52e62'],[179,'Unchanged',10,'#00796e']].forEach(([y,label,q,c])=>{
-            out+=text(308,y,label,22,c,650,'start')+rect(308,y+12,241*q/100,13,c,5)+text(613,y+4,`${q}%`,22,c,700,'end');
-          });
-          return out;
+          const {text,tag,flow,rect}=g;
+          const [shown,ink,fill,share]=[['[MASK]','#6746ce','#e6ddff',80],['boat','#b52e62','#ffdeeb',10],['bank','#285db5','#dceaff',10]][v-1];
+          let out=text(320,32,'The target is saved before the input changes',25);
+          out+=text(158,82,'What BERT sees',23,ink)+text(478,82,'Training target',23,'#00796e');
+          out+=tag(158,128,shown,fill,ink,187,48,26)+tag(478,128,'bank','#c8f2e6','#00796e',187,48,26)+flow(260,128,376,128);
+          out+=rect(100,181,440,19,'#f0edf7',6)+rect(100,181,4.4*share,19,ink,6);
+          return out+text(320,224,`${share}% of selected positions`,22,'#61667a');
         },
-        note:'The three percentages apply only to selected tokens. A selected token contributes to the prediction exercise even if its visible input stays unchanged.'
+        note:'A toy sentence position under the three corruption rules in Section 3.1. The percentages describe only the 15% of positions selected for prediction.'
       },
       aside:{
         title:'What does one input position contain?',
@@ -111,12 +108,14 @@ export default {
       heading:'Give a complete span a score',
       text:'Suppose the start score for “the” is 1.7. With an end score of 0.8 for “river,” the span “the river” gets 2.5. With an end score of 2.0 for “bank,” “the river bank” gets 3.7 and wins between those two options.\n\nIn fine-tuning, the labeled start and end positions provide feedback. For a new question, the model scores the tokens with fixed weights and chooses the best span whose end is at or after its start.',
       figure:{
-        alt:'Two candidate answer spans share a start score of 1.7. End scores of 0.8 and 2.0 give totals of 2.5 and 3.7.',
+        alt:'Vary the end score for bank while the start stays fixed. The highlighted span changes after the competing score is crossed.',
+        label:'End score for “bank” in tenths',min:0,max:25,step:1,value:20,
+        readout:v=>v===8?'Both candidate spans score 2.5':v>8?`“the river bank” wins with ${(1.7+v/10).toFixed(1)}`:'“the river” wins with 2.5',
         h:237,
         draw:(v,g)=>{
           const {text,rect,arrow}=g;
           let art=text(94,32,'Start score',23)+text(289,32,'End score',23)+text(523,32,'Span total',23);
-          [[76,'river','0.8','2.5',false],[154,'bank','2.0','3.7',true]].forEach(([y,word,end,total,win])=>{
+          [[76,'river','0.8','2.5',v<=8],[154,'bank',(v/10).toFixed(1),(1.7+v/10).toFixed(1),v>=8]].forEach(([y,word,end,total,win])=>{
             art+=rect(28,y-18,132,52,'#e6ddff',9)+text(94,y+15,'the · 1.7',24,'#6746ce');
             art+=text(189,y+14,'+',26)+rect(211,y-18,157,52,win?'#c8f2e6':'#f1edf8',9)+text(289,y+15,word+' · '+end,24,win?'#00796e':'#6746ce');
             art+=arrow(382,y+8,435,y+8)+rect(450,y-18,146,52,win?'#c8f2e6':'#f1edf8',9)+text(523,y+15,total,26,win?'#00796e':'#6746ce');
@@ -130,21 +129,23 @@ export default {
       heading:'Check the answers from the real model',
       text:'On SQuAD 1.1, a benchmark that asks questions about passages, a single BERT-Large reached 90.9 F1 on the development set. BERT-Base reached 88.5 and the single BiDAF+ELMo baseline reached 85.6 in **Table 2**. F1 rewards overlap between the predicted words and a reference answer. BERT-Large’s exact-match score was 84.1. That measure gives credit only when the full predicted answer matches a reference after basic cleanup, such as ignoring punctuation.',
       figure:{
-        alt:'A dot plot shows SQuAD development F1 for the baseline, BERT-Base and BERT-Large.',
-        h:264,
+        alt:'Switch between SQuAD development answer overlap and exact match. The baseline does not report development exact match in the table.',
+        label:'Answer scoring rule',min:1,max:2,step:1,value:1,h:264,
+        readout:v=>v===1?'Overlap F1 · BERT-Large 90.9, BERT-Base 88.5, BiDAF+ELMo 85.6.':'Exact match · BERT-Large 84.1, BERT-Base 80.8. The baseline has no reported development score for this metric.',
         draw:(v,g)=>{
           const {text,line,circle}=g;
-          const x=q=>229+(q-84)*43;
-          let out=text(322,31,'SQuAD development F1',25);
-          [84,86,88,90,92].forEach(q=>{
+          const x=q=>229+(q-80)*28;
+          let out=text(322,31,v===1?'SQuAD development overlap F1':'SQuAD development exact match',25);
+          [80,82,84,86,88,90,92].forEach(q=>{
             out+=line(x(q),56,x(q),215,'#e8e3f1',2)+text(x(q),246,String(q),21,'#554f68');
           });
-          [[87,'BiDAF+ELMo',85.6,'#b52e62'],[142,'BERT-Base',88.5,'#6746ce'],[197,'BERT-Large',90.9,'#00796e']].forEach(([y,label,q,c])=>{
-            out+=text(200,y+7,label,22,c,650,'end')+circle(x(q),y,8,c)+text(x(q)+15,y+7,q.toFixed(1),21,c,700,'start');
+          [[87,'BiDAF+ELMo',v===1?85.6:null,'#b52e62'],[142,'BERT-Base',v===1?88.5:80.8,'#6746ce'],[197,'BERT-Large',v===1?90.9:84.1,'#00796e']].forEach(([y,label,q,c])=>{
+            out+=text(200,y+7,label,22,c,650,'end');
+            out+=q===null?text(248,y+7,'Unavailable',21,'#554f68',650,'start'):circle(x(q),y,8,c)+text(x(q)+15,y+7,q.toFixed(1),21,c,700,'start');
           });
           return out;
         },
-        note:'Table 2, single models. The scale focuses on scores from 84 to 92, with higher scores showing more answer overlap.'
+        note:'Table 2, single models. The dot plot focuses on scores from 80 to 92.'
       }
     }
   ],

@@ -103,5 +103,25 @@ export default [
       return out;
     },
     readout(v){return 'Changing the feature backbone improves mAP by '+[3.2,3.4,6.0][v-1].toFixed(1)+' points in this comparison.';}
-  }
+  },
+  {section:3,refs:[],label:'Stride of the shortcut',min:1,max:2,step:1,value:2,h:237,
+   alt:'A four-by-four input grid highlights kept cells and sends them to the output. Stride two keeps two rows and two columns of samples.',
+   note:'Toy shortcut with no spatial averaging. Start at the top-left and take every stride-th value on each axis. A learned projection can then change channel count at each sampled position.',
+   readout:v=>v===1?'A stride of one keeps all sixteen locations. The output is four by four.':'A stride of two keeps locations one, three, nine, and eleven. The output is two by two.',
+   draw:(v,g)=>{
+     const {text,rect,arrow}=g
+     const sample=Array.from({length:16},(_,i)=>i).filter(i=>Math.floor(i/4)%v===0&&i%4%v===0)
+     const n=4/v
+     return text(150,32,'4 × 4 input',24)+text(484,32,`${n} × ${n} shortcut map`,24)
+       +Array.from({length:16},(_,i)=>{
+         const x=79+i%4*36,y=56+Math.floor(i/4)*36
+         return rect(x,y,32,32,sample.includes(i)?'#c8f2e6':'#f2edff',4)+text(x+16,y+22,String(i+1),18)
+       }).join('')
+       +arrow(266,124,355,124,'#00796e',4)
+       +sample.map((i,k)=>{
+         const x=484-18*n+k%n*36,y=126-18*n+Math.floor(k/n)*36
+         return rect(x,y,32,32,'#c8f2e6',4)+text(x+16,y+22,String(i+1),18)
+       }).join('')
+       +text(320,225,`Step by ${v} on each axis`,22,'#00796e')
+   }},
 ];

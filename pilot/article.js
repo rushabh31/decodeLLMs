@@ -94,6 +94,8 @@ function initMix(){
   const t=+$('amount').value
   if(lastStep===t)return
   lastStep=t
+  $('practice-amount').value=t
+  $('practice-step').textContent=t
   const a=Math.sqrt(ab[t]),b=Math.sqrt(1-ab[t])
   for(let k=0;k<pic.length;k++)xt[k]=a*pic[k]+b*eps[k]
   // The classroom predictor estimates the signal locally from its input alone.
@@ -116,6 +118,11 @@ function initMix(){
   if(ms>1000 && Math.floor(ms/50)!==motion.frame){motion.frame=Math.floor(ms/50);$('amount').value=Math.round(245+219*Math.sin((ms-1000)/10500*2*Math.PI));mix()}
  })
  hold(motion,'amount')
+ hold(motion,'practice-amount')
+ $('practice-amount').oninput=()=>{
+  $('amount').value=$('practice-amount').value
+  mix()
+ }
  $('mix').querySelector('details').ontoggle=()=>motion.held=true
 }
 function undo(pic,eps,r){
@@ -222,34 +229,63 @@ $('again').onclick=()=>{
  run=(run+1)%3;loop.elapsed=1350;loop.held=paused
  $('iteration').value=paused?975:0;sampleAt()
 }
-function paper(){
- const src=new Image();src.src='data:image/jpeg;base64,FIGURE_6'
- src.onload=()=>{
-  let grid=canvas(678,100),c=grid.getContext('2d')
-  $('strips').append(grid)
-  const rows=[2,4,19],lenses=rows.map((y,i)=>{
-   const d=canvas(32)
-   d.setAttribute('aria-label',['Airplane','Frog','Bird'][i])
-   $('loupe').append(d);return d.getContext('2d')
-  })
-  function update(){
-   const x=Number($('column').value)*34
-   rows.forEach((y,i)=>{
-    c.drawImage(src,0,y*34,678,32,0,i*34,678,32)
-    lenses[i].drawImage(src,x,34*y,32,32,0,0,32,32)
-   })
-   c.strokeStyle='#fff';c.lineWidth=5;c.strokeRect(x+2,2,28,96)
-   c.strokeStyle='#6441ca';c.lineWidth=3;c.strokeRect(x+1.5,1.5,29,97)
-  }
-  $('column').oninput=update;update()
-  let last=-1
-  const scr=animation('results',ms=>{
-   if(ms<1300)return
-   const k=Math.min(19,Math.floor((ms-1300)/460))
-   if(k!==last){$('column').value=k;update();last=k}
-   if(k===19)scr.held=true
-  });hold(scr,'column');bindDrag('strips',pos=>{scr.held=true;$('column').value=Math.min(19,Math.floor(pos*20));update()})
+// Keep the two noise-prediction training setups fixed while changing metric.
+$('metric').oninput=()=>{
+ const [name,scores,lesson]=[
+   ['FID ↓',[13.51,3.17],'Lower FID means closer feature statistics. The simplified rule reduces FID by 10.34.'],
+   ['Inception Score ↑',[7.67,9.46],'Higher is better here. The simplified rule gains 1.79 points on this measure of image quality and diversity.'],
+   ['NLL bound ↓',[3.70,3.75],'Lower is better. The test bound rises by 0.05 bits per dimension. Better FID came with a slightly worse bound.']
+ ][+$('metric').value-1]
+ $('metric-name').textContent=name
+ $('metric').setAttribute('aria-valuetext',name)
+ $('metric-reading').textContent=lesson
+ all('.bars .bar').forEach((bar,i)=>{
+   bar.querySelector('i').style.width=82*scores[i]/Math.max(...scores)+'%'
+   bar.querySelector('b').textContent=scores[i].toFixed(2)
+ })
+}
+$('metric').oninput()
+async function compareEstimates(){
+ const steps=Object.keys(runs[0].estimate).map(Number).sort((a,b)=>b-a)
+ const guesses=runs.map(run=>steps.map(t=>{
+   const img=new Image()
+   img.src=run.estimate[t]
+   return img
+ }))
+ const slider=$('column')
+ slider.max=steps.length-1
+ let example=0
+ const panels=['Current state','Expected clean image','Final output'].map(label=>{
+   const panel=canvas(96)
+   panel.setAttribute('aria-label',label)
+   $('loupe').append(panel)
+   return panel.getContext('2d')
+ })
+ await Promise.all([...frames.flatMap(row=>steps.map(t=>row[t])),...guesses.flat()].map(img=>img.decode()))
+ function update(){
+   const i=+slider.value,t=steps[i],states=frames[example]
+   const label='Run '+(example+1)+' · '+(1000-t)+' of 1,000 steps'
+   $('checkpoint').textContent=label
+   slider.setAttribute('aria-valuetext',label)
+   panels[0].drawImage(states[t],0,0)
+   panels[1].drawImage(guesses[example][i],0,0)
+   panels[2].drawImage(states[0],0,0)
  }
+ let last=-1
+ const scrub=animation('results',ms=>{
+   if(ms<1300)return
+   const next=Math.min(steps.length-1,Math.floor((ms-1300)/550))
+   if(next!==last){slider.value=next;update();last=next}
+   if(next===steps.length-1)scrub.held=true
+ })
+ hold(scrub,'column')
+ slider.oninput=update
+ $('switch-run').onclick=()=>{
+   scrub.held=true
+   example=(example+1)%runs.length
+   update()
+ }
+ update()
 }
 const data=[[0,67.60125],[.00013,60.9717],[.00081,54.18826],[.00282,46.12765],[.00716,38.03236],[.01507,30.80948],[.02866,24.43656],[.05415,18.47482],[.11994,12.02277],[1.77581,.95136]]
 function coding(){
@@ -261,8 +297,14 @@ drawingsReady.then(async()=>{
  fillChain();animation('opening',chainFrame)
  initMix()
  for(const f of foxes){let img=f.cloneNode();img.alt='';$('examples').append(img)}
- $('foxEnd').src=foxes[4].src
- $('dotsEnd').src=frames[1][1000].src
- sampleAt();unet();coding();paper()
+ let choice=1
+ function showRun(){
+   $('dotsEnd').src=frames[choice][1000].src
+   $('foxEnd').src=frames[choice][0].src
+   $('seed').textContent='Run '+(choice+1)+' of '+runs.length+' · 1,000 updates'
+ }
+ $('new-seed').onclick=()=>{choice=(choice+1)%runs.length;showRun()}
+ showRun()
+ sampleAt();unet();coding();compareEstimates()
  requestAnimationFrame(animate)
 })

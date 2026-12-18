@@ -2,7 +2,7 @@ export default [
 {
  heading:'Which details survive compression?',ref:'§3.1 · Perceptual image compression',page:3,
  text:`Before training a denoiser, train an encoder and decoder to make a round trip from image to grid and back. Matching pixels alone can reward a blurry average of plausible textures. The perceptual loss compares features extracted from the images. A patch discriminator learns to spot unrealistic local textures. Together they encourage recognizable structure and believable detail.
-The authors try two ways of controlling the codes. A weak KL penalty nudges the latent distribution toward a standard normal. In the VQ version the decoder uses a codebook of vectors. Both preserve a spatial grid. Try passing a street sign through the encoder and decoder without adding any noise. If the letters already disappear, even perfect recovery of that grid cannot tell us exactly what was written.`
+The authors try two ways of controlling the codes. A weak KL penalty nudges the latent distribution toward a standard normal. In the VQ version the decoder uses a codebook of vectors. At a latent location, vector quantization replaces an encoder output with its nearest codebook entry before image reconstruction. The paper absorbs that replacement into the decoder, so diffusion still works on the continuous grid Z = E(x). Both preserve a spatial grid. Try passing a street sign through the encoder and decoder without adding any noise. If the letters already disappear, even perfect recovery of that grid cannot tell us exactly what was written.`
 },
 {
  heading:'What gets updated during denoising?',ref:'§§3.2–3.3 · Equations 2–3 and Figure 3',page:4,

@@ -77,22 +77,25 @@ export default {
     },
     {
       heading:'Learn from the photographs you took',
-      text:'Start with photographs and known camera **poses**, meaning each camera’s position and orientation. Pick a pixel in one photograph. Use its pose to send a ray through the same part of the mug, then render a guess for the pixel’s color. Compare the guess with the actual pixel.\n\nDo this for pixels from many views. Two cameras can see the same part of the mug, so the shared field must account for both. The network can give that location a different color by viewing direction, such as when the highlight is only visible from one pose.',
+      text:'Start with photographs and known camera **poses**, meaning each camera’s position and orientation. Pick a pixel in one photograph. Use its pose to send a ray through the same part of the mug, then render a guess for the pixel’s color. Compare the guess with the actual pixel.\n\nDo this for pixels from many views. Two cameras can see the same part of the mug, so the shared field must account for both. The network can give that location a different color by viewing direction, such as when the highlight is only visible from one pose. Choose a camera below and compare its own rendered pixel and photograph. The loss measures a pixel error, so the rendering calculation has to carry that feedback back to the contributing samples.',
       figure:{
-        alt:'Rays from two training cameras cross the same part of a scene. These rays connect rendered pixel guesses to observed photo colors.',
-        h:208,
-        draw:(v,g)=>{
-          const {text,rect,circle,path,line,flow}=g;
-          let out=rect(19,39,103,116,'#e6ddff',12)+rect(518,39,103,116,'#c8f2e6',12)+
-            text(71,190,'Photo A',22,'#6746ce')+text(569,190,'Photo B',22,'#00796e')+
-            path('M45 92 Q68 77 94 88 L89 132 Q68 147 51 133Z','#285db5',3,'#83b3ed')+
-            path('M547 93 Q568 76 593 91 L591 130 Q567 145 549 132Z','#285db5',3,'#83b3ed')+
-            flow(123,92,301,116,'#6746ce')+flow(517,98,339,116,'#00796e')+
-            circle(320,117,50,'#edf4ff','#285db5',3)+circle(320,117,10,'#6746ce')+
-            path('M363 97 Q411 74 399 111 Q391 135 367 132','#285db5',4);
-          return out+text(320,40,'Shared field',24,'#285db5')+text(320,195,'Same region, two viewing directions',22);
+        h:264,label:'Training camera to inspect',min:1,max:2,step:1,value:1,
+        alt:'The highlighted camera ray touches the same mug surface location, and its rendered red value is compared with the corresponding photograph.',
+        note:'Schematic of Figure 2 with toy red-channel values. The two views share the marked location and its density, but their colors can differ with viewing direction.',
+        draw(v,g){
+          const {text,rect,circle,path,line}=g;
+          const i=v-1, obs=[114,172][i], pred=[134,168][i],delta=pred-obs,color=i===0?'#6746ce':'#00796e';
+          let out=text(320,32,'One shared field, two cameras',24);
+          [[88,'Photo A'],[552,'Photo B']].forEach(([x,s],k)=>{
+            const c=k===i?color:'#bbb2cc';out+=rect(x-42,70,84,51,k===i?'#e6ddff':'#f4f1f7',8,c,2)+circle(x,95,10,c)+text(x,158,s,21,k===i?color:'#61667a');
+            if(k===i)out+=g.flow(k===0?139:497,96,k===0?293:347,109,color);
+          });
+          out+=circle(321,109,45,'#edf4ff','#285db5',3)+path('M358 93 Q403 72 393 112 Q388 125 362 130','#285db5',3)+circle(321,109,8,color);
+          out+=text(177,200,'Rendered '+pred,23,'#6746ce')+text(458,200,'Observed '+obs,23,'#00796e')+
+            text(320,247,'Rendered − observed = '+delta,24,delta?'#b52e62':'#00796e');
+          return out;
         },
-        note:'Figure 2 shows how comparing rendered and observed pixel colors supplies training feedback.'
+        readout(v){return v===1?'Camera A predicts red 134 and the photo shows 114. Its residual is +20.':'Camera B predicts red 168 and the photo shows 172. Its residual is −4. Both rays touch the same scene location.';}
       }
     },
     {
@@ -100,15 +103,18 @@ export default {
       text:'Zoom in on the red component of our toy ray. With blue opacity at 55%, the blue sample supplies 0.55 × 44 red units. The orange sample contributes about 0.34 × 247, and the background contributes the rest. The total rounds to 134. If the photograph’s red value is 114, the difference is 20 and the squared error is 400.',
       figure:{
         alt:'A rendered red channel is compared with the measured value of 114. Moving the opacity slider changes the rendered value and squared red error.',
-        label:'Front sample opacity (%)',min:0,max:100,step:5,value:55,h:221,
+        label:'Front sample opacity (%)',min:0,max:100,step:5,value:55,h:260,
         draw:(v,g)=>{
-          const {text,rect,arrow}=g;
+          const {text,rect,arrow,line,circle}=g;
           const p=v/100, red=Math.round(p*44+(1-p)*(.75*247+.25*239)), delta=red-114, err=delta*delta;
           let art=text(118,33,'Rendered red',23)+text(320,33,'Photo red',23)+text(525,33,'Squared error',23);
           art+=rect(44,68,149,77,'#f8e4ed',12)+rect(247,68,149,77,'#f8e4ed',12)+rect(450,68,149,77,'#e6ddff',12);
           art+=text(118,115,String(red),33,'#b52e62')+text(321,115,'114',33,'#b52e62')+text(524,115,String(err),32,'#6746ce');
           art+=text(221,114,'−',27)+arrow(410,106,439,106);
-          return art+text(321,197,delta===0?'This red channel matches.':'Red differs by '+Math.abs(delta)+' units.',24);
+          const x=n=>83+474*n/255;
+          art+=line(x(0),178,x(255),178,'#d9d0e6',3)+line(x(114),178,x(red),178,'#b52e62',5)+
+            line(x(114),165,x(114),188,'#00796e',3)+circle(x(red),178,8,delta?'#b52e62':'#00796e','#fff',2);
+          return art+text(321,236,delta===0?'This red channel matches.':'Red differs by '+Math.abs(delta)+' units.',24);
         },
         readout:v=>{
           const p=v/100, red=Math.round(p*44+(1-p)*245);
@@ -145,21 +151,21 @@ export default {
       heading:'Test on camera angles held back',
       text:'For eight realistic synthetic scenes, the authors used 100 training views and reserved 200 views per scene for testing. **Table 1** reports 31.01 dB for NeRF and 24.88 dB for LLFF on PSNR, a score that rises as pixel error falls. Results depended on setup and metric. For real forward-facing scenes, LLFF had the better LPIPS score, a measure based on visual features.\nTraining the original scene-specific networks typically took one to two days on a single V100 GPU. Table 2 shows that a field trained on only 25 input views reached 27.78 dB on the synthetic scenes, compared with 31.01 dB with 100 views. The quality depends in part on what the input cameras let the field learn.',
       figure:{
-        alt:'Three points compare PSNR for SRN, LLFF and NeRF on held-out views of eight realistic synthetic scenes.',
-        h:294,
-        draw:(v,g)=>{
+        h:280,label:'Held-out scene group',min:1,max:3,step:1,value:2,
+        alt:'Three model points show test PSNR when switching among diffuse synthetic, realistic synthetic, and real forward-facing scenes.',
+        note:'Table 1, exact PSNR values. Higher is better. The test images are withheld views. The horizontal scale starts at 20 dB.',
+        draw(v,g){
           const {text,line,circle}=g;
-          const x=q=>153+(q-20)*35;
-          let out=text(326,32,'Held-out synthetic views',25);
-          [20,23,26,29,32].forEach(q=>{
-            out+=line(x(q),58,x(q),215,'#e8e3f1',2)+text(x(q),243,String(q),21,'#554f68');
+          const [title,values]=[['Diffuse synthetic',[33.20,34.38,40.15]],['Realistic synthetic',[22.26,24.88,31.01]],['Real forward-facing',[22.84,24.13,26.50]]][v-1],x=n=>148+(n-20)*19.7;
+          let out=text(323,32,title,25);
+          [20,25,30,35,40].forEach(n=>{out+=line(x(n),55,x(n),216,'#e5ddef',2)+text(x(n),251,String(n),20,'#61667a');});
+          values.forEach((n,i)=>{
+            const y=82+i*53,c=['#b52e62','#6746ce','#00796e'][i];
+            out+=text(128,y+7,['SRN','LLFF','NeRF'][i],22,c,650,'end')+circle(x(n),y,8,c)+text(x(n)+14,y+7,n.toFixed(2),21,c,700,'start');
           });
-          [[87,'SRN',22.26,'#b52e62'],[140,'LLFF',24.88,'#6746ce'],[193,'NeRF',31.01,'#00796e']].forEach(([y,label,q,c])=>{
-            out+=text(127,y+7,label,22,c,700,'end')+circle(x(q),y,8,c)+text(x(q)+14,y+7,q.toFixed(2),21,c,700,'start');
-          });
-          return out+text(355,280,'PSNR in decibels',21,'#554f68');
+          return out+text(353,274,'PSNR in decibels',20,'#61667a');
         },
-        note:'Table 1, realistic synthetic 360° scenes. This scale focuses on the reported range. Higher is better.'
+        readout(v){return ['Diffuse synthetic: SRN 33.20, LLFF 34.38, NeRF 40.15 dB.','Realistic synthetic: SRN 22.26, LLFF 24.88, NeRF 31.01 dB.','Real forward-facing: SRN 22.84, LLFF 24.13, NeRF 26.50 dB. LLFF scored better on LPIPS.'][v-1];}
       }
     }
   ],

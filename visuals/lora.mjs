@@ -82,5 +82,32 @@ export default [
       }
       return svg+text(320,252,'Darker tiles mark more overlap',21,'#686982');
     }
+  },
+  {
+    section:5,
+    refs:[],
+    label:"Available correction directions",
+    min:1,
+    max:2,
+    step:1,
+    value:1,
+    h:266,
+    alt:"At rank one the purple diagonal cannot reach the desired upper-right vector. A second direction provides the missing correction.",
+    note:"Toy two-dimensional output. The first basis direction is fixed to (1, −1) for the exercise. Actual LoRA training learns the directions as well as the combine weights.",
+    draw(v,g){
+    const {text,line,flow,circle}=g;
+    let svg=text(320,28,'Can the update reach (+0.5, +0.5)?',24)+
+      line(85,145,429,145,'#bcb5d0',2)+line(253,55,253,237,'#bcb5d0',2)+
+      line(160,57,346,233,'#6141c8',4)+
+      circle(315,85,9,'#fff','#00796e',3)+text(421,87,'Target',23,'#00796e')+
+      text(444,224,'First direction',22,'#6141c8');
+    if(v===2)svg+=line(161,233,345,57,'#b3e4d5',5)+flow(253,145,312,88,'#00796e',6);
+    else svg+=line(253,145,315,85,'#ab9dbf',2)+circle(253,145,10,'#6141c8');
+    return svg+text(320,258,v===1?'Closest reachable update: (0, 0)':'Closest reachable update: (+0.5, +0.5)',23,'#292540');
+  },
+    readout(v){
+    return v===1?'One fixed direction makes the two output entries change with opposite signs. The same-sign target is perpendicular, so the closest correction is zero.':
+      'Adding a same-sign direction makes both entries increase together. A coefficient of 0.5 on (1, 1) reaches the target.';
+  }
   }
 ];

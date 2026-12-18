@@ -9,15 +9,16 @@ export default {
       heading:'Break the request into jobs',
       text:'The helper has to interpret a sentence, recognize a book among other objects, choose a route and respond if the book is missing. The Dartmouth proposal brings problems like these into one research program. The authors conjectured that features of intelligence could be described precisely enough for machines to simulate. They proposed a two-month study for ten researchers in summer 1956.\nAs you follow the invented library task, notice how each small job can be made precise enough to try.',
       figure:{
-        alt:'A written request leads through a sequence of jobs toward finding a green book.',h:205,
-        draw(_,g){
+        alt:'A written request leads through a sequence of jobs toward finding a green book.',h:205,label:'Library task step',min:1,max:3,step:1,value:1,
+        draw(v,g){
           const {text,rect,path,flow}=g
           return text(128,34,'Read the request',22)+text(320,34,'Choose a place',22)+text(523,34,'Find the book',22)
-            +rect(66,62,125,98,'#dceaff',8)+path('M91 87H167M91 109H160M91 131H143','#285db5',4)
-            +flow(201,110,251,110)+rect(264,62,113,98,'#e6ddff',8)+path('M288 137V87H347V111H315V137','#6746ce',4)
-            +flow(387,110,442,110)+path('M483 71H552V149H483Q472 146 472 136V84Q472 71 483 71Z','#00796e',3,'#c8f2e6')
+            +rect(66,62,125,98,v===1?'#dceaff':'#f2f0f7',8)+path('M91 87H167M91 109H160M91 131H143','#285db5',4)
+            +(v>=2?flow(201,110,251,110):'')+rect(264,62,113,98,v===2?'#e6ddff':'#f2f0f7',8)+path('M288 137V87H347V111H315V137','#6746ce',4)
+            +(v===3?flow(387,110,442,110):'')+path('M483 71H552V149H483Q472 146 472 136V84Q472 71 483 71Z','#00796e',3,v===3?'#c8f2e6':'#f2f0f7')
             +path('M485 149V80M496 103H536','#00796e',3)
         },
+        readout:v=>['Identify the green book as the requested object and the reading room as the place.','Use the room name to select which shelves to check.','Compare the objects on a shelf to the clues for the green book.'][v-1],
         note:'Invented library task. The proposal states a conjecture and identifies questions for investigation.'
       }
     },
@@ -85,15 +86,16 @@ export default {
       heading:'Turn an idea into something the group could study',
       text:'If the helper repeatedly looks in the wrong room, it could test a different route and change its rule after a successful attempt. The proposal puts **self-improvement** on the agenda and asks whether guided randomness could help escape an unproductive routine. A random move alone supplies no test of success.\nThe full plan says participants would exchange prior work, meet in regular seminars and work alone or in small groups. The document sets a direction. It does not report that anyone built this helper or solved machine intelligence in two months.',
       figure:{
-        alt:'A three-step loop proposes a new route, checks whether it found the book, then uses the result to revise the next choice.',h:211,
-        draw(_,g){
+        alt:'A route trial branches to a successful rule update or back to another attempt when no book is found.',h:211,label:'Outcome of the route trial',min:0,max:1,step:1,value:1,
+        draw(v,g){
           const {text,tag,flow,path}=g
           return tag(111,73,'Try a route','#e6ddff','#4935a0',158,48,22)+flow(196,73,231,73)
             +tag(320,73,'Check the result','#dceaff','#285db5',171,48,21)+flow(411,73,447,73)
-            +tag(530,73,'Revise the rule','#c8f2e6','#00796e',158,48,21)
-            +path('M528 105V148H111V104L104 113M111 104L118 113','#00796e',3)
-            +text(320,188,'Use the outcome on the next attempt',22,'#00796e')
+            +tag(530,73,v?'Update rule':'Try again',v?'#c8f2e6':'#ffdeeb',v?'#00796e':'#b52e62',158,48,21)
+            +path(v?'M528 105V148H111V104L104 113M111 104L118 113':'M528 105V129H111V104L104 113M111 104L118 113',v?'#00796e':'#b52e62',3)
+            +text(320,188,v?'Book found: favor this route next time':'Book absent: try another route',22,v?'#00796e':'#b52e62')
         },
+        readout:v=>v?'The helper found the book, so it updates its rule to favor this route.':'This route failed. The helper tries another route with no successful rule update.',
         note:'A toy operationalization of proposed topics 5 and 7. The proposal does not specify this learning rule.'
       }
     }

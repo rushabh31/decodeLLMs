@@ -329,5 +329,39 @@ export default [
       return 'From “'+q+'”, '+(v<=3?'one prominent link goes to “what” in the first head and “missing” in the second.':'both heads have a prominent link to “missing”.')
     },
     note:'Figure 5 compares two other heads in layer five. These are selected visible connections in the same six-word excerpt, redrawn without exact weights. Agreement on one query need not extend to the next.'
+  },
+  {
+    section:3, refs:[], label:'Projection and output entry',min:1,max:6,step:1,value:1,h:353,
+    alt:'One input row is multiplied by three small matrices. Highlighting a column identifies the two products that fill one output entry.',
+    draw(v,g){
+      const {text,rect,line,flow}=g
+      const k=Math.floor((v-1)/2),j=(v-1)%2
+      const matrices=[[[0,2],[1,-1]],[[1,0],[0,1]],[[2,-1],[0,.5]]]
+      const m=matrices[k],a=m[0][j],b=m[1][j]
+      const name=['Query','Key','Value'],ink=['#4935a0','#235cb4','#00796e']
+      let s=text(101,32,'Input',23)+text(322,32,name[k]+' matrix',22,ink[k])+text(540,32,name[k]+' row',22,ink[k])
+      for(const i of [0,1]){
+        s+=rect(32+70*i,92,64,51,'#e6ddff',6)+text(64+70*i,126,i+1,24)
+        for(const r of [0,1]){
+          const x=251+73*i,y=60+62*r
+          s+=rect(x,y,67,54,i===j?ink[k]:'#eeedf5',6)
+            +text(x+33,y+36,m[r][i],24,i===j?'white':'#555571')
+        }
+        const answer=m[0][i]+2*m[1][i]
+        s+=rect(470+71*i,92,64,51,i===j?ink[k]:'#eeedf5',6)
+          +text(502+i*71,126,answer,24,i===j?'white':'#555571')
+      }
+      s+=text(211,125,'×',28)+flow(409,117,453,117,ink[k])
+        +line(30,202,610,202,'#dcdaec',2)
+        +text(320,241,'Column '+(j+1)+' makes entry '+(j+1),23,ink[k])
+        +rect(57,263,526,66,'#f1effa',9)
+      const show=n=>n<0?'(−'+Math.abs(n)+')':n
+      return s+text(320,305,'1 × '+show(a)+'  +  2 × '+show(b)+'  =  '+(a+2*b),26,ink[k])
+    },
+    readout(v){
+      const k=Math.floor((v-1)/2),j=(v-1)%2
+      return ['Query','Key','Value'][k]+' entry '+(j+1)+' is '+[2,0,1,2,2,0][v-1]+'. The input stays [1, 2] while the selected column changes.'
+    },
+    note:'A separate two-entry illustration of the learned projections in §3.2.2. In the base model each input has 512 entries and each projection has 64 output columns.'
   }
 ]

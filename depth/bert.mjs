@@ -13,6 +13,8 @@ For a sentence-level label such as sentiment or entailment, the classifier reads
     page:13,
     text:`The masked-word objective scores the probability assigned to the original token at selected positions. Out of 200 ordinary tokens, the expected counts are 30 selected, with 24 replaced by [MASK], 3 replaced by a random token, and 3 left visible. All 30 still contribute to the word-prediction loss. Because most inputs remain normal words, and some selected words are left unchanged, the encoder learns to process text resembling the unmasked text it later sees for fine-tuning.
 
+Attention builds the contextual representation behind that prediction. The position being updated makes a **query** and each potential clue makes a **key**. Their match scores go through a softmax to become weights. Each weight multiplies a **value**, the information supplied by that position. The diagram holds two toy values fixed and changes one match score to show how the mix changes.
+
 The other objective uses the [CLS] representation to classify whether B actually follows A. Half of the training pairs use the real continuation and half randomly sample B. A and B are spans of text, with boundaries that need not match one grammatical sentence. The two training objectives combine the mean token loss with the mean pair loss. BooksCorpus supplied 800 million words and English Wikipedia supplied 2.5 billion words. The authors trained for 1 million updates, mostly with 128-token sequences, then used 512 tokens for the last 10% of updates to learn longer position embeddings without paying that attention cost for the whole run.`
   },
   {

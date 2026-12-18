@@ -76,7 +76,22 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
    t.wait_for_selector('#loupe canvas')
    t.locator('#amount').fill('500')
    assert t.inner_text('#inputStep')=='Step 500'
-   t.locator('#amount').fill('245')
+   assert t.input_value('#practice-amount')=='500'
+   t.locator('#practice-amount').fill('245')
+   assert t.input_value('#amount')=='245'
+   assert t.locator('article section:not(#check):not(.study)').count()==9
+   assert t.evaluate('''Array.from(document.querySelectorAll('article section:not(#check):not(.study)')).every(s=>s.querySelector('figure input,figure button'))''')
+   t.locator('#metric').fill('3')
+   assert t.locator('.bars b').all_text_contents()==['3.70','3.75']
+   t.locator('#column').press('End')
+   assert t.evaluate("(()=>{const c=[...document.querySelectorAll('#loupe canvas')];return c.length===3&&c[1].toDataURL()===c[2].toDataURL()})()")
+   t.locator('#column').press('Home')
+   assert t.evaluate("(()=>{const c=[...document.querySelectorAll('#loupe canvas')];return c[1].toDataURL()!==c[2].toDataURL()})()")
+   t.locator('#switch-run').click()
+   assert 'Run 2' in t.inner_text('#checkpoint')
+   old=t.locator('#foxEnd').get_attribute('src')
+   t.locator('#new-seed').click()
+   assert old!=t.locator('#foxEnd').get_attribute('src')
    t.locator('#iteration').fill('975')
    assert t.inner_text('#done')=='975 → 1000'
    t.locator('#prediction').fill('80')

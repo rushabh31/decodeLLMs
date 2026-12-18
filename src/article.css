@@ -102,11 +102,13 @@ details p:last-child{margin:0}
 #sampleLine{justify-content:space-between;max-width:590px;margin:10px auto 0}
 #examples{display:flex;gap:5px;margin:16px 0}
 #examples img{width:calc(12.5% - 5px);border-radius:5px}
-.resultHead{display:flex;justify-content:space-between;color:var(--dim);font-size:14px;margin-bottom:8px}
-#strips{position:relative}
-#strips canvas{width:100%;image-rendering:pixelated}
-#loupe{display:flex;justify-content:center;gap:8%;margin-top:20px}
-#loupe canvas{width:23%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px}
+.fox-labels,#loupe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+#loupe{margin-top:10px}
+#loupe canvas{width:100%;aspect-ratio:1;border-radius:10px}
+.fox-run{display:flex;align-items:center;justify-content:space-between;max-width:590px;margin:8px auto;font-size:15px;font-variant-numeric:tabular-nums;gap:6px}
+#switch-run{min-height:44px}
+@media(max-width:480px){.fox-labels,.fox-run,#switch-run{font-size:13px}}
+
 .bars{text-align:left;font-size:16px}
 .bar{display:flex;align-items:center;gap:15px;margin:8px 0 22px;font-size:21px}
 .bar i{background:#bab9d2;width:82%;height:36px;transform-origin:left;border-radius:0 6px 6px 0}
@@ -166,7 +168,7 @@ body.still *{animation-play-state:paused!important;transition:none!important}
 .zoom{position:relative}
 .zoom:after{content:"";position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);width:14%;height:14%;border:2px solid white;box-shadow:0 0 0 2px #5231b8;border-radius:3px}
 #realPatch span:nth-child(5){color:var(--pink)}#guessPatch span:nth-child(5){color:var(--purple)}
-#hills,#strips{cursor:ew-resize;touch-action:pan-y}
+#hills{cursor:ew-resize;touch-action:pan-y}
 .loop .node b{display:grid;align-content:end;min-height:2.8em}
 .loop .arr{margin-top:2.8em}
 #done{min-width:90px}
@@ -332,3 +334,39 @@ details.fig-sources{background:none!important;margin:5px auto 0;padding:0}
 .visual-index a:hover span{text-decoration:underline}
 @media(max-width:510px){.visual-index a{display:block}.visual-index b{display:block;max-width:none;margin-bottom:3px;font-size:14px}}
 @media print{.visual-index{display:none}}
+
+.guide-end{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;font-size:16px}
+.guide-end a{display:inline-block;margin:0;padding-block:8px;text-decoration:none}
+.guide-end a:hover{text-decoration:underline}
+.lesson-figure .control{display:grid;grid-template-columns:minmax(0,auto) minmax(100px,1fr) auto auto;gap:6px 11px;align-items:center}
+.lesson-figure .control input{min-width:0;width:100%;touch-action:pan-y}
+.lesson-figure .control label{max-width:234px;overflow-wrap:anywhere}
+.lesson-figure .control output{min-width:4ch;text-align:center}
+.frame-controls{display:flex;align-items:center;justify-content:center;gap:2px}
+.frame-controls button{width:40px;height:44px;justify-content:center;border-radius:50%}
+.frame-controls button[aria-disabled=true]{opacity:.38;cursor:default}
+.frame-controls button:not([aria-disabled=true]):hover{background:var(--soft)}
+.result{position:relative}
+.result .measure-readouts{position:absolute;inset:0 0 auto;display:grid;visibility:hidden;pointer-events:none}
+.measure-readouts span{grid-area:1/1;min-width:0}
+@media(max-width:680px){
+ .lesson-figure .control{grid-template-columns:minmax(60px,1fr) auto auto;gap:3px 8px}
+ .lesson-figure .control label{grid-column:1/-1;width:100%;max-width:none}
+}
+@media(max-width:360px){
+ .frame-controls button{width:34px}
+ .guide-end a{font-size:14px}
+}
+@media print{.frame-controls{display:none}}
+#worked-example{scroll-margin-top:95px}
+.visual-reading{max-width:640px;margin:26px auto 34px;border-inline-start:3px solid #9c85ea;padding:1px 0 1px 18px;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.visual-reading strong{font-weight:700}
+.visual-reading p{margin:5px 0 7px}
+.visual-reading a{font-weight:600}
+#closing figcaption{grid-column:1/-1}
+#new-seed{margin:auto;min-height:44px}
+.bars .drag{margin-bottom:20px;flex-wrap:wrap}
+.bars .drag output{min-width:10em;text-align:end}
+#metric-reading{display:block;min-height:3em}
+#practice-step{min-width:4ch;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#metric-reading{min-height:6em}}

@@ -85,15 +85,50 @@
   }
   sync()
   motion.onclick=()=>{paused=!paused;sync();write('motion',paused)}
+  const readouts=[]
   document.querySelectorAll('[data-widget]').forEach(box=>{
    const {draw,readout}=window.widgets[+box.dataset.widget],slider=box.querySelector('input'),svg=box.querySelector('svg')
    const button=document.createElement('button')
    button.type='button'
    button.className='play-figure'
-   box.querySelector('.control').append(button)
+   const controls=document.createElement('div')
+   controls.className='frame-controls'
    const name=box.querySelector('label').textContent
    const start=+slider.value,lo=+slider.min,hi=+slider.max,steps=Math.round((hi-lo)/+slider.step)
-   const ordered=!!box.closest('.study')
+   // For short sequences let a reader inspect every transition, including
+   // positions below the author's starting value.
+   const ordered=!!box.closest('.study')||steps<=10
+   const result=box.querySelector('.result'),output=box.querySelector('output')
+   output.setAttribute('aria-live','off')
+   if(result){
+     const values=Array.from({length:steps+1},(_,i)=>readout(+(lo+i*Number(slider.step)).toFixed(8)))
+     readouts.push({result,values:new Set(values)})
+   }
+   function stepButton(forward){
+     const el=document.createElement('button')
+     el.type='button'
+     el.title=forward?'Next step':'Previous step'
+     el.setAttribute('aria-label',el.title+' · '+name)
+     el.setAttribute('aria-controls',slider.id)
+     el.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(forward?'M7 4l6 6-6 6':'M13 4l-6 6 6 6')+'"/></svg>'
+     el.onclick=()=>{
+       if(el.getAttribute('aria-disabled')==='true')return
+       touched()
+       if(result)result.setAttribute('aria-live','polite')
+       if(forward)slider.stepUp()
+       else slider.stepDown()
+       update()
+     }
+     return el
+   }
+   const prev=stepButton(false),next=stepButton(true)
+   controls.append(prev,button,next)
+   box.querySelector('.control').append(controls)
+   function bounds(){
+     prev.setAttribute('aria-disabled',+slider.value<=lo)
+     next.setAttribute('aria-disabled',+slider.value>=hi)
+   }
+   bounds()
    const duration=ordered?Math.max(5800,Math.min(13600,1550*(steps+1))):6200
    let live=false,frame,elapsed=0,last=0,playing=!paused,requested=false,done=false
    function display(){
@@ -105,11 +140,12 @@
    function touched(){requested=true;playing=false;done=true;cancelAnimationFrame(frame);display()}
    const update=()=>{
      const v=+slider.value
-     box.querySelector('output').textContent=slider.value
+     output.textContent=slider.value
+     bounds()
      svg.innerHTML=draw(v,PI)
      if(readout){
        const explanation=readout(v)
-       box.querySelector('.result').textContent=explanation
+       result.textContent=explanation
        slider.setAttribute('aria-valuetext',slider.value+'. '+explanation)
      }
    }
@@ -142,6 +178,7 @@
      display()
    }
    button.onclick=()=>{
+     result?.removeAttribute('aria-live')
      requested=true
      if(done){elapsed=0;done=false}
      if(!playing&&elapsed===0){slider.value=ordered?lo:start;update()}
@@ -162,4 +199,34 @@
     obs.observe(box)
    }else{live=true;playing=false;display()}
   })
+
+  // The same animation can need two lines in one state and five in another.
+  // Measure in context, in a single layout pass. Never resize while playing.
+  function reserveReadouts(){
+    const samples=readouts.map(({result,values})=>{
+      const grid=document.createElement('span')
+      grid.className='measure-readouts'
+      grid.setAttribute('aria-hidden','true')
+      for(const value of values){
+        const sample=document.createElement('span')
+        sample.textContent=value
+        grid.append(sample)
+      }
+      result.append(grid)
+      return grid
+    })
+    const heights=samples.map(grid=>grid.getBoundingClientRect().height)
+    samples.forEach((grid,i)=>{
+      grid.remove()
+      readouts[i].result.style.minHeight=heights[i]+'px'
+    })
+  }
+  reserveReadouts()
+  document.fonts.ready.then(reserveReadouts)
+  let width=document.documentElement.clientWidth
+  new ResizeObserver(()=>{
+    if(width===document.documentElement.clientWidth)return
+    width=document.documentElement.clientWidth
+    reserveReadouts()
+  }).observe(document.documentElement)
 })()

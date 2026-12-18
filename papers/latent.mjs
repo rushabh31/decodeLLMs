@@ -4,13 +4,26 @@ export default {
  takeaway:'The denoiser works repeatedly on a compact grid. A decoder turns the final grid into a full-sized picture in one pass.',
  sections:[
  {heading:'Keep the layout. Spend less on pixels.',text:'Imagine the finished photo as a grid of colored dots, or pixels. A diffusion model starts with random values and makes a series of small corrections to build a picture. Large pictures make each correction expensive. The authors moved that repeated work into a compact numerical description called a **latent representation**.',
- figure:{alt:'A mountain landscape passes through an encoder to a compact grid, then a decoder reconstructs the landscape.',h:211,
- draw:(v,g)=>{
-  const view=x=>g.rect(x,17,173,137,'#ffe2b6',9)+g.circle(x+119,61,27,'#ff8147')+g.path(`M${x} 121 l53 -70 36 49 22 -28 62 65 v17 h-173Z`,'none',0,'#8482d0')+g.path(`M${x} 143q44 -48 110 -20l63 -15v46h-173Z`,'none',0,'#384b80')+g.path(`M${x+33} 77l20 -26 20 27 -21 -9Z`,'none',0,'white')
-  let s=view(8)+view(459)+g.flow(193,88,250,88)+g.flow(390,88,446,88)
-  for(let i=0;i<25;i++)s+=g.rect(265+22*(i%5),35+22*Math.floor(i/5),19,19,['#ffc18b','#9481dd','#644dc3','#4ea89d'][(i*i+Math.floor(i/5))%4],3)
-  return s+g.text(95,193,'Picture')+g.text(320,193,'Latent grid')+g.text(545,193,'Reconstruction')
- },note:'The two ends of Figure 3. Grid colors stand for learned numbers. This is a diagram, not a model output.'},
+ figure:{h:245,label:'Compressor stage',min:1,max:3,step:1,value:2,
+ alt:'An original mountain picture becomes a compact latent grid, then the selected final stage reconstructs the scene.',
+ note:'Round-trip teaching diagram inspired by the first stage in Figure 3. The mountain scene and compressed features are drawn by hand. Generation starts from noise elsewhere in the guide.',
+ draw(v,g){
+  const {text,rect,circle,path,flow}=g;
+  const scene=(x,detail)=>{
+   let s=rect(x,61,168,123,'#ffe2b6',9)+circle(x+118,99,24,'#f67953')+
+     path('M'+x+' 154 l53 -65 36 46 22 -28 57 53 v14 h-168Z','none',0,'#8581cd')+
+     path('M'+x+' 165 q43 -29 101 -17 l67 -8 v44 h-168Z','none',0,'#3e5183');
+   if(detail)for(let i=0;i<6;i++)s+=path('M'+(x+11+i*13)+' 173 l9 -4','#aec5e9',1.5);
+   return s;
+  };
+  let out=text(321,33,['Start with pixels','Encoder makes a small grid','Decoder redraws the scene'][v-1],25);
+  out+=scene(19,true)+flow(197,123,253,123)+rect(261,62,118,123,'#f0ebf8',10)+flow(389,123,444,123);
+  if(v>=2)for(let i=0;i<25;i++)out+=rect(269+21*(i%5),69+21*Math.floor(i/5),18,18,['#ffc18b','#9481dd','#644dc3','#4ea89d'][(i*i+Math.floor(i/5))%4],3);
+  out+=v===3?scene(453,false):rect(453,61,168,123,'#f1eef7',9);
+  return out+text(103,220,'Photo',22)+text(320,220,'Latent grid',22,'#6141c8')+text(537,220,'Reconstruction',22);
+ },
+ readout(v){return ['The first stage begins with an observed sunset photograph.','A compact grid holds the information that will be sent to the decoder.','The decoder reconstructs the mountain and sunset. This toy example loses some foreground texture.'][v-1];}
+},
  after:'The **encoder** on the left packs the picture into a small grid. Each cell contains several numbers that can describe nearby edges, textures or parts of objects. A **decoder** on the right uses these numbers to redraw the scene.\nTrain this pair first, rewarding reconstructions that preserve what people see. The peaks should stay put, although individual blades of grass may differ. Then freeze both functions while teaching a second model to make grids of its own.'},
  {heading:'How much smaller?',text:'A picture 256 pixels across and 256 down has 65,536 positions. Shrink each edge by a factor of four and the grid fits into 64 by 64. That is only 4,096 positions.',
  figure:{label:'Compression level',min:0,max:5,step:1,value:2,h:245,alt:'A 256 by 256 grid and its compressed counterpart are shown side by side, with both edges scaled by the chosen factor.',
@@ -26,7 +39,7 @@ export default {
  },readout:v=>((256/2**v)**2).toLocaleString('en-US')+' spatial positions. Each side is divided by '+(2**v)+'.',note:'Each visible grid square represents 8 × 8 positions. Each latent position stores multiple numbers, so the area ratio alone cannot predict speed.'},
  after:'Compress too far and the decoder might lose the ridge line. Compress too little and the model spends most of its time handling tiny details. The best balance depends on the pictures and task.'},
  {heading:'Teach the model one correction',text:'Encode our sunset photo and pick a noise level. We know exactly which random numbers we add, so we can check the model’s predictions. Let’s follow one number in one cell.\nSuppose the clean value is 0.5. At this level we keep 0.8 times the signal and mix in 0.6 times a random draw of 1. The noisy value is 0.8 × 0.5 + 0.6 × 1 = **1.0**. What clean value would we infer if the model guessed the noise was only 0.8?',
- figure:{h:229,label:'Noise guess',value:.8,min:.4,max:1.6,step:.1,alt:'One noisy value is 1. Subtract the predicted noise contribution, then divide by the signal strength to estimate the original 0.5.',
+ figure:{h:245,label:'Noise guess',value:.8,min:.4,max:1.6,step:.1,alt:'One noisy value is 1. Subtract the predicted noise contribution, then divide by the signal strength to estimate the original 0.5.',
  draw:(v,g)=>{
  const residual=1-.6*v,est=residual/.8
  return g.tag(73,70,'1.00','#ddeeff','#235cb4',115)+g.flow(140,70,249,70)+g.text(196,28,'− '+(.6*v).toFixed(2),23)+g.tag(320,70,residual.toFixed(2),'#eee8ff','#6141c8',112)+g.flow(388,70,497,70)+g.text(442,28,'÷ 0.8',23)+g.tag(567,70,est.toFixed(3),'#d6f5ee','#00796e',115)+g.text(73,133,'Noisy')+g.text(320,133,'Remainder')+g.text(567,133,'Estimate')+g.line(100,189,540,189)+g.line(320,172,320,201,'#00796e',4)+g.circle(100+440*est,189,10,'#6141c8')+g.text(320,225,'Original = 0.5',20,'#00796e')
@@ -55,9 +68,20 @@ export default {
  },readout:v=>(100-v)+'% × 0.2 + '+v+'% × 1 = '+(.2+.008*v).toFixed(2),note:'Two words and one feature for clarity. A real prompt includes other tokens. The model computes its own shares for each location.'},
  after:'At 80% the mixture is 0.04 + 0.8 = **0.84**. At the ridge, a different location might give sunset only 20% and get 0.36. The network uses these features to adjust its guess. They are clues about the scene, rather than literal pixel colors.',
  aside:{title:'How do pixels and words communicate?',ref:'Section 3.3',formula:'Attention(Q, K, V) = softmax(QKᵀ / √d) V',body:'The image features supply queries Q. The prompt supplies keys K for comparison and values V to carry information. Each dot product measures a match. Dividing by the square root of the key dimension stabilizes the scores. Softmax turns each row into weights that sum to one. The weighted values feed back into the image network.'}},
- {heading:'Does it save time in practice?',text:'Try filling a missing patch of a photograph. This task is called **inpainting**. The researchers compared models of the same parameter count on the Places dataset.',
- figure:{h:214,alt:'A pixel diffusion system samples 0.26 images per second and the latent model samples 0.97 at resolution 256.',
- draw:(v,g)=>[[.26,'Pixels','#9584df'],[.97,'Latent grid','#12877d']].map(([r,n,c],i)=>g.text(18,52+i*81,n,24,'#202238',600,'start')+g.rect(170,24+i*81,350*r,40,c,8)+g.text(190+350*r,52+i*81,r,25,c,600,'start')).join('')+g.text(320,202,'Images per second · 256 × 256',22),note:'Table 6. Same resolution and sampling task. The latent row uses the fourfold compression model with KL regularization and attention.'},
+ {heading:'Does it save time in practice?',text:'Try filling a missing patch of a photograph. This task is called **inpainting**. The researchers compared models of the same parameter count on the Places dataset. Switch between the two reported resolutions to see how the throughputs change.',
+ figure:{h:250,label:'Inpainting image size',min:1,max:2,step:1,value:1,
+ alt:'Reported pixel and latent-space inpainting throughput changes when the image size moves from 256 square to 512 square.',
+ note:'Table 6, exact sampling throughput for LDM-1 and KL-regularized LDM-4 with attention. Both bars share the same zero baseline and width scale.',
+ draw(v,g){
+  const {text,rect,line}=g,[size,a,b]=[[256,.26,.97],[512,.07,.34]][v-1];
+  let out=text(320,34,'Inpainting at '+size+' × '+size,25)+line(186,61,186,199,'#d2c8e1',2);
+  [[78,'Pixels',a,'#6141c8'],[145,'Latent grid',b,'#00796e']].forEach(([y,s,n,c])=>{
+   out+=text(169,y+24,s,22,c,650,'end')+rect(186,y,353*n,31,c,6)+text(200+353*n,y+23,n.toFixed(2),22,c,700,'start');
+  });
+  return out+text(320,229,'Images per second',22);
+ },
+ readout(v){return v===1?'At 256 square, 0.97 versus 0.26 images per second is about 3.7 times as many.':'At 512 square, 0.34 versus 0.07 images per second is about 4.9 times as many.';}
+},
  after:'In Table 6 one factor-four latent model produced 0.97 images per second, compared with 0.26 in pixel space. That is about 3.7 times as many in this particular setup. A sixteenfold drop in grid positions did not translate to a sixteenfold speedup. The larger network operations inside each cell and the final decoding still cost time. This comparison measures filling patches, so it cannot tell us the speed of every text-to-image system.'}
  ],check:{question:'For a 512 × 512 image and an eightfold reduction on each edge, where do 50 sampling steps happen? How many times must the model turn that grid back into a picture?',answer:'All 50 steps work on a 64 × 64 grid. One final decoding pass gives us the picture. The diffusion network still has to model the scene, and the decoder must produce the full 512 × 512 result. The repeated steps happen on a grid with one sixty-fourth as many spatial positions.'}
 }

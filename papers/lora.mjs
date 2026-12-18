@@ -10,19 +10,23 @@ export default {
       heading: 'Teach a branch beside the original layer',
       text: 'Imagine a pretrained language model reading a help-desk chat. Inside the model, a layer takes a list of numbers and produces a new list. A **weight matrix** is the grid that controls that transformation. Each output entry comes from multiplying the input entries by one row of weights and adding the products.\n**Full fine-tuning** adapts the model by updating its existing weights using examples of the new job. **LoRA**, or low-rank adaptation, keeps the original matrix fixed and learns a correction in two smaller grids. Both paths get the same input. Add their results and the layer can produce a different output for the summary task.',
       figure: {
-        alt: 'An input branches into a frozen grid and a learned route with two small matrices. The two outputs are added.',
+        alt: 'Toggle the frozen and learned branches before and after training, then see the two maps collapse into one merged matrix.',
+        label:'Layer lifecycle',min:1,max:3,step:1,value:2,
+        readout:v=>['Before training · the learned branch contributes zero','After training · add the learned correction to the frozen path','After merging · one matrix gives the same combined output'][v-1],
         h: 279,
         note: 'A visual reconstruction of the two paths in Figure 1. The cells indicate matrix shape in miniature.',
         draw: (v, g) => {
           const {text, tag, flow, path, rect, circle} = g;
           let svg = tag(69, 137, 'Input', '#f0eef6', '#202238', 118, 46, 24);
+          const grid = (x, y, cols, rows, fill) => Array.from({length: cols * rows}, (_, i) => rect(x + (i % cols) * 15, y + Math.floor(i / cols) * 15, 12, 12, fill, 2)).join('');
+          if(v===3)return svg+flow(138,137,264,137)+grid(282,101,5,5,'#6746ce')+flow(367,137,506,137)+tag(575,137,'Output','#c8f2e6','#00796e',113,46,23)+text(320,77,'Frozen weights plus correction',24,'#6746ce')+text(320,224,'Only one multiplication at use time',23,'#61667a');
           svg += path('M129 137 H157 V83 H202 M157 137 V196 H204', '#686982', 3);
           svg += text(304, 28, 'Frozen weights', 24, '#285db5');
-          const grid = (x, y, cols, rows, fill) => Array.from({length: cols * rows}, (_, i) => rect(x + (i % cols) * 15, y + Math.floor(i / cols) * 15, 12, 12, fill, 2)).join('');
           svg += grid(266, 46, 5, 5, '#285db5');
           svg += flow(203, 83, 255, 83, '#285db5') + flow(348, 83, 425, 83, '#285db5');
-          svg += flow(204, 196, 220, 196) + grid(228, 182, 5, 2, '#6746ce') + flow(307, 196, 335, 196) + grid(347, 161, 2, 5, '#6746ce') + flow(384, 196, 425, 196);
-          svg += text(264, 166, 'A', 23, '#6746ce') + text(362, 152, 'B', 23, '#6746ce') + text(307, 259, 'Learned correction', 24, '#6746ce');
+          svg += flow(204, 196, 220, 196) + grid(228, 182, 5, 2, '#6746ce') + flow(307, 196, 335, 196) + grid(347, 161, 2, 5, v===1?'#ddd8e9':'#6746ce');
+          if(v===2)svg+=flow(384,196,425,196);
+          svg += text(264, 166, 'A', 23, '#6746ce') + text(362, 152, 'B', 23, '#6746ce') + text(307, 259,v===1?'Zero correction':'Learned correction',24,v===1?'#61667a':'#6746ce');
           svg += path('M426 83 H463 V196 H426', '#686982', 3) + circle(463, 137, 22, '#e6ddff');
           return svg + text(463, 146, '+', 29, '#6746ce') + flow(489, 137, 510, 137) + tag(575, 137, 'Output', '#e6ddff', '#6746ce', 113, 46, 23);
         }
@@ -34,11 +38,11 @@ export default {
       figure: {
         alt: 'The frozen path copies the input. A subtracts its second entry from two. B turns the result into two opposite corrections, which are added to the frozen output.',
         label: 'Second input entry', min: 0, max: 3, step: 1, value: 1,
-        h: 273,
+        h: 291,
         note: 'Toy weights after training, with the branch scale set to one. The two features stand in for a much larger layer input.',
         readout: v => `Final output [${(2 + (2 - v) / 2).toFixed(1)}, ${(v - (2 - v) / 2).toFixed(1)}]`,
         draw: (v, g) => {
-          const {text, tag, arrow, rect} = g;
+          const {text, tag, arrow, rect, line} = g;
           const n = 2 - v;
           const half = n / 2;
           const fmt = x => x.toFixed(1).replace('-', '−');
@@ -47,7 +51,10 @@ export default {
           svg += rect(23, 96, 249, 102, '#dceaff') + rect(309, 96, 308, 102, '#e6ddff');
           svg += text(148, 127, 'Frozen path', 24, '#285db5') + text(148, 166, `[2, ${v}]`, 29, '#285db5');
           svg += text(463, 126, `A gives ${n}`, 24, '#6746ce') + text(463, 166, `B gives [${fmt(half)}, ${fmt(-half)}]`, 25, '#6746ce');
-          return svg + text(320, 244, `Sum  [${fmt(2 + half)}, ${fmt(v - half)}]`, 29, '#00796e', 750);
+          svg+=rect(69,178,160,9,'#fff',4)+rect(69,178,160*v/3,9,'#285db5',4);
+          svg+=line(463,171,463,193,'#6746ce')+line(463,181,463+70*half,181,'#6746ce',8)+
+            line(463,191,463-70*half,191,'#b52e62',8);
+          return svg + text(320, 253, `Sum  [${fmt(2 + half)}, ${fmt(v - half)}]`, 29, '#00796e', 750);
         }
       },
     },
@@ -107,20 +114,19 @@ export default {
       text: 'Table 4 compares full fine-tuning of GPT-3 with LoRA. In one configuration, LoRA trained 37.7 million numbers while full fine-tuning trained about 175 billion. On the SAMSum chat summary benchmark, that configuration scored 45.1 and full fine-tuning scored 44.5 on ROUGE-L, which rewards words in common with a reference in the same order. Both systems still run the large underlying model.',
       after: 'That result comes from one choice of model, ranks, and adapted matrices. A narrow correction constrains what the trained layer can do. Merging is convenient for a chosen job. A batch containing both routing and summary requests needs either separate merged weights or a way to choose an unmerged correction for each request.',
       figure: {
-        alt: 'On SAMSum, full fine-tuning scored 44.5 ROUGE-L with about 175 billion trainable numbers. LoRA scored 45.1 with 37.7 million trainable numbers.',
-        h: 230,
+        alt: 'Switch between the very different trainable parameter counts and the close SAMSum summary scores for full fine-tuning and LoRA.',
+        label:'What to compare',min:1,max:2,step:1,value:1,h:246,
+        readout:v=>v===1?'LoRA trains about 1 of every 4,649 numbers trained by full fine-tuning in this setup.':'LoRA scores 45.1 versus 44.5 for full fine-tuning on SAMSum ROUGE-L.',
         note: 'From Table 4. Trainable counts exclude the original frozen weights for LoRA. Both methods still use the GPT-3 base model.',
         draw: (v, g) => {
-          const {text, rect, line} = g;
-          let svg = text(320, 27, 'Chat summary benchmark · SAMSum', 25, '#202238', 700);
-          for (const [i, [label, params, score, ink, fill]] of [['Full fine-tuning', '≈ 175 billion', '44.5', '#285db5', '#dceaff'], ['LoRA', '37.7 million', '45.1', '#6746ce', '#e6ddff']].entries()) {
-            const x = 22 + 306 * i;
-            svg += rect(x, 48, 288, 173, fill, 12) + text(x + 144, 82, label, 24, ink, 700);
-            svg += line(x + 25, 99, x + 263, 99, ink, 1.5);
-            svg += text(x + 144, 131, params, 26, ink) + text(x + 144, 157, 'trainable numbers', 21, ink);
-            svg += text(x + 144, 198, `${score} ROUGE-L`, 24, ink, 700);
+          const {text, rect}=g;
+          let svg=text(320,28,v===1?'Trainable numbers':'Chat summary quality · SAMSum ROUGE-L',24);
+          for(const [i,[label,count,score,ink]] of [['Full fine-tuning',175255.8,44.5,'#285db5'],['LoRA',37.7,45.1,'#6746ce']].entries()){
+            const y=69+i*70, width=v===1?270*count/175255.8:270*score/100;
+            const value=v===1?(i===0?'175.3B':'37.7M'):score.toFixed(1);
+            svg+=text(22,y+21,label,22,ink,650,'start')+rect(208,y,270,27,'#f1edf7',6)+rect(208,y,width,27,ink,6)+text(603,y+21,value,23,ink,700,'end');
           }
-          return svg;
+          return svg+text(320,224,v===1?'The shorter bar is less than one pixel wide.':'Comparable scores in this benchmark.',22);
         }
       }
     }

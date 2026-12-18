@@ -91,5 +91,33 @@ export default [
       }
       return svg+text(320,207,'Matched the reference for that year',22,'#686982');
     }
+  },
+  {
+    section:3,
+    refs:[],
+    label:"Complete-answer scoring pass",
+    min:1,
+    max:2,
+    step:1,
+    value:1,
+    h:262,
+    alt:"Two answers start with their winning passage contributions. Adding previously missing passage scores reverses their ranking.",
+    note:"Toy RAG-Sequence beam rescoring. Passage weights are 0.60 and 0.40. A is proposed only by the first beam and B only by the second.",
+    draw(v,g){
+    const {text,rect}=g,thorough=v===2;
+    let svg=text(320,30,thorough?'Rescore with both passages':'Use scores that the beams found',24);
+    for(const [i,[name,lakes,moon]] of [['Answer A',.30,thorough?.12:0],['Answer B',thorough?.24:0,.24]].entries()){
+      const y=66+77*i;
+      svg+=text(33,y+21,name,23,'#292540',650,'start')+rect(168,y,347,28,'#f4f0f9',5)+
+        rect(168,y,694*lakes,28,'#6141c8',5)+rect(168+694*lakes,y,694*moon,28,'#00796e',5)+
+        text(606,y+23,(lakes+moon).toFixed(2),24,'#292540',700,'end');
+    }
+    return svg+text(320,217,thorough?'B moves ahead':'A leads; B misses a passage score',23,'#b52e62')+
+      text(320,251,'Violet: first passage   ·   Teal: second passage',21);
+  },
+    readout(v){
+    return v===1?'The fast estimate uses 0.60 × 0.50 = 0.30 for A and 0.40 × 0.60 = 0.24 for B. A leads.':
+      'The thorough estimate adds 0.40 × 0.30 for A and 0.60 × 0.40 for B. The scores are 0.42 and 0.48, so B now leads.';
+  }
   }
 ];

@@ -37,5 +37,20 @@ export default [
  const digit=(x,a,b)=>g.path('M'+(x-31)+' '+(86+a)+' C'+(x+37)+' '+(36+a)+' '+(x+52)+' 120 '+(x+b)+' 126 C'+(x+56)+' 123 '+(x+34)+' 209 '+(x-36)+' '+(168+b),'#5639ab',11)
  return s+digit(263,v*2,v*3-14)+g.line(328,56,328,200)+digit(412,Math.sin(v*2)*15,Math.cos(v*3)*15)+digit(555,Math.cos(v)*16,Math.sin(v*4)*18)},
  readout:v=>'Column '+v+' moves one small step through a grid. The right side refreshes unrelated samples, so you cannot infer local smoothness from their order.',
- note:'Illustrative strokes, not VAE outputs. Figure 4 traverses two dimensions on digits and faces. Figure 5 samples digit models with different latent widths.'}
+ note:'Illustrative strokes, not VAE outputs. Figure 4 traverses two dimensions on digits and faces. Figure 5 samples digit models with different latent widths.'},
+{
+ section:1,refs:[],h:250,label:'Chance that code A produces this digit (%)',min:10,max:90,step:5,value:80,
+ alt:'Two hidden codes contribute differently to the marginal probability of a digit and to the posterior probability of each code.',
+ note:'Toy discrete stand-in for the integral in §2.1. The prior gives A and B equal weights. Code B produces this digit with fixed probability 0.20.',
+ draw(v,g){
+  const {text,rect}=g,a=v/200,b=.10,p=a/(a+b),w=396;
+  let out=text(320,31,'Where could this digit come from?',24);
+  [[66,'Code A',a/(.55),'#6141c8'],[121,'Code B',b/(.55),'#00796e']].forEach(([y,name,n,c])=>{
+   out+=text(131,y+25,name,22,c,650,'end')+rect(156,y,w*n,30,c,6);
+  });
+  out+=rect(157,177,w,27,'#c8f2e6',5)+rect(157,177,p*w,27,'#6141c8',5)+text(140,198,'Posterior',21,'#202238',650,'end');
+  return out+text(320,235,'Divide each contribution by their sum',21);
+ },
+ readout(v){const a=v/200,b=.1;return 'The total probability of the digit is '+(a+b).toFixed(3)+'. Given this digit, the posterior chance of code A is '+Math.round(100*a/(a+b))+'%.';}
+}
 ]

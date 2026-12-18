@@ -11,7 +11,7 @@ export default {
       text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote.\nA tree’s decision depends on which questions it was trained to ask and what examples reached its leaves. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.',
       figure: {
         alt: 'Three decision trees route the same apple to keep, reject and keep. The keep majority wins.',
-        h: 262,
+        h: 262,label:'Votes cast so far',min:1,max:3,step:1,value:3,
         draw: (v, g) => {
           const { text, line, path, circle } = g
           const names = ['Firmness', 'Speckles', 'Weight']
@@ -21,17 +21,18 @@ export default {
             + names.map((name, i) => {
               const x = [118, 320, 522][i]
               const goesLeft = i !== 1
-              const picked = goesLeft ? '#00796e' : '#b52e62'
+              const picked = i>=v?'#d2cce5':goesLeft?'#00796e':'#b52e62'
               return path('M320 74Q320 89 ' + x + ' 93', '#d2cce5', 2.5)
                 + text(x, 124, name, 23)
-                + line(x, 138, x - 41, 173, goesLeft ? picked : '#d2cce5', goesLeft ? 5 : 2.5)
-                + line(x, 138, x + 41, 173, goesLeft ? '#d2cce5' : picked, goesLeft ? 2.5 : 5)
-                + circle(x - 41, 183, 10, goesLeft ? '#c8f2e6' : '#eee8ff', goesLeft ? picked : 'none')
-                + circle(x + 41, 183, 10, goesLeft ? '#eee8ff' : '#ffdeeb', goesLeft ? 'none' : picked)
-                + text(x, 222, goesLeft ? 'Keep' : 'Reject', 23, picked)
+                + line(x, 138, x - 41, 173, goesLeft ? picked : '#d2cce5', i<v&&goesLeft?5:2.5)
+                + line(x, 138, x + 41, 173, goesLeft ? '#d2cce5' : picked, i<v&&!goesLeft?5:2.5)
+                + circle(x - 41, 183, 10, i<v&&goesLeft?'#c8f2e6':'#eee8ff', goesLeft ? picked : 'none')
+                + circle(x + 41, 183, 10, i<v&&!goesLeft?'#ffdeeb':'#eee8ff', goesLeft ? 'none' : picked)
+                + text(x,222,i>=v?'Pending':goesLeft?'Keep':'Reject',23,i>=v?'#61667a':picked)
             }).join('')
-            + text(320, 253, 'Keep wins 2 to 1', 22, '#00796e')
+            + text(320, 253, ['Keep leads 1 to 0','Tied 1 to 1','Keep wins 2 to 1'][v-1],22,v===2?'#6746ce':'#00796e')
         },
+        readout:v=>['The firmness tree votes keep.','The speckles tree votes reject. The running vote is tied.','The weight tree votes keep. The final vote is two keep, one reject.'][v-1],
         note: 'Toy trees shown with one question each. The bold branch marks the route taken by this apple.'
       }
     },
@@ -145,7 +146,7 @@ export default {
       text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar.\nBreiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task. The forest compared two shortlist sizes and used its out-of-bag measurements to choose between them, leaving the held-out test sets for evaluation.',
       figure: {
         alt: 'A dot plot compares lower-is-better test errors for forests and AdaBoost on vowels and sonar.',
-        h: 252,
+        h: 252,label:'Dataset to compare',min:1,max:2,step:1,value:1,
         draw: (v, g) => {
           const { text, line, circle, rect } = g
           const x = n => 161 + n * 24
@@ -156,13 +157,14 @@ export default {
               + text(x(n), 237, n + '%', 21)).join('')
             + [['Vowel', 3.4, 4.1], ['Sonar', 15.9, 15.6]].map(([name, forest, boost], i) => {
               const y = 83 + i * 73
-              return text(24, y + 28, name, 23, '#202238', 600, 'start')
+              return (i+1===v?rect(16,y-19,589,69,'none',7,'#6746ce',2):'')+text(24, y + 28, name, 23, '#202238', 600, 'start')
                 + circle(x(forest), y, 8, '#00796e')
                 + text(x(forest) - 14, y + 7, forest + '%', 22, '#00796e', 650, 'end')
                 + rect(x(boost) - 8, y + 24, 16, 16, '#dceaff', 3, '#285db5', 2)
                 + text(x(boost) - 14, y + 39, boost + '%', 22, '#285db5', 650, 'end')
             }).join('')
         },
+        readout:v=>v===1?'Vowel recognition: forest 3.4%, AdaBoost 4.1%. Forest is lower by 0.7 percentage points.':'Sonar: forest 15.9%, AdaBoost 15.6%. AdaBoost is lower by 0.3 percentage points.',
         note: 'Test error on two datasets from Table 2. The paper used 100 trees for Forest-RI and 50 for AdaBoost in these comparisons.'
       }
     }

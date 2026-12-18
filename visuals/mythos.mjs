@@ -278,5 +278,35 @@ export default [
   refs: [
 
 ]
+},
+{
+  label: "Which model made the mistakes?",
+  min: 1,
+  max: 2,
+  step: 1,
+  value: 1,
+  h: 231,
+  alt: "Two models make eight correct predictions out of ten. One misses both frost nights and the other flags two additional clear nights.",
+  note: "Fictional audit. Pink crosses mark mistakes, with the inspection labels held fixed. The trade-off matters if a missed frost night is costlier than an unnecessary check.",
+  draw: (v,g)=>{
+
+  const {text,rect,line}=g;
+  let art=text(320,29,'8 correct of 10 · both models',24,'#202238',700);
+  for(let i=0;i<10;i++){
+    const x=19+61*i,mistake=v===1?i===2||i===3:i<2,ink=mistake?'#ba3863':'#00796e';
+    art+=rect(x,53,52,65,i<2?'#dceaff':'#f6f5fb',6,mistake?ink:'none',2);
+    if(mistake)art+=line(x+15,77,x+37,95,ink,3)+line(x+37,77,x+15,95,ink,3);
+    else art+=g.path('M'+(x+16)+' 86 l7 8 l14 -16',ink,3);
+  }
+  return art+line(21,139,134,139,'#235cb4',2)+line(146,139,617,139,'#61667a',2)
+    +text(78,168,'Frost',22,'#235cb4',700)+text(385,168,'Clear nights',22,'#61667a',700)
+    +text(320,209,v===1?'Two extra checks, no frost missed':'No extra checks, both frost nights missed',23,'#202238',700);
+
+},
+  readout: v=>v===1?"Model A catches both frost nights and wrongly flags 2 of 8 clear nights.":"Model B clears all eight clear nights and misses 2 of 2 frost nights.",
+  section: 1,
+  refs: [
+
+]
 }
 ];

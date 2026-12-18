@@ -130,5 +130,35 @@ export default [
       return art+line(216,184,605,184,'#686982',2);
     },
     readout:v=>v===1?'Confidence spreads much lower for this group. Higher confidence does not guarantee that a label is correct.':'The box is toward the top of the confidence scale. The paper also shows individual low-confidence outliers.'
+  },
+{
+  label: "Glossy narrow stickers per 100 tests",
+  min: 10,
+  max: 50,
+  step: 1,
+  value: 10,
+  h: 250,
+  alt: "The same two subgroup error rates combine into different overall rates when their share changes. An equal standardized mix keeps the comparison stable.",
+  note: "Fictional example using the guide’s 40% glossy narrow and 5% other-sticker error rates. Fractional expected misses represent the long-run average per 100 tests.",
+  draw: (v,g)=>{
+
+  const {text,rect,line}=g;
+  const difficult=.4*v,other=.05*(100-v),total=difficult+other;
+  let art=text(18,30,'Current test mix',22,'#202238',700,'start')
+    +rect(20,45,600,39,'#dceaff',6)+rect(20,45,6*v,39,'#6141c8',6);
+  art+=text(20+3*v,72,v,21,'#fff',700)+text(20+6*v+3*(100-v),72,100-v,21,'#235cb4',700);
+  for(const [i,[n,label]] of [[total,'Current mix'],[22.5,'50 : 50 mix']].entries()){
+    const y=125+i*43;
+    art+=text(161,y+20,label,21,'#202238',650,'end')+rect(176,y,356,28,'#fbe7ee',5)
+      +rect(176,y,356*n/40,28,'#ba3863',5)+text(619,y+20,n.toFixed(1)+'%',22,'#ba3863',700,'end');
   }
+  return art+text(320,231,'Expected misses per 100 tests',21,'#202238',650);
+
+},
+  readout: v=>v+" glossy narrow tests at 40% and "+(100-v)+" other tests at 5% give expected misses of "+(.4*v+.05*(100-v)).toFixed(1)+" per 100. A common 50:50 mix gives 22.5 misses for comparison.",
+  section: 2,
+  refs: [
+
+]
+}
 ];

@@ -114,5 +114,32 @@ export default [
       return out+text(184,207,'Masked LM',22,'#00796e')+text(462,207,'Left-to-right LM',22,'#b52e62');
     },
     readout(v){return 'At '+v+' thousand pre-training steps, the masked model has the higher MNLI score after fine-tuning.';}
+  },
+  {
+    section:2,
+    refs:[],
+    label:"River clue score (tenths)",
+    min:0,
+    max:20,
+    step:2,
+    value:14,
+    h:256,
+    alt:"As the river key fits the bank query better, its attention band widens, carrying more of the water feature into the token representation.",
+    note:"Toy attention head for “the bank between the river and the market.” River contributes [1, 0] and market contributes [0, 1]. Actual heads mix more tokens and entries.",
+    draw(v,g){
+    const {text,rect,tag,path}=g;
+    const river=1/(1+Math.exp(1-v/10)), finance=1-river;
+    return text(320,29,'One attention head updates “bank”',25)+
+      tag(154,77,'river clue','#d8f0ff','#2458ac',208,45,24)+
+      tag(486,77,'market clue','#eedfff','#6141c8',208,45,24)+
+      path('M154 103 Q154 148 279 158','#2458ac',32*river)+path('M486 103 Q486 148 361 158','#6141c8',32*finance)+
+      tag(320,169,'Mixed value','#f4f0f9','#292540',176,44,24)+
+      rect(72,209,496*river,14,'#2458ac',6)+rect(72+496*river,209,496*finance,14,'#6141c8',6)+
+      text(165,248,'Water '+Math.round(river*100)+'%',22,'#2458ac')+text(474,248,'Finance '+Math.round(finance*100)+'%',22,'#6141c8');
+  },
+    readout(v){
+    const w=1/(1+Math.exp(1-v/10));
+    return 'Softmax of clue scores '+(v/10).toFixed(1)+' and 1.0 gives river '+w.toFixed(2)+' of the mix. Its value vector contributes that fraction to the new state for “bank.”';
+  }
   }
 ];

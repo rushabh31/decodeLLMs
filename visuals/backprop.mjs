@@ -105,5 +105,22 @@ export default [
     },
     readout(v) {return 'After '+v+' transitions, the state is '+(2*.5**v)+'. All '+v+' copies represent one adjustable parameter.'},
     note:'Figure 5 redrawn using the scalar teaching example. Unfolding exposes the separate contributions to one shared weight.'
-  }
+  },
+  {section:3,refs:[],h:221,label:'Current downhill step (hundredths)',min:-8,max:2,step:1,value:-6,
+   alt:'An arrow combines the previous update carried by momentum with a new downhill step that can point the other way.',
+   note:'Toy momentum update with coefficient 0.9. The previous increment was +0.05, so it contributes +0.045. Compare a weak negative current step with one strong enough to reverse the update.',
+   readout:v=>{
+     const net=.045+v/100
+     return `New step ${(v/100).toFixed(3)} plus carried step 0.045 gives ${net.toFixed(3)}. The weight moves ${net>0?'up':'down'}.`
+   },
+   draw:(v,g)=>{
+     const {text,rect,arrow,line}=g
+     const x=n=>320+n*2100, step=v/100, carry=.045, net=carry+step
+     const row=(y,a,b,color)=>Math.abs(a-b)<.00001?rect(x(a)-3,y-3,6,6,color,2):arrow(x(a),y,x(b),y,color,3)
+     return line(320,28,320,179,'#d2cce5',2)
+       +text(31,56,'Carried step',20,'#285db5',650,'start')+row(50,0,carry,'#285db5')
+       +text(31,104,'Current step',20,'#6746ce',650,'start')+row(98,carry,net,'#6746ce')
+       +text(31,152,'Net update',20,'#00796e',650,'start')+row(146,0,net,'#00796e')
+       +text(320,204,`Change in weight: ${net.toFixed(3)}`,23,'#00796e')
+   }},
 ]

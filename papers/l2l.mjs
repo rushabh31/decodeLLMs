@@ -6,15 +6,21 @@ export default {
       heading:'Separate the picture from the rule that edits it',
       text:'Suppose a brightness dial should reach 2 from a starting point of 0. The farther it sits from 2, the larger the **loss**, the number we want to reduce. A **gradient** tells us how the loss changes if we move the dial slightly. The **optimizer** decides the size and direction of the actual step. The dial setting is what the optimizer changes. The paper calls the thing being optimized, such as a dial or the weights of an image classifier, the **optimizee**.',
       figure:{
-        h:214,alt:'A brightness dial sends a gradient to a separate optimizer, which proposes a correction to the dial.',
-        draw(v,g){
-          return g.text(125,32,'Picture dial',24)+g.text(481,32,'Update rule',24)
-            +g.rect(38,59,173,94,'#dceaff',10)+g.circle(124,109,28,'#fff','#285db5',3)+g.line(124,109,110,90,'#285db5',4)
-            +g.flow(229,85,375,85,'#285db5')+g.flow(375,134,229,134,'#00796e')
-            +g.text(302,74,'Gradient',21,'#285db5')+g.text(303,166,'Correction',21,'#00796e')
-            +g.rect(394,59,171,94,'#c8f2e6',10)+g.path('M428 112h25l15-19 22 29 25-20h17','#00796e',3);
+        label: 'Starting brightness', min: 0, max: 4, step: 0.25, value: 0, h: 276,
+        alt: 'The gradient points uphill on a quadratic loss. An illustrative optimizer steps in the opposite direction toward brightness 2.',
+        draw: (v,g) => {
+          const {text,line,circle,path,arrow,rect}=g;
+          const x=n=>80+120*n, y=n=>52+25*(n-2)**2, next=v-.25*(v-2),violet='#6141c8', green='#00796e';
+          const points=Array.from({length:41},(_,i)=>(i===0?'M':'L')+x(i/10)+' '+y(i/10)).join(' ');
+          let svg=path(points,violet,3)+line(80,189,560,189,'#a59db4',2)
+            +circle(x(2),y(2),8,green)+circle(x(v),y(v),11,'#235cb4','#fff',2);
+          if(v!==2) svg+=arrow(x(v),174,x(next),174,green,4);
+          for(let i=0;i<=4;i++) svg+=text(x(i),222,String(i),21);
+          return svg+text(320,254,'Brightness setting',23)+text(320,25,'Target brightness: 2',24,green)
+            +rect(x(next)-6,184,12,12,green,3);
         },
-        note:'Toy one-dial setup inspired by Figure 1. The actual paper learns update rules for many-parameter problems.'
+        readout: v => 'Gradient '+(v-2).toFixed(2)+'. The example rule changes brightness from '+v.toFixed(2)+' to '+(v-.25*(v-2)).toFixed(2)+'.',
+        note: 'Toy loss (brightness − 2)² ÷ 2. The arrow shows a plain gradient step of size 0.25. The following sections replace the fixed rule with a learned one.'
       }
     },
     {
@@ -40,13 +46,15 @@ export default {
         label:'Recent gradient pattern',min:1,max:3,step:1,value:2,h:215,
         alt:'Three toy gradient histories end with the same gradient, but a memory-based optimizer can propose different updates.',
         draw(v,g){
-          const rows=[[-2,-2,-2],[-3,2,-2],[2,1,-2]], values=rows[v-1];
+          const rows=[[-2,-2,-2],[-3,2,-2],[2,1,-2]], values=rows[v-1], update=[.9,.45,.2][v-1];
           let svg=g.text(320,30,'Same current gradient, different history',24);
           values.forEach((n,i)=>{
             const x=48+i*118,c=n<0?'#285db5':'#ba3863';
-            svg+=g.rect(x,62,98,54,i===2?'#c8f2e6':'#e6ddff',9)+g.text(x+49,98,String(n).replace('-','−'),24,c);
+            svg+=g.rect(x,62,98,54,i===2?'#c8f2e6':'#e6ddff',9)+g.text(x+49,91,String(n).replace('-','−'),24,c)
+              +g.line(x+49,98,x+49,113,'#61667a',1.5)+g.rect(x+49+Math.min(0,n)*13,102,Math.abs(n)*13,7,c,3);
           });
-          return svg+g.flow(395,91,431,91)+g.rect(447,62,158,54,'#c8f2e6',9)+g.text(526,98,'Δ '+[.9,.45,.2][v-1].toFixed(2),25,'#00796e')
+          return svg+g.flow(395,91,431,91)+g.rect(447,62,158,54,'#c8f2e6',9)+g.text(526,91,'Δ '+update.toFixed(2),25,'#00796e')
+            +g.rect(458,102,135*update,7,'#00796e',3)
             +g.text(225,156,'Past, past, current',22)+g.text(526,156,'Toy update',22,'#00796e');
         },
         readout(v){return 'The illustrative update is +'+[.9,.45,.2][v-1].toFixed(2)+' despite the same final gradient.';},

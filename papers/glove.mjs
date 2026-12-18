@@ -33,23 +33,25 @@ export default {
       heading: 'Make a tally across the whole text',
       text: 'Put a small **context window** around “ice” in the phrase “solid ice crystals.” Give the ice/solid and ice/crystals cells one mark each. Walk the window across the corpus, the collection of texts used for training. Every time “solid” turns up beside “ice,” that same cell grows. In the authors’ implementation, an adjacent word adds one and a word two positions away adds half.\nSuppose we count four ice/solid observations out of eight total observations near ice, and one steam/solid observation out of eight near steam. The two probabilities are 4/8 and 1/8. Dividing them gives four. That tells us “solid” favors ice four to one. The fractions account for unequal neighborhood sizes.',
       figure: {
-        alt: 'Toy excerpts show solid and cold near ice and gas and hot near steam. The associated cells in a count table each receive one mark.',
-        h: 280,
-        note: 'A miniature count table using only adjacent pairs. “Global” means the tally keeps adding through the entire collection of texts.',
+        alt: 'An extra mention of solid changes the ice cell and the total for the ice row. The effect varies with the distance in the window.',
+        label:'One extra “solid” near “ice”',min:0,max:2,step:1,value:0,h:291,
+        note: 'Invented counts. The extra pair adds 0.5 from two positions away or 1 when adjacent. All other context counts stay fixed.',
+        readout:v=>{const add=[0,0.5,1][v];return `P(solid | ice) = ${4+add}/${8+add} · prior count for steam stays 1/8`;},
         draw: (v, g) => {
-          const {text, rect, line, tag} = g;
-          let svg = text(320, 27, 'Two toy text windows', 24, '#202238', 700);
-          for (const [center, words, fill, ink] of [[166, ['solid', 'ice', 'cold'], '#dceaff', '#285db5'], [474, ['hot', 'steam', 'gas'], '#ffe1bd', '#c34e0e']]) {
-            svg += rect(center - 139, 45, 278, 47, fill, 12);
-            for (let i = 0; i < 3; i++) svg += i === 1 ? tag(center, 69, words[i], ink, '#fff', 106, 37, 23) : text(center + (i - 1) * 94, 77, words[i], 22, ink);
-          }
-          svg += text(81, 145, 'Target', 22, '#686982') + text(179, 145, 'solid', 22) + text(294, 145, 'cold', 22) + text(409, 145, 'hot', 22) + text(524, 145, 'gas', 22);
-          svg += line(31, 157, 609, 157, '#d3d0e0', 2);
-          for (const [y, name, hits, fill, ink] of [[188, 'ice', [1, 1, 0, 0], '#dceaff', '#285db5'], [243, 'steam', [0, 0, 1, 1], '#ffe1bd', '#c34e0e']]) {
-            svg += text(81, y + 8, name, 23, ink);
-            for (let i = 0; i < hits.length; i++) svg += tag(179 + 115 * i, y, String(hits[i]), hits[i] ? fill : '#f0f0f4', hits[i] ? ink : '#686982', 85, 43, 24);
-          }
-          return svg;
+          const {text, line, tag,flow} = g, add=[0,0.5,1][v];
+          let svg=text(320,29,'Update the cell and its row total',24,'#202238',700);
+          svg+=tag(448,72,'ice','#285db5','#fff',112,40,23);
+          if(v){const x=v===1?162:301;svg+=tag(x,72,'solid','#e6ddff','#6746ce',111,40,23)+flow(x,96,239,131);}
+          else svg+=text(209,80,'Original tally',23,'#61667a');
+          for(const [x,s] of [[74,'Target'],[238,'solid'],[396,'Other'],[544,'Row total']])svg+=text(x,151,s,22,'#61667a');
+          svg+=line(30,164,604,164,'#d3d0e0',2);
+          for(const [y,word,values] of [[195,'ice',[4+add,4,8+add]],[252,'steam',[1,7,8]]]){
+            svg+=text(74,y+8,word,23,word==='ice'?'#285db5':'#c34e0e');
+            for(const [i,n] of values.entries()){
+              const changed=word==='ice'&&v>0&&i!==1;
+              svg+=tag([238,396,544][i],y,String(n),changed?'#e6ddff':'#f0edf7',changed?'#6746ce':'#61667a',104,41,24);
+            }
+          } return svg;
         }
       }
     },
@@ -57,16 +59,16 @@ export default {
       heading: 'Fit small vectors to a big table',
       text: 'GloVe trains two vectors, or lists of adjustable numbers, for each word. One describes “ice” as a target. The other describes “solid” as a neighbor. Multiply matching entries and add the products, then add two learned offsets that can account for overall word frequency.\nThe result should predict the **log count**. A logarithm squeezes the range of values. Counts 1, 4, and 100 become approximately 0, 1.39, and 4.61. Suppose the ice target vector is [1, 0.5], the solid neighbor vector is [0.5, 1], and both offsets are zero. Their prediction is 1, short of the desired 1.39 by about 0.39.',
       figure: {
-        alt: 'Four observations give a target log count of 1.39. A dot product from two toy vectors predicts 1.00, leaving an error of 0.39.',
-        h: 243,
-        note: 'Toy arithmetic for one cell. GloVe learns both vectors and their offsets across all observed pairs.',
+        alt: 'Change one vector coordinate so its dot-product prediction moves toward or away from the observed log count.',
+        label:'Second coordinate of “ice” in tenths',min:0,max:15,step:1,value:5,h:247,
+        note: 'Toy arithmetic for one cell with observed count 4. The other three vector entries and both offsets stay fixed.',
+        readout:v=>`Predicted ${(0.5+v/10).toFixed(2)} · target ln(4) ≈ 1.39 · squared miss ${((0.5+v/10-Math.log(4))**2).toFixed(3)}`,
         draw: (v, g) => {
-          const {text, tag, line, arrow} = g;
-          let svg = tag(320, 32, 'ice × solid   ·   4 observations', '#e6ddff', '#6746ce', 420, 48, 24);
-          svg += arrow(290, 61, 158, 94, '#285db5') + arrow(350, 61, 482, 94, '#00796e');
-          svg += text(157, 123, 'Count target', 26, '#285db5') + text(478, 123, 'Vector score', 26, '#00796e');
-          svg += text(157, 165, 'ln(4) ≈ 1.39', 27, '#285db5') + text(478, 165, '1 × 0.5 + 0.5 × 1 = 1.00', 23, '#00796e');
-          return svg + line(87, 184, 553, 184, '#d3d0e0', 2) + text(320, 222, 'Prediction is about 0.39 too low', 25, '#6746ce');
+          const {text, tag, line, circle} = g, pred=0.5+v/10, x=n=>71+242*n, target=Math.log(4);
+          let svg=tag(320,36,`[1, ${(v/10).toFixed(1)}] · [0.5, 1] = ${pred.toFixed(2)}`,'#e6ddff','#6746ce',375,48,24);
+          svg+=line(70,137,558,137,'#ded9e8',4)+line(x(pred),137,x(target),137,'#b52e62',5);
+          svg+=line(x(target),101,x(target),180,'#00796e',2.5)+circle(x(target),137,9,'#00796e')+circle(x(pred),137,9,'#fff','#6746ce',3.5);
+          return svg+text(x(target),93,'Target 1.39',22,'#00796e')+text(x(pred),175,pred.toFixed(2),22,'#6746ce')+text(320,225,'Pink segment measures the miss',23,'#b52e62');
         }
       },
     },
@@ -103,17 +105,19 @@ export default {
       text: 'After training, the authors add each word’s two vectors to get one final vector for lookup. If the two lists for “ice” were [1, 0.5] and [0.2, 0.4], their sum would be [1.2, 0.9]. The count table helped train those numbers. To use the vector later, simply look it up.\nThe authors tested whether a move from one word to another carries across pairs. Take the vector difference from “Italy” to “Rome,” then add that change to “France.” If a search near the new point returns “Paris,” the analogy scores a point.',
       after: 'In Table 2, with 300 entries per vector and training collections of six billion tokens, GloVe answered 71.7% of the analogy questions and the authors’ skip-gram answered 69.1%. The benchmark measures selected relationships with one-word answers. Each new occurrence of “ice” still gets the same vector even when it means adding frosting.',
       figure: {
-        alt: 'GloVe scored 71.7 percent, skip-gram scored 69.1 percent, and CBOW scored 65.7 percent on the analogy task in Table 2.',
-        h: 212,
+        alt: 'Compare accuracy on semantic and syntactic analogies, or view the combined accuracy, for three embedding methods.',
+        label:'Analogy question type',min:1,max:3,step:1,value:1,h:245,
+        readout:v=>['Combined · GloVe leads at 71.7%.','Meaning and facts · GloVe leads at 77.4%.','Grammar · CBOW leads narrowly at 67.4%, with GloVe at 67.0%.'][v-1],
         note: 'Three reported results from Table 2 with the same corpus size and vector length. Bar lengths share a 0–100% scale.',
         draw: (v, g) => {
           const {text, rect} = g;
-          let svg = text(22, 28, 'Analogy accuracy', 25, '#202238', 700, 'start');
-          for (const [i, [label, score, ink]] of [['GloVe', 71.7, '#6746ce'], ['Skip-gram', 69.1, '#00796e'], ['CBOW', 65.7, '#285db5']].entries()) {
+          let svg = text(22, 28, ['All analogies','Meaning and facts','Grammar'][v-1], 25, '#202238', 700, 'start');
+          for (const [i, [label, values, ink]] of [['GloVe', [71.7,77.4,67.0], '#6746ce'], ['Skip-gram', [69.1,73.0,66.0], '#00796e'], ['CBOW', [65.7,63.6,67.4], '#285db5']].entries()) {
+            const score=values[v-1];
             const y = 52 + i * 54;
-            svg += text(22, y + 23, label, 22, ink, 650, 'start') + rect(156, y, 382, 28, '#f0eef6', 7) + rect(156, y, score * 3.82, 28, ink, 7) + text(588, y + 23, `${score}%`, 22, ink);
+            svg += text(22, y + 23, label, 22, ink, 650, 'start') + rect(156, y, 382, 28, '#f0eef6', 7) + rect(156, y, score * 3.82, 28, ink, 7) + text(588, y + 23, `${score.toFixed(1)}%`, 22, ink);
           }
-          return svg;
+          return svg+text(320,228,'6 billion tokens · 300 entries per vector',22);
         }
       }
     }

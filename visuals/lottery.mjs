@@ -119,5 +119,21 @@ export default [
     return rect(33,y,574,39,on?'#e6ddff':'#f2f0f7',6)+text(51,y+26,['Found mask · Original starts','Found mask · Fresh starts','Random mask · Fresh starts'][i],22,on?'#6746ce':'#555571',650,'start')
    }).join('')+text(320,222,'The sparsity budget stays fixed',22)},
   readout(v){return ['The discovered ticket spends the search budget to choose both wiring and starting values.','Resetting randomly spends the same mask-search budget but discards the saved starting numbers.','The random sparse baseline avoids mask discovery. Figure 14 compares accuracy at the last prescribed training iteration.'][v-1]},
-  note:'Schematic definition of the three measured conditions in Figure 14. The chart does not encode measured accuracy.'}
+  note:'Schematic definition of the three measured conditions in Figure 14. The chart does not encode measured accuracy.'},
+  {section:2,refs:[],label:'Training checkpoints revealed',min:1,max:5,step:1,value:3,h:235,
+   alt:'The validation-loss points appear by training time. A ring shifts to the lowest revealed loss and marks the corresponding stopping checkpoint.',
+   note:'Illustrative losses for one candidate, measured on a validation set. The paper uses the iteration of minimum validation loss as a stopping proxy. Test accuracy is a separate measurement.',
+   readout:v=>`Lowest revealed validation loss ${[.80,.56,.44,.44,.42][v-1].toFixed(2)} at checkpoint ${[1,2,3,3,5][v-1]}.`,
+   draw:(v,g)=>{
+     const {text,circle,line,path}=g
+     const losses=[.80,.56,.44,.47,.42], best=[0,1,2,2,4][v-1]
+     const coords=losses.map((n,i)=>[88+111*i,153-(n-.4)*252])
+     const [bx,by]=coords[best]
+     const joined=coords.slice(0,v).map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')
+     return text(95,26,'Validation loss',21,'#6746ce')+line(63,161,577,161,'#dceaff',2)
+       +line(63,39,63,161,'#dceaff',2)+path(joined,'#6746ce',4)
+       +coords.map(([x,y],i)=>text(x,187,String(i+1),18)+(i<v?circle(x,y,6,'#6746ce'):'')).join('')
+       +circle(bx,by,12,'none','#00796e',3)
+       +text(320,218,`Best so far: checkpoint ${best+1} · loss ${losses[best].toFixed(2)}`,22,'#00796e')
+   }},
 ]

@@ -6,16 +6,16 @@ export default {
  sections:[
   {heading:'Give the image a route to a prediction',
    text:'Start with a color photograph of a leopard. A camera gives the model rows of colored pixels. The network turns the pixels into small maps of local clues, combines those clues across successive layers, then assigns a score to each of 1,000 labels. The training label tells the network which score should rise. The model is often called AlexNet.',
-   figure:{h:206,alt:'A spotted drawing becomes maps of local clues, then a ranked prediction.',
-    draw(_,g){
+   figure:{h:206,alt:'A spotted drawing becomes maps of local clues, then a ranked prediction.',label:'Stage of the image prediction',min:1,max:3,step:1,value:1,
+    draw(v,g){
      const {text,rect,circle,flow,path}=g
      return rect(43,46,149,117,'#ffe1bd',8)+path('M66 128Q71 78 123 86H152L169 105L145 124H107L91 143Z','#c34e0e',3,'#ffc891')
       +[[89,107],[108,98],[110,115],[130,106],[149,101]].map(([x,y])=>circle(x,y,4,'#202238')).join('')
-      +flow(200,101,245,101)+[0,1,2].map(i=>rect(254+18*i,49+18*i,90,76,['#dceaff','#e6ddff','#c8f2e6'][i],6,'#6746ce',2)).join('')
-      +path('M302 93l20 18 25-12M302 122l22-11 26 19','#00796e',3)+flow(394,102,455,102)
-      +[0,1,2].map(i=>rect(468,56+32*i,116-i*23,22,i===0?'#00796e':'#e6ddff',4)).join('')
+      +(v>=2?flow(200,101,245,101):'')+[0,1,2].map(i=>rect(254+18*i,49+18*i,90,76,v>=2?['#dceaff','#e6ddff','#c8f2e6'][i]:'#f2f0f7',6,'#6746ce',2)).join('')
+      +(v>=2?path('M302 93l20 18 25-12M302 122l22-11 26 19','#00796e',3):'')+(v===3?flow(394,102,455,102):'')
+      +[0,1,2].map(i=>rect(468,56+32*i,v===3?116-i*23:35,22,v===3&&i===0?'#00796e':'#e6ddff',4)).join('')
       +text(117,192,'Pixels',23)+text(318,192,'Clue maps',23)+text(528,192,'Label scores',23)
-    },note:'Invented leopard drawing and score bars. The original model was trained with ImageNet labels.'}},
+    },readout:v=>['The camera records the leopard as rows of colored pixels.','Local filters turn pixel patches into maps of clues.','Later layers combine clues and produce a score for each label.'][v-1],note:'Invented leopard drawing and score bars. The original model was trained with ImageNet labels.'}},
   {heading:'Slide the same question across the photograph',
    text:'A filter is a small grid of weights. We can build one that gives a large score when a dark spot lies to the left of a bright patch. Place it over one patch, multiply weights by the corresponding pixel values and add. Now slide those same weights to another patch. One filter makes one **feature map**, a grid showing where that clue appeared. AlexNet’s first layer learned 96 filters, each looking at 11 by 11 pixels in three color channels.',
    figure:{h:230,alt:'A sliding two-cell filter scores three selected pixel pairs and fills the corresponding place on a feature map.',label:'Filter location',min:1,max:3,step:1,value:2,
@@ -56,13 +56,17 @@ export default {
     note:'Invented ranking. The same image can count differently under the two error definitions.'}},
   {heading:'Check the claim on held-out images',
    text:'On the ILSVRC-2010 test set, the reported CNN had 17.0% top-5 error. The comparison using SIFT descriptors and Fisher vectors had 25.7%. On the separate 2012 test set, the seven-network entry reached 15.3%, while the next-best competition entry reached 26.2%. The 2012 entry combined models, including two pretrained on a larger release of ImageNet. Its score is evidence about the complete system.',
-   figure:{h:218,alt:'Two bars compare 2010 test-set top-five error for the CNN and the SIFT plus Fisher vectors comparison.',draw(_,g){
-    const {text,rect,line}=g
-    return [['SIFT + FVs',25.7],['CNN',17]].map(([name,n],i)=>{
-     const y=42+i*65
-     return text(26,y+26,name,23,'#202238',650,'start')+rect(213,y,n*12.4,37,i?'#00796e':'#dceaff',4)+text(227+n*12.4,y+26,n.toFixed(1)+'%',22,i?'#00796e':'#285db5',650,'start')
-    }).join('')+line(212,33,212,147)+text(320,188,'ILSVRC-2010 test · top-5 error',23)
-   },note:'Table 1, zero-based bars. Lower is better. The 17.0% CNN result averages predictions over ten crops per test image.'}}
+   figure:{h:218,alt:'Bars compare the reported 2010 top-five error of SIFT plus Fisher vectors and the CNN. Selecting whether to average crops changes the CNN bar.',
+    label:'Use ten-crop prediction averaging',min:0,max:1,step:1,value:1,
+    draw(v,g){
+     const {text,rect,line}=g
+     return [['SIFT + FVs',25.7],['CNN',v?17:18.3]].map(([name,n],i)=>{
+       const y=42+i*65
+       return text(26,y+26,name,23,'#202238',650,'start')+rect(213,y,n*12.4,37,i?'#00796e':'#dceaff',4)+text(227+n*12.4,y+26,n.toFixed(1)+'%',22,i?'#00796e':'#285db5',650,'start')
+     }).join('')+line(212,33,212,147)+text(320,188,'ILSVRC-2010 test · top-5 error',23)
+    },
+    readout:v=>v?'With ten-crop averaging the CNN has 17.0% top-five test error.':'With no crop averaging the CNN has 18.3% top-five test error.',
+    note:'Reported ILSVRC-2010 results from Table 1 and footnote 5. Averaging combines predictions from several views of the same test image.'}}
  ],
  takeaway:'AlexNet reused local filters, combined their clues through depth, and learned the entire classifier from labeled images.',
  check:{question:'If the strongest spot moves one cell but remains in the same pooling window, what changes in the map and in the pooled result?',answer:'The filter’s strongest response moves to a new map cell. If that response remains the maximum inside the same window, its pooled value stays the same.'}

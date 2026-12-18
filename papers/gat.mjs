@@ -11,6 +11,7 @@ export default {
       text:'Central has no reported delay yet. The stations directly connected to it, North and West, report eight and two minutes. East’s trains run on a separate branch. A graph attention network (GAT) builds Central a new set of clues using what Central, North and West report. Including Central’s own report keeps its local information in the update.\n\nThis list of allowed senders is the **mask**. East contributes nothing to Central in this layer. Among the allowed senders, the model can give one connection more influence than another.',
       figure:{
         alt:'Central receives delay information from two nearby stations and itself. East has no direct link to Central.',
+        label:'Candidate message',min:1,max:4,step:1,value:2,
         h:255,
         draw:(v,g)=>{
           const {text,circle,line,path,flow}=g;
@@ -23,9 +24,12 @@ export default {
           svg+=text(117,130,'West',23,'#285db5',700)+text(117,204,'2 min',23,'#285db5');
           svg+=text(269,46,'North',23,'#00796e',700,'end')+text(365,46,'8 min',23,'#00796e',600,'start');
           svg+=text(320,218,'Central · 0 min',24,'#4935a0',700)+text(548,80,'East',23,'#686982',700);
+          const focus=[[117,161],[320,67],[320,161],[545,116]][v-1];
+          svg+=circle(focus[0],focus[1],v===3?31:24,'none',v===4?'#ba3863':'#6141c8',3);
           return svg+text(548,199,'No direct link',22,'#686982');
         },
-        note:'Toy rail graph. Central can weigh its own information even though trains do not travel along the loop.'
+        note:'Toy rail graph. Central can weigh its own information even though trains do not travel along the loop.',
+        readout:v=>['West is adjacent and can send its current features.','North is adjacent and can send its current features.','The self-loop preserves Central’s own features.','East has no direct link to Central, so it is excluded from the mask.'][v-1]
       }
     },
     {
@@ -33,19 +37,21 @@ export default {
       text:'At each station, the same learned transformation turns measurements, called **features**, into a list of useful numbers. For this toy calculation, follow two transformed features, delay in minutes and a disruption clue based on a local signal. The attention rule looks at both the receiving and sending stations’ lists to produce one raw score for the message.\n\nSuppose the learned rule in this example uses only the sender’s disruption clue. North has clue 2, so its score is 2. West and Central have clue 1, so their scores are 1. The delay stays available as a separate feature to pass along.',
       figure:{
         alt:'North, West and Central each have a delay feature and a disruption clue. The toy scoring rule copies the disruption clue into the raw score.',
+        label:'North delay in the message (minutes)',min:8,max:12,step:1,value:8,
         h:222,
         draw:(v,g)=>{
           const {text,rect,flow}=g;
           let svg=text(241,28,'Delay',23,'#285db5',700)+text(369,28,'Disruption',23,'#00796e',700)+text(549,28,'Raw score',23,'#4935a0',700);
-          for(const [i,[name,delay,clue]] of [['North',8,2],['West',2,1],['Central',0,1]].entries()){
+          for(const [i,[name,delay,clue]] of [['North',v,2],['West',2,1],['Central',0,1]].entries()){
             const y=52+i*51;
-            svg+=text(153,y+26,name,23,'#202238',700,'end')+rect(188,y,106,38,'#dceaff',7)+text(241,y+27,delay+' min',22,'#285db5',650);
+            svg+=text(153,y+26,name,23,'#202238',700,'end')+rect(188,y,106,38,'#dceaff',7,i===0&&v>8?'#6141c8':'none',3)+text(241,y+27,delay+' min',22,'#285db5',650)+(i===0?rect(190,y+33,102*delay/12,4,'#285db5',2):'');
             svg+=rect(316,y,106,38,'#c8f2e6',7)+text(369,y+27,clue,23,'#00796e',700)+flow(437,y+19,481,y+19,'#6746ce',2.5);
             svg+=rect(495,y,108,38,'#e6ddff',7)+text(549,y+27,clue,23,'#4935a0',700);
           }
           return svg;
         },
-        note:'Toy pair-scoring rule. The paper combines both feature lists, then scales down negative scores with a rule called LeakyReLU.'
+        note:'Toy pair-scoring rule. The paper combines both feature lists, then scales down negative scores with a rule called LeakyReLU.',
+        readout:v=>'North’s message carries '+v+' minutes of delay. Its disruption clue stays 2, so the attention rule still outputs a score of 2.'
       }
     },
     {
@@ -82,24 +88,27 @@ export default {
       text:'Follow just the delay feature inside each message. At North’s original score of 2, multiply its 8-minute report by its 0.576 share. West contributes its 2-minute report times 0.212. Central contributes its 0-minute report times 0.212. The weighted sum is about 5.03 minutes. Treat that number as a clue inside the new feature list. A later prediction can also use the other features.',
       figure:{
         alt:'North contributes 4.61 minutes, West contributes 0.42 minutes and Central contributes zero, totaling a weighted clue of 5.03 minutes.',
+        label:'North delay while weights stay fixed',min:0,max:12,step:1,value:8,
         h:229,
         draw:(v,g)=>{
           const {text,rect,line}=g;
+          const p=Math.E/(Math.E+2),q=1/(Math.E+2);
           let svg=text(373,25,'Delay × share',23,'#202238',700)+text(552,25,'Contribution',23,'#202238',700);
           for(const [i,[name,math,contribution,color,fill]] of [
-            ['North','8 × 0.576','4.61','#00796e','#c8f2e6'],
+            ['North',v+' × 0.576',(v*p).toFixed(2),'#00796e','#c8f2e6'],
             ['West','2 × 0.212','0.42','#285db5','#dceaff'],
             ['Central','0 × 0.212','0.00','#4935a0','#e6ddff']
           ].entries()){
             const y=45+i*42;
             svg+=text(120,y+24,name,23,color,700,'end')+rect(137,y+9,145,13,'#f2eff8',5);
-            if(Number(contribution))svg+=rect(137,y+9,29*Number(contribution),13,color,5);
+            if(Number(contribution))svg+=rect(137,y+9,145*Number(contribution)/7,13,color,5);
             svg+=text(373,y+25,math,23,color,650)+rect(492,y,120,33,fill,6)+text(552,y+24,contribution,23,color,700);
           }
           svg+=line(492,173,612,173,'#686982',2);
-          return svg+text(475,209,'Sum',23,'#202238',700,'end')+text(552,210,'5.03 min',26,'#202238',700);
+          return svg+text(475,209,'Sum',23,'#202238',700,'end')+text(552,210,(v*p+2*q).toFixed(2)+' min',26,'#202238',700);
         },
-        note:'Toy weighted sum for one feature, with rounded values. The paper’s layer also applies an activation function.'
+        note:'Toy weighted sum for one feature, with rounded values. The paper’s layer also applies an activation function.',
+        readout:v=>{const p=Math.E/(Math.E+2),q=1/(Math.E+2);return 'North contributes '+(v*p).toFixed(2)+' minutes. West contributes '+(2*q).toFixed(2)+' minutes. Sum: '+(v*p+2*q).toFixed(2)+' minutes.';}
       },
       after:'With three equal shares, the same reports give (8 + 2 + 0) / 3, about 3.33 minutes. The messages themselves stayed fixed. Paying more attention to North shifts the mixture toward its larger delay.'
     },
@@ -137,18 +146,21 @@ export default {
       after:'GAT scored 0.973 micro-F1 against 0.934 with equal shares. Micro-F1 pools decisions across labels, rewarding both a high share of predicted labels being right and a high share of correct labels being found. The gain depends on the task.\nIn Table 2 the earlier GCN scored 81.5% accuracy on Cora versus 83.0% for GAT, and both scored 79.0% on Pubmed. The shares show how this layer mixed its inputs. They alone do not identify what caused a real delay or a biological outcome.',
       figure:{
         alt:'Protein interaction benchmarks from Table 3 compare GraphSAGE variant, constant-attention GAT and learned-attention GAT.',
+        label:'Highlight the controlled comparison',min:1,max:2,step:1,value:2,
         h:214,
         draw:(v,g)=>{
           const {text,rect,line}=g;
           let svg=text(620,27,'Protein graphs · micro-F1',23,'#202238',700,'end');
           for(const [i,[name,score,color]] of [['GraphSAGE*',.768,'#285db5'],['Equal shares',.934,'#00796e'],['Learned shares',.973,'#6746ce']].entries()){
             const y=48+i*45;
+            if((v===1&&i===0)||(v===2&&i>0))svg+=rect(7,y-4,624,38,'#f6f2ff',6,'#6141c8',1.5);
             svg+=text(184,y+24,name,22,'#202238',650,'end')+rect(201,y,343,30,'#f4f1fb',5)+rect(201,y,score*343,30,color,5);
             svg+=text(624,y+24,score.toFixed(3),22,color,700,'end');
           }
           return svg+line(201,44,201,177,'#686982',1.5)+text(201,202,'0',21,'#686982')+text(544,202,'1',21,'#686982');
         },
-        note:'Published Table 3 on held-out graphs. GraphSAGE* was the authors’ adjusted comparison model.'
+        note:'Published Table 3 on held-out graphs. GraphSAGE* was the authors’ adjusted comparison model.',
+        readout:v=>v===1?'GraphSAGE* is an adjusted comparison architecture. It differs in more than how it weighs messages.':'Compare the two GAT rows with the same architecture. Their difference in micro-F1 is 0.039.'
       }
     }
   ],

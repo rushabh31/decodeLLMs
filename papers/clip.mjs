@@ -25,10 +25,23 @@ export default {
  },readout:v=>v===45?'The two captions are tied.':v<45?'The image is closer to “boat.”':'The image is closer to “kite.”',note:'Two dimensions for clarity. We rotate a hypothetical image vector while the two descriptions stay put.'},
  aside:{title:'Why use the angle?',formula:'similarity = (image · text) / (‖image‖ ‖text‖)',ref:'Figure 3',body:'The dot product adds corresponding products. Dividing by both lengths makes this cosine similarity. Doubling the length of one arrow without turning it leaves the score unchanged. CLIP learns a common scale for the scores before comparing them.'}},
  {heading:'Where do the numbers come from?',text:'Take a simpler pair of directions. Suppose the boat caption points right, along (1, 0). The photo points along (0.8, 0.6). Each arrow is one unit long. How much of the photo arrow points along the caption?',
- figure:{h:234,alt:'The image vector goes right by 0.8 and up by 0.6. Its projection onto the horizontal caption arrow is 0.8.',
- draw:(v,g)=>g.arrow(54,161,294,161,'#00796e',4)+g.arrow(54,161,246,17,'#6141c8',5)+g.line(246,24,246,161,'#ba3863',2)+g.text(158,209,'0.8 along caption',21,'#00796e')+g.text(298,93,'0.6',22,'#ba3863')+g.text(474,61,'Image · caption',23,'#6141c8')+g.text(474,117,'0.8 × 1 + 0.6 × 0',23)+g.text(474,173,'= 0.8',29,'#00796e'),
- note:'A two-number example. The green arrow is a caption direction. The purple arrow is a photo direction.'},
- after:'Multiply matching coordinates, then add. We get 0.8 × 1 + 0.6 × 0 = **0.8**. This operation is a **dot product**. CLIP rescales each arrow to length one first. That makes the dot product the cosine score.'},
+ figure:{h:288,label:'Illustrated training checkpoint',min:1,max:5,step:1,value:3,
+ alt:'A normalized image arrow rotates toward the matching boat caption, changing its cosine scores with two fixed captions.',
+ note:'Toy checkpoints, not recorded training. Both caption vectors stay fixed. This isolates one image-to-text comparison. Real training also updates the text encoder and uses the reverse comparison.',
+ draw(v,g){
+  const {text,line,circle,arrow}=g,d=[64,50,37,22,8][v-1],a=d*Math.PI/180,l=128,x=91,y=211;
+  const n=Math.cos(a),m=Math.sin(a),q=1/(1+Math.exp(4*(m-n)));
+  let out=text(148,29,'One normalized image',23)+line(x,y,x+159,y,'#d7cee8',2)+line(x,y,x,y-159,'#d7cee8',2);
+  out+=arrow(x,y,x+145,y,'#00796e',3)+arrow(x,y,x,y-145,'#235cb4',3)+arrow(x,y,x+l*n,y-l*m,'#6141c8',4);
+  out+=circle(x,y,5,'#202238')+text(265,218,'Boat',21,'#00796e')+text(87,54,'Kite',21,'#235cb4')+text(167,262,'Image angle '+d+'°',21,'#6141c8');
+  [[75,'Boat',n,'#00796e'],[136,'Kite',m,'#235cb4']].forEach(([ty,t,k,c])=>{
+   out+=text(349,ty+22,t,22,c)+g.rect(397,ty,142*k,26,c,5)+text(609,ty+23,k.toFixed(2),22,c,700,'end');
+  });
+  return out+text(475,240,'Boat share '+Math.round(100*q)+'%',23,'#6141c8');
+ },
+ readout(v){const a=[64,50,37,22,8][v-1]*Math.PI/180,n=Math.cos(a),m=Math.sin(a);return 'Boat score '+n.toFixed(2)+', kite score '+m.toFixed(2)+'. With score multiplier 4, the boat receives '+Math.round(100/(1+Math.exp(4*(m-n))))+'% of this toy row.';}
+},
+ after:'Multiply matching coordinates, then add. At the middle checkpoint the rounded coordinates are [0.8, 0.6], so the boat score is 0.8 × 1 + 0.6 × 0 = **0.8**. Move toward a later checkpoint and check where the matching arrow gains its share. This operation is a **dot product**. CLIP rescales each arrow to length one first. That makes the dot product the cosine score.'},
  {heading:'Check the match in both directions',text:'With three matching pairs, we can compare each picture to all three captions. Read across the first row. We want the boat image to score highest with the boat caption. Now look down the first column. The boat caption should also pick out the boat image.',
  figure:{h:306,label:'Separation',min:0,max:10,step:1,value:6,alt:'Three by three image and caption similarity table. The diagonal stands out as matching pairs pull ahead.',
  draw:(v,g)=>{
@@ -56,8 +69,21 @@ export default {
  after:'At 4, the boat gets about 79% of the row. A larger share for the true pair means a smaller cost. Now take the first column. The values happen to be identical, so the caption also gives the correct image about 79%. Real rows and columns can differ.\nAverage the costs in both directions. Small adjustments to both encoders reduce that cost over many batches. This is **contrastive learning**. It can mislead the model when two different photos both show a boat, yet only one is paired with the caption.',
  aside:{title:'Check the arithmetic',ref:'Figure 3',formula:'boat share = exp(2.72) / (exp(2.72) + 2 × exp(0.68))',body:'The numerator is about 15.18. Each competing caption adds about 1.97 to the denominator. The correct share is about 0.794. Taking its negative natural logarithm gives a cost of about 0.23. If all three captions tied, the share would be one third and the cost about 1.10.'}},
  {heading:'Change the question with words',text:'Return to the sailboat. Keep both encoders fixed and encode “a photo of a boat” and “a photo of a kite.” Compare each with the new photo. If the two scores are 0.8 and 0.3, we choose boat. We could add a third choice tomorrow simply by encoding another phrase. This is **zero-shot classification**. We did not fit a new classifier using labeled examples from this task. CLIP may still have seen many boats during training.\nHow well did this work with a thousand possible labels? On ImageNet, a large collection of labeled pictures, the authors counted how often the top choice was correct.',
- figure:{h:194,alt:'Two horizontal bars compare top-1 zero-shot accuracy of Visual N-Grams and CLIP on ImageNet.',
- draw:(v,g)=>[[11.5,'Visual N-Grams','#afa0dd'],[76.2,'CLIP','#00796e']].map(([n,l,c],i)=>g.text(14,42+i*85,l,23,'#202238',600,'start')+g.rect(219,16+85*i,326,36,'#eeedf6')+g.rect(219,16+85*i,3.26*n,36,c)+g.text(628,43+85*i,n+'%',24,'#202238',600,'end')).join('')+g.text(320,189,'ImageNet · correct first choices',21),note:'Table 1. Both methods chose among ImageNet labels without fitting a classifier on its training examples.'},
+ figure:{h:230,label:'ImageNet result to highlight',min:1,max:2,step:1,value:2,
+ alt:'Select the Visual N-Grams or CLIP result and see its first-choice accuracy highlighted on a shared percentage scale.',
+ note:'Table 1. Both methods choose among ImageNet labels without fitting a classifier on ImageNet training examples. They differ in architecture, data and scale.',
+ draw(v,g){
+  const {text,rect}=g;
+  let out=text(320,33,'ImageNet · correct first choices',25);
+  [[11.5,'Visual N-Grams','#8b6cb9'],[76.2,'CLIP','#00796e']].forEach(([n,t,c],i)=>{
+   const y=65+72*i;
+   out+=text(189,y+25,t,22,c,650,'end')+rect(207,y,345,30,'#f0ebf6',6)+rect(207,y,3.45*n,30,i===v-1?c:'#c2b6d5',6)+text(628,y+25,n+'%',22,c,750,'end');
+   if(i===v-1)out+=rect(201,y-5,357,40,'none',7,c,2);
+  });
+  return out+text(320,208,'Share of correct top choices',21);
+ },
+ readout(v){return v===1?'Visual N-Grams gets 11.5% of top choices correct.':'CLIP gets 76.2% of top choices correct. The gap does not isolate a single cause.';}
+},
  after:'For ImageNet, the authors combined 80 prompt templates per class. In Table 1, the best CLIP model got 76.2% of ImageNet images right on its first choice, compared with 11.5% for an earlier method. The systems differed in data, scale and architecture. The gap cannot tell us how much each change helped. Prompt wording and the list of possible answers also matter.'}
  ],check:{question:'What if the picture shows a sailboat, but the only options are “kite” and “sun”?',answer:'A forced choice still returns a winner. The higher score only means the image is closer to that description among the options offered. It does not establish that the word is correct.'}
 }

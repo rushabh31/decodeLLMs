@@ -52,10 +52,10 @@ export default {
             + circle(60, 100, 39, '#dceaff')
             + text(60, 110, '1', 27, '#285db5')
             + flow(103, 100, 186, 100)
-            + circle(235, 100, 43, '#e6ddff')
+            + circle(235, 100, 33+h*10, '#e6ddff')
             + text(235, 110, h.toFixed(2), 25, '#6746ce')
             + flow(281, 100, 362, 100)
-            + circle(410, 100, 43, '#c8f2e6')
+            + circle(410, 100, 33+y*10, '#c8f2e6')
             + text(410, 110, y.toFixed(2), 25, '#00796e')
             + flow(457, 100, 507, 100, '#b52e62')
             + rect(512, 67, 105, 66, '#ffdeeb', 9)
@@ -76,29 +76,25 @@ export default {
       heading: 'Trace the loss back to a weight',
       text: 'Should the hidden weight go up or down? **Backpropagation** starts at the loss and computes a gradient, a number that says how a tiny change to the weight would change the loss. The chain rule multiplies the effects along the path. Here a larger weight raises the hidden activation and the guess, which lowers the loss.\nAt weight 0, the loss slope at the guess is −0.5. The guess changes at 0.25 per unit of its input, its incoming weight is 2, and the hidden unit also has local slope 0.25. Multiply them to get −0.0625. The negative sign means a small increase in this weight should help.',
       figure: {
-        alt: 'The loss sensitivity travels backward through the output, the hidden unit and the adjustable weight.',
-        h: 220,
-        draw: (v, g) => {
-          const { text, line, path, flow } = g
-          return text(89, 34, 'Weight', 23) + text(242, 34, 'Hidden', 23)
-            + text(395, 34, 'Guess', 23) + text(548, 34, 'Loss', 23)
-            + [89, 242, 395, 548].map((x, i) =>
-              line(x - 47, 111, x + 47, 111, '#dceaff', 2)
-              + line(x, 75, x, 139, '#dceaff', 2)
-              + path([
-                'M42 130L136 89',
-                'M195 132Q220 131 242 108T289 83',
-                'M348 132Q373 131 395 108T442 83',
-                'M501 81Q540 133 595 133'
-              ][i], i === 3 ? '#b52e62' : '#6746ce', 4)
-            ).join('')
-            + flow(514, 159, 426, 159, '#b52e62')
-            + flow(361, 159, 273, 159, '#b52e62')
-            + flow(208, 159, 120, 159, '#b52e62')
-            + text(320, 202, 'Multiply the local slopes on the way back', 23, '#b52e62')
+          h:251,label:'Number of chain-rule multipliers applied',min:0,max:4,step:1,value:4,
+          alt:'Starting at the loss, four local multipliers successively change the sensitivity passed back to the adjustable weight.',
+          draw(v,g){
+            const {text,rect,circle,flow}=g
+            const terms=['Loss slope','Guess slope','Connection','Hidden slope','Lit input'],m=['−0.5','× 0.25','× 2','× 0.25','× 1'],nums=['−0.5','−0.125','−0.25','−0.0625','−0.0625']
+            return terms.map((name,i)=>{
+              const x=65+i*127,on=i<=v,ink=on?'#6746ce':'#777389'
+              return text(x,44,name,20,ink)+rect(x-54,63,108,49,on?'#e6ddff':'#f2f0f7',8)
+                +text(x,95,m[i],23,ink)
+                +((i>0&&i<=v)?flow(x-70,137,x-14,137,'#6746ce',2):'')
+                +circle(x,137,i===v?9:6,on?'#6746ce':'#e1dbea')
+                +text(x,178,on?nums[i]:'·',21,ink)
+            }).join('')+text(320,232,'Sensitivity carried back so far',23,'#6746ce')
+          },
+          readout(v){
+            return ['At the guess, the loss slope is −0.5.','Multiply by the guess slope of 0.25 to get −0.125.','The connection to the guess has weight 2. The gradient becomes −0.25.','The hidden sigmoid slope is 0.25, so the gradient is −0.0625.','The lit input contributes the final factor 1. The weight derivative is −0.0625.'][v]
+          },
+          note:'The opening toy calculation at weight zero. In a branching network the path contributions are added, as in Equations 7–9.'
         },
-        note: 'Conceptual sketches of local relationships. Along this single path only the last slope is negative.'
-      },
       aside: {
         title: 'What gradient reaches the start?',
         formula: '∂E/∂w = (y − 1) y(1 − y) · 2 · h(1 − h) · 1',
@@ -156,11 +152,11 @@ export default {
       after: 'Their hidden layer had found a compact rule for testing three matches. They had supplied the final labels, and the gradients gave the hidden units a way to discover a useful representation. The mirror experiment measures behavior on the examples used for training. In a separate family-tree task, Figure 4 describes correct answers for four withheld relationships.',
       figure: {
         alt: 'An original schematic shows matching lights canceling under opposite signed weights in two learned hidden units.',
-        h: 256,
+        h: 256,label:'Rightmost light',min:0,max:1,step:1,value:1,
         draw: (v, g) => {
           const { text, rect, circle, line } = g
           const positions = [115, 181, 247, 393, 459, 525]
-          const lights = [1, 0, 1, 1, 0, 1]
+          const lights = [1, 0, 1, 1, 0, v]
           return line(320, 21, 320, 185, '#dceaff', 2)
             + lights.map((b, i) => circle(positions[i], 36, 19, b ? '#e6ddff' : '#fff', '#6746ce', 2)
               + text(positions[i], 44, b, 21, '#6746ce')).join('')
@@ -169,15 +165,16 @@ export default {
                 const x = positions[i]
                 const y = 96 + j * 75
                 const positive = weight > 0
-                const fill = positive ? '#c8f2e6' : '#ffdeeb'
+                const fill = lights[i]===0 ? '#f2f0f7' : positive ? '#c8f2e6' : '#ffdeeb'
                 const ink = positive ? '#00796e' : '#b52e62'
                 return rect(x - 25, y - 23, 50, 42, fill, 8)
                   + text(x, y + 6, (positive ? '+' : '−') + Math.abs(weight), 24, ink)
               }).join('')
-              + text(570, 102 + j * 75, '= 0', 24, '#202238', 700, 'start')
+              + text(570, 102 + j * 75, v?'= 0':j?'= −4':'= +4', 24, '#202238', 700, 'start')
             ).join('')
-            + text(320, 229, 'The weighted inputs cancel in both units', 23)
+            + text(320, 229, v?'The weighted inputs cancel in both units':'The two units see opposite imbalances', 23)
         },
+        readout:v=>v?'Both weighted sums before adding bias are zero.':'The weighted sums before bias are plus four and minus four.',
         note: 'Simplified weight ratios from Figure 1. The hidden units’ negative biases keep them off when these sums are zero.'
       }
     }

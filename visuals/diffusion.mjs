@@ -87,5 +87,63 @@ export default [
  alt:'A face and landscape change order as color similarity gives way to a feature comparison that favors similar shapes.',
  draw(v,g){return g.text(98,35,'Query',21)+g.text(382,35,'Nearest → farther',21)+g.scene('face',37,60,135,0)+g.line(202,38,202,196)+[0,1,2].map(i=>g.scene((v===1?['hill','face','face']:['face','face','hill'])[i],236+i*132,68,114,(v===1?[0,1,2]:[1,2,0])[i])).join('')},
  readout:v=>v===1?'A pixel-distance search is sensitive to position and color. In this imagined ordering the blue background dominates.':'A feature search can favor similar shapes despite a different background. Neither measure is a test for exact memorization.',
- note:'Hypothetical rankings for the pixel and feature searches in Figures 12 and 15. No distance was computed from these drawings.'}
+ note:'Hypothetical rankings for the pixel and feature searches in Figures 12 and 15. No distance was computed from these drawings.'},
+{section:1,refs:[],h:284,label:'Forward steps',min:1,max:4,value:2,
+ alt:'Each additional step replaces one fifth of the remaining signal variance with noise. The shortcut ends on the same distribution.',
+ draw(v,g){
+  const signal='#00796e',noise='#ba3863'
+  let s=g.text(44,31,'Keep 80% each time',22,signal,650,'start')+g.text(592,31,'New noise',21,noise,650,'end')
+  for(let i=0;i<=4;i++){
+   const x=60+i*130,k=.8**i
+   if(i>0)s+=g.arrow(x-86,96,x-45,96,i<=v?'#6141c8':'#cac6da',3)
+   s+=g.rect(x-36,54,72,84,'#eceaf6',5)
+   if(i<=v)s+=g.rect(x-36,54,72,84*(1-k),noise,2)+g.rect(x-36,138-84*k,72,84*k,signal,2)
+   s+=g.text(x,169,i?'Step '+i:'Clean',19)
+  }
+  const w=544*.8**v
+  return s+g.text(45,214,'One jump',20,'#6141c8',650,'start')+g.text(593,214,(100*.8**v).toFixed(2)+'% signal variance',19,signal,600,'end')+
+   g.rect(48,231,w,26,signal,3)+g.rect(48+w,231,544-w,26,noise,3)
+ },
+ readout:v=>'After '+v+(v===1?' step':' steps')+', the clean coefficient is √'+(.8**v).toFixed(4)+' ≈ '+Math.sqrt(.8**v).toFixed(3)+'. The coefficient of one fresh standard normal draw is '+Math.sqrt(1-.8**v).toFixed(3)+'.',
+ note:'Equation 4 with a teaching schedule of β = 0.2. Green and pink show squared coefficients. The two routes have the same distribution given the starting image. Independent draws need not match pixel for pixel.'},
+{section:2,refs:[],h:240,label:'Predicted center',min:-2,max:2,step:.5,value:1.5,
+ alt:'Two Gaussian density curves have the same width. The distance between their centers controls the cost of this reverse step.',
+ draw(v,g){
+  let s=g.text(159,32,'Training target',22,'#00796e')+g.text(474,32,'Learned step',22,'#6141c8')+g.line(40,194,600,194)
+  for(const [m,c] of [[0,'#00796e'],[v,'#6141c8']]){
+   s+=g.path(Array.from({length:201},(_,i)=>(i?'L':'M')+(40+2.8*i)+' '+(194-118*Math.exp(-.5*((i-100)/20-m)**2))).join(' '),c,m?4:3)
+   s+=g.line(320+56*m,75,320+56*m,194,c,2)
+  }
+  if(v)s+=g.arrow(320,57,320+56*v,57,'#ba3863',3)
+  return s+[-4,-2,0,2,4].map(i=>g.text(320+56*i,222,i,18)).join('')
+ },
+ readout:v=>'KL cost = ('+v+' − 0)² ÷ 2 = '+(v*v/2).toFixed(3)+' nats. '+(v?'Try moving the same distance to the other side.':'The curves coincide. This step adds zero mismatch.'),
+ note:'One middle term of Equation 5. Both Gaussians have variance one in this example. In general a model can also pay for getting the width wrong.'},
+{section:5,refs:[],h:246,label:'Generated spread',min:0,max:3,step:.5,value:1.5,
+ alt:'Four generated feature values move symmetrically about the same mean. Two real values lie on each side of the mean.',
+ draw(v,g){
+  let s=g.text(320,29,'One measured feature',22)+g.line(380,44,380,192,'#c8c2db',2)
+  for(const [k,d,c] of [[0,1,'#00796e'],[1,v,'#6141c8']]){
+   const y=79+78*k
+   s+=g.text(18,y+6,k?'Generated':'Reference',19,c,600,'start')+g.line(153,y,607,y,'#ded9ec')
+   for(let i=0;i<4;i++)s+=g.circle(380+(i<2?-1:1)*70*d,y+[-23,-8,8,23][i],7,c)
+  }
+  return s+[-3,-2,-1,0,1,2,3].map(i=>g.text(380+70*i,224,i,18)).join('')
+ },
+ readout:v=>'Both means stay at zero. The standard deviations are 1 and '+v+'. The squared distance in this one-feature example is (1 − '+v+')² = '+(1-v)**2+'.',
+ note:'A miniature version of FID with population moments. Height separates overlapping dots. Real FID compares many features together. Matching their means and covariances cannot certify every image.'},
+{section:6,refs:[],h:244,label:'Noise step',min:0,max:1000,step:25,value:350,
+ alt:'A fast hand and a slow hand rotate at different rates, encoding the same time as two pairs of coordinates.',
+ draw(v,g){
+  let s=''
+  for(const [x,d] of [[161,100],[475,1000]]){
+   const a=v/d,c='#6141c8',b='#00796e',u=x+69*Math.cos(a),y=111-69*Math.sin(a)
+   s+=g.circle(x,111,69,'#f3efff','#d1c5fa')+g.line(x-83,111,x+83,111,'#bab4d2')+g.line(x,28,x,194,'#bab4d2')+
+    g.line(x,111,u,111,c,5)+g.line(u,111,u,y,b,5)+g.arrow(x,111,u,y,'#242544',3)+g.circle(u,y,6,'#ba3863')+
+    g.text(x,222,'Angle = t ÷ '+d,20)
+  }
+  return s
+ },
+ readout:v=>'At t = '+v+' the fast pair is ('+Math.cos(v/100).toFixed(2)+', '+Math.sin(v/100).toFixed(2)+') and the slow pair is ('+Math.cos(v/1000).toFixed(2)+', '+Math.sin(v/1000).toFixed(2)+').',
+ note:'Two illustrative frequencies in radians, including a clean reference at zero. Purple gives the cosine coordinate and green the sine. The network receives many such coordinates alongside the image.'}
 ]

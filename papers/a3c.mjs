@@ -32,20 +32,31 @@ export default {
       heading:'Ask the actor to choose and the critic to predict',
       text:'At one fork, the **actor** gives a chance of taking each possible turn. The robot samples from those chances. The **critic** estimates how much reward it can still earn from that view. The actor can sample the upper route even if it gives that route a smaller chance. The critic’s estimate supplies a point of comparison once the robot sees how the choice turns out.',
       figure:{
-        h:198,alt:'At an example fork the actor assigns 40 percent to the upper turn and the critic estimates 2 points in remaining reward.',
-        draw(v,g){
-          return g.path('M35 108H188L235 65M188 108L235 143','#285db5',7)+g.circle(146,108,11,'#235cb4')
-            +g.tag(345,65,'Upper 40%','#e6ddff','#4935a0',170)+g.tag(345,137,'Lower 60%','#e6ddff','#4935a0',170)
-            +g.rect(469,54,149,94,'#c8f2e6',11)+g.text(543,86,'Critic',23,'#00796e')+g.text(543,123,'2.0 points',24,'#00796e');
+        label: 'Draw from 1 to 100', min: 1, max: 100, step: 1, value: 28, h: 278,
+        alt: 'A random draw picks the upper route for the first 40 of 100 equally likely outcomes, or otherwise the lower route. The critic estimate stays at 2.',
+        draw: (v,g) => {
+          const {text,rect,circle,path,arrow}=g;
+          const upper=v<=40,violet='#6141c8',blue='#235cb4',green='#00796e';
+          return text(320,31,'Actor: sample an action',24)
+            +rect(55,53,212,40,'#e6ddff',8)+rect(267,53,318,40,'#dceaff',8)
+            +text(161,81,'Upper 40%',23,violet)+text(426,81,'Lower 60%',23,blue)
+            +circle(55+((v-.5)/100)*530,108,8,upper?violet:blue,'white',2)
+            +path('M74 176H174Q218 176 291 144H355',upper?violet:'#c6c3d0',upper?6:2.5)
+            +path('M174 176Q218 176 291 209H355',upper?'#c6c3d0':blue,upper?2.5:6)
+            +circle(74,176,11,violet)+arrow(104,176,155,176,violet)
+            +circle(355,upper?144:209,10,upper?violet:blue,'white',2)
+            +rect(397,147,191,58,'#c8f2e6',9)+text(492,183,'Critic predicts 2',23,green)
+            +text(320,263,'Both predictions start from the same view.',22);
         },
-        note:'Toy action chances and value estimate. In A3C one visual network can share its features between the actor and critic.'
+        readout: v => 'Draw '+v+' selects the '+(v<=40?'upper':'lower')+' turn. The estimated return from this view stays at 2.',
+        note: 'Toy sampling with two legal actions. A draw near 40 can switch the move without changing either probability or the critic’s estimate.'
       }
     },
     {
       heading:'Compare an actual trip with the prediction',
       text:'The robot takes the upper turn for zero reward, then drops off a parcel for one point while the trip continues. The critic expects two more points from the view after the drop-off. With a discount of 0.9 per move, work back from that view. The second move has target 1 + 0.9 × 2 = 2.8. The turn has target 0 + 0.9 × 2.8 = 2.52. The turn beat the original prediction of 2 by 0.52. That difference is an estimate of its **advantage**.',
       figure:{
-        label:'Critic estimate after drop-off',min:0,max:4,step:.5,value:2,h:219,
+        label:'Critic estimate after drop-off',min:0,max:4,step:.5,value:2,h:253,
         alt:'A two-move warehouse return is worked out backward from the later critic forecast.',
         draw(v,g){
           const n=1+.9*v, first=.9*n;
@@ -53,7 +64,10 @@ export default {
             +g.tag(320,91,'Drop-off · 1','#dceaff','#285db5',174)+g.tag(533,91,'Critic · '+v.toFixed(1),'#c8f2e6','#00796e',170)
             +g.flow(438,90,415,90,'#00796e')+g.flow(224,90,200,90,'#00796e')
             +g.text(106,161,first.toFixed(2),25,'#6746ce')+g.text(320,161,n.toFixed(2),25,'#6746ce')
-            +g.text(320,204,'Add each reward and 0.9 × the number after it',23);
+            +g.rect(57,175,98,24,'#e6ddff',6)+g.rect(57,175,first*21,24,'#6141c8',6)
+            +g.rect(271,175,98,24,'#e6ddff',6)+g.rect(271,175,n*21,24,'#6141c8',6)
+            +g.rect(484,175,98,24,'#c8f2e6',6)+g.rect(484,175,v*21,24,'#00796e',6)
+            +g.text(320,236,'Add each reward and 0.9 × the number after it',23);
         },
         readout(v){const a=.9*(1+.9*v)-2;return 'Estimated advantage for the turn: '+a.toFixed(2)+'.'},
         note:'Toy rewards at discount 0.9. If the trip ends at the drop-off, start the backward calculation from zero instead of a forecast.'

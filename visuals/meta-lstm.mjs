@@ -86,5 +86,23 @@ export default [
     },
     readout(v){return v%2?'Retention traces can look similar across settings.':'The strength of the gradient update can vary with the task history.';},
     note:'Original schematic of all four Figure 3 panel types. Heights and traces are invented to illustrate the authors’ qualitative interpretation.'
+  },
+  {
+    section:4,refs:[],label:'Mean used to normalize the query',min:1,max:2,step:1,value:2,h:272,
+    alt:'The same query feature is farther above the old episode’s mean than above the current support mean, so its normalized value changes.',
+    note:'Toy feature activation 0.9 and standard deviation 0.2, ignoring the small denominator constant and the affine scale and bias. During meta-testing the paper builds held-out statistics from current support images.',
+    draw:(v,g)=>{
+      const {text,line,circle,arrow,rect}=g;
+      const mean=v===1?.1:.7,x=n=>79+482*n,ink=v===1?'#ba3863':'#00796e',dist=(.9-mean)/.2;
+      let svg=text(320,31,'Same query activation: 0.9',24)
+        +line(x(0),114,x(1),114,'#a09aaf',2)
+        +circle(x(mean),114,13,ink,'white',3)+circle(x(.9),114,13,'#235cb4','white',3)
+        +arrow(x(mean),82,x(.9),82,ink,4)+text(x(mean),155,mean.toFixed(1),22,ink)
+        +text(x(.9),155,'0.9',22,'#235cb4')
+        +rect(131,182,376,44,'#f6f5fb',7)+rect(131,182,94*dist,44,v===1?'#ffdeeb':'#c8f2e6',7)
+        +text(320,255,'Normalized query: +'+dist.toFixed(1),23,ink);
+      return svg;
+    },
+    readout:v=>v===1?'Old mean 0.1: (0.9 − 0.1) ÷ 0.2 = +4. This leaks the old episode into a new prediction.':'Current mean 0.7: (0.9 − 0.7) ÷ 0.2 = +1. The current support set supplies the mean.'
   }
 ];

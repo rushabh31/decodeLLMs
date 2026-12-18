@@ -21,12 +21,13 @@ export default [
           const y=50+i*56;
           svg+=rect(46,y,280,44,fill,8)+text(64,y+29,label,23,ink,600,'start')
             +text(308,y+29,p+'%',22,ink,650,'end')+arrow(343,y+22,411,y+22,ink,3)
-            +text(490,y+30,target,24,ink);
+            +text(490,y+30,target,24,ink)
+            +rect(46,y+43,2.8*p,6,ink,3)+rect(531,y+19,80*(p/100)*Number(target)/7.2,9,ink,3);
         });
         return svg+text(320,198,'Expected target '+(1.8+.054*v).toFixed(2),25);
       },
-      note: 'Toy outcomes with a discount of 0.90. Each sampled trip supplies one of the two targets.',
-      readout: v => 'Weighted target ' + (1.8+.054*v).toFixed(2)
+      note: 'Toy outcomes with a discount of 0.90. A line below each road shows its probability. A bar beside its target shows probability times target. Each sampled trip supplies just one target.',
+      readout: v => 'Expected target = '+(v/100).toFixed(2)+' × 7.2 + '+(1-v/100).toFixed(2)+' × 1.8 = '+(1.8+.054*v).toFixed(2)
     },
     after: 'Replay does not know these probabilities. Over many trips, the recorded transitions supply evidence about the average. At a terminal state, the target is just the observed reward.\nThe network learns by reducing the squared gap between its prediction and the target. It holds the target constant for that gradient step, then recalculates targets as learning proceeds. The target therefore partly comes from the model itself, a technique called **bootstrapping**. This is the 2013 paper. The periodically copied target network appeared in the later Nature version.'
   },

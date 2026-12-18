@@ -115,5 +115,23 @@ export default [
       return svg;
     },
     readout:v=>'Final episode-average rewards for '+["Alien","Amidar","Assault","Asterix","Asteroids","Atlantis","BankHeist","BattleZone","BeamRider","Bowling","Boxing","Breakout","Centipede","ChopperCommand","CrazyClimber","DemonAttack","DoubleDunk","Enduro","FishingDerby","Freeway","Frostbite","Gopher","Gravitar","IceHockey","Jamesbond","Kangaroo","Krull","KungFuMaster","MontezumaRevenge","MsPacman","NameThisGame","Pitfall","Pong","PrivateEye","Qbert","Riverraid","RoadRunner","Robotank","Seaquest","SpaceInvaders","StarGunner","Tennis","TimePilot","Tutankham","UpNDown","Venture","VideoPinball","WizardOfWor","Zaxxon"][v-1]+'.'
+  },
+  {
+    section:2,refs:[],label:'How the segment ends',min:1,max:2,step:1,value:1,h:279,
+    alt:'With a forecast at the segment boundary the first advantage is positive. At a true episode end there is no future value and the first advantage becomes slightly negative.',
+    note:'Toy segment from the text above. The two rewards remain 0 and 3. Discount 0.9 times λ of 0.8 gives a weight of 0.72 on the second error.',
+    draw:(v,g)=>{
+      const {text,rect,line,circle,arrow}=g;
+      const terminal=v===2,next=terminal?0:2,δ=terminal?-1:.8,a=.6+.72*δ,x=n=>326+160*n,ink=a<0?'#ba3863':'#00796e';
+      return text(320,32,'Does any predicted reward remain?',24)
+        +rect(43,57,149,47,'#dceaff',8)+text(118,88,'Value 3',22,'#235cb4')+arrow(197,81,232,81,'#235cb4')
+        +rect(239,57,149,47,'#dceaff',8)+text(314,88,'Value 4',22,'#235cb4')+arrow(394,81,429,81,'#235cb4')
+        +rect(437,57,160,47,terminal?'#ffdeeb':'#c8f2e6',8)+text(517,88,'Boundary '+next,23,terminal?'#ba3863':'#00796e')
+        +text(320,143,'0.60 + 0.72 × ('+δ.toFixed(2)+')',25)
+        +line(87,192,553,192,'#a09aaf',2)+line(x(0),170,x(0),211,'#61667a',2)
+        +rect(Math.min(x(0),x(a)),176,Math.abs(x(a)-x(0)),32,ink,5)
+        +text(x(0),238,'0',21)+text(320,271,'First advantage: '+a.toFixed(3),24,ink);
+    },
+    readout:v=>v===1?'Cutoff in an ongoing episode: keep the predicted boundary value of 2. The advantage is +1.176.':'Episode truly ends: future value is 0. The last error changes to −1 and the first advantage becomes −0.120.'
   }
 ];

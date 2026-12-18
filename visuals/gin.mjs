@@ -183,5 +183,34 @@ export default [
 9
 ]
 ]
+},
+{
+  label: "Copies of the whole node-feature bag",
+  min: 1,
+  max: 3,
+  step: 1,
+  value: 2,
+  h: 245,
+  alt: "Repeat a graph-level bag with two A features and one B and compare the information preserved by mean and sum readouts.",
+  note: "Fictional one-hot features. The same local node labels reach readout in every copy. Mean erases multiplicity in this exercise, which is why an injective readout is a separate condition.",
+  draw: (v,g)=>{
+
+  const {text,rect,circle}=g;
+  let art=text(320,30,'Whole-graph readout',25,'#202238',700);
+  for(let i=0;i<v;i++){
+    const x=39+197*i;
+    art+=rect(x,49,172,63,'#f4eefb',8);
+    for(let j=0;j<3;j++)art+=circle(x+40+j*46,80,15,j===2?'#6141c8':'#235cb4');
+  }
+  return art+text(176,161,'Mean',22,'#202238',700)+text(478,161,'Sum',22,'#202238',700)
+    +rect(61,176,231,46,'#e6ddff',8)+text(176,207,'[⅔, ⅓]',26,'#6141c8',700)
+    +rect(362,176,231,46,'#dceaff',8)+text(478,207,'['+2*v+', '+v+']',26,'#235cb4',700);
+
+},
+  readout: v=>"Repeating the bag "+v+" time"+(v===1?"":"s")+" leaves the mean [⅔, ⅓] unchanged. The sum counts "+2*v+" A features and "+v+" B features.",
+  section: 2,
+  refs: [
+
+]
 }
 ];

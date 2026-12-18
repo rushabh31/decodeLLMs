@@ -67,22 +67,26 @@ export default {
       heading: 'Let a few points cross the margin',
       text: 'Now add a damaged grain that looks a lot like healthy ones. Forcing the boundary to classify every sample perfectly can produce a tiny margin or no straight-line solution. The paper’s **soft margin** gives each point a penalty for going inside the gap or crossing to the wrong side.\nA damaged grain near the boundary can be classified correctly and still be inside the band. That earns a small penalty. The damaged grain on the healthy side in the diagram falls even farther short. A tuning number C sets how expensive it is to accept such violations. A higher C leans toward fitting the training points.',
       figure: {
-        alt: 'A damaged grain on the healthy side is marked as crossing a soft margin while the other samples remain separated.',
-        h: 216,
-        draw: (v, g) => {
-          const { text, rect, circle, line, arrow } = g
-          return rect(244, 22, 152, 156, '#e6ddff', 3)
-            + line(244, 22, 244, 178, '#6746ce', 2)
-            + line(396, 22, 396, 178, '#6746ce', 2)
-            + line(320, 22, 320, 178, '#6746ce', 4)
-            + [[92, 65], [127, 140], [191, 147], [244, 102]].map(([x, y]) => circle(x, y, 9, '#00796e')).join('')
-            + [[202, 70], [396, 145], [457, 118], [495, 69], [554, 147]].map(([x, y]) => rect(x - 9, y - 9, 18, 18, '#b52e62', 3)).join('')
-            + circle(202, 70, 16, 'none', '#b52e62', 2.5)
-            + arrow(221, 70, 391, 70, '#b52e62', 3)
-            + text(300, 104, 'Violation', 21, '#b52e62')
-            + text(320, 205, 'One exception can leave a wide margin', 23)
+        alt: 'Moving one damaged grain changes where it sits relative to the boundary and its required margin edge. An arrow spans the shortfall.',
+        h: 226,
+        label:'Damaged grain score (tenths)',min:-15,max:15,step:1,value:-10,
+        draw(v,g){
+          const {text,rect,circle,line,arrow}=g
+          const score=v/10, x=320+76*score, slack=Math.max(0,1-score)
+          return rect(244,22,152,146,'#e6ddff',3)
+            + [244,320,396].map(at=>line(at,22,at,168,'#6746ce',at===320?4:2)).join('')
+            + [[92,65],[127,140],[191,147],[244,102]].map(([cx,y])=>circle(cx,y,9,'#00796e')).join('')
+            + [[396,145],[457,118],[495,69],[554,147]].map(([cx,y])=>rect(cx-9,y-9,18,18,'#b52e62',3)).join('')
+            + rect(x-8,49,16,16,'#b52e62',3)+circle(x,57,15,'none','#b52e62',2.5)
+            + (x<396?arrow(x,83,396,83,'#b52e62',2.5):'')
+            + text(320,205,`Score ${score.toFixed(1)} · slack ${slack.toFixed(1)}`,23,'#b52e62')
         },
-        note: 'Illustrative soft margin. The arrow reaches the margin edge assigned to damaged grains.'
+        readout(v){
+          const score=v/10, slack=Math.max(0,1-score)
+          const state=v<0?'On the healthy side':v===0?'On the decision boundary':v<10?'On the damaged side inside the margin':'At or beyond the damaged margin'
+          return `${state}. The required slack is ${slack.toFixed(1)}.`
+        },
+        note:'Toy scores with the boundary at 0 and the damaged margin edge at +1. The horizontal arrow measures the shortfall from +1.'
       },
       aside: {
         title: 'How does the model balance the two goals?',
@@ -132,19 +136,20 @@ export default {
       text: 'The authors trained ten classifiers, one per digit, and chose the digit with the largest output. On 2,000 US Postal Service test images, Table 2 reports 12.0% error with a linear boundary and 4.7% with a second-degree polynomial kernel. The inputs were 16-by-16 digit images preprocessed by centering, de-slanting and smoothing.\nWith the second-degree kernel, about 94 of the 2,000 images were wrong, compared with about 240 for the linear case. Degree six reached 4.2%, a much smaller gain over degree two. The change in boundary family mattered in this test, and increasing the degree had diminishing returns.',
       figure: {
         alt: 'US Postal Service test error is 12 percent at polynomial degree one, 4.7 at degree two and 4.2 at degree six.',
-        h: 231,
+        h: 231,label:'Show test errors as counts',min:0,max:1,step:1,value:0,
         draw: (v, g) => {
           const { text, rect, line } = g
           const rows = [[1, 12.0, '#dceaff', '#285db5'], [2, 4.7, '#e6ddff', '#6746ce'], [6, 4.2, '#c8f2e6', '#00796e']]
           return [0, 4, 8, 12].map(n => line(177 + n * 31, 25, 177 + n * 31, 165, '#e6ddff', 2)
-            + text(177 + n * 31, 195, n + '%', 21)).join('')
+            + text(177+n*31,195,v?String(n*20):n+'%',21)).join('')
             + rows.map(([degree, error, fill, ink], i) => {
-              const y = 48 + 47 * i
+              const y = 48 + 47 * i, shown=v?Math.round(error*20):error
               return text(25, y + 8, 'Degree ' + degree, 23, '#202238', 600, 'start')
-                + rect(177, y - 13, error * 31, 26, fill, 4)
-                + text(188 + error * 31, y + 8, error.toFixed(1) + '%', 22, ink, 700, 'start')
+                + rect(177,y-(v?8:13),error*31,v?16:26,fill,4)
+                + text(188 + error * 31, y + 8, v?'≈'+shown:shown.toFixed(1)+'%',22, ink, 700, 'start')
             }).join('')
         },
+        readout:v=>v?'Among 2,000 test images, degree one gave about 240 errors, degree two about 94, and degree six about 84.':'Test errors at degrees one, two and six: 12.0%, 4.7% and 4.2%.',
         note: 'Selected raw test errors from Table 2. The paper also reports degrees three, four, five and seven.'
       }
     }

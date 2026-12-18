@@ -202,5 +202,32 @@ export default [
   refs: [
 
 ]
+},
+{
+  label: "When staff review an appeal",
+  min: 1,
+  max: 3,
+  step: 1,
+  value: 2,
+  h: 238,
+  alt: "A review arrives before or after a booked slot. Only an on-time correction can restore access to that event.",
+  note: "Fictional library procedure. Both cases use the same initial allocation rule and denial count. Contestability depends on process and timing as well as on a readable reason.",
+  draw: (v,g)=>{
+
+  const {text,line,circle,rect}=g;
+  const x=[170,325,550][v-1], before=v<3;
+  let art=text(320,27,'One booking denial under review',24,'#202238',700)+line(57,105,599,105,'#d3c5f0',5)
+    +line(440,75,440,158,'#235cb4',2.5)+text(440,66,'Reserved time',22,'#235cb4',700);
+  art+=line(57,105,x,105,before?'#00796e':'#ba3863',6)
+    +circle(57,105,12,'#6141c8')+circle(x,105,15,before?'#00796e':'#ba3863');
+  return art+text(57,147,'Denied',21,'#6141c8',700)+text(x,183,'Review',21,before?'#00796e':'#ba3863',700)
+    +text(320,218,before?'An on-time correction can reopen the slot':'A later review comes after the slot',21,'#202238',700);
+
+},
+  readout: v=>v<3?"The process still gives staff time to reconsider the denial before the room is needed.":"Resolving the dispute later cannot restore access to the original time slot.",
+  section: 3,
+  refs: [
+
+]
 }
 ];

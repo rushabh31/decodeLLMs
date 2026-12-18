@@ -170,5 +170,27 @@ export default [
       return svg+text(320,202,'Repeat '+repeat+' → '+8/repeat+' decisions',24,'#6746ce');
     },
     readout:v=>{const repeat=[1,2,4][v-1];return 'Each decision is held for '+repeat+(repeat===1?' simulator step.':' simulator steps.');}
+  },
+  {
+    section:3,refs:[],label:'Actor mean for the push',min:-2,max:2,step:0.1,value:0.5,h:271,
+    alt:'For a fixed noise sample, a changed actor mean moves the unsquashed action and the final bounded push.',
+    note:'Toy continuous actor with spread 0.4 and a fixed standard-normal noise draw of 0.5. The bounded push is tanh(mean + 0.4 × 0.5). Dreamer differentiates through sampled actions using this form.',
+    draw:(v,g)=>{
+      const {text,line,rect,circle,arrow}=g;
+      const a=Math.tanh(v+.2), fx=n=>115+(n+2.2)*92,ax=n=>115+(n+1)*202.4;
+      return text(320,29,'Hold the random draw fixed',25)
+        +text(320,65,'Before bounding: mean + 0.20',22,'#235cb4')
+        +line(115,101,520,101,'#a09aaf',2)+line(fx(0),88,fx(0),114,'#a09aaf',2)
+        +circle(fx(v),101,8,'#235cb4','white',2)+arrow(fx(v),87,fx(v+.2),87,'#6141c8',3)
+        +circle(fx(v+.2),101,10,'#6141c8','white',2)
+        +text(320,152,'After tanh: bounded push',22,'#00796e')
+        +rect(115,173,405,34,'#c8f2e6',8)+line(ax(0),173,ax(0),207,'#00796e',2)
+        +circle(ax(a),190,12,'#00796e','white',3)
+        +text(115,239,'−1',22)+text(317,239,'0',22)+text(520,239,'+1',22);
+    },
+    readout:v=>{
+      const u=v+.2,a=Math.tanh(u);
+      return 'Mean '+v.toFixed(1)+' gives '+u.toFixed(2)+' before tanh and a push of '+a.toFixed(3)+' after tanh. Small mean changes matter less near either limit.';
+    }
   }
 ];

@@ -11,6 +11,7 @@ export default {
       text:'A post titled “Hills after rain” could belong in trail running or gardening. The forum can read the title and see that some commenters also replied to older threads. Draw a point for each post and connect two posts when they share a commenter. Now the new post has two running neighbors and one gardening neighbor.\n\nThe phrase “Hills after rain” arrived after training. GraphSAGE learns a shared procedure that can build a feature list for a new post from its text and connections. That feature list can then help predict the community.',
       figure:{
         alt:'A new forum post links to three older posts through shared commenters.',
+        label:'Neighbor to inspect',min:1,max:3,step:1,value:1,
         h:235,
         draw:(v,g)=>{
           const {text,rect,path,line,flow,circle}=g;
@@ -24,9 +25,11 @@ export default {
           svg+=bubble(426,22,194,'Hill repeats','#c8f2e6','#00796e');
           svg+=circle(139,78,5,'#00796e')+circle(320,78,5,'#c34e0e')+circle(512,78,5,'#00796e');
           svg+=flow(320,86,320,123,'#6746ce',3)+bubble(209,129,222,'Hills after rain','#e6ddff','#4935a0');
-          return svg+text(320,224,'New post',24,'#4935a0',700);
+          const x=[20,237,426][v-1],w=[194,165,194][v-1];
+          return svg+rect(x-5,16,w+10,75,'none',8,'#6141c8',3)+text(320,224,'New post',24,'#4935a0',700);
         },
-        note:'Fictional forum graph. Green posts mention running. All three older posts share a commenter with the new one.'
+        note:'Fictional forum graph. Green posts mention running. All three older posts share a commenter with the new one.',
+        readout:v=>['Trail shoes offers a running clue.','Wet roots is related by a shared commenter but its text does not supply a running clue.','Hill repeats offers another running clue.'][v-1]
       }
     },
     {
@@ -90,21 +93,24 @@ export default {
       heading:'Keep the post’s own clue beside the average',
       text:'Suppose the new post has a “hills” feature of 1 from its title. Put that feature beside the sampled running average of 0.50 to make [1, 0.50]. This placement is called **concatenation**. It leaves the new post’s own clue available for the learned transformation to use separately from its neighbors’ clues.',
       figure:{
-        alt:'A local word feature of one and a neighbor average of one half combine into a two-number input, then learned weights turn that input into a running clue of 0.70.',
+        alt:'The local word feature stays one while the neighbor mean varies, changing the first transformed running clue.',
+        label:'Average from sampled neighbors (%)',min:0,max:100,step:10,value:50,
         h:232,
         draw:(v,g)=>{
           const {rect,text,flow,line}=g;
+          const mean=(v/100).toFixed(2),out=(.4+.006*v).toFixed(2);
           let svg=text(119,34,'Own clue',23,'#4935a0',700)+text(324,34,'Neighbor mean',23,'#00796e',700)+text(531,34,'Combined',23,'#202238',700);
           svg+=rect(40,53,158,45,'#e6ddff',6)+text(119,83,'1.00',25,'#4935a0',700);
-          svg+=rect(245,53,158,45,'#c8f2e6',6)+text(324,83,'0.50',25,'#00796e',700);
+          svg+=rect(245,53,158,45,'#c8f2e6',6)+text(324,83,mean,25,'#00796e',700);
           svg+=g.path('M198 73 H208 Q215 73 215 62 V53 Q215 45 223 45 H460 Q467 45 467 53','#6746ce',2.5);
-          svg+=flow(408,75,444,75,'#00796e',2.5)+rect(451,53,160,45,'#edeafa',6)+text(531,83,'[1.00, 0.50]',23,'#202238',700);
+          svg+=flow(408,75,444,75,'#00796e',2.5)+rect(451,53,160,45,'#edeafa',6)+text(531,83,'[1.00, '+mean+']',23,'#202238',700);
           svg+=line(119,99,119,124,'#6746ce',2)+line(324,99,324,124,'#00796e',2);
-          svg+=text(119,150,'0.4 × 1.00',23,'#4935a0',700)+text(324,150,'0.6 × 0.50',23,'#00796e',700)+text(222,150,'+',24,'#202238',700);
-          svg+=text(428,150,'=',24,'#202238',700)+rect(451,122,160,43,'#ffe1bd',7)+text(531,151,'0.70',27,'#c34e0e',700);
+          svg+=text(119,150,'0.4 × 1.00',23,'#4935a0',700)+text(324,150,'0.6 × '+mean,23,'#00796e',700)+text(222,150,'+',24,'#202238',700);
+          svg+=text(428,150,'=',24,'#202238',700)+rect(451,122,160,43,'#ffe1bd',7)+text(531,151,out,27,'#c34e0e',700)+rect(454,160,151*Number(out),5,'#c34e0e',2);
           return svg+text(320,211,'One component of the new representation',23,'#202238',700);
         },
-        note:'Toy transformation. The real model learns weights for all the components, applies a nonlinearity and rescales the result to length one.'
+        note:'Toy transformation. The real model learns weights for all the components, applies a nonlinearity and rescales the result to length one.',
+        readout:v=>'With the post clue fixed at 1, the transform gives 0.4 × 1 + 0.6 × '+(v/100).toFixed(2)+' = '+(.4+.006*v).toFixed(2)+'.'
       },
       after:'The example weights 0.4 and 0.6 turn those two inputs into a 0.70 feature. If the only sampled thread were Wet roots, its running cue of 0 would reduce that feature to 0.40. A downstream classifier uses all the new features together. Changing the sample can change the prediction even though the title stayed the same.'
     },
@@ -114,18 +120,21 @@ export default {
       after:'Table 1 reports a micro-F1 of 0.950 for GraphSAGE-mean trained with labels, compared with 0.585 using the post features alone. Micro-F1 pools decisions across the communities before combining precision, the share of predictions that were right, and recall, the share of actual labels found.\nFigure 2B shows how larger samples improved results in the citation experiment while adding computation. A newly posted message may still have no comments or useful links. In that situation the method cannot bring in the same neighboring clues that were available in this evaluation.',
       figure:{
         alt:'Reddit results from Table 1 show 0.585 micro-F1 using raw features and 0.950 using supervised GraphSAGE-mean.',
+        label:'Use neighbor features?',min:1,max:2,step:1,value:2,
         h:205,
         draw:(v,g)=>{
           const {text,rect,line}=g;
           let svg=text(20,30,'Later Reddit posts',24,'#202238',700,'start')+text(618,30,'Micro-F1',22,'#686982',600,'end');
           for(const [i,[label,score]] of [['Raw features',.585],['GraphSAGE-mean',.950]].entries()){
             const y=55+63*i,color=i===0?'#285db5':'#6746ce';
+            if(i===v-1)svg+=rect(12,y-4,616,42,'#f6f2ff',6,'#6141c8',2);
             svg+=text(221,y+27,label,22,'#202238',650,'end')+rect(234,y,315,34,'#f4f1fb',6)+rect(234,y,315*score,34,color,6);
             svg+=text(624,y+27,score.toFixed(3),23,color,700,'end');
           }
           return svg+line(234,47,234,165,'#686982',1.5)+text(234,190,'0',22,'#686982')+text(550,190,'1',22,'#686982');
         },
-        note:'Published supervised results from Table 1, with bars on the full zero-to-one scale.'
+        note:'Published supervised results from Table 1, with bars on the full zero-to-one scale.',
+        readout:v=>v===1?'The raw post features score 0.585 micro-F1 on later Reddit posts.':'GraphSAGE-mean scores 0.950 supervised micro-F1, 0.365 above the raw-feature baseline in this experiment.'
       }
     }
   ],

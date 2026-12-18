@@ -1,5 +1,5 @@
 {
-  "version": "6c8515d718a1",
+  "version": "271e922db23d",
   "articles": [
     {
       "id": "attention",
@@ -10,6 +10,13 @@
       "title": "Attention Is All You Need",
       "authors": "Ashish Vaswani et al.",
       "source": "https://arxiv.org/abs/1706.03762v5",
+      "reading": {
+        "title": "Harvard NLP · The Annotated Transformer",
+        "url": "https://nlp.seas.harvard.edu/annotated-transformer/#attention",
+        "lesson": "Follow the two matrix products in the scaled attention diagram. Our “make” example works through the first product one coordinate at a time and keeps the value aside until the shares are known.",
+        "label": "Step in one match calculation",
+        "anchor": "worked-example"
+      },
       "tables": 9,
       "topics": [
         {
@@ -73,6 +80,12 @@
                   "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-3",
+              "label": "Projection and output entry",
+              "alt": "One input row is multiplied by three small matrices. Highlighting a column identifies the two products that fill one output entry.",
+              "refs": []
             }
           ],
           "ref": "§§3.1–3.2.3 · Figures 1–2",
@@ -141,7 +154,7 @@
             {
               "anchor": "paper-8",
               "label": "Chance of “Wahl” after “die” (%)",
-              "alt": "Two branches start at machen. The das branch ends with Wählen. The die branch ends with Wahl. Each displayed path is scored by multiplying its two probabilities.",
+              "alt": "Two branches start at machen. The das branch ends with Wählen. The die branch ends with Wahl. Arrow width reflects the second probability. The bars compare the products of both probabilities on a shared zero to 40 percent scale.",
               "refs": []
             }
           ],
@@ -235,8 +248,8 @@
           "source": "https://arxiv.org/pdf/1706.03762v5#page=13"
         }
       ],
-      "figures": 28,
-      "controls": 21
+      "figures": 29,
+      "controls": 28
     },
     {
       "id": "diffusion",
@@ -247,6 +260,13 @@
       "title": "Denoising Diffusion Probabilistic Models",
       "authors": "Jonathan Ho, Ajay Jain and Pieter Abbeel",
       "source": "https://arxiv.org/abs/2006.11239v2",
+      "reading": {
+        "title": "Lilian Weng · What are Diffusion Models?",
+        "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/#forward-diffusion-process",
+        "lesson": "Trace the two directions in the chain, then look at the shortcut to any noise level. Our experiment tracks the remaining signal through four steps and compares its distribution with one direct jump.",
+        "label": "Forward steps",
+        "anchor": "visual-1-2"
+      },
       "tables": 3,
       "topics": [
         {
@@ -264,6 +284,12 @@
                   "source": "https://arxiv.org/pdf/2006.11239v2#page=2"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Forward steps",
+              "alt": "Each additional step replaces one fifth of the remaining signal variance with noise. The shortcut ends on the same distribution.",
+              "refs": []
             }
           ],
           "ref": "§2 · Equations 1–7",
@@ -277,6 +303,12 @@
               "anchor": "visual-2-1",
               "label": "Reverse cost",
               "alt": "The three terms in the bound highlight the prior mismatch, middle distribution comparisons and final pixel decoding.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Predicted center",
+              "alt": "Two Gaussian density curves have the same width. The distance between their centers controls the cost of this reverse step.",
               "refs": []
             }
           ],
@@ -354,6 +386,12 @@
                   "source": "https://arxiv.org/pdf/2006.11239v2#page=20"
                 }
               ]
+            },
+            {
+              "anchor": "visual-5-3",
+              "label": "Generated spread",
+              "alt": "Four generated feature values move symmetrically about the same mean. Two real values lie on each side of the mean.",
+              "refs": []
             }
           ],
           "ref": "Tables 1–2 · CIFAR-10",
@@ -367,6 +405,12 @@
               "anchor": "visual-6-1",
               "label": "U-Net stage",
               "alt": "The working spatial grid contracts from 32 to four, then expands to 32. Arches connect equal-resolution layers.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Noise step",
+              "alt": "A fast hand and a slow hand rotate at different rates, encoding the same time as two pairs of coordinates.",
               "refs": []
             }
           ],
@@ -500,8 +544,8 @@
           "source": "https://arxiv.org/pdf/2006.11239v2#page=8"
         }
       ],
-      "figures": 23,
-      "controls": 19
+      "figures": 27,
+      "controls": 25
     },
     {
       "id": "forest",
@@ -512,6 +556,13 @@
       "title": "Random Forests",
       "authors": "Leo Breiman",
       "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+      "reading": {
+        "title": "scikit-learn · Decision Surfaces of Tree Ensembles on Iris",
+        "url": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_forest_iris.html",
+        "lesson": "Compare the single-tree and random-forest columns for the same pair of measurements. Our apple example opens up that forest vote so you can see which trees contribute to a prediction.",
+        "label": "Number of trees voting",
+        "anchor": "worked-example"
+      },
       "tables": 3,
       "topics": [
         {
@@ -567,6 +618,12 @@
                   "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=32"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Apple to evaluate out of bag",
+              "alt": "For each apple, only trees whose bootstrap samples excluded it can vote out of bag.",
+              "refs": []
             }
           ],
           "ref": "§§3.1, 4 and 6 · Figure 1 · Table 2",
@@ -631,8 +688,8 @@
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=23"
         }
       ],
-      "figures": 11,
-      "controls": 9
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "rag",
@@ -643,6 +700,13 @@
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "authors": "Patrick Lewis et al.",
       "source": "https://arxiv.org/abs/2005.11401v4",
+      "reading": {
+        "title": "Retrieval Augmented Generation with Hugging Face Transformers and Ray",
+        "url": "https://huggingface.co/blog/ray-rag",
+        "lesson": "Trace the document lookup between the question and the generator. Our Titan example opens the training step to show how a known answer gives different amounts of credit to retrieved passages.",
+        "label": "Training or use",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -693,6 +757,12 @@
               "anchor": "visual-3-1",
               "label": "Search stage",
               "alt": "Beam candidates from different passages are collected and rescored under RAG-Sequence.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Complete-answer scoring pass",
+              "alt": "Two answers start with their winning passage contributions. Adding previously missing passage scores reverses their ranking.",
               "refs": []
             }
           ],
@@ -754,8 +824,8 @@
           "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 8
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "yolo",
@@ -766,6 +836,13 @@
       "title": "You Only Look Once: Unified, Real-Time Object Detection",
       "authors": "Joseph Redmon et al.",
       "source": "https://arxiv.org/abs/1506.02640v5",
+      "reading": {
+        "title": "Anchor Boxes · Dive into Deep Learning",
+        "url": "https://d2l.ai/chapter_computer-vision/anchor.html",
+        "lesson": "Use the intersection-over-union drawing and the before-and-after suppression example to see why two boxes can represent one object. Our YOLO bicycle exercise lets you move the second box and watch it cross the suppression cutoff.",
+        "label": "Shift candidate B to the right",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -821,6 +898,12 @@
               "anchor": "visual-3-1",
               "label": "Candidate A overlap (%)",
               "alt": "Changing the overlap of candidate A can change which box receives coordinate training.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "True box width (% of image)",
+              "alt": "The same width overestimate is drawn on small or large boxes, and its penalty changes after taking square roots.",
               "refs": []
             }
           ],
@@ -880,8 +963,8 @@
           "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
         }
       ],
-      "figures": 11,
-      "controls": 8
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "ppo",
@@ -892,6 +975,13 @@
       "title": "Proximal Policy Optimization Algorithms",
       "authors": "John Schulman et al.",
       "source": "https://arxiv.org/abs/1707.06347v2",
+      "reading": {
+        "title": "Hugging Face Deep RL Course · The Clipped Surrogate Objective Function",
+        "url": "https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective",
+        "lesson": "Compare where the positive and negative advantage curves flatten. Our cart example lets the probability ratio cross the clipping threshold so you can see which sampled move has stopped improving the objective.",
+        "label": "New-to-old probability ratio",
+        "anchor": "visual-1-1"
+      },
       "tables": 1,
       "topics": [
         {
@@ -922,6 +1012,12 @@
               "anchor": "paper-2",
               "label": "Later error weight λ",
               "alt": "A bar shows a fixed 0.6 contribution from the first error and a changing contribution from the later error.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "How the segment ends",
+              "alt": "With a forecast at the segment boundary the first advantage is positive. At a true episode end there is no future value and the first advantage becomes slightly negative.",
               "refs": []
             }
           ],
@@ -1019,8 +1115,8 @@
           "source": "https://arxiv.org/pdf/1707.06347v2#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 10
+      "figures": 15,
+      "controls": 15
     },
     {
       "id": "shannon",
@@ -1031,6 +1127,13 @@
       "title": "A Mathematical Theory of Communication",
       "authors": "Claude E. Shannon",
       "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "reading": {
+        "title": "Christopher Olah · Visual Information Theory",
+        "url": "https://colah.github.io/posts/2015-09-Visual-Information/",
+        "lesson": "In the variable-length coding diagrams, rectangle area represents average message length. Our weather exercise counts the transmitted bits for eight reports so you can check that average directly.",
+        "label": "Reports encoded in this eight-report sample",
+        "anchor": "visual-1-3"
+      },
       "tables": 2,
       "topics": [
         {
@@ -1075,6 +1178,12 @@
                   "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-3",
+              "label": "Reports encoded in this eight-report sample",
+              "alt": "Each column is a weather report. A common two-bit code always transmits two tiles. The prefix code transmits one, two or three according to the weather.",
+              "refs": []
             }
           ],
           "ref": "§7 · Theorems 3–4",
@@ -1216,8 +1325,8 @@
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=50"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 16
     },
     {
       "id": "backprop",
@@ -1228,6 +1337,13 @@
       "title": "Learning Representations by Back-Propagating Errors",
       "authors": "David E. Rumelhart, Geoffrey E. Hinton & Ronald J. Williams",
       "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
+      "reading": {
+        "title": "3Blue1Brown · Backpropagation Calculus",
+        "url": "https://www.3blue1brown.com/lessons/backpropagation-calculus/",
+        "lesson": "Follow the arrows in the dependency tree and the matching factors in the chain-rule breakdown. Our mirror-light example lets you apply the factors one at a time and see the number that reaches the weight.",
+        "label": "Number of chain-rule multipliers applied",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1272,6 +1388,12 @@
               "anchor": "visual-3-1",
               "label": "Momentum coefficient (tenths)",
               "alt": "The new weight change combines a fixed gradient step with a varying fraction of the previous step.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Current downhill step (hundredths)",
+              "alt": "An arrow combines the previous update carried by momentum with a new downhill step that can point the other way.",
               "refs": []
             }
           ],
@@ -1329,8 +1451,8 @@
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         }
       ],
-      "figures": 11,
-      "controls": 8
+      "figures": 12,
+      "controls": 11
     },
     {
       "id": "svm",
@@ -1341,6 +1463,13 @@
       "title": "Support-Vector Networks",
       "authors": "Corinna Cortes & Vladimir Vapnik",
       "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf",
+      "reading": {
+        "title": "scikit-learn · SVM Margins Example",
+        "url": "https://scikit-learn.org/stable/auto_examples/svm/plot_svm_margin.html",
+        "lesson": "Compare the margin lines at low and high values of C. Our grain example isolates one observation and shows how much of its required margin it falls short of.",
+        "label": "Damaged grain score (tenths)",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1414,6 +1543,12 @@
                   "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=6"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "New point on the measurement line",
+              "alt": "A new grain moves between two support points. Two signed kernel contributions and their sum change with distance.",
+              "refs": []
             }
           ],
           "ref": "§§2.1–2.2 and 5.1 · Figures 3–4",
@@ -1476,8 +1611,8 @@
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=16"
         }
       ],
-      "figures": 12,
-      "controls": 10
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "xgboost",
@@ -1488,6 +1623,13 @@
       "title": "XGBoost: A Scalable Tree Boosting System",
       "authors": "Tianqi Chen & Carlos Guestrin",
       "source": "https://arxiv.org/abs/1603.02754v3",
+      "reading": {
+        "title": "XGBoost Documentation · Introduction to Boosted Trees",
+        "url": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html",
+        "lesson": "In the two-tree diagram, trace the same person to a leaf in each tree and add the two scores. Our delivery example lets you watch the running estimate change after each tree.",
+        "label": "Trees already added",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1559,6 +1701,12 @@
                   "source": "https://arxiv.org/pdf/1603.02754v3#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Weight of the reading at 3",
+              "alt": "Changing the cover at reading three makes its block absorb more of the cumulative weight, moving the halfway marker into a different reading.",
+              "refs": []
             }
           ],
           "ref": "§§3.1–3.3 · Algorithms 1–2 · Figure 3",
@@ -1666,8 +1814,8 @@
           "source": "https://arxiv.org/pdf/1603.02754v3#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 15
     },
     {
       "id": "resnet",
@@ -1678,6 +1826,13 @@
       "title": "Deep Residual Learning for Image Recognition",
       "authors": "Kaiming He et al.",
       "source": "https://arxiv.org/abs/1512.03385v1",
+      "reading": {
+        "title": "Dive into Deep Learning · Residual Networks",
+        "url": "https://d2l.ai/chapter_convolutional-modern/resnet.html",
+        "lesson": "Figure 7.4.3 shows both an identity shortcut and a projection for a shape change. Our shortcut diagrams let you calculate the addition in one location and see which locations survive a stride.",
+        "label": "Stride of the shortcut",
+        "anchor": "visual-3-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1740,6 +1895,12 @@
                   "source": "https://arxiv.org/pdf/1512.03385v1#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Stride of the shortcut",
+              "alt": "A four-by-four input grid highlights kept cells and sends them to the output. Stride two keeps two rows and two columns of samples.",
+              "refs": []
             }
           ],
           "ref": "§3.3–3.4 · Figure 3 · Table 1",
@@ -1805,8 +1966,8 @@
           "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 9
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "gan",
@@ -1817,6 +1978,13 @@
       "title": "Generative Adversarial Nets",
       "authors": "Ian Goodfellow et al.",
       "source": "https://arxiv.org/abs/1406.2661v1",
+      "reading": {
+        "title": "Google for Developers · Overview of GAN Structure",
+        "url": "https://developers.google.com/machine-learning/gan/gan_structure",
+        "lesson": "Follow both streams into the discriminator in the training diagram. Our handwritten-card example traces what changes when you train the discriminator or the generator.",
+        "label": "Training turn",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1894,6 +2062,12 @@
                   "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-3",
+              "label": "Width of the Gaussian bumps",
+              "alt": "Changing kernel width stretches three Gaussian bumps over generated samples and changes the resulting density at the test point.",
+              "refs": []
             }
           ],
           "ref": "§5 · Table 1 · Figures 2–3",
@@ -1914,8 +2088,8 @@
           "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
         }
       ],
-      "figures": 12,
-      "controls": 10
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "bert",
@@ -1926,6 +2100,13 @@
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "authors": "Jacob Devlin et al.",
       "source": "https://arxiv.org/abs/1810.04805v2",
+      "reading": {
+        "title": "The Illustrated BERT, ELMo, and co. · Masked Language Model",
+        "url": "https://jalammar.github.io/illustrated-bert/#masked-language-model",
+        "lesson": "Follow the missing word from its input slot to the prediction. Our exercise lets you swap the mask for a random or unchanged token while keeping the answer key fixed.",
+        "label": "Input at the selected position",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -1963,6 +2144,12 @@
                   "source": "https://arxiv.org/pdf/1810.04805v2#page=3"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "River clue score (tenths)",
+              "alt": "As the river key fits the bank query better, its attention band widens, carrying more of the water feature into the token representation.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Appendix A.1–A.2",
@@ -2043,8 +2230,8 @@
           "source": "https://arxiv.org/pdf/1810.04805v2#page=9"
         }
       ],
-      "figures": 12,
-      "controls": 9
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "word2vec",
@@ -2055,6 +2242,13 @@
       "title": "Efficient Estimation of Word Representations in Vector Space",
       "authors": "Tomas Mikolov et al.",
       "source": "https://arxiv.org/abs/1301.3781v3",
+      "reading": {
+        "title": "The Illustrated Word2vec",
+        "url": "https://jalammar.github.io/illustrated-word2vec/#skipgram",
+        "lesson": "Follow the sliding window to see one center word create several separate prediction examples. Our diagrams follow one of those targets into a tree decision and show how its error moves the model’s score.",
+        "label": "Chance of first branch (%)",
+        "anchor": "visual-2-1"
+      },
       "tables": 1,
       "topics": [
         {
@@ -2085,6 +2279,12 @@
               "anchor": "visual-2-1",
               "label": "Chance of first branch (%)",
               "alt": "Two tree branches multiply to give the probability of the word chase.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Predicted probability for the observed branch (%)",
+              "alt": "A probability bar and error bracket precede a one-step increase in the score for the observed branch.",
               "refs": []
             }
           ],
@@ -2134,8 +2334,8 @@
           "source": "https://arxiv.org/pdf/1301.3781v3#page=9"
         }
       ],
-      "figures": 12,
-      "controls": 8
+      "figures": 13,
+      "controls": 12
     },
     {
       "id": "glove",
@@ -2146,6 +2346,13 @@
       "title": "GloVe: Global Vectors for Word Representation",
       "authors": "Jeffrey Pennington et al.",
       "source": "https://aclanthology.org/D14-1162/",
+      "reading": {
+        "title": "Pretrained Word Embeddings · GloVe co-occurrence",
+        "url": "https://www.analyticsvidhya.com/blog/2020/03/pretrained-word-embeddings-nlp/",
+        "lesson": "Look for the little cricket and football co-occurrence table. Our ice and steam exercise lets you change one observation and trace it through the row total, probability ratio and fitting target.",
+        "label": "One extra “solid” near “ice”",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -2156,6 +2363,12 @@
               "anchor": "visual-1-1",
               "label": "Context clue",
               "alt": "A ratio selects a clue about ice or steam and its log is positioned on either side of zero.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Other context counts in the ice row",
+              "alt": "Four solid counts stay fixed as the total co-occurrence count changes. The relative share of solid moves against its fixed share in the steam row.",
               "refs": []
             }
           ],
@@ -2241,8 +2454,8 @@
           "source": "https://aclanthology.org/D14-1162.pdf#page=8"
         }
       ],
-      "figures": 10,
-      "controls": 7
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "elmo",
@@ -2253,6 +2466,13 @@
       "title": "Deep Contextualized Word Representations",
       "authors": "Matthew E. Peters et al.",
       "source": "https://arxiv.org/abs/1802.05365v2",
+      "reading": {
+        "title": "The Illustrated BERT, ELMo, and co. · ELMo: Context Matters",
+        "url": "https://jalammar.github.io/illustrated-bert/#elmo-context-matters",
+        "lesson": "Follow the two arrows through the same word from opposite directions. Our exercise joins those states at “play,” then shows how their contribution changes when a downstream task reweights the layers.",
+        "label": "How context reaches “play”",
+        "anchor": "worked-example"
+      },
       "tables": 3,
       "topics": [
         {
@@ -2284,6 +2504,12 @@
                   "source": "https://arxiv.org/pdf/1802.05365v2#page=8"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Whole-feature scale γ (tenths)",
+              "alt": "Three colored weighted layer contributions join in one ELMo coordinate. The slider expands or contracts all three together.",
+              "refs": []
             }
           ],
           "ref": "§§3.2–3.3, 5.1–5.2 · Equation 1 and Tables 2–3",
@@ -2338,8 +2564,8 @@
           "source": "https://arxiv.org/pdf/1802.05365v2#page=5"
         }
       ],
-      "figures": 10,
-      "controls": 8
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "lora",
@@ -2350,6 +2576,13 @@
       "title": "LoRA: Low-Rank Adaptation of Large Language Models",
       "authors": "Edward J. Hu et al.",
       "source": "https://arxiv.org/abs/2106.09685v2",
+      "reading": {
+        "title": "LoRA Recap in Improving LoRA: Implementing DoRA from Scratch",
+        "url": "https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch",
+        "lesson": "In the LoRA recap, trace the small matrix factors beside the frozen weights. Our drawing uses the paper’s column-vector convention and lets you change which correction directions the factors can represent.",
+        "label": "Rank limit",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -2461,14 +2694,20 @@
                   "source": "https://arxiv.org/pdf/2106.09685v2#page=26"
                 }
               ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Available correction directions",
+              "alt": "At rank one the purple diagonal cannot reach the desired upper-right vector. A second direction provides the missing correction.",
+              "refs": []
             }
           ],
           "ref": "§§7.2–7.3 · Figures 3–4 and Table 7",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=11"
         }
       ],
-      "figures": 10,
-      "controls": 8
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "gpt3",
@@ -2479,6 +2718,13 @@
       "title": "Language Models are Few-Shot Learners",
       "authors": "Tom B. Brown et al.",
       "source": "https://arxiv.org/abs/2005.14165v4",
+      "reading": {
+        "title": "Jay Alammar · How GPT3 Works",
+        "url": "https://jalammar.github.io/how-gpt3-works-visualizations-animations/",
+        "lesson": "Watch a single sentence supply several training examples. Move the boundary in Noor’s sentence here to see exactly what the model knows and how much the next prediction costs.",
+        "label": "Last visible token in training",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -2671,6 +2917,12 @@
                   "source": "https://arxiv.org/pdf/2005.14165v4#page=59"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-4",
+              "label": "Chance of the second token after the first (%)",
+              "alt": "Two competing answers are scored by their joint probability and by their geometric mean per token. Markers show which rule chooses which answer.",
+              "refs": []
             }
           ],
           "ref": "§2.4 · Figure 2.1 and Appendix G",
@@ -3165,8 +3417,8 @@
           "source": "https://arxiv.org/pdf/2005.14165v4#page=39"
         }
       ],
-      "figures": 30,
-      "controls": 28
+      "figures": 31,
+      "controls": 31
     },
     {
       "id": "nerf",
@@ -3177,6 +3429,13 @@
       "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
       "authors": "Ben Mildenhall et al.",
       "source": "https://arxiv.org/abs/2003.08934v2",
+      "reading": {
+        "title": "NeRF: Neural Radiance Fields · Authors’ Illustrated Project",
+        "url": "https://www.matthewtancik.com/nerf",
+        "lesson": "Follow the camera rays into the scene and compare the observed and rendered pixels. Our mug example lets you switch between two views and inspect each one’s training error.",
+        "label": "Training camera to inspect",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -3246,6 +3505,12 @@
                   "source": "https://arxiv.org/pdf/2003.08934v2#page=7"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Position along a rim stripe (%)",
+              "alt": "A point slides along the mug rim and selects values on a slow sine feature and a faster sine feature.",
+              "refs": []
             }
           ],
           "ref": "§5.1 · Equation 4 · Figure 4",
@@ -3322,8 +3587,8 @@
           "source": "https://arxiv.org/pdf/2003.08934v2#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 15
     },
     {
       "id": "vit",
@@ -3334,6 +3599,13 @@
       "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
       "authors": "Alexey Dosovitskiy et al.",
       "source": "https://arxiv.org/abs/2010.11929v2",
+      "reading": {
+        "title": "Transformers for Image Recognition at Scale · Google Research",
+        "url": "https://research.google/blog/transformers-for-image-recognition-at-scale/",
+        "lesson": "Follow the patches into the Transformer and inspect the learned position grid. Our wing exercise lets you alter one pixel, calculate its projected token and see what changes when the identical patch moves.",
+        "label": "Top-right pixel brightness",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -3351,6 +3623,12 @@
                   "source": "https://arxiv.org/pdf/2010.11929v2#page=3"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Second query coordinate × 10",
+              "alt": "A changing query coordinate changes two scaled dot products and the normalized shares on a wing and a branch.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Equations 1–4 · Appendix A",
@@ -3510,8 +3788,8 @@
           "source": "https://arxiv.org/pdf/2010.11929v2#page=8"
         }
       ],
-      "figures": 15,
-      "controls": 11
+      "figures": 16,
+      "controls": 16
     },
     {
       "id": "vae",
@@ -3522,6 +3800,13 @@
       "title": "Auto-Encoding Variational Bayes",
       "authors": "Diederik P. Kingma and Max Welling",
       "source": "https://arxiv.org/abs/1312.6114v11",
+      "reading": {
+        "title": "From Autoencoder to Beta-VAE · Lil’Log",
+        "url": "https://lilianweng.github.io/posts/2018-08-12-vae/",
+        "lesson": "Compare the encoder and decoder arrows in the VAE graphical model. Our digit sketch keeps the same drawing visible while you change its toy description, then lets you move through an original latent map.",
+        "label": "Address between zero and eight",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -3539,6 +3824,12 @@
                   "source": "https://arxiv.org/pdf/1312.6114v11#page=2"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Chance that code A produces this digit (%)",
+              "alt": "Two hidden codes contribute differently to the marginal probability of a digit and to the posterior probability of each code.",
+              "refs": []
             }
           ],
           "ref": "§2.1 · Figure 1",
@@ -3644,8 +3935,8 @@
           "source": "https://arxiv.org/pdf/1312.6114v11#page=8"
         }
       ],
-      "figures": 13,
-      "controls": 11
+      "figures": 14,
+      "controls": 14
     },
     {
       "id": "clip",
@@ -3656,6 +3947,13 @@
       "title": "Learning Transferable Visual Models From Natural Language Supervision",
       "authors": "Alec Radford et al.",
       "source": "https://arxiv.org/abs/2103.00020v1",
+      "reading": {
+        "title": "CLIP: Connecting Text and Images · OpenAI",
+        "url": "https://openai.com/index/clip/",
+        "lesson": "In the training and zero-shot diagram, follow how photos and captions enter the same comparison space. Our sailboat slider rotates one toy image vector while keeping both caption options fixed.",
+        "label": "Image angle",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -3813,6 +4111,12 @@
                   "source": "https://arxiv.org/pdf/2103.00020v1#page=10"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-4",
+              "label": "Sketched boat prompt angle (degrees)",
+              "alt": "A second normalized description arrow rotates and changes the averaged direction used as the boat class.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Figures 4–5",
@@ -3900,8 +4204,8 @@
           "source": "https://arxiv.org/pdf/2103.00020v1#page=22"
         }
       ],
-      "figures": 17,
-      "controls": 15
+      "figures": 18,
+      "controls": 18
     },
     {
       "id": "latent",
@@ -3912,6 +4216,13 @@
       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
       "authors": "Robin Rombach et al.",
       "source": "https://arxiv.org/abs/2112.10752v2",
+      "reading": {
+        "title": "The Illustrated Stable Diffusion · Jay Alammar",
+        "url": "https://jalammar.github.io/illustrated-stable-diffusion/",
+        "lesson": "Compare the latent denoising loop with the one-time image decoder. Our mountain walkthrough separates the compact working grid from the reconstructed picture and shows how per-step costs accumulate.",
+        "label": "Denoising progress",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -3934,6 +4245,12 @@
                   "source": "https://arxiv.org/pdf/2112.10752v2#page=2"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Encoder value × 10",
+              "alt": "A varying encoder coordinate snaps to different fixed codebook entries when it crosses their midpoint boundaries.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Perceptual image compression",
@@ -4230,8 +4547,8 @@
           "source": "https://arxiv.org/pdf/2112.10752v2#page=9"
         }
       ],
-      "figures": 19,
-      "controls": 17
+      "figures": 20,
+      "controls": 20
     },
     {
       "id": "dqn",
@@ -4242,6 +4559,13 @@
       "title": "Playing Atari with Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
       "source": "https://arxiv.org/abs/1312.5602v1",
+      "reading": {
+        "title": "Hugging Face Deep RL Course · The Deep Q-Network",
+        "url": "https://huggingface.co/learn/deep-rl-course/unit3/deep-q-network",
+        "lesson": "Look at how the four-frame stack enters the network and comes out as one score per action. Our delivery fork lets you reveal those frames and test what happens when the robot sometimes ignores its highest score.",
+        "label": "Exploration chance (%)",
+        "anchor": "visual-3-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -4286,6 +4610,12 @@
               "anchor": "visual-3-1",
               "label": "Transition step",
               "alt": "Three highlighted steps separate the action that was recorded from the future value used in its update.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Exploration chance (%)",
+              "alt": "The robot either follows its highest score or makes a uniform random choice. Both routes receive some probability from exploration.",
               "refs": []
             }
           ],
@@ -4339,8 +4669,8 @@
           "source": "https://arxiv.org/pdf/1312.5602v1#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 9
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "dreamer",
@@ -4351,6 +4681,13 @@
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
       "authors": "Danijar Hafner et al.",
       "source": "https://arxiv.org/abs/1912.01603v3",
+      "reading": {
+        "title": "Google Research · Introducing Dreamer",
+        "url": "https://research.google/blog/introducing-dreamer-scalable-reinforcement-learning-using-world-models/",
+        "lesson": "Follow the compact green states from camera frames through imagined actions. Our cup example pauses at the next image so you can compare the model’s forecast with what the camera actually sees.",
+        "label": "Information available after the push",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -4426,6 +4763,12 @@
                   "source": "https://arxiv.org/pdf/1912.01603v3#page=1"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Actor mean for the push",
+              "alt": "For a fixed noise sample, a changed actor mean moves the unsquashed action and the final bounded push.",
+              "refs": []
             }
           ],
           "ref": "§3 · Equations 3 and 7–8",
@@ -4530,8 +4873,8 @@
           "source": "https://arxiv.org/pdf/1912.01603v3#page=8"
         }
       ],
-      "figures": 17,
-      "controls": 13
+      "figures": 18,
+      "controls": 18
     },
     {
       "id": "shades",
@@ -4542,6 +4885,13 @@
       "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
       "authors": "Joy Buolamwini and Timnit Gebru",
       "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+      "reading": {
+        "title": "Gender Shades project overview",
+        "url": "https://gendershades.org/overview.html",
+        "lesson": "Look at the benchmark composition and the table of subgroup error rates. Our scanner example lets you change the test mix while keeping subgroup rates fixed, so you can see why pooled accuracy alone cannot describe that table.",
+        "label": "Glossy narrow stickers in the test (%)",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -4597,6 +4947,12 @@
               "label": "Denominator view",
               "alt": "The same 94 IBM errors divided by either all 271 cases in the darker female group or all 154 classification errors.",
               "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "Glossy narrow stickers per 100 tests",
+              "alt": "The same two subgroup error rates combine into different overall rates when their share changes. An equal standardized mix keeps the comparison stable.",
+              "refs": []
             }
           ],
           "ref": "§4.2–4.4 · Table 4 · Supplement Tables 1–2",
@@ -4651,8 +5007,8 @@
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11"
         }
       ],
-      "figures": 12,
-      "controls": 9
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "datasheets",
@@ -4663,6 +5019,13 @@
       "title": "Datasheets for Datasets",
       "authors": "Timnit Gebru et al.",
       "source": "https://arxiv.org/abs/1803.09010v8",
+      "reading": {
+        "title": "The Data Cards Playbook",
+        "url": "https://sites.research.google/datacardsplaybook/",
+        "lesson": "Open the template themes for dataset version and maintenance, then trace our rejected frame from capture to its documented exclusion and later review.",
+        "label": "Trace the rejected frame through revision",
+        "anchor": "visual-4-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -4745,6 +5108,12 @@
                   "source": "https://arxiv.org/pdf/1803.09010v8#page=18"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Trace the rejected frame through revision",
+              "alt": "One dim frame is captured, excluded, counted in a rejection log, then recovered from a separately kept raw archive in a later version.",
+              "refs": []
             }
           ],
           "ref": "§3.6–3.7 · Appendix, Figures 3–4",
@@ -4765,8 +5134,8 @@
           "source": "https://arxiv.org/pdf/1803.09010v8#page=10"
         }
       ],
-      "figures": 11,
-      "controls": 8
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "cards",
@@ -4777,6 +5146,13 @@
       "title": "Model Cards for Model Reporting",
       "authors": "Margaret Mitchell et al.",
       "source": "https://arxiv.org/abs/1810.03993v2",
+      "reading": {
+        "title": "Introducing the Model Card Toolkit for Easier Model Transparency Reporting",
+        "url": "https://research.google/blog/introducing-the-model-card-toolkit-for-easier-model-transparency-reporting/",
+        "lesson": "Look at the illustrated card with one panel for training data and another for evaluation. Our parcel matrix opens up the quantitative panel so you can see exactly which cases belong in each reported error rate.",
+        "label": "Condition on the inspection or the decision",
+        "anchor": "visual-2-1"
+      },
       "tables": 2,
       "topics": [
         {
@@ -4807,6 +5183,12 @@
               "anchor": "paper-2",
               "label": "Read the test by",
               "alt": "Choose whether to read the test by true dents or by parcels flagged, producing different denominators.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-1",
+              "label": "Condition on the inspection or the decision",
+              "alt": "Use the same four parcel counts to see how false positives, false negatives, false discoveries and false omissions use different denominators.",
               "refs": []
             }
           ],
@@ -4868,8 +5250,8 @@
           "source": "https://arxiv.org/pdf/1810.03993v2#page=6"
         }
       ],
-      "figures": 10,
-      "controls": 7
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "matching",
@@ -4880,6 +5262,13 @@
       "title": "Matching Networks for One Shot Learning",
       "authors": "Oriol Vinyals et al.",
       "source": "https://arxiv.org/abs/1606.04080v2",
+      "reading": {
+        "title": "Lil’Log · Matching Networks",
+        "url": "https://lilianweng.github.io/posts/2018-11-30-meta-learning/#matching-networks",
+        "lesson": "Trace the separate arrows from the query to the labeled support examples. Our tiles let you add a second vote for one studio and see why the closest individual match can lose.",
+        "label": "Number of Reed reference tiles",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -4910,6 +5299,12 @@
               "anchor": "visual-2-1",
               "label": "Context read",
               "alt": "Three successive query states are linked to a support row, highlighting that each read revises the next state.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Attention weight on Reed’s feature (%)",
+              "alt": "Two reference feature vectors are scaled by complementary read weights, then added to form a query-context vector.",
               "refs": []
             }
           ],
@@ -4971,8 +5366,8 @@
           "source": "https://arxiv.org/pdf/1606.04080v2#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 8
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "maml",
@@ -4983,6 +5378,13 @@
       "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
       "authors": "Chelsea Finn et al.",
       "source": "https://arxiv.org/abs/1703.03400v3",
+      "reading": {
+        "title": "Berkeley AI Research · Learning to Learn",
+        "url": "https://bair.berkeley.edu/blog/2017/07/18/learning-to-learn/#model-agnostic-meta-learning-maml",
+        "lesson": "Follow the gray arrows from a shared starting point toward different task solutions. Our harbor example gives each adapted copy a held-out error, then uses both errors to move the shared start.",
+        "label": "Size of outer update",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -5013,6 +5415,12 @@
               "anchor": "visual-2-1",
               "label": "Shift in the shared start",
               "alt": "Moving the shared start by a small amount shifts the adapted forecast by three quarters as much.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Fraction of local gap closed (%)",
+              "alt": "Closing more of the support gap makes the local model less sensitive to the shared start. Full MAML multiplies the query slope by this sensitivity.",
               "refs": []
             }
           ],
@@ -5101,8 +5509,8 @@
           "source": "https://arxiv.org/pdf/1703.03400v3#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 8
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "proto",
@@ -5113,6 +5521,13 @@
       "title": "Prototypical Networks for Few-shot Learning",
       "authors": "Jake Snell et al.",
       "source": "https://arxiv.org/abs/1703.05175v2",
+      "reading": {
+        "title": "UvA Deep Learning Notebooks · Prototypical Networks",
+        "url": "https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial16/Meta_Learning.html#Prototypical-Networks",
+        "lesson": "Notice how each black prototype sits at the mean of its class’s colored points. Our shell example lets you move a candidate center to see exactly why the mean minimizes the sum of squared distances.",
+        "label": "Candidate fan center",
+        "anchor": "visual-1-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5130,6 +5545,12 @@
                   "source": "https://arxiv.org/pdf/1703.05175v2#page=12"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Candidate fan center",
+              "alt": "A candidate prototype is slid along three labeled points at 0, 2 and 4. The total squared distances are minimized at their mean, 2.",
+              "refs": []
             }
           ],
           "ref": "§2.2–2.3 · Equations 1–6",
@@ -5209,8 +5630,8 @@
           "source": "https://arxiv.org/pdf/1703.05175v2#page=7"
         }
       ],
-      "figures": 11,
-      "controls": 8
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "gcn",
@@ -5221,6 +5642,13 @@
       "title": "Semi-Supervised Classification with Graph Convolutional Networks",
       "authors": "Thomas N. Kipf and Max Welling",
       "source": "https://arxiv.org/abs/1609.02907v4",
+      "reading": {
+        "title": "Understanding Convolutions on Graphs",
+        "url": "https://distill.pub/2021/understanding-gnns/",
+        "lesson": "Select a node in the convolution explorer and look at the update equation for that node. Our Sensors walkthrough works out an edge multiplier and shows how known labels supply training loss.",
+        "label": "Probability of the correct topic (%)",
+        "anchor": "visual-2-2"
+      },
       "tables": 2,
       "topics": [
         {
@@ -5252,6 +5680,12 @@
                   "source": "https://arxiv.org/pdf/1609.02907v4#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Probability of the correct topic (%)",
+              "alt": "The same known training label gives a bigger cross-entropy term when the assigned probability is smaller. An unlabeled node contributes no separate term.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Equations 9–10",
@@ -5335,8 +5769,8 @@
           "source": "https://arxiv.org/pdf/1609.02907v4#page=8"
         }
       ],
-      "figures": 13,
-      "controls": 9
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "sage",
@@ -5347,6 +5781,13 @@
       "title": "Inductive Representation Learning on Large Graphs",
       "authors": "William L. Hamilton et al.",
       "source": "https://arxiv.org/abs/1706.02216v4",
+      "reading": {
+        "title": "GraphSAGE Project: Inductive Representation Learning on Large Graphs",
+        "url": "https://snap.stanford.edu/graphsage/",
+        "lesson": "Follow the sample-and-aggregate illustration outward to selected neighbors and back to the target. Our example then lets you alter an aggregated clue and see what unit-length normalization preserves.",
+        "label": "First coordinate before normalization",
+        "anchor": "visual-1-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5364,6 +5805,12 @@
                   "source": "https://arxiv.org/pdf/1706.02216v4#page=2"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "First coordinate before normalization",
+              "alt": "A two-coordinate hidden vector is divided by its length. A unit-circle plot displays the normalized direction.",
+              "refs": []
             }
           ],
           "ref": "§3.1 · Algorithm 1 · Appendix A, Algorithm 2",
@@ -5444,8 +5891,8 @@
           "source": "https://arxiv.org/pdf/1706.02216v4#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 8
+      "figures": 13,
+      "controls": 12
     },
     {
       "id": "gat",
@@ -5456,6 +5903,13 @@
       "title": "Graph Attention Networks",
       "authors": "Petar Veličković et al.",
       "source": "https://arxiv.org/abs/1710.10903v3",
+      "reading": {
+        "title": "Graph Attention Networks project overview",
+        "url": "https://petar-v.com/GAT/",
+        "lesson": "Inspect the comparison between graph convolution and attention, then look at the different weights from the heads. Our railway example separates the score used for weighting from the delay carried by each message.",
+        "label": "Receiver contribution before LeakyReLU",
+        "anchor": "visual-1-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5473,6 +5927,12 @@
                   "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Receiver contribution before LeakyReLU",
+              "alt": "Keep the sender contributions fixed while shifting both raw scores by the receiver’s additive term. Their gap changes at the activation kink while their ranking stays fixed.",
+              "refs": []
             }
           ],
           "ref": "§2.1 · Equations 1–4",
@@ -5541,8 +6001,8 @@
           "source": "https://arxiv.org/pdf/1710.10903v3#page=9"
         }
       ],
-      "figures": 12,
-      "controls": 7
+      "figures": 13,
+      "controls": 12
     },
     {
       "id": "dpo",
@@ -5553,6 +6013,13 @@
       "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
       "authors": "Rafael Rafailov et al.",
       "source": "https://arxiv.org/abs/2305.18290v3",
+      "reading": {
+        "title": "Preference Tuning LLMs with Direct Preference Optimization Methods",
+        "url": "https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning",
+        "lesson": "Look at the dataset illustration with two answers to one prompt. Our example opens those two answers into token probabilities and shows why each answer is compared against its own frozen reference score.",
+        "label": "Inspect the labeled pair",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5597,6 +6064,12 @@
               "anchor": "visual-3-1",
               "label": "Which answer changes most?",
               "alt": "Three current distributions show how relative preference can rise while absolute probability of the chosen answer drops.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Current probability of Saturday after Noon (%)",
+              "alt": "The two preferred-response token probabilities multiply. The resulting whole-answer bar grows against the frozen reference score and the modeled preference changes.",
               "refs": []
             }
           ],
@@ -5661,8 +6134,8 @@
           "source": "https://arxiv.org/pdf/2305.18290v3#page=10"
         }
       ],
-      "figures": 11,
-      "controls": 10
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "alphago",
@@ -5673,6 +6146,13 @@
       "title": "Mastering the game of Go with deep neural networks and tree search",
       "authors": "David Silver, Aja Huang et al.",
       "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf",
+      "reading": {
+        "title": "Modern Descartes · A Deep Dive into Monte Carlo Tree Search (method tutorial)",
+        "url": "https://www.moderndescartes.com/essays/deep_dive_mcts/#uct-upper-confidence-bounds-applied-to-trees",
+        "lesson": "Follow the tree diagram from the selected branch to the leaf and then back up. Our abstract tree shows how a pending evaluation can briefly change which branch a second worker chooses.",
+        "label": "Parallel search event",
+        "anchor": "visual-4-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5750,6 +6230,12 @@
                   "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Parallel search event",
+              "alt": "A temporary cost marks an edge while a search work item is pending. A second worker has more reason to try the other edge.",
+              "refs": []
             }
           ],
           "ref": "Methods · Figure 4c and Extended Data Tables 8, 10–11",
@@ -5796,8 +6282,8 @@
           "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=10"
         }
       ],
-      "figures": 11,
-      "controls": 10
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "alexnet",
@@ -5808,6 +6294,13 @@
       "title": "ImageNet Classification with Deep Convolutional Neural Networks",
       "authors": "Alex Krizhevsky, Ilya Sutskever and Geoffrey E. Hinton",
       "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+      "reading": {
+        "title": "Dive into Deep Learning · AlexNet and Learned Image Representations",
+        "url": "https://d2l.ai/chapter_convolutional-modern/alexnet.html",
+        "lesson": "Compare the first-layer filters with the succession of layers in Figures 7.1.1 and 7.1.2. Our leopard example follows one local clue through a filter, pooling and the ranked predictions.",
+        "label": "Filter location",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -5899,6 +6392,12 @@
                   "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=8"
                 }
               ]
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Leopard’s score before softmax",
+              "alt": "Four probability bars grow or shrink together as the leopard score changes, while all other input scores stay fixed.",
+              "refs": []
             }
           ],
           "ref": "Section 6.1 · Figure 4",
@@ -5919,8 +6418,8 @@
           "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
         }
       ],
-      "figures": 11,
-      "controls": 9
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "cot",
@@ -5931,6 +6430,13 @@
       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
       "authors": "Jason Wei et al.",
       "source": "https://arxiv.org/abs/2201.11903v6",
+      "reading": {
+        "title": "Prompt Engineering Guide · Chain-of-Thought Prompting",
+        "url": "https://www.promptingguide.ai/techniques/cot",
+        "lesson": "Compare the example prompts with and without worked steps before the answer. Our exercise follows a generated result into the next step and checks whether an apparently correct answer came from valid arithmetic.",
+        "label": "Trace to audit",
+        "anchor": "worked-example"
+      },
       "tables": 3,
       "topics": [
         {
@@ -6040,6 +6546,12 @@
                   "source": "https://arxiv.org/pdf/2201.11903v6#page=8"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Operations carried out by the coin tracker",
+              "alt": "A row of coin states grows as additional flip and keep operations are applied past the length of the practice example.",
+              "refs": []
             }
           ],
           "ref": "§§4–5 · Figures 7–8 and Tables 4–5",
@@ -6071,8 +6583,8 @@
           "source": "https://arxiv.org/pdf/2201.11903v6#page=16"
         }
       ],
-      "figures": 11,
-      "controls": 10
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "dartmouth",
@@ -6083,6 +6595,13 @@
       "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
       "authors": "John McCarthy, Marvin L. Minsky, Nathaniel Rochester and Claude E. Shannon",
       "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf",
+      "reading": {
+        "title": "Artificial Intelligence: Foundations of Computational Agents · Informed Search",
+        "url": "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+        "lesson": "Figure 3.12 shows how a promising-looking route can lead a greedy search into a cycle. Our shelf-search exercise tests the related trade-off between checking fewer candidates and keeping a fallback.",
+        "label": "Search policy to test",
+        "anchor": "visual-5-1"
+      },
       "tables": 1,
       "topics": [
         {
@@ -6150,6 +6669,12 @@
               "label": "Search policy to test",
               "alt": "A route experiment compares repeating one failed action with trying a known alternative.",
               "refs": []
+            },
+            {
+              "anchor": "visual-5-2",
+              "label": "Workroom cases among eight requests",
+              "alt": "Eight toy requests can succeed with a room rule plus a fallback. Pink marks misses if the helper never searches the workroom.",
+              "refs": []
             }
           ],
           "ref": "Topics 5–7 · self-improvement, abstractions and randomness",
@@ -6170,8 +6695,8 @@
           "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=7"
         }
       ],
-      "figures": 11,
-      "controls": 9
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "gin",
@@ -6182,6 +6707,13 @@
       "title": "How Powerful are Graph Neural Networks?",
       "authors": "Keyulu Xu et al.",
       "source": "https://arxiv.org/abs/1810.00826v3",
+      "reading": {
+        "title": "GIN: How to Design the Most Powerful Graph Neural Network",
+        "url": "https://mlabonne.github.io/blog/posts/2022-04-25-Graph_Isomorphism_Network.html",
+        "lesson": "Compare the examples that show how sum, mean and max summarize node features. Our whole-graph readout exercise repeats a feature bag to show why retaining counts matters even after the neighborhood updates.",
+        "label": "Copies of the whole node-feature bag",
+        "anchor": "visual-2-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -6212,6 +6744,12 @@
               "anchor": "visual-2-1",
               "label": "Color-refinement rounds",
               "alt": "A six-cycle and two separate triangles retain the same node color counts under degree-based color refinement.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Copies of the whole node-feature bag",
+              "alt": "Repeat a graph-level bag with two A features and one B and compare the information preserved by mean and sum readouts.",
               "refs": []
             }
           ],
@@ -6285,8 +6823,8 @@
           "source": "https://arxiv.org/pdf/1810.00826v3#page=9"
         }
       ],
-      "figures": 11,
-      "controls": 11
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "flamingo",
@@ -6297,6 +6835,13 @@
       "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
       "authors": "Jean-Baptiste Alayrac et al.",
       "source": "https://arxiv.org/abs/2204.14198v1",
+      "reading": {
+        "title": "Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind",
+        "url": "https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/",
+        "lesson": "Compare the different example input and output formats next to Figure 2. Our leaf example uses the same prompt format and opens the calculation for ranking whole candidate answers.",
+        "label": "Second-token chance (%)",
+        "anchor": "visual-6-2"
+      },
       "tables": 2,
       "topics": [
         {
@@ -6431,6 +6976,12 @@
                   "source": "https://arxiv.org/pdf/2204.14198v1#page=16"
                 }
               ]
+            },
+            {
+              "anchor": "visual-6-2",
+              "label": "Second-token chance (%)",
+              "alt": "Two candidate answer bars compare the product of successive token probabilities with a fixed competing answer.",
+              "refs": []
             }
           ],
           "ref": "§3.3 · Figures 1 and 8 · §4.1.3",
@@ -6511,8 +7062,8 @@
           "source": "https://arxiv.org/pdf/2204.14198v1#page=34"
         }
       ],
-      "figures": 17,
-      "controls": 17
+      "figures": 18,
+      "controls": 18
     },
     {
       "id": "mythos",
@@ -6523,6 +7074,13 @@
       "title": "The Mythos of Model Interpretability",
       "authors": "Zachary C. Lipton",
       "source": "https://arxiv.org/abs/1606.03490v3",
+      "reading": {
+        "title": "The Building Blocks of Interpretability",
+        "url": "https://distill.pub/2018/building-blocks/",
+        "lesson": "Follow the example from feature visualization to attribution and the hovered spatial heatmap, then compare it with our single-image edit and the separate audit of which frost alerts were missed.",
+        "label": "Which model made the mistakes?",
+        "anchor": "visual-1-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -6540,6 +7098,12 @@
                   "source": "https://arxiv.org/pdf/1606.03490v3#page=2"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Which model made the mistakes?",
+              "alt": "Two models make eight correct predictions out of ten. One misses both frost nights and the other flags two additional clear nights.",
+              "refs": []
             }
           ],
           "ref": "§1–2 · Figure 1",
@@ -6608,8 +7172,8 @@
           "source": "https://arxiv.org/pdf/1606.03490v3#page=7"
         }
       ],
-      "figures": 10,
-      "controls": 10
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "lottery",
@@ -6620,6 +7184,13 @@
       "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
       "authors": "Jonathan Frankle and Michael Carbin",
       "source": "https://arxiv.org/abs/1803.03635v5",
+      "reading": {
+        "title": "Lil’Log · Large Transformer Model Inference Optimization",
+        "url": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#nm-sparsity-via-pruning",
+        "lesson": "The structured-sparsity diagram makes the locations of removed weights visible. Our weight-grid exercise uses unstructured pruning and holds those locations fixed while you switch between starting values.",
+        "label": "Values loaded in the retained positions",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -6701,6 +7272,12 @@
                   "source": "https://arxiv.org/pdf/1803.03635v5#page=15"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-3",
+              "label": "Training checkpoints revealed",
+              "alt": "The validation-loss points appear by training time. A ring shifts to the lowest revealed loss and marks the corresponding stopping checkpoint.",
+              "refs": []
             }
           ],
           "ref": "Section 2 · Figures 3–4 and Appendices B–D",
@@ -6995,8 +7572,8 @@
           "source": "https://arxiv.org/pdf/1803.03635v5#page=9"
         }
       ],
-      "figures": 18,
-      "controls": 16
+      "figures": 19,
+      "controls": 19
     },
     {
       "id": "hog",
@@ -7007,6 +7584,13 @@
       "title": "Histograms of Oriented Gradients for Human Detection",
       "authors": "Navneet Dalal and Bill Triggs",
       "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf",
+      "reading": {
+        "title": "Histogram of Oriented Gradients Explained Using OpenCV",
+        "url": "https://learnopencv.com/histogram-of-oriented-gradients/",
+        "lesson": "Follow the arrows in one 8 × 8 cell into the orientation histogram. Our sleeve example isolates one vote and then follows its contribution through block normalization.",
+        "label": "Gradient angle (degrees)",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -7084,6 +7668,12 @@
                   "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=3"
                 }
               ]
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Hard-negative mining step",
+              "alt": "A lamppost that initially scores as a person is collected as a negative example and scores lower after a toy retraining step.",
+              "refs": []
             }
           ],
           "ref": "§4 · Figure 2",
@@ -7122,8 +7712,8 @@
           "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=4"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "gpt2",
@@ -7134,6 +7724,13 @@
       "title": "Language Models are Unsupervised Multitask Learners",
       "authors": "Alec Radford et al.",
       "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "reading": {
+        "title": "The Illustrated GPT-2",
+        "url": "https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention",
+        "lesson": "Read one row of the triangular attention mask and count the positions it can use. Our library announcement shows how the same restriction supplies training targets before the model ever sees a summary cue.",
+        "label": "Practice position",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -7196,6 +7793,12 @@
                   "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Query position in the training sentence",
+              "alt": "A causal attention matrix highlights the selected query row, with visible words before or at the query and masked words beyond it.",
+              "refs": []
             }
           ],
           "ref": "§§3.2–3.5 · Figures 2–3",
@@ -7242,8 +7845,8 @@
           "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=13"
         }
       ],
-      "figures": 11,
-      "controls": 10
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "chinchilla",
@@ -7254,6 +7857,13 @@
       "title": "Training Compute-Optimal Large Language Models",
       "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al.",
       "source": "https://arxiv.org/abs/2203.15556v1",
+      "reading": {
+        "title": "Google DeepMind · An empirical analysis of compute-optimal large language model training",
+        "url": "https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/",
+        "lesson": "Locate Gopher and Chinchilla on the authors’ plot of parameters and training tokens. Our fixed-area exercise lets you change those two quantities together and check where the simplified cost estimate differs from the reported runs.",
+        "label": "Parameters in billions",
+        "anchor": "worked-example"
+      },
       "tables": 11,
       "topics": [
         {
@@ -7446,6 +8056,12 @@
                   "source": "https://arxiv.org/pdf/2203.15556v1#page=29"
                 }
               ]
+            },
+            {
+              "anchor": "visual-8-3",
+              "label": "Source in the 1.4 trillion-token mixture",
+              "alt": "A hundred tiles show the selected source’s share of all training tokens. A second strip counts passes through that source.",
+              "refs": []
             }
           ],
           "ref": "§4.1, Table 4 · Appendices A, G and J",
@@ -7532,8 +8148,8 @@
           "source": "https://arxiv.org/pdf/2203.15556v1#page=15"
         }
       ],
-      "figures": 21,
-      "controls": 21
+      "figures": 22,
+      "controls": 22
     },
     {
       "id": "a3c",
@@ -7544,6 +8160,13 @@
       "title": "Asynchronous Methods for Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
       "source": "https://arxiv.org/abs/1602.01783v2",
+      "reading": {
+        "title": "Lil’Log · Policy Gradient Algorithms",
+        "url": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#a3c",
+        "lesson": "The A3C and A2C diagram shows which workers can send updates independently. Our warehouse example follows one worker whose local weights are already out of date when its update reaches the shared model.",
+        "label": "Which worker event has happened",
+        "anchor": "visual-3-3"
+      },
       "tables": 2,
       "topics": [
         {
@@ -7606,6 +8229,12 @@
                   "source": "https://arxiv.org/pdf/1602.01783v2#page=15"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-3",
+              "label": "Which worker event has happened",
+              "alt": "Worker A computes a delta at weight 1.0. Worker B then updates the shared weight to 1.4 before A applies its delta.",
+              "refs": []
             }
           ],
           "ref": "Section 4 and Supplementary Section 7 · Figures 2, S5, S11",
@@ -7689,8 +8318,8 @@
           "source": "https://arxiv.org/pdf/1602.01783v2#page=5"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "faster-rcnn",
@@ -7701,6 +8330,13 @@
       "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
       "authors": "Shaoqing Ren et al.",
       "source": "https://arxiv.org/abs/1506.01497v3",
+      "reading": {
+        "title": "Region-Based CNNs · Dive into Deep Learning",
+        "url": "https://d2l.ai/chapter_computer-vision/rcnn.html",
+        "lesson": "Compare the 2 × 2 region-of-interest pooling diagram with the Faster R-CNN diagram. Our bicycle exercise changes the proposal width so you can watch the pooled numbers change while the output shape stays fixed.",
+        "label": "Proposal width (feature cells)",
+        "anchor": "visual-1-2"
+      },
       "tables": 2,
       "topics": [
         {
@@ -7718,6 +8354,12 @@
                   "source": "https://arxiv.org/pdf/1506.01497v3#page=3"
                 }
               ]
+            },
+            {
+              "anchor": "visual-1-2",
+              "label": "Proposal width (feature cells)",
+              "alt": "The highlighted proposal width changes the feature values assigned to four pooling bins while the pooled output stays two by two.",
+              "refs": []
             }
           ],
           "ref": "§3 · Figure 2",
@@ -7823,8 +8465,8 @@
           "source": "https://arxiv.org/pdf/1506.01497v3#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "abstraction",
@@ -7835,6 +8477,13 @@
       "title": "Fairness and Abstraction in Sociotechnical Systems",
       "authors": "Andrew D. Selbst et al.",
       "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf",
+      "reading": {
+        "title": "Fairness and Machine Learning — Causality",
+        "url": "https://fairmlbook.org/causal.html",
+        "lesson": "Compare the alternative Berkeley admissions diagrams to see how including another relationship can change the question being asked. Our library example widens the decision boundary to include confirmation and timely appeal.",
+        "label": "When staff review an appeal",
+        "anchor": "visual-3-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -7874,6 +8523,12 @@
               "label": "Stakeholder question",
               "alt": "Stakeholders in the same booking system ask different questions about fairness.",
               "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "When staff review an appeal",
+              "alt": "A review arrives before or after a booked slot. Only an on-time correction can restore access to that event.",
+              "refs": []
             }
           ],
           "ref": "§2.3 and §3.3",
@@ -7908,8 +8563,8 @@
           "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=8"
         }
       ],
-      "figures": 11,
-      "controls": 11
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "perceptron",
@@ -7920,6 +8575,13 @@
       "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
       "authors": "Frank Rosenblatt",
       "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf",
+      "reading": {
+        "title": "Cornell CS 4780 · Perceptron Algorithm",
+        "url": "https://www.cs.cornell.edu/courses/cs4780/2022sp/notes/LectureNotes06.html",
+        "lesson": "Follow the update illustration to see how a labeled mistake changes a linear decision boundary. Our guide goes back to Rosenblatt’s circuit and shows which active associations contribute to a response.",
+        "label": "Lit pair of sensors",
+        "anchor": "worked-example"
+      },
       "tables": 1,
       "topics": [
         {
@@ -7991,6 +8653,12 @@
                   "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=77"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Shift between the two flashes",
+              "alt": "Two stimuli light contiguous pairs on the same sensor strip. Each adjacent pair has its own association unit. The strip shows whether the trained unit fires for both stimuli.",
+              "refs": []
             }
           ],
           "ref": "Fixed thresholds · Equations 1–2 · Figures 4–6",
@@ -8072,8 +8740,8 @@
           "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=85"
         }
       ],
-      "figures": 11,
-      "controls": 9
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "l2l",
@@ -8084,6 +8752,13 @@
       "title": "Learning to learn by gradient descent by gradient descent",
       "authors": "Marcin Andrychowicz et al.",
       "source": "https://arxiv.org/abs/1606.04474v2",
+      "reading": {
+        "title": "Berkeley AI Research · Learning to Learn (method overview)",
+        "url": "https://bair.berkeley.edu/blog/2017/07/18/learning-to-learn/#few-shot-learning",
+        "lesson": "The example meta-learning setup shows training from repeated tasks. Our brightness dial opens the learned-optimizer version of that setup and shows how the outer learning signal depends on a sequence of small updates.",
+        "label": "Paths included in outer differentiation",
+        "anchor": "visual-2-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -8121,6 +8796,12 @@
                   "source": "https://arxiv.org/pdf/1606.04474v2#page=4"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Paths included in outer differentiation",
+              "alt": "A two-step toy optimizer has the same forward states under two differentiation rules. Dropping a dependence through the second gradient changes the outer derivative.",
+              "refs": []
             }
           ],
           "ref": "Section 2 · Figure 2",
@@ -8259,8 +8940,8 @@
           "source": "https://arxiv.org/pdf/1606.04474v2#page=16"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 13,
+      "controls": 13
     },
     {
       "id": "react",
@@ -8271,6 +8952,13 @@
       "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
       "authors": "Shunyu Yao et al.",
       "source": "https://arxiv.org/abs/2210.03629v3",
+      "reading": {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "url": "https://react-lm.github.io/",
+        "lesson": "Follow the Wikipedia and household traces and distinguish each action from the reply it receives. Our drawings let you inspect when a failed search should switch to a fallback and how new evidence can redirect the next action.",
+        "label": "Follow-up after a miss",
+        "anchor": "worked-example"
+      },
       "tables": 2,
       "topics": [
         {
@@ -8308,6 +8996,12 @@
                   "source": "https://arxiv.org/pdf/2210.03629v3#page=5"
                 }
               ]
+            },
+            {
+              "anchor": "visual-2-2",
+              "label": "Wikipedia action attempts",
+              "alt": "An unsuccessful search exhausts its seven-step budget, switching the answer route from another tool attempt to the Chain-of-Thought fallback.",
+              "refs": []
             }
           ],
           "ref": "§§3.2–3.3 · Figure 2 and Table 1",
@@ -8374,8 +9068,8 @@
           "source": "https://arxiv.org/pdf/2210.03629v3#page=8"
         }
       ],
-      "figures": 10,
-      "controls": 10
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "scaling",
@@ -8386,6 +9080,13 @@
       "title": "Scaling Laws for Neural Language Models",
       "authors": "Jared Kaplan, Sam McCandlish et al.",
       "source": "https://arxiv.org/abs/2001.08361v1",
+      "reading": {
+        "title": "Stanford CS336 · Scaling Laws Basics, lecture 9",
+        "url": "https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42",
+        "lesson": "On slide 42, compare training a small model longer with stopping a larger model sooner. Our calculation separates the effect of model size from the work left unfinished at a fixed budget.",
+        "label": "Parameters in millions at a fixed work budget",
+        "anchor": "visual-8-4"
+      },
       "tables": 5,
       "topics": [
         {
@@ -8658,6 +9359,12 @@
                   "source": "https://arxiv.org/pdf/2001.08361v1#page=16"
                 }
               ]
+            },
+            {
+              "anchor": "visual-8-4",
+              "label": "Parameters in millions at a fixed work budget",
+              "alt": "A fixed amount of training work is shared between parameter count and updates. The estimated loss floor falls as the unfinished training penalty grows.",
+              "refs": []
             }
           ],
           "ref": "§§6.1–6.2 · Appendix B, Equations B.3–B.17",
@@ -8684,8 +9391,8 @@
           "source": "https://arxiv.org/pdf/2001.08361v1#page=17"
         }
       ],
-      "figures": 19,
-      "controls": 19
+      "figures": 20,
+      "controls": 20
     },
     {
       "id": "illustrated",
@@ -8696,6 +9403,13 @@
       "title": "The Illustrated Transformer",
       "authors": "Jay Alammar",
       "source": "https://jalammar.github.io/illustrated-transformer/",
+      "reading": {
+        "title": "Transformer Explainer · Georgia Tech Polo Club",
+        "url": "https://poloclub.github.io/transformer-explainer/",
+        "lesson": "This interactive explanation uses GPT-2 to show how attention heads rejoin. Our translation exercise isolates that shared operation with two small output rows and a projection you can check by hand.",
+        "label": "First coordinate from the second head",
+        "anchor": "visual-3-2"
+      },
       "tables": 8,
       "topics": [
         {
@@ -8734,6 +9448,12 @@
               "anchor": "visual-3-1",
               "label": "Head to inspect at “her”",
               "alt": "Two hypothetical heads give larger shares to different source words. Their output strips remain side by side.",
+              "refs": []
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "First coordinate from the second head",
+              "alt": "Two heads each contribute two entries. Connecting lines show how a projection subtracts the first entries and adds the second entries.",
               "refs": []
             }
           ],
@@ -8811,8 +9531,8 @@
           "source": "https://jalammar.github.io/illustrated-transformer/#the-loss-function"
         }
       ],
-      "figures": 13,
-      "controls": 13
+      "figures": 14,
+      "controls": 14
     },
     {
       "id": "patchy-san",
@@ -8823,6 +9543,13 @@
       "title": "Learning Convolutional Neural Networks for Graphs",
       "authors": "Mathias Niepert et al.",
       "source": "https://arxiv.org/abs/1605.05273v4",
+      "reading": {
+        "title": "A Gentle Introduction to Graph Neural Networks",
+        "url": "https://distill.pub/2021/gnn-intro/",
+        "lesson": "Compare the two adjacency matrices for the same graph. Our PATCHY-SAN example shows how renaming devices changes their input IDs while the normalized patch follows their rooted structural roles.",
+        "label": "Number devices in either order",
+        "anchor": "visual-3-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -8880,6 +9607,12 @@
                   "source": "https://arxiv.org/pdf/1605.05273v4#page=5"
                 }
               ]
+            },
+            {
+              "anchor": "visual-3-2",
+              "label": "Number devices in either order",
+              "alt": "Rename the same rooted circuit and compare raw identifiers with roles in the normalized patch.",
+              "refs": []
             }
           ],
           "ref": "§4.3 · Theorems 1–2 · Figure 3",
@@ -8926,8 +9659,8 @@
           "source": "https://arxiv.org/pdf/1605.05273v4#page=7"
         }
       ],
-      "figures": 10,
-      "controls": 10
+      "figures": 11,
+      "controls": 11
     },
     {
       "id": "meta-lstm",
@@ -8938,6 +9671,13 @@
       "title": "Optimization as a Model for Few-Shot Learning",
       "authors": "Sachin Ravi and Hugo Larochelle",
       "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll",
+      "reading": {
+        "title": "Lil’Log · LSTM Meta-Learner",
+        "url": "https://lilianweng.github.io/posts/2018-11-30-meta-learning/#lstm-meta-learner",
+        "lesson": "In the learner and meta-learner diagram, follow support feedback into the weight updates and query feedback into training the optimizer. Our leaf episode also shows why its test predictions use normalization statistics from the current support images.",
+        "label": "Mean used to normalize the query",
+        "anchor": "visual-4-2"
+      },
       "tables": 1,
       "topics": [
         {
@@ -9003,6 +9743,12 @@
               "label": "Normalization stage",
               "alt": "Running averages from a toy support batch carry to its own query, then are cleared before the next episode.",
               "refs": []
+            },
+            {
+              "anchor": "visual-4-2",
+              "label": "Mean used to normalize the query",
+              "alt": "The same query feature is farther above the old episode’s mean than above the current support mean, so its normalized value changes.",
+              "refs": []
             }
           ],
           "ref": "Section 3.4 · Batch normalization",
@@ -9043,8 +9789,8 @@
           "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=9"
         }
       ],
-      "figures": 11,
-      "controls": 10
+      "figures": 12,
+      "controls": 12
     },
     {
       "id": "esl",
@@ -9055,6 +9801,13 @@
       "title": "The Elements of Statistical Learning",
       "authors": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
       "source": "https://hastie.su.domains/ElemStatLearn/",
+      "reading": {
+        "title": "scikit-learn · Nearest Neighbors regression",
+        "url": "https://scikit-learn.org/stable/auto_examples/neighbors/plot_regression.html",
+        "lesson": "This method demonstration compares equal and distance-based weights on the same observations. Try those rules on the bike shop’s two nearest days, then decide whether the forecast alone settles how many bikes to prepare.",
+        "label": "Temperature forecast in °C",
+        "anchor": "visual-6-4"
+      },
       "tables": 2,
       "topics": [
         {
@@ -9689,6 +10442,12 @@
                   "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=234"
                 }
               ]
+            },
+            {
+              "anchor": "visual-6-4",
+              "label": "Temperature forecast in °C",
+              "alt": "Moving a temperature marker between two rental observations changes the shares under inverse-distance weighting. The equally weighted prediction stays fixed.",
+              "refs": []
             }
           ],
           "ref": "Chapter 6 · Kernel Smoothing Methods",
@@ -11224,8 +11983,8 @@
           "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=668"
         }
       ],
-      "figures": 86,
-      "controls": 86
+      "figures": 88,
+      "controls": 88
     }
   ]
 }

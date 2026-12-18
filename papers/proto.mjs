@@ -10,26 +10,29 @@ export default {
       heading: 'Turn each shell into a point',
       text: 'The museum volunteer has a few labeled fan shells and spiral shells. To label an unfamiliar shell, she might compare it with the typical fan and the typical spiral. A **prototypical network** turns that idea into a calculation. It embeds every example in a map and uses the average position of each labeled group as its prototype.\nAn **embedding** is a list of coordinates predicted by a trained neural network. Those coordinates can place similar shells close together even when the raw photographs differ in brightness or orientation. The labeled examples that build these centers are called the **support set**.',
       figure: {
-        alt: 'Labeled fan and spiral shells are mapped to two groups, each with a diamond marking its prototype.',
-        h: 249,
-        draw: (_,g)=>{
-          const {text,path,rect,circle,flow,line}=g;
-          const fan=(x,y)=>path('M'+(x-30)+' '+(y-6)+'q29-41 60 0l-25 28h-10Z','#6746ce',3,'#e6ddff')
-            +line(x-16,y-10,x-3,y+17,'#6746ce',2)+line(x+16,y-10,x+3,y+17,'#6746ce',2)
-            +line(x,y-17,x,y+16,'#6746ce',2);
-          const spiral=(x,y)=>circle(x,y,25,'#c8f2e6','#00796e',3)
-            +path('M'+(x+24)+' '+y+'q0 28-29 16q-23-13-5-29q19-14 22 5q3 12-9 11q-8 0-8-7','#00796e',3);
-          const diamond=(x,y,c)=>path('M'+x+' '+(y-12)+'l12 12-12 12-12-12Z',c,2,c);
-          return rect(21,29,196,176,'#f5f3ff',12)+fan(54,87)+fan(118,84)+fan(182,87)
-            +spiral(54,156)+spiral(118,157)+spiral(182,156)
-            +flow(234,114,306,114)
-            +rect(326,29,294,176,'#f6f8fb',12)
-            +circle(387,68,7,'#6746ce')+circle(422,97,7,'#6746ce')+circle(386,119,7,'#6746ce')
-            +circle(513,102,7,'#00796e')+circle(546,157,7,'#00796e')+circle(570,131,7,'#00796e')
-            +diamond(398,95,'#6746ce')+diamond(543,130,'#00796e')
-            +text(117,232,'Labeled shells',23)+text(477,232,'Embedding map',23);
+        label: 'Shells to embed per class', min: 1, max: 3, step: 1, value: 3, h: 260,
+        alt: 'Each labeled shell becomes a point. As more images enter each class, its diamond moves to the average of its visible points.',
+        draw: (v,g) => {
+          const {text,rect,circle,path,arrow}=g;
+          const groups=[[[320,101],[344,166],[386,107]],[[504,91],[545,134],[480,158]]];
+          const fan='M-20 10Q-38-12 0-20Q38-12 20 10L0 20Z M0 17l-17-23 M0 17l0-30 M0 17l17-23';
+          const spiral='M-19 11q-10-27 13-30 24-2 25 17-1 15-17 14-10 0-7-10 3-7 10-4';
+          let svg=text(101,27,'Support photos',23)+text(434,27,'Learned embedding',23)
+            +rect(267,42,342,147,'#f6f5fb',9)+arrow(215,115,258,115,'#6141c8');
+          groups.forEach((points,i)=>{
+            const x=59+111*i,color=i===0?'#235cb4':'#6141c8';
+            svg+=rect(x-44,66,88,79,i===0?'#dceaff':'#e6ddff',9)
+              +'<g transform="translate('+x+' 106)">'+path(i===0?fan:spiral,color,3)+'</g>'
+              +text(x,180,i===0?'Fan':'Spiral',23,color);
+            const shown=points.slice(0,v);
+            const [a,b]=shown.reduce(([a,b],[x,y])=>[a+x/v,b+y/v],[0,0]);
+            shown.forEach(([x,y])=>{svg+=circle(x,y,9,color,'white',2);});
+            svg+=path('M'+a+' '+(b-14)+'l14 14-14 14-14-14Z','#00796e',3,'none');
+          });
+          return svg+text(320,237,'Prototype = average point for one label',24,'#00796e');
         },
-        note: 'Toy shell images and embeddings. Each shell becomes one circle. The diamonds mark each group’s average position.'
+        readout: v => v===1?'With one support shell per class, the prototype sits on that shell’s point.':'The diamond moves to the average of the '+v+' points for its class.',
+        note: 'Toy shell embeddings. Change the number of labeled examples. Circles mark shell embeddings and diamonds mark class means.'
       }
     },
     {
@@ -110,20 +113,23 @@ export default {
       heading: 'Teach the encoder with hidden answers',
       text: 'Where does the embedding map come from? Training picks a few known categories. It uses some labeled photos to make prototypes and saves other labeled photos as practice queries. If a fan query gets only 5% for the fan label, the training error is large. Adjusting the shared encoder can change where both the query and the support examples land. Repeating these small puzzles teaches a map in which support means help predict the labels of fresh examples.',
       figure: {
-        alt: 'A known fan query initially falls nearer spirals. A toy improved embedding puts it closer to fan examples.',
-        h: 227,
-        draw: (_,g)=>{
-          const {text,circle,rect,path,flow}=g;
-          const diamond=(x,y,c)=>path('M'+x+' '+(y-9)+'l9 9-9 9-9-9Z',c,2,c);
-          const panel=(x,queryX)=>rect(x,52,264,113,'#f5f3fb',12)
-            +circle(x+40,98,6,'#6746ce')+circle(x+91,122,6,'#6746ce')+diamond(x+66,110,'#6746ce')
-            +circle(x+163,99,6,'#00796e')+circle(x+222,121,6,'#00796e')+diamond(x+192,110,'#00796e')
-            +circle(x+queryX,132,10,'#202238','#fff',2);
-          return text(151,31,'Wrong neighbor',23)+panel(19,176)+flow(292,111,345,111)
-            +text(489,31,'Better embedding',23)+panel(357,85)
-            +circle(219,198,8,'#202238')+text(235,205,'Known fan query',23,'#202238',600,'start');
+        label: 'Encoder adjustment (%)', min: 0, max: 100, step: 5, value: 100, h: 274,
+        alt: 'A labeled fan query moves away from the spiral prototype as the toy shared encoder changes. The class means move as support points change too.',
+        draw: (v,g) => {
+          const {text,rect,circle,path,line}=g;
+          const s=v/100, query=420-238*s,fan=170-14*s,spiral=464+16*s;
+          return text(320,30,'Same photos, different embedding map',24)
+            +rect(41,49,558,155,'#f6f5fb',10)
+            +line(fan,148,query,97,'#235cb4',3)+line(spiral,148,query,97,'#6141c8',3)
+            +circle(fan-22,150,8,'#235cb4')+circle(fan+22,150,8,'#235cb4')
+            +circle(spiral-22,150,8,'#6141c8')+circle(spiral+22,150,8,'#6141c8')
+            +path('M'+fan+' 137l13 13-13 13-13-13Z','#235cb4',2,'#dceaff')
+            +path('M'+spiral+' 137l13 13-13 13-13-13Z','#6141c8',2,'#e6ddff')
+            +circle(query,97,13,'#00796e','white',3)+text(query,76,'Known fan query',22,'#00796e')
+            +text(160,242,'Fan prototype',22,'#235cb4')+text(481,242,'Spiral prototype',22,'#6141c8');
         },
-        note: 'Toy sketch of a training effect. Both support and query embeddings are recalculated by the updated encoder.'
+        readout: v => (v<44?'The fan query is closer to the spiral mean.':'The fan query is closer to the fan mean.')+' Both class means come from the newly embedded support.',
+        note: 'Schematic training change. The slider interpolates two maps to expose which points are recomputed. The actual network learns by reducing query classification loss.'
       },
       after: 'For a new shell collection, keep the trained encoder fixed and compute fresh centers from that collection’s labeled photos. The volunteer can introduce an unseen class by providing examples of it. No permanent classifier weight is needed for that class.'
     },
@@ -131,19 +137,24 @@ export default {
       heading: 'Compare accuracy when examples are scarce',
       text: 'In Table 2, the authors tested 600 miniImageNet episodes with five possible labels and five support photos per label. Prototypical Networks reached 68.20% accuracy, compared with 55.31% for Matching Networks with full-context embeddings. With one support photo per label the prototype method reached 49.42%. The authors also varied both the distance rule and the number of training classes. A single mean is most natural for a class whose examples form one compact group in the learned space.',
       figure: {
-        alt: 'In five-way, five-shot miniImageNet episodes, the prototype model scored 68.20%, Matching Networks scored 55.31%, and chance is 20%.',
-        h: 207,
-        draw: (_,g)=>{
-          const {text,rect}=g;
-          let svg=text(20,27,'miniImageNet · 5-way, 5-shot',23,'#202238',650,'start');
-          [['Prototypes',68.20,'#6746ce'],['Matching',55.31,'#285db5'],['Chance',20,'#686982']].forEach(([name,score,color],i)=>{
-            const y=49+i*50;
-            svg+=text(147,y+22,name,22,'#202238',600,'end')+rect(163,y,score*5.4,28,color,5)
-              +text(173+score*5.4,y+23,score.toFixed(i===2?0:2)+'%',22,color,650,'start');
+        label: "Examples per class", min: 1, max: 5, step: 4, value: 1, h: 253,
+        alt: "In five-way miniImageNet episodes, prototype and Matching methods both score higher with five support photos per class than with one.",
+        draw: (v,g) => {
+          const {text,rect,line}=g;
+          const category=["miniImageNet · 1 shot", "miniImageNet · 5 shots"][v===1?0:1], values=[[49.42, 43.56, 20], [68.2, 55.31, 20]][v===1?0:1];
+          const names=["Prototypes", "Matching FCE", "Chance"], colors=['#6141c8','#235cb4','#00796e'];
+          const scale=330/100;
+          let svg=text(320,26,category,24)+line(190,46,190,206,'#686982',2);
+          values.forEach((n,i)=>{
+            const y=55+i*50;
+            svg+=text(175,y+24,names[i],21,'#202238',600,'end')
+              +rect(190,y,n*scale,31,colors[i],5)
+              +text(200+n*scale,y+24,n.toLocaleString('en-US')+"%",21,colors[i],650,'start');
           });
-          return svg;
+          return svg+text(190,226,'0',21,'#61667a');
         },
-        note: 'Selected rows from Table 2 and the calculated 20% chance rate. The matching baseline used full-context embeddings.'
+        readout: v => ["With 1 example per class: Prototypes 49.42%, Matching FCE 43.56%.", "With 5 examples per class: Prototypes 68.20%, Matching FCE 55.31%."][v===1?0:1],
+        note: "Selected rows from Table 2. FCE is full-context embeddings. Chance is 20% on either five-way test."
       }
     }
   ],

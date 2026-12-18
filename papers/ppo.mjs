@@ -10,40 +10,43 @@ export default {
       heading: 'Collect experience with one policy',
       text: 'The cart sees its position and a falling parcel. It can nudge left, nudge right or wait. A **policy** gives a probability to each possible move. Under its current policy, the cart nudges right 40% of the time in the pictured situation. At a different position these numbers could change. With this policy the cart tries a batch of catches, recording what it saw, what move it chose and the reward that followed.',
       figure: {
-        alt: 'A cart under a falling parcel has three possible moves. In this example the old policy nudges right 40 percent of the time.',
-        h: 235,
-        draw: (_, g) => {
-          const {text, path, rect, circle, arrow, line} = g;
-          return path('M52 150H588','#dceaff',12)+line(52,159,588,159,'#285db5',2)
-            +rect(317,98,103,38,'#c8f2e6',8,'#00796e',3)
-            +circle(341,146,10,'#00796e')+circle(397,146,10,'#00796e')
-            +rect(393,19,44,38,'#ffe1bd',6,'#c34e0e',2)+path('M395 34h39m-21-12v15','#c34e0e',2)
-            +arrow(418,66,418,89,'#c34e0e',3)
-            +arrow(298,118,222,118,'#285db5',3)+arrow(438,118,513,118,'#6746ce',4)
-            +text(129,202,'Left 30%',23,'#285db5')+text(320,202,'Wait 30%',23)+text(511,202,'Right 40%',23,'#6746ce');
+        label: 'Draw from 1 to 100', min: 1, max: 100, step: 1, value: 79, h: 270,
+        alt: 'A sample from the old policy selects left, wait or right with probabilities 30, 30 and 40 percent.',
+        draw: (v,g) => {
+          const {text,rect,line,circle,arrow}=g;
+          const move=v<=30?0:v<=60?1:2, c=['#235cb4','#61667a','#6141c8'], x=[165,320,475][move];
+          return text(320,27,'Old policy at this cart position',23)
+            +rect(50,42,162,44,'#dceaff',7)+rect(212,42,162,44,'#f6f5fb',7)+rect(374,42,216,44,'#e6ddff',7)
+            +text(131,73,'Left 30%',21,c[0])+text(293,73,'Wait 30%',21,c[1])+text(482,73,'Right 40%',21,c[2])
+            +circle(50+5.4*(v-.5),104,8,c[move],'#fff',2)
+            +rect(356,121,37,32,'#ffe1bd',4,'#c34e0e',2)+line(375,154,375,172,'#c34e0e',2)
+            +line(103,224,536,224,'#88849c',2)+rect(276,177,88,34,'#f6f5fb',5)
+            +(move===1?'':arrow(320,199,x,199,c[move],4))
+            +rect(x-42,181,84,34,['#dceaff','#f6f5fb','#e6ddff'][move],5,c[move],2)
+            +circle(x-24,218,7,c[move])+circle(x+24,218,7,c[move])
+            +text(320,260,'Recorded move: '+['left','wait','right'][move],23,c[move]);
         },
-        note: 'Toy cart and old policy. All three action probabilities come from the same moment.'
+        readout: v => 'Draw '+v+' records '+(v<=30?'left (30%)':v<=60?'wait (30%)':'right (40%)')+' under the old policy.',
+        note: 'Toy practice. Keep the position fixed and try different random draws. Each attempt records the observed situation, move and resulting reward.'
       }
     },
     {
       heading: 'Compare a move with what usually happens',
       text: 'A catch says that the whole attempt went well. To judge a particular nudge, PPO compares the reward that followed with a **value estimate** for that situation. A value estimate predicts how much reward an attempt can still earn from here under the current policy. In this toy example the estimate is 3. An outcome worth 5 produces advantage +2. An outcome worth 1 produces advantage −2.',
       figure: {
-        alt: 'Two trips begin with the same expected score of 3. The first actually earns 5 for advantage plus 2, and the second earns 1 for advantage minus 2.',
-        h: 232,
-        draw: (_,g)=>{
+        label: 'Reward actually earned', min: 1, max: 5, step: 1, value: 5, h: 250,
+        alt: 'A fixed baseline of 3 is compared with a varying observed return. The signed gap is the toy advantage.',
+        draw: (v,g) => {
           const {text,line,circle,arrow,rect}=g;
-          const x=n=>132+73*n;
-          let svg=text(349,33,'Reward still to come',23)+line(x(3),67,x(3),190,'#6746ce',2);
-          [[99,5,'#00796e','Catch','+2'],[165,1,'#b52e62','Miss','−2']].forEach(([y,n,ink,label,adv])=>{
-            svg+=text(110,y+8,label,22,'#202238',600,'end')+rect(125,y-17,392,34,'#f3eff9',8)
-              +circle(x(3),y,7,'#6746ce')+arrow(x(3)+(n>3?10:-10),y,x(n),y,ink,3)+circle(x(n),y,8,ink)
-              +text(576,y+8,adv,25,ink);
-          });
-          return svg+text(x(3),225,'Expected reward: 3',21,'#6746ce')
-            +text(x(1),129,'1',21,'#b52e62')+text(x(5),129,'5',21,'#00796e');
+          const x=n=>78+n*96,theGap=v-3,col=theGap<0?'#ba3863':theGap>0?'#00796e':'#61667a';
+          let svg=rect(45,86,550,74,'#f6f5fb',10)+line(x(0),120,x(5),120,'#8e8b9e',2)
+            +text(x(3),43,'Expected: 3',24,'#235cb4')+line(x(3),52,x(3),108,'#235cb4',3)+circle(x(3),120,9,'#235cb4');
+          for(let i=0;i<=5;i++) svg+=line(x(i),130,x(i),143,'#8e8b9e',2)+text(x(i),182,String(i),22);
+          if(theGap!==0) svg+=arrow(x(3),92,x(v),92,col,4);
+          return svg+circle(x(v),120,12,col,'#fff',3)+text(320,227,'Advantage = '+v+' − 3 = '+(theGap>0?'+':'')+theGap,27,col);
         },
-        note: 'Toy outcomes. PPO can use rewards from several steps and predictions about later rewards when estimating advantage.'
+        readout: v => v===3?'The outcome matches the expectation. Advantage is 0.':'The outcome is '+Math.abs(v-3)+' points '+(v>3?'above':'below')+' expectation. The toy advantage is '+(v>3?'+':'')+(v-3)+'.',
+        note: 'Toy comparison using a completed return and one fixed value estimate. PPO can also estimate advantage from several rewards and a value forecast.'
       },
       after: 'A positive advantage gives the optimizer a reason to increase the move’s chance. A negative advantage gives it a reason to decrease that chance. A single catch can be lucky, so the optimizer considers many recorded moves together.'
     },
@@ -104,19 +107,26 @@ export default {
       heading: 'Update for a while, then go catch again',
       text: 'PPO freezes a snapshot of the policy that collected the batch. It uses that snapshot as the denominator while it makes several passes through the recorded moves. The policy itself changes during those passes. Its value estimator trains alongside it. After the passes, the new policy collects fresh practice and becomes the next reference.',
       figure: {
-        alt: 'A loop shows the cart collecting outcomes, several updates against a fixed reference, and another collection with the updated policy.',
-        h: 220,
-        draw: (_,g)=>{
-          const {text,rect,circle,path,flow}=g;
-          const stack=(x,y,ink)=>rect(x,y,63,49,'#fff',6,ink,2)+path('M'+(x+10)+' '+(y+15)+'h43 m-43 10h38m-38 10h26',ink,2);
-          return stack(66,51,'#285db5')+text(97,138,'Collect moves',23,'#285db5')
-            +flow(145,77,231,77)+stack(250,44,'#6746ce')+stack(264,50,'#6746ce')+stack(278,56,'#6746ce')
-            +text(295,138,'Train on batch',23,'#6746ce')+flow(355,77,445,77)
-            +rect(473,63,71,40,'#c8f2e6',10,'#00796e',2)+circle(488,108,8,'#00796e')+circle(529,108,8,'#00796e')
-            +text(510,138,'Use new policy',23,'#00796e')+path('M509 153v39H98v-39','#a497c5',2)
-            +text(307,213,'Refresh the reference',21,'#4935a0');
+        label: 'Practice and update stage', min: 1, max: 5, step: 1, value: 3, h: 275,
+        alt: 'A fixed reference and practice buffer remain in place during optimizer passes. They change after the next collection.',
+        draw: (v,g) => {
+          const {text,rect,circle,line,arrow}=g;
+          const train=v>=2&&v<=4,next=v===5,pass=train?v-1:0;
+          let svg=text(320,30,'One batch, several passes',25)
+            +rect(38,55,168,67,'#dceaff',9)+text(122,82,'Saved policy',22,'#235cb4')+text(122,109,next?'New reference':'Old reference',21,'#235cb4')
+            +rect(229,55,180,67,'#e6ddff',9)+text(319,82,'Recorded batch',22,'#6141c8')+text(319,109,next?'New catches':'Same catches',21,'#6141c8')
+            +rect(433,55,169,67,'#c8f2e6',9)+text(517,82,'Live policy',22,'#00796e')+text(517,109,pass?'After pass '+pass:next?'Collecting':'Collecting',21,'#00796e')
+            +arrow(204,144,231,144,next?'#00796e':'#235cb4')+arrow(407,144,436,144,train?'#6141c8':'#b8b4c7');
+          for(let i=1;i<=5;i++){
+            const x=85+(i-1)*118;
+            if(i<5) svg+=line(x+17,192,x+101,192,'#c7c3d0',3);
+            svg+=circle(x,192,i===v?19:11,i===v?'#6141c8':'#e6ddff')
+              +text(x,238,['Collect','Pass 1','Pass 2','Pass 3','Collect'][i-1],21);
+          }
+          return svg;
         },
-        note: 'Toy workflow based on Algorithm 1. Data collection, policy training, and the reference are distinct steps.'
+        readout: v => v===1?'Collect with the old policy and save that policy as the reference.':v===5?'Collect with the updated policy. The new batch gets its own reference.':'Pass '+(v-1)+': the live policy changes. The recorded catches and old-policy probabilities stay fixed.',
+        note: 'Toy version of Algorithm 1 with three optimizer passes. The denominator comes from the policy that generated each recorded move.'
       },
       after: 'A deployed cart only needs the learned policy to choose a move. It can act without a training batch, advantage estimates, or clipping at decision time.'
     },
@@ -124,20 +134,25 @@ export default {
       heading: 'Measure what clipping changed',
       text: 'Table 1 compares settings on seven simulated movement tasks with three runs each. Clipping at 0.20 scored 0.82 on the authors’ normalized scale, while the version without clipping or a penalty scored −0.39. On each task a random policy anchored zero and the best result anchored one. The below-zero average was driven by very poor performance on the half-cheetah task. The best clipping value here comes from this benchmark.',
       figure: {
-        alt: 'Over seven movement tasks the normalized scores were negative 0.39 without clipping or penalty, then 0.76, 0.82, and 0.70 with three clipping settings.',
-        h: 257,
-        draw: (_,g) => {
-          const {text, rect, line} = g;
-          const zero=355;
-          let svg=text(20,29,'Average normalized reward',23,'#202238',650,'start');
-          [['No clip or penalty',-.39],['Clip 0.10',.76],['Clip 0.20',.82],['Clip 0.30',.70]].forEach(([name,n],i)=>{
-            const y=49+43*i, w=Math.abs(n)*211, color=n<0?'#b52e62':i===2?'#6746ce':'#285db5';
-            svg+=text(181,y+22,name,21,'#202238',600,'end')+rect(n<0?zero-w:zero,y,w,27,color,4)
-              +text(n<0?zero-w-7:zero+w+9,y+22,n.toFixed(2).replace('-','−'),22,color,650,n<0?'end':'start');
+        label: 'Setting to inspect', min: 1, max: 4, step: 1, value: 3, h: 282,
+        alt: 'On a shared scale, three clipping settings score above zero and the run without clipping or a penalty scores below zero.',
+        draw: (v,g) => {
+          const {text,rect,line,circle}=g;
+          const scores=[-.39,.76,.82,.70], names=['No clip or penalty','Clip at 0.10','Clip at 0.20','Clip at 0.30'];
+          const zero=350, scale=212;
+          let svg=text(320,26,'Normalized mean across seven tasks',24)+line(zero,48,zero,226,'#61667a',2);
+          scores.forEach((s,i)=>{
+            const y=54+i*44, active=i===v-1,color=s<0?'#ba3863':'#6141c8';
+            if(active) svg+=circle(22,y+15,7,color);
+            svg+=text(177,y+23,names[i],20,'#202238',600,'end')
+              +rect(zero+Math.min(0,s)*scale,y,Math.abs(s)*scale,31,active?color:s<0?'#ffdeeb':'#e6ddff',4)
+              +text(s<0?zero+s*scale-7:zero+s*scale+8,y+23,s.toFixed(2),21,color,600,s<0?'end':'start');
           });
-          return svg+line(zero,43,zero,216,'#686982',1.5)+text(zero,239,'0',21);
+          return svg+line(zero+scale,222,zero+scale,235,'#61667a',2)
+            +text(350,263,'0 = random policy',21,'#61667a')+text(544,263,'1 = best per task',21,'#61667a');
         },
-        note: 'Selected rows from Table 1. The score summarizes 21 runs for each setting.'
+        readout: v => ['With no clip or penalty, the mean is −0.39. One task accounts for most of the shortfall.','Clipping at 0.10 gives a mean of 0.76.','Clipping at 0.20 gives the highest mean in these rows, 0.82.','Clipping at 0.30 gives a mean of 0.70.'][v-1],
+        note: 'Selected rows from Table 1. Each setting uses 21 runs across seven tasks. Here the control highlights real comparisons on the same scale.'
       }
     }
   ],

@@ -56,16 +56,18 @@ export default {
       heading:'Open a route from vision to language',
       text:'Flamingo starts from a pretrained language model that already knows how to form an answer. During multimodal pre-training the vision and language backbones stay frozen. Newly inserted **cross-attention** layers let text positions query visual tokens. A learned gate multiplies the new response before it is added to the existing text state. At zero, it leaves that text state exactly as it was.',
       figure:{
-        h:223,label:'Toy gate gain (%)',min:-100,max:100,step:10,value:50,
+        h:269,label:'Toy gate gain (%)',min:-100,max:100,step:10,value:50,
         alt:'An existing text value of 2 receives a gated visual update of 4, changing the sum as gain moves.',
         note:'Toy scalar addition that isolates a residual gate in Figure 5. The real network uses tanh of a learned parameter and adds a vector.',
         draw(v,g){
-          const {text,rect,arrow}=g,n=2+4*v/100;
+          const {text,rect,arrow,line,circle}=g,n=2+4*v/100,x=320+1.94*v;
           return text(95,32,'Text state',23)+text(316,32,'Visual update',23)+text(535,32,'Combined',23)+
             rect(36,75,119,69,'#dceaff',9)+text(95,118,'2',28,'#235cb4')+
             text(188,118,'+',28)+rect(218,75,193,69,'#e6ddff',9)+text(316,117,'4 × '+(v/100).toFixed(1),26,'#6141c8')+
             arrow(423,109,457,109)+rect(466,75,137,69,'#c8f2e6',9)+text(535,117,n.toFixed(1),27,'#00796e')+
-            text(320,201,v===0?'The text state passes through unchanged.':'The extra route changes the text state.',22);
+            line(126,181,514,181,'#d6cbe8',3)+line(320,166,320,195,'#7e708e',2)+
+            (v===0?circle(320,181,7,'#61667a'):arrow(320,181,x,181,v<0?'#ba3863':'#00796e',4))+
+            text(320,243,v===0?'The text state passes through unchanged.':v<0?'The gate subtracts a visual update.':'The gate adds a visual update.',22);
         },
         readout(v){return 'Text 2 plus a gated update of '+(4*v/100).toFixed(1)+' gives '+(2+4*v/100).toFixed(1)+'.';}
       },

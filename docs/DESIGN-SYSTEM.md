@@ -24,11 +24,13 @@ An effective introduction lets the reader try something immediately. Show the ex
 | What could they misunderstand? | A large share proves neither grammatical understanding nor causation. |
 | Where is the evidence? | Vaswani et al., Equation 1, Figure 3 and Table 2, each serving a different purpose. |
 
-### What to borrow from a strong explanation
+### Choose a visual reference for this guide
 
 Jay Alammar’s [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) starts with translation, opens the encoder and decoder, follows vectors, works through attention on individual positions and then expands to matrices, heads and decoding. A reader who gets lost in a dot product can still say where it belongs.
 
-Use that progression with original writing, examples and artwork. Follow one example longer than feels necessary. Add a way to test a prediction. Keep primary evidence beside each result. The teaching reference helps us decide **how to explain**. The original paper determines **what we can claim**.
+For each new guide find and read an illustrated explanation of that paper. If only the method has a useful diagram, name the exact operation it explains. Identify the step a novice could miss. Build a fresh worked example in the decodeLLMs palette, with original artwork, wording and controls. Link to the source beside the exercise. Never embed a screenshot, crop or borrowed diagram.
+
+Follow one example longer than feels necessary. Add a way to test a prediction. Keep primary evidence beside each result. The teaching reference helps us decide **how to explain**. The original paper determines **what we can claim**.
 
 ## 2. Plan the reading experience
 
@@ -268,7 +270,7 @@ export default {
 
 - Return SVG contents from `draw(v, g)`. The renderer supplies a `640 × h` viewBox, accessible name, controls and caption. Use `g.text` for escaped labels. Its coordinates are on the text baseline. `g.rect` uses the upper left, while `g.tag` uses the center.
 - Use `g.circle`, `g.line`, `g.path`, `g.arrow` and `g.flow` to draw the actual subject. Leave padding around arrowheads. Use a unique prefix for any gradient, mask or clip-path IDs on the same page.
-- A static figure needs `alt`, `h` and `draw`. The validator also requires a useful caption in `note`. For an interactive one add `label`, `min`, `max`, `step`, `value` and a human-readable `readout`. Choose a default that falls exactly on a step.
+- A supporting static figure needs `alt`, `h` and `draw`. The validator also requires a useful caption in `note`. For an interactive one add `label`, `min`, `max`, `step`, `value` and a human-readable `readout`. Choose a default that falls exactly on a step.
 - The builder renders the default SVG, then serializes the interactive functions for the browser. Define helpers inside the functions. A variable captured from the module may work at build time and fail on first input. Avoid network requests, unseeded randomness and mutable global state.
 - Prose fields accept plain text, paragraph breaks and simple `**bold**` emphasis where the renderer supports it. Supply `heading`, `text`, `figure`, then optional `after` and `aside`. The **In this guide** outline uses the rendered section headings, so keep each one distinct. Use `aside.ref` to identify the precise paper location. Place one closing sentence in `takeaway` before the transfer question.
 
@@ -342,10 +344,11 @@ Draw the idea with the library’s own shapes. Keep the original order of operat
 Use a short lowercase ID throughout. Work in a clean checkout and pair each new file with the corresponding Transformer example. Read [the annotated review](VISUAL-REVIEW.md) for examples across other fields.
 
 1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `category`, numeric `year` and a headline. Choose an existing category unless updating the category rules and filters too. Add an original `save(id, background, artwork)` call in `covers.mjs`. The drawing area is 440 × 200.
-2. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Include at least three walkthrough figures, two interactive examples, a math or evidence aside, a takeaway and a transfer question with an answer.
+2. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Give every opening concept its own interactive diagram. Include at least three walkthrough figures, a math or evidence aside, a takeaway and a transfer question with an answer.
 3. Add `depth/<id>.mjs`. Export an array of at least four substantial, uniquely headed topics. Cover the full argument even when this needs many more sections. Include at least one comparison table with a header and consistent columns.
 4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.
 5. Export the new animations from `visuals/<id>.mjs`. Every deeper topic needs a working interactive visual. Map every registered figure to an animation. When a topic has two distinct operations, give each space to be read separately.
+6. Add an entry keyed by guide ID in `research/visual-readings.json`. Use `title`, the verified HTTPS `url`, the exact unique slider `label` and a short `lesson` telling readers what to compare. Open the link, check the artwork and anchor, then verify that the new drawing teaches the comparison. See the [examples](VISUAL-SOURCES.md).
 
 ### Wire a deeper topic to a drawing
 
@@ -407,7 +410,7 @@ python3 qa/design-pdf.py
 ```
 
 - Open the built page with a local web server. Find a source figure from the index, jump to its control, then open the PDF. Verify the caption and page by eye. Count lettered panels separately in the review.
-- Check clipping at 320, 390, 768 and 1280 px in both themes. Pause and replay with a keyboard. Enlarge the drawing on a phone. Verify reduced motion, focus and an explanation usable without animation.
-- Recheck the [paper map](PAPER-MAP.md), [figure map](FIGURE-MAP.md) and `coverage.json`. Commit the source, tests and generated indexes. Rebuild the guide PDF when the instructions change. Use [the deployment guide](../DEPLOYMENT.md) to verify the release.
+- Check clipping at 320, 390, 768 and 1280 px in both themes. Check each step and replay with a keyboard. Return to the contents, including with reduced motion. Check that the text below a playing figure stays in place. Enlarge the drawing on a phone. Verify reduced motion, focus and an explanation usable without animation.
+- Recheck [visual sources](VISUAL-SOURCES.md), the [paper map](PAPER-MAP.md), [figure map](FIGURE-MAP.md) and `coverage.json`. Commit the source, tests and generated indexes. Rebuild the guide PDF when the instructions change. Use [the deployment guide](../DEPLOYMENT.md) to verify the release.
 
 A passing test establishes structure and behavior. It takes a reader to catch a misleading axis, a wrong unit or a missing argument. Have a second reader explain the example without the paper, then compare that explanation with the authors’ actual claim.

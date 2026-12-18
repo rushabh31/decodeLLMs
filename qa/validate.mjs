@@ -36,6 +36,7 @@ for (const c of selected) {
     const html = addOutline(article(p,depth))
     assert.equal(html.match(/href="#step-/g)?.length, p.sections.filter(s => s.heading).length, c.id + ' outline')
     sections=p.sections
+    for(const s of sections)if(s.heading)assert(s.figure?.label,c.id+' missing interactive concept diagram in '+s.heading)
   }
   for (const [i,s] of [...sections,...depth,...depth.flatMap(s=>s.art.map(figure=>({figure})))].entries()) {
     const f=s.figure
@@ -52,18 +53,16 @@ for (const c of selected) {
     const aligned=v=>Math.abs(v-Math.round(v))<1e-6
     assert(aligned(total)&&aligned((f.value-f.min)/(f.step??1)),label+' step alignment')
     const geometry=new Set()
-    const values=f.anchor?Array.from({length:Math.round(total)+1},(_,i)=>+(f.min+i*(f.step??1)).toFixed(8)):new Set([f.min,f.value,f.max])
+    const values=Array.from({length:Math.round(total)+1},(_,i)=>+(f.min+i*(f.step??1)).toFixed(8))
     for (const v of values) {
       const svg = draw(v, PI), summary = readout(v)
       assert(nonempty(summary) && nonempty(svg),label+' empty at '+v)
       assert(!/NaN|undefined|Infinity/.test(svg + summary),label+' invalid at '+v)
-      if(f.anchor)geometry.add(svg.replace(/<text[^>]*>.*?<\/text>/gs,''))
+      geometry.add(svg.replace(/<text[^>]*>.*?<\/text>/gs,''))
       count++
     }
-    if(f.anchor){
-      assert(geometry.size>1,label+' only changes words: '+f.label)
-      checked++
-    }
+    assert(geometry.size>1,label+' only changes words: '+f.label)
+    checked++
   }
 }
-console.log(selected.length+' guides checked, '+count+' slider states verified, including every step in '+checked+' companion illustrations.')
+console.log(selected.length+' guides checked, '+count+' slider states verified, covering all steps in '+checked+' interactive SVG illustrations.')

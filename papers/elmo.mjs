@@ -35,17 +35,19 @@ export default {
       heading: 'Read in both directions',
       text: 'During training, one language model moves left to right. Given “ended with a,” it practices predicting the word that came next. A second language model goes right to left. Given “at third base” in reverse order, it practices predicting the word that came before. In this sentence the hidden answer for both exercises is “play.” Ordinary text provides the answer key.\nWhen we later want a vector for “play,” we let each model read through that word and keep its internal **state**, the numbers it has calculated so far. The forward state has seen “ended with a play.” The backward state has seen “base third at play.” That backward state carries a clue that the forward pass has yet to see.',
       figure: {
-        alt: 'A forward pass reads ended with a play and a backward pass reads at third base in reverse toward play. Both supply context for play.',
-        h: 254,
-        note: 'This shows how context reaches a word while extracting features. During language-model training, each direction predicts from one side only.',
+        alt: 'Reveal the forward state, then the backward state, then place both states end to end at play.',
+        label:'How context reaches “play”',min:1,max:3,step:1,value:3,h:255,
+        note: 'This shows feature extraction after language-model training. The directional states are joined at the same word position.',
+        readout:v=>['Forward state has read “ended with a play”','Backward state has read “base third at play”','The two states become consecutive parts of one feature vector'][v-1],
         draw: (v, g) => {
           const {text, tag, flow, rect, line} = g;
-          let svg = text(173, 34, 'Read forward', 25, '#285db5') + text(467, 34, 'Read backward', 25, '#00796e');
-          svg += flow(72, 64, 289, 64, '#285db5') + flow(568, 64, 351, 64, '#00796e');
-          svg += tag(147, 117, 'ended with a', '#dceaff', '#285db5', 211, 50, 24) + tag(320, 117, 'play', '#e6ddff', '#6746ce', 103, 50, 26) + tag(493, 117, 'at third base', '#c8f2e6', '#00796e', 211, 50, 24);
-          svg += line(292, 147, 276, 174, '#285db5', 3) + line(348, 147, 364, 174, '#00796e', 3);
-          svg += rect(225, 177, 94, 27, '#285db5', 5) + rect(321, 177, 94, 27, '#00796e', 5);
-          return svg + text(320, 235, 'Joined context features', 23, '#6746ce');
+          const left=v!==2,right=v!==1,leftInk=left?'#285db5':'#61667a',rightInk=right?'#00796e':'#61667a';
+          let svg=text(173,34,'Read forward',25,leftInk)+text(467,34,'Read backward',25,rightInk);
+          svg+=(left?flow(72,64,289,64,leftInk):line(72,64,289,64,'#e5e0ee'))+(right?flow(568,64,351,64,rightInk):line(568,64,351,64,'#e5e0ee'));
+          svg+=tag(147,117,'ended with a',left?'#dceaff':'#f0edf7',leftInk,211,50,24)+tag(320,117,'play','#e6ddff','#6746ce',103,50,26)+tag(493,117,'at third base',right?'#c8f2e6':'#f0edf7',rightInk,211,50,24);
+          if(left)svg+=line(292,147,v===3?276:174,176,leftInk,3)+rect(v===3?225:126,179,94,26,leftInk,5);
+          if(right)svg+=line(348,147,v===3?364:466,176,rightInk,3)+rect(v===3?321:420,179,94,26,rightInk,5);
+          return svg+text(320,237,['Left context at “play”','Right context at “play”','Joined forward and backward states'][v-1],23,'#6746ce');
         }
       }
     },
@@ -55,17 +57,19 @@ export default {
       figure: {
         alt: 'With the left context fixed, choosing third base or Broadway changes the toy backward number and the second entry in the joined upper state.',
         label: 'Words after “play”', min: 1, max: 2, step: 1, value: 1,
-        h: 242,
+        h: 270,
         note: 'Toy values trace one number per direction. The learned states contain many numbers, whose individual meanings are generally mixed.',
         readout: v => v === 1 ? '“at third base” · joined state [0.3, 0.9]' : '“on Broadway” · joined state [0.3, 0.1]',
         draw: (v, g) => {
-          const {text, tag, arrow} = g;
+          const {text, tag, arrow, rect} = g;
           const right = v === 1 ? '0.9' : '0.1';
           let svg = text(320, 32, 'ended with a play', 24, '#202238') + text(320, 64, v === 1 ? 'at third base' : 'on Broadway', 25, '#00796e');
           svg += tag(163, 124, 'Forward  [0.3]', '#dceaff', '#285db5', 212, 47, 24);
           svg += tag(477, 124, `Backward  [${right}]`, '#c8f2e6', '#00796e', 238, 47, 24);
           svg += arrow(183, 153, 271, 177, '#285db5') + arrow(457, 153, 369, 177, '#00796e');
-          return svg + tag(320, 209, `Upper state  [0.3, ${right}]`, '#e6ddff', '#6746ce', 336, 46, 25);
+          return svg + tag(320, 209, `Upper state  [0.3, ${right}]`, '#e6ddff', '#6746ce', 336, 46, 25)+
+            rect(158,243,143,10,'#dceaff',4)+rect(158,243,43,10,'#285db5',4)+
+            rect(329,243,143,10,'#c8f2e6',4)+rect(329,243,143*Number(right),10,'#00796e',4);
         }
       },
     },
@@ -109,22 +113,19 @@ export default {
       text: 'Table 4 puts the baseball and theater distinction to a real test. The closest contextual match to “play” in a Broadway sentence came from a passage about actors and their roles. When the query occurrence was about a ground ball, the closest match came from another baseball passage. Those examples illustrate what the learned vectors can capture. The paper also measures downstream performance on six separate tasks.',
       after: 'In Table 1, a passage question-answering system rose from 81.1 to 85.8 on word-overlap F1, a score that balances extra words and missing ones in the predicted answer. On deciding whether one sentence follows from another, accuracy rose by 0.7 points. The size of the gain depended on what the task demanded and on the baseline that received the added vector.',
       figure: {
-        alt: 'On SQuAD, baseline and ELMo scores were 81.1 and 85.8 F1. On SNLI, they were 88.0 and 88.7 percent accuracy.',
-        h: 260,
+        alt: 'Compare baseline and ELMo performance on passage questions or sentence inference. The amount of improvement changes with the task.',
+        label:'Downstream test',min:1,max:2,step:1,value:1,h:224,
+        readout:v=>v===1?'Passage questions · ELMo raises overlap F1 from 81.1 to 85.8.':'Sentence inference · ELMo raises accuracy from 88.0% to 88.7%.',
         note: 'Two tasks from Table 1, each shown in its original metric. Filled dots represent the model with ELMo.',
         draw: (v, g) => {
           const {text, rect, circle} = g;
-          let svg = '';
-          for (const [i, [name, base, elmo]] of [['Passage questions · SQuAD F1', 81.1, 85.8], ['Sentence inference · SNLI accuracy', 88.0, 88.7]].entries()) {
-            const y = 29 + 124 * i;
-            svg += text(23, y, name, 24, '#202238', 700, 'start');
-            svg += circle(40, y + 35, 7, '#fff', '#686982', 3) + text(58, y + 42, base.toFixed(1), 22, '#686982', 650, 'start');
-            svg += rect(137, y + 23, 392, 24, '#f0eef6', 7) + rect(137, y + 23, 3.92 * base, 24, '#d3d0e0', 7);
-            svg += circle(40, y + 72, 7, '#6746ce') + text(58, y + 79, elmo.toFixed(1), 22, '#6746ce', 650, 'start');
-            svg += rect(137, y + 60, 392, 24, '#f0eef6', 7) + rect(137, y + 60, 3.92 * elmo, 24, '#6746ce', 7);
-            svg += text(550, y + 62, `+${(elmo - base).toFixed(1)}`, 23, '#6746ce');
+          const [name,base,elmo]=[['Passage questions · SQuAD F1',81.1,85.8],['Sentence inference · SNLI accuracy',88.0,88.7]][v-1];
+          let svg=text(320,30,name,24);
+          for(const [i,[label,n,ink]] of [['Baseline',base,'#686982'],['With ELMo',elmo,'#6746ce']].entries()){
+            const y=65+i*58;
+            svg+=text(25,y+22,label,23,ink,650,'start')+rect(165,y,364,28,'#f0eef6',6)+rect(165,y,3.64*n,28,ink,6)+text(594,y+22,n.toFixed(1),23,ink);
           }
-          return svg;
+          return svg+text(320,205,'+'+(elmo-base).toFixed(1)+' points',24,'#00796e');
         }
       }
     }

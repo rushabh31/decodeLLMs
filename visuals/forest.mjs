@@ -123,5 +123,26 @@ export default [
     },
     readout(v) {return 'Mean of '+v+' included predictions is '+([140,160,150,148,152].slice(0,v).reduce((a,b)=>a+b)/v).toFixed(1)+' grams.'},
     note:'Teaching exercise. Each selected tree returns a number. Their mean is the regression forecast.'
+  },
+  {
+    section:3,refs:[],h:262,label:'Apple to evaluate out of bag',min:1,max:5,step:1,value:4,
+    alt:'For each apple, only trees whose bootstrap samples excluded it can vote out of bag.',
+    draw(v,g){
+      const {text,rect,circle}=g
+      const seen=[[1,2,3,5],[2,3,4],[1,3,4,5],[1,2,3,5]],votes=['Keep','Reject','Reject','Keep']
+      return text(25,31,'Out-of-bag check for apple '+['A','B','C','D','E'][v-1],23,'#202238',650,'start')
+        +seen.map((ids,i)=>{
+          const y=54+i*49,eligible=!ids.includes(v)
+          return rect(24,y,592,39,eligible?'#c8f2e6':'#f2f0f7',7)
+            +text(44,y+27,'Tree '+(i+1),22,'#202238',650,'start')
+            +text(208,y+27,eligible?'Missed it':'Saw it',22,eligible?'#00796e':'#61667a')
+            +circle(340,y+19,6,eligible?'#00796e':'#b9b3ca')
+            +text(466,y+27,eligible?votes[i]+' counts':'Vote excluded',22,eligible?'#00796e':'#61667a')
+        }).join('')
+    },
+    readout(v){
+      return ['Only tree 2 missed apple A. Its toy vote is reject.','Only tree 3 missed apple B. Its toy vote is reject.','Every displayed tree saw apple C. It has no out-of-bag vote here.','Trees 1 and 4 missed apple D. Two keep votes give keep.','Only tree 2 missed apple E. Its toy vote is reject.'][v-1]
+    },
+    note:'The exclusion pattern comes from the four illustrated bootstrap samples. Leaf votes are invented separately for this exercise. In a real forest, an apple may have many eligible votes.'
   }
 ]

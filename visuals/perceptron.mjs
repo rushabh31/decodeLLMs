@@ -70,5 +70,24 @@ export default [
     +rect(57,123,528,29,'#e6ddff',6)+rect(57,123,528*.9**v,29,'#00796e',6)
     +text(320,193,'All bits right: '+(100*.9**v).toFixed(1)+'%',24,'#00796e')},
   readout(v){return 'For '+v+' independent bits, the chance all are correct is 0.9 to the power '+v+', or '+(100*.9**v).toFixed(1)+'%.'},
-  note:'Teaching calculation motivated by Figure 12, not its curves. The original varies the size of the association system and compares numbers of bits.'}
+  note:'Teaching calculation motivated by Figure 12, not its curves. The original varies the size of the association system and compares numbers of bits.'},
+  {
+    section:3,refs:[],h:248,
+    label:'Shift between the two flashes',
+    min:0,max:3,step:1,value:1,
+    alt:'Two stimuli light contiguous pairs on the same sensor strip. Each adjacent pair has its own association unit. The strip shows whether the trained unit fires for both stimuli.',
+    draw(v,g){
+      const {text,rect,line}=g
+      const cells=(y,start,ink,fill)=>Array.from({length:5},(_,i)=>rect(220+i*73,y,61,35,i>=start&&i<start+2?ink:fill,6)).join('')
+      return text(24,60,'Training flash',23,'#285db5',650,'start')+cells(34,0,'#285db5','#dceaff')
+        +text(24,117,'New flash',23,'#6746ce',650,'start')+cells(91,v,'#6746ce','#e6ddff')
+        +line(220,144,354,144,'#00796e',3)+line(220,141,220,151,'#00796e',3)+line(354,141,354,151,'#00796e',3)
+        +text(286,178,'Trained pair',22,'#00796e')
+        +text(320,227,v===0?'A1 fires for both flashes':'A1 fires only for the training flash',23,v===0?'#00796e':'#b52e62')
+    },
+    readout(v){
+      return ['The flashes share both original sensors. The reinforced A1 unit fires for both.','The flashes share one sensor. A1 needs both original lights, so it is silent on the new flash.','The two flashes share no sensor. A1 is silent on the new flash.','The flashes are far apart and A1 is silent on the new flash.'][v]
+    },
+    note:'Toy fixed-threshold circuit. Sensor overlap is a different quantity from shared association activity, and one shared light is insufficient for this unit.'
+  }
 ]

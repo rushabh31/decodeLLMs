@@ -165,5 +165,38 @@ export default [
 7
 ]
 ]
+},
+{
+  label: "Number devices in either order",
+  min: 1,
+  max: 2,
+  step: 1,
+  value: 1,
+  h: 246,
+  alt: "Rename the same rooted circuit and compare raw identifiers with roles in the normalized patch.",
+  note: "Toy labeled patch with distinct structural roles. The illustrative labels, distances and edge arrangement are held fixed. Algorithm 4 also handles tied labels through canonicalization.",
+  draw: (v,g)=>{
+
+  const {text,rect,circle,line}=g;
+  const ids=v===1?['1','2','3','4']:['4','1','3','2'], roles=['Hub','Near A','Near B','Far'];
+  const pts=[[142,103],[76,61],[207,61],[49,152]];
+  let art=text(164,27,'Input device IDs',23,'#202238',700)+text(492,27,'Normalized roles',23,'#202238',700);
+  for(const [a,b] of [[0,1],[0,2],[1,3]])art+=line(...pts[a],...pts[b],'#a4a0ba',3);
+  for(const [i,[x,y]] of pts.entries())art+=circle(x,y,20,'#dceaff','#235cb4',2)+text(x,y+8,ids[i],23,'#235cb4',700);
+  const orders=[...ids].sort();
+  for(const [i,name] of roles.entries()){
+    const y=45+41*i;
+    art+=text(340,y+24,'ID '+ids[i],20,'#235cb4',650,'end')+rect(358,y,260,35,'#e6ddff',6)
+      +text(489,y+25,name,21,'#6141c8',700);
+    art+=line(310,45+41*orders.indexOf(ids[i])+16,354,y+17,i%2?'#235cb4':'#6141c8',2);
+  }
+  return art+text(320,224,'Positions follow structural roles',22,'#202238',700);
+
+},
+  readout: v=>v===1?"The root appears first in the paper’s normalized order.":"The root is now numbered four but remains in the first slot. Renaming preserved the graph.",
+  section: 3,
+  refs: [
+
+]
 }
 ];

@@ -7,14 +7,23 @@ export default {
       heading:'Separate the suggested move from the likely outcome',
       text:'Suppose AlphaGo considers two candidate moves, A and B. A **policy network** gives each legal move a probability. A **value network** estimates how good a position is for the player to move. Those answer different questions. A may look like a move a strong human would choose. Looking ahead may show that B leaves a stronger position after the replies.',
       figure:{
-        h:209,alt:'One board position passes separately to a network that suggests moves and a network that estimates an outcome.',
-        draw(v,g){
-          return g.rect(33,66,165,59,'#dceaff',10)+g.text(116,103,'Position',24,'#235cb4')
-            +g.flow(211,94,355,57)+g.flow(211,97,355,148,'#00796e')
-            +g.rect(369,31,231,58,'#e6ddff',9)+g.text(485,69,'Policy · suggest moves',22,'#4935a0')
-            +g.rect(369,118,231,61,'#c8f2e6',9)+g.text(487,157,'Value · predict outcome',22,'#00796e');
+        label: 'Which prediction to inspect', min: 1, max: 2, step: 1, value: 1, h: 271,
+        alt: 'An abstract position can enter a policy network, which suggests moves, or a value network, which rates the current position.',
+        draw: (v,g) => {
+          const {text,rect,circle,line,arrow}=g;
+          const policy=v===1,violet='#6141c8',green='#00796e';
+          return rect(25,112,142,57,'#dceaff',10)+text(96,148,'Position',23,'#235cb4')+circle(192,139,7,'#235cb4')
+            +line(167,139,192,139,'#235cb4',3)
+            +arrow(192,137,261,78,policy?violet:'#a6a1b6',policy?5:2)
+            +arrow(192,141,261,202,policy?'#a6a1b6':green,policy?2:5)
+            +rect(270,47,177,60,policy?'#e6ddff':'#f6f5fb',9)+text(358,85,'Policy network',22,violet)
+            +rect(270,171,177,60,policy?'#f6f5fb':'#c8f2e6',9)+text(358,209,'Value network',22,green)
+            +(policy?arrow(456,77,484,77,violet)+text(545,66,'A  70%',23,violet)+text(545,99,'B  30%',23,violet)
+              :arrow(456,201,484,201,green)+text(548,189,'Position',21,green)+text(548,222,'value +0.4',22,green))
+            +text(320,260,policy?'Which move looks promising?':'How well might this position turn out?',23);
         },
-        note:'Original abstract positions. The guide follows a toy decision tree, without replaying any real match moves.'
+        readout: v => v===1?'Toy policy: 70% for A, 30% for B. These are move probabilities.':'Toy value: +0.4 on a scale from loss (−1) to win (+1) for the player to move.',
+        note: 'Original abstract position with invented outputs. A position value answers a different question from the probability of choosing move A.'
       }
     },
     {

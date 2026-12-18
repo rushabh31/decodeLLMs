@@ -1,0 +1,344 @@
+{
+  "a3c": {
+    "title": "Lil’Log · Policy Gradient Algorithms",
+    "url": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#a3c",
+    "lesson": "The A3C and A2C diagram shows which workers can send updates independently. Our warehouse example follows one worker whose local weights are already out of date when its update reaches the shared model.",
+    "label": "Which worker event has happened"
+  },
+  "abstraction": {
+    "title": "Fairness and Machine Learning — Causality",
+    "url": "https://fairmlbook.org/causal.html",
+    "lesson": "Compare the alternative Berkeley admissions diagrams to see how including another relationship can change the question being asked. Our library example widens the decision boundary to include confirmation and timely appeal.",
+    "label": "When staff review an appeal"
+  },
+  "alexnet": {
+    "title": "Dive into Deep Learning · AlexNet and Learned Image Representations",
+    "url": "https://d2l.ai/chapter_convolutional-modern/alexnet.html",
+    "lesson": "Compare the first-layer filters with the succession of layers in Figures 7.1.1 and 7.1.2. Our leopard example follows one local clue through a filter, pooling and the ranked predictions.",
+    "label": "Filter location"
+  },
+  "alphago": {
+    "title": "Modern Descartes · A Deep Dive into Monte Carlo Tree Search (method tutorial)",
+    "url": "https://www.moderndescartes.com/essays/deep_dive_mcts/#uct-upper-confidence-bounds-applied-to-trees",
+    "lesson": "Follow the tree diagram from the selected branch to the leaf and then back up. Our abstract tree shows how a pending evaluation can briefly change which branch a second worker chooses.",
+    "label": "Parallel search event"
+  },
+  "attention": {
+    "title": "Harvard NLP · The Annotated Transformer",
+    "url": "https://nlp.seas.harvard.edu/annotated-transformer/#attention",
+    "lesson": "Follow the two matrix products in the scaled attention diagram. Our “make” example works through the first product one coordinate at a time and keeps the value aside until the shares are known.",
+    "label": "Step in one match calculation"
+  },
+  "backprop": {
+    "title": "3Blue1Brown · Backpropagation Calculus",
+    "url": "https://www.3blue1brown.com/lessons/backpropagation-calculus/",
+    "lesson": "Follow the arrows in the dependency tree and the matching factors in the chain-rule breakdown. Our mirror-light example lets you apply the factors one at a time and see the number that reaches the weight.",
+    "label": "Number of chain-rule multipliers applied"
+  },
+  "bert": {
+    "title": "The Illustrated BERT, ELMo, and co. · Masked Language Model",
+    "url": "https://jalammar.github.io/illustrated-bert/#masked-language-model",
+    "lesson": "Follow the missing word from its input slot to the prediction. Our exercise lets you swap the mask for a random or unchanged token while keeping the answer key fixed.",
+    "label": "Input at the selected position"
+  },
+  "cards": {
+    "title": "Introducing the Model Card Toolkit for Easier Model Transparency Reporting",
+    "url": "https://research.google/blog/introducing-the-model-card-toolkit-for-easier-model-transparency-reporting/",
+    "lesson": "Look at the illustrated card with one panel for training data and another for evaluation. Our parcel matrix opens up the quantitative panel so you can see exactly which cases belong in each reported error rate.",
+    "label": "Condition on the inspection or the decision"
+  },
+  "chinchilla": {
+    "title": "Google DeepMind · An empirical analysis of compute-optimal large language model training",
+    "url": "https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/",
+    "lesson": "Locate Gopher and Chinchilla on the authors’ plot of parameters and training tokens. Our fixed-area exercise lets you change those two quantities together and check where the simplified cost estimate differs from the reported runs.",
+    "label": "Parameters in billions"
+  },
+  "clip": {
+    "title": "CLIP: Connecting Text and Images · OpenAI",
+    "url": "https://openai.com/index/clip/",
+    "lesson": "In the training and zero-shot diagram, follow how photos and captions enter the same comparison space. Our sailboat slider rotates one toy image vector while keeping both caption options fixed.",
+    "label": "Image angle"
+  },
+  "cot": {
+    "title": "Prompt Engineering Guide · Chain-of-Thought Prompting",
+    "url": "https://www.promptingguide.ai/techniques/cot",
+    "lesson": "Compare the example prompts with and without worked steps before the answer. Our exercise follows a generated result into the next step and checks whether an apparently correct answer came from valid arithmetic.",
+    "label": "Trace to audit"
+  },
+  "dartmouth": {
+    "title": "Artificial Intelligence: Foundations of Computational Agents · Informed Search",
+    "url": "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+    "lesson": "Figure 3.12 shows how a promising-looking route can lead a greedy search into a cycle. Our shelf-search exercise tests the related trade-off between checking fewer candidates and keeping a fallback.",
+    "label": "Search policy to test"
+  },
+  "datasheets": {
+    "title": "The Data Cards Playbook",
+    "url": "https://sites.research.google/datacardsplaybook/",
+    "lesson": "Open the template themes for dataset version and maintenance, then trace our rejected frame from capture to its documented exclusion and later review.",
+    "label": "Trace the rejected frame through revision"
+  },
+  "diffusion": {
+    "title": "Lilian Weng · What are Diffusion Models?",
+    "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/#forward-diffusion-process",
+    "lesson": "Trace the two directions in the chain, then look at the shortcut to any noise level. Our experiment tracks the remaining signal through four steps and compares its distribution with one direct jump.",
+    "label": "Forward steps"
+  },
+  "dpo": {
+    "title": "Preference Tuning LLMs with Direct Preference Optimization Methods",
+    "url": "https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning",
+    "lesson": "Look at the dataset illustration with two answers to one prompt. Our example opens those two answers into token probabilities and shows why each answer is compared against its own frozen reference score.",
+    "label": "Inspect the labeled pair"
+  },
+  "dqn": {
+    "title": "Hugging Face Deep RL Course · The Deep Q-Network",
+    "url": "https://huggingface.co/learn/deep-rl-course/unit3/deep-q-network",
+    "lesson": "Look at how the four-frame stack enters the network and comes out as one score per action. Our delivery fork lets you reveal those frames and test what happens when the robot sometimes ignores its highest score.",
+    "label": "Exploration chance (%)"
+  },
+  "dreamer": {
+    "title": "Google Research · Introducing Dreamer",
+    "url": "https://research.google/blog/introducing-dreamer-scalable-reinforcement-learning-using-world-models/",
+    "lesson": "Follow the compact green states from camera frames through imagined actions. Our cup example pauses at the next image so you can compare the model’s forecast with what the camera actually sees.",
+    "label": "Information available after the push"
+  },
+  "elmo": {
+    "title": "The Illustrated BERT, ELMo, and co. · ELMo: Context Matters",
+    "url": "https://jalammar.github.io/illustrated-bert/#elmo-context-matters",
+    "lesson": "Follow the two arrows through the same word from opposite directions. Our exercise joins those states at “play,” then shows how their contribution changes when a downstream task reweights the layers.",
+    "label": "How context reaches “play”"
+  },
+  "esl": {
+    "title": "scikit-learn · Nearest Neighbors regression",
+    "url": "https://scikit-learn.org/stable/auto_examples/neighbors/plot_regression.html",
+    "lesson": "This method demonstration compares equal and distance-based weights on the same observations. Try those rules on the bike shop’s two nearest days, then decide whether the forecast alone settles how many bikes to prepare.",
+    "label": "Temperature forecast in °C"
+  },
+  "faster-rcnn": {
+    "title": "Region-Based CNNs · Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_computer-vision/rcnn.html",
+    "lesson": "Compare the 2 × 2 region-of-interest pooling diagram with the Faster R-CNN diagram. Our bicycle exercise changes the proposal width so you can watch the pooled numbers change while the output shape stays fixed.",
+    "label": "Proposal width (feature cells)"
+  },
+  "flamingo": {
+    "title": "Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind",
+    "url": "https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/",
+    "lesson": "Compare the different example input and output formats next to Figure 2. Our leaf example uses the same prompt format and opens the calculation for ranking whole candidate answers.",
+    "label": "Second-token chance (%)"
+  },
+  "forest": {
+    "title": "scikit-learn · Decision Surfaces of Tree Ensembles on Iris",
+    "url": "https://scikit-learn.org/stable/auto_examples/ensemble/plot_forest_iris.html",
+    "lesson": "Compare the single-tree and random-forest columns for the same pair of measurements. Our apple example opens up that forest vote so you can see which trees contribute to a prediction.",
+    "label": "Number of trees voting"
+  },
+  "gan": {
+    "title": "Google for Developers · Overview of GAN Structure",
+    "url": "https://developers.google.com/machine-learning/gan/gan_structure",
+    "lesson": "Follow both streams into the discriminator in the training diagram. Our handwritten-card example traces what changes when you train the discriminator or the generator.",
+    "label": "Training turn"
+  },
+  "gat": {
+    "title": "Graph Attention Networks project overview",
+    "url": "https://petar-v.com/GAT/",
+    "lesson": "Inspect the comparison between graph convolution and attention, then look at the different weights from the heads. Our railway example separates the score used for weighting from the delay carried by each message.",
+    "label": "Receiver contribution before LeakyReLU"
+  },
+  "gcn": {
+    "title": "Understanding Convolutions on Graphs",
+    "url": "https://distill.pub/2021/understanding-gnns/",
+    "lesson": "Select a node in the convolution explorer and look at the update equation for that node. Our Sensors walkthrough works out an edge multiplier and shows how known labels supply training loss.",
+    "label": "Probability of the correct topic (%)"
+  },
+  "gin": {
+    "title": "GIN: How to Design the Most Powerful Graph Neural Network",
+    "url": "https://mlabonne.github.io/blog/posts/2022-04-25-Graph_Isomorphism_Network.html",
+    "lesson": "Compare the examples that show how sum, mean and max summarize node features. Our whole-graph readout exercise repeats a feature bag to show why retaining counts matters even after the neighborhood updates.",
+    "label": "Copies of the whole node-feature bag"
+  },
+  "glove": {
+    "title": "Pretrained Word Embeddings · GloVe co-occurrence",
+    "url": "https://www.analyticsvidhya.com/blog/2020/03/pretrained-word-embeddings-nlp/",
+    "lesson": "Look for the little cricket and football co-occurrence table. Our ice and steam exercise lets you change one observation and trace it through the row total, probability ratio and fitting target.",
+    "label": "One extra “solid” near “ice”"
+  },
+  "gpt2": {
+    "title": "The Illustrated GPT-2",
+    "url": "https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention",
+    "lesson": "Read one row of the triangular attention mask and count the positions it can use. Our library announcement shows how the same restriction supplies training targets before the model ever sees a summary cue.",
+    "label": "Practice position"
+  },
+  "gpt3": {
+    "title": "Jay Alammar · How GPT3 Works",
+    "url": "https://jalammar.github.io/how-gpt3-works-visualizations-animations/",
+    "lesson": "Watch a single sentence supply several training examples. Move the boundary in Noor’s sentence here to see exactly what the model knows and how much the next prediction costs.",
+    "label": "Last visible token in training"
+  },
+  "hog": {
+    "title": "Histogram of Oriented Gradients Explained Using OpenCV",
+    "url": "https://learnopencv.com/histogram-of-oriented-gradients/",
+    "lesson": "Follow the arrows in one 8 × 8 cell into the orientation histogram. Our sleeve example isolates one vote and then follows its contribution through block normalization.",
+    "label": "Gradient angle (degrees)"
+  },
+  "illustrated": {
+    "title": "Transformer Explainer · Georgia Tech Polo Club",
+    "url": "https://poloclub.github.io/transformer-explainer/",
+    "lesson": "This interactive explanation uses GPT-2 to show how attention heads rejoin. Our translation exercise isolates that shared operation with two small output rows and a projection you can check by hand.",
+    "label": "First coordinate from the second head"
+  },
+  "l2l": {
+    "title": "Berkeley AI Research · Learning to Learn (method overview)",
+    "url": "https://bair.berkeley.edu/blog/2017/07/18/learning-to-learn/#few-shot-learning",
+    "lesson": "The example meta-learning setup shows training from repeated tasks. Our brightness dial opens the learned-optimizer version of that setup and shows how the outer learning signal depends on a sequence of small updates.",
+    "label": "Paths included in outer differentiation"
+  },
+  "latent": {
+    "title": "The Illustrated Stable Diffusion · Jay Alammar",
+    "url": "https://jalammar.github.io/illustrated-stable-diffusion/",
+    "lesson": "Compare the latent denoising loop with the one-time image decoder. Our mountain walkthrough separates the compact working grid from the reconstructed picture and shows how per-step costs accumulate.",
+    "label": "Denoising progress"
+  },
+  "lora": {
+    "title": "LoRA Recap in Improving LoRA: Implementing DoRA from Scratch",
+    "url": "https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch",
+    "lesson": "In the LoRA recap, trace the small matrix factors beside the frozen weights. Our drawing uses the paper’s column-vector convention and lets you change which correction directions the factors can represent.",
+    "label": "Rank limit"
+  },
+  "lottery": {
+    "title": "Lil’Log · Large Transformer Model Inference Optimization",
+    "url": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#nm-sparsity-via-pruning",
+    "lesson": "The structured-sparsity diagram makes the locations of removed weights visible. Our weight-grid exercise uses unstructured pruning and holds those locations fixed while you switch between starting values.",
+    "label": "Values loaded in the retained positions"
+  },
+  "maml": {
+    "title": "Berkeley AI Research · Learning to Learn",
+    "url": "https://bair.berkeley.edu/blog/2017/07/18/learning-to-learn/#model-agnostic-meta-learning-maml",
+    "lesson": "Follow the gray arrows from a shared starting point toward different task solutions. Our harbor example gives each adapted copy a held-out error, then uses both errors to move the shared start.",
+    "label": "Size of outer update"
+  },
+  "matching": {
+    "title": "Lil’Log · Matching Networks",
+    "url": "https://lilianweng.github.io/posts/2018-11-30-meta-learning/#matching-networks",
+    "lesson": "Trace the separate arrows from the query to the labeled support examples. Our tiles let you add a second vote for one studio and see why the closest individual match can lose.",
+    "label": "Number of Reed reference tiles"
+  },
+  "meta-lstm": {
+    "title": "Lil’Log · LSTM Meta-Learner",
+    "url": "https://lilianweng.github.io/posts/2018-11-30-meta-learning/#lstm-meta-learner",
+    "lesson": "In the learner and meta-learner diagram, follow support feedback into the weight updates and query feedback into training the optimizer. Our leaf episode also shows why its test predictions use normalization statistics from the current support images.",
+    "label": "Mean used to normalize the query"
+  },
+  "mythos": {
+    "title": "The Building Blocks of Interpretability",
+    "url": "https://distill.pub/2018/building-blocks/",
+    "lesson": "Follow the example from feature visualization to attribution and the hovered spatial heatmap, then compare it with our single-image edit and the separate audit of which frost alerts were missed.",
+    "label": "Which model made the mistakes?"
+  },
+  "nerf": {
+    "title": "NeRF: Neural Radiance Fields · Authors’ Illustrated Project",
+    "url": "https://www.matthewtancik.com/nerf",
+    "lesson": "Follow the camera rays into the scene and compare the observed and rendered pixels. Our mug example lets you switch between two views and inspect each one’s training error.",
+    "label": "Training camera to inspect"
+  },
+  "patchy-san": {
+    "title": "A Gentle Introduction to Graph Neural Networks",
+    "url": "https://distill.pub/2021/gnn-intro/",
+    "lesson": "Compare the two adjacency matrices for the same graph. Our PATCHY-SAN example shows how renaming devices changes their input IDs while the normalized patch follows their rooted structural roles.",
+    "label": "Number devices in either order"
+  },
+  "perceptron": {
+    "title": "Cornell CS 4780 · Perceptron Algorithm",
+    "url": "https://www.cs.cornell.edu/courses/cs4780/2022sp/notes/LectureNotes06.html",
+    "lesson": "Follow the update illustration to see how a labeled mistake changes a linear decision boundary. Our guide goes back to Rosenblatt’s circuit and shows which active associations contribute to a response.",
+    "label": "Lit pair of sensors"
+  },
+  "ppo": {
+    "title": "Hugging Face Deep RL Course · The Clipped Surrogate Objective Function",
+    "url": "https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective",
+    "lesson": "Compare where the positive and negative advantage curves flatten. Our cart example lets the probability ratio cross the clipping threshold so you can see which sampled move has stopped improving the objective.",
+    "label": "New-to-old probability ratio"
+  },
+  "proto": {
+    "title": "UvA Deep Learning Notebooks · Prototypical Networks",
+    "url": "https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial16/Meta_Learning.html#Prototypical-Networks",
+    "lesson": "Notice how each black prototype sits at the mean of its class’s colored points. Our shell example lets you move a candidate center to see exactly why the mean minimizes the sum of squared distances.",
+    "label": "Candidate fan center"
+  },
+  "rag": {
+    "title": "Retrieval Augmented Generation with Hugging Face Transformers and Ray",
+    "url": "https://huggingface.co/blog/ray-rag",
+    "lesson": "Trace the document lookup between the question and the generator. Our Titan example opens the training step to show how a known answer gives different amounts of credit to retrieved passages.",
+    "label": "Training or use"
+  },
+  "react": {
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "url": "https://react-lm.github.io/",
+    "lesson": "Follow the Wikipedia and household traces and distinguish each action from the reply it receives. Our drawings let you inspect when a failed search should switch to a fallback and how new evidence can redirect the next action.",
+    "label": "Follow-up after a miss"
+  },
+  "resnet": {
+    "title": "Dive into Deep Learning · Residual Networks",
+    "url": "https://d2l.ai/chapter_convolutional-modern/resnet.html",
+    "lesson": "Figure 7.4.3 shows both an identity shortcut and a projection for a shape change. Our shortcut diagrams let you calculate the addition in one location and see which locations survive a stride.",
+    "label": "Stride of the shortcut"
+  },
+  "sage": {
+    "title": "GraphSAGE Project: Inductive Representation Learning on Large Graphs",
+    "url": "https://snap.stanford.edu/graphsage/",
+    "lesson": "Follow the sample-and-aggregate illustration outward to selected neighbors and back to the target. Our example then lets you alter an aggregated clue and see what unit-length normalization preserves.",
+    "label": "First coordinate before normalization"
+  },
+  "scaling": {
+    "title": "Stanford CS336 · Scaling Laws Basics, lecture 9",
+    "url": "https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42",
+    "lesson": "On slide 42, compare training a small model longer with stopping a larger model sooner. Our calculation separates the effect of model size from the work left unfinished at a fixed budget.",
+    "label": "Parameters in millions at a fixed work budget"
+  },
+  "shades": {
+    "title": "Gender Shades project overview",
+    "url": "https://gendershades.org/overview.html",
+    "lesson": "Look at the benchmark composition and the table of subgroup error rates. Our scanner example lets you change the test mix while keeping subgroup rates fixed, so you can see why pooled accuracy alone cannot describe that table.",
+    "label": "Glossy narrow stickers in the test (%)"
+  },
+  "shannon": {
+    "title": "Christopher Olah · Visual Information Theory",
+    "url": "https://colah.github.io/posts/2015-09-Visual-Information/",
+    "lesson": "In the variable-length coding diagrams, rectangle area represents average message length. Our weather exercise counts the transmitted bits for eight reports so you can check that average directly.",
+    "label": "Reports encoded in this eight-report sample"
+  },
+  "svm": {
+    "title": "scikit-learn · SVM Margins Example",
+    "url": "https://scikit-learn.org/stable/auto_examples/svm/plot_svm_margin.html",
+    "lesson": "Compare the margin lines at low and high values of C. Our grain example isolates one observation and shows how much of its required margin it falls short of.",
+    "label": "Damaged grain score (tenths)"
+  },
+  "vae": {
+    "title": "From Autoencoder to Beta-VAE · Lil’Log",
+    "url": "https://lilianweng.github.io/posts/2018-08-12-vae/",
+    "lesson": "Compare the encoder and decoder arrows in the VAE graphical model. Our digit sketch keeps the same drawing visible while you change its toy description, then lets you move through an original latent map.",
+    "label": "Address between zero and eight"
+  },
+  "vit": {
+    "title": "Transformers for Image Recognition at Scale · Google Research",
+    "url": "https://research.google/blog/transformers-for-image-recognition-at-scale/",
+    "lesson": "Follow the patches into the Transformer and inspect the learned position grid. Our wing exercise lets you alter one pixel, calculate its projected token and see what changes when the identical patch moves.",
+    "label": "Top-right pixel brightness"
+  },
+  "word2vec": {
+    "title": "The Illustrated Word2vec",
+    "url": "https://jalammar.github.io/illustrated-word2vec/#skipgram",
+    "lesson": "Follow the sliding window to see one center word create several separate prediction examples. Our diagrams follow one of those targets into a tree decision and show how its error moves the model’s score.",
+    "label": "Chance of first branch (%)"
+  },
+  "xgboost": {
+    "title": "XGBoost Documentation · Introduction to Boosted Trees",
+    "url": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html",
+    "lesson": "In the two-tree diagram, trace the same person to a leaf in each tree and add the two scores. Our delivery example lets you watch the running estimate change after each tree.",
+    "label": "Trees already added"
+  },
+  "yolo": {
+    "title": "Anchor Boxes · Dive into Deep Learning",
+    "url": "https://d2l.ai/chapter_computer-vision/anchor.html",
+    "lesson": "Use the intersection-over-union drawing and the before-and-after suppression example to see why two boxes can represent one object. Our YOLO bicycle exercise lets you move the second box and watch it cross the suppression cutoff.",
+    "label": "Shift candidate B to the right"
+  }
+}

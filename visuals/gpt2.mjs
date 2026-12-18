@@ -72,5 +72,37 @@ export default [
       svg+=circle(x[v-1],a[v-1],7,'#fff','#6141c8',3)+circle(x[v-1],b[v-1],7,'#fff','#235cb4',3);
       return svg+text(146,209,'Generated',22,'#6141c8')+text(470,209,'Held-out text',22,'#235cb4');
     }
+  },
+  {
+    section:3,
+    refs:[],
+    label:"Query position in the training sentence",
+    min:1,
+    max:4,
+    step:1,
+    value:2,
+    h:310,
+    alt:"A causal attention matrix highlights the selected query row, with visible words before or at the query and masked words beyond it.",
+    note:"Toy word-level view of “The library opens at noon.” A training batch can contain all four shifted targets while each query sees only its own prefix.",
+    draw(v,g){
+    const {text,rect,tag}=g;
+    const words=['The','library','opens','at','noon'];
+    let svg=text(335,27,'Which inputs can each query use?',24);
+    for(let j=0;j<5;j++)svg+=text(175+j*87,67,words[j],20,'#292540');
+    for(let i=0;i<4;i++){
+      const y=80+45*i;
+      svg+=text(19,y+24,words[i],21,i===v-1?'#6141c8':'#292540',650,'start');
+      for(let j=0;j<5;j++){
+        const allowed=j<=i,x=141+j*87;
+        svg+=rect(x,y,68,34,i===v-1?(allowed?'#6141c8':'#efdfe7'):(allowed?'#e3dcfa':'#f5f3f8'),6);
+        if(!allowed)svg+=text(x+34,y+23,'×',20,'#9b4272');
+      }
+    }
+    return svg+tag(320,270,'Score the next token: “'+words[v]+'”','#d8f2e8','#00796e',454,48,24);
+  },
+    readout(v){
+    const words=['The','library','opens','at','noon'];
+    return 'The query at “'+words[v-1]+'” can use '+words.slice(0,v).join(' ')+' to estimate “'+words[v]+'”. The answer token is masked from that row.';
+  }
   }
 ];

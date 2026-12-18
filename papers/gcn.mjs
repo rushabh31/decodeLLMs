@@ -11,6 +11,7 @@ export default {
       text:'A librarian wants to file the Sensors paper. The word “sensors” could fit soil science or optics, and the librarian has assigned topics to only a few papers. We can also see the reference lists. Draw each paper as a **node** and add an **edge** if either paper cites the other. The GCN in this paper lets information flow both ways along those edges.\n\nGive each node a list of numbers called **features**. A simple feature is 1 if its abstract includes a word, such as “moisture,” and 0 if it does not. Which topic to assign is a separate answer, the **label**. The model uses the words and links to learn how to guess that answer.',
       figure:{
         alt:'An unlabeled paper sits in a citation graph between soil and optics papers, with two known topic labels.',
+        label:'Evidence visible to Sensors',min:1,max:2,step:1,value:2,
         h:224,
         draw:(v,g)=>{
           const {rect,text,line,path,flow}=g;
@@ -19,14 +20,16 @@ export default {
             svg+=path('M'+(x+76)+' '+y+' v15 h16',ink,2);
             return svg+text(x+46,y+42,word,21,ink,700);
           };
-          let svg=line(113,76,177,114,'#00796e',3)+line(120,130,180,127,'#00796e',3)+line(268,121,306,121,'#00796e',3)+flow(262,121,305,121,'#00796e',3);
+          if(v===1)return paper(270,69,'#e6ddff','#4935a0','Sensors')+text(316,180,'Word features only',24,'#4935a0',700);
+          let svg=line(113,76,177,114,'#00796e',3)+line(120,130,180,127,'#00796e',3)+line(268,121,306,121,'#00796e',3)+(v===2?flow(262,121,305,121,'#00796e',3):'');
           svg+=line(398,119,462,67,'#686982',2)+line(507,96,535,126,'#285db5',3);
           svg+=paper(26,25,'#c8f2e6','#00796e','Soil')+paper(26,110,'#c8f2e6','#00796e','Clay')+paper(175,90,'#c8f2e6','#00796e','Roots');
           svg+=paper(306,90,'#e6ddff','#4935a0','Sensors')+paper(461,35,'#dceaff','#285db5','Lenses')+paper(527,118,'#dceaff','#285db5','Light');
           svg+=text(73,205,'Soil science',22,'#00796e',700)+text(352,205,'Topic unknown',22,'#4935a0',700)+text(567,205,'Optics',22,'#285db5',700);
           return svg;
         },
-        note:'Toy citation graph. The words illustrate input features. The topic labels below the graph are available for two papers.'
+        note:'Toy citation graph. The words illustrate input features. The topic labels below the graph are available for two papers.',
+        readout:v=>v===1?'A text-only model sees the word features of Sensors.':'A graph model also sees its links to Roots and Lenses. The topics on Clay and Light are training labels, not direct inputs to Sensors.'
       }
     },
     {
@@ -92,23 +95,26 @@ export default {
       text:'Let each paper carry two features. The first says whether “moisture” appears and the second says whether “lens” appears. Sensors and Roots have [1, 0]. Lenses has [0, 1]. With Roots at degree 4 and both Sensors and Lenses at degree 3, Sensors receives these three messages.',
       figure:{
         alt:'A worked graph convolution shows the contributions from Sensors itself, Roots and Lenses, and their two-feature sum.',
+        label:'Roots degree including self-loop',min:2,max:6,step:1,value:4,
         h:246,
         draw:(v,g)=>{
           const {rect,text,line}=g;
+          const w=1/Math.sqrt(3*v);
           let svg=text(237,30,'Feature list',22,'#202238',700)+text(391,30,'Multiplier',22,'#202238',700)+text(540,30,'Message',22,'#202238',700);
           for(const [i,[name,vector,factor,message,color,fill]] of [
             ['Sensors itself','[1, 0]','0.333','[0.333, 0]','#4935a0','#e6ddff'],
-            ['Roots','[1, 0]','0.289','[0.289, 0]','#00796e','#c8f2e6'],
+            ['Roots','[1, 0]',w.toFixed(3),'['+w.toFixed(3)+', 0]','#00796e','#c8f2e6'],
             ['Lenses','[0, 1]','0.333','[0, 0.333]','#285db5','#dceaff']
           ].entries()){
             const y=48+i*43;
-            svg+=text(151,y+27,name,21,color,700,'end')+rect(169,y,134,34,fill,5)+text(236,y+25,vector,23,color,700);
+            svg+=text(151,y+27,name,21,color,700,'end')+rect(169,y,134,34,fill,5)+(i===1?rect(318,y+29,132*w/.42,5,'#00796e',2):'')+text(236,y+25,vector,23,color,700);
             svg+=text(391,y+26,factor,23,'#202238',650)+text(539,y+26,message,23,color,700);
           }
           svg+=line(454,181,622,181,'#686982',2);
-          return svg+text(415,218,'Sum',23,'#202238',700)+rect(458,192,164,39,'#e6ddff',6)+text(540,219,'[0.622, 0.333]',23,'#4935a0',700);
+          return svg+text(415,218,'Sum',23,'#202238',700)+rect(458,192,164,39,'#e6ddff',6)+text(540,219,'['+(1/3+w).toFixed(3)+', 0.333]',23,'#4935a0',700);
         },
-        note:'Toy first-layer calculation, rounded. The node’s own link uses the same degree rule as its other links.'
+        note:'Toy first-layer calculation, rounded. The node’s own link uses the same degree rule as its other links.',
+        readout:v=>{const w=1/Math.sqrt(3*v);return 'Roots sends '+w.toFixed(3)+' in the moisture coordinate. Sensors receives ['+(1/3+w).toFixed(3)+', 0.333].';}
       },
       after:'Sensors started with no lens clue. After one exchange its feature list carries a little of the word “lens” and a stronger signal for “moisture.” The layer uses shared learned weights to turn the combined numbers into new features. The next layer can use those features to distinguish related subjects, even if a particular word appears across them.'
     },
@@ -118,18 +124,21 @@ export default {
       after:'On the real Cora citation network, Table 2 reports 81.5% test accuracy for this GCN and 75.7% for the Planetoid baseline on the same fixed split. There were 2,708 papers across seven topics, with just 20 training labels per topic. The GCN averaged 80.1% on random splits.\nThe citation network and features of the test papers were present during training, so the result measures how well the model predicts unknown labels inside a known graph. A link can also connect very different topics, so its contribution needs to be interpreted in context.',
       figure:{
         alt:'Cora classification accuracy from Table 2: Planetoid 75.7%, GCN 81.5%, GCN on random splits 80.1%.',
+        label:'Which comparison uses the same split?',min:1,max:2,step:1,value:1,
         h:203,
         draw:(v,g)=>{
           const {text,rect,line}=g;
           let svg=text(619,24,'Cora test accuracy',23,'#202238',700,'end');
           for(const [i,[label,n]] of [['Planetoid',75.7],['GCN',81.5],['GCN random splits',80.1]].entries()){
             const y=47+44*i;
+            if((v===1&&i<2)||(v===2&&i===2))svg+=rect(7,y-3,624,37,'#f6f2ff',6,'#6141c8',1.5);
             const color=i===0?'#285db5':'#6746ce';
             svg+=text(214,y+25,label,22,'#202238',600,'end')+rect(229,y,325,31,'#f4f1fb',5)+rect(229,y,3.25*n,31,color,5)+text(625,y+25,n.toFixed(1)+'%',22,color,700,'end');
           }
           return svg+line(229,41,229,170,'#686982',1.5);
         },
-        note:'Published Table 2. The random-split GCN result was 80.1 ± 0.5%. Bars begin at zero.'
+        note:'Published Table 2. The random-split GCN result was 80.1 ± 0.5%. Bars begin at zero.',
+        readout:v=>v===1?'On the shared fixed split, 81.5% minus 75.7% is 5.8 percentage points.':'GCN averages 80.1% on random splits, with a reported standard error of 0.5 percentage points.'
       }
     }
   ],

@@ -8,3 +8,8 @@
  .logo:is(:hover,:focus-visible) .wordmark span,body#top .logo .wordmark span{animation:letterbeat .57s cubic-bezier(.2,.8,.2,1) calc(var(--beat)*62ms) both}
 }
 @media(max-width:370px){.mast .small-icon{display:block}.mast .wordmark{display:none}}
+
+/* Keep ordinary wheel/touch scrolling native. Respect both motion preferences. */
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not(:has(body.still)){scroll-behavior:smooth}
+}

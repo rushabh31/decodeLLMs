@@ -180,5 +180,20 @@ export default [
       return out+rect(491,139,123,49,'#e6ddff',8)+text(552,171,'Classify',22,'#6746ce');
     },
     readout(v){return v===1?'The classifier receives the class token after the last encoder block.':'The classifier receives the average of the final patch embeddings.';}
+  },
+  {
+    section:1,refs:[],h:273,label:'Second query coordinate × 10',min:-20,max:20,step:5,value:10,
+    alt:'A changing query coordinate changes two scaled dot products and the normalized shares on a wing and a branch.',
+    note:'Toy two-key calculation for Appendix A. Query [1, u] meets fixed keys [1, 1] and [1, −1]. Divide by √2 and apply softmax only over these two keys.',
+    draw(v,g){
+      const {text,rect}=g,u=v/10,a=(1+u)/Math.sqrt(2),b=(1-u)/Math.sqrt(2),p=1/(1+Math.exp(b-a));
+      let out=text(320,34,'Query [1, '+u.toFixed(1)+']',25)+text(247,76,'Scaled score',21)+text(471,76,'Softmax share',21);
+      [[110,'Wing',a,p,'#285db5'],[173,'Branch',b,1-p,'#00796e']].forEach(([y,name,n,w,c])=>{
+        out+=text(109,y+25,name,23,c,650,'end')+rect(171,y,152,31,'#f0eafa',6)+text(247,y+24,n.toFixed(2),22,c)+
+          rect(364,y,212,31,'#f0ecf7',6)+rect(364,y,212*w,31,c,6)+text(620,y+24,Math.round(w*100)+'%',21,c,700,'end');
+      });
+      return out+text(320,247,'The two shares always sum to one',22);
+    },
+    readout(v){const p=1/(1+Math.exp(-Math.sqrt(2)*v/10));return 'Wing gets '+(100*p).toFixed(1)+'% of the attention. Branch gets '+(100*(1-p)).toFixed(1)+'%.';}
   }
 ];

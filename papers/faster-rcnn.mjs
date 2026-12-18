@@ -103,15 +103,21 @@ export default {
     },
     {
       heading:'Check speed and accuracy together',
-      text:'In the matched VGG-16 comparison on VOC 2007, changing from Selective Search to shared RPN proposals raised mAP from 66.9 to 69.9 with both systems trained on VOC 2007 trainval. Mean average precision summarizes ranked detections by class. Table 5 times the complete systems. The RPN version takes 198 ms per image versus 1,830 ms for the Selective Search pipeline, including that baseline’s CPU proposal stage.',
+      text:'In the matched VGG-16 comparison on VOC 2007, changing from Selective Search to shared RPN proposals raised mAP from 66.9 to 69.9 with both systems trained on VOC 2007 trainval. Mean average precision summarizes ranked detections by class. Table 5 times the complete systems. The RPN version takes 198 ms per image versus 1,830 ms for the Selective Search pipeline, including that baseline’s CPU proposal stage. Switch the chart between the stages. Where did most of the time go?',
       figure:{
-        h:215,alt:'Two timing bars compare 198 milliseconds for Faster R-CNN with 1,830 milliseconds for Selective Search plus Fast R-CNN.',
-        note:'Table 5. VGG-16 timing on a K40 GPU, except Selective Search runs on a CPU. Values include full reported pipeline time.',
+        h:254,label:'Timing budget to compare',min:1,max:3,step:1,value:1,
+        alt:'On a common scale within each setting, two bars compare proposal-stage, region-wise, or total detector time.',
+        note:'Table 5. VGG-16 timing on a K40 GPU, except Selective Search runs on a CPU. Each view shares a zero baseline between the two methods.',
         draw(v,g){
-          const {text,rect}=g;
-          return text(320,33,'Full pipeline time',25)+text(235,90,'Selective Search',21,'#ba3863',650,'end')+rect(250,66,309,30,'#ba3863',5)+text(569,89,'1,830',19,'#ba3863',700,'start')+
-            text(235,153,'Shared RPN',21,'#00796e',650,'end')+rect(250,129,33.4,30,'#00796e',5)+text(296,153,'198 ms',22,'#00796e',700,'start');
-        }
+          const {text,rect,line}=g;
+          const [title,a,b,scale]=[['Proposal generation',1510,10,.204],['Region-wise processing',174,47,1.74],['Complete pipeline',1830,198,.169]][v-1];
+          let out=text(320,33,title,25)+line(212,64,212,205,'#c7bed6',2);
+          [[78,'Selective Search',a,'#ba3863'],[148,'Shared RPN',b,'#00796e']].forEach(([y,name,n,c])=>{
+            out+=text(195,y+25,name,21,c,650,'end')+rect(212,y,n*scale,31,c,5)+text(225+n*scale,y+24,n.toLocaleString('en-US')+' ms',20,c,700,'start');
+          });
+          return out+text(320,234,'Reported time per image',22);
+        },
+        readout(v){return ['Making proposals took 1,510 ms with Selective Search and 10 ms with the shared RPN.','Region-wise processing took 174 ms for the baseline and 47 ms for Faster R-CNN.','From image to detections, the baseline took 1,830 ms and Faster R-CNN took 198 ms.'][v-1];}
       },
       after:'Most of the timing difference comes from how the two systems make proposals and how many proposals the detector evaluates. The paper reports roughly five frames per second for VGG-16 on its hardware.'
     }

@@ -108,5 +108,35 @@ export default [
       return art+text(320,233,'Position shows projected features',22,'#202238',700);
     },
     readout:v=>['Colors show the topics assigned to papers.','Thicker lines show larger attention coefficients in the original figure.','Attention overlays describe the layer’s mixture. The held-out table provides separate prediction evidence.'][v-1]
+  },
+{
+  label: "Receiver contribution before LeakyReLU",
+  min: -4,
+  max: 4,
+  step: 1,
+  value: -1,
+  h: 256,
+  alt: "Keep the sender contributions fixed while shifting both raw scores by the receiver’s additive term. Their gap changes at the activation kink while their ranking stays fixed.",
+  note: "Illustrates Equation 3 for one head. North and West contribute 2 and 1 to the additive score, and the negative slope is 0.2.",
+  draw: (v,g)=>{
+
+  const {text,circle,line,path}=g;
+  const out=x=>x<0?.2*x:x;
+  const px=x=>100+55*(x+3), py=y=>193-23*(y+.7);
+  let art=text(320,27,'One-head pair scoring',24,'#202238',700)
+    +path('M'+px(-3)+' '+py(-.6)+' L'+px(0)+' '+py(0)+' L'+px(6)+' '+py(6),'#6141c8',3);
+  for(const [i,n] of [v+2,v+1].entries()){
+    const x=px(n),y=py(out(n)),color=i===0?'#00796e':'#235cb4';
+    art+=line(x,y,x,202,color,1.5)+circle(x,y,9,color,'#fff',2);
   }
+  return art+text(164,237,'North '+out(v+2).toFixed(2),23,'#00796e',700)
+    +text(478,237,'West '+out(v+1).toFixed(2),23,'#235cb4',700);
+
+},
+  readout: v=>{const a=x=>x<0?.2*x:x;return "Both sender scores shift by "+v+". After LeakyReLU, North stays ahead of West by "+(a(v+2)-a(v+1)).toFixed(2)+".";},
+  section: 1,
+  refs: [
+
+]
+}
 ];

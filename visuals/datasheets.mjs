@@ -96,5 +96,38 @@ export default [
       return art;
     },
     readout:v=>['The released folder supports identification within its scope.','Effort is now known, but unequal filtering can still affect rates.','Effort and exclusions are documented. Check comparable triggers and repeat sightings before interpreting the survey.'][v]
+  },
+{
+  label: "Trace the rejected frame through revision",
+  min: 1,
+  max: 4,
+  step: 1,
+  value: 2,
+  h: 232,
+  alt: "One dim frame is captured, excluded, counted in a rejection log, then recovered from a separately kept raw archive in a later version.",
+  note: "Fictional example. Recovery assumes the raw frame was retained and can be used. The release record separates the old exclusion from the re-reviewed label.",
+  draw: (v,g)=>{
+
+  const {text,rect,arrow,path,circle}=g;
+  const xs=[24,183,342,501], heads=['Capture','Filter','Record','Review'], colors=['#235cb4','#ba3863','#6141c8','#00796e'];
+  let art='';
+  for(const [i,x] of xs.entries()){
+    const a=i<v,ink=a?colors[i]:'#a8a2b6';
+    art+=rect(x,31,116,81,a?'#f0edfa':'#f6f5fb',8,ink,2)
+      +text(x+58,140,heads[i],21,'#202238',700);
+    if(i<3)art+=arrow(x+119,72,x+153,72,i+1<v?'#6141c8':'#d7d2e1',2);
+    if(i===0||i===3)art+=path('M'+(x+20)+' 95 l22 -25 l16 13 l12 -9 l25 21 Z',ink,2,v>i&&i===3?'#c8f2e6':'#dceaff');
+    if(i===1)art+=path('M'+(x+43)+' 55 l30 31 m0 -31 l-30 31',ink,4);
+    if(i===2)for(let j=0;j<3;j++)art+=g.line(x+29,56+j*15,x+86,56+j*15,ink,2.5);
   }
+  return art+circle(xs[v-1]+58,165,5,colors[v-1])
+    +text(320,212,['Original dim frame','Excluded from release 1','Reason is logged','Re-reviewed for release 2'][v-1],23,'#202238',700);
+
+},
+  readout: v=>["The camera captures a dim frame.","Release 1 excludes it because it cannot be labeled reliably.","The rejection log records why this capture is absent.","Staff retain the old record and record a new review in release 2."][v-1],
+  section: 4,
+  refs: [
+
+]
+}
 ];

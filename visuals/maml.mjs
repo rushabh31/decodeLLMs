@@ -109,5 +109,25 @@ export default [
         +text(320,301,'New rollouts supply each policy update',22);
     },
     readout:v=>v===0?'These are the policies before task-specific adaptation.':'The policy has collected new task rollouts for each update.'
+  },
+  {
+    section:2,refs:[],label:'Fraction of local gap closed (%)',min:0,max:100,step:5,value:25,h:280,
+    alt:'Closing more of the support gap makes the local model less sensitive to the shared start. Full MAML multiplies the query slope by this sensitivity.',
+    note:'Toy harbor model with shared start 2 and equally weighted harbor targets 2 and 4. The first-order approximation uses the query slope alone.',
+    draw:(v,g)=>{
+      const {text,rect,line}=g;
+      const sensitivity=1-v/100,first=-2*sensitivity,full=first*sensitivity,scale=170;
+      const row=(n,y,color)=>rect(523+n*scale,y,-n*scale,32,color,5);
+      return text(320,30,'How far does query error travel back?',24)
+        +text(168,99,'First-order',22,'#235cb4',600,'end')+row(first,76,'#235cb4')
+        +text(168,162,'Full MAML',22,'#6141c8',600,'end')+row(full,139,'#6141c8')
+        +line(523,58,523,188,'#61667a',2)+line(183,196,523,196,'#61667a',2)
+        +text(183,223,'−2',21)+text(353,223,'−1',21)+text(523,223,'0',21)
+        +text(320,263,'Inner sensitivity: '+sensitivity.toFixed(2),23,'#00796e');
+    },
+    readout:v=>{
+      const s=1-v/100,f=-2*s;
+      return 'Query slope '+f.toFixed(3)+' × inner sensitivity '+s.toFixed(2)+' = full outer slope '+(f*s).toFixed(3)+'. First-order keeps '+f.toFixed(3)+'.';
+    }
   }
 ];

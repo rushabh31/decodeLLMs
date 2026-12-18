@@ -7,14 +7,27 @@ export default {
       heading:'Give the classifier just a few labeled leaves',
       text:'A **learner** is the classifier that will label the unmarked leaf. An **optimizer** adjusts its weights. In this toy two-class task, one labeled example of each leaf type becomes the support set. A separate photo is the query. Instead of adapting the learner with a fixed recipe, Ravi and Larochelle train another network to decide how to update its weights.',
       figure:{
-        h:204,alt:'Two labeled leaf examples feed a classifier, which then predicts a label for a separate photo.',
-        draw(v,g){
-          return g.rect(24,62,169,72,'#e6ddff',9)+g.path('M41 101q28-38 53-12-19 25-53 12ZM110 103l13-18 9 6 10-12 10 9 13-3-4 16-13 3-14 9Z','#6746ce',3)
-            +g.flow(204,99,249,99)+g.rect(262,65,132,63,'#c8f2e6',10)+g.text(328,104,'Learner',23,'#00796e')
-            +g.flow(405,99,451,99)+g.rect(466,62,144,72,'#dceaff',9)+g.path('M491 108l13-19 9 7 11-10 10 6 16-2-17 17-16 7Z','#285db5',3)
-            +g.text(106,170,'Labeled support',22)+g.text(539,170,'Unmarked query',22);
+        label: 'Stage in the leaf episode', min: 1, max: 3, step: 1, value: 2, h: 276,
+        alt: 'A learned optimizer uses two labeled leaves to adapt a classifier, then the classifier reads an unmarked leaf.',
+        draw: (v,g) => {
+          const {text,rect,path,arrow}=g;
+          const leafA='M-17 14L-13-4-3-1 2-18 9-11 20-16 17-4 11 0 8 10-17 14Z';
+          const leafB='M-17 14Q-24-12 22-19Q23 14-17 14Z';
+          const leaf=(x,y,s,c)=>'<g transform="translate('+x+' '+y+')">'+path(s,c,2,'white')+path('M-15 13L15-12',c,2)+'</g>';
+          const a=v===1,b=v===2,c=v===3;
+          return rect(20,39,173,152,a?'#dceaff':'#f6f5fb',10)+text(107,68,'Labeled leaves',21,'#235cb4')
+            +leaf(54,111,leafA,'#235cb4')+leaf(54,157,leafB,'#00796e')
+            +text(130,116,'Jagged',22,'#235cb4')+text(130,164,'Smooth',22,'#00796e')
+            +arrow(194,116,232,116,a?'#235cb4':'#a09aaf',a?5:2)
+            +rect(241,39,158,152,b?'#e6ddff':'#f6f5fb',10)+text(320,83,'Optimizer',22,'#6141c8')
+            +arrow(320,96,320,131,b?'#6141c8':'#a09aaf',b?5:2)+text(320,161,'Classifier',22,'#6141c8')
+            +arrow(402,116,440,116,c?'#00796e':'#a09aaf',c?5:2)
+            +rect(447,39,173,152,c?'#c8f2e6':'#f6f5fb',10)+text(534,68,'Unmarked leaf',21,'#00796e')
+            +leaf(533,117,leafA,'#00796e')+(c?text(534,169,'Predict jagged',22,'#00796e'):'')
+            +text(320,246,['Supply the labeled examples.','Use them to change the learner’s weights.','Use adapted weights to label a new leaf.'][v-1],23);
         },
-        note:'Invented two-class episode. The paper evaluates five candidate classes per episode in miniImageNet.'
+        readout: v => ['The support set gives the classifier one labeled example of each leaf type.','The trained optimizer uses support feedback to adapt the classifier.','The adapted classifier predicts the query label. No query answer enters adaptation.'][v-1],
+        note: 'Invented two-class episode. The paper evaluates five candidate classes per episode in miniImageNet.'
       }
     },
     {

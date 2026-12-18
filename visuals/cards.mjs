@@ -56,7 +56,7 @@ export default [
   },
   {
     section:4,refs:[['3',8]],
-    label:'Identity-term breakdown',min:1,max:2,step:1,value:1,h:263,
+    label:'Identity-term breakdown',min:1,max:2,step:1,value:1,h:275,
     alt:'Selected unitary and intersectional groups of identity terms comparing versions 1 and 5 of Perspective’s toxicity model.',
     note:'Approximate pinned AUC readings for selected test terms in Figure 3. Both versions used comment templates. These are terms mentioned by comments, not information about the authors.',
     draw:(v,g)=>{
@@ -94,5 +94,38 @@ export default [
       return art+text(320,185,['Prior evidence','Matched deployment test','Coverage of harder conditions'][v-1],24,'#202238',700);
     },
     readout:v=>['The old card describes an earlier model and camera.','Test what the new model does on the expected input.','Report the two evaluations and choose thresholds using the workflow’s error costs.'][v-1]
+  },
+{
+  label: "Condition on the inspection or the decision",
+  min: 1,
+  max: 4,
+  step: 1,
+  value: 2,
+  h: 234,
+  alt: "Use the same four parcel counts to see how false positives, false negatives, false discoveries and false omissions use different denominators.",
+  note: "Fictional parcel test at the same fixed threshold of 50%. The outlined row or column supplies the denominator. The crossed cell supplies the numerator.",
+  draw: (v,g)=>{
+
+  const {text,rect,path}=g;
+  const cells=[[4,1],[2,3]], spec=[[1,0,5],[0,1,5],[1,0,6],[0,1,4]];
+  const [row,col,den]=spec[v-1],num=cells[row][col];
+  let art=text(406,30,'Sent to review',22,'#202238',700)+text(555,30,'Cleared',22,'#202238',700);
+  for(let i=0;i<2;i++){
+   art+=text(188,88+60*i,i===0?'Dented':'Intact',22,'#202238',700,'end');
+   for(let j=0;j<2;j++){
+    const x=328+149*j,y=49+60*i,active=i===row&&j===col;
+    art+=rect(x,y,141,48,active?'#ffdeeb':'#eee8ff',7)+text(x+70,y+34,cells[i][j],25,active?'#ba3863':'#6141c8',700);
+    if(active)art+=path('M'+(x+14)+' '+(y+14)+' l18 18 m0 -18 l-18 18','#ba3863',3);
+   }
   }
+  return art+(v<=2?rect(323,44+60*row,300,58,'none',8,'#235cb4',3):rect(323+149*col,44,151,118,'none',8,'#235cb4',3))
+   +text(320,212,['False positive','False negative','False discovery','False omission'][v-1]+' · '+num+' / '+den,23,'#202238',700);
+
+},
+  readout: v=>["2 intact parcels flagged out of 5 intact parcels. That is 40%.","1 dented parcel missed out of 5 dented parcels. That is 20%.","2 intact parcels among 6 flagged parcels. That is about 33.3%.","1 dented parcel among 4 cleared parcels. That is 25%."][v-1],
+  section: 2,
+  refs: [
+
+]
+}
 ];

@@ -52,7 +52,7 @@ export default [
     heading: 'Where do all eight heads fit?',
     ref: '§§3.1–3.2.3 · Figures 1–2',
     page: 5,
-    text: 'Imagine laying our six source rows on a desk. The base encoder has a rectangle of **6 rows by 512 columns**. For one head, multiply this rectangle by a learned 512 × 64 grid of numbers to make queries. Two different grids make keys and values. Each grid is shared across positions. Other heads have their own grids.\nFor each query row, line it up against all six key rows. The six-by-six result is a map of who can draw on whom. Divide by eight, apply softmax across each row and multiply by the value grid. The result has six rows of 64 numbers. What changes if the queries come from the decoder?',
+    text: 'Imagine laying our six source rows on a desk. The base encoder has a rectangle of **6 rows by 512 columns**. For one head, multiply this rectangle by a learned 512 × 64 grid of numbers to make queries. Two different grids make keys and values. Each grid is shared across positions. Other heads have their own grids.\nFor each query row, line it up against all six key rows. The six-by-six result is a map of who can draw on whom. Divide by eight, apply softmax across each row and multiply by the value grid. The result has six rows of 64 numbers. What changes if the queries come from the decoder?\nIn the last exercise here, zoom into the projections themselves. Take a separate toy input [1, 2]. A matrix column of [0, 1] produces 1 × 0 + 2 × 1 = 2. The next column [2, −1] gives zero. Can you recover both entries in the key and value rows by the same rule?',
     table: [
       ['One head', 'Score grid', 'Allowed keys per query'],
       ['Encoder, 6 words','6 × 6','All 6 source words'],
@@ -160,7 +160,7 @@ export default [
     text: 'Suppose “Neue Gesetze machen” has two possible continuations in a new exercise. A greedy decoder takes “das” at 60% and discards “die” at 40%. But the next word might be much easier to predict after “die.”\n**Beam search** keeps several promising prefixes. To score a longer prefix, multiply its probability by the probability of the next token given that prefix. Keep both prefixes in play and vary the probability of “Wahl” after “die.” Can “die Wahl” overtake “das Wählen”?',
     figure: {
       h: 274, label: 'Chance of “Wahl” after “die” (%)', min: 10, max: 90, step: 5, value: 75,
-      alt: 'Two branches start at machen. The das branch ends with Wählen. The die branch ends with Wahl. Each displayed path is scored by multiplying its two probabilities.',
+      alt: 'Two branches start at machen. The das branch ends with Wählen. The die branch ends with Wahl. Arrow width reflects the second probability. The bars compare the products of both probabilities on a shared zero to 40 percent scale.',
       draw: (v,g) => {
         const {text,tag,arrow,path}=g
         const branch=(y,first,second,p1,p2,ink,fill)=>{
@@ -168,10 +168,11 @@ export default [
           return path('M134 135 Q147 '+y+' 190 '+y,ink,2.6)
             +text(159,y+(y<135?-27:42),p1+'%',22,ink)
             +tag(233,y,first,fill,ink,78,50,24)
-            +arrow(279,y,354,y,ink)
+            +arrow(279,y,354,y,ink,1+p2/15)
             +text(316,y-15,p2+'%',22,ink)
             +tag(422,y,second,fill,ink,126,50,23)
             +text(556,y+8,prob,27,ink,800)
+            +g.rect(502,y+20,112,9,'#eceaf5',4)+g.rect(502,y+20,112*p1*p2/4000,9,ink,4)
         }
         return tag(72,135,'machen','#f1effa','#202238',119,50,23)
           +branch(66,'das','Wählen',60,40,'#6141c8','#e6ddff')

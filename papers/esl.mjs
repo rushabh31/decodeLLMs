@@ -42,8 +42,41 @@ export default {
  readout:v=>'Fit on weeks 1–'+v+'. Score week '+(v+1)+'. Keep weeks 8 and 9 out of model selection.',
  note:'A separate nine-week calendar illustrates forward validation. A random split would answer a different question when nearby weeks resemble each other.'},
  after:'For this business, too few bikes may cost more than a few idle ones. An average squared error is a useful starting measure. A final decision should reflect the actual cost of shortages.'},
- {heading:'Read the book as a sequence of decisions',text:'The chapters that follow investigate different parts of this same choice. What information should an example contain? Which shapes should the fitted rule be allowed to take? How can we tell if a new model earns its extra flexibility?',
- after:'The catalog uses the book’s first publication year, 2001. This reading guide follows all 18 chapters of the authors’ corrected second edition, 12th printing, January 2017. The linked PDF is a large download. Its sheet numbers include the front matter. The drawings group related figures into experiments and mark synthetic examples explicitly.'}
+ {heading:'How many bikes should the shop set out?',
+ text:'Suppose tomorrow is equally likely to resemble either of the two nearest Saturdays. Demand would be 14 or 23 bikes. Squared error favors their mean of 18.5. Does that mean the shop should prepare 19 bikes?\nGive an idle bike a cost of one dollar and a missed rental a cost of three dollars. At 19 bikes, the quiet day leaves five idle. The busy day turns away four customers. Average the two costs, then try adding one bike.',
+ figure:{
+  label:'Bikes ready to rent',min:12,max:25,step:1,value:19,h:341,
+  alt:'Two rows of bike spaces compare demand of 14 and 23 with the same stock. Filled spaces are rented, hollow spaces are idle, and crosses mark customers turned away.',
+  draw(v,g){
+   const {text,rect,line,path,circle}=g
+   const pitch=23,x=i=>43+pitch*i
+   let s=circle(46,25,8,'#00796e')+text(110,33,'Rented',22)
+    +circle(233,25,8,'#fff','#6141c8',3)+text(278,33,'Idle',22)
+    +path('M377 18l14 14m0-14l-14 14','#b52e62',4)+text(494,33,'Missed rental',22)
+   let total=0
+   for(const [j,n] of [14,23].entries()){
+     const y=116+105*j,short=Math.max(0,n-v),idle=Math.max(0,v-n),cost=short*3+idle
+     total+=cost
+     s+=text(31,y-26,'Demand · '+n+' bikes',23,'#235cb4',600,'start')
+       +text(609,y-26,(short?short+' missed × $3':idle+' idle × $1')+' = $'+cost,22,short?'#ad2656':'#4935a0',600,'end')
+     for(let i=0;i<25;i++){
+       const left=x(i)
+       if(i<Math.min(n,v)) s+=circle(left,y+6,8,'#00796e')
+       else if(i<v)s+=circle(left,y+6,8,'#fff','#6141c8',3)
+       else if(i<n)s+=path('M'+(left-6)+' '+y+'l12 12m0-12l-12 12','#b52e62',3)
+       else s+=circle(left,y+6,3,'#d8d8e8')
+     }
+     s+=line(x(0)-9,y+29,x(v-1)+9,y+29,'#6141c8',3)+line(x(v-1)+9,y+21,x(v-1)+9,y+29,'#6141c8',3)
+   }
+   return s+rect(62,276,516,54,'#eee8ff',8)+text(320,312,'Average cost  $'+(total/2).toFixed(2),25,'#4935a0')
+  },
+  readout(v){
+    const cost=n=>Math.max(0,v-n)+3*Math.max(0,n-v)
+    return '($'+cost(14)+' + $'+cost(23)+') ÷ 2 = $'+((cost(14)+cost(23))/2).toFixed(2)+'. '+(v<23?'One more bike lowers average cost.':v===23?'This is the lowest average cost.':'Both days now leave bikes idle.')
+  },
+  note:'A decision exercise inspired by Chapter 2. Each underline counts the prepared bikes. The two possible days, their equal probabilities and both costs are assumptions for this exercise.'
+ },
+ after:'At 19 bikes the mean cost is $8.50. From 14 through 22 bikes, adding one costs a dollar on the quiet day and saves three on the busy day. That lowers average cost by one dollar. At 23 the next bike would sit idle either way. The same observations support a forecast of 18.5 and an action of 23.\nThe chapters below ask how to choose features, fit rules, measure errors and check whether those decisions carry over to new examples. The catalog uses the book’s first publication year, 2001. This reading guide follows all 18 chapters of the authors’ corrected second edition, 12th printing, January 2017. The linked PDF is a large download. Its sheet numbers include the front matter. The drawings group related figures into experiments and mark synthetic examples explicitly.'}
  ],
  takeaway:'Choose a rule by how it behaves on examples it has not seen. Then check whether those examples resemble the decision you will actually face.',
  check:{question:'The shop expands to winter Sundays, but every test so far used dry Saturdays. Would another random sample of dry Saturdays settle how well the rule works?',answer:'No. That sample can improve the dry-Saturday estimate. Test on later winter Sundays, record conditions known at forecast time and compare against a simple seasonal rule. The population and the cost of errors may both have changed.'}

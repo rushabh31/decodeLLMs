@@ -23,6 +23,8 @@ Open http://localhost:8080/. For a production release, use a clean checkout. The
 
 Open **Inside the paper** and choose **Find a figure from the paper**. Follow a numbered entry to its animation and compare the original PDF using the links below the drawing. The [figure map](docs/FIGURE-MAP.md) lists these links across the entire library. One animation may compare several related panels. The [visual review](docs/VISUAL-REVIEW.md) records the learning questions behind this pass.
 
+Each guide pairs one exercise with an illustrated explanation from another author. [Browse those explanations by guide](docs/VISUAL-SOURCES.md) or [read the concept review](docs/CONCEPT-REVIEW.md). The notes beside the drawings explain which part of the example to compare. Previous and next buttons move each standard diagram one step. Returning to the top or the contents follows the reader’s motion preference.
+
 ## Writing and reviewing a guide
 
 Start with [Astra’s illustrated paper design system](docs/DESIGN-SYSTEM.md) or its [printable edition](docs/DESIGN-SYSTEM.pdf). Copy the [paper brief](docs/PAPER-BRIEF.md) to plan the learner’s question, a worked example, evidence and a transfer question. The [34-guide review](docs/REVIEW.md) records what was missing in each original explanation and what a good revision should let readers do. A [printable review](docs/REVIEW.pdf) is also available.
@@ -36,6 +38,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 - Edit the reading order, introduction on the card, year and topic in `catalog.mjs`.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
+- Read a visual explanation of the paper or a specific technique. Add its title, URL, lesson and matching interactive control label to `research/visual-readings.json`. The build will check the match and rebuild the illustrated reading index.
 - Inventory all original figures and appendix panels using [the paper brief](docs/PAPER-BRIEF.md). Add a record in `research/figures.json` and an animation array in `visuals/<id>.mjs`. Chapters 10 and 11 of the [author guide](docs/DESIGN-SYSTEM.md) include the source mapping format, a complete animation and publication checks. Rebuild the indexes instead of editing them by hand.
 - The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.
 - `covers.mjs` draws the card artwork. Shared layout, accessibility controls and illustration primitives live in `src/`.
@@ -62,4 +65,4 @@ The [coverage index](docs/UPSTREAM.md) maps all 58 reading-list entries to 57 di
 
 When the list changes, update the pinned commit and entries in `research/upstream.json`. The build verifies the links between the catalog and the snapshot, generates `docs/UPSTREAM.md` and indexes alternate titles. The home test searches for every listed title.
 
-The diffusion guide excerpts Figure 6 from Ho, Jain and Abbeel, *Denoising Diffusion Probabilistic Models*. The VAE guide excerpts Figure 4b from Kingma and Welling, *Auto-Encoding Variational Bayes*. These attributed figures remain the work of their authors. The site uses DM Sans and Caveat under the SIL Open Font License. License texts accompany the local fonts in `assets/`.
+The drawings use original artwork. The fox sampler compares noisy states with clean estimates to explain Ho, Jain and Abbeel’s Figure 6. The VAE guide uses a hand-designed stroke to explain latent traversal in Kingma and Welling’s Figure 4b. Each links to the original for comparison. The site uses DM Sans and Caveat under the SIL Open Font License. License texts accompany the local fonts in `assets/`.

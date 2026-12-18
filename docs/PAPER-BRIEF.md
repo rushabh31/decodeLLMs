@@ -10,6 +10,12 @@ Use this worksheet with [the design system](DESIGN-SYSTEM.md). Complete the reas
 - **One example** — Choose an object, sentence, decision or dataset. Record the starting values and the final outcome.
 - **Learning goal** — Complete the sentence “After reading, I can explain why …”
 
+## Illustrated reference
+
+- Which illustrated explanation did you read for this work? Record its title, exact URL, and the diagram or section you checked. If it covers only one method, state the limit.
+- Which missing operation does it reveal? Describe how your original example and redraw let the reader test it. Record the matching control label and the comparison note in `research/visual-readings.json`.
+- Compare the exercise to the primary source. Preserve its distinctions and label any invented values. Keep borrowed artwork out of the guide.
+
 ## Storyboard
 
 | Moment | What the reader sees | What changes or stays fixed | What the reader should infer |

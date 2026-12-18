@@ -42,11 +42,13 @@ export default [
         const current=v===1?'v1.0':'v1.1';
         let svg=path('M20 127 V57 H85 L103 72 H186 V127 Z','#6746ce',2,'#e6ddff');
         svg+=text(103,107,current,25,'#4935a0',700)+flow(202,94,274,94);
+        for(let i=0;i<4;i++)svg+=rect(32+27*i,112,15,8,v===2&&i===3?'#ffdeeb':'#6141c8',2);
+        if(v===2)svg+=path('M111 109 l10 12 m0 -12 l-10 12','#ba3863',2);
         svg+=rect(294,53,157,77,'#c8f2e6',9,'#00796e',2)+text(372,86,'Datasheet',23,'#00796e',700)+text(372,116,current,22,'#00796e',700);
         svg+=flow(462,94,496,94)+rect(511,53,111,77,'#dceaff',9,'#285db5',2)+text(566,87,'Run',23,'#285db5',700)+text(566,116,current,22,'#285db5',700);
         return svg+text(320,174,v===1?'Earlier archived snapshot':'Non-English reviews removed',24,'#202238',700);
       },
-      note:'An illustrated way to cite versions. The v1.1 change is one example documented in appendix Figure 3.'
+      note:'An illustrated way to cite versions. The crossed tile symbolizes the v1.1 exclusion documented in appendix Figure 3. Tiles do not represent measured counts.'
     },
     after:'The appendix identifies a maintainer and records that older versions were kept for consistency. A similar rule for the park could connect every specimen correction to a release number, so a result written against an older version remains interpretable.'
   },

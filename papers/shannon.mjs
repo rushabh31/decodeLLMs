@@ -8,10 +8,11 @@ export default {
   sections: [
     {
       heading: 'A message takes a trip',
-      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report.\nShannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably?',
+      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report.\nShannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably? Try a single flip with no extra message boundaries. Can it turn one report into two?',
       figure: {
-        alt: 'A weather report becomes a stream of bits. Radio noise flips the middle bit on the way to town.',
-        h: 230,
+        alt: 'A station sends rain as 110. Choosing a bit to flip changes the received pattern and the way it breaks into reports.',
+        h: 306,
+        label: 'Bit to flip in transit (0 means none)', min: 0, max: 3, step: 1, value: 2,
         draw: (v, g) => {
           const { text, rect, circle, line, path, flow, arrow } = g
           return path('M29 104L64 69L102 108V146H29Z', '#00796e', 3, '#c8f2e6')
@@ -23,19 +24,26 @@ export default {
             + [1, 1, 0].map((bit, i) => rect(166 + i * 38, 82, 33, 50, '#e6ddff', 7)
               + text(182.5 + i * 38, 115, bit, 24, '#6746ce')).join('')
             + flow(279, 107, 343, 107)
-            + path('M316 20l-15 26h16l-8 21 26-30h-18l9-17z', '#c34e0e', 2, '#ffe1bd')
+            + (v ? path('M316 20l-15 26h16l-8 21 26-30h-18l9-17z', '#c34e0e', 2, '#ffe1bd')
             + text(317, 163, 'Noise', 22, '#c34e0e')
-            + arrow(316, 71, 316, 96, '#c34e0e')
-            + [1, 0, 0].map((bit, i) => rect(352 + i * 38, 82, 33, 50, i === 1 ? '#ffdeeb' : '#e6ddff', 7)
-              + text(368.5 + i * 38, 115, bit, 24, i === 1 ? '#b52e62' : '#6746ce')).join('')
+            + arrow(316, 71, 316, 96, '#c34e0e') : text(316, 61, 'Clear link', 22, '#00796e'))
+            + [1, 1, 0].map((bit, i) => rect(352 + i * 38, 82, 33, 50, i+1===v ? '#ffdeeb' : '#e6ddff', 7)
+              + text(368.5 + i * 38, 115, i+1===v ? 1-bit : bit, 24, i+1===v ? '#b52e62' : '#6746ce')
+              + (i+1===v ? line(356+i*38,139,381+i*38,139,'#b52e62',3) : '')).join('')
             + arrow(467, 107, 514, 107)
             + path('M532 144V86h30V65h25v40h27v39z', '#285db5', 3, '#dceaff')
             + [548, 575, 601].map(x => circle(x, 120, 4, '#285db5')).join('')
             + text(574, 187, 'Town', 23)
             + text(221, 187, 'Sent', 22, '#6746ce')
             + text(406, 187, 'Received', 22, '#6746ce')
+            + line(33,210,607,210,'#dbdbe9',2)
+            + text(76,258,'Rain',24,'#00796e')
+            + flow(125,250,189,250)
+            + text(394,259,['110  →  rain','0 | 10  →  clear, cloudy','10 | 0  →  cloudy, clear','111  →  snow'][v],24,v?'#ad2656':'#00796e')
         },
-        note: 'A weather station illustration based on Figure 1. The pink bit changed during transmission.'
+        readout:v=>['All three bits arrive intact. The town reads rain.','010 breaks into 0 and 10. The town reads clear, then cloudy.','100 breaks into 10 and 0. The town reads cloudy, then clear.','111 is another complete report. The town reads snow.'][v],
+        note: 'Our weather code uses 0 for clear, 10 for cloudy, 110 for rain and 111 for snow. The underlined bit changes. A vertical divider marks a decoded boundary in the stream.'
+
       }
     },
     {

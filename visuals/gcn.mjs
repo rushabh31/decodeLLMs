@@ -160,5 +160,34 @@ export default [
       return art+text(209,241,'Plain',20,'#285db5',700)+text(446,241,'Residual',20,'#6746ce',700);
     },
     readout:v=>['The Citeseer plain curve loses accuracy late in the stack.','On Cora, the residual curve changes little while the plain curve drops more sharply after seven layers.','The Pubmed plain model drops sharply at its deepest setting.'][v-1]
+  },
+{
+  label: "Probability of the correct topic (%)",
+  min: 10,
+  max: 90,
+  step: 1,
+  value: 70,
+  h: 241,
+  alt: "The same known training label gives a bigger cross-entropy term when the assigned probability is smaller. An unlabeled node contributes no separate term.",
+  note: "Toy contribution to Equation 10. Only Clay’s predicted probability varies. Light’s known-topic term stays at −ln(0.8), about 0.22.",
+  draw: (v,g)=>{
+
+  const {text,rect,line}=g;
+  const loss=-Math.log(v/100), rows=[[loss,'Clay'],[-Math.log(.8),'Light'],[0,'Sensors']];
+  let art=text(314,29,'Loss for each training label',24,'#202238',700);
+  for(const [i,[n,name]] of rows.entries()){
+    const y=48+i*52;
+    art+=text(156,y+24,name,22,'#202238',700,'end')+rect(174,y,349,33,i===2?'#f6f5fb':'#ffdeeb',6);
+    if(n)art+=rect(174,y,349*n/2.5,33,'#ba3863',6);
+    art+=text(627,y+25,i===2?'No term':n.toFixed(2),21,i===2?'#61667a':'#ba3863',700,'end');
   }
+  return art+text(320,223,'Clay’s probability for its true topic is '+v+'%',22,'#202238',700);
+
+},
+  readout: v=>"Clay gives −ln("+ (v/100).toFixed(2)+") = "+(-Math.log(v/100)).toFixed(2)+". Sensors can influence its neighbors through features but has no training loss term of its own.",
+  section: 2,
+  refs: [
+
+]
+}
 ];

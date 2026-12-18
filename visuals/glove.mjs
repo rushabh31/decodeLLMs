@@ -79,5 +79,33 @@ export default [
       }
       return svg+text(320,219,'Each panel uses its own evaluation metric',22,'#686982');
     }
+  },
+  {
+    section:1,
+    refs:[],
+    label:"Other context counts in the ice row",
+    min:0,
+    max:36,
+    step:2,
+    value:4,
+    h:262,
+    alt:"Four solid counts stay fixed as the total co-occurrence count changes. The relative share of solid moves against its fixed share in the steam row.",
+    note:"Toy counts. The probability ratio motivates GloVe. Its fitted objective later targets weighted log counts with biases.",
+    draw(v,g){
+    const {text,rect,line,circle}=g;
+    const x=111,w=454,p=4/(4+v),reference=1/8;
+    return text(320,29,'Both focal counts stay fixed',24)+
+      text(22,71,'ice',23,'#2458ac',650,'start')+text(22,120,'steam',23,'#ba3863',650,'start')+
+      rect(x,51,w,23,'#f4f0f9',6)+rect(x,51,w*p,23,'#2458ac',6)+
+      rect(x,100,w,23,'#f4f0f9',6)+rect(x,100,w*reference,23,'#ba3863',6)+
+      text(320,162,'Solid’s share: '+Math.round(100*p)+'% vs. '+(100*reference)+'%',24)+
+      text(320,194,'Log ratio = '+Math.log(p/reference).toFixed(2),24,'#00796e')+
+      line(78,228,562,228,'#d1c6ed',5)+line(160,219,160,239,'#262540',2)+
+      circle(160+175*Math.log(p/reference),228,9,'#00796e')+text(160,254,'0',20);
+  },
+    readout(v){
+    const p=4/(4+v),ratio=8*p;
+    return 'Ice still has four “solid” counts, but its total is now '+(4+v)+'. The two shares are '+p.toFixed(3)+' for ice and 0.125 for steam. The first is '+ratio.toFixed(2)+' times the second.';
+  }
   }
 ];

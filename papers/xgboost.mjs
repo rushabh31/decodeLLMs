@@ -11,29 +11,31 @@ export default {
       text: 'Start with a delivery estimate of 20 minutes. A small tree asks whether the route crosses a bridge. If so, one of its leaves adds three minutes. A second tree sees that the new estimate runs high at quiet times and subtracts one minute for this order. That is **boosting**. Each new tree trains against the predictions already made, and the final prediction adds the scores from all of the trees.',
       figure: {
         alt: 'A 20-minute delivery estimate moves up 3 minutes along one branch and back 1 minute along a second branch.',
-        h: 235,
+        h: 235,label:'Trees already added',min:0,max:2,step:1,value:1,
         draw: (v, g) => {
           const { text, circle, line, path, flow } = g
+          const bridge=v>=1?'#6746ce':'#a39ab6', quiet=v>=2?'#b52e62':'#a39ab6'
           return text(74, 42, 'Start', 23) + text(238, 42, 'Bridge?', 23) + text(408, 42, 'Quiet?', 23)
             + text(568, 42, 'Estimate', 23)
             + circle(74, 126, 40, '#dceaff')
             + text(74, 135, '20', 30, '#285db5')
             + flow(118, 126, 185, 126)
             + path('M215 65L234 84L215 103L196 84Z', '#6746ce', 3, '#e6ddff')
-            + line(215, 103, 215, 118, '#6746ce', 4)
+            + line(215, 103, 215, 118, bridge, v>=1?4:1.5)
             + line(225, 97, 266, 133, '#d2cce5', 2.5)
-            + circle(215, 147, 29, '#e6ddff') + text(215, 155, '+3', 24, '#6746ce')
+            + circle(215, 147, v>=1?29:18, v>=1?'#e6ddff':'#f2f0f7') + text(215, 155, v>=1?'+3':'·', 24, bridge)
             + circle(276, 142, 10, '#eee8ff')
             + flow(290, 126, 345, 126)
             + path('M390 65L409 84L390 103L371 84Z', '#b52e62', 3, '#ffdeeb')
-            + line(390, 103, 390, 118, '#b52e62', 4)
+            + line(390, 103, 390, 118, quiet, v>=2?4:1.5)
             + line(400, 97, 441, 133, '#d2cce5', 2.5)
-            + circle(390, 147, 29, '#ffdeeb') + text(390, 155, '−1', 24, '#b52e62')
+            + circle(390, 147, v>=2?29:18, v>=2?'#ffdeeb':'#f2f0f7') + text(390, 155, v>=2?'−1':'·', 24, quiet)
             + circle(451, 142, 10, '#eee8ff')
             + flow(466, 126, 516, 126)
-            + circle(568, 126, 42, '#c8f2e6') + text(568, 135, '22', 30, '#00796e')
-            + text(320, 217, '20 + 3 − 1 = 22 minutes', 24)
+            + circle(568, 126, 42, '#c8f2e6') + text(568, 135, String([20,23,22][v]), 30, '#00796e')
+            + text(320, 217, ['Start with 20 minutes','20 + 3 = 23 minutes','20 + 3 − 1 = 22 minutes'][v], 24)
         },
+        readout:v=>['No trees added. The base estimate is 20 minutes.','The bridge tree adds three minutes. Estimate: 23 minutes.','The quiet-time tree subtracts one minute. Estimate: 22 minutes.'][v],
         note: 'Illustrative leaf scores. Each tree contributes one number, the score of the leaf this order reaches.'
       }
     },
@@ -80,12 +82,16 @@ export default {
         draw: (v, g) => {
           const {text, path, tag, circle, line} = g
           const gain = 151 / 6 - v
+          const point = 111 + (418 * v) / 30
           const ink = gain > 0 ? '#00796e' : '#b52e62'
           return tag(320, 37, 'One leaf · +1.33 min', '#e6ddff', '#4935a0', 290, 46, 23)
             + path('M320 64V85Q320 91 147 104M320 85Q320 91 493 104', '#6746ce', 3)
             + tag(147, 132, 'Bridge · +3.50 min', '#c8f2e6', '#00796e', 249, 47, 23)
             + tag(493, 132, 'No bridge · −2.00 min', '#dceaff', '#285db5', 271, 47, 22)
             + line(111, 179, 529, 179, '#e6ddff', 2)
+            + line(111, 179, point, 179, ink, 3)
+            + circle(point, 179, 6, ink)
+            + line(111 + (418 * (151/6)) / 30, 173, 111 + (418 * (151/6)) / 30, 185, '#6746ce', 2)
             + text(320, 213, '25.17 − ' + v + ' = ' + gain.toFixed(2), 26, ink)
             + text(320, 247, gain > 0 ? 'Split improves the objective' : 'Leave the node unsplit', 23, ink)
         },
@@ -93,7 +99,7 @@ export default {
           const gain = 151 / 6 - v
           return 'Gain ' + gain.toFixed(2) + '. ' + (gain > 0 ? 'Split the leaf.' : 'Keep one leaf.')
         },
-        note: 'Toy split with λ = 1. The two known bridge trips and one missing reading go left here. The next figure compares the missing routes.'
+        note: 'Toy split with λ = 1. The two known bridge trips and one missing reading go left here. The marker on the charge line shows where the gain reaches zero. The next figure compares the missing routes.'
       },
       after: 'These leaf scores use the same rule as above. The left branch has three deliveries whose misses add to +14 minutes, giving +14 ÷ (3 + 1) = +3.50. The right branch has two deliveries whose misses add to −6 minutes, giving −6 ÷ (2 + 1) = −2.00. With the figure’s charge of 5, the gain is about 20.17, so the split helps.'
     },
@@ -133,20 +139,22 @@ export default {
       text: 'XGBoost can sort feature values in advance and store them in blocks, so later trees can scan those values in order. An exact search tests each candidate gap between sorted values. An approximate search groups values into ranges and tests fewer dividing points. These choices matter because training repeats the search at many branches across many trees.\nIn Table 3, both XGBoost and scikit-learn used exact greedy split search on a one-million-example Higgs event dataset. XGBoost took 0.6841 seconds per tree versus 28.51 on that machine, with nearly identical test AUC, a measure of how well the model ranks examples across decision thresholds.',
       figure: {
         alt: 'Two horizontal bars show 0.6841 seconds per XGBoost tree and 28.51 seconds per scikit-learn tree.',
-        h: 236,
+        h: 236,label:'Benchmark measure',min:1,max:2,step:1,value:1,
         draw: (v, g) => {
           const { text, line, rect } = g
-          const x = n => 200 + n * 12.5
-          return text(200, 32, 'Seconds per tree', 23, '#202238', 600, 'start')
-            + [0, 10, 20, 30].map(n => line(x(n), 48, x(n), 171, '#e6ddff', 2)
+          const time=v===1, scale=time?12.5:375, a=time?.6841:.8304,b=time?28.51:.8302
+          const x=n=>200+n*scale
+          return text(200, 32, time?'Seconds per tree':'Test AUC',23, '#202238', 600, 'start')
+            + (time?[0,10,20,30]:[0,.25,.5,.75,1]).map(n => line(x(n), 48, x(n), 171, '#e6ddff', 2)
               + text(x(n), 202, n, 22)).join('')
             + text(26, 88, 'XGBoost', 23, '#00796e', 650, 'start')
-            + rect(x(0), 69, 0.6841 * 12.5, 24, '#00796e', 2)
-            + text(x(0.6841) + 12, 88, '0.6841', 22, '#00796e', 650, 'start')
+            + rect(x(0), 69, a*scale, 24, '#00796e', 2)
+            + text(x(a)+12,88,a.toFixed(4), 22, '#00796e', 650, 'start')
             + text(26, 140, 'scikit-learn', 23, '#285db5', 650, 'start')
-            + rect(x(0), 121, 28.51 * 12.5, 24, '#dceaff', 4)
-            + text(x(28.51) - 9, 140, '28.51', 22, '#285db5', 650, 'end')
+            + rect(x(0), 121, b*scale, 24, '#dceaff', 4)
+            + text(x(b)-9,140,b.toFixed(time?2:4), 22, '#285db5', 650, 'end')
         },
+        readout:v=>v===1?'XGBoost required 0.6841 seconds per tree versus 28.51 for scikit-learn.':'The test AUCs were 0.8304 for XGBoost and 0.8302 for scikit-learn.',
         note: 'Table 3, exact greedy methods with 500 trees. Test AUC was 0.8304 for XGBoost and 0.8302 for scikit-learn.'
       },
       after: 'The near tie on AUC makes speed the main difference in this experiment. Both systems used the exact search here. The paper measured these implementations on one machine, so the timings describe that setup.'

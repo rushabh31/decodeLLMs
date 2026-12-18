@@ -136,5 +136,29 @@ export default [
     },
     readout:v=>'“Su tren” scores '+(.006*v).toFixed(2)+' against 0.36 for “el tren”. '+(v>60?'“Su tren” leads.':v===60?'The paths tie.':'“El tren” leads.'),
     note:'The Loss Function, closing discussion of beam search. Each bar encodes a product of two invented conditional probabilities.'
+  },
+  {
+    section:3,refs:[],h:311,label:'First coordinate from the second head',min:0,max:2,step:.2,value:.4,
+    alt:'Two heads each contribute two entries. Connecting lines show how a projection subtracts the first entries and adds the second entries.',
+    draw(v,g){
+      const {text,tag,path,circle}=g
+      let s=text(150,28,'Head 1 · “her”',23,'#4935a0')+text(490,28,'Head 2 · “her”',23,'#235cb4')
+      const x=[77,223,417,563],values=[1.4,.8,v,2]
+      for(let i=0;i<4;i++){
+        const c=i<2?'#4935a0':'#235cb4',to=i%2===0?161:479
+        const w=3+values[i]*3
+        s+=tag(x[i],77,values[i].toFixed(1),i<2?'#e6ddff':'#dceaff',c,122,52,25)
+          +path('M'+x[i]+' 111C'+x[i]+' 159 '+to+' 164 '+to+' 198','#fff',w+6)
+          +path('M'+x[i]+' 111C'+x[i]+' 159 '+to+' 164 '+to+' 198',c,w)
+          +circle(to,199,6,c)
+      }
+      return s+tag(161,236,'1.4 − '+v.toFixed(1)+' = '+(1.4-v).toFixed(1),'#c8f2e6','#006b60',276,52,23)
+        +tag(479,236,'0.8 + 2.0 = 2.8','#c8f2e6','#006b60',276,52,23)
+        +text(320,297,'One projected row',23)
+    },
+    readout(v){
+      return 'The joined row [1.4, 0.8, '+v.toFixed(1)+', 2] becomes ['+(1.4-v).toFixed(1)+', 2.8]. '+(v===1.4?'The first entries cancel.':'Only the first output changes in this example.')
+    },
+    note:'Our two-head exercise for The Beast With Many Heads. Line thickness follows the input magnitude. The first row comes from the walkthrough. The second row and projection are invented.'
   }
 ]

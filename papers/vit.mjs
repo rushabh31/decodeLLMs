@@ -58,23 +58,22 @@ export default {
       heading:'Follow four pixels into one token',
       text:'Zoom in on a tiny grayscale patch near the bird’s wing. Its four pixels read 9, 2, 7, 1, row by row. For this toy model, take the difference between the two pixels in each row. That turns four intensities into two numbers, [7, 6]. The model now has a compact description of the patch’s horizontal changes.',
       figure:{
-        alt:'A two-by-two grayscale patch is flattened into four numbers and mapped to a two-number patch embedding using differences.',
-        h:237,
-        draw:(v,g)=>{
-          const {text,rect,flow}=g;
-          let art=text(98,35,'Wing crop',24)+text(317,35,'Pixel list',24)+text(546,35,'Patch vector',24);
-          const pixels=[9,2,7,1];
-          pixels.forEach((n,i)=>{
-            const x=42+(i%2)*55,y=62+Math.floor(i/2)*55;
-            const c=26+21*n;
-            art+=rect(x,y,53,53,'rgb('+c+','+c+','+c+')',4)+text(x+26,y+35,String(n),25,n<5?'#fff':'#202238');
+        h:244,label:'Top-right pixel brightness',min:0,max:9,step:1,value:2,
+        alt:'Changing the top-right pixel updates the flattened list and the first coordinate of the projected wing token.',
+        note:'Toy linear projection. The first output is the top-left value minus top-right. The second output is the bottom-left minus bottom-right.',
+        draw(v,g){
+          const {text,rect,flow}=g,vals=[9,v,7,1];
+          let out=text(98,35,'Wing crop',24)+text(317,35,'Pixel list',24)+text(545,35,'Patch vector',24);
+          vals.forEach((n,i)=>{
+            const x=42+(i%2)*55,y=62+Math.floor(i/2)*55,c=26+21*n;
+            out+=rect(x,y,53,53,'rgb('+c+','+c+','+c+')',4,i===1?'#6141c8':'none',3)+text(x+26,y+34,String(n),24,n<5?'#fff':'#202238');
           });
-          art+=flow(159,117,213,117)+flow(415,117,461,117);
-          art+=rect(225,86,184,63,'#dceaff',12)+text(317,127,'[9, 2, 7, 1]',26,'#285db5');
-          art+=rect(471,86,150,63,'#e6ddff',12)+text(546,127,'[7, 6]',26,'#6746ce');
-          return art+text(320,210,'Flatten rows, then apply a learned conversion',23);
+          out+=flow(157,117,211,117)+flow(414,117,459,117)+
+            rect(225,86,184,63,'#dceaff',12)+text(317,126,'[9, '+v+', 7, 1]',25,'#285db5')+
+            rect(471,86,150,63,'#e6ddff',12)+text(545,126,'['+(9-v)+', 6]',25,'#6746ce');
+          return out+text(320,213,'Subtract within each image row',23);
         },
-        note:'Toy numbers and a hand-set projection. Real ViT flattens every color channel and learns the coefficients.'
+        readout(v){return 'The pixel list is [9, '+v+', 7, 1]. Subtracting within each row gives ['+(9-v)+', 6]. Only the first coordinate moves.';}
       },
       after:'A 16 × 16 RGB crop starts with 768 numbers, three per pixel. The paper’s ViT-Base maps that list to a 768-number embedding. The embedding can have the same length as the pixel list because the conversion’s job is to create a useful representation.'
     },
@@ -82,27 +81,22 @@ export default {
       heading:'Tell the tokens where they came from',
       text:'A wing patch may look the same wherever it sits. To keep the layout available, ViT adds a learned **position embedding** to each patch embedding. For our wing, adding a toy position vector of [1, −2] to [7, 6] gives [8, 4]. Move identical pixels to another square and the patch description stays the same before the sum. A different position vector can change the numbers the Transformer receives.\n\nThe sequence also begins with a learned **class token**, an extra entry that can collect information about the entire image.',
       figure:{
-        alt:'Four pieces of a small bird scene are numbered, copied into a row, and preceded by a class token.',
-        h:221,
-        draw:(v,g)=>{
-          const {text,rect,circle,path,flow}=g;
-          const tile=(x,y,i)=>{
-            const ink=['#dceaff','#e7f8f4','#c8f2e6','#ffe1bd'][i];
-            let t=rect(x,y,50,50,ink,6);
-            if(i===0)t+=circle(x+15,y+14,8,'#fff8db');
-            if(i===1)t+=circle(x+21,y+29,12,'#00796e')+path(`M${x+28} ${y+25} l12 5 -12 4Z`,'#c34e0e',2,'#ffbb73');
-            if(i===2)t+=path(`M${x+8} ${y+28} q17 -24 36 -12 q-13 22 -36 12Z`,'#285db5',2,'#79a9e6');
-            if(i===3)t+=path(`M${x+7} ${y+30} l35 -10`,'#966446',5);
-            return t+circle(x+40,y+40,12,'#fff')+text(x+40,y+47,String(i+1),21,'#202238',700);
-          };
-          let out=text(85,32,'Patch grid',23)+text(425,32,'Token sequence',24);
+        h:260,label:'Position of the same wing patch',min:1,max:4,step:1,value:3,
+        alt:'An identical wing patch moves across a two-by-two grid, and a different position vector changes its input token.',
+        note:'Toy position vectors. The wing patch projection stays [7, 6] in this separate example. ViT adds learned position vectors and includes a separate class token.',
+        draw(v,g){
+          const {text,rect,path,flow}=g;const [a,b]=[[0,2],[-2,1],[1,-2],[2,0]][v-1];
+          let out=text(125,33,'Move the wing',24)+text(438,33,'What the encoder receives',24);
           for(let i=0;i<4;i++){
-            out+=tile(34+(i%2)*52,61+Math.floor(i/2)*52,i)+tile(335+i*68,88,i);
+            const x=49+i%2*75,y=60+Math.floor(i/2)*72,on=i===v-1;
+            out+=rect(x,y,70,68,on?'#dceaff':'#f3eff8',6,on?'#6141c8':'none',3)+text(x+11,y+22,String(i+1),18,on?'#6141c8':'#61667a');
+            if(on)out+=path('M'+(x+15)+' '+(y+48)+' q14 -24 45 -25 q-9 23 -45 25Z','#285db5',3,'#9dc8ec');
           }
-          return out+flow(148,113,216,113)+rect(229,88,91,50,'#e6ddff',12)+
-            text(274,120,'Class',22,'#6746ce')+text(461,181,'Positions travel with the crops',22);
+          out+=flow(208,126,263,126)+rect(278,68,326,66,'#e6ddff',8)+text(441,110,'[7, 6] + ['+a+', '+b+']',25,'#6746ce')+
+            rect(278,152,326,51,'#c8f2e6',8)+text(441,185,'['+(7+a)+', '+(6+b)+']',26,'#00796e');
+          return out+text(320,240,'Same pixels, new position vector',22);
         },
-        note:'Figure 1 adds learned position vectors to patch embeddings and prepends a class token. Here numbers mark the patch positions.'
+        readout(v){const [a,b]=[[0,2],[-2,1],[1,-2],[2,0]][v-1];return 'Grid position '+v+' adds ['+a+', '+b+'] to [7, 6], giving ['+(7+a)+', '+(6+b)+'].';}
       }
     },
     {
@@ -149,21 +143,19 @@ export default {
       heading:'Read the image from the class token',
       text:'The class token starts as a learned list of numbers, with no pixels of its own. It goes through attention alongside the patches. In a toy update, give the wing a weight of 0.75 and the branch 0.25. If their value vectors are [4, 0] and [0, 2], the weighted mixture is [3, 0.5]. Think of those entries as bird-like and branch-like clues.',
       figure:{
-        alt:'One weighted mixture adds 75 percent of a wing value vector and 25 percent of a branch value vector to illustrate a strong bird clue.',
-        h:248,
-        draw:(v,g)=>{
-          const {text,rect,arrow,path}=g;
-          let art=text(135,37,'Patch values',23)+text(360,37,'Weighted shares',23)+text(553,37,'Class mixture',23);
-          [[73,'Wing [4, 0]','75%','[3, 0]','#285db5','#dceaff'],[159,'Branch [0, 2]','25%','[0, 0.5]','#00796e','#c8f2e6']].forEach(([y,patch,w,share,ink,fill])=>{
-            art+=rect(28,y-13,194,52,fill,11)+text(125,y+21,patch,24,ink);
-            art+=arrow(228,y+13,307,y+13,ink,3)+text(268,y-3,w,21,ink);
-            art+=rect(315,y-13,125,52,fill,11)+text(378,y+21,share,24,ink);
+        h:244,label:'Attention share on the wing (%)',min:0,max:100,step:5,value:75,
+        alt:'Shifting attention between the wing and branch changes their contributions to the vector sent to the class token.',
+        note:'Toy two-patch calculation. The branch receives any share the wing does not use. Real ViT also has learned projections, multiple heads, and residual updates.',
+        draw(v,g){
+          const {text,rect,arrow}=g,w=v/100,a=(4*w).toFixed(1),b=(2*(1-w)).toFixed(1);
+          let out=text(126,34,'Fixed patch values',23)+text(475,34,'Weighted contributions',23);
+          [[76,'Wing [4, 0]',w,'['+a+', 0]','#285db5','#dceaff'],[142,'Branch [0, 2]',1-w,'[0, '+b+']','#00796e','#c8f2e6']].forEach(([y,s,p,num,c,fill])=>{
+            out+=rect(32,y-20,185,48,fill,8)+text(124,y+11,s,22,c)+arrow(225,y+3,326,y+3,c,1.5+6*p)+
+              text(275,y-10,Math.round(p*100)+'%',20,c)+rect(345,y-20,254,48,fill,8)+text(471,y+11,num,23,c);
           });
-          art+=path('M444 86 H473 V126 H478 M444 172 H473 V126','#6746ce',3);
-          art+=rect(481,101,147,52,'#e6ddff',11)+text(555,135,'[3, 0.5]',25,'#6746ce');
-          return art+text(319,232,'More weight on the wing in this attention update',23);
+          return out+text(320,221,'Add the vectors → ['+a+', '+b+']',24,'#6746ce');
         },
-        note:'Toy numbers for one attention mixture. Real ViT builds several mixtures in parallel and uses further processing before classification.'
+        readout(v){return v+'% wing and '+(100-v)+'% branch produce a mixture of ['+(.04*v).toFixed(1)+', '+(2-.02*v).toFixed(1)+'].';}
       },
       after:'A final classifier converts the updated class token into one score for each label. If “bird” scores highest, the model predicts bird. During pre-training, labeled images teach the patch conversion, attention layers and classifier together. To transfer to a new labeling task, the authors fine-tune the encoder with a new classifier. When someone submits a new image, those learned weights stay fixed.'
     },
@@ -171,21 +163,20 @@ export default {
       heading:'Scale changed the comparison',
       text:'In **Table 2**, ViT-L/16 reached 87.76% top-1 ImageNet accuracy after pre-training on JFT-300M. BiT-L, a convolutional model pre-trained on the same dataset, reached 87.54%. ViT-L/16 pre-trained on the smaller public ImageNet-21k dataset reached 85.30%. Figure 3 shows that after pre-training on the standard, smaller ImageNet dataset, larger ViTs trailed smaller ViTs.\nIn these experiments, model size paid off with enough training data. The paper also reports that the two JFT runs in this comparison used different amounts of pre-training compute. ViT-L/16 used about 680 TPUv3 core-days, and BiT-L used about 9,900. A core-day is one TPU core running for a day.',
       figure:{
-        alt:'A dot plot shows ImageNet top-one accuracy for ViT-L/16 with ImageNet-21k pre-training, BiT-L with JFT-300M and ViT-L/16 with JFT-300M.',
-        h:254,
-        draw:(v,g)=>{
-          const {text,line,circle}=g;
-          const x=q=>242+(q-85)*85;
+        h:274,label:'Training comparison to highlight',min:1,max:3,step:1,value:3,
+        alt:'A dot plot highlights the result for ViT-L/16 trained on ImageNet-21k or JFT-300M, or the BiT-L comparison.',
+        note:'Table 2, means over three fine-tuning runs. I21k means ImageNet-21k. The horizontal scale focuses on 85% to 89%.',
+        draw(v,g){
+          const {text,line,circle}=g,x=q=>242+(q-85)*85;
           let out=text(331,32,'ImageNet top-1 accuracy',25);
-          [85,86,87,88,89].forEach(q=>{
-            out+=line(x(q),58,x(q),209,'#e3dcef',2)+text(x(q),238,`${q}%`,21,'#554f68');
-          });
-          [[85,'ViT-L/16 · I21k',85.3,'#6746ce'],[136,'BiT-L · JFT',87.54,'#b52e62'],[187,'ViT-L/16 · JFT',87.76,'#00796e']].forEach(([y,label,q,c])=>{
-            out+=text(220,y+7,label,22,c,700,'end')+circle(x(q),y,8,c)+text(x(q)+13,y+7,q.toFixed(2),21,c,700,'start');
+          [85,86,87,88,89].forEach(q=>{out+=line(x(q),58,x(q),210,'#e3dcef',2)+text(x(q),247,q+'%',21,'#554f68');});
+          [[86,'ViT-L/16 · I21k',85.30,'#6746ce'],[136,'BiT-L · JFT',87.54,'#b52e62'],[186,'ViT-L/16 · JFT',87.76,'#00796e']].forEach(([y,label,q,c],i)=>{
+            if(v===i+1)out+=circle(x(q),y,15,'none',c,2.5);
+            out+=text(220,y+7,label,22,c,650,'end')+circle(x(q),y,7,c)+text(x(q)+22,y+7,q.toFixed(2),21,c,700,'start');
           });
           return out;
         },
-        note:'Table 2, means over three fine-tuning runs. I21k means ImageNet-21k. The scale focuses on 85% to 89%.'
+        readout(v){return ['ViT-L/16 with ImageNet-21k pre-training reaches 85.30%.','BiT-L with JFT-300M pre-training reaches 87.54%.','ViT-L/16 with JFT-300M pre-training reaches 87.76%.'][v-1];}
       }
     }
   ],

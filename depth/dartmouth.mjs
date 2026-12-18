@@ -22,7 +22,7 @@ export default [
   {
     heading:'What would count as a successful improvement?',
     page:4,ref:'Topics 5–7 · self-improvement, abstractions and randomness',
-    text:'The self-improvement topic suggests that a machine might change how it works. The randomness topic proposes an educated guess as a controlled departure from orderly thinking and calls that idea incomplete. A library helper that chooses another shelf after a failure needs a criterion for keeping the new decision. Record the success rate and the time cost across many requests. Separate requests that shaped the rule from fresh ones used to test it.\nThis is a concrete way to explore the question now. The proposal itself did not define that metric or publish results. It sketches a direction in which a group could formulate comparisons.'
+    text:'The self-improvement topic suggests that a machine might change how it works. The randomness topic proposes an educated guess as a controlled departure from orderly thinking and calls that idea incomplete. A library helper that chooses another shelf after a failure needs a criterion for keeping the new decision. Record the success rate and the time cost across many requests. Separate requests that shaped the rule from fresh ones used to test it.\nSuppose two of eight books are in the workroom. With the rule alone, the helper misses both. A fallback finds all eight and raises the worst-case total from 24 to 30 shelf checks. The proposal gives research questions, while these counts come from the toy exercise. It sketches a direction in which a group could formulate comparisons.'
   },
   {
     heading:'Read the budget as part of the proposed research design',

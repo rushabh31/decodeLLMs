@@ -61,5 +61,31 @@ export default [
       if(v===1)return svg+flow(320,64,181,111,'#ba3863')+tag(161,145,'Already checked','#ffdeeb','#ba3863',237,49,23)+path('M160 175 v24 h364 v-88 h-40','#ba3863',3)+text(478,225,'Repeat failure',21,'#ba3863');
       return svg+flow(320,64,452,112,'#00796e')+tag(468,145,'Newly seen location','#c8f2e6','#00796e',263,49,23)+flow(468,174,468,191,'#00796e')+text(468,227,'Continue the task',22,'#00796e');
     }
+  },
+  {
+    section:2,
+    refs:[],
+    label:"Wikipedia action attempts",
+    min:1,
+    max:7,
+    step:1,
+    value:4,
+    h:261,
+    alt:"An unsuccessful search exhausts its seven-step budget, switching the answer route from another tool attempt to the Chain-of-Thought fallback.",
+    note:"Toy failed retrieval route for a HotpotQA-style task. The paper’s ReAct-first fallback triggers when no answer is returned within seven steps.",
+    draw(v,g){
+    const {text,rect,tag,flow}=g;
+    let svg=text(320,30,'What if the search never finds the answer?',24);
+    for(let i=1;i<=7;i++){
+      const x=40+(i-1)*81;
+      svg+=rect(x,58,70,45,i<=v?'#eccce1':'#f1edf6',7)+text(x+35,89,String(i),23,i<=v?'#a92b64':'#686982');
+    }
+    svg+=tag(320,136,'No answer yet','#f5e8f0','#a92b64',248,43,23)+
+      flow(320,163,v===7?475:165,191,v===7?'#00796e':'#6141c8')+
+      tag(164,224,'Another attempt',v===7?'#f1edf6':'#e6ddff','#6141c8',240,48,23)+
+      tag(476,224,'CoT fallback',v===7?'#c8f2e6':'#f1edf6','#00796e',240,48,23);
+    return svg;
+  },
+    readout(v){return v===7?'Seven steps have passed without an answer. The ReAct-first rule tries a Chain-of-Thought vote.':'After '+v+' of 7 steps there is no answer. The ReAct-first rule can continue retrieving.';}
   }
 ];

@@ -25,6 +25,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.locator('.outline a').count()>=5
   assert t.locator('.study').count()==len(guide['topics'])>=4,slug
   assert t.locator('.comparison table').count()==guide['tables']>=1,slug
+  companion=guide['reading']
+  target=t.locator('figure#'+companion['anchor']+'[data-widget]')
+  assert target.locator('label').inner_text()==companion['label'],slug
+  assert t.locator('figure#'+companion['anchor']+' + .visual-reading a').get_attribute('href')==companion['url'],slug
+  assert t.locator('.visual-reading p').inner_text()==companion['lesson'],slug
+  assert t.locator('figure image,figure img[src^="http"]').count()==0,slug
   assert t.locator('.study .citation').evaluate_all('(els)=>els.map(a=>a.href)')==[s['source'] for s in guide['topics']],slug
   assert t.locator('.study h2').all_text_contents()==[s['heading'] for s in guide['topics']],slug
   assert t.evaluate('''() => Array.from(document.querySelectorAll('.study')).every(s=>s.querySelector('.lesson-figure[data-widget] .play-figure'))'''),slug

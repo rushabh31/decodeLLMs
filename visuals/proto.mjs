@@ -106,5 +106,27 @@ export default [
         +text(445,150,'Query',22)+text(548,150,'Prototype',22,'#00796e')+text(320,206,direct?'Average the embedded images':'Embed the attribute vector',23);
     },
     readout:v=>v===1?'Few-shot: each center averages labeled image features.':'Zero-shot: each center comes from class metadata.'
+  },
+  {
+    section:1,refs:[],label:'Candidate fan center',min:0,max:4,step:0.25,value:2,h:287,
+    alt:'A candidate prototype is slid along three labeled points at 0, 2 and 4. The total squared distances are minimized at their mean, 2.',
+    note:'Toy one-coordinate embedding with three fan examples. Each rectangle below has area proportional to one squared distance. Here the class mean is the unique minimizer.',
+    draw:(v,g)=>{
+      const {text,rect,line,path,circle}=g;
+      const x=n=>105+n*107.5, c='#00796e',values=[0,2,4],sx=x(v);
+      let svg=text(320,30,'Place one center for three fan shells',24)+line(105,83,535,83,'#a09aaf',2);
+      values.forEach(n=>{svg+=circle(x(n),83,8,'#235cb4')+text(x(n),119,String(n),21);});
+      svg+=path('M'+sx+' 55l11 11-11 11-11-11Z',c,2,'#c8f2e6');
+      values.forEach((n,i)=>{
+        const side=23*Math.abs(n-v),x=143+i*177;
+        svg+=rect(x-side/2,234-side,side,side,'#dceaff',5,'#235cb4',side?2:0)
+          +text(x,261,(n-v)**2===0?'0':((n-v)**2).toFixed(2),22,'#235cb4');
+      });
+      return svg;
+    },
+    readout:v=>{
+      const distances=[0,2,4].map(n=>(n-v)**2);
+      return 'Squared distances '+distances.map(n=>n.toFixed(2)).join(' + ')+' = '+distances.reduce((a,b)=>a+b,0).toFixed(2)+'. The smallest sum is 8 at center 2.';
+    }
   }
 ];

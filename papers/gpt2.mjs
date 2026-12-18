@@ -67,8 +67,16 @@ export default {
     {
       heading:'Did the cue make the summary more like the reference?',
       text:'The authors used the CNN and Daily Mail summarization benchmark. They generated up to 100 tokens and evaluated the first three sentences. Table 4 reports average ROUGE F1 of 21.40 with “TL;DR:” and 15.03 without the hint. ROUGE measures word or sequence overlap with the reference. Leading with the article’s first three sentences reached 31.55, above both GPT-2 conditions.',
-      figure:{alt:'Average ROUGE F1 compares GPT-2 with a summary cue, GPT-2 without a cue, and the first three sentences baseline.',h:206,note:'Table 4, CNN/Daily Mail. Mean of ROUGE-1, ROUGE-2 and ROUGE-L F1, on a scale from 0 to 100.',draw:(v,g)=>{
-        const {rect,text}=g;let svg='';for(const [i,[tag,n]] of [['With TL;DR',21.40],['Without cue',15.03],['First 3 sentences',31.55]].entries()){const y=26+i*55;svg+=text(25,y+24,tag,23,'#202238',650,'start')+rect(226,y,297,27,'#f0edf7',6)+rect(226,y,2.97*n,27,i===0?'#6141c8':'#235cb4',6)+text(586,y+23,n.toFixed(2),24);}
+      figure:{alt:'Compare reference overlap for GPT-2 with and without a summary cue, and the first three sentences baseline, using four ROUGE F1 metrics.',
+        label:'Reference overlap metric',min:1,max:4,step:1,value:4,h:225,
+        note:'Table 4, CNN/Daily Mail. All bars use the same 0–100 scale.',
+        readout:v=>['Single-word overlap · the cue raises ROUGE-1 from 21.58 to 29.34.','Pairs of adjacent words · the cue raises ROUGE-2 from 4.03 to 8.27.','Longest shared sequence · the cue raises ROUGE-L from 19.47 to 26.58.','Average of the three metrics · the cue raises the score from 15.03 to 21.40.'][v-1],
+        draw:(v,g)=>{
+        const {rect,text}=g;let svg=text(320,30,['ROUGE-1','ROUGE-2','ROUGE-L','Average ROUGE'][v-1],24);
+        for(const [i,[tag,values]] of [['With TL;DR',[29.34,8.27,26.58,21.40]],['Without cue',[21.58,4.03,19.47,15.03]],['First 3 sentences',[40.38,17.66,36.62,31.55]]].entries()){
+          const y=58+i*55,n=values[v-1];
+          svg+=text(25,y+24,tag,23,'#202238',650,'start')+rect(226,y,297,27,'#f0edf7',6)+rect(226,y,2.97*n,27,i===0?'#6141c8':'#235cb4',6)+text(586,y+23,n.toFixed(2),24);
+        }
         return svg;
       }},
       after:'The cue was enough to change performance without tuning the model for summarization. The gain is a measure of reference overlap. The paper also reports substantial gaps in reliable summarization, translation and factual answers.'

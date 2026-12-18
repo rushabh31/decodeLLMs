@@ -92,5 +92,19 @@ export default [
  draw(v,g){const kind=v===3?'church':'face'
  return g.text(105,33,'Sample',22)+g.text(409,33,'Nearby training images',22)+g.scene(kind,34,57,143,v)+g.line(203,48,203,187)+[1,2,3].map(i=>g.scene(kind,229+(i-1)*132,66,116,v+i*.32)).join('')},
  readout:v=>'Look for matching details in the '+['CelebA-HQ','FFHQ','LSUN Churches'][v-1]+' comparison. Feature similarity and exact pixel duplication are different questions.',
- note:'Drawn examples show the layout of the VGG-16 feature searches. A handful of nonidentical neighbors cannot rule out memorization.'}
+ note:'Drawn examples show the layout of the VGG-16 feature searches. A handful of nonidentical neighbors cannot rule out memorization.'},
+{
+ section:1,refs:[],h:268,label:'Encoder value × 10',min:-12,max:12,step:1,value:4,
+ alt:'A varying encoder coordinate snaps to different fixed codebook entries when it crosses their midpoint boundaries.',
+ note:'One-dimensional toy for the vector-quantized compressor in §3.1. Whole vectors use the same nearest-entry idea. The paper includes the quantization in the decoder, so its diffusion model still uses continuous grid values.',
+ draw(v,g){
+  const {text,line,circle,arrow}=g;
+  const n=v/10, entries=[-1,.2,1],k=entries.reduce((best,a,i)=>Math.abs(a-n)<Math.abs(entries[best]-n)?i:best,0),x=a=>320+193*a;
+  let out=text(320,32,'Closest codebook entry',25)+line(x(-1.25),89,x(1.25),89,'#cebfe1',3)+line(x(-1.25),170,x(1.25),170,'#cebfe1',3);
+  out+=circle(x(n),89,10,'#235cb4','#fff',2)+text(320,69,'Continuous encoder value',22,'#235cb4')+arrow(x(n),103,x(entries[k]),154,'#6141c8',3);
+  entries.forEach((a,i)=>{out+=circle(x(a),170,i===k?11:7,i===k?'#6141c8':'#b9abc9')+text(x(a),210,a.toFixed(1),22,i===k?'#6141c8':'#61667a');});
+  return out+text(320,248,'The decoder can snap to a learned prototype',22);
+ },
+ readout(v){const n=v/10,k=[-1,.2,1].reduce((a,b)=>Math.abs(a-n)<=Math.abs(b-n)?a:b);return 'Encoder value '+n.toFixed(1)+' selects codebook entry '+k.toFixed(1)+'.';}
+}
 ]

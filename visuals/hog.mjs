@@ -97,5 +97,23 @@ export default [
       return out+text(320,219,['Average edge arrangement','Blocks just outside the outline','Several interior vertical responses'][v-1],22);
     },
     readout(v){return ['Inspect the pedestrian outline.','The paper reports strong positive cues near the head, shoulders and feet.','Some vertical gradients inside the person contribute negatively.'][v-1];}
+  },
+  {
+    section:4,refs:[],h:254,label:'Hard-negative mining step',min:1,max:3,step:1,value:1,
+    alt:'A lamppost that initially scores as a person is collected as a negative example and scores lower after a toy retraining step.',
+    note:'Toy trace of §4. The paper finds false positives on negative training photos and retrains. The individual window scores here are invented.',
+    draw(v,g){
+      const {text,path,rect,line,circle,arrow}=g;
+      let out=text(320,33,['Scan background photos','Keep the false alarm','Retrain the classifier'][v-1],25);
+      out+=rect(47,58,201,132,'#edf3fa',10)+line(51,180,245,180,'#80758f',2)+path('M146 180 V86 Q146 73 163 76 h24','#596785',8)+circle(191,76,7,'#f3c45d');
+      out+=rect(104,61,83,121,'none',5,v===1?'#ba3863':v===2?'#6141c8':'#00796e',3)+arrow(267,121,334,121);
+      if(v===2)out+=rect(348,81,237,79,'#e6ddff',12)+text(466,131,'Labeled background',23,'#6141c8');
+      else{
+        out+=line(345,121,586,121,'#cabddc',3)+line(465,103,465,138,'#61667a',3);
+        out+=circle(v===1?527:408,121,10,v===1?'#ba3863':'#00796e')+text(465,172,v===1?'False alarm':'Now below threshold',23);
+      }
+      return out+text(151,226,'Same background window',21);
+    },
+    readout(v){return ['The first classifier gives this background window a positive toy score.','Add the false alarm to training as a labeled background window.','After retraining, the same toy window falls below the threshold.'][v-1];}
   }
 ];

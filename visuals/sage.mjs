@@ -138,5 +138,31 @@ export default [
       return art+text(122,256,'Raw features',19,colors[0],700)+text(325,256,'GraphSAGE-GCN',19,colors[1],700)+text(529,256,'GraphSAGE-pool',19,colors[2],700);
     },
     readout:v=>v<60?'Useful input features and the graph both contribute to these predictions.':'GraphSAGE-pool retains more signal under heavy feature corruption in this experiment.'
-  }
+  },
+{
+  label: "First coordinate before normalization",
+  min: 0,
+  max: 6,
+  step: 1,
+  value: 3,
+  h: 252,
+  alt: "A two-coordinate hidden vector is divided by its length. A unit-circle plot displays the normalized direction.",
+  note: "Toy GraphSAGE post-activation output [x, 4]. The second coordinate is fixed. At x = 3 the input length is five.",
+  draw: (v,g)=>{
+
+  const {text,line,circle,arrow}=g;
+  const len=Math.hypot(v,4), x=v/len, y=4/len, sx=136, sy=160;
+  let art=circle(sx,sy,85,'none','#d8ccef',2)+line(45,sy,238,sy,'#a4a0b6',1.5)+line(sx,237,sx,62,'#a4a0b6',1.5)
+    +arrow(sx,sy,sx+85*x,sy-85*y,'#6141c8',3)+circle(sx+85*x,sy-85*y,7,'#6141c8');
+  return art+text(129,34,'Unit circle',22,'#202238',700)+text(400,80,'Input  ['+v+', 4]',24,'#235cb4',700)
+    +text(400,121,'Length  '+len.toFixed(2),23,'#202238',700)
+    +text(411,177,'Output  ['+x.toFixed(2)+', '+y.toFixed(2)+']',23,'#6141c8',700);
+
+},
+  readout: v=>{const n=Math.hypot(v,4);return "Divide ["+v+", 4] by "+n.toFixed(2)+" to get ["+(v/n).toFixed(2)+", "+(4/n).toFixed(2)+"]. Its length is one.";},
+  section: 1,
+  refs: [
+
+]
+}
 ];

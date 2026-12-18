@@ -129,4 +129,20 @@ export default [
     readout(v) {const a=[['Linear classifier',8.4],['3-nearest neighbors',2.4],['LeNet1',1.7],['LeNet4',1.1],['Support-vector network',1.1]][v-1];return a[0]+' recorded '+a[1].toFixed(1)+'% test error.'},
     note:'Measured NIST results from Figure 9, redrawn without the leading bar’s axis break. This task and data differ from USPS.'
   },
+  {
+    section:3,refs:[],h:247,label:'New point on the measurement line',min:0,max:8,step:1,value:5,
+    alt:'A new grain moves between two support points. Two signed kernel contributions and their sum change with distance.',
+    draw(v,g){
+      const {text,rect,circle,line}=g
+      const a=Math.exp(-((v-2)**2)/4),b=Math.exp(-((v-6)**2)/4),x=n=>70+n*62.5
+      return text(320,29,'Only the two support points contribute',23)
+        +line(69,89,572,89)+circle(x(2),89,10,'#285db5')+circle(x(6),89,10,'#b52e62')+circle(x(v),89,17,'none','#6746ce',3)
+        +text(x(2),123,'Healthy',21,'#285db5')+text(x(6),123,'Damaged',21,'#b52e62')
+        +text(146,164,'Healthy: −'+a.toFixed(2),22,'#285db5')+text(500,164,'Damaged: +'+b.toFixed(2),22,'#b52e62')
+        +rect(310-a*146,180,a*146,15,'#285db5',4)+rect(330,180,b*146,15,'#b52e62',4)
+        +text(320,231,'Sum '+(b-a).toFixed(2),25,'#6746ce')
+    },
+    readout(v){const a=Math.exp(-((v-2)**2)/4),b=Math.exp(-((v-6)**2)/4);return 'The signed sum is '+(b-a).toFixed(2)+'. '+(v===4?'The toy score lies on the boundary.':v<4?'The score predicts healthy.':'The score predicts damaged.')},
+    note:'Toy radial-basis comparison with support points at 2 and 6, coefficients of equal magnitude, and bias zero. Fitted classifiers may have many support vectors and unequal coefficients.'
+  }
 ]

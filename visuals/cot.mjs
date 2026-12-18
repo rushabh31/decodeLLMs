@@ -53,5 +53,34 @@ export default [
       let svg=text(320,31,name,26);for(let i=0;i<count;i++)svg+=rect(25+(i%10)*59,60+Math.floor(i/10)*39,46,29,i<fixed?'#00796e':'#ffdeeb',6);
       return svg+text(320,162,`${fixed} of ${count} repaired`,25,'#00796e')+tag(320,204,example,'#e6ddff','#6141c8',405,42,22);
     }
+  },
+  {
+    section:4,
+    refs:[],
+    label:"Operations carried out by the coin tracker",
+    min:0,
+    max:4,
+    step:1,
+    value:2,
+    h:238,
+    alt:"A row of coin states grows as additional flip and keep operations are applied past the length of the practice example.",
+    note:"Toy symbolic sequence like the paper’s coin-flip task. The practice example demonstrates two operations. The test sequence asks for four.",
+    draw(v,g){
+    const {text,line,circle,flow}=g;
+    const operations=['Start','Flip','Keep','Flip','Flip'], states=['H','T','T','H','T'];
+    let svg=text(320,29,'Carry the same rule into the longer test',24)+
+      line(380,44,380,191,'#c6adce',2)+text(200,202,'Demonstrated length',22,'#6141c8')+text(490,202,'Two extra moves',22,'#00796e');
+    for(let i=0;i<5;i++){
+      const x=75+i*120;
+      if(i>0)svg+=flow(x-86,128,x-33,128,i<=v?'#6141c8':'#c4bdd5');
+      svg+=text(x,84,operations[i],22)+circle(x,128,27,i<=v?(states[i]==='H'?'#2458ac':'#00796e'):'#efedf5')+
+        text(x,136,i<=v?states[i]:'?',24,i<=v?'#fff':'#686982');
+    }
+    return svg+text(320,230,'Flip switches sides. Keep carries the state forward.',21);
+  },
+    readout(v){
+    const states=['heads','tails','tails','heads','tails'];
+    return v===0?'The coin starts heads. No operation has run yet.':'After '+v+' '+(v===1?'operation':'operations')+', the coin shows '+states[v]+(v>2?' beyond the example’s two operations.':'.');
+  }
   }
 ];

@@ -10,23 +10,27 @@ export default {
       heading: 'Read the whole sentence, then write one piece at a time',
       text: 'Start with “New laws make voting more difficult.” We want “Neue Gesetze machen das Wählen schwieriger.” The **encoder** reads the whole English sentence and leaves behind one context-rich description for each piece of it. The **decoder** consults those descriptions while writing German. After “Neue Gesetze machen,” its immediate job is to predict the next piece.',
       figure: {
-        alt: 'An English sentence passes through the encoder. The decoder takes that encoded source and the German prefix, then adds das.',
-        h: 265,
-        draw: (_, g) => {
+        alt: 'The six source words stay visible. The decoder advances the German prefix one word at a time and stops after the last word.',
+        h: 294, label:'Words written so far',min:0,max:6,value:3,
+        readout:v=>v===6?'The decoder now predicts the end marker. There is no seventh German word.':v===0?'A start marker prompts the first prediction. All six source words are already available.':'Append “'+['Neue','Gesetze','machen','das','Wählen','schwieriger'][v]+'” to the prefix. The encoder’s six rows stay the same.',
+        draw: (v, g) => {
           const {text, tag, arrow, flow, path} = g
+          const tokens=['Neue','Gesetze','machen','das','Wählen','schwieriger']
+          const prefix=tokens.slice(0,v)
+          const lines=[prefix.slice(0,2),prefix.slice(2,4),prefix.slice(4)]
           return text(320, 32, 'New laws make voting more difficult', 24, '#285db5')
             + flow(320, 44, 320, 73, '#285db5', 3)
             + tag(320, 102, 'Encode the source', '#dceaff', '#285db5', 245, 46, 23)
             + arrow(320, 128, 320, 161, '#285db5', 3)
-            + text(132, 135, 'German so far', 21, '#6746ce')
-            + text(130, 161, 'Neue Gesetze', 22, '#6746ce')
-            + text(130, 186, 'machen', 22, '#6746ce')
-            + arrow(205, 193, 243, 193, '#6746ce', 3)
+            + text(109, 134, 'German so far', 19, '#6746ce')
+            + (v?lines.map((line,i)=>text(109,163+26*i,line.join(' '),19,'#6746ce')).join(''):text(109,175,'Start',21,'#6746ce'))
+            + arrow(209, 193, 243, 193, '#6746ce', 3)
             + tag(320, 193, 'Decode', '#e6ddff', '#4935a0', 145, 46, 23)
-            + flow(399, 194, 457, 194, '#6746ce', 3)
-            + tag(515, 193, 'das', '#c8f2e6', '#00796e', 100, 46, 23)
-            + path('M516 220V241H321V221', '#00796e', 2)
-            + text(191, 248, 'Append and repeat', 21, '#00796e')
+            + flow(399, 194, 446, 194, '#6746ce', 3)
+            + tag(537, 193, tokens[v]||'End', '#c8f2e6', '#00796e', 167, 46, 22)
+            + (v===6?'':path('M537 222V241H109V226','#00796e',2)+arrow(109,241,109,226,'#00796e',2))
+            + text(320,278,v===6?'Stop here':'Append and repeat',21,'#00796e')
+            + tokens.map((_,i)=>g.rect(467+i*24,137,18,9,i<v?'#6746ce':'#e6ddff',4)).join('')
         },
         note: 'The toy translation uses whole words for clarity. Figure 1 shows the Transformer’s encoder and decoder.'
       },
@@ -40,7 +44,7 @@ export default {
         label: 'Position of “make” in the toy sequence', min: 1, max: 6, step: 1, value: 3,
         h: 209,
         draw: (v, g) => {
-          const {text, rect, arrow} = g
+          const {text, rect, arrow, line, circle} = g
           const pos = [Math.sin(v - 1), Math.cos(v - 1)]
           const rows = [[0.8, 0.4], pos, [0.8 + pos[0], 0.4 + pos[1]]]
           const names = ['Token “make”', 'Position ' + v, 'Input row']
@@ -50,14 +54,16 @@ export default {
             const cx = [106, 322, 538][i]
             return text(cx, 48, names[i], 23, inks[i])
               + row.map((n, j) => rect(cx - 74 + j * 77, 77, 70, 65, fills[i], 8)
-                + text(cx - 39 + j * 77, 117, n.toFixed(2), 23, inks[i])).join('')
+                + text(cx - 39 + j * 77, 113, n.toFixed(2), 23, inks[i])
+                + line(cx-63+j*77,128,cx-15+j*77,128,'#ffffff',4)
+                + circle(cx-39+j*77+n*12,128,4,inks[i])).join('')
           }).join('')
             + text(214, 119, '+', 29, '#202238')
             + arrow(408, 109, 449, 109)
             + text(320, 184, 'Add corresponding numbers', 23)
         },
         readout: v => 'At position ' + v + ', “make” starts with the row [' + (0.8 + Math.sin(v - 1)).toFixed(2) + ', ' + (0.4 + Math.cos(v - 1)).toFixed(2) + '].',
-        note: 'The first pair of the paper’s 512 position coordinates, counted from zero. The third word uses index 2. The token row is a toy example after scaling.'
+        note: 'The first pair of the paper’s 512 position coordinates, counted from zero. The third word uses index 2. The token row is a toy example after scaling. On each short line, the dot moves from −2 at the left to 2 at the right.'
       },
       after: 'Without position information, the encoder’s self-attention gives no special status to the third token. Changing the order while carrying along each token’s numbers would simply rearrange the rows. Adding positions lets the model distinguish sequences made of the same pieces.',
       aside: {
@@ -70,50 +76,62 @@ export default {
       heading: 'Let distant words share information',
       text: '“Make” might describe building something or causing a change. Here, “voting more difficult” helps settle the meaning. In **self-attention**, each position gathers information from the same sentence it belongs to. It can read its own row and the row for “difficult” directly. A different position, such as “laws,” computes its own mixture.',
       figure: {
-        alt: 'Arcs of different widths connect the word make to laws, voting, more and difficult in the same sentence.',
-        h: 224,
+        alt: 'The selected query turns purple. Four arcs of varying width change endpoints when the query moves.',
+        h: 224,label:'Word sending the query',min:1,max:6,value:3,
+        readout:v=>['“New” draws most strongly on the noun it modifies, “laws.”','“Laws” draws most strongly on “make,” the verb in this sentence.','“Make” draws most strongly on “difficult,” even across two other positions.','“Voting” connects to “make.” The model can look in either direction.','“More” connects most strongly to “difficult.”','“Difficult” looks back at “more” to pick up the degree.'][v-1],
         draw: (v, g) => {
           const { text, rect, path, circle } = g
           const words = ['New', 'laws', 'make', 'voting', 'more', 'difficult']
           const xs = [53, 145, 243, 349, 459, 574]
-          return [1, 3, 4, 5].map((i, k) => {
+          const q=v-1
+          const routes=[[2,3,5,1],[3,0,5,2],[1,3,4,5],[1,5,4,2],[1,3,2,5],[1,2,3,4]]
+          return routes[q].map((i, k) => {
             const heights = [62, 65, 29, -35]
             const widths = [3, 5, 3, 8]
-            return path('M243 144 Q' + ((243 + xs[i]) / 2) + ' ' + heights[k] + ' ' + xs[i] + ' 144', '#6746ce', widths[k])
+            return path('M'+xs[q]+' 144 Q' + ((xs[q] + xs[i]) / 2) + ' ' + heights[k] + ' ' + xs[i] + ' 144', '#6746ce', widths[k])
               + circle(xs[i], 144, 4, '#6746ce')
           }).join('')
             + words.map((word, i) => {
               const width = [72, 78, 86, 98, 85, 105][i]
-              return rect(xs[i] - width / 2, 151, width, 49, i === 2 ? '#6746ce' : '#e6ddff', 9)
-                + text(xs[i], 184, word, 22, i === 2 ? '#fff' : '#4935a0')
+              return rect(xs[i] - width / 2, 151, width, 49, i === q ? '#6746ce' : '#e6ddff', 9)
+                + text(xs[i], 184, word, 22, i === q ? '#fff' : '#4935a0')
             }).join('')
             + text(26, 39, 'One word’s view', 23, '#6746ce', 650, 'start')
         },
-        note: 'These four links illustrate the idea. Figure 3 shows several heads attending from “making” to “more difficult” in a longer sentence. The next exercise uses a separate set of four words.'
+        note: 'The four links for each query are invented. Thicker lines show larger shares. Figure 3 shows several heads attending from “making” to “more difficult” in a longer sentence. The next exercise uses a separate set of four words.'
       }
     },
     {
       heading: 'Make three different rows for each position',
-      text: 'From the row for “make,” the layer builds a **query** for finding relevant information. From the row for “difficult,” it builds a **key** describing what a query might match and a **value** containing what that position can contribute. Every position makes all three. The same learned recipe for making queries is used everywhere, and keys and values have their own learned recipes.',
+      text: 'From the row for “make,” the layer builds a **query** for finding relevant information. From the row for “difficult,” it builds a **key** describing what a query might match and a **value** containing what that position can contribute. Every position makes all three. The same learned recipe for making queries is used everywhere, and keys and values have their own learned recipes.\nFollow one comparison. Which of the three rows can we leave untouched until we know the shares?',
       figure: {
-        alt: 'The make query and difficult key are compared to get a score. The difficult value travels separately toward the mixture.',
-        h: 261,
-        draw: (_, g) => {
-          const {text, tag, flow, path, arrow} = g
-          return text(120, 29, 'From “make”', 23, '#6746ce')
-            + text(461, 29, 'From “difficult”', 23, '#285db5')
-            + tag(120, 72, 'Query [2, 0]', '#e6ddff', '#4935a0', 170, 48, 22)
-            + tag(353, 72, 'Key [√2, 1]', '#dceaff', '#285db5', 163, 48, 22)
-            + tag(538, 72, 'Value [2, 0]', '#c8f2e6', '#00796e', 163, 48, 22)
-            + path('M120 100V123H225', '#6746ce', 3)
-            + path('M353 100V123H247', '#285db5', 3)
-            + arrow(235, 125, 235, 150)
-            + tag(235, 178, 'Match score 2', '#e6ddff', '#4935a0', 200, 47, 23)
-            + flow(538, 102, 538, 152, '#00796e', 3)
-            + text(538, 182, 'For the mix', 23, '#00796e')
-            + text(320, 236, 'Divide the dot product by √2', 24)
+        alt: 'A query and a key are multiplied entry by entry. Their products are added and scaled, while a separate value row waits for a weight.',
+        h: 352, label: 'Step in one match calculation', min: 1, max: 4, step: 1, value: 4,
+        draw(v,g){
+          const {text,rect,tag,flow,line,path}=g
+          const violet='#4935a0',blue='#235cb4',teal='#00796e'
+          let a=text(110,30,'Query · make',22,violet)+text(309,30,'Key · difficult',22,blue)+text(523,30,'Value',22,teal)
+          for(let j=0;j<2;j++){
+            const y=75+j*65,on=v===j+1
+            a+=tag(110,y,j?'0':'2',on?'#6141c8':'#eee8ff',on?'#fff':violet,146,45,25)
+              +text(210,y+9,'×',26)
+              +tag(309,y,j?'1':'√2',on?'#235cb4':'#dceaff',on?'#fff':blue,146,45,25)
+              +tag(523,y,j?'0':'2','#c8f2e6',teal,142,45,25)
+            if(on)a+=path('M26 '+(y-23)+'h-7v46h7M391 '+(y-23)+'h7v46h-7',violet,3)
+          }
+          a+=flow(523,170,523,216,teal)+text(523,248,'Save for',22,teal)+text(523,276,'the mixture',22,teal)
+          if(v<3){
+            a+=flow(209,169,209,201,violet)+tag(209,237,v===1?'2 × √2 = 2√2':'0 × 1 = 0','#eee8ff',violet,324,55,25)
+          }else{
+            a+=flow(111,169,169,201,violet)+flow(310,169,254,201,blue)
+              +tag(209,234,'2√2 + 0 = 2√2',v===3?'#6141c8':'#eee8ff',v===3?'#fff':violet,325,47,24)
+          }
+          if(v===4)a+=flow(209,261,209,284,violet)+tag(209,314,'2√2 ÷ √2 = 2','#6141c8','#fff',327,47,24)
+          else a+=text(209,321,['First product','Second product','Dot product'][v-1],23,violet)
+          return a
         },
-        note: 'Toy rows. The diagram shows only the query and one of the key–value pairs used for that query.'
+        readout:v=>['Pair the first entries. Two times √2 gives 2√2.','Pair the second entries. Zero times one gives zero.','Add both products. The raw match is 2√2, about 2.83.','Two key entries give a divisor of √2. The score is 2. The value [2, 0] never entered the score.'][v-1],
+        note:'Toy rows for the scaled dot product in Equation 1. Read each column downward. The value also comes from “difficult”. Only the query and key take part in this comparison.'
       },
       after: 'Compare “make” with “difficult” by multiplying corresponding numbers and adding, a calculation called a **dot product**. Here it is 2 × √2 + 0 × 1. Divide by √2, the square root of the number of key coordinates. The scaled score is 2. The scaling keeps typical scores from becoming too large for wide rows.'
     },
@@ -156,7 +174,7 @@ export default {
       text: 'Each share tells us how much of that position’s value row to take. Start again at score 2. With “difficult” at 57.9% and its toy value [2, 0], it contributes about [1.16, 0]. “Voting” has value [0, 2] and a 21.3% share, contributing [0, 0.43]. Add the contributions from all four positions one coordinate at a time. This head’s output for “make” is about [1.24, 0.43].\nLower the score to 0. Can the share for “more” grow while its contribution stays exactly zero?',
       figure: {
         alt: 'Four value rows are multiplied by their attention shares and then added to make a new two-number row.',
-        h: 289, label: 'Score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
+        h: 289, label: 'Mixing score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
         draw: (v, g) => {
           const {text, rect, line, arrow} = g
           const scores = [0, 1, .5, v].map(Math.exp)
@@ -181,11 +199,15 @@ export default {
               const y = 73 + 45 * i
               const ink = i === 3 ? '#00796e' : '#6746ce'
               return text(28, y, word, 23, ink, 650, 'start')
+                + rect(162,y+5,92,5,'#ede9fa',2)
+                + rect(162,y+5,92*scores[i]/sum,5,ink,2)
                 + text(208, y, share, 22, ink)
                 + text(279, y, '×', 22)
                 + text(348, y, value, 22, ink)
                 + arrow(412, y - 7, 446, y - 7, '#6746ce', 2)
                 + text(516, y, contribution, 22, ink)
+                + rect(454,y+5,62*(i===0?1:i===3?2:0)*scores[i]/sum,5,ink,2)
+                + rect(454,y+11,62*(i===1?2:0)*scores[i]/sum,5,'#235cb4',2)
             }).join('')
             + line(388, 228, 612, 228, '#00796e', 2)
             + rect(388, 239, 225, 40, '#c8f2e6', 8)
@@ -196,7 +218,7 @@ export default {
           const total = 1+Math.E+Math.exp(.5)+Math.exp(v)
           return 'The new row is ['+((1+2*Math.exp(v))/total).toFixed(2)+', '+(2*Math.E/total).toFixed(2)+']. “More” gets '+(100*Math.exp(.5)/total).toFixed(1)+'% but carries [0, 0].'
         },
-        note: 'This second experiment starts at the original score of 2. Values are invented. We round only after adding the contributions.'
+        note: 'The bar below each share shows its size. Under each contribution, the upper bar shows the first entry and blue shows the second. Zero entries leave no bar. Values are invented. We round only after adding the contributions.'
       },
       after: '“Voting” and the other positions go through the same steps with their own queries. The layer can compute all those mixtures together. Each mixture reads from the same input rows before any row is updated.'
     },
@@ -205,23 +227,25 @@ export default {
       text: 'The calculation we just traced is one attention **head**. Another head starts with the same input rows but learns different recipes for queries, keys and values. One head might pair “make” with “difficult” while another pays more attention to “laws.” The Transformer puts all the heads’ outputs side by side for each position. A learned linear transformation mixes them back into one row of the model’s usual width.',
       figure: {
         alt: 'Two attention heads connect make to different words and produce separate rows. The rows are joined, then mixed.',
-        h: 245,
-        draw: (_, g) => {
+        h: 245, label:'Share on “difficult” in head 1 (%)',min:0,max:100,step:10,value:70,
+        readout:v=>'Use a value of 2 for “difficult” and 0 for the other words. Head 1 returns '+(2*v/100).toFixed(1)+'. Head 2 stays at 1. Adding the two coordinates gives '+(1+2*v/100).toFixed(1)+'.',
+        draw: (v, g) => {
           const {text, tag, rect, path, arrow} = g
           return text(140, 29, 'Head 1', 24, '#6746ce') + text(500, 29, 'Head 2', 24, '#00796e')
-            + path('M67 84Q140 12 214 84', '#6746ce', 4)
+            + path('M67 84Q140 12 214 84', '#6746ce', v/10)
             + path('M430 84Q500 12 567 84', '#00796e', 4)
             + text(61, 110, 'make', 22, '#6746ce') + text(215, 110, 'difficult', 22, '#6746ce')
             + text(430, 110, 'make', 22, '#00796e') + text(567, 110, 'laws', 22, '#00796e')
             + arrow(144, 120, 216, 149, '#6746ce', 3)
             + arrow(500, 120, 414, 149, '#00796e', 3)
             + rect(223, 134, 96, 30, '#e6ddff', 4) + rect(322, 134, 90, 30, '#c8f2e6', 4)
+            + text(271,156,(2*v/100).toFixed(1),20,'#4935a0')+text(367,156,'1.0',20,'#00796e')
             + text(320, 193, 'Join the head outputs', 23)
             + arrow(320, 200, 320, 217)
-            + rect(267, 220, 106, 17, '#dceaff', 4)
-            + text(390, 236, 'Mix into one row', 21, '#285db5', 650, 'start')
+            + rect(267, 220, 106, 17, '#dceaff', 4)+rect(267,220,106*(1+v/50)/3,17,'#285db5',4)
+            + text(390, 236, 'One output entry', 21, '#285db5', 650, 'start')
         },
-        note: 'Two illustrative heads. The paper used eight in the base model. These arcs illustrate possible roles rather than identifying learned linguistic rules.'
+        note: 'One entry of a toy output projection with weights [1, 1]. The two heads and their word links are illustrative. The paper used eight heads in the base model.'
       },
       aside: {
         title: 'How do the rows become a single matrix calculation?',
@@ -235,8 +259,9 @@ export default {
       text: 'Attention is the part that shares information between positions. Around it is a **residual connection**. Add its output row to the original row, so the block can keep earlier information and add a change. Then **layer normalization** centers the row around its mean, divides by a measure of its spread and applies learned scales and shifts. A **feed-forward network** transforms each row on its own, followed by another addition and normalization.',
       figure: {
         alt: 'Each encoder block adds a shortcut around attention and around the feed-forward step. The diagram labels the two normalizations.',
-        h: 262,
-        draw: (_, g) => {
+        h: 262, label:'Operation in the block',min:1,max:4,value:1,
+        readout:v=>['Collect context from other rows. Save the input for the shortcut.','Add the saved row and normalize. This gives the next sublayer its input.','Apply the same feed-forward function to each row separately. Save this sublayer’s input too.','Add the second shortcut and normalize. The output has the same width as the original input.'][v-1],
+        draw: (v, g) => {
           const {text, tag, line, path, arrow} = g
           return text(105, 44, 'Input rows', 23)
             + arrow(169, 43, 211, 43)
@@ -254,6 +279,7 @@ export default {
             + text(318, 231, 'Second shortcut', 22, '#285db5')
             + arrow(531, 188, 531, 232, '#00796e')
             + text(531, 253, 'To next block', 22, '#00796e')
+            + g.rect([212,448,203,448][v-1],v<=2?13:133,[186,167,208,167][v-1],60,'none',14,'#6746ce',4)
         },
         note: 'One encoder block from Figure 1. Both additions are followed by normalization in the original Transformer.'
       },
@@ -367,7 +393,8 @@ export default {
       after: 'Table 1 also shows a cost of attending everywhere. A full self-attention layer compares every pair of positions, so doubling the sentence length gives roughly four times as many pairs.',
       figure: {
         alt: 'Three results on the English-to-German test show 26.36 BLEU for ConvS2S, 27.3 for base Transformer and 28.4 for big Transformer.',
-        h: 266,
+        h: 266, label:'Translation system',min:1,max:3,value:3,
+        readout:v=>['The ensemble sets a comparison score of 26.36 BLEU.','The base Transformer scores 27.3, a gain of 0.94 BLEU over the ensemble.','The large model gains 2.04 BLEU over the ensemble and 1.1 over the base model. These are point differences.'][v-1],
         draw: (v, g) => {
           const { text, rect, line } = g
           const rows = [['ConvS2S ensemble', 26.36, '#dceaff', '#285db5'], ['Transformer base', 27.3, '#e6ddff', '#6746ce'], ['Transformer big', 28.4, '#c8f2e6', '#00796e']]
@@ -377,7 +404,7 @@ export default {
             + rows.map(([name, score, fill, ink], i) => {
               const y = 63 + 53 * i
               return text(24, y + 8, name, 23, '#202238', 600, 'start')
-                + rect(start, y - 13, 10.3 * score, 26, fill, 4)
+                + rect(start, y - 13, 10.3 * score, 26, fill, 4, i===v-1?ink:'none',3)+ (i===v-1?g.circle(start+10.3*score,y,5,ink):'')
                 + text(start + 10.3 * score + 9, y + 8, score, 22, ink, 700, 'start')
             }).join('')
             + text(559, 252, 'BLEU', 21)

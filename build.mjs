@@ -1,3 +1,4 @@
+import {validateReading,readingMap} from './src/visual-reading.mjs'
 import {upstreamMap} from './src/upstream.mjs'
 import {visualTopics,record,checkInventory,figureMap} from './src/visuals.mjs'
 import {paperMap} from './src/paper-map.mjs'
@@ -19,10 +20,13 @@ for(const f of fs.readdirSync('assets')){
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
-files.set('figure6.jpg',fs.readFileSync('pilot/fig6.jpg'))
 const runs=JSON.parse(read('pilot/runs.json'))
-for (let r of runs)delete r.estimate
-files.set('diffusion.js',read('pilot/fox.js')+'\n'+read('pilot/article.js').replace('RUN_DATA',JSON.stringify(runs)).replace('data:image/jpeg;base64,FIGURE_6','../assets/figure6.jpg'))
+// Sample the early, ambiguous predictions more densely. Ship only the
+// frames used by the teaching diagram alongside the full noisy sequences.
+for (const run of runs) for (const step of Object.keys(run.estimate)){
+ if(+step<650 && ![500,350,200,100,0].includes(+step))delete run.estimate[step]
+}
+files.set('diffusion.js',read('pilot/fox.js')+'\n'+read('pilot/article.js').replace('RUN_DATA',JSON.stringify(runs)))
 let hash=crypto.createHash('sha256')
 for(let k of [...files.keys()].sort())hash.update(k).update(files.get(k))
 const version=hash.digest('hex').slice(0,12)
@@ -31,8 +35,8 @@ fs.mkdirSync(dist+assets,{recursive:true})
 fs.mkdirSync(dist+'papers',{recursive:true})
 for(const [name,data] of files) fs.writeFileSync(dist+assets+name,typeof data==='string'?data.replaceAll('../assets/','../'+assets):data)
 const DDPM={title:'Denoising Diffusion Probabilistic Models',authors:'Jonathan Ho, Ajay Jain and Pieter Abbeel',source:'https://arxiv.org/abs/2006.11239v2',year:2020,id:'diffusion'}
-function diffusion(c,depth){
- const {figure,scripts}=illustrations(DDPM)
+function diffusion(c,depth,reading){
+ const {figure,scripts}=illustrations({...DDPM,reading})
  return read('pilot/article.html')
  .replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"><meta name="description" content="Experiment with a denoising model and see how predicted noise helps create a picture of a fox.">')
  .replace(/<header[\s\S]*?<\/header>/,header(c,DDPM))
@@ -43,6 +47,7 @@ function diffusion(c,depth){
  .replace(/<script>[\s\S]*?<\/script>/,()=>scripts()+'<script src="../assets/diffusion.js"></script>')
 }
 const inventory=JSON.parse(read('research/figures.json'))
+const readings=JSON.parse(read('research/visual-readings.json'))
 const meta=[],coverage=[]
 for(const c of catalog){
  const pilot=c.id==='diffusion',p=pilot?DDPM:(await import('./papers/'+c.id+'.mjs')).default
@@ -52,10 +57,13 @@ for(const c of catalog){
  const depth=await visualTopics(p.id)
  checkDepth(p,depth)
  checkInventory(p.id,depth,inventory[p.id])
- const html=addOutline(pilot?diffusion(c,depth):article(p,depth)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ const reading=readings[c.id]
+ const html=addOutline(pilot?diffusion(c,depth,reading):article({...p,reading},depth)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ validateReading(c.id,reading,html)
+ const anchor=depth.flatMap(s=>s.art).find(f=>f.label===reading.label)?.anchor||'worked-example'
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
- coverage.push({id:p.id,tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+ coverage.push({id:p.id,reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)
@@ -76,6 +84,7 @@ fs.writeFileSync(dist+'_headers',`/*
 const articles=meta.map((p,i)=>({...p,...coverage[i]}))
 fs.writeFileSync('coverage.json',JSON.stringify({version,articles},null,2))
 fs.writeFileSync('docs/PAPER-MAP.md',paperMap(articles))
+fs.writeFileSync('docs/VISUAL-SOURCES.md',readingMap(articles))
 fs.writeFileSync('docs/UPSTREAM.md',upstreamMap(articles))
 fs.writeFileSync('docs/FIGURE-MAP.md',figureMap(articles))
 console.log(version,meta.length,'guides',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')

@@ -11,7 +11,7 @@ export default {
       text:'Imagine a network recognizing a bicycle. Early layers turn its pixels into **feature maps**, grids of numbers that respond to patterns such as edges. Suppose one map already responds strongly around a wheel. The next part of the network could keep that outline and add evidence for the spokes.\n\nA **residual block** starts by sending the same map down two paths. One path simply carries it forward. The other passes it through layers that look at nearby patterns and learn a change. Where the paths meet, the block adds matching cells of the two maps.',
       figure:{
         alt:'A bicycle wheel feature map branches into an unchanged rim and a learned spoke map, then the two combine.',
-        h:287,
+        h:287,label:'Stage of the residual block',min:1,max:3,step:1,value:3,
         draw:(v,g)=>{
           const {text,circle,path,arrow,line}=g;
           const wheel=(x,y,rim,spokes)=>{
@@ -28,11 +28,12 @@ export default {
           return text(74,28,'Input map')+text(316,28,'Shortcut',23,'#00796e')+text(544,28,'Sum')+
             wheel(74,96,'#00796e',false)+g.flow(122,96,263,96,'#00796e')+wheel(316,96,'#00796e',false)+
             arrow(365,96,438,96,'#00796e')+path('M172 96 V205 H266','#6746ce',3)+
-            arrow(240,205,269,205,'#6746ce')+wheel(316,205,'#e6ddff',true)+
-            path('M364 205 H462 V128','#6746ce',3)+arrow(462,136,462,120,'#6746ce')+
+            arrow(240,205,269,205,'#6746ce')+wheel(316,205,'#e6ddff',v>=2)+
+            (v>=2?path('M364 205 H462 V128','#6746ce',3)+arrow(462,136,462,120,'#6746ce'):'')+
             circle(462,96,19,'#e6ddff')+text(462,104,'+',26,'#6746ce')+
-            arrow(485,96,499,96)+wheel(544,96,'#00796e',true)+text(309,272,'Learned change',22,'#6746ce');
+            (v===3?arrow(485,96,499,96)+wheel(544,96,'#00796e',true):wheel(544,96,'#d2cce5',false))+text(309,272,'Learned change',22,'#6746ce');
         },
+        readout:v=>['The shortcut carries the wheel rim directly forward.','The learned branch produces a correction that highlights spokes.','Adding the two maps gives a rim with spokes.'][v-1],
         note:'Teaching illustration based on Figure 2. Follow the teal outline through the shortcut and the purple spokes through the learned branch.'
       }
     },
@@ -121,22 +122,24 @@ export default {
       heading:'Match the shapes before adding',
       text:'A **channel** is one grid of feature values. Imagine one channel tracks curved edges and another tracks thin lines. A later stage might use a third channel to distinguish spokes from the frame. Now the learned path has three numbers at each location while the shortcut has only two. The numbers have to line up before we can add them.',
       figure:{
-        alt:'A two-channel shortcut receives one zero so it can be added element by element to a three-channel learned correction.',
-        h:239,
+        alt:'A two-channel shortcut adds a zero or projects to a third value before elementwise addition with the learned correction.',
+        h:239,label:'How the shortcut reaches three channels',min:0,max:1,step:1,value:0,
         draw:(v,g)=>{
-          const {text,rect,arrow,line}=g;
+          const {text,rect}=g;
+          const shortcut=v?1:0;
           let art=text(124,31,'Shortcut',24,'#00796e')+text(320,31,'Learned change',24,'#6746ce')+text(533,31,'Sum',24,'#285db5');
-          const cols=[[124,[4,2,0],'#c8f2e6','#00796e'],[320,[2,0,1],'#e6ddff','#6746ce'],[533,[6,2,1],'#dceaff','#285db5']];
+          const cols=[[124,[4,2,shortcut],'#c8f2e6','#00796e'],[320,[2,0,1],'#e6ddff','#6746ce'],[533,[6,2,1+shortcut],'#dceaff','#285db5']];
           cols.forEach(([x,values,fill,ink])=>{
             values.forEach((value,i)=>{
               const y=53+i*52;
               art+=rect(x-38,y,76,42,fill,8)+text(x,y+29,String(value),25,ink);
-              if(x===124&&i===2)art+=rect(x-38,y,76,42,'none',8,'#00796e',2);
+              if(x===124&&i===2)art+=rect(x-38,y,76,42,'none',8,'#00796e',v?5:2);
             });
           });
-          return art+text(224,124,'+',30)+text(431,124,'=',29)+text(123,226,'Zero added',22,'#00796e')+text(534,226,'3 channels',22,'#285db5');
+          return art+text(224,124,'+',30)+text(431,124,'=',29)+text(123,226,v?'Projected':'Zero padded',22,'#00796e')+text(534,226,'3 channels',22,'#285db5');
         },
-        note:'Toy example at a single location. The paper’s option A fills added channels with zeros.'
+        readout:v=>v?'A toy projection makes channel three 0.5 × 4 − 0.5 × 2 = 1. The sum is 6, 2, 2.':'Zero padding makes channel three 0. The sum is 6, 2, 1.',
+        note:'Toy single-location example. The first two projection outputs copy the inputs. Real projection weights are learned.'
       },
       after:'Table 2 used this zero-padding approach when the number of channels grew. The paper also tried learned **projection** shortcuts. A projection makes a new list of the right length from the old values, so those values can contribute to new channels. At stages with smaller maps, the shortcut also samples at matching locations.'
     },
@@ -146,7 +149,7 @@ export default {
       after:'Figure 4 also shows worse training error in the deeper plain network. That matters because a model that merely overfits would tend to do better on its training images. The experiment shows that shortcuts helped optimization here. The result applies to the tested training setup. Table 3 also compares ways to handle shape changes. At 34 layers, the option that uses projections only when dimensions increase reaches 24.52% top-1 error, compared with 25.03% for the parameter-free option.',
       figure:{
         alt:'A dot plot of top-one ImageNet error shows the plain model worsening with depth and the residual model improving.',
-        h:257,
+        h:257,label:'Number of layers to inspect',min:18,max:34,step:16,value:34,
         draw:(v,g)=>{
           const {text,line,circle,arrow}=g;
           const x=e=>179+(e-24)*77;
@@ -156,10 +159,11 @@ export default {
           });
           [[105,'Plain',27.94,28.54,'#b52e62'],[172,'ResNet',27.88,25.03,'#00796e']].forEach(([y,label,a,b,c])=>{
             out+=text(29,y+7,label,23,c,700,'start')+line(x(a),y,x(b),y,c,3)+
-              circle(x(a),y,8,'#fff',c,3)+circle(x(b),y,8,c)+text(x(b),y-16,b.toFixed(2),21,c);
+              circle(x(a),y,8,'#fff',c,3)+circle(x(b),y,8,c)+circle(x(v===18?a:b),y,15,'none',c,2)+text(x(v===18?a:b),y-21,(v===18?a:b).toFixed(2),21,c);
           });
           return out;
         },
+        readout:v=>v===18?'At 18 layers: plain 27.94% top-one error, residual 27.88%.':'At 34 layers: plain 28.54% top-one error, residual 25.03%.',
         note:'Table 2, 10-crop testing. Open dots show 18 layers and filled dots show 34 layers. Lower error is better.'
       }
     }

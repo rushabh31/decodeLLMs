@@ -41,10 +41,18 @@ export default {
     {
       heading:'Compare the resulting summaries with another method',
       text:'On Reddit TL;DR, both DPO and a reinforcement-learning baseline based on PPO start from the same supervised GPT-J model. At temperature zero, which uses greedy generation, the authors report about 61% and 57% GPT-4-judged win rates against the reference summaries for DPO and PPO respectively. They also compared samples directly in a human study. DPO at temperature 0.25 beat PPO at temperature zero in 58% of the reported comparisons.',
-      figure:{alt:'A bar comparison shows 61 percent approximate DPO win rate and 57 percent PPO judged by GPT-4 against references.',h:193,note:'Figure 2, right panel, and §6.2. Values use the same greedy temperature and are rounded. The human comparison had a different comparator.',draw:(v,g)=>{
-        const {rect,text}=g;let svg=text(320,28,'TL;DR · judged against reference summaries',24);
-        for(const [i,[name,n,ink]] of [['DPO',61,'#6141c8'],['PPO',57,'#235cb4']].entries()){const y=61+i*57;svg+=text(29,y+23,name,24,ink,650,'start')+rect(131,y,408,27,'#f0edf7',7)+rect(131,y,n*4.08,27,ink,7)+text(586,y+22,`≈${n}%`,24,ink);}
-        return svg;
+      figure:{alt:'Switch between GPT-4 judgments against reference summaries and a human comparison of DPO directly against PPO.',
+        label:'Who compares the summaries?',min:1,max:2,step:1,value:1,h:210,
+        note:'Figure 2, right panel, and §§6.2 and 6.4. Temperature zero uses greedy decoding. The GPT-4 win rates are approximate.',
+        readout:v=>v===1?'GPT-4 compared each method with references at temperature zero. DPO won about 61% and PPO 57%.':'People compared DPO at temperature 0.25 against PPO at temperature zero. DPO won 58% of those comparisons.',
+        draw:(v,g)=>{
+        const {rect,text}=g;let svg=text(320,28,v===1?'GPT-4 · compared with references':'People · compared DPO with PPO',24);
+        const rows=v===1?[['DPO',61,'#6141c8'],['PPO',57,'#235cb4']]:[['DPO',58,'#00796e']];
+        for(const [i,[name,n,ink]] of rows.entries()){
+          const y=62+i*56;
+          svg+=text(29,y+23,name,24,ink,650,'start')+rect(131,y,408,27,'#f0edf7',7)+rect(131,y,n*4.08,27,ink,7)+text(586,y+22,(v===1?'≈':'')+n+'%',24,ink);
+        }
+        return svg+text(320,196,v===1?'Both use greedy generation.':'The two methods use different temperatures.',22);
       }},
       after:'The study measures preferences for summaries under specified judges and decoding settings. A preference win can reward concision, and it does not supply independent verification of every claim.'
     }

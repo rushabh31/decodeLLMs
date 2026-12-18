@@ -64,5 +64,18 @@ export default [
  alt:'Two groups with four images assigned a given label have different percentages when the number of pictures changes.',
  draw(v,g){return g.text(320,31,'Same label · four assignments each',22)+[20,v].map((n,i)=>g.text(75,91+i*68,'Group '+('AB'[i]),20)+g.rect(142,64+i*68,356,36,'#ebdef9',6)+g.rect(142,64+i*68,356*4/n,36,'#7154c7',6)+g.text(555,90+i*68,(400/n).toFixed(1)+'%',22)).join('')},
  readout:v=>'Four occurrences among '+v+' images represent '+(400/v).toFixed(1)+'%. Compare the fraction of each group receiving a label before interpreting a difference.',
- note:'A denominator exercise for Figure 18’s gender-linked label analysis. Counts are invented. A difference in assigned terms is not evidence about a person’s attributes.'}
+ note:'A denominator exercise for Figure 18’s gender-linked label analysis. Counts are invented. A difference in assigned terms is not evidence about a person’s attributes.'},
+{
+ section:4,refs:[],h:257,label:'Sketched boat prompt angle (degrees)',min:0,max:90,step:5,value:50,
+ alt:'A second normalized description arrow rotates and changes the averaged direction used as the boat class.',
+ note:'Toy prompt ensemble. Normalize each description to length one, average the two vectors, then normalize that average before comparing it with the observed image.',
+ draw(v,g){
+  const {text,line,arrow,circle}=g,a=v*Math.PI/180,b=a/2,x=196,y=198,l=129;
+  let out=text(319,32,'Two prompts build one class vector',25)+line(x,y,x+156,y,'#d5cbe7',2)+line(x,y,x,y-151,'#d5cbe7',2);
+  out+=arrow(x,y,x+l,y,'#235cb4',3)+arrow(x,y,x+l*Math.cos(a),y-l*Math.sin(a),'#00796e',3)+arrow(x,y,x+l*Math.cos(b),y-l*Math.sin(b),'#6141c8',5)+circle(x,y,5,'#202238');
+  out+=text(472,88,'First prompt · 0°',22,'#235cb4')+text(472,132,'Second prompt · '+v+'°',22,'#00796e')+text(472,177,'Class · '+v/2+'°',24,'#6141c8');
+  return out+text(320,239,'The class direction moves between the prompts',21);
+ },
+ readout(v){return 'The two unit prompt arrows are 0° and '+v+'°. Their normalized mean points at '+v/2+'°. The image vector does not change.';}
+}
 ]

@@ -43,8 +43,11 @@ export default {
     {
       heading:'Check the calculation separately from the answer',
       text:'A continuation can look convincing and still go wrong. For our problem, “3 × 4 = 11, then 11 − 5 = 7” ends at the expected answer after two false statements. On GSM8K the benchmark primarily checks answers. The authors separately inspected 50 correct LaMDA 137B answers and found two with reasoning chains that reached the right number by chance. They also inspected incorrect answers and found mistakes such as missed operations or misunderstood quantities.',
-      figure:{alt:'A correct and an incorrect path in the sticker problem both display the final answer seven.',h:203,note:'Invented examples with the same final answer. Appendix D.1 includes observed cases of accidentally correct answers.',draw:(v,g)=>{
-        const {text,tag}=g;return text(29,45,'Valid steps',24,'#00796e',700,'start')+tag(385,40,'3 × 4 = 12 · 12 − 5 = 7','#c8f2e6','#00796e',465,45,23)+text(29,115,'Invalid steps',24,'#ba3863',700,'start')+tag(385,109,'3 × 4 = 11 · 11 − 5 = 7','#ffdeeb','#ba3863',465,45,23)+text(320,182,'The answer alone matches in both cases.',24);
+      figure:{alt:'Inspect a valid or invalid trace. The two steps change, but the marked final answer stays seven.',label:'Trace to audit',min:1,max:2,step:1,value:2,h:230,note:'Invented examples with the same final answer. Appendix D.1 includes observed cases of accidentally correct answers.',readout:v=>v===1?'Both operations are correct and the final answer is 7.':'Both operations are wrong even though the final answer is 7.',draw:(v,g)=>{
+        const {text,tag,flow}=g;const valid=v===1,fill=valid?'#c8f2e6':'#ffdeeb',ink=valid?'#00796e':'#ba3863';
+        let svg=text(320,33,'Check each line against the problem',25)+tag(157,88,valid?'3 × 4 = 12':'3 × 4 = 11',fill,ink,231,46,25)+tag(483,88,valid?'12 − 5 = 7':'11 − 5 = 7',fill,ink,231,46,25);
+        svg+=flow(279,88,360,88,ink)+text(157,141,valid?'Correct product':'Product should be 12',21,ink)+text(483,141,valid?'Correct subtraction':'11 − 5 is 6',21,ink);
+        return svg+tag(320,193,'Reported answer · 7','#c8f2e6','#00796e',300,44,24);
       }},
       after:'A written trace lets you inspect each operation. It can also contain a post hoc or unfaithful explanation of how the model arrived at its answer.'
     }

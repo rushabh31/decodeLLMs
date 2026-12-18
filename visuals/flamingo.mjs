@@ -195,5 +195,19 @@ export default [
       return out;
     },
     readout(v){return ['The leaf outline supports a description of its shape.','A sharp-looking answer may still guess the species without enough visual evidence.','An irrelevant prompt can provoke a fluent answer with no basis in the picture.'][v-1];}
+  },
+  {
+    section:6,refs:[],h:240,label:'Second-token chance (%)',min:20,max:95,step:5,value:50,
+    alt:'Two candidate answer bars compare the product of successive token probabilities with a fixed competing answer.',
+    note:'Toy close-ended choice. The first token of “pointed tip” has probability 0.80, the second uses this slider, and the competitor “round” stays at probability 0.50. For this exercise no terminal-token factor is included.',
+    draw(v,g){
+      const {text,rect,line}=g,a=.8*v/100,x=206,k=352;
+      let out=text(320,31,'Rank whole answers, not single tokens',24)+line(x,62,x,187,'#d9cfe9',2);
+      [[71,'pointed tip',a,'#6141c8'],[135,'round',.5,'#00796e']].forEach(([y,name,n,c])=>{
+        out+=text(189,y+26,name,23,c,650,'end')+rect(x,y,n*k,31,c,5)+text(x+n*k+13,y+25,n.toFixed(2),22,c,700,'start');
+      });
+      return out+text(320,219,'pointed tip = 0.80 × '+(v/100).toFixed(2),22,'#6141c8');
+    },
+    readout(v){const a=.8*v/100;return 'The whole answer “pointed tip” has probability '+a.toFixed(2)+'. “Round” stays at 0.50. '+(a>.5?'Pointed tip ranks first.':'Round ranks first.');}
   }
 ];

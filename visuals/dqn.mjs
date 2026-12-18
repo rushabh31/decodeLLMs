@@ -82,5 +82,24 @@ export default [
       return svg;
     },
     readout:v=>[2,3,4].includes(v)?'DQN scored above the human median on this game.':'The human median exceeded DQN’s score on this game.'
+  },
+  {
+    section:3,refs:[],label:'Exploration chance (%)',min:0,max:100,step:5,value:20,h:271,
+    alt:'The robot either follows its highest score or makes a uniform random choice. Both routes receive some probability from exploration.',
+    note:'Toy fork with two legal turns. Keep the Q estimates at upper 3 and lower 4. Random exploration still chooses the higher-scoring lower route half the time.',
+    draw:(v,g)=>{
+      const {text,rect}=g;
+      const upper=v/2,lower=100-upper,x=176,w=395,explore=w*v/200;
+      return text(320,27,'Which route gets tried?',24)
+        +text(155,79,'Upper',23,'#235cb4',600,'end')+text(155,147,'Lower',23,'#235cb4',600,'end')
+        +rect(x,52,w,38,'#f6f5fb',7)+rect(x,120,w,38,'#f6f5fb',7)
+        +rect(x,52,explore,38,'#235cb4',6)+rect(x,120,w*(1-v/100),38,'#6141c8',6)
+        +rect(x+w*(1-v/100),120,explore,38,'#235cb4',6)
+        +text(604,80,upper+'%',22,'#235cb4')+text(604,148,lower+'%',22,'#235cb4')
+        +rect(86,199,20,19,'#6141c8',4)+text(116,215,'Follow value estimates',21,'#6141c8',600,'start')
+        +rect(376,199,20,19,'#235cb4',4)+text(406,215,'Choose at random',21,'#235cb4',600,'start')
+        +text(320,253,'Two legal turns share the random draws equally.',22);
+    },
+    readout:v=>'Upper gets '+v/2+'% from random choice. Lower gets '+(100-v)+'% from its higher estimate and another '+v/2+'% from random choice.'
   }
 ];

@@ -93,5 +93,27 @@ export default [
       return out+text(320,223,'Show the label and the final box',22);
     },
     readout(v){return v===1?'VOC examples show predicted classes and boxes on selected images.':'COCO examples demonstrate predictions in more crowded scenes. Qualitative examples alone cannot quantify performance.';}
+  },
+  {
+    section:1,refs:[],h:296,label:'Proposal width (feature cells)',min:3,max:4,step:1,value:3,
+    alt:'The highlighted proposal width changes the feature values assigned to four pooling bins while the pooled output stays two by two.',
+    note:'Toy region-of-interest max pooling. This diagram splits the horizontal extent at floor(width ÷ 2). The actual implementation rounds feature-grid bin boundaries and uses multiple channels.',
+    draw(v,g){
+      const {text,rect,arrow}=g;
+      const a=[[2,8,3,4],[1,5,6,9]],k=Math.floor(v/2),colors=['#dceaff','#c8f2e6','#ffdeeb','#e6ddff'];
+      let out=text(156,32,'Proposal on features',24)+text(487,32,'Pooled grid',24)+arrow(287,129,363,129,'#6141c8');
+      a.forEach((row,r)=>{
+        row.forEach((n,c)=>{
+          const x=39+c*60,y=66+r*63;
+          out+=rect(x,y,56,57,c<v?colors[r*2+Number(c>=k)]:'#f2eff7',6)+text(x+28,y+37,String(n),23,c<v?'#202238':'#83788f');
+        });
+        [row.slice(0,k),row.slice(k,v)].forEach((bin,c)=>{
+          const x=409+c*74,y=66+r*63;
+          out+=rect(x,y,67,57,colors[r*2+c],6)+text(x+34,y+37,String(Math.max(...bin)),24);
+        });
+      });
+      return out+rect(35,62,60*v+3,124,'none',6,'#6141c8',3)+text(319,225,'Take the maximum in each colored bin',22)+text(320,264,'The output stays 2 × 2',22,'#00796e');
+    },
+    readout(v){return v===3?'With three columns selected, the pooled rows are [2, 8] and [1, 6].':'With four columns selected, the pooled rows are [8, 4] and [5, 9]. The output shape stays 2 × 2.';}
   }
 ];

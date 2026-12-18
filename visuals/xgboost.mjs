@@ -179,5 +179,22 @@ export default [
     },
     readout(v) {return ['Basic processing handled roughly 200 million examples. Compression and two disks enabled the full 1.7 billion.','In the authors’ distributed setup, Spark and H2O reached only subsets. XGBoost switched to disk when needed and reached the full dataset.','The full dataset ran on four machines or more. The paper reports faster iteration as nodes and aggregate file cache increased.'][v-1]},
     note:'Figures 11–13 retold. Subset bars are schematic. Figure 13’s scaling curve uses approximate visual readings on a logarithmic time scale. This is a historical benchmark on the authors’ hardware.'
-  }
+  },
+  {section:4,refs:[],label:'Weight of the reading at 3',min:1,max:8,step:1,value:5,h:210,
+   alt:'Changing the cover at reading three makes its block absorb more of the cumulative weight, moving the halfway marker into a different reading.',
+   note:'A toy weighted median for four ordered readings. The displayed widths are proportional to Hessian weight, as in the paper’s weighted rank. Real candidate generation approximates weighted ranks across far larger data.',
+   readout:v=>`Total cover ${3+v}, halfway ${(3+v)/2}. First cumulative block reaching halfway: reading ${v===1?2:3}.`,
+   draw:(v,g)=>{
+     const {text,rect,line}=g
+     const weights=[1,1,v,1], median=v===1?2:3
+     let x=56
+     const blocks=weights.map((n,i)=>{
+       const w=528*n/(3+v), left=x
+       x+=w
+       return rect(left+2,74,w-4,62,i+1===median?'#c8f2e6':'#e6ddff',4)+text(left+w/2,100,`x=${i+1}`,20)+text(left+w/2,125,`h=${n}`,18)
+     }).join('')
+     return text(56,35,'0',20)+text(320,35,'Half the cover',22,'#00796e')+text(584,35,String(3+v),20)
+       +blocks+line(320,43,320,147,'#00796e',2.5)
+       +text(320,184,`Weighted median: reading ${median}`,23,'#00796e')
+   }},
 ]

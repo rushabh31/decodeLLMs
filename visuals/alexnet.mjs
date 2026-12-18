@@ -53,5 +53,24 @@ export default [
    return text(320,33,'ILSVRC '+(v===1?'2010':'2012')+' · test top-5 error',23)
     +r.map(([a,n],i)=>text(22,86+i*58,a,22,'#202238',650,'start')+rect(232,62+i*58,11.5*n,34,i?'#00796e':'#dceaff',5)+text(244+11.5*n,86+i*58,n.toFixed(1)+'%',22,i?'#00796e':'#285db5',650,'start')).join('')},
   readout(v){return v===1?'The single CNN reports 17.0% versus 25.7% for SIFT plus Fisher vectors.':'The seven-model entry reports 15.3% versus 26.2% for the next-best entry.'},
-  note:'Tables 1 and 2. Use each comparison within its own test benchmark.'}
+  note:'Tables 1 and 2. Use each comparison within its own test benchmark.'},
+  {section:5,refs:[],label:'Leopard’s score before softmax',min:0,max:4,step:1,value:2,h:227,
+   alt:'Four probability bars grow or shrink together as the leopard score changes, while all other input scores stay fixed.',
+   note:'A four-class toy rather than ImageNet’s 1,000 classes. Softmax distributes one unit of probability across all classes and preserves their score ordering.',
+   readout:v=>{
+     const share=Math.exp(v)/(Math.exp(v)+Math.exp(3)+Math.exp(1)+1)
+     return `Leopard receives ${(share*100).toFixed(1)} percent. The other input scores stay fixed at three, one, and zero.`
+   },
+   draw:(v,g)=>{
+     const {text,rect}=g
+     const scores=[3,v,1,0], labels=['Jaguar','Leopard','Cheetah','Lynx']
+     const sum=scores.reduce((s,n)=>s+Math.exp(n),0)
+     return text(134,30,'Label and score',21)+text(425,30,'Share after softmax',21)
+       +scores.map((score,i)=>{
+         const y=55+i*43, frac=Math.exp(score)/sum, tint=i===1?'#00796e':'#6746ce'
+         return text(130,y+21,`${labels[i]} · ${score}`,21,tint)
+           +rect(243,y,300,29,'#f2edff',4)+rect(243,y,300*frac,29,tint,4)
+           +text(578,y+21,`${(100*frac).toFixed(1)}%`,19,tint)
+       }).join('')
+   }},
 ]

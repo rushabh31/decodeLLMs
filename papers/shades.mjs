@@ -41,6 +41,7 @@ export default {
       text:'For the next test, the library sets out 100 stickers of each kind. Each test either reads the right code or fails. The four groups produce 55 misses out of 400 scans, so overall error is 13.75%. Here is where those 55 misses came from.',
       figure:{
         alt:'A grid of four sticker groups shows five misses for each of three combinations and forty misses for glossy narrow stickers.',
+        label:'Intersection to inspect',min:1,max:4,step:1,value:4,
         h:237,
         draw:(v,g)=>{
           const {rect,text,line,path}=g;
@@ -49,8 +50,8 @@ export default {
             const y=59+row*77;
             svg+=text(124,y+32,finish,24,'#202238',650,'end');
             for(let col=0;col<2;col++){
-              const x=162+216*col,high=row===1&&col===1,ink=high?'#b52e62':'#285db5';
-              svg+=rect(x,y,201,64,high?'#ffdeeb':'#dceaff',7)+rect(x+10,y+11,47,42,'#fff',5);
+              const x=162+216*col,high=row===1&&col===1,selected=row*2+col===v-1,ink=high?'#b52e62':'#285db5';
+              svg+=rect(x,y,201,64,high?'#ffdeeb':'#dceaff',7,selected?'#6141c8':'none',selected?4:0)+rect(x+10,y+11,47,42,'#fff',5);
               for(let k=0;k<7;k++)svg+=line(x+15+k*6,y+17,x+15+k*6,y+47,'#202238',col?1.5:3);
               if(row)svg+=path('M'+(x+49)+' '+(y+6)+' l3 6 l6 3 l-6 3 l-3 6 l-3-6 l-6-3 l6-3 Z','#b52e62',1.2,'#fff');
               svg+=text(x+127,y+39,high?'40 / 100':'5 / 100',25,ink,700);
@@ -58,7 +59,8 @@ export default {
           }
           return svg+text(317,226,'Misses / stickers scanned',22,'#686982',600);
         },
-        note:'Fictional scan counts. Forty of the 55 misses come from just one of the four groups.'
+        note:'Fictional scan counts. Forty of the 55 misses come from just one of the four groups.',
+        readout:v=>['Matte wide','Matte narrow','Glossy wide','Glossy narrow'][v-1]+' has '+(v===4?40:5)+' misses per 100 tests. The four cells still add to 55 misses.'
       },
       after:'For 100 glossy narrow stickers there are 40 misses. For 100 glossy wide stickers there are five. If the library tested only glossy stickers and skipped the width breakdown, the count would be 45 misses out of 200, or 22.5%.'
     },
@@ -73,6 +75,10 @@ export default {
           const labels=[['All stickers'],['Matte','Glossy'],['Wide','Narrow'],['Matte wide','Matte narrow','Glossy wide','Glossy narrow']][v-1];
           const rates=[[13.75],[5,22.5],[5,22.5],[5,5,5,40]][v-1];
           let svg=text(20,31,['Pooled error','By finish','By stripe width','By finish and width'][v-1],24,'#202238',700,'start');
+          for(let i=0;i<4;i++){
+            const group=v===1?0:v===2?Math.floor(i/2):v===3?i%2:i;
+            svg+=rect(554+(i%2)*25,9+Math.floor(i/2)*20,23,18,['#dceaff','#e6ddff','#c8f2e6','#ffdeeb'][group],2);
+          }
           for(let i=0;i<labels.length;i++){
             const y=54+(4-labels.length)*18+i*40;
             const color=rates[i]>=22.5?'#b52e62':'#285db5';
@@ -89,18 +95,21 @@ export default {
       text:'A test set needs enough examples in each group to measure its error rate. Buolamwini and Gebru examined two existing face datasets. Lighter skin types made up nearly four-fifths of one and more than four-fifths of the other. The researchers assembled the **Pilot Parliaments Benchmark** (PPB) using official photos of 1,270 parliamentarians from six countries.\n\nThe audit grouped Fitzpatrick skin types I–III as lighter and IV–VI as darker, with dermatologist-confirmed labels for PPB. Its binary female and male labels reflected perceived gender, matching the two categories offered by the systems at the time. Pairing the two dimensions gave four groups for the error comparisons.',
       figure:{
         alt:'Lighter and darker skin type shares on three face datasets, from Table 3.',
+        label:'Benchmark in focus',min:1,max:3,step:1,value:3,
         h:208,
         draw:(v,g)=>{
           const {rect,text}=g;
           let svg=text(308,30,'Lighter skin types',22,'#4935a0',700)+text(537,30,'Darker skin types',22,'#00796e',700);
           for(const [i,[name,lighter,darker]] of [['Adience',86.2,13.8],['IJB-A',79.6,20.4],['PPB',53.6,46.4]].entries()){
             const y=48+i*50,x=135,width=480,m=width*lighter/100;
+            if(i===v-1)svg+=rect(10,y-5,615,44,'#f2ecfa',6,'#6141c8',2);
             svg+=text(115,y+24,name,23,'#202238',650,'end')+rect(x,y,m,34,'#e6ddff',0)+rect(x+m,y,width-m,34,'#c8f2e6',0);
             svg+=text(x+m/2,y+24,lighter+'%',22,'#4935a0')+text(x+m+(width-m)/2,y+24,darker+'%',21,'#00796e');
           }
           return svg;
         },
-        note:'Published dataset composition from Table 3. PPB had more even coverage by these two skin-type groups.'
+        note:'Published dataset composition from Table 3. PPB had more even coverage by these two skin-type groups.',
+        readout:v=>['Adience reports 302 darker-skin-group examples out of the 2,194 examined.','IJB-A reports 102 darker-skin-group examples out of 500.','PPB reports 589 darker-skin-group examples out of 1,270.'][v-1]
       }
     },
     {
@@ -109,6 +118,7 @@ export default {
       after:'Table 5 repeats the analysis for the South African photos, which had more comparable image conditions. The same group had the highest error there too. The study lacked access to the vendors’ training data, so it could measure the gap without identifying what produced it. The findings cover the systems tested in April and May 2017, official photographs and the paper’s limited labels. A photograph and these categories cannot establish a person’s gender identity.',
       figure:{
         alt:'Table 4 error rates for the darker-skinned female and lighter-skinned male groups across three services.',
+        label:'Service to compare',min:1,max:3,step:1,value:3,
         h:254,
         draw:(v,g)=>{
           const {rect,text,line,circle}=g;
@@ -117,6 +127,7 @@ export default {
           svg+=circle(348,57,7,'#00796e')+text(365,64,'Lighter-skinned male',21,'#00796e',650,'start');
           for(const [i,[name,a,b]] of [['Microsoft',20.8,0],['Face++',34.5,.8],['IBM',34.7,.3]].entries()){
             const y=87+54*i;
+            if(i===v-1)svg+=rect(10,y-7,610,49,'#f6f2ff',6,'#6141c8',2);
             svg+=text(118,y+23,name,22,'#202238',650,'end')+rect(139,y,397,13,'#f6f1f8',5)+rect(139,y+25,397,13,'#edf7f5',5);
             svg+=rect(139,y,9.925*a,13,'#b52e62',5);
             svg+=b?rect(139,y+25,9.925*b,13,'#00796e',2):line(139,y+25,139,y+38,'#00796e',2);
@@ -124,7 +135,8 @@ export default {
           }
           return svg;
         },
-        note:'Two of the four paired groups in Table 4. The darker-skinned female group had the highest error on each service.'
+        note:'Two of the four paired groups in Table 4. The darker-skinned female group had the highest error on each service.',
+        readout:v=>['Microsoft: 20.8 percentage points separate the two groups.','Face++: the gap between these groups is 33.7 percentage points.','IBM: the gap between these groups is 34.4 percentage points.'][v-1]
       }
     }
   ],

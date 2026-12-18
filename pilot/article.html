@@ -53,7 +53,8 @@
 </div>
 <div class="compare"><div class="compareNote pen">How far off<br>was the guess?</div><div class="return"><svg viewBox="0 0 180 95" preserveAspectRatio="none"><path d="M175 85 H47 Q9 85 9 47V5" class="route"/><path d="M0 16L9 5l9 11"/></svg><span>Adjust model</span></div><div class="judge"><span>Compare</span></div></div>
 <div class="target"><p>We saved the <strong class="pink">actual noise</strong>. Comparing the two tells us how to adjust the model.</p><div class="zoom"><canvas width="132" height="132" id="answer"></canvas></div></div>
-<figcaption>Same practice problem as above. Here a simple blur stands in for the trained network.</figcaption>
+<div class="drag"><label for="practice-amount">Noise step</label><input id="practice-amount" type="range" min="1" max="1000" value="245"><output for="practice-amount" id="practice-step">245</output></div>
+<figcaption>Change the noise level while keeping the answer key fixed. This also updates the mixture above. Here a simple blur stands in for the trained network.</figcaption>
 </figure>
 <details><summary>What’s inside the model? <em>Section 4</em></summary>
 <p>The authors used a <b>U-Net</b>. It shrinks the image into small maps of features, then builds them back up. Small maps help it see the whole animal. Shortcuts carry fine details directly across.</p>
@@ -136,16 +137,17 @@
 </details>
 </section>
 <section id="evidence">
-<h2>What did the real model draw?</h2>
-<p>Here are the authors’ estimates of the finished picture as their model works. Follow the airplane. When can you tell it has wings? When can you see the yellow?</p>
+<h2>Can you see a fox before the noise clears?</h2>
+<p>Freeze one run. The left square is what the sampler has right now. The middle is its <strong>best estimate of the clean picture</strong> at that moment. The right square lets you check what this run eventually produces.</p>
 <figure id="results">
-<div class="resultHead"><span>Early guess</span><span>Final guess</span></div>
-<div id="strips"></div>
+<div class="fox-labels"><span class="blue">Current state</span><span class="purple">Clean guess</span><span class="clean">Final result</span></div>
 <div id="loupe"></div>
-<div class="drag"><label for="column">Earlier</label><input type="range" min="0" max="19" id="column" value="9" aria-label="Column of the original paper's figure"><label for="column">Later</label></div>
-<figcaption>Move through the authors’ <a href="https://arxiv.org/pdf/2006.11239v2#page=7">Figure 6</a>. Each row is a separate run.</figcaption>
+<div class="drag"><label for="column">Earlier</label><input type="range" min="0" max="19" id="column" value="5" aria-label="Reverse process checkpoint"><label for="column">Later</label></div>
+<div class="fox-run"><output id="checkpoint" for="column"></output><button id="switch-run" type="button">Change run ↻</button></div>
+<figcaption>Our eight-drawing sampler, with more checkpoints near the start. Compare the authors’ clean estimates in <a href="https://arxiv.org/pdf/2006.11239v2#page=7" target="_blank" rel="noopener">Figure 6 ↗</a>.</figcaption>
 </figure>
-<p>Big shapes often come first. Small details follow. Each image here is the model’s <strong>guess at the clean picture</strong>. The noisy picture it’s working on can still look like static.</p>
+<p>At first several foxes are plausible. Their weighted average can show two tails. As the evidence favors one drawing, the average sharpens. The sampler uses only the current state and time to make this estimate. It never sees the right-hand answer.</p>
+<p>The paper shows what happens with a learned model on real images. Follow the airplane in Figure 6. The wings take shape before the final colors settle. Those panels show estimates like the middle square here. Our small sampler already knows that every result is a fox, so its early guesses have more in common.</p>
 <details><summary>Why this matters for compression and blending <em>Figures 5, 7–9</em></summary>
 <p>Imagine sending a picture a few bits at a time. The recipient can already make a rough estimate before receiving the fine details. The authors calculated how much error remained as more information arrived.</p>
 <div id="coding"></div>
@@ -157,9 +159,11 @@
 <section id="test">
 <h2>Did the simpler rule work?</h2>
 <p>With the original rule, training gave much more weight to mistakes on nearly clean pictures. The simpler rule gave the same weight to each noise level.</p><p>Which produced better pictures? The authors compared 50,000 generated pictures with real training images using a measure called <strong>FID</strong>. A shorter bar means the two collections looked more alike to an image recognition network.</p>
-<figure class="bars"><div>Original weighting</div><div class="bar"><i></i><b>13.51</b></div><div>Simplified weighting</div><div class="bar good"><i></i><b>3.17</b></div>
-<figcaption>Unconditional CIFAR-10 · Fixed variance · <a href="https://arxiv.org/pdf/2006.11239v2#page=5">Table 2</a></figcaption></figure>
-<p>The simpler rule won on this measure. FID compares whole collections, so a strange individual picture can still slip through. And with 1,000 calls to the model for each picture, generation took a lot of computation.</p>
+<figure class="bars">
+<div class="drag"><label for="metric">Measure</label><input type="range" id="metric" min="1" max="3" value="1"><output id="metric-name" for="metric">FID ↓</output></div>
+<div>Original weighting</div><div class="bar"><i></i><b>13.51</b></div><div>Simplified weighting</div><div class="bar good"><i></i><b>3.17</b></div>
+<figcaption><span id="metric-reading">Lower FID means closer feature statistics. The simplified rule reduces FID by 10.34.</span><br>Unconditional CIFAR-10 · Fixed variance · <a href="https://arxiv.org/pdf/2006.11239v2#page=5">Tables 1 and 2</a></figcaption></figure>
+<p>The simpler rule won on FID. Try the other two measures to see the trade-off. FID compares whole collections, so a strange individual picture can still slip through. And with 1,000 calls to the model for each picture, generation took a lot of computation.</p>
 <details><summary>What else changed? <em>Tables 1 and 2</em></summary>
 <p>Both rows predict noise with fixed variance, without class labels. FID compares the means and covariances of image features. The authors reported 3.17 against the training set and 5.24 against the test set for the simplified loss.</p>
 <p>The reported test negative log-likelihood bound went from ≤ 3.70 to ≤ 3.75 bits per dimension. That measure did not improve. The paper also reports an Inception Score of 9.46 ± 0.11 for the simplified objective.</p>
@@ -167,16 +171,16 @@
 </section>
 <section id="recap"><h2>Where did the fox come from?</h2>
 <p>During practice, we know the answer because we added the noise ourselves. During generation, the model uses what it learned to make a thousand small guesses. The starting dots can change every time.</p>
-<figure id="closing"><img id="dotsEnd" alt="Different starting noise"><div class="arr"></div><div id="endNet" class="net"></div><div class="arr"></div><img id="foxEnd" alt="Another possible fox"></figure>
+<figure id="closing"><img id="dotsEnd" alt="Different starting noise"><div class="arr"></div><div id="endNet" class="net"></div><div class="arr"></div><img id="foxEnd" alt="Another possible fox"><figcaption><button type="button" id="new-seed">Try another starting point ↻</button><output id="seed" for="new-seed"></output></figcaption></figure>
 </section>
 <section id="check" class="check"><h2>Try it yourself</h2>
 <p>Imagine we train on photos of birds and then start with a fresh square of noise. Where would we get the correct bird picture to compare with each guess?</p>
 <details><summary>Check your thinking</summary><p>There is no target bird during generation. During training we started with a real bird and saved the noise we added. Now the model applies that learned rule to new dots, one step at a time. A second run can produce a different bird.</p></details></section>
 <footer>
 <h3>Paper &amp; further reading</h3>
-<p>Jonathan Ho, Ajay Jain &amp; Pieter Abbeel. <a href="https://arxiv.org/abs/2006.11239v2">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020. Airplane, frog and bird sequences excerpted from Figure 6. Fox illustrations and simulations created for this guide.</p>
-<p>The diagram-by-diagram approach draws on Jay Alammar’s <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a>. For a code walkthrough, see <a href="https://huggingface.co/blog/annotated-diffusion">The Annotated Diffusion Model</a>.</p>
-<a href="#top">Back to top ↑</a>
+<p>Jonathan Ho, Ajay Jain &amp; Pieter Abbeel. <a href="https://arxiv.org/abs/2006.11239v2">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020. All fox drawings and sampling demonstrations were created for this guide.</p>
+<p>For a code walkthrough, see <a href="https://huggingface.co/blog/annotated-diffusion">The Annotated Diffusion Model</a>.</p>
+
 </footer>
 </article></main>
 <script>/*SCRIPTS*/</script>

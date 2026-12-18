@@ -100,5 +100,26 @@ export default [
       return out;
     },
     readout(v){return 'Real cards are 50% 1s. Generated cards are '+v+'% 1s and '+(100-v)+'% 7s.';}
-  }
+  },
+  {section:4,refs:[],label:'Width of the Gaussian bumps',min:1,max:9,step:1,value:3,h:245,
+   alt:'Changing kernel width stretches three Gaussian bumps over generated samples and changes the resulting density at the test point.',
+   note:'A one-dimensional toy for the density estimate in the GAN paper’s evaluation. Real images are high-dimensional. Both the chosen width and the generated samples affect the estimate.',
+   readout:v=>{
+     const s=v/3
+     const p=[2,4,8].reduce((a,z)=>a+Math.exp(-.5*((6-z)/s)**2)/(s*Math.sqrt(2*Math.PI)),0)/3
+     return `Width ${s.toFixed(2)}. Estimated density at test position six is ${p.toFixed(3)}.`
+   },
+   draw:(v,g)=>{
+     const {text,line,path,circle}=g
+     const s=v/3, samples=[2,4,8]
+     const kernel=(x,z)=>Math.exp(-.5*((x-z)/s)**2)/(s*Math.sqrt(2*Math.PI))
+     const density=x=>samples.reduce((a,z)=>a+kernel(x,z),0)/3
+     const curve=f=>Array.from({length:101},(_,i)=>`${i?'L':'M'}${51+5.36*i} ${171-255*f(i/10)}`).join('')
+     const px=51+53.6*6
+     return text(153,30,'Average of three bumps',21,'#6746ce')+text(px,60,'Test point',21,'#b52e62')
+       +line(51,171,587,171,'#dceaff',2)
+       +samples.map(z=>path(curve(x=>kernel(x,z)/3),'#aa94e9',1.7)+circle(51+53.6*z,171,5,'#6746ce')).join('')
+       +path(curve(density),'#6746ce',3.5)+line(px,68,px,171,'#b52e62',2)+circle(px,171-255*density(6),6,'#b52e62')
+       +text(320,222,`Test density: ${density(6).toFixed(3)}`,22,'#b52e62')
+   }},
 ];

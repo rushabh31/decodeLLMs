@@ -73,5 +73,33 @@ export default [
       svg+=tag(145,102,'Summary A','#dceaff','#235cb4',211,43,23)+tag(495,102,'Summary B','#dceaff','#235cb4',211,43,23)+flow(164,129,279,160)+flow(475,129,359,160);
       return svg+rect(51,170,536,21,'#f0edf7',6)+rect(51,170,n*5.36,21,'#6141c8',6)+text(320,222,`${n}% prefer the DPO summary`,24,'#6141c8');
     }
+  },
+  {
+    section:3,
+    refs:[],
+    label:"Current probability of Saturday after Noon (%)",
+    min:10,
+    max:90,
+    step:10,
+    value:50,
+    h:269,
+    alt:"The two preferred-response token probabilities multiply. The resulting whole-answer bar grows against the frozen reference score and the modeled preference changes.",
+    note:"Toy pair with β = 1. The preferred completion is “Noon Saturday.” The rejected completion’s whole-answer probability stays 0.10 under both models.",
+    draw(v,g){
+    const {text,rect,tag,flow}=g,p=.006*v,reference=.20;
+    let svg=text(320,29,'Chosen answer: “Noon Saturday”',25)+
+      tag(163,74,'Noon: 0.60','#dceaff','#2458ac',220,42,22)+
+      tag(477,74,'Saturday: '+(v/100).toFixed(2),'#e6ddff','#6141c8',252,42,22)+
+      flow(179,98,268,126)+flow(461,98,372,126)+text(320,151,'Product: '+p.toFixed(2),24);
+    for(const [i,[label,q,ink]] of [['Current',p,'#6141c8'],['Reference',reference,'#2458ac']].entries()){
+      const y=164+i*37;
+      svg+=text(22,y+18,label,21,ink,650,'start')+rect(151,y,405,20,'#f1edf6',6)+rect(151,y,675*q,20,ink,6)+text(606,y+18,q.toFixed(2),21,ink,700,'end');
+    }
+    return svg+text(320,258,'Modeled preference: '+Math.round(100*p/(p+reference))+'%',23,'#00796e');
+  },
+    readout(v){
+    const p=.006*v, ratio=p/.20;
+    return 'The chosen answer’s ratio to reference is '+p.toFixed(2)+' / 0.20 = '+ratio.toFixed(2)+'. The rejected ratio is 1. The log-ratio difference gives '+Math.round(100*ratio/(1+ratio))+'% modeled preference.';
+  }
   }
 ];

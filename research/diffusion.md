@@ -1,0 +1,7 @@
+# Denoising Diffusion Probabilistic Models
+
+The [paper](https://arxiv.org/pdf/2006.11239v2) is the source for Equations 4, 5 and 11, the training and sampling algorithms and the experimental results. [Lilian Weng’s annotated chain](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/#forward-diffusion-process) helps locate the shortcut from a clean image to an arbitrary noise level. The four-step drawing uses a constant 0.2 variance for arithmetic. Its two colors encode squared amplitudes. The marginal distribution agrees with direct sampling even though independent noise draws differ.
+
+The clean-estimate experiment uses the eight original SVGs in `pilot/fox.js`. The sampler in `pilot/sampler.js` computes a posterior mean over those templates from each noisy state. Each row in the saved `pilot/runs.json` keeps the seed, current state and clean estimate for a single run. We show the endpoint separately for comparison. The experiment illustrates Figure 6 without reproducing the authors’ images or treating the toy as a trained model.
+
+For the two noise-prediction configurations with fixed variance, Tables 1–2 give FID 13.51 vs 3.17, Inception Score 7.67 vs 9.46, and test negative log likelihood bounds 3.70 vs 3.75 bits per dimension. The plot scales each metric separately from zero. The one-dimensional FID exercise uses population moments and the KL exercise assumes both variances equal one.

@@ -83,5 +83,23 @@ export default [
     },
     readout(v){const n=[7200,1400,2400,2000][v-1];return '$'+n.toLocaleString('en-US')+' represents '+(100*n/13000).toFixed(1)+'% of the itemized budget.'},
     note:'Requested amounts from the original typescript. Other requests are combined into one category. Itemized amounts sum to $13,000. The printed total is $13,500.'
+  },
+  {
+    section:5,refs:[],h:249,label:'Workroom cases among eight requests',min:0,max:8,step:1,value:2,
+    alt:'Eight toy requests can succeed with a room rule plus a fallback. Pink marks misses if the helper never searches the workroom.',
+    draw(v,g){
+      const {text,rect}=g
+      const row=(y,fallback)=>Array.from({length:8},(_,i)=>{
+        const found=i<8-v||fallback,x=232+i*49,ink=found?'#00796e':'#b52e62'
+        return rect(x,y,42,42,found?'#c8f2e6':'#ffdeeb',6)+text(x+21,y+29,found?'✓':'×',23,ink)
+      }).join('')
+      return text(23,55,'Search one room',22,'#202238',650,'start')+row(29,false)
+        +text(23,119,'Use a fallback',22,'#202238',650,'start')+row(94,true)
+        +text(26,172,'Worst-case checks across the 8 toy requests',22,'#202238',650,'start')
+        +rect(28,188,(24+3*v)*5,23,'#6746ce',4)
+        +text(294,207,24+3*v+' checks with fallback',22,'#6746ce',650,'start')
+    },
+    readout(v){return 'The one-room rule misses '+v+' of eight requests. With fallback all eight succeed, and the worst-case total rises from 24 to '+(24+3*v)+' checks.'},
+    note:'Teaching experiment, not a result of the 1955 proposal. Each room has three shelves, the checker is reliable and the book is in one of the two rooms.'
   }
 ]

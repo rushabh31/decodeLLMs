@@ -225,5 +225,29 @@ export default [
   },
   readout:v=>'Toy compute prediction '+(3*10**(-.05*v)).toFixed(2)+' nats, data limit '+(2.45*10**(-.03*v)).toFixed(2)+'. '+(v>=5?'Both extrapolations cannot hold here.':'The predictions are still compatible.'),
   note:'Figure 15. We chose starting losses of 3 and 2.45 nats to make the crossing easy to inspect. Only the approximate slopes come from §6.3. This is not a forecast.'
- }
+ },
+  {
+    section:8,refs:[],h:297,label:'Parameters in millions at a fixed work budget',min:50,max:250,step:10,value:100,
+    alt:'A fixed amount of training work is shared between parameter count and updates. The estimated loss floor falls as the unfinished training penalty grows.',
+    draw(v,g){
+      const {text,rect,line,circle,path}=g
+      const x=n=>107+(n-50)*2.35,base=n=>(6.5e7/n)**.077,extra=n=>(2100*n/1e6)**.76
+      const y=t=>185-(t-2.6)*223
+      let s=text(194,30,'Size limit',22,'#235cb4')+text(452,30,'With finite training',22,'#4935a0')
+      for(const n of [2.6,2.9,3.2])s+=line(107,y(n),585,y(n),'#d7d8e7',2)+text(64,y(n)+7,n,21)
+      for(let i=0;i<2;i++){
+        const c=i?'#6141c8':'#235cb4',f=n=>y(base(n)+i*extra(n))
+        s+=path(Array.from({length:101},(_,j)=>(j?'L':'M')+x(50+2*j)+' '+f(50+2*j)).join(''),c,4)
+      }
+      const top=y(base(v)+extra(v)),bottom=y(base(v))
+      s+=line(x(v),top,x(v),bottom,'#00796e',5)+circle(x(v),top,8,'#6141c8')+circle(x(v),bottom,8,'#235cb4')
+      for(const n of [50,100,150,200,250])s+=text(x(n),222,n+'M',21)
+      return s+rect(70,240,500,49,'#d8f5eb',8)+text(320,272,Math.round(1e6/v).toLocaleString('en-US')+' adjusted updates',23,'#00695d')
+    },
+    readout(v){
+      const b=(6.5e7/v)**.077,e=(2100*v/1e6)**.76
+      return 'Size limit '+b.toFixed(3)+' + unfinished training '+e.toFixed(3)+' ≈ '+(b+e).toFixed(3)+' nats per token. '+(v>100?'The training gap has grown since 100M.':'The vertical gap is the cost of stopping before convergence.')
+    },
+    note:'A simplified Table 3 exercise. Hold batch and its adjustment factor fixed. Doubling 100M parameters to 200M halves adjusted steps from 10,000 to 5,000. This illustration assumes abundant data and omits changes to the critical batch.'
+  }
 ]

@@ -145,5 +145,22 @@ export default [
       return out+text(320,248,feature+' · '+psnr+' dB',23);
     },
     readout(v){return ['Realistic synthetic: Figure 5 highlights ship rigging and other fine detail. NeRF averages 31.01 dB.','Real scenes: Figure 6 highlights fern edges and occluded details. NeRF averages 26.50 dB.','Diffuse synthetic: Figure 8 shows simple objects with many input views. NeRF averages 40.15 dB.'][v-1];}
+  },
+  {
+    section:3,refs:[],h:277,label:'Position along a rim stripe (%)',min:0,max:100,step:5,value:35,
+    alt:'A point slides along the mug rim and selects values on a slow sine feature and a faster sine feature.',
+    note:'Exercise from Equation 4 with only two illustrative sine components shown. The full positional encoding also includes cosine components at each frequency.',
+    draw(v,g){
+      const {text,line,path,circle}=g;
+      let out=text(320,31,'Nearby positions, different wave cues',24);const x=t=>143+4.37*t;
+      [[100,1,'Slow','#285db5'],[191,8,'Fast','#6746ce']].forEach(([y,a,label,c])=>{
+        out+=text(117,y+6,label,22,c,650,'end')+line(x(0),y,x(100),y,'#ddd4eb',2);
+        let d='';
+        for(let i=0;i<=100;i++)d+=(i?'L':'M')+x(i)+' '+(y-31*Math.sin(a*Math.PI*i/100));
+        out+=path(d,c,3)+line(x(v),y-35,x(v),y+35,'#b4a9c9',2)+circle(x(v),y-31*Math.sin(a*Math.PI*v/100),7,c,'#fff',2);
+      });
+      return out+text(368,254,'Position along the rim →',22);
+    },
+    readout(v){const x=v/100;return 'At '+v+'% of the rim segment, the slow feature is '+Math.sin(Math.PI*x).toFixed(2)+' and the faster feature is '+Math.sin(8*Math.PI*x).toFixed(2)+'.';}
   }
 ];
