@@ -34,6 +34,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=sys.argv[1] i
         t=browser.new_page(viewport={'width':width,'height':800},reduced_motion=motion)
         errors=[]
         t.on('pageerror',lambda e:errors.append(str(e)))
+        # A cold link must stay aligned when the sampler decodes above it.
+        t.goto(url+'papers/diffusion.html#everyday')
+        t.evaluate('document.fonts.ready')
+        t.wait_for_function("document.querySelector('#checkpoint').textContent.includes('steps')")
+        t.wait_for_function("""()=>{
+            const top=document.querySelector('#everyday').getBoundingClientRect().top
+            return top>=75 && top<=101
+        }""",timeout=5000)
         for route,selector in [('index','footer a[href="#top"]'),('papers/diffusion','.guide-end a[href="#top"]'),('papers/esl','.return-link')]:
             t.goto(url+route+'.html')
             t.evaluate('document.fonts.ready')

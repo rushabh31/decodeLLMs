@@ -104,6 +104,9 @@ details p:last-child{margin:0}
 #examples img{width:calc(12.5% - 5px);border-radius:5px}
 .fox-labels,#loupe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
 #loupe{margin-top:10px}
+/* Keep links below the sampler in place while its images decode. */
+#loupe:empty::before{content:"";width:100%;aspect-ratio:1}
+#stepText:empty::before,#seed:empty::before{content:"\00a0"}
 #loupe canvas{width:100%;aspect-ratio:1;border-radius:10px}
 .fox-run{display:flex;align-items:center;justify-content:space-between;max-width:590px;margin:8px auto;font-size:15px;font-variant-numeric:tabular-nums;gap:6px}
 #switch-run{min-height:44px}
