@@ -1,0 +1,81 @@
+import fs from 'node:fs'
+import crypto from 'node:crypto'
+import {home,mark} from './src/home.mjs'
+import {header,crumb,end,article} from './src/article.mjs'
+import catalog from './catalog.mjs'
+import './covers.mjs'
+const read=f=>fs.readFileSync(f,'utf8')
+const dist='dist/'
+const files=new Map()
+const favicon='<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(mark)+'">'
+
+for(const f of fs.readdirSync('assets')){
+ if(!['article.css','reader.js','graphics.js'].includes(f))files.set(f,fs.readFileSync('assets/'+f))
+}
+for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
+files.set('figure6.jpg',fs.readFileSync('pilot/fig6.jpg'))
+const runs=JSON.parse(read('pilot/runs.json'))
+for (let r of runs)delete r.estimate
+files.set('diffusion.js',read('pilot/fox.js')+'\n'+read('pilot/article.js').replace('RUN_DATA',JSON.stringify(runs)).replace('data:image/jpeg;base64,FIGURE_6','../assets/figure6.jpg'))
+let hash=crypto.createHash('sha256')
+for(let k of [...files.keys()].sort())hash.update(k).update(files.get(k))
+const version=hash.digest('hex').slice(0,12)
+const assets='assets/'+version+'/'
+fs.mkdirSync(dist+assets,{recursive:true})
+fs.mkdirSync(dist+'papers',{recursive:true})
+for(const [name,data] of files) fs.writeFileSync(dist+assets+name,typeof data==='string'?data.replaceAll('../assets/','../'+assets):data)
+const DDPM={title:'Denoising Diffusion Probabilistic Models',authors:'Jonathan Ho, Ajay Jain and Pieter Abbeel',source:'https://arxiv.org/abs/2006.11239v2',year:2020,id:'diffusion'}
+function diffusion(c){
+ return read('pilot/article.html')
+ .replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"><meta name="description" content="Experiment with a denoising model and see how predicted noise helps create a picture of a fox.">')
+ .replace(/<header[\s\S]*?<\/header>/,header(c,DDPM))
+ .replace('<body>','<body data-paper="diffusion">')
+ .replace('<article>','<article>'+crumb(c))
+ .replace('</article>','</article>'+end(c,DDPM))
+ .replace(/<script>[\s\S]*?<\/script>/,'<script src="../assets/reader.js"></script><script src="../assets/diffusion.js"></script>')
+}
+const meta=[],coverage=[]
+for(const c of catalog){
+ const pilot=c.id==='diffusion',p=pilot?DDPM:(await import('./papers/'+c.id+'.mjs')).default
+ if(p.year!==c.year||p.id!==c.id||!p.source.startsWith('https:')||!files.has(c.id+'.svg'))throw Error(c.id)
+ const f=pilot?[]:p.sections.filter(s=>s.figure).map(s=>s.figure)
+ if(!pilot&&(f.length<3||f.filter(f=>f.label).length<2||!p.check?.answer||!p.sections.find(s=>s.aside)))throw Error('Incomplete guide '+p.id)
+ const html=(pilot?diffusion(c):article(p)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
+ meta.push({...c,title:p.title,authors:p.authors,source:p.source})
+ coverage.push({id:p.id,figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+}
+const cats={}
+for(const c of catalog) (cats[c.category]??=[]).push(c)
+if(Object.keys(cats).length!==11||Object.values(cats).some(a=>a.length<3)||new Set(meta.map(x=>x.source)).size!==meta.length)throw Error('Coverage')
+fs.writeFileSync(dist+'index.html',home(meta).replaceAll('assets/',assets))
+fs.writeFileSync(dist+'_headers',`/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/papers/*
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`)
+fs.writeFileSync('coverage.json',JSON.stringify({version,articles:meta.map((p,i)=>({...p,...coverage[i]}))},null,2))
+console.log(version,meta.length,'papers',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
+fs.writeFileSync(dist+'favicon.svg',mark)
+fs.writeFileSync(dist+'robots.txt','User-agent: *\nAllow: /\nSitemap: https://decodellms.com/sitemap.xml\n')
+const urls=['/',...meta.map(({id})=>'/papers/'+id)]
+fs.writeFileSync(dist+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>https://decodellms.com'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
+fs.writeFileSync(dist+'_redirects',`/lessons/* / 302
+/course/* / 302
+/papers/ / 302
+/papers/attention-is-all-you-need/ /papers/attention 302
+/papers/vision-transformer/ /papers/vit 302
+/papers/word2vec/ /papers/word2vec 302
+/papers/lora/ /papers/lora 302
+/papers/adam/ / 302
+/papers/bpe/ / 302
+/papers/instructgpt/ / 302
+`)
+fs.writeFileSync(dist+'404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · decodeLLMs</title><style>body{margin:15vh auto;padding:20px;max-width:32rem;color:#29254a;font:20px/1.5 system-ui}a{color:#543cbd}</style><main><strong>decodeLLMs</strong><h1>Page not found</h1><p>Try browsing by topic or searching for an author.</p><a href="/">Explore the paper library</a></main></html>`)

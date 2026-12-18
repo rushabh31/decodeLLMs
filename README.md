@@ -1,0 +1,43 @@
+# decodeLLMs
+
+[Open the library](https://decodellms.com/) · [Paper inventory and sources](coverage.json) · [Deployment](DEPLOYMENT.md)
+
+Explore AI research through animated illustrations, short explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
+
+## Run locally
+
+Use Node.js 22 or later. The builder uses only Node built-ins.
+
+```sh
+npm run build
+python3 -m http.server 8080 --directory dist
+```
+
+Open http://localhost:8080/. For a production release, use a clean checkout. The builder writes generated covers to `assets/`, a machine-readable inventory to `coverage.json` and the static website to `dist/`.
+
+## Work on a guide
+
+- Edit the reading order, introduction on the card, year and topic in `catalog.mjs`.
+- Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
+- The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.
+- `covers.mjs` draws the card artwork. Shared layout, accessibility controls and illustration primitives live in `src/`.
+- To expand the library, update the inventory expectations in the tests. Rebuild and commit the refreshed `coverage.json` with the source.
+
+## Test
+
+Install Python Playwright and Chromium in a development environment.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+npm test
+python3 qa/home-screen.py
+```
+
+The tests start local HTTP servers. They exercise the paper filters, browser history, saved papers, keyboard navigation, small screens, diagrams and slider states. Set `SHOTS=1` when running `python3 qa/verify.py` for sample article screenshots.
+
+## Sources and credits
+
+The 34 guides cover all 11 paper categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The selection adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The guides link directly to their source papers.
+
+The diffusion guide excerpts Figure 6 from Ho, Jain and Abbeel, *Denoising Diffusion Probabilistic Models*. The VAE guide excerpts Figure 4b from Kingma and Welling, *Auto-Encoding Variational Bayes*. These attributed figures remain the work of their authors. The site uses DM Sans and Caveat under the SIL Open Font License. License texts accompany the local fonts in `assets/`.

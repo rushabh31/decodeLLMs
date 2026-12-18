@@ -1,0 +1,10 @@
+{
+  "name": "decodellms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && python3 qa/home-test.py && python3 qa/verify.py"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,5 @@
+/dist/
+/assets/*.svg
+/qa/*.png
+__pycache__/
+.DS_Store

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How diffusion models work · decodeLLMs</title>
+<style>/*STYLES*/</style></head>
+<body>
+<header id="top"><nav>
+<a class="logo" href="#top"><svg width="32" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 22 17 32 35 22" stroke="#543cbd" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M1 16 17 26 35 16" stroke="#9882fa" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M0 10 17 0 36 10 17 20Z" fill="#7456e4"/><path d="M18 10 36 10 17 20Z" fill="#4529a6"/></svg>decodeLLMs</a>
+<div class="tools"><button id="motion" aria-pressed="false">Pause motion</button><i></i><a href="https://arxiv.org/pdf/2006.11239v2" target="_blank" rel="noopener"><span class="optional">Read </span>paper ↗</a></div>
+</nav></header>
+<main>
+<article>
+<h1>How <span>diffusion</span> models work</h1>
+<p class="intro">The square on the left is full of random dots. On the right is a fox. How can a computer get from one to the other?</p>
+<figure id="opening" class="wide" aria-label="Five stages of the same diffusion run from random noise to a fox">
+<div class="topnotes pen"><span>Random noise</span><span>A new picture</span></div>
+<div id="chain"></div>
+<div class="under pen"><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M7 6Q41 37 164 30M7 6l7 17m-7-17 19 2 M436 30Q559 35 592 6M592 6l-6 17m6-17-19 2"/></svg><span>1,000 tiny steps</span></div>
+</figure>
+<p>Here’s the trick. Instead of asking a computer to draw a whole fox in one go, we teach it to answer a smaller question. <strong>“How much noise is there at each spot?”</strong></p>
+<p>A <strong>diffusion model</strong> is a program that learns from examples. It uses the answer to make one small change, then asks again. We’ll follow <a href="https://arxiv.org/abs/2006.11239v2">Ho, Jain and Abbeel’s paper</a> with a tiny example that knows just eight fox drawings.</p>
+<section id="mix">
+<h2>First, mess up a picture</h2>
+<p>Suppose we already have a clean drawing. We can make a practice problem by mixing in random speckles. We’ll keep a copy of the speckles. That’s our answer key.</p>
+<figure>
+<div class="trio" id="mixture">
+<div><b class="clean">Clean picture</b><img id="original" alt="Orange fox drawing"></div><span>+</span>
+<div><b class="pink">Random noise</b><canvas width="132" height="132" id="noise" aria-label="The exact noise used"></canvas></div><span>=</span>
+<div><b class="blue">Noisy picture</b><canvas width="132" height="132" id="dirty" aria-label="Changing strength of the original fox and speckles"></canvas></div>
+</div>
+<div class="mixer"><div class="meter clean"><span id="picStrength"></span></div><div class="meter pink"><span id="noiseStrength"></span></div><strong id="stepText" class="blue"></strong></div>
+<div class="drag"><label for="amount">Less noise</label><input type="range" min="1" max="1000" id="amount" value="245" aria-label="Noise step"><label for="amount">More noise</label></div>
+<figcaption>Drag the slider. Can you still see the ears at step 500?</figcaption>
+</figure>
+<p>Each bar shows how strongly that ingredient contributes. Every picture is a grid of tiny colored squares, called <strong>pixels</strong>. For each pixel we turn down the original color and turn up the noise. By step 1,000 there’s almost no picture left.</p>
+<details><summary>How much of each ingredient? <em>Equation 4</em></summary>
+<p>Move the slider and watch the numbers in the equation change. Both strengths are positive. Their <b>squares</b> add up to one.</p>
+<div class="formula"><span class="blue">x<sub>t</sub></span> = <span class="clean">√ᾱ<sub>t</sub> x₀</span> + <span class="pink">√(1 − ᾱ<sub>t</sub>) ε</span></div>
+<div class="equiv" id="mixNumbers"></div>
+<p>The clean image is x₀. The noise ε is a grid of independent random numbers drawn from a bell curve with mean zero and variance one. The result x<sub>t</sub> is the noisy picture at step t.</p>
+<p>At each step the new noise variance β<sub>t</sub> rises on a straight line from 0.0001 to 0.02. Multiply the factors (1 − β) through step t to get ᾱ<sub>t</sub>. This formula lets us jump straight to any level. The slider holds one noise pattern fixed for comparison. A full forward chain adds fresh noise at each step.</p>
+</details>
+</section>
+<section id="practice">
+<h2>Hide the answer</h2>
+<p>Cover up the first two squares. During training, the model gets only the <strong class="blue">noisy picture</strong> and its <strong class="blue">step number</strong>. Its job is to predict the speckles we added.</p>
+<figure id="practiceFig">
+<div class="predict">
+<div class="node"><b class="blue">Noisy picture</b><canvas width="132" height="132" id="input"></canvas><small id="inputStep"></small></div>
+<div class="arr"></div>
+<div class="node"><b class="purple">Model</b><div class="net" id="net"></div><small>Uses nearby pixels</small></div>
+<div class="arr"></div>
+<div class="node"><b class="purple">Its guess</b><div class="zoom"><canvas width="132" height="132" id="guess"></canvas></div><small>Predicted noise</small></div>
+</div>
+<div class="compare"><div class="compareNote pen">How far off<br>was the guess?</div><div class="return"><svg viewBox="0 0 180 95" preserveAspectRatio="none"><path d="M175 85 H47 Q9 85 9 47V5" class="route"/><path d="M0 16L9 5l9 11"/></svg><span>Adjust model</span></div><div class="judge"><span>Compare</span></div></div>
+<div class="target"><p>We saved the <strong class="pink">actual noise</strong>. Comparing the two tells us how to adjust the model.</p><div class="zoom"><canvas width="132" height="132" id="answer"></canvas></div></div>
+<figcaption>Same practice problem as above. Here a simple blur stands in for the trained network.</figcaption>
+</figure>
+<details><summary>What’s inside the model? <em>Section 4</em></summary>
+<p>The authors used a <b>U-Net</b>. It shrinks the image into small maps of features, then builds them back up. Small maps help it see the whole animal. Shortcuts carry fine details directly across.</p>
+<div class="unet" aria-label="U-Net with detail shortcuts connecting matching sizes"></div>
+<p>The same network works at every noise level. A numerical encoding of the step tells it how noisy the input is. An attention layer lets distant parts of the picture share information.</p>
+</details>
+</section>
+<section id="pixel">
+<h2>What counts as a good guess?</h2>
+<p>The two noise patterns look almost identical. Zoom in on the marked spot. We’ll use rounded numbers and compare just the red part of one pixel.</p>
+<figure class="pixelFig">
+<div id="patches"><div><b class="pink">Actual noise</b><div id="realPatch" class="patch"></div></div><span>−</span><div><b class="purple">Your guess</b><div id="guessPatch" class="patch"></div></div><span>=</span><div><b>Difference</b><div class="diff" id="diff"></div></div></div>
+<div class="loss"><span id="lossText"></span><div><div id="lossFill"></div></div></div>
+<div class="drag"><label for="prediction">Your guess</label><input type="range" min="-100" max="100" step="1" value="20" id="prediction"><output for="prediction" id="predText"></output></div>
+<figcaption>Move the slider. Can you make the squared error vanish?</figcaption>
+</figure>
+<p>We square the difference so a miss of −0.6 hurts just as much as a miss of +0.6. Across millions of practice problems, the model adjusts its internal numbers to make these errors smaller. That’s <strong>training</strong>.</p>
+<details><summary>How does one pixel become a training rule? <em>Equation 14</em></summary>
+<div class="formula">L<sub>simple</sub> = E ‖ <span class="pink">ε</span> − <span class="purple">ε<sub>θ</sub>(x<sub>t</sub>, t)</span> ‖²</div>
+<p>For each example, add up the squared differences over all pixels and color channels. E means take the average over training pictures, uniformly chosen steps and noise draws. The symbol θ stands for the model’s adjustable numbers, or weights.</p>
+<p>The original mathematical objective gives some noise levels much more weight than others. The paper’s simpler rule drops the explicit step-by-step weighting. We’ll see the difference this made at the end.</p>
+</details>
+</section>
+<section id="intuition">
+<h2>But the dots are random!</h2>
+<p>That’s the puzzle. How can anyone predict a random number? They can’t know it exactly. But they can use what they’ve learned about pictures.</p>
+<p>Imagine a picture made of one pixel. It can be dark or light. Add noise to many copies of each, then count how often each shade appears. More common shades make taller hills.</p>
+<figure id="scoreFigure">
+<svg id="hills" viewBox="0 0 640 248" role="img" aria-label="Two hills show the frequency of noisy pixels. A movable dot and an arrow show the local direction toward more likely values."></svg>
+<div class="drag"><label for="shade">Darker</label><input id="shade" type="range" min="-115" max="115" value="31" aria-label="Noisy pixel shade"><label for="shade">Lighter</label></div>
+<figcaption id="hint"></figcaption>
+</figure>
+<p>If a noisy pixel lands just to the left of the light group, it probably got a little darker. The model can guess that the noise pushed it left. To undo some of that push, we’d move <strong>right</strong>.</p>
+<p>Right between the groups, both stories fit equally well. That’s one reason a little randomness is useful when making a picture.</p>
+<details><summary>From a noise guess to a direction <em>Section 3.2</em></summary>
+<p>The height of each hill represents probability density. Its log slope is called the <strong>score</strong>. The most accurate average noise prediction gives this slope after flipping the sign and changing the scale.</p>
+<div class="formula">∇ log p<sub>t</sub>(x<sub>t</sub>) ≈ −<span class="purple">ε<sub>θ</sub>(x<sub>t</sub>, t)</span> / √(1 − ᾱ<sub>t</sub>)</div>
+<p>The figure uses an equal mixture of two bell curves. The arrow shows the sign of that slope, with length limited for readability. An image has one component of this direction per pixel and color channel. The paper connects this training rule to denoising score matching, and its sampler to annealed Langevin dynamics.</p>
+</details>
+</section>
+<section id="undo">
+<h2>Why take so many steps?</h2>
+<p>If we knew the noise exactly, we could subtract it and turn the picture back up. But the model makes mistakes. Look what happens when we give it <strong>the same small error</strong> on two pictures.</p>
+<figure id="undoFig">
+<div class="recover"><b class="blue">Noisy input</b><div></div><b class="clean">Clean picture estimate</b>
+<canvas width="132" height="132" id="lightIn" aria-label="Light noise"></canvas><div><strong>Step 120</strong><div class="arr"></div><span>Undo the mix</span></div><canvas width="132" height="132" id="lightOut" aria-label="Recovered picture at low noise"></canvas>
+<canvas width="132" height="132" id="heavyIn" aria-label="Heavy noise"></canvas><div><strong>Step 675</strong><div class="arr"></div><span>Undo the mix</span></div><canvas width="132" height="132" id="heavyOut" aria-label="Recovered picture at high noise"></canvas></div>
+<div class="drag"><label for="miss">Perfect guess</label><input id="miss" type="range" min="0" max="35" step="1" value="10" aria-label="Strength of the error in the noise estimate"><label for="miss">Larger error</label></div>
+<figcaption id="missHelp">Slide left until the guess is perfect. Which fox clears up last?</figcaption>
+</figure>
+<p>In the bottom row, the original picture is faint. Turning it back up also turns up every mistake. A small correction leaves room for the next guess to help.</p>
+<details><summary>Why does the error grow? <em>Equation 15</em></summary>
+<div class="formula"><span class="clean">x̂₀</span> = (<span class="blue">x<sub>t</sub></span> − √(1 − ᾱ<sub>t</sub>) <span class="purple">ε<sub>θ</sub></span>) / √ᾱ<sub>t</sub></div>
+<p>We subtract the guessed noise contribution, then divide by the remaining picture strength. A noise prediction error gets multiplied by √((1 − ᾱ<sub>t</sub>) / ᾱ<sub>t</sub>). That factor is <b id="factorA"></b> on top and <b id="factorB"></b> below.</p>
+<p>This controlled experiment adds the same scaled random error to the known noise in both rows. It isolates the effect of the equation. Real model errors depend on the input and the step.</p>
+</details>
+</section>
+<section id="generation">
+<h2>Back to the fox</h2>
+<p>Now we can start from scratch. Give the model <strong>fresh random noise</strong>. Ask it for a noise estimate, make a small correction and mix in a little fresh randomness. Feed that result straight back in.</p>
+<figure id="loopFig">
+<div class="predict loop">
+<div class="node"><b class="blue">Current picture</b><img id="before" alt="Current noisy sample"></div><div class="arr"></div>
+<div class="node"><b class="purple">Same model</b><div class="net" id="net2"></div></div><div class="arr"></div>
+<div class="node"><b class="clean">Updated picture</b><img id="after" alt="Sample after 25 more steps"></div>
+</div>
+<div class="loopback"><svg viewBox="0 0 600 80" preserveAspectRatio="none"><path class="route" d="M590 5V24Q590 63 551 63H51Q10 63 10 24V6"/><path d="M1 18L10 5L19 18"/></svg><span class="pen">use this as the next input</span></div>
+<div class="drag"><label for="iteration">Steps</label><input type="range" min="0" max="975" step="25" value="725" id="iteration"><output id="done" for="iteration"></output></div>
+<div id="sampleLine"><span>Showing every 25th step</span><button id="again">Try different noise ↻</button></div>
+</figure>
+<p>After 1,000 steps we have a drawing. No one put a fox in those starting dots. The preference for foxes comes from the examples the model knows.</p>
+<details><summary>How does the sampler update a picture? <em>Algorithm 2</em></summary>
+<div class="formula">x<sub>t−1</sub> = (x<sub>t</sub> − β<sub>t</sub> <span class="purple">ε<sub>θ</sub></span> / √(1−ᾱ<sub>t</sub>)) / √α<sub>t</sub> + σ<sub>t</sub> z</div>
+<p>Here α<sub>t</sub> = 1 − β<sub>t</sub>. Subtract a scaled noise prediction, rescale the picture and add a fresh Gaussian draw z with strength σ<sub>t</sub>. Skip that last sprinkle when t = 1.</p>
+<p>The opening and loop diagrams use recorded numerical states from a toy version of Algorithm 2. Its only possible clean pictures are the eight drawings below. It calculates the ideal prediction from their relative likelihoods instead of training a neural network. Each of three starting seeds runs all 1,000 steps. We show every 25th state.</p>
+<div id="examples"></div>
+<p>For a noisy input, each drawing gets a weight proportional to its Gaussian likelihood under Equation 4. Average the drawings using these weights to estimate x₀, then rearrange the noise equation to estimate ε. The reverse variance is β<sub>t</sub>(1 − ᾱ<sub>t−1</sub>)/(1 − ᾱ<sub>t</sub>).</p>
+</details>
+</section>
+<section id="evidence">
+<h2>What did the real model draw?</h2>
+<p>Here are the authors’ estimates of the finished picture as their model works. Follow the airplane. When can you tell it has wings? When can you see the yellow?</p>
+<figure id="results">
+<div class="resultHead"><span>Early guess</span><span>Final guess</span></div>
+<div id="strips"></div>
+<div id="loupe"></div>
+<div class="drag"><label for="column">Earlier</label><input type="range" min="0" max="19" id="column" value="9" aria-label="Column of the original paper's figure"><label for="column">Later</label></div>
+<figcaption>Move through the authors’ <a href="https://arxiv.org/pdf/2006.11239v2#page=7">Figure 6</a>. Each row is a separate run.</figcaption>
+</figure>
+<p>Big shapes often come first. Small details follow. Each image here is the model’s <strong>guess at the clean picture</strong>. The noisy picture it’s working on can still look like static.</p>
+<details><summary>Why this matters for compression and blending <em>Figures 5, 7–9</em></summary>
+<p>Imagine sending a picture a few bits at a time. The recipient can already make a rough estimate before receiving the fine details. The authors calculated how much error remained as more information arrived.</p>
+<div id="coding"></div>
+<p>On the CIFAR-10 test set, about 0.12 bits per color value brought the typical error down to 12 levels on a 0–255 scale. Getting it below one level took about 1.78 bits. This progressive coding interpretation was too expensive to use as a practical compressor.</p>
+<p>The authors also tried continuing several times from one partly noisy image. The results often shared broad traits. And when they blended two noisy images and denoised the mixture, features such as head pose could change smoothly. Eyewear proved harder to blend.</p>
+<a href="https://hojonathanho.github.io/diffusion/">Inspect the authors’ interpolation examples ↗</a>
+</details>
+</section>
+<section id="test">
+<h2>Did the simpler rule work?</h2>
+<p>With the original rule, training gave much more weight to mistakes on nearly clean pictures. The simpler rule gave the same weight to each noise level.</p><p>Which produced better pictures? The authors compared 50,000 generated pictures with real training images using a measure called <strong>FID</strong>. A shorter bar means the two collections looked more alike to an image recognition network.</p>
+<figure class="bars"><div>Original weighting</div><div class="bar"><i></i><b>13.51</b></div><div>Simplified weighting</div><div class="bar good"><i></i><b>3.17</b></div>
+<figcaption>Unconditional CIFAR-10 · Fixed variance · <a href="https://arxiv.org/pdf/2006.11239v2#page=5">Table 2</a></figcaption></figure>
+<p>The simpler rule won on this measure. FID compares whole collections, so a strange individual picture can still slip through. And with 1,000 calls to the model for each picture, generation took a lot of computation.</p>
+<details><summary>What else changed? <em>Tables 1 and 2</em></summary>
+<p>Both rows predict noise with fixed variance, without class labels. FID compares the means and covariances of image features. The authors reported 3.17 against the training set and 5.24 against the test set for the simplified loss.</p>
+<p>The reported test negative log-likelihood bound went from ≤ 3.70 to ≤ 3.75 bits per dimension. That measure did not improve. The paper also reports an Inception Score of 9.46 ± 0.11 for the simplified objective.</p>
+</details>
+</section>
+<section id="recap"><h2>Where did the fox come from?</h2>
+<p>During practice, we know the answer because we added the noise ourselves. During generation, the model uses what it learned to make a thousand small guesses. The starting dots can change every time.</p>
+<figure id="closing"><img id="dotsEnd" alt="Different starting noise"><div class="arr"></div><div id="endNet" class="net"></div><div class="arr"></div><img id="foxEnd" alt="Another possible fox"></figure>
+</section>
+<footer>
+<h3>Paper &amp; further reading</h3>
+<p>Jonathan Ho, Ajay Jain &amp; Pieter Abbeel. <a href="https://arxiv.org/abs/2006.11239v2">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020. Airplane, frog and bird sequences excerpted from Figure 6. Fox illustrations and simulations created for this guide.</p>
+<p>The diagram-by-diagram approach draws on Jay Alammar’s <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a>. For a code walkthrough, see <a href="https://huggingface.co/blog/annotated-diffusion">The Annotated Diffusion Model</a>.</p>
+<a href="#top">Back to top ↑</a>
+</footer>
+</article></main>
+<script>/*SCRIPTS*/</script>
+</body></html>

@@ -1,0 +1,112 @@
+export default {
+  id:'bert',
+  title:'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding',
+  authors:'Jacob Devlin et al.',
+  source:'https://arxiv.org/abs/1810.04805',
+  year:2018,
+  intro:'What does “bank” mean when you’ve only read the first half of a sentence? BERT learns to build a representation of a word using clues from both sides.',
+  sections:[
+    {
+      heading:'Read past the gap',
+      text:'“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it. It uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers.',
+      figure:{
+        alt:'A hidden word receives clues from words on the left and a progressively revealed phrase on the right.',
+        label:'Words visible after the gap',min:0,max:4,step:1,value:3,h:213,
+        draw:(v,g)=>{
+          const {text,rect,path,arrow,circle}=g;
+          const words=[
+            [20,62,'Mira'],[88,89,'passed'],[183,50,'the'],
+            [239,122,'[MASK]'],[367,45,'as'],[418,50,'the'],[474,65,'river'],[545,70,'rose']
+          ];
+          let out=text(320,37,'Clues reach both ways',25)+
+            path('M131 99 Q215 40 286 97','#6746ce',3)+arrow(276,91,288,100,'#6746ce',3);
+          if(v>=3)out+=path('M507 98 Q419 38 315 96','#00796e',3)+arrow(328,89,313,99,'#00796e',3);
+          words.forEach(([x,w,word],i)=>{
+            const active=i<4||v>=i-3, mask=i===3;
+            const fill=mask?'#ffe1bd':i<3?'#e6ddff':active?'#c8f2e6':'#f1eff6';
+            const ink=mask?'#933a09':i<3?'#6746ce':'#00796e';
+            out+=rect(x,104,w,46,fill,9);
+            out+=active?text(x+w/2,135,word,22,ink):g.line(x+12,127,x+w-12,127,'#9b93ad',2);
+          });
+          return out+text(320,193,v>=3?'“River” points toward bank':'What might fill the gap?',23);
+        },
+        note:'A teaching example of right context. The arrows show possible clues, with no measured attention weights.'
+      }
+    },
+    {
+      heading:'Make the gap a practice problem',
+      text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target. In our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first.',
+      figure:{
+        alt:'Of 100 token positions, 15 are selected. Twelve display a mask, one and a half are replaced at random on average, and one and a half stay unchanged on average.',
+        h:249,
+        draw:(v,g)=>{
+          const {text,rect,path,line}=g;
+          let out=text(126,33,'100 tokens',24)+text(446,33,'15 prediction targets',24);
+          for(let i=0;i<100;i++){
+            const picked=(i*37)%100<15;
+            out+=rect(31+(i%10)*20,53+Math.floor(i/10)*17,14,12,picked?'#6746ce':'#e7e3f1',3);
+          }
+          out+=g.flow(232,136,283,136);
+          [[71,'[MASK]',80,'#6746ce'],[125,'Random token',10,'#b52e62'],[179,'Unchanged',10,'#00796e']].forEach(([y,label,q,c])=>{
+            out+=text(308,y,label,22,c,650,'start')+rect(308,y+12,241*q/100,13,c,5)+text(613,y+4,`${q}%`,22,c,700,'end');
+          });
+          return out;
+        },
+        note:'The three percentages apply only to selected tokens. A selected token contributes to the prediction exercise even if its visible input stays unchanged.'
+      },
+      aside:{
+        title:'What does one input position contain?',
+        formula:'Input = token vector + segment vector + position vector',
+        body:'A vector is a list of numbers. The token vector carries the identity of the word piece, the segment vector marks which of the two texts it came from, and the position vector marks its place in the sequence. BERT learns all three.',
+        ref:'Figure 2, Section 3'
+      }
+    },
+    {
+      heading:'Find the answer inside the passage',
+      text:'A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together. For “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.”',
+      figure:{
+        alt:'A highlight in the passage marks a candidate answer span from the fixed starting word to a selectable end word.',
+        label:'Words in the answer span',min:1,max:3,step:1,value:2,h:190,
+        draw:(v,g)=>{
+          const {text,rect,line,circle}=g;
+          const words=[[97,71,'Mira'],[173,87,'waited'],[265,49,'on'],[319,58,'the'],[382,76,'river'],[463,82,'bank.']];
+          let out=text(320,33,'Where did Mira wait?',25,'#6746ce');
+          words.forEach(([x,w,word],i)=>{
+            const selected=i>=3&&i<3+v;
+            out+=rect(x,72,w,48,selected?'#c8f2e6':'#f1edf9',8)+text(x+w/2,104,word,23,selected?'#00796e':'#202238');
+          });
+          const edge=[377,458,545][v-1];
+          return out+line(319,138,edge,138,'#00796e',3)+circle(319,138,5,'#00796e')+circle(edge,138,5,'#00796e')+
+            text((319+edge)/2,175,'Candidate span',22,'#00796e');
+        },
+        note:'The starting token stays fixed in this demonstration. The real system scores many possible starts and ends.',
+        readout:v=>['“the” leaves out the place','“the river” names the water','“the river bank” identifies the place'][v-1]
+      }
+    },
+    {
+      heading:'Check the answers from the real model',
+      text:'On SQuAD 1.1, a benchmark that asks questions about passages, a single BERT-Large reached 90.9 F1 on the development set. BERT-Base reached 88.5 and the single BiDAF+ELMo baseline reached 85.6 in **Table 2**. F1 rewards overlap between the predicted words and a reference answer. BERT-Large’s exact-match score was 84.1. That measure gives credit only when the full predicted answer matches a reference after basic cleanup, such as ignoring punctuation.',
+      figure:{
+        alt:'A dot plot shows SQuAD development F1 for the baseline, BERT-Base and BERT-Large.',
+        h:264,
+        draw:(v,g)=>{
+          const {text,line,circle}=g;
+          const x=q=>229+(q-84)*43;
+          let out=text(322,31,'SQuAD development F1',25);
+          [84,86,88,90,92].forEach(q=>{
+            out+=line(x(q),56,x(q),215,'#e8e3f1',2)+text(x(q),246,String(q),21,'#554f68');
+          });
+          [[87,'BiDAF+ELMo',85.6,'#b52e62'],[142,'BERT-Base',88.5,'#6746ce'],[197,'BERT-Large',90.9,'#00796e']].forEach(([y,label,q,c])=>{
+            out+=text(200,y+7,label,22,c,650,'end')+circle(x(q),y,8,c)+text(x(q)+15,y+7,q.toFixed(1),21,c,700,'start');
+          });
+          return out;
+        },
+        note:'Table 2, single models. The scale focuses on scores from 84 to 92, with higher scores showing more answer overlap.'
+      }
+    }
+  ],
+  check:{
+    question:'Why can BERT use “river” to guess a hidden word that occurs earlier in the sentence?',
+    answer:'A masked position can attend to visible tokens on either side. Its representation can include information from “river” before the model predicts what belongs in the gap.'
+  }
+}
