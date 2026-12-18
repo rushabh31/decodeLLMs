@@ -1,0 +1,100 @@
+export default {
+  id:'alphago',title:'Mastering the game of Go with deep neural networks and tree search',authors:'David Silver, Aja Huang et al.',
+  source:'https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf',year:2016,
+  intro:'One move looks promising, but its best reply is hard to see. How can a neural network help decide where to search, and what happens when the search disagrees?',
+  sections:[
+    {
+      heading:'Separate the suggested move from the likely outcome',
+      text:'Suppose AlphaGo considers two candidate moves, A and B. A **policy network** gives each legal move a probability. A **value network** estimates how good a position is for the player to move. Those answer different questions. A may look like a move a strong human would choose. Looking ahead may show that B leaves a stronger position after the replies.',
+      figure:{
+        h:209,alt:'One board position passes separately to a network that suggests moves and a network that estimates an outcome.',
+        draw(v,g){
+          return g.rect(33,66,165,59,'#dceaff',10)+g.text(116,103,'Position',24,'#235cb4')
+            +g.flow(211,94,355,57)+g.flow(211,97,355,148,'#00796e')
+            +g.rect(369,31,231,58,'#e6ddff',9)+g.text(485,69,'Policy · suggest moves',22,'#4935a0')
+            +g.rect(369,118,231,61,'#c8f2e6',9)+g.text(487,157,'Value · predict outcome',22,'#00796e');
+        },
+        note:'Original abstract positions. The guide follows a toy decision tree, without replaying any real match moves.'
+      }
+    },
+    {
+      heading:'Learn promising moves from people and from self-play',
+      text:'The authors first trained a policy to predict expert moves from positions in recorded games. Then they made a copy and trained that copy through games against earlier versions of itself to improve its chances of winning. They used self-play by the improved policy to train the value network. A fast, separately trained move predictor supplied cheap choices when the search needed to finish a simulated game.',
+      figure:{
+        label:'Part of training',min:1,max:3,step:1,value:2,h:213,
+        alt:'Human examples teach a move policy, self-play improves a copy, and the resulting games teach the value predictor.',
+        draw(v,g){
+          const a=[['Expert moves','Move policy'],['Games vs past selves','Improved policy'],['Self-play outcomes','Value network']];
+          let svg=g.text(320,29,'Training sends different lessons to each model',24);
+          a.forEach(([src,dst],i)=>{
+            const y=58+48*i,c=v===i+1?'#00796e':'#6746ce';
+            svg+=g.text(247,y+14,src,22,'#285db5',600,'end')+g.flow(268,y+7,360,y+7,c)
+              +g.rect(376,y-13,220,39,v===i+1?'#c8f2e6':'#e6ddff',7)+g.text(486,y+14,dst,22,c);
+          });
+          return svg;
+        },
+        readout(v){return ['Copy expert move patterns.','Train a policy to win games, using the original policy as its starting point.','Train a value predictor from positions and their eventual winners.'][v-1];},
+        note:'Figure 1 training order. The supervised move policy remains the one used for prior probabilities in search.'
+      }
+    },
+    {
+      heading:'Search where the evidence is worth collecting',
+      text:'At each candidate, keep the prior move probability, average value from earlier simulations and number of visits. A bonus makes a promising candidate worth trying when it has been examined only a few times. In this toy example A has prior 0.7, average 0.40 and nine visits. B has prior 0.3, average 0.35 and one visit. With the bonus included, B can be the next branch examined even though A looks better by either prior or average alone.',
+      figure:{
+        label:'Visits already made to B',min:1,max:9,step:1,value:1,h:215,
+        alt:'Change the visit count to B. Its exploration bonus changes and so does the preferred branch for further search.',
+        draw(v,g){
+          const total=9+v, scores=[.4+.7*Math.sqrt(total)/10,.35+.3*Math.sqrt(total)/(1+v)];
+          let svg=g.text(320,30,'Simulation priority',24);
+          scores.forEach((s,i)=>{
+            const y=66+i*57,c=i?'#00796e':'#6746ce';
+            svg+=g.text(124,y+24,i?'Move B':'Move A',23,c,650,'end')+g.rect(142,y,s*390,32,c,6)+g.text(611,y+24,s.toFixed(3),23,c,650,'end');
+          });
+          return svg+g.text(320,201,'Value estimate + exploration bonus',22);
+        },
+        readout(v){const a=.4+.7*Math.sqrt(9+v)/10,b=.35+.3*Math.sqrt(9+v)/(1+v);return (b>a?'B':'A')+' has the higher simulation priority at this snapshot.';},
+        note:'Invented tree snapshot. Uses the exploration bonus in Methods with a toy coefficient of 1. Real simulations update the averages as well as the counts.'
+      },
+      aside:{title:'What does a visit buy?',formula:'priority = Q + c × P × √(total visits) ÷ (1 + visits to this move)',body:'Q is the mean outcome estimate for the branch so far. P is the move policy’s stored prior. The bonus shrinks with repeated visits to the same branch, with the total visit count held fixed.',ref:'Methods · Search algorithm'}
+    },
+    {
+      heading:'Mix two forecasts at the leaf and send the result back',
+      text:'A simulation follows promising moves until it reaches a **leaf**, a position at the current edge of the search. The value network gives an immediate estimate, which might be 0.4 on a scale from −1 to +1. A cheap simulated finish might end in a loss, worth −1 from the same player’s perspective. At equal weights the combined estimate is −0.3. AlphaGo updates the averages and visit counts along the route that reached the leaf. A switch in player reverses the sign of the estimate.',
+      figure:{
+        label:'Weight on the simulated finish (%)',min:0,max:100,step:5,value:50,h:216,
+        alt:'A point moves from the value network estimate to the losing rollout outcome as their mixture changes.',
+        draw(v,g){
+          const n=.4-1.4*v/100,x=494-3.48*v;
+          return g.text(320,29,'Two forecasts of one leaf',24)+g.line(146,102,494,102,'#aba1bc',4)
+            +g.circle(146,102,9,'#ba3863')+g.circle(494,102,9,'#285db5')+g.circle(x,102,12,'#00796e','white',2)
+            +g.text(146,146,'Rollout −1',22,'#ba3863')+g.text(495,146,'Value 0.4',22,'#285db5')
+            +g.text(321,194,'Mixed estimate '+n.toFixed(2).replace('-','−'),24,'#00796e');
+        },
+        readout(v){return 'The mixed estimate is '+(.4-1.4*v/100).toFixed(2)+'.';},
+        note:'Toy leaf score from Figure 3’s evaluation rule. The match version mixed the two estimates equally.'
+      },
+      after:'Search repeats this process across many possible replies. When it is time to play a move, the original system selects the root move with the most visits. It uses the whole search to reach its decision.'
+    },
+    {
+      heading:'Look at what the 2016 match established',
+      text:'Single-machine AlphaGo won 494 of 495 games against other programs in the paper’s tournament. The distributed system won all five formal games against European champion Fan Hui. It won three of the five shorter informal games. Both results come from the system that combines learned move priors, position estimates and search. They do not tell us what one network would have achieved by itself.',
+      figure:{
+        label:'Games to compare',min:1,max:2,step:1,value:1,h:188,
+        alt:'Five formal or five informal games are marked by wins for AlphaGo and Fan Hui.',
+        draw(v,g){
+          const winners=v===1?[1,1,1,1,1]:[0,1,1,1,0];
+          let svg=g.text(320,28,v===1?'Formal match':'Informal games',25);
+          winners.forEach((w,i)=>{
+            const x=101+i*109,c=w?'#00796e':'#b52e62';
+            svg+=g.circle(x,88,28,w?'#c8f2e6':'#ffdeeb',c,2)+g.text(x,96,w?'AG':'FH',21,c)+g.text(x,142,String(i+1),22);
+          });
+          return svg;
+        },
+        readout(v){return v===1?'AlphaGo won five of five formal games.':'AlphaGo won three of five informal games.';},
+        note:'Extended Data Table 1. The two match conditions used different time controls. AG stands for AlphaGo and FH for Fan Hui.'
+      }
+    }
+  ],
+  takeaway:'AlphaGo uses learned suggestions to guide search, then chooses a move from the evidence accumulated across simulations.',
+  check:{question:'Move A has a stronger prior than move B, but AlphaGo’s search visits B more often. Which one does it play in the original algorithm?',answer:'It plays B. The move prior helps steer early search, while the final move is the one with the greatest visit count.'}
+};

@@ -1,0 +1,56 @@
+export default {
+ id:'perceptron',year:1958,title:'The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain',
+ authors:'Frank Rosenblatt',source:'https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf',
+ intro:'Flash a square at a row of light sensors. Can a machine learn the “square” response from repeated examples without keeping a separate copy of each image?',
+ sections:[
+  {heading:'Send the flash through three groups of units',
+   text:'Light switches on part of a simulated retina. Those sensory points send signals to **association units**, then active association units support possible responses. Rosenblatt uses a system with largely statistical wiring to ask how learning can be stored through changes in the effectiveness of connected units. His perceptron is a family of models. We’ll follow a tiny example of the simplified three-stage design.',
+   figure:{h:205,alt:'Light sensors activate association units whose signals support a square or circle response.',draw(_,g){
+    const {text,line,circle,tag}=g, y=i=>76+i*33
+    return text(109,33,'Sensors',23)+text(307,33,'Associate',23)+text(531,33,'Responses',23)
+     +[0,1,2,3].map(i=>line(122,y(i),284,y(Math.min(i,2)),'#d9d2ee',2)+circle(107,y(i),11,i<2?'#285db5':'#dceaff')).join('')
+     +[0,1,2].map(i=>line(319,y(i),453,i===0?96:144,i===0?'#00796e':'#ded7ef',i===0?4:2)+circle(303,y(i),12,i===0?'#6746ce':'#e6ddff')).join('')
+     +tag(530,96,'Square','#c8f2e6','#00796e',139,39,22)+tag(530,145,'Circle','#f2f0f7','#555571',139,39,22)
+   },note:'Toy network inspired by Figures 1–2. Only a few of the possible links are drawn.'}},
+  {heading:'Turn a pattern of light into active clues',
+   text:'Each association unit receives input from its own set of sensory points. Some inputs can excite a unit and others inhibit it. In Rosenblatt’s fixed-threshold model, the unit fires when the net signal reaches its threshold. In our toy, the three association units each need two lights from one designated pair. Shift the light pattern and see which pair is satisfied.',
+   figure:{h:237,alt:'A pair of lights moves along a sensor row and activates the association unit that reads the matching pair.',label:'Lit pair of sensors',min:1,max:3,step:1,value:1,
+    draw(v,g){const {text,circle,line}=g
+     return text(320,31,'Two adjacent lights',23)+[0,1,2].map(i=>{
+      const x=110+140*i,on=i+1===v
+      return line(x,85,x+70,144,on?'#6746ce':'#e4ddf5',on?3:2)+line(x+140,85,x+70,144,on?'#6746ce':'#e4ddf5',on?3:2)
+       +circle(x+70,153,19,on?'#6746ce':'#e6ddff')+text(x+70,201,'A'+(i+1),23,on?'#6746ce':'#555571')
+     }).join('')+[0,1,2,3].map(i=>circle(110+140*i,68,18,i+1===v||i===v?'#285db5':'#dceaff')).join('')},
+    readout(v){return 'Both inputs of association unit '+v+' are lit, so that unit crosses its threshold of two.'},
+    note:'Teaching exercise with no inhibitory links. The original model allowed both signs and drew input sets statistically.'}},
+  {heading:'Compare the strength of the two responses',
+   text:'When several clues fire, the response units collect their signals. For a partly shifted square, suppose A1 and A2 both fire. A1 supports square with strength 3. A2 supports circle with strength 1. Square has the stronger net input. In Rosenblatt’s simplified design, it can then inhibit the competing response and units outside its own source set.',
+   figure:{h:215,alt:'Two support bars show which response wins when the effectiveness of A1 is changed.',label:'Strength of A1’s square signal',min:0,max:5,step:1,value:3,
+    draw(v,g){const {text,rect}=g
+     return text(320,31,'Both association clues fire',23)+[['Square',v],['Circle',1]].map(([n,w],i)=>{
+      const y=57+i*52
+      return text(27,y+26,n,24,'#202238',650,'start')+rect(170,y,348,37,'#f2f0f7',5)+rect(170,y,68*w,37,i?'#285db5':'#6746ce',5)+text(185+68*w,y+26,w,23,i?'#285db5':'#6746ce')
+     }).join('')+text(320,197,v===1?'Equal toy totals':v>1?'Square has stronger input':'Circle has stronger input',22)},
+    readout(v){return v===1?'The toy scores tie. The strengths alone do not resolve this comparison.':v>1?'Square gets '+v+' versus 1 for circle.':'Circle gets 1 versus zero for square.'},
+    note:'Invented scores. The bars simplify response competition. They are not measured probabilities.'}},
+  {heading:'Make an active clue more effective',
+   text:'If a training square activates the useful association units while the square response is enforced, a reinforcement rule can increase their effectiveness. A later, similar image may activate some of the same units, and those units now exert more influence. The 1958 paper compares several reinforcement rules. It studies whether practiced flashes are recognized and, separately, whether new flashes from the same class elicit the right response.',
+   figure:{h:219,alt:'Training repeats strengthen one active link while an inactive connection stays unchanged in this toy reinforcement rule.',label:'Reinforced square presentations',min:0,max:4,step:1,value:2,
+    draw(v,g){const {text,line,circle,tag}=g
+     return tag(104,78,'Active A1','#e6ddff','#6746ce',154,44,23)+tag(104,143,'Inactive A3','#f2f0f7','#555571',154,44,23)
+      +line(185,78,440,96,'#6746ce',2+v*3)+line(185,143,440,113,'#d5cde6',2)
+      +tag(529,103,'Square','#c8f2e6','#00796e',148,47,23)+text(320,192,'A1 strength: '+(1+v)+' · A3 strength: 1',23,'#6746ce')},
+    readout(v){return 'A1 starts at 1 and gains one per reinforcement, for '+(1+v)+'. Inactive A3 stays at 1.'},
+    note:'Toy gain rule modeled on the paper’s uncompensated case. This differs from the modern signed-linear perceptron update and from backpropagation.'},
+   aside:{title:'What changes when a unit becomes more effective?',ref:'Table 1 and the organization of a perceptron',formula:'Toy input to square = 1 × A1 value + 0 × A3 value',body:'An inactive unit contributes zero at that moment even when it has a stored value. An active unit with a greater value has more influence on the response. Different models in the paper allocate reinforcement gains differently.'}},
+  {heading:'Ask why learning should carry over',
+   text:'A square and a new square need to share useful active clues more often than a square and a circle do. Rosenblatt calls a setting with this kind of systematic similarity a **differentiated environment**. In the randomized setting used for comparison, class labels offer no such pattern for a new example. The paper derives probability curves for these settings under assumed wiring, stimulus statistics and learning rules. Its curves help explain the conditions for success rather than measuring a general-purpose image classifier.',
+   figure:{h:204,alt:'Two bands distinguish same-class and different-class overlap, with a middle reference for typical activity.',draw(_,g){
+    const {text,line,circle}=g
+    return line(92,110,556,110,'#c8c2da',3)+[[138,'Other class','#b52e62'],[322,'Usual activity','#285db5'],[507,'Same class','#00796e']].map(([x,n,c])=>circle(x,110,14,c)+text(x,156,n,22,c)).join('')
+     +text(320,41,'Illustrative probabilities of shared activity',23)
+   },note:'Schematic of a favorable ordering in the differentiated-environment analysis. The positions do not represent measured rates.'}}
+ ],
+ takeaway:'Rosenblatt’s models learn by altering the influence of active connections, and they generalize when related inputs tend to reuse useful activity.',
+ check:{question:'What happens if every new square lights association units that never fired during any square training example?',answer:'The reinforced units have no effect on that new input. The toy learner needs some overlap in useful activity between old and new examples for the square response to carry over.'}
+}

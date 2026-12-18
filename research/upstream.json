@@ -1,0 +1,411 @@
+{
+  "commit": "9a0aaa4570a8c2e0f1b26449de1c06d2d1e94dfb",
+  "entries": [
+    {
+      "id": "shannon",
+      "title": "A Mathematical Theory of Communication",
+      "year": 1948,
+      "category": "Foundational Papers",
+      "url": "https://ieeexplore.ieee.org/document/6773024"
+    },
+    {
+      "id": "perceptron",
+      "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
+      "year": 1958,
+      "category": "Foundational Papers",
+      "url": "https://psycnet.apa.org/doi/10.1037/h0042519"
+    },
+    {
+      "id": "dartmouth",
+      "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+      "year": 1955,
+      "category": "Foundational Papers",
+      "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
+    },
+    {
+      "id": "backprop",
+      "title": "Learning Representations by Back-Propagating Errors",
+      "year": 1986,
+      "category": "Foundational Papers",
+      "url": "https://www.nature.com/articles/323533a0"
+    },
+    {
+      "id": "attention",
+      "title": "Attention Is All You Need",
+      "year": 2017,
+      "category": "Foundational Papers",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "esl",
+      "title": "The Elements of Statistical Learning",
+      "year": 2001,
+      "category": "Machine Learning",
+      "url": "https://hastie.su.domains/ElemStatLearn/"
+    },
+    {
+      "id": "svm",
+      "title": "Support-Vector Networks",
+      "year": 1995,
+      "category": "Machine Learning",
+      "url": "https://link.springer.com/article/10.1007/BF00994018"
+    },
+    {
+      "id": "xgboost",
+      "title": "XGBoost: A Scalable Tree Boosting System",
+      "year": 2016,
+      "category": "Machine Learning",
+      "url": "https://arxiv.org/abs/1603.02754"
+    },
+    {
+      "id": "forest",
+      "title": "Random Forests",
+      "year": 2001,
+      "category": "Machine Learning",
+      "url": "https://link.springer.com/article/10.1023/A:1010933404324"
+    },
+    {
+      "id": "lottery",
+      "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+      "year": 2019,
+      "category": "Machine Learning",
+      "url": "https://arxiv.org/abs/1803.03635"
+    },
+    {
+      "id": "alexnet",
+      "title": "AlexNet: ImageNet Classification with Deep Convolutional Neural Networks",
+      "year": 2012,
+      "category": "Deep Learning",
+      "url": "https://dl.acm.org/doi/10.1145/3065386"
+    },
+    {
+      "id": "resnet",
+      "title": "Deep Residual Learning for Image Recognition",
+      "year": 2015,
+      "category": "Deep Learning",
+      "url": "https://arxiv.org/abs/1512.03385"
+    },
+    {
+      "id": "gan",
+      "title": "Generative Adversarial Nets",
+      "year": 2014,
+      "category": "Deep Learning",
+      "url": "https://arxiv.org/abs/1406.2661"
+    },
+    {
+      "id": "bert",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "year": 2018,
+      "category": "Deep Learning",
+      "url": "https://arxiv.org/abs/1810.04805"
+    },
+    {
+      "id": "backprop",
+      "title": "Neural Networks and Deep Learning",
+      "year": 1989,
+      "category": "Deep Learning",
+      "url": "https://www.nature.com/articles/323533a0"
+    },
+    {
+      "id": "word2vec",
+      "title": "Word2Vec: Efficient Estimation of Word Representations in Vector Space",
+      "year": 2013,
+      "category": "Natural Language Processing (NLP)",
+      "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+      "id": "glove",
+      "title": "GloVe: Global Vectors for Word Representation",
+      "year": 2014,
+      "category": "Natural Language Processing (NLP)",
+      "url": "https://nlp.stanford.edu/pubs/glove.pdf"
+    },
+    {
+      "id": "elmo",
+      "title": "ELMo: Deep Contextualized Word Representations",
+      "year": 2018,
+      "category": "Natural Language Processing (NLP)",
+      "url": "https://arxiv.org/abs/1802.05365"
+    },
+    {
+      "id": "gpt2",
+      "title": "GPT-2: Language Models are Unsupervised Multitask Learners",
+      "year": 2019,
+      "category": "Natural Language Processing (NLP)",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+    },
+    {
+      "id": "illustrated",
+      "title": "The Illustrated Transformer",
+      "year": 2018,
+      "category": "Natural Language Processing (NLP)",
+      "url": "https://jalammar.github.io/illustrated-transformer/"
+    },
+    {
+      "id": "scaling",
+      "title": "Scaling Laws for Neural Language Models",
+      "year": 2020,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+      "id": "gpt3",
+      "title": "Language Models are Few-Shot Learners",
+      "year": 2020,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "id": "rag",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "year": 2020,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "year": 2021,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "id": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models",
+      "year": 2022,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+      "id": "cot",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "year": 2022,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2201.11903"
+    },
+    {
+      "id": "react",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "year": 2022,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "id": "dpo",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "year": 2023,
+      "category": "Large Language Models and Foundation Models",
+      "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+      "id": "hog",
+      "title": "HOG: Histograms of Oriented Gradients for Human Detection",
+      "year": 2005,
+      "category": "Computer Vision",
+      "url": "https://ieeexplore.ieee.org/document/1467360"
+    },
+    {
+      "id": "faster-rcnn",
+      "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+      "year": 2015,
+      "category": "Computer Vision",
+      "url": "https://arxiv.org/abs/1506.01497"
+    },
+    {
+      "id": "yolo",
+      "title": "YOLO: You Only Look Once - Unified, Real-Time Object Detection",
+      "year": 2016,
+      "category": "Computer Vision",
+      "url": "https://arxiv.org/abs/1506.02640"
+    },
+    {
+      "id": "nerf",
+      "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+      "year": 2020,
+      "category": "Computer Vision",
+      "url": "https://arxiv.org/abs/2003.08934"
+    },
+    {
+      "id": "vit",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "year": 2020,
+      "category": "Computer Vision",
+      "url": "https://arxiv.org/abs/2010.11929"
+    },
+    {
+      "id": "vae",
+      "title": "Auto-Encoding Variational Bayes",
+      "year": 2013,
+      "category": "Generative and Multimodal AI",
+      "url": "https://arxiv.org/abs/1312.6114"
+    },
+    {
+      "id": "diffusion",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "year": 2020,
+      "category": "Generative and Multimodal AI",
+      "url": "https://arxiv.org/abs/2006.11239"
+    },
+    {
+      "id": "clip",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "year": 2021,
+      "category": "Generative and Multimodal AI",
+      "url": "https://arxiv.org/abs/2103.00020"
+    },
+    {
+      "id": "latent",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "year": 2021,
+      "category": "Generative and Multimodal AI",
+      "url": "https://arxiv.org/abs/2112.10752"
+    },
+    {
+      "id": "flamingo",
+      "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "year": 2022,
+      "category": "Generative and Multimodal AI",
+      "url": "https://arxiv.org/abs/2204.14198"
+    },
+    {
+      "id": "dqn",
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "year": 2013,
+      "category": "Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1312.5602"
+    },
+    {
+      "id": "a3c",
+      "title": "Asynchronous Methods for Deep Reinforcement Learning",
+      "year": 2016,
+      "category": "Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1602.01783"
+    },
+    {
+      "id": "alphago",
+      "title": "AlphaGo: Mastering the Game of Go with Deep Neural Networks and Tree Search",
+      "year": 2016,
+      "category": "Reinforcement Learning",
+      "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+      "id": "ppo",
+      "title": "Proximal Policy Optimization",
+      "year": 2017,
+      "category": "Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1707.06347"
+    },
+    {
+      "id": "dreamer",
+      "title": "DREAMER: Reinforcement Learning with Latent World Models",
+      "year": 2019,
+      "category": "Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1912.01603"
+    },
+    {
+      "id": "mythos",
+      "title": "The Mythos of Model Interpretability",
+      "year": 2017,
+      "category": "AI Ethics and Fairness",
+      "url": "https://dl.acm.org/doi/10.1145/3236386.3241340"
+    },
+    {
+      "id": "shades",
+      "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+      "year": 2018,
+      "category": "AI Ethics and Fairness",
+      "url": "https://proceedings.mlr.press/v81/buolamwini18a.html"
+    },
+    {
+      "id": "datasheets",
+      "title": "Datasheets for Datasets",
+      "year": 2018,
+      "category": "AI Ethics and Fairness",
+      "url": "https://arxiv.org/abs/1803.09010"
+    },
+    {
+      "id": "cards",
+      "title": "Model Cards for Model Reporting",
+      "year": 2018,
+      "category": "AI Ethics and Fairness",
+      "url": "https://arxiv.org/abs/1810.03993"
+    },
+    {
+      "id": "abstraction",
+      "title": "Fairness and Abstraction in Sociotechnical Systems",
+      "year": 2018,
+      "category": "AI Ethics and Fairness",
+      "url": "https://dl.acm.org/doi/10.1145/3287560.3287598"
+    },
+    {
+      "id": "matching",
+      "title": "Matching Networks for One Shot Learning",
+      "year": 2016,
+      "category": "Meta-Learning and Few-Shot Learning",
+      "url": "https://arxiv.org/abs/1606.04080"
+    },
+    {
+      "id": "l2l",
+      "title": "Learning to Learn by Gradient Descent by Gradient Descent",
+      "year": 2016,
+      "category": "Meta-Learning and Few-Shot Learning",
+      "url": "https://arxiv.org/abs/1606.04474"
+    },
+    {
+      "id": "maml",
+      "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+      "year": 2017,
+      "category": "Meta-Learning and Few-Shot Learning",
+      "url": "https://arxiv.org/abs/1703.03400"
+    },
+    {
+      "id": "proto",
+      "title": "Prototypical Networks for Few-shot Learning",
+      "year": 2017,
+      "category": "Meta-Learning and Few-Shot Learning",
+      "url": "https://arxiv.org/abs/1703.05175"
+    },
+    {
+      "id": "meta-lstm",
+      "title": "Optimization as a Model for Few-Shot Learning",
+      "year": 2017,
+      "category": "Meta-Learning and Few-Shot Learning",
+      "url": "https://openreview.net/forum?id=rJY0-Kcll"
+    },
+    {
+      "id": "patchy-san",
+      "title": "Learning Convolutional Networks for Graphs",
+      "year": 2016,
+      "category": "Graph Neural Networks",
+      "url": "https://arxiv.org/abs/1605.05273"
+    },
+    {
+      "id": "gcn",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "year": 2016,
+      "category": "Graph Neural Networks",
+      "url": "https://arxiv.org/abs/1609.02907"
+    },
+    {
+      "id": "sage",
+      "title": "Inductive Representation Learning on Large Graphs",
+      "year": 2017,
+      "category": "Graph Neural Networks",
+      "url": "https://arxiv.org/abs/1706.02216"
+    },
+    {
+      "id": "gat",
+      "title": "Graph Attention Networks",
+      "year": 2017,
+      "category": "Graph Neural Networks",
+      "url": "https://arxiv.org/abs/1710.10903"
+    },
+    {
+      "id": "gin",
+      "title": "How Powerful are Graph Neural Networks?",
+      "year": 2018,
+      "category": "Graph Neural Networks",
+      "url": "https://arxiv.org/abs/1810.00826"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Fairness and Abstraction in Sociotechnical Systems
+Andrew D. Selbst, danah boyd, Sorelle A. Friedler, Suresh Venkatasubramanian and Janet Vertesi. [Fixed author-hosted FAT* proceedings PDF](https://sorelle.friedler.net/papers/sts_fat2019.pdf), ten PDF sheets. Indexed at [DOI 10.1145/3287560.3287598](https://doi.org/10.1145/3287560.3287598). Catalog year follows the upstream roster’s 2018 date, while the audited proceedings identify January 2019.
+- No numbered figures or tables appear in the PDF. All guide artwork is original and the comparison table summarizes the authors’ concepts rather than reporting measurements.
+- §2.1–2.5, pp. 2–5, defines framing, portability, formalism, ripple effects and solutionism. §3.1–3.5, pp. 5–8, connects the five traps to heterogeneous engineering, sociotechnical networks, interpretive flexibility, closure, reinforcement politics and reactivity.
+- The proposed process and pretrial worked example are on pp. 8–9. It is a conceptual argument and process proposal rather than an experimental evaluation.
+- Library processes and counts are fictional. In the toy week, each route receives four awards, and three web-route plus one desk-route visits are completed.

@@ -58,6 +58,8 @@ The tests start local HTTP servers. They exercise the paper filters, browser his
 
 ## Sources and credits
 
-The 34 guides cover all 11 paper categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The selection adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The guides link directly to their source papers.
+The [coverage index](docs/UPSTREAM.md) maps all 58 reading-list entries to 57 distinct guides across the 11 categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The selection adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The two entries pointing to the same 1986 Nature article both find the backpropagation guide. The companion to The Illustrated Transformer cites the web essay. The guide to The Elements of Statistical Learning uses the first publication year and follows all 18 chapters of the corrected second edition.
+
+When the list changes, update the pinned commit and entries in `research/upstream.json`. The build verifies the links between the catalog and the snapshot, generates `docs/UPSTREAM.md` and indexes alternate titles. The home test searches for every listed title.
 
 The diffusion guide excerpts Figure 6 from Ho, Jain and Abbeel, *Denoising Diffusion Probabilistic Models*. The VAE guide excerpts Figure 4b from Kingma and Welling, *Auto-Encoding Variational Bayes*. These attributed figures remain the work of their authors. The site uses DM Sans and Caveat under the SIL Open Font License. License texts accompany the local fonts in `assets/`.

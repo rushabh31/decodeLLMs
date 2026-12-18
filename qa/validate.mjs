@@ -5,6 +5,8 @@ import { article, addOutline } from '../src/article.mjs'
 import {checkDepth} from '../src/depth.mjs'
 import {visualTopics,checkInventory} from '../src/visuals.mjs'
 import catalog from '../catalog.mjs'
+import {checkSources} from '../src/upstream.mjs'
+checkSources(catalog)
 
 const requested = process.argv.slice(2)
 const selected = requested.length ? requested.map(id => {

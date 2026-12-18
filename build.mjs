@@ -1,3 +1,4 @@
+import {upstreamMap} from './src/upstream.mjs'
 import {visualTopics,record,checkInventory,figureMap} from './src/visuals.mjs'
 import {paperMap} from './src/paper-map.mjs'
 import {checkDepth,deepDive,reference} from './src/depth.mjs'
@@ -75,8 +76,9 @@ fs.writeFileSync(dist+'_headers',`/*
 const articles=meta.map((p,i)=>({...p,...coverage[i]}))
 fs.writeFileSync('coverage.json',JSON.stringify({version,articles},null,2))
 fs.writeFileSync('docs/PAPER-MAP.md',paperMap(articles))
+fs.writeFileSync('docs/UPSTREAM.md',upstreamMap(articles))
 fs.writeFileSync('docs/FIGURE-MAP.md',figureMap(articles))
-console.log(version,meta.length,'papers',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
+console.log(version,meta.length,'guides',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
 fs.writeFileSync(dist+'favicon.svg',mark)
 fs.copyFileSync('src/share.png',dist+'share.png')
 fs.writeFileSync(dist+'robots.txt','User-agent: *\nAllow: /\nSitemap: https://decodellms.com/sitemap.xml\n')

@@ -1,0 +1,8 @@
+# AlexNet
+
+Alex Krizhevsky, Ilya Sutskever and Geoffrey E. Hinton, NeurIPS 2012. The [official nine-sheet proceedings PDF](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf) is the guide’s source. The catalog nickname AlexNet refers to the system, and the guide preserves the original paper title. There are four numbered figures and no numbered appendix figures in this edition. The text refers to additional qualitative examples in supplementary material on sheet 8, without numbering those examples in the nine-sheet paper.
+
+- Figure 1 (p. 3) compares ReLU and tanh on training progress to 25% error in a four-layer CIFAR-10 network, approximately one sixth as many iterations with ReLU. This is not a measurement of AlexNet’s ImageNet training speed.
+- Figure 2 (p. 5), Sections 3.2–3.5: eight learned layers, reported 224 RGB crop, ReLU, response normalization and overlapping pooling. Layer 3 reads both GPU halves; layers 2, 4, 5 use within-half connections. The guide avoids deriving spatial map dimensions from the published crop size.
+- Figure 3 (p. 6) shows learned first-layer kernel families. Figure 4 (p. 8) reports qualitative prediction examples and retrieves training neighbors from the 4,096-dimensional feature layer. All renderings are new diagrams, and no figure visually claims its invented curves or pixels are extracted data.
+- Table 1 and footnote 5, p. 7: single CNN 37.5%/17.0% test top-1/top-5, averaging ten patches. Without that averaging, 39.0%/18.3%. Table 2 distinguishes 2012 validation and test, with 15.3% test top-5 for seven networks (two pretrained) versus 26.2% for the next-best contest entry.

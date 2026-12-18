@@ -507,3 +507,603 @@ The first link in each row opens the original PDF at the cited sheet. The second
 |---|---|
 | [Figure 1 · p. 4](https://arxiv.org/pdf/1710.10903v3#page=4) | [Attention operation](https://decodellms.com/papers/gat#visual-1-1) |
 | [Figure 2 · p. 9](https://arxiv.org/pdf/1710.10903v3#page=9) | [Attention-link display](https://decodellms.com/papers/gat#visual-5-1) |
+
+## [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://decodellms.com/papers/dpo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2305.18290v3#page=2) | [Preference training pipeline](https://decodellms.com/papers/dpo#visual-1-1) |
+| [Figure 2 · p. 7](https://arxiv.org/pdf/2305.18290v3#page=7) | [Which result to inspect?](https://decodellms.com/papers/dpo#visual-4-1) |
+| [Figure 3 · p. 8](https://arxiv.org/pdf/2305.18290v3#page=8) | [Number of responses for best-of-N](https://decodellms.com/papers/dpo#visual-4-2) |
+| [Figure 4 · p. 23](https://arxiv.org/pdf/2305.18290v3#page=23) | [Number of responses for best-of-N](https://decodellms.com/papers/dpo#visual-4-2) |
+| [Figure 5 · p. 27](https://arxiv.org/pdf/2305.18290v3#page=27) | [Evaluator](https://decodellms.com/papers/dpo#visual-5-1) |
+
+## [Mastering the game of Go with deep neural networks and tree search](https://decodellms.com/papers/alphago#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=2) | [Model branch](https://decodellms.com/papers/alphago#visual-1-1) |
+| [Figure 2 · p. 2](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=2) | [Evidence to inspect](https://decodellms.com/papers/alphago#visual-2-1) |
+| [Figure 3 · p. 3](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=3) | [Stage of a search simulation](https://decodellms.com/papers/alphago#visual-3-1) |
+| [Figure 4 · p. 4](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=4) | [Hardware configuration](https://decodellms.com/papers/alphago#visual-4-1) |
+| [Figure 5 · p. 4](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=4) | [Information seen at the root](https://decodellms.com/papers/alphago#visual-5-1) |
+| [Figure 6 · p. 5](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=5) | [Formal game number](https://decodellms.com/papers/alphago#visual-6-1) |
+
+## [ImageNet Classification with Deep Convolutional Neural Networks](https://decodellms.com/papers/alexnet#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=3) | [Activation to inspect](https://decodellms.com/papers/alexnet#visual-1-1) |
+| [Figure 2 · p. 5](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=5) | [Network layer to inspect](https://decodellms.com/papers/alexnet#visual-2-1) |
+| [Figure 3 · p. 6](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6) | [Inspect examples of first-layer filters](https://decodellms.com/papers/alexnet#visual-4-1) |
+| [Figure 4 · p. 8](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=8) | [Read one panel of the paper figure](https://decodellms.com/papers/alexnet#visual-5-1) |
+
+## [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://decodellms.com/papers/cot#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 1](https://arxiv.org/pdf/2201.11903v6#page=1) | [Worked-example task](https://decodellms.com/papers/cot#visual-1-1) |
+| [Figure 2 · p. 2](https://arxiv.org/pdf/2201.11903v6#page=2) | [PaLM scale and math test](https://decodellms.com/papers/cot#visual-2-1) |
+| [Figure 3 · p. 4](https://arxiv.org/pdf/2201.11903v6#page=4) | [Worked-example task](https://decodellms.com/papers/cot#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2201.11903v6#page=5) | [PaLM scale and math test](https://decodellms.com/papers/cot#visual-2-1) |
+| [Figure 5 · p. 6](https://arxiv.org/pdf/2201.11903v6#page=6) | [Prompt control on GSM8K](https://decodellms.com/papers/cot#visual-3-1) |
+| [Figure 6 · p. 6](https://arxiv.org/pdf/2201.11903v6#page=6) | [Prompt control on GSM8K](https://decodellms.com/papers/cot#visual-3-1) |
+| [Figure 7 · p. 7](https://arxiv.org/pdf/2201.11903v6#page=7) | [Commonsense or symbolic task](https://decodellms.com/papers/cot#visual-4-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/2201.11903v6#page=8) | [Commonsense or symbolic task](https://decodellms.com/papers/cot#visual-4-1) |
+| [Figure 9 · p. 16](https://arxiv.org/pdf/2201.11903v6#page=16) | [PaLM 62B error group](https://decodellms.com/papers/cot#visual-5-1) |
+| [Figure 10 · p. 17](https://arxiv.org/pdf/2201.11903v6#page=17) | [PaLM 62B error group](https://decodellms.com/papers/cot#visual-5-1) |
+| [Figure 11 · p. 29](https://arxiv.org/pdf/2201.11903v6#page=29) | [Exemplars shown](https://decodellms.com/papers/cot#visual-3-2) |
+
+## [A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence](https://decodellms.com/papers/dartmouth#inside)
+
+This source has no numbered figures. [Explore the teaching examples](https://decodellms.com/papers/dartmouth#inside).
+
+## [How Powerful are Graph Neural Networks?](https://decodellms.com/papers/gin#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/1810.00826v3#page=3) | [Unfolding depth](https://decodellms.com/papers/gin#visual-1-1) |
+| [Figure 2 · p. 6](https://arxiv.org/pdf/1810.00826v3#page=6) | [Information kept](https://decodellms.com/papers/gin#visual-4-1) |
+| [Figure 3 · p. 6](https://arxiv.org/pdf/1810.00826v3#page=6) | [Graph pair in Figure 3](https://decodellms.com/papers/gin#visual-4-2) |
+| [Figure 4 · p. 9](https://arxiv.org/pdf/1810.00826v3#page=9) | [Training dataset](https://decodellms.com/papers/gin#visual-5-1) |
+
+## [Flamingo: a Visual Language Model for Few-Shot Learning](https://decodellms.com/papers/flamingo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2204.14198v1#page=2) | [Demo prompt format](https://decodellms.com/papers/flamingo#visual-6-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2204.14198v1#page=3) | [Task comparison](https://decodellms.com/papers/flamingo#visual-7-1) |
+| [Figure 3 · p. 9](https://arxiv.org/pdf/2204.14198v1#page=9) | [Route to trace](https://decodellms.com/papers/flamingo#visual-1-1) |
+| [Figure 4 · p. 11](https://arxiv.org/pdf/2204.14198v1#page=11) | [Toy frames in one clip](https://decodellms.com/papers/flamingo#visual-2-1) |
+| [Figure 5 · p. 12](https://arxiv.org/pdf/2204.14198v1#page=12) | [Attention gate gain (%)](https://decodellms.com/papers/flamingo#visual-3-1) |
+| [Figure 6 · p. 13](https://arxiv.org/pdf/2204.14198v1#page=13) | [Text position to inspect](https://decodellms.com/papers/flamingo#visual-4-1) |
+| [Figure 7 · p. 14](https://arxiv.org/pdf/2204.14198v1#page=14) | [Training source](https://decodellms.com/papers/flamingo#visual-5-1) |
+| [Figure 8 · p. 16](https://arxiv.org/pdf/2204.14198v1#page=16) | [Demo prompt format](https://decodellms.com/papers/flamingo#visual-6-1) |
+| [Figure 9 · p. 23](https://arxiv.org/pdf/2204.14198v1#page=23) | [Shot setting](https://decodellms.com/papers/flamingo#visual-7-2) |
+| [Figure 10 · p. 31](https://arxiv.org/pdf/2204.14198v1#page=31) | [Interaction example](https://decodellms.com/papers/flamingo#visual-8-1) |
+| [Figure 11 · p. 32](https://arxiv.org/pdf/2204.14198v1#page=32) | [Interaction example](https://decodellms.com/papers/flamingo#visual-8-1) |
+| [Figure 12 · p. 33](https://arxiv.org/pdf/2204.14198v1#page=33) | [Interaction example](https://decodellms.com/papers/flamingo#visual-8-1) |
+| [Figure 13 · p. 34](https://arxiv.org/pdf/2204.14198v1#page=34) | [Grounding check](https://decodellms.com/papers/flamingo#visual-8-2) |
+| [Figure 14 · p. 66](https://arxiv.org/pdf/2204.14198v1#page=66) | [Training phase](https://decodellms.com/papers/flamingo#visual-3-2) |
+
+## [The Mythos of Model Interpretability](https://decodellms.com/papers/mythos#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/1606.03490v3#page=2) | [Path through the test](https://decodellms.com/papers/mythos#visual-1-1) |
+| [Figure 2 · p. 6](https://arxiv.org/pdf/1606.03490v3#page=6) | [Agent output inspected](https://decodellms.com/papers/mythos#visual-3-1) |
+
+## [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://decodellms.com/papers/lottery#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/1803.03635v5#page=2) | [Sparse network to test](https://decodellms.com/papers/lottery#visual-1-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/1803.03635v5#page=3) | [Select an architecture](https://decodellms.com/papers/lottery#visual-1-2) |
+| [Figure 3 · p. 4](https://arxiv.org/pdf/1803.03635v5#page=4) | [Select a LeNet readout](https://decodellms.com/papers/lottery#visual-2-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/1803.03635v5#page=5) | [Select a LeNet readout](https://decodellms.com/papers/lottery#visual-2-1) |
+| [Figure 5 · p. 6](https://arxiv.org/pdf/1803.03635v5#page=6) | [CIFAR-10 architecture to compare](https://decodellms.com/papers/lottery#visual-3-1) |
+| [Figure 6 · p. 7](https://arxiv.org/pdf/1803.03635v5#page=7) | [CIFAR-10 architecture to compare](https://decodellms.com/papers/lottery#visual-3-1) |
+| [Figure 7 · p. 7](https://arxiv.org/pdf/1803.03635v5#page=7) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/1803.03635v5#page=8) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 9 · p. 15](https://arxiv.org/pdf/1803.03635v5#page=15) | [Compare pruning-round restarts](https://decodellms.com/papers/lottery#visual-2-2) |
+| [Figure 10 · p. 15](https://arxiv.org/pdf/1803.03635v5#page=15) | [Compare pruning-round restarts](https://decodellms.com/papers/lottery#visual-2-2) |
+| [Figure 11 · p. 15](https://arxiv.org/pdf/1803.03635v5#page=15) | [Select a LeNet readout](https://decodellms.com/papers/lottery#visual-2-1) |
+| [Figure 12 · p. 16](https://arxiv.org/pdf/1803.03635v5#page=16) | [Select a LeNet readout](https://decodellms.com/papers/lottery#visual-2-1) |
+| [Figure 13 · p. 17](https://arxiv.org/pdf/1803.03635v5#page=17) | [CIFAR-10 architecture to compare](https://decodellms.com/papers/lottery#visual-3-1) |
+| [Figure 14 · p. 19](https://arxiv.org/pdf/1803.03635v5#page=19) | [Control used when counting cost](https://decodellms.com/papers/lottery#visual-7-1) |
+| [Figure 15 · p. 20](https://arxiv.org/pdf/1803.03635v5#page=20) | [Diagnostic distribution](https://decodellms.com/papers/lottery#visual-4-1) |
+| [Figure 16 · p. 20](https://arxiv.org/pdf/1803.03635v5#page=20) | [Diagnostic distribution](https://decodellms.com/papers/lottery#visual-4-1) |
+| [Figure 17 · p. 20](https://arxiv.org/pdf/1803.03635v5#page=20) | [Change what is preserved from initialization](https://decodellms.com/papers/lottery#visual-4-2) |
+| [Figure 18 · p. 21](https://arxiv.org/pdf/1803.03635v5#page=21) | [Change what is preserved from initialization](https://decodellms.com/papers/lottery#visual-4-2) |
+| [Figure 19 · p. 21](https://arxiv.org/pdf/1803.03635v5#page=21) | [Diagnostic distribution](https://decodellms.com/papers/lottery#visual-4-1) |
+| [Figure 20 · p. 22](https://arxiv.org/pdf/1803.03635v5#page=22) | [Diagnostic distribution](https://decodellms.com/papers/lottery#visual-4-1) |
+| [Figure 21 · p. 22](https://arxiv.org/pdf/1803.03635v5#page=22) | [Count surviving connections at a node](https://decodellms.com/papers/lottery#visual-4-3) |
+| [Figure 22 · p. 22](https://arxiv.org/pdf/1803.03635v5#page=22) | [Count surviving connections at a node](https://decodellms.com/papers/lottery#visual-4-3) |
+| [Figure 23 · p. 23](https://arxiv.org/pdf/1803.03635v5#page=23) | [Count surviving connections at a node](https://decodellms.com/papers/lottery#visual-4-3) |
+| [Figure 24 · p. 23](https://arxiv.org/pdf/1803.03635v5#page=23) | [Count surviving connections at a node](https://decodellms.com/papers/lottery#visual-4-3) |
+| [Figure 25 · p. 24](https://arxiv.org/pdf/1803.03635v5#page=24) | [Change what is preserved from initialization](https://decodellms.com/papers/lottery#visual-4-2) |
+| [Figure 26 · p. 25](https://arxiv.org/pdf/1803.03635v5#page=25) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 27 · p. 25](https://arxiv.org/pdf/1803.03635v5#page=25) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 28 · p. 26](https://arxiv.org/pdf/1803.03635v5#page=26) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 29 · p. 27](https://arxiv.org/pdf/1803.03635v5#page=27) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 30 · p. 27](https://arxiv.org/pdf/1803.03635v5#page=27) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 31 · p. 28](https://arxiv.org/pdf/1803.03635v5#page=28) | [LeNet sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-1) |
+| [Figure 32 · p. 30](https://arxiv.org/pdf/1803.03635v5#page=30) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 33 · p. 32](https://arxiv.org/pdf/1803.03635v5#page=32) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 34 · p. 34](https://arxiv.org/pdf/1803.03635v5#page=34) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 35 · p. 35](https://arxiv.org/pdf/1803.03635v5#page=35) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 36 · p. 37](https://arxiv.org/pdf/1803.03635v5#page=37) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 37 · p. 38](https://arxiv.org/pdf/1803.03635v5#page=38) | [Convolutional sensitivity comparison](https://decodellms.com/papers/lottery#visual-5-2) |
+| [Figure 38 · p. 41](https://arxiv.org/pdf/1803.03635v5#page=41) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 39 · p. 41](https://arxiv.org/pdf/1803.03635v5#page=41) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 40 · p. 41](https://arxiv.org/pdf/1803.03635v5#page=41) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 41 · p. 41](https://arxiv.org/pdf/1803.03635v5#page=41) | [Pruning scope to examine](https://decodellms.com/papers/lottery#visual-6-1) |
+| [Figure 42 · p. 42](https://arxiv.org/pdf/1803.03635v5#page=42) | [Schedule experiment](https://decodellms.com/papers/lottery#visual-6-2) |
+| [Figure 43 · p. 42](https://arxiv.org/pdf/1803.03635v5#page=42) | [Schedule experiment](https://decodellms.com/papers/lottery#visual-6-2) |
+| [Figure 44 · p. 42](https://arxiv.org/pdf/1803.03635v5#page=42) | [Schedule experiment](https://decodellms.com/papers/lottery#visual-6-2) |
+| [Figure 45 · p. 42](https://arxiv.org/pdf/1803.03635v5#page=42) | [Schedule experiment](https://decodellms.com/papers/lottery#visual-6-2) |
+
+## [Histograms of Oriented Gradients for Human Detection](https://decodellms.com/papers/hog#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=2) | [Descriptor stage](https://decodellms.com/papers/hog#visual-1-1) |
+| [Figure 2 · p. 3](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=3) | [INRIA image variation](https://decodellms.com/papers/hog#visual-4-1) |
+| [Figure 3 · p. 4](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=4) | [Detection benchmark](https://decodellms.com/papers/hog#visual-5-1) |
+| [Figure 4 · p. 5](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=5) | [Parameter comparison](https://decodellms.com/papers/hog#visual-2-1) |
+| [Figure 5 · p. 5](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=5) | [Cell width (pixels)](https://decodellms.com/papers/hog#visual-3-1) |
+| [Figure 6 · p. 8](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=8) | [Classifier evidence view](https://decodellms.com/papers/hog#visual-5-2) |
+
+## [Language Models are Unsupervised Multitask Learners](https://decodellms.com/papers/gpt2#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=2) | [Transfer task](https://decodellms.com/papers/gpt2#visual-1-1) |
+| [Figure 2 · p. 5](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=5) | [Missing-text evaluation](https://decodellms.com/papers/gpt2#visual-3-1) |
+| [Figure 3 · p. 6](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6) | [Missing-text evaluation](https://decodellms.com/papers/gpt2#visual-3-1) |
+| [Figure 4 · p. 9](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=9) | [Training view](https://decodellms.com/papers/gpt2#visual-4-1) |
+| [Figure 5 · p. 13](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=13) | [Overlap point](https://decodellms.com/papers/gpt2#visual-5-1) |
+
+## [Training Compute-Optimal Large Language Models](https://decodellms.com/papers/chinchilla#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2203.15556v1#page=2) | [Projection method for a 10B model](https://decodellms.com/papers/chinchilla#visual-6-1) |
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2203.15556v1#page=5) | [Work spent in the toy comparison](https://decodellms.com/papers/chinchilla#visual-3-1) |
+| [Figure 3 · p. 6](https://arxiv.org/pdf/2203.15556v1#page=6) | [Equal-cost profile in the exercise](https://decodellms.com/papers/chinchilla#visual-4-1) |
+| [Figure 4 · p. 7](https://arxiv.org/pdf/2203.15556v1#page=7) | [Parameters in millions at fixed work](https://decodellms.com/papers/chinchilla#visual-5-1) |
+| [Figure 5 · p. 10](https://arxiv.org/pdf/2203.15556v1#page=10) | [The Pile subset](https://decodellms.com/papers/chinchilla#visual-9-1) |
+| [Figure 6 · p. 12](https://arxiv.org/pdf/2203.15556v1#page=12) | [MMLU subject](https://decodellms.com/papers/chinchilla#visual-10-1) |
+| [Figure 7 · p. 13](https://arxiv.org/pdf/2203.15556v1#page=13) | [BIG-bench task](https://decodellms.com/papers/chinchilla#visual-10-2) |
+| [Figure A1 · p. 23](https://arxiv.org/pdf/2203.15556v1#page=23) | [Cosine cycle choice](https://decodellms.com/papers/chinchilla#visual-2-1) |
+| [Figure A2 · p. 23](https://arxiv.org/pdf/2203.15556v1#page=23) | [Training collection](https://decodellms.com/papers/chinchilla#visual-4-2) |
+| [Figure A3 · p. 26](https://arxiv.org/pdf/2203.15556v1#page=26) | [Projection method for a 10B model](https://decodellms.com/papers/chinchilla#visual-6-1) |
+| [Figure A4 · p. 27](https://arxiv.org/pdf/2203.15556v1#page=27) | [Candidate at 10²¹ operations](https://decodellms.com/papers/chinchilla#visual-7-1) |
+| [Figure A5 · p. 28](https://arxiv.org/pdf/2203.15556v1#page=28) | [Third of the frontier used for fitting](https://decodellms.com/papers/chinchilla#visual-6-2) |
+| [Figure A6 · p. 29](https://arxiv.org/pdf/2203.15556v1#page=29) | [Optimizer and weight storage configuration](https://decodellms.com/papers/chinchilla#visual-8-1) |
+| [Figure A7 · p. 29](https://arxiv.org/pdf/2203.15556v1#page=29) | [Share of optimizer comparison completed (%)](https://decodellms.com/papers/chinchilla#visual-8-2) |
+
+## [Asynchronous Methods for Deep Reinforcement Learning](https://decodellms.com/papers/a3c#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 5](https://arxiv.org/pdf/1602.01783v2#page=5) | [Reported comparison](https://decodellms.com/papers/a3c#visual-5-1) |
+| [Figure 2 · p. 7](https://arxiv.org/pdf/1602.01783v2#page=7) | [Runs to inspect](https://decodellms.com/papers/a3c#visual-3-1) |
+| [Figure 3 · p. 8](https://arxiv.org/pdf/1602.01783v2#page=8) | [Worker count setting](https://decodellms.com/papers/a3c#visual-4-1) |
+| [Figure 4 · p. 8](https://arxiv.org/pdf/1602.01783v2#page=8) | [Worker count setting](https://decodellms.com/papers/a3c#visual-4-1) |
+| [Figure S5 · p. 15](https://arxiv.org/pdf/1602.01783v2#page=15) | [RMSProp statistics](https://decodellms.com/papers/a3c#visual-3-2) |
+| [Figure S6 · p. 15](https://arxiv.org/pdf/1602.01783v2#page=15) | [Task condition](https://decodellms.com/papers/a3c#visual-5-2) |
+| [Figure S7 · p. 16](https://arxiv.org/pdf/1602.01783v2#page=16) | [Task condition](https://decodellms.com/papers/a3c#visual-5-2) |
+| [Figure S8 · p. 17](https://arxiv.org/pdf/1602.01783v2#page=17) | [Task condition](https://decodellms.com/papers/a3c#visual-5-2) |
+| [Figure S9 · p. 17](https://arxiv.org/pdf/1602.01783v2#page=17) | [Worker count setting](https://decodellms.com/papers/a3c#visual-4-1) |
+| [Figure S10 · p. 18](https://arxiv.org/pdf/1602.01783v2#page=18) | [Worker count setting](https://decodellms.com/papers/a3c#visual-4-1) |
+| [Figure S11 · p. 18](https://arxiv.org/pdf/1602.01783v2#page=18) | [Runs to inspect](https://decodellms.com/papers/a3c#visual-3-1) |
+
+## [Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks](https://decodellms.com/papers/faster-rcnn#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/1506.01497v3#page=2) | [Multiscale strategy](https://decodellms.com/papers/faster-rcnn#visual-2-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/1506.01497v3#page=3) | [Shared route to trace](https://decodellms.com/papers/faster-rcnn#visual-1-1) |
+| [Figure 3 · p. 4](https://arxiv.org/pdf/1506.01497v3#page=4) | [Anchor shape](https://decodellms.com/papers/faster-rcnn#visual-3-1) |
+| [Figure 4 · p. 10](https://arxiv.org/pdf/1506.01497v3#page=10) | [Proposal budget setting](https://decodellms.com/papers/faster-rcnn#visual-5-1) |
+| [Figure 5 · p. 12](https://arxiv.org/pdf/1506.01497v3#page=12) | [Example dataset](https://decodellms.com/papers/faster-rcnn#visual-6-1) |
+| [Figure 6 · p. 13](https://arxiv.org/pdf/1506.01497v3#page=13) | [Example dataset](https://decodellms.com/papers/faster-rcnn#visual-6-1) |
+
+## [Fairness and Abstraction in Sociotechnical Systems](https://decodellms.com/papers/abstraction#inside)
+
+This source has no numbered figures. [Explore the teaching examples](https://decodellms.com/papers/abstraction#inside).
+
+## [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://decodellms.com/papers/perceptron#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 71](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=71) | [Circuit view](https://decodellms.com/papers/perceptron#visual-1-1) |
+| [Figure 2 · p. 72](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=72) | [Circuit view](https://decodellms.com/papers/perceptron#visual-1-1) |
+| [Figure 3 · p. 74](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=74) | [Circuit view](https://decodellms.com/papers/perceptron#visual-1-1) |
+| [Figure 4 · p. 76](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=76) | [Activation comparison](https://decodellms.com/papers/perceptron#visual-3-1) |
+| [Figure 5 · p. 77](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=77) | [Activation comparison](https://decodellms.com/papers/perceptron#visual-3-1) |
+| [Figure 6 · p. 77](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=77) | [Activation comparison](https://decodellms.com/papers/perceptron#visual-3-1) |
+| [Figure 7 · p. 79](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=79) | [Ideal-environment calculation](https://decodellms.com/papers/perceptron#visual-4-1) |
+| [Figure 8 · p. 80](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=80) | [Ideal-environment calculation](https://decodellms.com/papers/perceptron#visual-4-1) |
+| [Figure 9 · p. 81](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=81) | [Ideal-environment calculation](https://decodellms.com/papers/perceptron#visual-4-1) |
+| [Figure 10 · p. 81](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=81) | [Ideal-environment calculation](https://decodellms.com/papers/perceptron#visual-4-1) |
+| [Figure 11 · p. 83](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=83) | [Practice items in the teaching sequence](https://decodellms.com/papers/perceptron#visual-5-1) |
+| [Figure 12 · p. 85](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=85) | [Number of independent bits that must all be right](https://decodellms.com/papers/perceptron#visual-6-1) |
+
+## [Learning to learn by gradient descent by gradient descent](https://decodellms.com/papers/l2l#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/1606.04474v2#page=2) | [Step of the optimization loop](https://decodellms.com/papers/l2l#visual-1-1) |
+| [Figure 2 · p. 4](https://arxiv.org/pdf/1606.04474v2#page=4) | [Outer gradient begins at step](https://decodellms.com/papers/l2l#visual-2-1) |
+| [Figure 3 · p. 4](https://arxiv.org/pdf/1606.04474v2#page=4) | [Coordinate to follow](https://decodellms.com/papers/l2l#visual-3-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/1606.04474v2#page=5) | [Generalization test](https://decodellms.com/papers/l2l#visual-4-1) |
+| [Figure 5 · p. 6](https://arxiv.org/pdf/1606.04474v2#page=6) | [Generalization test](https://decodellms.com/papers/l2l#visual-4-1) |
+| [Figure 6 · p. 6](https://arxiv.org/pdf/1606.04474v2#page=6) | [Generalization test](https://decodellms.com/papers/l2l#visual-4-1) |
+| [Figure 7 · p. 7](https://arxiv.org/pdf/1606.04474v2#page=7) | [Generalization test](https://decodellms.com/papers/l2l#visual-4-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/1606.04474v2#page=8) | [Styling test condition](https://decodellms.com/papers/l2l#visual-5-1) |
+| [Figure 9 · p. 8](https://arxiv.org/pdf/1606.04474v2#page=8) | [Styling test condition](https://decodellms.com/papers/l2l#visual-5-1) |
+| [Figure 10 · p. 11](https://arxiv.org/pdf/1606.04474v2#page=11) | [Current gradient in toy probe](https://decodellms.com/papers/l2l#visual-5-2) |
+| [Figure 11 · p. 13](https://arxiv.org/pdf/1606.04474v2#page=13) | [Current gradient in toy probe](https://decodellms.com/papers/l2l#visual-5-2) |
+| [Figure 12 · p. 14](https://arxiv.org/pdf/1606.04474v2#page=14) | [Current gradient in toy probe](https://decodellms.com/papers/l2l#visual-5-2) |
+| [Figure 13 · p. 15](https://arxiv.org/pdf/1606.04474v2#page=15) | [Current gradient in toy probe](https://decodellms.com/papers/l2l#visual-5-2) |
+| [Figure 14 · p. 16](https://arxiv.org/pdf/1606.04474v2#page=16) | [External memory operation](https://decodellms.com/papers/l2l#visual-6-1) |
+| [Figure 15 · p. 17](https://arxiv.org/pdf/1606.04474v2#page=17) | [External memory operation](https://decodellms.com/papers/l2l#visual-6-1) |
+
+## [ReAct: Synergizing Reasoning and Acting in Language Models](https://decodellms.com/papers/react#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2210.03629v3#page=2) | [Prompt method](https://decodellms.com/papers/react#visual-1-1) |
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2210.03629v3#page=5) | [Agreed answers out of 21](https://decodellms.com/papers/react#visual-2-1) |
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2210.03629v3#page=7) | [Learning setup](https://decodellms.com/papers/react#visual-3-1) |
+| [Figure 4 · p. 14](https://arxiv.org/pdf/2210.03629v3#page=14) | [Which source is visible?](https://decodellms.com/papers/react#visual-4-1) |
+| [Figure 5 · p. 15](https://arxiv.org/pdf/2210.03629v3#page=15) | [Edit the note about the second object](https://decodellms.com/papers/react#visual-5-1) |
+
+## [Scaling Laws for Neural Language Models](https://decodellms.com/papers/scaling#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2001.08361v1#page=3) | [Resource doublings](https://decodellms.com/papers/scaling#visual-1-1) |
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2001.08361v1#page=4) | [Model size in millions of parameters](https://decodellms.com/papers/scaling#visual-7-1) |
+| [Figure 3 · p. 4](https://arxiv.org/pdf/2001.08361v1#page=4) | [Tenfold increases in adjusted work](https://decodellms.com/papers/scaling#visual-8-3) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2001.08361v1#page=5) | [Distinct tokens in billions](https://decodellms.com/papers/scaling#visual-5-1) · [Model size in millions of parameters](https://decodellms.com/papers/scaling#visual-7-1) |
+| [Figure 5 · p. 8](https://arxiv.org/pdf/2001.08361v1#page=8) | [Depth and width choice](https://decodellms.com/papers/scaling#visual-2-1) |
+| [Figure 6 · p. 8](https://arxiv.org/pdf/2001.08361v1#page=8) | [Depth and width choice](https://decodellms.com/papers/scaling#visual-2-1) |
+| [Figure 7 · p. 9](https://arxiv.org/pdf/2001.08361v1#page=9) | [Position in a 1,024-token context](https://decodellms.com/papers/scaling#visual-3-1) |
+| [Figure 8 · p. 10](https://arxiv.org/pdf/2001.08361v1#page=10) | [Held-out WebText2 loss in the exercise](https://decodellms.com/papers/scaling#visual-4-1) |
+| [Figure 9 · p. 11](https://arxiv.org/pdf/2001.08361v1#page=11) | [Distinct tokens in billions](https://decodellms.com/papers/scaling#visual-5-1) |
+| [Figure 10 · p. 12](https://arxiv.org/pdf/2001.08361v1#page=12) | [Batch size relative to critical (%)](https://decodellms.com/papers/scaling#visual-6-1) |
+| [Figure 11 · p. 14](https://arxiv.org/pdf/2001.08361v1#page=14) | [Size relative to the efficient model (%)](https://decodellms.com/papers/scaling#visual-8-1) |
+| [Figure 12 · p. 15](https://arxiv.org/pdf/2001.08361v1#page=15) | [Size relative to the efficient model (%)](https://decodellms.com/papers/scaling#visual-8-1) |
+| [Figure 13 · p. 15](https://arxiv.org/pdf/2001.08361v1#page=15) | [Compute doublings](https://decodellms.com/papers/scaling#visual-8-2) |
+| [Figure 14 · p. 16](https://arxiv.org/pdf/2001.08361v1#page=16) | [Tenfold increases in adjusted work](https://decodellms.com/papers/scaling#visual-8-3) |
+| [Figure 15 · p. 17](https://arxiv.org/pdf/2001.08361v1#page=17) | [Tenfold budget increases since the toy starting point](https://decodellms.com/papers/scaling#visual-9-1) |
+| [Figure 16 · p. 23](https://arxiv.org/pdf/2001.08361v1#page=23) | [Training checkpoint](https://decodellms.com/papers/scaling#visual-5-2) |
+| [Figure 17 · p. 24](https://arxiv.org/pdf/2001.08361v1#page=24) | [Applications of the same stored block](https://decodellms.com/papers/scaling#visual-2-2) |
+| [Figure 18 · p. 24](https://arxiv.org/pdf/2001.08361v1#page=24) | [Batch size relative to critical (%)](https://decodellms.com/papers/scaling#visual-6-1) |
+| [Figure 19 · p. 24](https://arxiv.org/pdf/2001.08361v1#page=24) | [Model size in millions of parameters](https://decodellms.com/papers/scaling#visual-7-1) |
+| [Figure 20 · p. 25](https://arxiv.org/pdf/2001.08361v1#page=25) | [Position in a 1,024-token context](https://decodellms.com/papers/scaling#visual-3-1) |
+| [Figure 21 · p. 25](https://arxiv.org/pdf/2001.08361v1#page=25) | [Position in a 1,024-token context](https://decodellms.com/papers/scaling#visual-3-1) |
+| [Figure 22 · p. 26](https://arxiv.org/pdf/2001.08361v1#page=26) | [Schedule shape](https://decodellms.com/papers/scaling#visual-7-2) |
+| [Figure 23 · p. 26](https://arxiv.org/pdf/2001.08361v1#page=26) | [Resource doublings](https://decodellms.com/papers/scaling#visual-1-1) |
+| [Figure 24 · p. 27](https://arxiv.org/pdf/2001.08361v1#page=27) | [Held-out WebText2 loss in the exercise](https://decodellms.com/papers/scaling#visual-4-1) |
+
+## [The Illustrated Transformer](https://decodellms.com/papers/illustrated#inside)
+
+This source has no numbered figures. [Explore the teaching examples](https://decodellms.com/papers/illustrated#inside).
+
+## [Learning Convolutional Neural Networks for Graphs](https://decodellms.com/papers/patchy-san#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 1](https://arxiv.org/pdf/1605.05273v4#page=1) | [Grid window center](https://decodellms.com/papers/patchy-san#visual-1-1) |
+| [Figure 2 · p. 2](https://arxiv.org/pdf/1605.05273v4#page=2) | [Pipeline stage](https://decodellms.com/papers/patchy-san#visual-2-1) |
+| [Figure 3 · p. 5](https://arxiv.org/pdf/1605.05273v4#page=5) | [Slots in the normalized field](https://decodellms.com/papers/patchy-san#visual-3-1) |
+| [Figure 4 · p. 6](https://arxiv.org/pdf/1605.05273v4#page=6) | [Field size](https://decodellms.com/papers/patchy-san#visual-4-1) |
+| [Figure 5 · p. 7](https://arxiv.org/pdf/1605.05273v4#page=7) | [Prototype structure](https://decodellms.com/papers/patchy-san#visual-5-1) |
+
+## [Optimization as a Model for Few-Shot Learning](https://decodellms.com/papers/meta-lstm#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=3) | [Episode split](https://decodellms.com/papers/meta-lstm#visual-1-1) |
+| [Figure 2 · p. 5](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=5) | [Episode pass](https://decodellms.com/papers/meta-lstm#visual-3-1) |
+| [Figure 3 · p. 9](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=9) | [Gate and shot setting](https://decodellms.com/papers/meta-lstm#visual-6-1) |
+
+## [The Elements of Statistical Learning](https://decodellms.com/papers/esl#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1.1 · p. 22](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=22) | [Observation](https://decodellms.com/papers/esl#visual-1-1) |
+| [Figure 1.2 · p. 23](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=23) | [Observation](https://decodellms.com/papers/esl#visual-1-1) |
+| [Figure 1.3 · p. 25](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=25) | [Observation](https://decodellms.com/papers/esl#visual-1-1) |
+| [Figure 2.1 · p. 32](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=32) | [Neighbors voting](https://decodellms.com/papers/esl#visual-2-1) |
+| [Figure 2.2 · p. 34](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=34) | [Neighbors voting](https://decodellms.com/papers/esl#visual-2-1) |
+| [Figure 2.3 · p. 35](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=35) | [Neighbors voting](https://decodellms.com/papers/esl#visual-2-1) |
+| [Figure 2.4 · p. 36](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=36) | [Neighbors voting](https://decodellms.com/papers/esl#visual-2-1) |
+| [Figure 2.5 · p. 40](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=40) | [Neighbors voting](https://decodellms.com/papers/esl#visual-2-1) |
+| [Figure 2.6 · p. 42](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=42) | [Dimensions](https://decodellms.com/papers/esl#visual-2-2) |
+| [Figure 2.7 · p. 44](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=44) | [Dimensions](https://decodellms.com/papers/esl#visual-2-2) |
+| [Figure 2.8 · p. 45](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=45) | [Dimensions](https://decodellms.com/papers/esl#visual-2-2) |
+| [Figure 2.9 · p. 46](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=46) | [Dimensions](https://decodellms.com/papers/esl#visual-2-2) |
+| [Figure 2.10 · p. 50](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=50) | [Fitted knots](https://decodellms.com/papers/esl#visual-2-3) |
+| [Figure 2.11 · p. 57](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=57) | [Fitted knots](https://decodellms.com/papers/esl#visual-2-3) |
+| [Figure 3.1 · p. 64](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=64) | [Fitted value](https://decodellms.com/papers/esl#visual-3-1) |
+| [Figure 3.2 · p. 65](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=65) | [Fitted value](https://decodellms.com/papers/esl#visual-3-1) |
+| [Figure 3.3 · p. 67](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=67) | [Fitted value](https://decodellms.com/papers/esl#visual-3-1) |
+| [Figure 3.4 · p. 73](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=73) | [Fitted value](https://decodellms.com/papers/esl#visual-3-1) |
+| [Figure 3.5 · p. 77](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=77) | [Subset size](https://decodellms.com/papers/esl#visual-3-2) |
+| [Figure 3.6 · p. 78](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=78) | [Subset size](https://decodellms.com/papers/esl#visual-3-2) |
+| [Figure 3.7 · p. 81](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=81) | [Subset size](https://decodellms.com/papers/esl#visual-3-2) |
+| [Figure 3.8 · p. 84](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=84) | [Penalty strength](https://decodellms.com/papers/esl#visual-3-3) |
+| [Figure 3.9 · p. 86](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=86) | [Penalty strength](https://decodellms.com/papers/esl#visual-3-3) |
+| [Figure 3.10 · p. 89](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=89) | [Penalty strength](https://decodellms.com/papers/esl#visual-3-3) |
+| [Figure 3.11 · p. 90](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=90) | [Power q](https://decodellms.com/papers/esl#visual-3-4) |
+| [Figure 3.12 · p. 91](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=91) | [Power q](https://decodellms.com/papers/esl#visual-3-4) |
+| [Figure 3.13 · p. 92](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=92) | [Power q](https://decodellms.com/papers/esl#visual-3-4) |
+| [Figure 3.14 · p. 94](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=94) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.15 · p. 94](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=94) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.16 · p. 97](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=97) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.17 · p. 99](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=99) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.18 · p. 102](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=102) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.19 · p. 106](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=106) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 3.20 · p. 111](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=111) | [Path progress](https://decodellms.com/papers/esl#visual-3-5) |
+| [Figure 4.1 · p. 122](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=122) | [Middle class score](https://decodellms.com/papers/esl#visual-4-1) |
+| [Figure 4.2 · p. 124](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=124) | [Middle class score](https://decodellms.com/papers/esl#visual-4-1) |
+| [Figure 4.3 · p. 125](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=125) | [Middle class score](https://decodellms.com/papers/esl#visual-4-1) |
+| [Figure 4.4 · p. 126](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=126) | [Curvature](https://decodellms.com/papers/esl#visual-4-2) |
+| [Figure 4.5 · p. 128](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=128) | [Curvature](https://decodellms.com/papers/esl#visual-4-2) |
+| [Figure 4.6 · p. 130](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=130) | [Curvature](https://decodellms.com/papers/esl#visual-4-2) |
+| [Figure 4.7 · p. 131](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=131) | [Curvature](https://decodellms.com/papers/esl#visual-4-2) |
+| [Figure 4.8 · p. 134](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=134) | [Projection angle](https://decodellms.com/papers/esl#visual-4-3) |
+| [Figure 4.9 · p. 135](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=135) | [Projection angle](https://decodellms.com/papers/esl#visual-4-3) |
+| [Figure 4.10 · p. 136](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=136) | [Projection angle](https://decodellms.com/papers/esl#visual-4-3) |
+| [Figure 4.11 · p. 137](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=137) | [Projection angle](https://decodellms.com/papers/esl#visual-4-3) |
+| [Figure 4.12 · p. 142](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=142) | [Logistic coefficient](https://decodellms.com/papers/esl#visual-4-4) |
+| [Figure 4.13 · p. 145](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=145) | [Logistic coefficient](https://decodellms.com/papers/esl#visual-4-4) |
+| [Figure 4.14 · p. 148](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=148) | [Half-width](https://decodellms.com/papers/esl#visual-4-5) |
+| [Figure 4.15 · p. 149](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=149) | [Half-width](https://decodellms.com/papers/esl#visual-4-5) |
+| [Figure 4.16 · p. 153](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=153) | [Half-width](https://decodellms.com/papers/esl#visual-4-5) |
+| [Figure 5.1 · p. 161](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=161) | [Knot position](https://decodellms.com/papers/esl#visual-5-1) |
+| [Figure 5.2 · p. 162](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=162) | [Knot position](https://decodellms.com/papers/esl#visual-5-1) |
+| [Figure 5.3 · p. 164](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=164) | [Knot position](https://decodellms.com/papers/esl#visual-5-1) |
+| [Figure 5.4 · p. 166](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=166) | [Knot position](https://decodellms.com/papers/esl#visual-5-1) |
+| [Figure 5.5 · p. 168](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=168) | [Roughness penalty](https://decodellms.com/papers/esl#visual-5-2) |
+| [Figure 5.6 · p. 171](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=171) | [Roughness penalty](https://decodellms.com/papers/esl#visual-5-2) |
+| [Figure 5.7 · p. 174](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=174) | [Roughness penalty](https://decodellms.com/papers/esl#visual-5-2) |
+| [Figure 5.8 · p. 176](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=176) | [Roughness penalty](https://decodellms.com/papers/esl#visual-5-2) |
+| [Figure 5.9 · p. 178](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=178) | [Roughness penalty](https://decodellms.com/papers/esl#visual-5-2) |
+| [Figure 5.10 · p. 182](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=182) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.11 · p. 183](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=183) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.12 · p. 185](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=185) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.13 · p. 191](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=191) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.14 · p. 192](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=192) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.15 · p. 192](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=192) | [Radial width](https://decodellms.com/papers/esl#visual-5-3) |
+| [Figure 5.16 · p. 194](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=194) | [Detail threshold](https://decodellms.com/papers/esl#visual-5-4) |
+| [Figure 5.17 · p. 196](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=196) | [Detail threshold](https://decodellms.com/papers/esl#visual-5-4) |
+| [Figure 5.18 · p. 197](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=197) | [Detail threshold](https://decodellms.com/papers/esl#visual-5-4) |
+| [Figure 5.19 · p. 201](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=201) | [Detail threshold](https://decodellms.com/papers/esl#visual-5-4) |
+| [Figure 5.20 · p. 207](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=207) | [Basis position](https://decodellms.com/papers/esl#visual-5-5) |
+| [Figure 6.1 · p. 211](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=211) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.2 · p. 213](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=213) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.3 · p. 214](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=214) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.4 · p. 215](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=215) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.5 · p. 216](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=216) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.6 · p. 217](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=217) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.7 · p. 218](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=218) | [Bandwidth](https://decodellms.com/papers/esl#visual-6-1) |
+| [Figure 6.8 · p. 220](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=220) | [Rain level](https://decodellms.com/papers/esl#visual-6-2) |
+| [Figure 6.9 · p. 221](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=221) | [Rain level](https://decodellms.com/papers/esl#visual-6-2) |
+| [Figure 6.10 · p. 223](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=223) | [Rain level](https://decodellms.com/papers/esl#visual-6-2) |
+| [Figure 6.11 · p. 224](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=224) | [Rain level](https://decodellms.com/papers/esl#visual-6-2) |
+| [Figure 6.12 · p. 226](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=226) | [Rain level](https://decodellms.com/papers/esl#visual-6-2) |
+| [Figure 6.13 · p. 227](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=227) | [Kernel spread](https://decodellms.com/papers/esl#visual-6-3) |
+| [Figure 6.14 · p. 228](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=228) | [Kernel spread](https://decodellms.com/papers/esl#visual-6-3) |
+| [Figure 6.15 · p. 229](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=229) | [Kernel spread](https://decodellms.com/papers/esl#visual-6-3) |
+| [Figure 6.16 · p. 232](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=232) | [Kernel spread](https://decodellms.com/papers/esl#visual-6-3) |
+| [Figure 6.17 · p. 234](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=234) | [Kernel spread](https://decodellms.com/papers/esl#visual-6-3) |
+| [Figure 7.1 · p. 239](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=239) | [Model flexibility](https://decodellms.com/papers/esl#visual-7-1) |
+| [Figure 7.2 · p. 244](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=244) | [Model flexibility](https://decodellms.com/papers/esl#visual-7-1) |
+| [Figure 7.3 · p. 246](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=246) | [Model flexibility](https://decodellms.com/papers/esl#visual-7-1) |
+| [Figure 7.4 · p. 251](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=251) | [Fitted parameters](https://decodellms.com/papers/esl#visual-7-2) |
+| [Figure 7.5 · p. 256](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=256) | [Fitted parameters](https://decodellms.com/papers/esl#visual-7-2) |
+| [Figure 7.6 · p. 257](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=257) | [Fitted parameters](https://decodellms.com/papers/esl#visual-7-2) |
+| [Figure 7.7 · p. 259](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=259) | [Fitted parameters](https://decodellms.com/papers/esl#visual-7-2) |
+| [Figure 7.8 · p. 262](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=262) | [Held-out fold](https://decodellms.com/papers/esl#visual-7-3) |
+| [Figure 7.9 · p. 263](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=263) | [Held-out fold](https://decodellms.com/papers/esl#visual-7-3) |
+| [Figure 7.10 · p. 265](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=265) | [Held-out fold](https://decodellms.com/papers/esl#visual-7-3) |
+| [Figure 7.11 · p. 267](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=267) | [Held-out fold](https://decodellms.com/papers/esl#visual-7-3) |
+| [Figure 7.12 · p. 269](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=269) | [Resample](https://decodellms.com/papers/esl#visual-7-4) |
+| [Figure 7.13 · p. 272](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=272) | [Resample](https://decodellms.com/papers/esl#visual-7-4) |
+| [Figure 7.14 · p. 274](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=274) | [Resample](https://decodellms.com/papers/esl#visual-7-4) |
+| [Figure 7.15 · p. 275](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=275) | [Resample](https://decodellms.com/papers/esl#visual-7-4) |
+| [Figure 8.1 · p. 281](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=281) | [Prior precision](https://decodellms.com/papers/esl#visual-8-1) |
+| [Figure 8.2 · p. 282](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=282) | [Prior precision](https://decodellms.com/papers/esl#visual-8-1) |
+| [Figure 8.3 · p. 288](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=288) | [Prior precision](https://decodellms.com/papers/esl#visual-8-1) |
+| [Figure 8.4 · p. 289](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=289) | [Prior precision](https://decodellms.com/papers/esl#visual-8-1) |
+| [Figure 8.5 · p. 292](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=292) | [Position of observation](https://decodellms.com/papers/esl#visual-8-2) |
+| [Figure 8.6 · p. 295](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=295) | [Position of observation](https://decodellms.com/papers/esl#visual-8-2) |
+| [Figure 8.7 · p. 297](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=297) | [Position of observation](https://decodellms.com/papers/esl#visual-8-2) |
+| [Figure 8.8 · p. 300](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=300) | [Position of observation](https://decodellms.com/papers/esl#visual-8-2) |
+| [Figure 8.9 · p. 303](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=303) | [Bootstrap voters](https://decodellms.com/papers/esl#visual-8-3) |
+| [Figure 8.10 · p. 304](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=304) | [Bootstrap voters](https://decodellms.com/papers/esl#visual-8-3) |
+| [Figure 8.11 · p. 306](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=306) | [Bootstrap voters](https://decodellms.com/papers/esl#visual-8-3) |
+| [Figure 8.12 · p. 307](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=307) | [Input perturbation](https://decodellms.com/papers/esl#visual-8-4) |
+| [Figure 8.13 · p. 310](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=310) | [Input perturbation](https://decodellms.com/papers/esl#visual-8-4) |
+| [Figure 9.1 · p. 322](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=322) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.2 · p. 325](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=325) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.3 · p. 328](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=328) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.4 · p. 333](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=333) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.5 · p. 334](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=334) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.6 · p. 335](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=335) | [Look at a different tree operation](https://decodellms.com/papers/esl#visual-9-1) |
+| [Figure 9.7 · p. 338](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=338) | [Peels applied to the candidate box](https://decodellms.com/papers/esl#visual-9-2) |
+| [Figure 9.8 · p. 338](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=338) | [Peels applied to the candidate box](https://decodellms.com/papers/esl#visual-9-2) |
+| [Figure 9.9 · p. 341](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=341) | [Local model operation](https://decodellms.com/papers/esl#visual-9-3) |
+| [Figure 9.10 · p. 342](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=342) | [Local model operation](https://decodellms.com/papers/esl#visual-9-3) |
+| [Figure 9.11 · p. 343](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=343) | [Local model operation](https://decodellms.com/papers/esl#visual-9-3) |
+| [Figure 9.12 · p. 345](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=345) | [Local model operation](https://decodellms.com/papers/esl#visual-9-3) |
+| [Figure 9.13 · p. 349](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=349) | [Local model operation](https://decodellms.com/papers/esl#visual-9-3) |
+| [Figure 10.1 · p. 357](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=357) | [Example currently misclassified](https://decodellms.com/papers/esl#visual-10-1) |
+| [Figure 10.2 · p. 359](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=359) | [Example currently misclassified](https://decodellms.com/papers/esl#visual-10-1) |
+| [Figure 10.3 · p. 364](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=364) | [Example currently misclassified](https://decodellms.com/papers/esl#visual-10-1) |
+| [Figure 10.4 · p. 366](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=366) | [Signed margin (tenths)](https://decodellms.com/papers/esl#visual-10-2) |
+| [Figure 10.5 · p. 369](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=369) | [Signed margin (tenths)](https://decodellms.com/papers/esl#visual-10-2) |
+| [Figure 10.6 · p. 373](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=373) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.7 · p. 374](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=374) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.8 · p. 374](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=374) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.9 · p. 382](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=382) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.10 · p. 383](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=383) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.11 · p. 385](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=385) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.12 · p. 386](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=386) | [What does the boosted fit reveal?](https://decodellms.com/papers/esl#visual-10-3) |
+| [Figure 10.13 · p. 391](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=391) | [California housing diagnostic](https://decodellms.com/papers/esl#visual-10-4) |
+| [Figure 10.14 · p. 392](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=392) | [California housing diagnostic](https://decodellms.com/papers/esl#visual-10-4) |
+| [Figure 10.15 · p. 393](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=393) | [California housing diagnostic](https://decodellms.com/papers/esl#visual-10-4) |
+| [Figure 10.16 · p. 393](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=393) | [California housing diagnostic](https://decodellms.com/papers/esl#visual-10-4) |
+| [Figure 10.17 · p. 394](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=394) | [California housing diagnostic](https://decodellms.com/papers/esl#visual-10-4) |
+| [Figure 10.18 · p. 396](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=396) | [Trawl prediction view](https://decodellms.com/papers/esl#visual-10-5) |
+| [Figure 10.19 · p. 397](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=397) | [Trawl prediction view](https://decodellms.com/papers/esl#visual-10-5) |
+| [Figure 10.20 · p. 398](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=398) | [Trawl prediction view](https://decodellms.com/papers/esl#visual-10-5) |
+| [Figure 10.21 · p. 399](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=399) | [Trawl prediction view](https://decodellms.com/papers/esl#visual-10-5) |
+| [Figure 10.22 · p. 400](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=400) | [Multiclass diagnostic view](https://decodellms.com/papers/esl#visual-10-6) |
+| [Figure 10.23 · p. 400](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=400) | [Multiclass diagnostic view](https://decodellms.com/papers/esl#visual-10-6) |
+| [Figure 10.24 · p. 401](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=401) | [Multiclass diagnostic view](https://decodellms.com/papers/esl#visual-10-6) |
+| [Figure 10.25 · p. 402](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=402) | [Multiclass diagnostic view](https://decodellms.com/papers/esl#visual-10-6) |
+| [Figure 11.1 · p. 409](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=409) | [Projected input to the sigmoid (tenths)](https://decodellms.com/papers/esl#visual-11-1) |
+| [Figure 11.2 · p. 412](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=412) | [Projected input to the sigmoid (tenths)](https://decodellms.com/papers/esl#visual-11-1) |
+| [Figure 11.3 · p. 413](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=413) | [Projected input to the sigmoid (tenths)](https://decodellms.com/papers/esl#visual-11-1) |
+| [Figure 11.4 · p. 418](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=418) | [Network fit to inspect](https://decodellms.com/papers/esl#visual-11-2) |
+| [Figure 11.5 · p. 419](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=419) | [Network fit to inspect](https://decodellms.com/papers/esl#visual-11-2) |
+| [Figure 11.6 · p. 421](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=421) | [Network fit to inspect](https://decodellms.com/papers/esl#visual-11-2) |
+| [Figure 11.7 · p. 422](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=422) | [Network fit to inspect](https://decodellms.com/papers/esl#visual-11-2) |
+| [Figure 11.8 · p. 422](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=422) | [Network fit to inspect](https://decodellms.com/papers/esl#visual-11-2) |
+| [Figure 11.9 · p. 423](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=423) | [Digit-learning representation](https://decodellms.com/papers/esl#visual-11-3) |
+| [Figure 11.10 · p. 424](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=424) | [Digit-learning representation](https://decodellms.com/papers/esl#visual-11-3) |
+| [Figure 11.11 · p. 425](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=425) | [Digit-learning representation](https://decodellms.com/papers/esl#visual-11-3) |
+| [Figure 11.12 · p. 432](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=432) | [Digit-learning representation](https://decodellms.com/papers/esl#visual-11-3) |
+| [Figure 12.1 · p. 437](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=437) | [Decision boundary case](https://decodellms.com/papers/esl#visual-12-1) |
+| [Figure 12.2 · p. 441](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=441) | [Decision boundary case](https://decodellms.com/papers/esl#visual-12-1) |
+| [Figure 12.3 · p. 444](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=444) | [Decision boundary case](https://decodellms.com/papers/esl#visual-12-1) |
+| [Figure 12.4 · p. 445](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=445) | [Prediction setting](https://decodellms.com/papers/esl#visual-12-2) |
+| [Figure 12.5 · p. 449](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=449) | [Prediction setting](https://decodellms.com/papers/esl#visual-12-2) |
+| [Figure 12.6 · p. 451](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=451) | [Prediction setting](https://decodellms.com/papers/esl#visual-12-2) |
+| [Figure 12.7 · p. 452](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=452) | [Prediction setting](https://decodellms.com/papers/esl#visual-12-2) |
+| [Figure 12.8 · p. 454](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=454) | [Prediction setting](https://decodellms.com/papers/esl#visual-12-2) |
+| [Figure 12.9 · p. 461](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=461) | [Discriminant geometry](https://decodellms.com/papers/esl#visual-12-3) |
+| [Figure 12.10 · p. 462](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=462) | [Discriminant geometry](https://decodellms.com/papers/esl#visual-12-3) |
+| [Figure 12.11 · p. 466](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=466) | [Discriminant geometry](https://decodellms.com/papers/esl#visual-12-3) |
+| [Figure 12.12 · p. 467](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=467) | [Discriminant geometry](https://decodellms.com/papers/esl#visual-12-3) |
+| [Figure 12.13 · p. 471](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=471) | [Flexible discrimination view](https://decodellms.com/papers/esl#visual-12-4) |
+| [Figure 12.14 · p. 472](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=472) | [Flexible discrimination view](https://decodellms.com/papers/esl#visual-12-4) |
+| [Figure 12.15 · p. 473](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=473) | [Flexible discrimination view](https://decodellms.com/papers/esl#visual-12-4) |
+| [Figure 13.1 · p. 480](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=480) | [Neighbors to count](https://decodellms.com/papers/esl#visual-13-1) |
+| [Figure 13.2 · p. 483](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=483) | [Neighbors to count](https://decodellms.com/papers/esl#visual-13-1) |
+| [Figure 13.3 · p. 485](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=485) | [Neighbors to count](https://decodellms.com/papers/esl#visual-13-1) |
+| [Figure 13.4 · p. 486](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=486) | [Neighbors to count](https://decodellms.com/papers/esl#visual-13-1) |
+| [Figure 13.5 · p. 488](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=488) | [Neighbors to count](https://decodellms.com/papers/esl#visual-13-1) |
+| [Figure 13.6 · p. 489](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=489) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.7 · p. 490](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=490) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.8 · p. 491](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=491) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.9 · p. 491](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=491) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.10 · p. 492](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=492) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.11 · p. 493](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=493) | [Image comparison operation](https://decodellms.com/papers/esl#visual-13-2) |
+| [Figure 13.12 · p. 495](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=495) | [Neighborhood rule](https://decodellms.com/papers/esl#visual-13-3) |
+| [Figure 13.13 · p. 495](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=495) | [Neighborhood rule](https://decodellms.com/papers/esl#visual-13-3) |
+| [Figure 13.14 · p. 497](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=497) | [Neighborhood rule](https://decodellms.com/papers/esl#visual-13-3) |
+| [Figure 13.15 · p. 498](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=498) | [Neighborhood rule](https://decodellms.com/papers/esl#visual-13-3) |
+| [Figure 14.1 · p. 508](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=508) | [Baskets containing both items](https://decodellms.com/papers/esl#visual-14-1) |
+| [Figure 14.2 · p. 512](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=512) | [Baskets containing both items](https://decodellms.com/papers/esl#visual-14-1) |
+| [Figure 14.3 · p. 515](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=515) | [Synthetic reference sample size](https://decodellms.com/papers/esl#visual-14-2) |
+| [Figure 14.4 · p. 521](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=521) | [K-means assignment and update](https://decodellms.com/papers/esl#visual-14-3) |
+| [Figure 14.5 · p. 525](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=525) | [K-means assignment and update](https://decodellms.com/papers/esl#visual-14-3) |
+| [Figure 14.6 · p. 530](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=530) | [K-means assignment and update](https://decodellms.com/papers/esl#visual-14-3) |
+| [Figure 14.7 · p. 531](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=531) | [Clustering objective or diagnostic](https://decodellms.com/papers/esl#visual-14-4) |
+| [Figure 14.8 · p. 532](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=532) | [Clustering objective or diagnostic](https://decodellms.com/papers/esl#visual-14-4) |
+| [Figure 14.9 · p. 533](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=533) | [Clustering objective or diagnostic](https://decodellms.com/papers/esl#visual-14-4) |
+| [Figure 14.10 · p. 537](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=537) | [Clustering objective or diagnostic](https://decodellms.com/papers/esl#visual-14-4) |
+| [Figure 14.11 · p. 539](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=539) | [Clustering objective or diagnostic](https://decodellms.com/papers/esl#visual-14-4) |
+| [Figure 14.12 · p. 541](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=541) | [Cut height in a cluster tree](https://decodellms.com/papers/esl#visual-14-5) |
+| [Figure 14.13 · p. 543](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=543) | [Cut height in a cluster tree](https://decodellms.com/papers/esl#visual-14-5) |
+| [Figure 14.14 · p. 546](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=546) | [Cut height in a cluster tree](https://decodellms.com/papers/esl#visual-14-5) |
+| [Figure 14.15 · p. 549](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=549) | [Map fitting progress](https://decodellms.com/papers/esl#visual-14-6) |
+| [Figure 14.16 · p. 549](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=549) | [Map fitting progress](https://decodellms.com/papers/esl#visual-14-6) |
+| [Figure 14.17 · p. 550](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=550) | [Map fitting progress](https://decodellms.com/papers/esl#visual-14-6) |
+| [Figure 14.18 · p. 551](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=551) | [Map fitting progress](https://decodellms.com/papers/esl#visual-14-6) |
+| [Figure 14.19 · p. 552](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=552) | [Map fitting progress](https://decodellms.com/papers/esl#visual-14-6) |
+| [Figure 14.20 · p. 553](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=553) | [Principal projection direction](https://decodellms.com/papers/esl#visual-14-7) |
+| [Figure 14.21 · p. 555](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=555) | [Principal projection direction](https://decodellms.com/papers/esl#visual-14-7) |
+| [Figure 14.22 · p. 556](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=556) | [Principal projection direction](https://decodellms.com/papers/esl#visual-14-7) |
+| [Figure 14.23 · p. 557](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=557) | [Principal projection direction](https://decodellms.com/papers/esl#visual-14-7) |
+| [Figure 14.24 · p. 557](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=557) | [Principal projection direction](https://decodellms.com/papers/esl#visual-14-7) |
+| [Figure 14.25 · p. 558](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=558) | [Align shapes or relax the line](https://decodellms.com/papers/esl#visual-14-8) |
+| [Figure 14.26 · p. 560](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=560) | [Align shapes or relax the line](https://decodellms.com/papers/esl#visual-14-8) |
+| [Figure 14.27 · p. 561](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=561) | [Align shapes or relax the line](https://decodellms.com/papers/esl#visual-14-8) |
+| [Figure 14.28 · p. 562](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=562) | [Align shapes or relax the line](https://decodellms.com/papers/esl#visual-14-8) |
+| [Figure 14.29 · p. 565](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=565) | [Nonlinear groups and sparse loadings](https://decodellms.com/papers/esl#visual-14-9) |
+| [Figure 14.30 · p. 568](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=568) | [Nonlinear groups and sparse loadings](https://decodellms.com/papers/esl#visual-14-9) |
+| [Figure 14.31 · p. 570](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=570) | [Nonlinear groups and sparse loadings](https://decodellms.com/papers/esl#visual-14-9) |
+| [Figure 14.32 · p. 571](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=571) | [Nonlinear groups and sparse loadings](https://decodellms.com/papers/esl#visual-14-9) |
+| [Figure 14.33 · p. 574](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=574) | [Mix the two archetypes](https://decodellms.com/papers/esl#visual-14-10) |
+| [Figure 14.34 · p. 575](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=575) | [Mix the two archetypes](https://decodellms.com/papers/esl#visual-14-10) |
+| [Figure 14.35 · p. 576](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=576) | [Mix the two archetypes](https://decodellms.com/papers/esl#visual-14-10) |
+| [Figure 14.36 · p. 577](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=577) | [Mix the two archetypes](https://decodellms.com/papers/esl#visual-14-10) |
+| [Figure 14.37 · p. 580](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=580) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.38 · p. 581](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=581) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.39 · p. 582](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=582) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.40 · p. 583](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=583) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.41 · p. 585](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=585) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.42 · p. 588](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=588) | [Source or recording view](https://decodellms.com/papers/esl#visual-14-11) |
+| [Figure 14.43 · p. 591](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=591) | [Unfold the curve](https://decodellms.com/papers/esl#visual-14-12) |
+| [Figure 14.44 · p. 592](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=592) | [Unfold the curve](https://decodellms.com/papers/esl#visual-14-12) |
+| [Figure 14.45 · p. 594](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=594) | [Unfold the curve](https://decodellms.com/papers/esl#visual-14-12) |
+| [Figure 14.46 · p. 597](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=597) | [Network and power-iteration stage](https://decodellms.com/papers/esl#visual-14-13) |
+| [Figure 14.47 · p. 603](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=603) | [Network and power-iteration stage](https://decodellms.com/papers/esl#visual-14-13) |
+| [Figure 15.1 · p. 608](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=608) | [Forest comparison](https://decodellms.com/papers/esl#visual-15-1) |
+| [Figure 15.2 · p. 609](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=609) | [Forest comparison](https://decodellms.com/papers/esl#visual-15-1) |
+| [Figure 15.3 · p. 610](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=610) | [Forest comparison](https://decodellms.com/papers/esl#visual-15-1) |
+| [Figure 15.4 · p. 611](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=611) | [Forest diagnostic](https://decodellms.com/papers/esl#visual-15-2) |
+| [Figure 15.5 · p. 613](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=613) | [Forest diagnostic](https://decodellms.com/papers/esl#visual-15-2) |
+| [Figure 15.6 · p. 614](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=614) | [Forest diagnostic](https://decodellms.com/papers/esl#visual-15-2) |
+| [Figure 15.7 · p. 616](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=616) | [Forest comparison](https://decodellms.com/papers/esl#visual-15-1) |
+| [Figure 15.8 · p. 617](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=617) | [Pairwise tree correlation (%)](https://decodellms.com/papers/esl#visual-15-3) |
+| [Figure 15.9 · p. 618](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=618) | [Pairwise tree correlation (%)](https://decodellms.com/papers/esl#visual-15-3) |
+| [Figure 15.10 · p. 619](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=619) | [Pairwise tree correlation (%)](https://decodellms.com/papers/esl#visual-15-3) |
+| [Figure 15.11 · p. 621](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=621) | [Boundary model](https://decodellms.com/papers/esl#visual-15-4) |
+| [Figure 16.1 · p. 628](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=628) | [Coefficient path view](https://decodellms.com/papers/esl#visual-16-1) |
+| [Figure 16.2 · p. 631](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=631) | [Coefficient path view](https://decodellms.com/papers/esl#visual-16-1) |
+| [Figure 16.3 · p. 633](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=633) | [Coefficient path view](https://decodellms.com/papers/esl#visual-16-1) |
+| [Figure 16.4 · p. 634](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=634) | [Coefficient path view](https://decodellms.com/papers/esl#visual-16-1) |
+| [Figure 16.5 · p. 635](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=635) | [Ensemble experiment](https://decodellms.com/papers/esl#visual-16-2) |
+| [Figure 16.6 · p. 637](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=637) | [Ensemble experiment](https://decodellms.com/papers/esl#visual-16-2) |
+| [Figure 16.7 · p. 639](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=639) | [Ensemble experiment](https://decodellms.com/papers/esl#visual-16-2) |
+| [Figure 16.8 · p. 640](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=640) | [Ensemble experiment](https://decodellms.com/papers/esl#visual-16-2) |
+| [Figure 16.9 · p. 641](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=641) | [Follow a tree branch](https://decodellms.com/papers/esl#visual-16-3) |
+| [Figure 16.10 · p. 642](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=642) | [Follow a tree branch](https://decodellms.com/papers/esl#visual-16-3) |
+| [Figure 17.1 · p. 645](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=645) | [Graph and conditioning case](https://decodellms.com/papers/esl#visual-17-1) |
+| [Figure 17.2 · p. 646](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=646) | [Graph and conditioning case](https://decodellms.com/papers/esl#visual-17-1) |
+| [Figure 17.3 · p. 648](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=648) | [Graph and conditioning case](https://decodellms.com/papers/esl#visual-17-1) |
+| [Figure 17.4 · p. 653](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=653) | [Precision and penalty view](https://decodellms.com/papers/esl#visual-17-2) |
+| [Figure 17.5 · p. 656](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=656) | [Precision and penalty view](https://decodellms.com/papers/esl#visual-17-2) |
+| [Figure 17.6 · p. 662](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=662) | [RBM layer being conditioned on](https://decodellms.com/papers/esl#visual-17-3) |
+| [Figure 17.7 · p. 664](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=664) | [RBM layer being conditioned on](https://decodellms.com/papers/esl#visual-17-3) |
+| [Figure 17.8 · p. 665](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=665) | [Graph and conditioning case](https://decodellms.com/papers/esl#visual-17-1) |
+| [Figure 18.1 · p. 669](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=669) | [Number of available features](https://decodellms.com/papers/esl#visual-18-1) |
+| [Figure 18.2 · p. 672](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=672) | [Centroid threshold in tenths](https://decodellms.com/papers/esl#visual-18-2) |
+| [Figure 18.3 · p. 673](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=673) | [Centroid threshold in tenths](https://decodellms.com/papers/esl#visual-18-2) |
+| [Figure 18.4 · p. 674](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=674) | [Centroid threshold in tenths](https://decodellms.com/papers/esl#visual-18-2) |
+| [Figure 18.5 · p. 681](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=681) | [Regularized logistic model](https://decodellms.com/papers/esl#visual-18-3) |
+| [Figure 18.6 · p. 682](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=682) | [Regularized logistic model](https://decodellms.com/papers/esl#visual-18-3) |
+| [Figure 18.7 · p. 684](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=684) | [Feature order or comparison](https://decodellms.com/papers/esl#visual-18-4) |
+| [Figure 18.8 · p. 686](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=686) | [Feature order or comparison](https://decodellms.com/papers/esl#visual-18-4) |
+| [Figure 18.9 · p. 689](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=689) | [Feature order or comparison](https://decodellms.com/papers/esl#visual-18-4) |
+| [Figure 18.10 · p. 692](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=692) | [Centroid threshold in tenths](https://decodellms.com/papers/esl#visual-18-2) |
+| [Figure 18.11 · p. 694](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=694) | [Follow-up time](https://decodellms.com/papers/esl#visual-18-5) |
+| [Figure 18.12 · p. 694](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=694) | [Follow-up time](https://decodellms.com/papers/esl#visual-18-5) |
+| [Figure 18.13 · p. 695](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=695) | [Feature-screening step](https://decodellms.com/papers/esl#visual-18-6) |
+| [Figure 18.14 · p. 696](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=696) | [Feature-screening step](https://decodellms.com/papers/esl#visual-18-6) |
+| [Figure 18.15 · p. 700](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=700) | [Feature-screening step](https://decodellms.com/papers/esl#visual-18-6) |
+| [Figure 18.16 · p. 701](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=701) | [Number of retained variables](https://decodellms.com/papers/esl#visual-18-7) |
+| [Figure 18.17 · p. 702](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=702) | [Regression path](https://decodellms.com/papers/esl#visual-18-8) |
+| [Figure 18.18 · p. 704](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=704) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |
+| [Figure 18.19 · p. 707](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=707) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |
+| [Figure 18.20 · p. 710](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=710) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |

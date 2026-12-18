@@ -1,0 +1,7 @@
+# The Elements of Statistical Learning
+
+Trevor Hastie, Robert Tibshirani and Jerome Friedman. [Authors’ site](https://hastie.su.domains/ElemStatLearn/). The catalog uses the original 2001 publication date. The reading companion follows the authors’ corrected second edition, printing 12, January 2017. The [download](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS) is 764 PDF sheets including the covers and front matter. The host may download the complete file. Navigate to the indicated PDF sheet in that case.
+
+The six Saturdays are invented. Mean count 19, centered cross product 114, centered temperature sum of squares 70. Adding v bikes to the third observation shifts the slope by −v/70 and the intercept at the mean by v/6. The validation calendar is a separate experiment. The evidence tables use Table 3.3 (sheet 82, test errors and standard errors) and Table 11.1 (sheet 426, connections, independent parameters and correct recognition).
+
+The inventory follows all 291 numbered captions in chapters 1–18, using the sheet containing each caption. Related panels share a control when one change can show the common mechanism. The experiments redraw concepts using small inputs. They do not reproduce the original datasets, every displayed fit, or the archival portrait in the clustering discussion. The [figure map](../docs/FIGURE-MAP.md) connects each number to its teaching experiment. For exercises and derivations consult the book.

@@ -1,0 +1,90 @@
+export default [
+  {
+    section:1,refs:[['1',3]],label:'Episode split',min:1,max:3,step:1,value:1,h:217,
+    alt:'Training, validation and test episodes draw distinct parent classes, and each supplies support and query items.',
+    draw(v,g){
+      const label=['Meta-training','Meta-validation','Meta-test'][v-1], pal=['#6746ce','#285db5','#00796e'];
+      let svg=g.text(320,28,label+' episode',25);
+      for(let i=0;i<5;i++){
+        const x=72+i*92,c=pal[(i+v)%3];
+        svg+=g.circle(x,81,19,v===i+1?'#eee8ff':'#f4f0fa',c,2)+g.text(x,88,String(i+1),22,c);
+        svg+=g.rect(x-16,133,32,31,'#c8f2e6',6)+g.text(x,155,String(i+1),20,'#00796e');
+      }
+      return svg+g.text(539,87,'Support',22,'#285db5')+g.text(539,155,'Query',22,'#00796e')+g.text(320,203,'Five local labels, different classes per split',22);
+    },
+    readout(v){return ['Train the optimizer on sampled episodes.','Evaluate choices of optimizer settings on validation classes.','Keep the optimizer frozen on held-out classes.'][v-1];},
+    note:'Original interpretation of Figure 1. The row values are within-episode labels. The held-out classes themselves are different.'
+  },
+  {
+    section:2,refs:[],label:'Input gate strength (%)',min:0,max:100,step:5,value:50,h:212,
+    alt:'Change the gradient gate while the portion of the previous weight retained stays fixed.',
+    draw(v,g){
+      const n=.6*v/100;
+      return g.text(320,30,'Previous weight: 0.8 · keep 75%',24)+g.rect(74,61,236,41,'#6746ce',7)
+        +g.rect(310,61,393*n,41,'#00796e',7)+g.text(151,142,'Retained 0.60',23,'#6746ce')
+        +g.text(472,142,'Add '+n.toFixed(2),23,'#00796e')+g.text(320,197,'New weight '+(.6+n).toFixed(2),24);
+    },
+    readout(v){return 'The input gate scales the correction from a negative gradient of −0.6.';},
+    note:'Toy inputs to the gated update in Section 3.1. The forget gate is held fixed.'
+  },
+  {
+    section:3,refs:[['2',5]],label:'Episode pass',min:1,max:3,step:1,value:3,h:217,
+    alt:'Trace the path from the learner’s support gradient to an update, then trace the outer loss back through adapted weights.',
+    draw(v,g){
+      const labels=['Support loss','Update the weights','Query loss'];
+      let svg=g.text(320,29,labels[v-1],25);
+      for(let i=0;i<3;i++){
+        const x=25+205*i;
+        svg+=g.rect(x,65,184,64,i===v-1?'#c8f2e6':'#e6ddff',9)+g.text(x+92,105,labels[i],21,i===v-1?'#00796e':'#4935a0');
+        if(i<2)svg+=g.flow(x+184,98,x+205,98);
+      }
+      if(v===3)svg+=g.flow(538,162,139,162,'#00796e');
+      return svg+g.text(320,203,v===3?'Backpropagate to the update rule':'Run the learner on the current examples',22);
+    },
+    readout(v){return ['Obtain loss and gradient from support photos.','The optimizer updates the learner cell.','The held-out loss trains recurrent steps and the initialization.'][v-1];},
+    note:'Figure 2 traced the forward episode and marked where gradients are dropped. This original view separates the support and query routes.'
+  },
+  {
+    section:4,refs:[],label:'Normalization stage',min:1,max:3,step:1,value:2,h:202,
+    alt:'Running averages from a toy support batch carry to its own query, then are cleared before the next episode.',
+    draw(v,g){
+      let svg=g.text(320,27,['Collect support statistics','Use this episode’s average','Reset for next episode'][v-1],24);
+      for(let i=0;i<3;i++){
+        const x=52+i*190,c=i<v?'#00796e':'#6746ce';
+        svg+=g.rect(x,63,155,57,i<v?'#c8f2e6':'#e6ddff',8)+g.text(x+77,98,['Support','Query','Next task'][i],22,c);
+        if(i<2)svg+=g.flow(x+159,94,x+187,94,c);
+      }
+      return svg+g.text(320,180,['Average builds toward 0.7','Use 0.7 without using query labels','Discard the old average'][v-1],24);
+    },
+    readout(v){return ['Learn statistics on the episode’s labeled support batches.','Apply the within-episode statistics to query images.','Reset before processing a different task.'][v-1];},
+    note:'Invented activation mean, based on the meta-test procedure in Section 3.4.'
+  },
+  {
+    section:5,refs:[],label:'Examples per class setting',min:1,max:2,step:1,value:2,h:230,
+    alt:'Compare held-out accuracy for three methods at one or five support examples per class.',
+    draw(v,g){
+      const scores=v===1?[28.86,43.56,43.44]:[49.79,55.31,60.60];
+      let svg=g.text(320,29,v===1?'Five-way, one-shot':'Five-way, five-shot',25);
+      ['Fine-tune','Matching FCE','Meta-LSTM'].forEach((s,i)=>{
+        const y=54+i*52,c=i===2?'#00796e':'#6746ce';
+        svg+=g.text(165,y+22,s,21,c,600,'end')+g.rect(184,y,6*scores[i],29,c,6)+g.text(619,y+22,scores[i].toFixed(2)+'%',22,c,650,'end');
+      });
+      return svg;
+    },
+    readout(v){return v===1?'The one-shot matching and LSTM confidence intervals overlap.':'The meta-learner leads these five-shot results.';},
+    note:'Selected exact point estimates from Table 1. Intervals and additional baselines are in the companion table.'
+  },
+  {
+    section:6,refs:[['3',9]],label:'Gate and shot setting',min:1,max:4,step:1,value:2,h:224,
+    alt:'Four schematic sets of gate traces show relatively similar retention and more varied gradient gate patterns.',
+    draw(v,g){
+      const names=['One-shot · retention','One-shot · gradient gate','Five-shot · retention','Five-shot · gradient gate'];
+      const points=[[[65,69,71,73,74],[63,66,68,70,71],[67,68,70,71,73]],[[28,65,36,76,47],[65,31,57,19,35],[43,73,53,46,66]],[[58,63,65,66,67],[60,66,69,70,72],[59,62,64,67,69]],[[21,42,63,38,46],[53,46,32,51,58],[38,60,39,77,60]]][v-1];
+      let svg=g.text(318,28,names[v-1],24)+g.line(69,169,572,169,'#a79ab9',2)+g.line(69,169,69,52,'#a79ab9',2);
+      points.forEach((row,i)=>svg+=g.path(row.map((q,j)=>(j?'L':'M')+(80+117*j)+' '+(167-q*1.35)).join(' '),['#285db5','#6741c8','#00796e'][i],3.5));
+      return svg+g.text(320,207,'Successive learner updates →',22);
+    },
+    readout(v){return v%2?'Retention traces can look similar across settings.':'The strength of the gradient update can vary with the task history.';},
+    note:'Original schematic of all four Figure 3 panel types. Heights and traces are invented to illustrate the authors’ qualitative interpretation.'
+  }
+];

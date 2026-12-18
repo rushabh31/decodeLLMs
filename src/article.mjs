@@ -1,6 +1,6 @@
 import {links} from './visuals.mjs'
 import {themeButton,themeHead} from './theme.mjs'
-import {deepDive} from './depth.mjs'
+import {deepDive,workType} from './depth.mjs'
 import './graphics.js'
 import catalog from '../catalog.mjs'
 const esc=PI.escape
@@ -9,15 +9,15 @@ const para=t=>t?String(t).split(/\n+/).map(s=>'<p>'+inline(s)+'</p>').join(''):'
 import {logo} from './identity.mjs'
 export function header(c,p){return `<header id="top" class="mast"><nav>
 <a class="logo" href="../index.html" aria-label="decodeLLMs home">${logo}</a>
-<div class="tools">${themeButton}<button id="motion" aria-pressed="false">Pause motion</button><i></i><button id="mark" aria-pressed="false" aria-label="Save guide" title="Save guide"><svg width="19" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 3H18V21L11 16L4 21Z"/></svg><span>Save</span></button><i></i><a href="${esc(p.source)}" target="_blank" rel="noopener"><span>Read </span>paper ↗</a></div></nav></header>`}
+<div class="tools">${themeButton}<button id="motion" aria-pressed="false">Pause motion</button><i></i><button id="mark" aria-pressed="false" aria-label="Save guide" title="Save guide"><svg width="19" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 3H18V21L11 16L4 21Z"/></svg><span>Save</span></button><i></i><a href="${esc(p.source)}" target="_blank" rel="noopener"><span>Read </span>${workType(p)} ↗</a></div></nav></header>`}
 export function crumb(c,p){return `<div class="crumb"><a href="../index.html" id="back">← Library</a><span>/</span><a href="../index.html?category=${encodeURIComponent(c.category)}">${esc(c.category)}</a><span>·</span>${c.year}</div><p class="paper-name"><a target="_blank" rel="noopener" href="${esc(p.source)}">${esc(p.title)} ↗</a></p>`}
 export function end(c,p) {
  const other=catalog.filter(z=>z.category===c.category&&z.id!==c.id).slice(0,2)
  return `<aside class="related">
- <p class="source"><b>Original paper</b><br><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><br>${esc(p.authors)} · ${c.year}</p>
+ <p class="source"><b>Original ${workType(p)}</b><br><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><br>${esc(p.authors)} · ${c.year}</p>
  <h2>Keep exploring</h2>
  <div class="pair">${other.map(z=>`<a href="${z.id}.html"><img width="440" height="200" loading="lazy" src="../assets/${z.id}.svg" alt=""><b>${esc(z.name)}</b><span>${esc(z.headline)} →</span></a>`).join('')}</div>
- <a href="../index.html" class="allpapers">← All illustrated papers</a></aside>`
+ <a href="../index.html" class="allpapers">← All illustrated guides</a></aside>`
 }
 export function illustrations(p) {
  const c=p
@@ -28,6 +28,8 @@ export function illustrations(p) {
   const dynamic=f.label!=null,id=functions.length
   let svg=f.draw(f.value??0,PI)
   if(!svg||typeof svg!=='string'||/NaN|undefined|Infinity/.test(svg))throw Error('Bad SVG '+c.id+' '+id)
+  // Ignore engine-dependent floating point noise in the server-rendered geometry.
+  svg=svg.replace(/<[^>]+>/g,tag=>tag.replace(/-?\d+\.\d{9,}(?:e[-+]?\d+)?/gi,n=>String(+Number(n).toFixed(6))))
   if(dynamic)functions.push(`{draw:${fn(f.draw)},readout:${f.readout?fn(f.readout):'null'}}`)
   return `<figure class="lesson-figure"${f.anchor?' id="'+f.anchor+'"':''}${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
   ${dynamic?`<div class="control"><label for="knob${id}">${esc(f.label)}</label><input id="knob${id}" type="range" step="${f.step??1}" min="${f.min}" max="${f.max}" value="${f.value}"><output for="knob${id}">${f.value}</output></div>${f.readout?`<div class="result">${esc(f.readout(f.value))}</div>`:''}`:''}
@@ -56,12 +58,13 @@ export function article(p,depth=[]) {
 
 // Build these links from the rendered sections, including the custom diffusion guide.
 export function addOutline(html) {
+ const type=workType({id:html.match(/data-paper="([^"]+)"/)?.[1]})
  const sections = [...html.matchAll(/<section[^>]* id="([^"]+)"[^>]*>\s*<h2>([^<]+)<\/h2>/g)]
  const links = sections.map(([,id,title])=>`<li><a href="#${id}">${title}</a></li>`)
  const index=sections.findIndex(([,id])=>id.startsWith('paper-'))
  const chapters=index===-1?links.join(''):links.slice(0,index).join('')+
-   '</ol><strong>Inside the paper</strong><ol>'+links.slice(index).join('')
- const jump=index===-1?'':'<a href="#inside">Inside the paper ↓</a><a href="#check">Test yourself ↓</a>'
+   '</ol><strong>Inside the '+type+'</strong><ol>'+links.slice(index).join('')
+ const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a><a href="#check">Test yourself ↓</a>'
  const outline=`<div class="guide-nav" id="contents"><details class="outline"><summary>In this guide</summary><ol>${chapters}</ol></details>${jump}</div>`
  return html.replace('</head>',themeHead+'</head>').replace(/<p class="intro">.*?<\/p>/s, intro=>intro+outline)
 }

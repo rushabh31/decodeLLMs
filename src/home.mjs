@@ -1,3 +1,4 @@
+import {sourceNames} from './upstream.mjs'
 import {themeButton,themeHead} from './theme.mjs'
 import {icon as mark,logo} from './identity.mjs'
 export {mark}
@@ -124,11 +125,17 @@ const categoryColor = {
 }
 const aliases = {
   diffusion:'DDPM', latent:'LDM', forest:'RF', matching:'FSL',
+  esl:'ESL The Elements of Statistical Learning Data Mining Inference and Prediction',
+  hog:'HOG Dalal Triggs', cot:'Chain of Thought CoT', 'meta-lstm':'Optimization as a Model for Few Shot Learning Ravi Larochelle',
+  gin:'GIN graph isomorphism network', 'patchy-san':'Learning Convolutional Networks for Graphs PATCHY SAN',
+  l2l:'learned optimizer Learning to learn', gpt2:'GPT 2 GPT2', gpt3:'GPT 3 GPT3',
+  'faster-rcnn':'Faster RCNN region proposal', a3c:'A3C asynchronous advantage actor critic', lottery:'lottery ticket pruning',
   shannon:'entropy', proto:'ProtoNet', shades:'bias'
 }
 function card({id, name, headline, title, year, authors, category}, i) {
+  const names = (sourceNames.get(id)??[]).filter(r=>r.title!==title).map(r=>r.title+' '+r.year).join(' ')
   const label = shortCategories[category] || category
-  return `<article data-id="${escape(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(title)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
+  return `<article data-id="${escape(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(names)} ${escape(title)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
       <a href="papers/${escape(id)}.html" title="${escape(title)}">
         <div class="cover"><img width="550" height="250" src="assets/${escape(id)}.svg" alt="" ${i>=6?'loading="lazy"':''}></div>
         <div class="meta"><span class="${categoryColor[category] || 'purple'}">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
@@ -204,7 +211,7 @@ ${themeHead}</head>
       </div>
       <div class="results" id="results">
         <div class="summary">
-          <strong role="status" aria-atomic="true" id="count">${catalog.length} papers</strong>
+          <strong role="status" aria-atomic="true" id="count">${catalog.length} guides</strong>
           <button type="button" id="reset" hidden>Clear filters</button>
         </div>
         <label class="sort">${icon('order')}

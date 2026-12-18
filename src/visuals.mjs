@@ -45,6 +45,10 @@ export function figureMap(articles){
    if(!groups.has(r.number))groups.set(r.number,{r,links:[]})
    groups.get(r.number).links.push('['+f.label.replaceAll('|','&#124;')+']('+base+'#'+f.anchor+')')
   }
+  if(!groups.size){
+    lines.push('## ['+a.title+']('+base+'#inside)','', 'This source has no numbered figures. [Explore the teaching examples]('+base+'#inside).','')
+    continue
+  }
   lines.push('## ['+a.title+']('+base+'#inside)','', '| Paper figure | Interactive explanation |','|---|---|')
   for(const [n,{r,links}] of [...groups].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true})))
    lines.push('| [Figure '+n+' · p. '+r.page+']('+r.source+') | '+links.join(' · ')+' |')

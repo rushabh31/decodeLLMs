@@ -1,0 +1,6 @@
+# Dartmouth proposal
+
+John McCarthy, Marvin L. Minsky, Nathaniel Rochester and Claude E. Shannon, August 31, 1955. The guide links to the [23-sheet archival scan](https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf) preserved in Ray Solomonoff’s papers. PDF sheets 1–19 cover the titled proposal and individual statements. The extra sheets are supplementary correspondence, not numbered figures. The full [Stanford transcription](https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html) checks the typescript wording. The [AAAI reprint](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/1904/1802) is an abridged 2006 publication. The upstream Stanford PDF returned 404.
+
+- PDF sheets 2–4 give the opening conjecture and seven questions. Sheets 4–7 cover organization, biographies and the request. Six times $1,200 + two times $700 + eight times $300 + $850 + $600 + $550 = $13,000. The original typescript prints $13,500 as its total. The table preserves the discrepancy and the drawing uses the sum of the line items.
+- PDF sheets 8–19 attach the separate statements. The library helper and every word, room, route or sensor example are invented to illustrate the research questions. The proposal states intentions and conjectures. It is not a report of experimental outcomes or attendance.

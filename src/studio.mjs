@@ -119,7 +119,7 @@ function marketing(guides){
  return layout('marketing','AI papers, illustrated','See how AI works by moving a slider, following a drawing and tracing the evidence back to the original paper.',`
  <section class="pitch">
  <div><h1>See how <span>AI works.</span></h1>
- <p>Follow one example from the first question to the final calculation. Explore ${guides.length} illustrated papers across ${topicCount} areas of AI.</p>
+ <p>Follow one example from the first question to the final calculation. Explore ${guides.length} illustrated guides across ${topicCount} areas of AI.</p>
  <div class="actions"><a class="primary" href="${root}/">Browse papers ${arrow}</a><a href="#try">Try an example ↓</a></div></div>
  <div class="hero-fox">${fox}</div></section>
  <section class="try" id="try">
@@ -150,7 +150,7 @@ function marketing(guides){
  <div class="cards">${features.map(([id,title,desc])=>`<a class="card" href="${root}/papers/${id}"><img src="${svgData(read('assets/'+id+'.svg'))}" alt=""><h3>${title} ${arrow}</h3><p>${desc}</p></a>`).join('')}</div>
  </section>
  <section class="end"><h2>From illustration to original paper</h2><p>Open the math when you want it. Check your reasoning with a new example, then follow the source link to see what the researchers measured.</p>
- <a class="primary" href="${root}/">Explore all ${guides.length} papers ${arrow}</a></section>`)
+ <a class="primary" href="${root}/">Explore all ${guides.length} guides ${arrow}</a></section>`)
 }
 
 function launch(){

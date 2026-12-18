@@ -7,7 +7,7 @@ from threading import Thread
 from urllib.parse import urlparse, parse_qs
 from shutil import which
 from playwright.sync_api import sync_playwright
-import sys
+import sys,json
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -32,7 +32,12 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     def visible(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>el.dataset.id)")
     def years(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>+el.dataset.year)")
     original=visible()
-    assert len(original)>=33
+    entries=json.loads(Path('research/upstream.json').read_text())['entries']
+    assert {e['id'] for e in entries} <= set(original)
+    for entry in entries:
+        t.fill('#q',entry['title'])
+        assert entry['id'] in visible(),entry
+    t.click('#erase')
     cats=t.locator('#category option').all_text_contents()[1:]
     assert len(cats)==11
     catYears=[]
@@ -49,7 +54,7 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     print(len(catYears),'category-year pairs passed.')
     t.click('#reset')
     assert original==visible()
-    for keyword,expected in [('attention is all you need','attention'),('Vaswani','attention'),('gpt3','gpt3'),('word2vec','word2vec'),('Forest','forest')]:
+    for keyword,expected in [('attention is all you need','attention'),('Vaswani','attention'),('gpt3','gpt3'),('word2vec','word2vec'),('Forest','forest'),('neural networks and deep learning 1989','backprop'),('Chinchilla','chinchilla'),('Ravi Larochelle','meta-lstm'),('HOG','hog'),('jay alammar','illustrated'),('Perceptron','perceptron'),('chain of thought','cot')]:
         t.fill('#q',keyword)
         assert expected in visible(),(keyword,visible())
         t.click('#erase')

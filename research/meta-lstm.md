@@ -1,0 +1,8 @@
+# Optimization as a Model for Few-Shot Learning
+
+Sachin Ravi and Hugo Larochelle, ICLR 2017. Direct OpenReview PDF and API requests returned ChallengeRequiredError. The [Arquivo.pt original-file capture](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll) dated December 24, 2025 contains the complete 11-sheet original PDF, including the ICLR header and both authors. An [independent mirror of the same PDF](https://raw.githubusercontent.com/anthonysicilia/MetaLearningPapers/master/ravi2016optimization.pdf) has a matching checksum. The official record is [OpenReview rJY0-Kcll](https://openreview.net/forum?id=rJY0-Kcll); the [authors' code](https://github.com/twitter-research/meta-learning-lstm) verifies the sign of the applied gradient term.
+
+- Figure 1 on sheet 3 describes episodic support/query splits. Figure 2 on sheet 5 shows the computational graph and stopped gradient edges; the learner receives further gradient values at each step even though the outer differentiation ignores their dependency. Figure 3 on sheet 9 plots both gates for both shot settings.
+- Sections 3.1–3.4 describe gate scoring, coordinate sharing, gradient preprocessing, initialization and normalization statistics. Algorithm 1 is on sheet 6. Section 5.1 reports 64/16/20 class splits and 12/5 adaptation steps for one/five shots. The separate Figure 3 exercise reports 10/5.
+- Table 1 is on sheet 8 and contains episodic accuracies with 95% confidence intervals. The matching baselines are reimplementations on the authors’ own split. The one-shot intervals overlap.
+- Leaf images, activation averages, gate curves and update arithmetic in the guide are toy illustrations, not reproduced training outputs.

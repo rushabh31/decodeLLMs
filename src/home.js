@@ -109,7 +109,7 @@
     $('filters').hidden=noSaved
     $('results').hidden=noSaved
     $('cards').classList.toggle('searching',!!query.trim())
-    $('count').textContent=n+' paper'+(n===1?'':'s')
+    $('count').textContent=n+' guide'+(n===1?'':'s')
     $('nothing').hidden=noSaved||n!==0
     $('noSaved').hidden=!noSaved
   }
