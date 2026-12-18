@@ -2,7 +2,7 @@ export default {
   id: 'dreamer',
   title: 'Dream to Control: Learning Behaviors by Latent Imagination',
   authors: 'Danijar Hafner et al.',
-  source: 'https://arxiv.org/abs/1912.01603',
+  source: 'https://arxiv.org/abs/1912.01603v3',
   year: 2019,
   intro: 'A robot rolls a cup toward a tray. Can it practice the move in a model of the room and save its real attempts for what it has learned?',
   sections: [
@@ -54,7 +54,7 @@ export default {
     },
     {
       heading: 'Practice by rolling the model forward',
-      text: 'Start from a state inferred from a real camera sequence. The **actor**, the part that chooses moves, proposes a push. The transition model predicts a new state and the reward model predicts whether it paid off. The actor proposes another push using that imagined state. Each new state takes the place of a camera reading for the next step.\nThe simulator below draws the cup positions so you can see them. The learned model can do these rehearsals using its compact states alone, so there is no need to draw every imagined camera frame.',
+      text: 'Start from a state inferred from a real camera sequence. The **actor**, the part that chooses moves, proposes a push. The transition model predicts a new state and the reward model predicts whether it paid off. The actor proposes another push using that imagined state. Each new state takes the place of a camera reading for the next step.\nThe illustration below draws the toy cup positions so you can see them. The learned model can do these rehearsals using its compact states alone, so there is no need to draw every imagined camera frame.',
       figure: {
         alt: 'A toy world model places a cup progressively closer to a tray over five imagined steps.',
         label: 'Imagined step', min: 0, max: 5, step: 1, value: 2, h: 231,

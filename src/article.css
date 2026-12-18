@@ -250,3 +250,54 @@ body.guide main{margin-top:clamp(32px,4vw,61px)}
  .art-scroll:focus-visible{outline:2px solid var(--purple)}
 }
 @media print{.outline,.enlarge{display:none}}
+
+/* Keep the explanation and the evidence in one reading column. */
+.guide-nav{display:flex;align-items:center;gap:8px 23px;flex-wrap:wrap;margin-top:16px;font-size:16px;scroll-margin-top:90px}
+.guide-nav .outline{margin:0}
+.guide-nav .outline[open]{flex-basis:100%}
+.guide-nav .outline[open]~a{display:none}
+.guide-nav a{font-weight:600;text-decoration:none;line-height:1.55}
+.guide-nav a:hover,.citation:hover,.divider a:hover{text-decoration:underline}
+.guide-nav ol a{font-size:16px;font-weight:500;line-height:1.5}
+.guide-nav ol{margin-bottom:10px}
+.guide-nav .outline strong{display:block;margin:18px 0 8px}
+.inside{border-top:1px solid #cec4f0;margin-top:62px;padding-top:25px;scroll-margin-top:95px}
+.divider{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.divider b{font:600 35px/1.2 Pen,cursive;color:var(--purple)}
+.divider a,.citation{font-weight:600;text-decoration:none;font-size:15px;line-height:1.5}
+.study-title{font-weight:800;font-size:clamp(24px,3vw,31px);letter-spacing:-.038em;line-height:1.18;margin-bottom:8px}
+.byline{color:var(--dim);font-size:16px;line-height:1.5}
+.study{margin-top:42px}
+.study h2{font-size:clamp(25px,2.4vw,31px);margin-bottom:9px}
+.study+.study{border-top:1px solid var(--line);padding-top:35px}
+.study .citation{display:inline-block;margin-bottom:19px;color:#5841a6}
+.study p{overflow-wrap:anywhere}
+.comparison{overflow-x:auto;margin:25px 0 28px;border:1px solid var(--line);border-radius:13px}
+.comparison:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.comparison table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;text-align:left;font-variant-numeric:tabular-nums}
+.comparison th,.comparison td{padding:13px;vertical-align:top;min-width:6em;overflow-wrap:break-word}
+.comparison tbody tr+tr{border-top:1px solid var(--line)}
+.comparison th{font-weight:600}
+.comparison thead{background:#f1edff;color:#463188}
+.comparison tbody th{color:#263155}
+.comparison tbody tr:nth-child(even){background:#faf9ff}
+@media(max-width:600px){
+ .guide-nav{font-size:14px;gap:3px 16px}
+ .guide-nav summary,.guide-nav ol a,.study .citation{font-size:14px}
+ .guide-nav>a{padding:7px 0}
+ .guide-nav .outline{flex-basis:100%}
+ .inside{margin-top:47px}
+ .divider b{font-size:29px}
+ .divider a{font-size:14px}
+ .comparison table{font-size:14px}
+ .comparison td,.comparison th{min-width:5.75em;padding:11px 9px}
+}
+@media print{.guide-nav,.divider a{display:none}.comparison{overflow:visible}tr{break-inside:avoid}}
+.crumb{margin-bottom:13px}
+.paper-name{font-size:16px;line-height:1.45;margin:0 0 13px}
+.paper-name a{font-weight:500;color:var(--dim);text-decoration:none}
+.paper-name a:hover,.return-link:hover{text-decoration:underline}
+.return-link{font-size:15px;font-weight:600;text-decoration:none}
+.scroll-hint{font-size:14px;color:var(--dim)}
+.scroll-hint:not([hidden])+.comparison{margin-top:7px}
+@media print{.scroll-hint,.return-link{display:none}}

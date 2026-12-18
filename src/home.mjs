@@ -1,3 +1,4 @@
+import {themeButton,themeHead} from './theme.mjs'
 import {icon as mark,logo} from './identity.mjs'
 export {mark}
 const paths = {
@@ -158,13 +159,13 @@ export function home(catalog) {
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home.js" defer></script>
   <noscript><style>.tools,.filters,.bookmark,.sort,#reset{display:none!important}</style></noscript>
-</head>
+${themeHead}</head>
 <body id="top">
   <a class="skip" href="#library">Skip to papers</a>
   <header>
     <nav class="wrap" aria-label="Main">
       <a class="logo" href="index.html" aria-label="decodeLLMs home">${logo}</a>
-      <div class="tools">
+      <div class="tools">${themeButton}
         <a id="all" href="index.html" aria-current="page">${icon('book')}Library</a>
         <a id="saved" href="?saved=1">${icon('save')}Saved<span id="savedCount" hidden></span></a>
         <button id="shuffle" type="button" title="Open a random paper" aria-label="Surprise me with a random paper">${icon('shuffle')}<span>Surprise me</span></button>

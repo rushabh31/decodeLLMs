@@ -1,5 +1,5 @@
 export default {
- id:'latent',year:2021,title:'High-Resolution Image Synthesis with Latent Diffusion Models',authors:'Robin Rombach et al.',source:'https://arxiv.org/abs/2112.10752',
+ id:'latent',year:2021,title:'High-Resolution Image Synthesis with Latent Diffusion Models',authors:'Robin Rombach et al.',source:'https://arxiv.org/abs/2112.10752v2',
  intro:'Suppose you want to draw a mountain at sunset. Would you repaint every blade of grass each time you adjust the horizon? Latent diffusion makes its repeated changes on a smaller canvas.',
  takeaway:'The denoiser works repeatedly on a compact grid. A decoder turns the final grid into a full-sized picture in one pass.',
  sections:[

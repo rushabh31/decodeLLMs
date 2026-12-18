@@ -23,7 +23,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.locator('#motion').get_attribute('aria-pressed')=='true',slug
   assert t.locator('.outline a').count()==t.locator('article section h2').count(),slug
   assert t.locator('.outline a').count()>=5
-  t.locator('.outline summary').press('Enter')
+  assert t.locator('.study').count()==len(guide['topics'])>=4,slug
+  assert t.locator('.comparison table').count()==guide['tables']>=1,slug
+  assert t.locator('.study .citation').evaluate_all('(els)=>els.map(a=>a.href)')==[s['source'] for s in guide['topics']],slug
+  assert t.locator('.study h2').all_text_contents()==[s['heading'] for s in guide['topics']],slug
+  t.locator('.guide-nav a[href="#inside"]').click()
+  assert t.url.endswith('#inside'),slug
+  t.locator('.divider a').click()
+  assert t.url.endswith('#contents') and t.locator('.outline').evaluate('(el)=>el.open'),slug
   assert t.evaluate("Array.from(document.querySelectorAll('.outline a')).every(a=>document.querySelector(a.hash)?.querySelector('h2')?.textContent===a.textContent)"),slug
   t.locator('.outline a').last.click()
   assert t.url.endswith('#check'),slug

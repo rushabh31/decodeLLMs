@@ -2,7 +2,7 @@ export default {
   id:'bert',
   title:'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding',
   authors:'Jacob Devlin et al.',
-  source:'https://arxiv.org/abs/1810.04805',
+  source:'https://arxiv.org/abs/1810.04805v2',
   year:2018,
   intro:'What does “bank” mean when you’ve only read the first half of a sentence? BERT learns to build a representation of a word using clues from both sides.',
   sections:[

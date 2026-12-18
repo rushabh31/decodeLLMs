@@ -2,7 +2,7 @@ export default {
   id: 'gpt3',
   title: 'Language Models are Few-Shot Learners',
   authors: 'Tom B. Brown et al.',
-  source: 'https://arxiv.org/abs/2005.14165',
+  source: 'https://arxiv.org/abs/2005.14165v4',
   year: 2020,
   intro: 'To teach a language model a new task, you might give it a few worked examples. Can it pick up the pattern while reading the prompt, with its learned numbers held fixed?',
   sections: [
@@ -112,7 +112,7 @@ export default {
     },
     {
       heading: 'The test and the prompt both matter',
-      text: 'For LAMBADA, the paper used plain continuation in zero-shot and explicit blanks for one- and few-shot. The reported change includes both the format and the examples, unlike our toy comparison that held the instruction and question wording fixed. One demonstration scored below zero-shot even on the largest model.\nThe authors also found overlap between some LAMBADA passages and training text. On a subset filtered for overlap, the 175B few-shot accuracy was 86.9% compared with 86.4% on the full test. Filtering can also change which questions are represented, so that comparison offers limited evidence about how much overlap helped.',
+      text: 'For LAMBADA, the paper used plain continuation in zero-shot and explicit blanks for one- and few-shot. The reported change includes both the format and the examples. Our toy comparison held the instruction and question wording fixed. One demonstration scored below zero-shot even on the largest model.\nThe authors also found overlap between some LAMBADA passages and training text. In Appendix Table C.1, the 175B few-shot model scored 86.0% on the subset filtered for overlap and 86.4% on the full test. Filtering can also change which questions are represented, so the score difference offers limited evidence about how much overlap helped.',
       after: 'The benefit depended on the task. On HellaSwag, which asks for a plausible next event, Table 3.2 reports 78.9% zero-shot and 79.3% few-shot for the largest model. The earlier benchmark leader reached 85.6%. A worked example can communicate how to answer without making finding the actual answer easy.',
       figure: {
         alt: 'HellaSwag accuracy was 78.9 percent for GPT-3 zero-shot and 79.3 for few-shot, with the prior benchmark leader at 85.6.',

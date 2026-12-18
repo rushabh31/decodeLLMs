@@ -2,13 +2,13 @@ export default {
   id:'nerf',
   title:'NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis',
   authors:'Ben Mildenhall et al.',
-  source:'https://arxiv.org/abs/2003.08934',
+  source:'https://arxiv.org/abs/2003.08934v2',
   year:2020,
   intro:'Take photographs of a glossy mug from several angles. Could a computer make a credible picture from a spot where you never put the camera?',
   sections:[
     {
       heading:'Ask the scene how it looks from here',
-      text:'A **neural radiance field**, or NeRF, is a network that answers questions about one scene. Give it a point in 3D, such as a spot on the mug’s rim, and a viewing direction, which tells it where the camera sees that point from.\nIt returns **density**, which controls how much light is blocked there, and a color for that viewing direction. A fixed spot on the mug has the same density from every angle. Its color can change when a bright reflection sweeps across it.',
+      text:'A **neural radiance field**, or NeRF, is a learned description that answers questions about one scene. Give it a point in 3D, such as a spot on the mug’s rim, and a viewing direction, which tells it where the camera sees that point from.\nIt returns **density**, which controls how much light is blocked there, and a color for that viewing direction. A fixed spot on the mug has the same density from every angle. Its color can change when a bright reflection sweeps across it.',
       figure:{
         alt:'Camera positions circle a mug. Moving the virtual camera changes the rendered mug’s perspective and reflection.',
         label:'Camera angle',min:-45,max:45,step:5,value:20,h:255,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Follow one pixel into the scene',
-      text:'A pixel in the virtual camera looks out along a ray. NeRF samples points along that line and blends their colors from front to back. The authors sample broadly first, then take more samples in promising regions, such as near the mug’s surface. An empty point contributes almost no color.\nA dense section of the mug contributes more and hides points behind it. At 55% opacity, the blue sample uses 55% of the pixel’s color budget. The orange sample uses three quarters of what remains, about 34%. The pale background fills the last 11%. Increase the blue opacity and watch the orange share shrink.',
+      text:'A pixel in the virtual camera looks out along a ray. NeRF samples points along that line and blends their colors from front to back. The original method uses a coarse network to find promising regions, then a fine network evaluates a denser set of samples there. An empty point contributes almost no color.\nA dense section of the mug contributes more and hides points behind it. At 55% opacity, the blue sample uses 55% of the pixel’s color budget. The orange sample uses three quarters of what remains, about 34%. The pale background fills the last 11%. Increase the blue opacity and watch the orange share shrink.',
       figure:{
         alt:'A ray crosses a blue sample in front of an orange sample. Increasing blue opacity raises its contribution to the final pixel.',
         label:'Front sample opacity (%)',min:0,max:100,step:5,value:55,h:282,
@@ -139,11 +139,11 @@ export default {
         readout:v=>v===1?'First, look along the whole ray.':'Then, spend extra samples near likely surfaces.',
         note:'Schematic sampling from Section 5.2. The precise sample positions and the two-pass budgets in the paper differ from this sketch.'
       },
-      after:'The original method fits a separate field for each scene. Once it finishes training on the mug, a new camera position can send rays through the learned field with the weights fixed. The model estimates what that camera would see from the same scene.'
+      after:'The original method trains a separate coarse and fine network for each scene. Once it finishes training on the mug, a new camera position can send rays through the learned field with the weights fixed. The model estimates what that camera would see from the same scene.'
     },
     {
       heading:'Test on camera angles held back',
-      text:'For eight realistic synthetic scenes, the authors used 100 training views and reserved 200 views per scene for testing. **Table 1** reports 31.01 dB for NeRF and 24.88 dB for LLFF on PSNR, a score that rises as pixel error falls. Results depended on setup and metric. For real forward-facing scenes, LLFF had the better LPIPS score, a measure based on visual features.\nTraining the original scene-specific models also took hours. Table 2 shows that a field trained on only 25 input views reached 27.78 dB on the synthetic scenes, compared with 31.01 dB with 100 views. The quality depends in part on what the input cameras let the field learn.',
+      text:'For eight realistic synthetic scenes, the authors used 100 training views and reserved 200 views per scene for testing. **Table 1** reports 31.01 dB for NeRF and 24.88 dB for LLFF on PSNR, a score that rises as pixel error falls. Results depended on setup and metric. For real forward-facing scenes, LLFF had the better LPIPS score, a measure based on visual features.\nTraining the original scene-specific networks typically took one to two days on a single V100 GPU. Table 2 shows that a field trained on only 25 input views reached 27.78 dB on the synthetic scenes, compared with 31.01 dB with 100 views. The quality depends in part on what the input cameras let the field learn.',
       figure:{
         alt:'Three points compare PSNR for SRN, LLFF and NeRF on held-out views of eight realistic synthetic scenes.',
         h:294,

@@ -73,7 +73,7 @@ export default {
       aside: {
         title: 'What does a rare report contribute?',
         formula: 'H = −Σ p log₂ p',
-        body: 'For each report, take its probability p and multiply by −log₂ p, its information in bits. Add these contributions. A clear report at probability 1/2 contributes one bit when it occurs. At probability 1/8, snow contributes three. A probability of one gives zero bits of uncertainty. If you know in advance every forecast will be clear, the station has nothing new to tell you.',
+        body: 'For each report, take its probability p and multiply by −log₂ p, its information in bits. Add these contributions. Receiving a clear report at probability 1/2 resolves one bit of uncertainty. Receiving snow at probability 1/8 resolves three. The entropy averages these amounts over all possible reports. A probability of one gives zero bits of uncertainty. If you know in advance every forecast will be clear, the station has nothing new to tell you.',
         ref: 'Section 6'
       }
     },
@@ -143,7 +143,7 @@ export default {
     },
     {
       heading: 'Find the radio’s speed limit',
-      text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second and flips each bit independently with probability 1%. The missing information is about 81 bits per second. Knowing that about ten bits flipped tells the receiver far less than knowing their positions. There are many ways to scatter ten flips through a second’s worth of bits, and the decoder needs information to tell those patterns apart. The channel’s capacity is about 919 bits per second.',
+      text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second, with 0 and 1 equally likely at the input. Each bit flips independently with probability 1%. The missing information is about 81 bits per second. Knowing that about ten bits flipped tells the receiver far less than knowing their positions. There are many ways to scatter ten flips through a second’s worth of bits, and the decoder needs information to tell those patterns apart. The channel’s capacity is about 919 bits per second.',
       after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. To see why a long code helps, imagine putting legal messages far apart among all possible bit strings.\nA few flips then tend to land a received string close to the intended legal message. The theorem gives an achievable rate in the limit of long codes. A short weather packet can still arrive wrong, and sending every bit three times spends two thirds of the radio’s transmissions on copies.',
       figure: {
         alt: 'A capacity curve falls from 1000 bits per second with no flips to zero when bits flip half the time.',

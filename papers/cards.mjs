@@ -2,7 +2,7 @@ export default {
   id:'cards',
   title:'Model Cards for Model Reporting',
   authors:'Margaret Mitchell et al.',
-  source:'https://arxiv.org/abs/1810.03993',
+  source:'https://arxiv.org/abs/1810.03993v2',
   year:2018,
   intro:'A parcel scanner says a box looks damaged. Before using that score to send boxes for inspection, what would you want to know about the model and how it was tested?',
   sections:[

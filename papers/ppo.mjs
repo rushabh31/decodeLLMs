@@ -2,7 +2,7 @@ export default {
   id: 'ppo',
   title: 'Proximal Policy Optimization Algorithms',
   authors: 'John Schulman et al.',
-  source: 'https://arxiv.org/abs/1707.06347',
+  source: 'https://arxiv.org/abs/1707.06347v2',
   year: 2017,
   intro: 'A cart catches a parcel after a helpful nudge. How much more often should it make that move after seeing it succeed?',
   sections: [
@@ -49,7 +49,7 @@ export default {
     },
     {
       heading: 'Compare old and proposed probabilities',
-      text: 'The cart has already collected its data. PPO asks how much a proposed policy would favor the same action in the same situation. Going from a 40% chance of nudging right to 44% gives a **probability ratio** of 44 ÷ 40 = 1.10. A ratio of 1 means no change. A ratio of 1.10 means the new policy chooses the action 10% more often relative to the old one, even though the two percentages are four points apart.',
+      text: 'The cart has already collected its data. PPO asks how much a proposed policy would favor the same action in the same situation. Going from a 40% chance of nudging right to 44% gives a **probability ratio** of 44 ÷ 40 = 1.10. A ratio of 1 means this move’s probability is unchanged. A ratio of 1.10 means the new policy chooses the action 10% more often relative to the old one, even though the two percentages are four points apart.',
       figure: {
         alt: 'A fixed old probability of 40 percent is compared to the proposed probability, which sets the PPO ratio.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 44, h: 211,
@@ -69,7 +69,7 @@ export default {
     },
     {
       heading: 'Stop rewarding oversized changes',
-      text: 'If a few successful right nudges could earn unlimited extra training credit, an update could make them nearly automatic. That would make some catches harder and the old batch less representative of what the cart now does. PPO changes which proposals earn credit. The **clipping** setting below is 0.20. The training score for a good nudge grows until the new chance reaches 48%, or 1.20 times the old 40%. After that it levels off.\nA bad nudge gives the mirror case. The score improves as the nudge gets rarer, until its chance reaches 32%, or 0.80 times the old chance. Beyond there, reducing it further earns no extra credit. Changes in the harmful direction still lower the score. These are plateaus in the score for one sample. Other samples and shared model weights can still move the probability past those boundaries.',
+      text: 'If raising the chance of a few successful right nudges kept earning more training credit, an update could make those moves nearly automatic. That would make some catches harder and the old batch less representative of what the cart now does. PPO changes which proposals earn credit. The **clipping** setting below is 0.20. The training score for a good nudge grows until the new chance reaches 48%, or 1.20 times the old 40%. After that it levels off.\nA bad nudge gives the mirror case. The score improves as the nudge gets rarer, until its chance reaches 32%, or 0.80 times the old chance. Beyond there, reducing it further earns no extra credit. Changes in the harmful direction still lower the score. These are plateaus in the score for one sample. Other samples and shared model weights can still move the probability past those boundaries.',
       figure: {
         alt: 'The contribution of a good move flattens above ratio 1.2. The contribution of a bad move flattens below 0.8.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 52, h: 276,

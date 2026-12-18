@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { article, addOutline } from '../src/article.mjs'
+import {checkDepth} from '../src/depth.mjs'
 import catalog from '../catalog.mjs'
 
 const requested = process.argv.slice(2)
@@ -14,6 +15,8 @@ const selected = requested.length ? requested.map(id => {
 const nonempty = s => typeof s === 'string' && s.trim().length > 0
 let count = 0
 for (const c of selected) {
+  const depth = (await import('../depth/' + c.id + '.mjs')).default
+  checkDepth(c, depth)
   if (c.id === 'diffusion') {
     const page = addOutline(fs.readFileSync('pilot/article.html','utf8'))
     assert(page.includes('id="check"') && page.includes('href="#generation"'))
@@ -24,9 +27,9 @@ for (const c of selected) {
   assert.equal(p.year, c.year, c.id)
   assert.equal(new URL(p.source).protocol, 'https:')
   assert([p.title,p.intro,p.authors,p.takeaway,p.check?.question,p.check?.answer].every(nonempty), c.id + ' missing metadata, takeaway or transfer question')
-  const html = addOutline(article(p))
+  const html = addOutline(article(p,depth))
   assert.equal(html.match(/href="#step-/g)?.length, p.sections.filter(s => s.heading).length, c.id + ' outline')
-  for (const [i,s] of p.sections.entries()) {
+  for (const [i,s] of [...p.sections,...depth].entries()) {
     const f=s.figure
     if (!f) continue
     const label = c.id + ' figure in section ' + (i+1)

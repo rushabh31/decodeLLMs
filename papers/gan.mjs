@@ -2,7 +2,7 @@ export default {
   id:'gan',
   title:'Generative Adversarial Nets',
   authors:'Ian Goodfellow et al.',
-  source:'https://arxiv.org/abs/1406.2661',
+  source:'https://arxiv.org/abs/1406.2661v1',
   year:2014,
   intro:'How can a network learn to draw handwritten digits without anyone telling it what to draw? Train a second network to tell its drawings from examples written by people.',
   sections:[

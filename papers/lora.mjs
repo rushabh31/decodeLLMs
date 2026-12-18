@@ -2,7 +2,7 @@ export default {
   id: 'lora',
   title: 'LoRA: Low-Rank Adaptation of Large Language Models',
   authors: 'Edward J. Hu et al.',
-  source: 'https://arxiv.org/abs/2106.09685',
+  source: 'https://arxiv.org/abs/2106.09685v2',
   year: 2021,
   intro: 'You want one language model to summarize help-desk chats and sort incoming tickets. Can you train it for both jobs without keeping a full copy for each one?',
   sections: [
@@ -79,7 +79,7 @@ export default {
     },
     {
       heading: 'Train a correction and reuse the base',
-      text: 'The paper initializes B with zeros, so the branch starts by adding zero regardless of the input. During summary training, give the model chats with reference summaries. Its errors update A and B. The frozen layer still supplies its original output. Repeat with routing examples and you can store a separate pair of factors for that job.\nWhen you choose the summary job for deployment, you can compute the correction grid once by multiplying B by A. With the toy weights, its first row is [0.5, −0.5] and its second row is [−0.5, 0.5]. Add that grid to the frozen grid in advance. The merged layer now produces the same output with one matrix multiplication.',
+      text: 'The paper initializes B with zeros, so the branch starts by adding zero regardless of the input. During summary training, give the model chats with reference summaries. Its errors update A and B. The frozen layer still supplies its original output. Repeat with routing examples and you can store a separate pair of factors for that job.\nWhen you choose the summary job for deployment, multiply B by A once and apply the branch’s scale to get the correction grid. With the toy scale of one, its rows are [0.5, −0.5] and [−0.5, 0.5]. Add that grid to the frozen grid in advance. The merged layer now produces the same output with one matrix multiplication.',
       figure: {
         alt: 'A shared base layer combines with either the chat summary or ticket routing correction to form a layer ready for one job.',
         label: 'Help-desk job', min: 1, max: 2, step: 1, value: 1,

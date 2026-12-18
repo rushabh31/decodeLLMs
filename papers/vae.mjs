@@ -1,5 +1,5 @@
 export default {
- id:'vae',title:'Auto-Encoding Variational Bayes',authors:'Diederik P. Kingma and Max Welling',source:'https://arxiv.org/abs/1312.6114',year:2013,
+ id:'vae',title:'Auto-Encoding Variational Bayes',authors:'Diederik P. Kingma and Max Welling',source:'https://arxiv.org/abs/1312.6114v11',year:2013,
  intro:'Imagine a map where every address opens a different handwritten digit. Can we build that map from a stack of drawings, then visit places nobody marked?',
  takeaway:'A VAE learns to redraw an example from nearby addresses. It also gives us a known distribution of addresses to try when we have no example.',
  sections:[

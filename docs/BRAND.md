@@ -4,7 +4,7 @@ Use [the brand kit](https://decodellms.com/branding) to download artwork, [the l
 
 ## Identity
 
-Write **decodeLLMs** with a lowercase d. Keep the ink stem, italic violet suffix and golden blank together. Leave at least one blank tile of space around the wordmark. Use the light lettering variant on dark surfaces. At very small sizes use the stacked paper icon. The reading fox belongs in illustrations where it has enough space for the book and glasses to remain legible.
+Write **decodeLLMs** with a lowercase d. Keep the ink stem, upright violet suffix and golden blank together. Leave at least one blank tile of space around the wordmark. Use the light lettering variant on dark surfaces. At very small sizes use the stacked paper icon. The reading fox belongs in illustrations where it has enough space for the book and glasses to remain legible.
 
 The blank comes from the original course sentence “The cat sat on the ___”. In the introduction, the answer arrives before the tiles separate and reveal the name. The six tokens, curved lines and nine letter movements recall the old course. The visual language uses the library’s DM Sans, Caveat, violet, warm gold and mint. The animation runs once. Readers can replay it, and a reduced-motion preference reveals the final illustration immediately. The SVG is self-contained and has a matching poster.
 

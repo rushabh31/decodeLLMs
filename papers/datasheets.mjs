@@ -2,7 +2,7 @@ export default {
   id:'datasheets',
   title:'Datasheets for Datasets',
   authors:'Timnit Gebru et al.',
-  source:'https://arxiv.org/abs/1803.09010',
+  source:'https://arxiv.org/abs/1803.09010v8',
   year:2018,
   intro:'A folder of trail-camera photos tells you which birds the camera saw. Where can you find out when the cameras ran, what got removed, and whether the photos suit your project?',
   sections:[

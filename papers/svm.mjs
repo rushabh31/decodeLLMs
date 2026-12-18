@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Leave room on both sides',
-      text: 'Plot each grain at its measured weight and color. Weight goes across the page and color goes up. In this first tray, healthy grains and damaged grains sit apart, so several vertical lines sort them correctly. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples.\nThis gap is the **margin**, measured at right angles to the line. Leave one edge of the empty band on each side of the line. If the line slides closer to a grain, the band must narrow. At the widest spot, the two marked grains touch the band’s edges. Those examples are the **support vectors**. Shifting a farther point a little need not change the answer at all.',
+      text: 'Plot each grain at its measured weight and color. Weight goes across the page and color goes up. In this first tray, healthy grains and damaged grains sit apart, so several vertical lines sort them correctly. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples.\nThis gap is the **margin**, measured at right angles to the line. Leave one edge of the empty band on each side of the line. If the line slides closer to a grain, the band must narrow. At the widest spot, the two marked grains touch the band’s edges. In this cleanly separated example, those examples are the **support vectors**. Shifting a farther point a little need not change the answer at all.',
       figure: {
         alt: 'A vertical decision line slides between two groups of grains. Its symmetric margin band reaches nearest points from both classes at the midpoint.',
         label: 'Boundary position', min: 4, max: 6, step: 0.1, value: 5,
@@ -61,7 +61,7 @@ export default {
         readout: v => 'Score ' + (v - 5).toFixed(1) + '. ' + (v < 5 ? 'Predict healthy.' : v > 5 ? 'Predict damaged.' : 'The grain is on the boundary.'),
         note: 'A toy score for the first tray’s vertical boundary. The sign gives the side and zero lies on the line.'
       },
-      after: 'On this scale, the absolute score equals the horizontal distance to the line. With a general score that also uses color, the score must be divided by the length of the weight vector to get geometric distance.'
+      after: 'On this scale, the absolute score equals the horizontal distance to the line. With a general score that also uses color, divide the absolute score by the length of the weight vector to get the geometric distance.'
     },
     {
       heading: 'Let a few points cross the margin',

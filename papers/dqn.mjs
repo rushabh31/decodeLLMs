@@ -2,7 +2,7 @@ export default {
   id: 'dqn',
   title: 'Playing Atari with Deep Reinforcement Learning',
   authors: 'Volodymyr Mnih et al.',
-  source: 'https://arxiv.org/abs/1312.5602',
+  source: 'https://arxiv.org/abs/1312.5602v1',
   year: 2013,
   intro: 'A delivery robot rolls toward a fork. The short branch leaves it empty-handed. How can a robot with a camera and a reward signal learn to take the long way?',
   sections: [
@@ -54,7 +54,7 @@ export default {
     },
     {
       heading: 'Let a later reward reach the fork',
-      text: 'A **Q-value** is a guess about the future rewards of taking one action from the current situation and then following the best available choices. To improve a guess, start with a stored move. The robot saw the fork, took the upper route and received zero. It saw a new view afterward. That record of what changed is a **transition**.\nThe network’s best estimate for a move from that new view is 8. If future reward carries 90% of its usual weight per step, the target for the upper turn is 0 + 0.9 × 8 = 7.2. The 90% is a **discount**. It gives an earlier reward more influence than the same reward farther away.',
+      text: 'A **Q-value** predicts the total discounted reward after one action. DQN tries to estimate what that action is worth if the robot makes the best choices it can afterward. To improve a guess, start with a stored move. The robot saw the fork, took the upper route and received zero. A new stack of camera frames arrived afterward. The before and after stacks, the action and the reward make up one **transition**.\nThe network’s highest estimate among moves from that new stack is 8. If future reward carries 90% of its usual weight per step, the target for the upper turn is 0 + 0.9 × 8 = 7.2. The 90% is a **discount**. It gives an earlier reward more influence than the same reward farther away.',
       figure: {
         alt: 'The reward now and discounted best future value add up to the target for the previous action.',
         label: 'Future reward weight (%)', min: 0, max: 100, step: 5, value: 90, h: 191,

@@ -1,5 +1,5 @@
 {
-  "version": "15f384f7c55d",
+  "version": "268bf1cdd947",
   "articles": [
     {
       "id": "attention",
@@ -9,9 +9,84 @@
       "headline": "How attention connects words",
       "title": "Attention Is All You Need",
       "authors": "Ashish Vaswani et al.",
-      "source": "https://arxiv.org/abs/1706.03762",
-      "figures": 12,
-      "controls": 6
+      "source": "https://arxiv.org/abs/1706.03762v5",
+      "tables": 9,
+      "topics": [
+        {
+          "heading": "What did attention replace?",
+          "anchor": "paper-1",
+          "ref": "§§1–2, 4 · Table 1",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=6"
+        },
+        {
+          "heading": "Why divide by eight before mixing?",
+          "anchor": "paper-2",
+          "ref": "§3.2.1 · Figure 2, Equation 1, note 4",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
+        },
+        {
+          "heading": "Where do all eight heads fit?",
+          "anchor": "paper-3",
+          "ref": "§§3.1–3.2.3 · Figures 1–2",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=5"
+        },
+        {
+          "heading": "What happens inside the other half of the block?",
+          "anchor": "paper-4",
+          "ref": "§§3.1, 3.3 · Equation 2",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=5"
+        },
+        {
+          "heading": "How can a word keep track of its position?",
+          "anchor": "paper-5",
+          "ref": "§§3.4–3.5 · Position equations",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=6"
+        },
+        {
+          "heading": "How did they train on millions of sentences?",
+          "anchor": "paper-6",
+          "ref": "§§5.1–5.3 · Equation 3",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=7"
+        },
+        {
+          "heading": "Why train the model to leave room for doubt?",
+          "anchor": "paper-7",
+          "ref": "§§5.2, 5.4 · Table 3(D)",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=7"
+        },
+        {
+          "heading": "Can the second choice become the best translation?",
+          "anchor": "paper-8",
+          "ref": "§6.1 · Inference settings",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=8"
+        },
+        {
+          "heading": "How much computation bought that improvement?",
+          "anchor": "paper-9",
+          "ref": "§§5.2, 6.1 · Table 2, note 5",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=8"
+        },
+        {
+          "heading": "Was eight the right number of heads?",
+          "anchor": "paper-10",
+          "ref": "§6.2 · Table 3, groups A–E",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=9"
+        },
+        {
+          "heading": "Could the decoder write a tree?",
+          "anchor": "paper-11",
+          "ref": "§6.3 · Table 4",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=9"
+        },
+        {
+          "heading": "What do the colored lines actually show?",
+          "anchor": "paper-12",
+          "ref": "Appendix · Figures 3–5, §7",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=13"
+        }
+      ],
+      "figures": 17,
+      "controls": 10
     },
     {
       "id": "diffusion",
@@ -22,6 +97,57 @@
       "title": "Denoising Diffusion Probabilistic Models",
       "authors": "Jonathan Ho, Ajay Jain and Pieter Abbeel",
       "source": "https://arxiv.org/abs/2006.11239v2",
+      "tables": 3,
+      "topics": [
+        {
+          "heading": "Why the training target is available",
+          "anchor": "paper-1",
+          "ref": "§2 · Equations 1–7",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
+        },
+        {
+          "heading": "A likelihood bound with three kinds of cost",
+          "anchor": "paper-2",
+          "ref": "§§2–3.1 · Equation 5",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
+        },
+        {
+          "heading": "Turn one noise prediction into a sample",
+          "anchor": "paper-3",
+          "ref": "§3.2 · Equation 11 and Algorithm 2",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=4"
+        },
+        {
+          "heading": "Why denoising resembles following a slope",
+          "anchor": "paper-4",
+          "ref": "§§3.2–3.4 · Equations 12–14",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=4"
+        },
+        {
+          "heading": "Which change actually improved the samples?",
+          "anchor": "paper-5",
+          "ref": "Tables 1–2 · CIFAR-10",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=5"
+        },
+        {
+          "heading": "How one network handles a thousand times",
+          "anchor": "paper-6",
+          "ref": "Appendix B · Architecture and training",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=14"
+        },
+        {
+          "heading": "How many bits buy the last details?",
+          "anchor": "paper-7",
+          "ref": "§4.3 · Table 4",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=13"
+        },
+        {
+          "heading": "What can two faces and a bedroom tell us?",
+          "anchor": "paper-8",
+          "ref": "§4.4 · Figure 8 and Table 3",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=8"
+        }
+      ],
       "figures": 10,
       "controls": 6
     },
@@ -34,6 +160,45 @@
       "title": "Random Forests",
       "authors": "Leo Breiman",
       "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+      "tables": 3,
+      "topics": [
+        {
+          "heading": "How does a tree compare two splits?",
+          "anchor": "paper-1",
+          "ref": "§§3–4 · Forest-RI",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=9"
+        },
+        {
+          "heading": "What changes as the forest grows?",
+          "anchor": "paper-2",
+          "ref": "§§2.1–2.2 · Theorems 1.2 and 2.3",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=6"
+        },
+        {
+          "heading": "Use out-of-bag votes to choose a feature budget",
+          "anchor": "paper-3",
+          "ref": "§§3.1, 4 and 6 · Figure 1 · Table 2",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=10"
+        },
+        {
+          "heading": "What if inputs are weak or training labels are wrong?",
+          "anchor": "paper-4",
+          "ref": "§§7–9 · Table 4",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=16"
+        },
+        {
+          "heading": "What does shuffling one column tell us?",
+          "anchor": "paper-5",
+          "ref": "§10 · Figures 4–6",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=19"
+        },
+        {
+          "heading": "Predict a number by averaging the trees",
+          "anchor": "paper-6",
+          "ref": "§§11–12 · Theorems 11.1–11.2 · Table 6",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=23"
+        }
+      ],
       "figures": 5,
       "controls": 3
     },
@@ -45,8 +210,47 @@
       "headline": "How AI looks things up",
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "authors": "Patrick Lewis et al.",
-      "source": "https://arxiv.org/abs/2005.11401",
-      "figures": 5,
+      "source": "https://arxiv.org/abs/2005.11401v4",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Build the library before a query arrives",
+          "anchor": "paper-1",
+          "ref": "§§2.2–2.3, 3 · Figure 1",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=4"
+        },
+        {
+          "heading": "The correct answer gives credit to a helpful source",
+          "anchor": "paper-2",
+          "ref": "§§2.1, 2.4 · Figure 2",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=3"
+        },
+        {
+          "heading": "Find an answer without enumerating every sentence",
+          "anchor": "paper-3",
+          "ref": "§2.5 · Appendix A",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=4"
+        },
+        {
+          "heading": "Compare open questions, generated clues and verification",
+          "anchor": "paper-4",
+          "ref": "§§3.1–4.4 · Tables 1–4",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=6"
+        },
+        {
+          "heading": "Does learning retrieval help every kind of query?",
+          "anchor": "paper-5",
+          "ref": "§4.5 · Tables 5–6 and Figure 3",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
+        },
+        {
+          "heading": "Can you update an answer by changing the index?",
+          "anchor": "paper-6",
+          "ref": "§4.5 · Index hot-swapping",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
+        }
+      ],
+      "figures": 6,
       "controls": 2
     },
     {
@@ -57,7 +261,40 @@
       "headline": "How to spot objects in one glance",
       "title": "You Only Look Once: Unified, Real-Time Object Detection",
       "authors": "Joseph Redmon et al.",
-      "source": "https://arxiv.org/abs/1506.02640",
+      "source": "https://arxiv.org/abs/1506.02640v5",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Where the single-pass detector gets its features",
+          "anchor": "paper-1",
+          "ref": "§2.1–2.2 · Figure 3",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=3"
+        },
+        {
+          "heading": "Decode all thirty numbers in each cell",
+          "anchor": "paper-2",
+          "ref": "§2 · Figure 2",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=2"
+        },
+        {
+          "heading": "Learn from the winning box and lightly penalize empty boxes",
+          "anchor": "paper-3",
+          "ref": "§2.2 · Equation 3",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=4"
+        },
+        {
+          "heading": "Count what went wrong at a fixed cutoff",
+          "anchor": "paper-4",
+          "ref": "§4.2 · Figure 4",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
+        },
+        {
+          "heading": "Combine complementary detectors and test outside photos",
+          "anchor": "paper-5",
+          "ref": "§4.3–4.5 · Tables 2–3 · Figure 5",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
+        }
+      ],
       "figures": 5,
       "controls": 2
     },
@@ -69,9 +306,42 @@
       "headline": "Learning without changing too much",
       "title": "Proximal Policy Optimization Algorithms",
       "authors": "John Schulman et al.",
-      "source": "https://arxiv.org/abs/1707.06347",
-      "figures": 6,
-      "controls": 2
+      "source": "https://arxiv.org/abs/1707.06347v2",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why does the ratio refer to the policy that collected the data?",
+          "anchor": "paper-1",
+          "ref": "§2–3 · Equations 1–7",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=3"
+        },
+        {
+          "heading": "How does PPO estimate an advantage from a short trajectory?",
+          "anchor": "paper-2",
+          "ref": "§5 · Equations 9–12 and Algorithm 1",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=5"
+        },
+        {
+          "heading": "What does optimizing the policy also involve?",
+          "anchor": "paper-3",
+          "ref": "§3 and §5 · Equation 9 and Algorithm 1",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=5"
+        },
+        {
+          "heading": "What if you penalize overall change instead?",
+          "anchor": "paper-4",
+          "ref": "§2.2 and §4 · Equations 3–5 and 8",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=4"
+        },
+        {
+          "heading": "What changes when success means learning sooner?",
+          "anchor": "paper-5",
+          "ref": "§6.2–6.4 · Figures 3–4 and Table 2",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=8"
+        }
+      ],
+      "figures": 7,
+      "controls": 3
     },
     {
       "id": "shannon",
@@ -82,8 +352,53 @@
       "title": "A Mathematical Theory of Communication",
       "authors": "Claude E. Shannon",
       "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
-      "figures": 5,
-      "controls": 4
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Why do long blocks compress better?",
+          "anchor": "paper-1",
+          "ref": "§7 · Theorems 3–4",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=13"
+        },
+        {
+          "heading": "The channel can have a speed limit even without noise",
+          "anchor": "paper-2",
+          "ref": "§§1, 8–9 · Theorems 1, 8 and 9",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=16"
+        },
+        {
+          "heading": "Define information by what the receiver learns",
+          "anchor": "paper-3",
+          "ref": "§§12–16 · Theorems 10–11",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=20"
+        },
+        {
+          "heading": "Correct a flip without repeating every bit",
+          "anchor": "paper-4",
+          "ref": "§17 · Hamming’s seven-symbol example",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=28"
+        },
+        {
+          "heading": "What changes when signals are continuous?",
+          "anchor": "paper-5",
+          "ref": "§§19–24 · Table I · Theorem 16",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=40"
+        },
+        {
+          "heading": "How much can a noisy analog radio carry?",
+          "anchor": "paper-6",
+          "ref": "§§24–26 · Theorems 16–17 and 19–20",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=43"
+        },
+        {
+          "heading": "How many bits buy an acceptable reconstruction?",
+          "anchor": "paper-7",
+          "ref": "§§27–29 · Theorems 21–23",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=50"
+        }
+      ],
+      "figures": 6,
+      "controls": 5
     },
     {
       "id": "backprop",
@@ -94,7 +409,40 @@
       "title": "Learning Representations by Back-Propagating Errors",
       "authors": "David E. Rumelhart, Geoffrey E. Hinton & Ronald J. Williams",
       "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
-      "figures": 5,
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why does a hidden unit make symmetry possible?",
+          "anchor": "paper-1",
+          "ref": "Figure 1 · discussion on p. 535",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        },
+        {
+          "heading": "Add the slopes when a unit has two downstream effects",
+          "anchor": "paper-2",
+          "ref": "Equations 5–7",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        },
+        {
+          "heading": "Why start with different weights, and why use momentum?",
+          "anchor": "paper-3",
+          "ref": "Equations 8–9 · Figure 1",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        },
+        {
+          "heading": "Read the family-tree experiment as a generalization test",
+          "anchor": "paper-4",
+          "ref": "Figures 2–4",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        },
+        {
+          "heading": "Reuse one weight over several time steps",
+          "anchor": "paper-5",
+          "ref": "Figure 5 · Equations 5–7",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        }
+      ],
+      "figures": 6,
       "controls": 3
     },
     {
@@ -106,8 +454,41 @@
       "title": "Support-Vector Networks",
       "authors": "Corinna Cortes & Vladimir Vapnik",
       "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf",
-      "figures": 5,
-      "controls": 3
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why does a wider margin mean smaller weights?",
+          "anchor": "paper-1",
+          "ref": "§2.1 · Equations 6–14 · Figure 2",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=5"
+        },
+        {
+          "heading": "How much does a mistake cost?",
+          "anchor": "paper-2",
+          "ref": "§3 · Equations 21–24",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=8"
+        },
+        {
+          "heading": "How do support vectors become the prediction rule?",
+          "anchor": "paper-3",
+          "ref": "§§2.1–2.2 and 5.1 · Figures 3–4",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=6"
+        },
+        {
+          "heading": "Compute an expanded dot product without expanding the points",
+          "anchor": "paper-4",
+          "ref": "§§4–5.2 · Equation 39",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=13"
+        },
+        {
+          "heading": "What did the digit studies establish?",
+          "anchor": "paper-5",
+          "ref": "§§5.3, 6.2.1 and 6.2.2 · Tables 2–3 · Figure 9",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=16"
+        }
+      ],
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "xgboost",
@@ -117,7 +498,46 @@
       "headline": "How trees fix each other’s mistakes",
       "title": "XGBoost: A Scalable Tree Boosting System",
       "authors": "Tianqi Chen & Carlos Guestrin",
-      "source": "https://arxiv.org/abs/1603.02754",
+      "source": "https://arxiv.org/abs/1603.02754v3",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Fit a correction to the shape of the loss",
+          "anchor": "paper-1",
+          "ref": "§2.2 · Equations 2–5",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=2"
+        },
+        {
+          "heading": "Check one split using the aggregated derivatives",
+          "anchor": "paper-2",
+          "ref": "§2.2 · Equations 4–7 · Figure 2",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
+        },
+        {
+          "heading": "Make many small changes and sometimes use fewer features",
+          "anchor": "paper-3",
+          "ref": "§2.3 · Table 3",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
+        },
+        {
+          "heading": "Choose candidate cutoffs by weighted rank",
+          "anchor": "paper-4",
+          "ref": "§§3.1–3.3 · Algorithms 1–2 · Figure 3",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=4"
+        },
+        {
+          "heading": "Make the scans fit the hardware",
+          "anchor": "paper-5",
+          "ref": "§§3.4, 4.1–4.3 · Figures 4–9",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=5"
+        },
+        {
+          "heading": "What did the benchmarks measure?",
+          "anchor": "paper-6",
+          "ref": "§§6.2–6.6 · Tables 2–4 · Figures 11–13",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=8"
+        }
+      ],
       "figures": 5,
       "controls": 3
     },
@@ -129,7 +549,46 @@
       "headline": "A shortcut through deep networks",
       "title": "Deep Residual Learning for Image Recognition",
       "authors": "Kaiming He et al.",
-      "source": "https://arxiv.org/abs/1512.03385",
+      "source": "https://arxiv.org/abs/1512.03385v1",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why did the deeper plain network train worse?",
+          "anchor": "paper-1",
+          "ref": "§1 · Figure 1 · §4.1 · Figure 4",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=5"
+        },
+        {
+          "heading": "What does a shortcut contribute during backpropagation?",
+          "anchor": "paper-2",
+          "ref": "§3.1–3.2 · Equations 1–2 · Figure 2",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=3"
+        },
+        {
+          "heading": "Follow the feature map through the image network",
+          "anchor": "paper-3",
+          "ref": "§3.3–3.4 · Figure 3 · Table 1",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=4"
+        },
+        {
+          "heading": "Make room for more layers with a bottleneck",
+          "anchor": "paper-4",
+          "ref": "§4.1 · Figure 5 · Tables 1 and 3",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=6"
+        },
+        {
+          "heading": "When did an extra thousand layers stop helping?",
+          "anchor": "paper-5",
+          "ref": "§4.2 · Table 6 · Figures 6–7",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=7"
+        },
+        {
+          "heading": "Reuse the learned visual features for detection",
+          "anchor": "paper-6",
+          "ref": "§4.3 · Tables 7–8 · Appendix A",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
+        }
+      ],
       "figures": 6,
       "controls": 3
     },
@@ -141,7 +600,40 @@
       "headline": "When two networks compete",
       "title": "Generative Adversarial Nets",
       "authors": "Ian Goodfellow et al.",
-      "source": "https://arxiv.org/abs/1406.2661",
+      "source": "https://arxiv.org/abs/1406.2661v1",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Write the game as two measurable goals",
+          "anchor": "paper-1",
+          "ref": "§3 · Equation 1 · Algorithm 1",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=3"
+        },
+        {
+          "heading": "Why did the generator need a stronger signal?",
+          "anchor": "paper-2",
+          "ref": "§3 · Equation 1 and following discussion",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=3"
+        },
+        {
+          "heading": "Why does a perfect discriminator settle on fifty-fifty?",
+          "anchor": "paper-3",
+          "ref": "§4.1 · Proposition 1 · Theorem 1 · Equations 2–6",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=4"
+        },
+        {
+          "heading": "Check fidelity and variety with the experiments",
+          "anchor": "paper-4",
+          "ref": "§5 · Table 1 · Figures 2–3",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=6"
+        },
+        {
+          "heading": "What the method makes easy, and what it leaves hard",
+          "anchor": "paper-5",
+          "ref": "§6 · Table 2 · §7",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
+        }
+      ],
       "figures": 6,
       "controls": 4
     },
@@ -153,7 +645,46 @@
       "headline": "Learning to read in both directions",
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "authors": "Jacob Devlin et al.",
-      "source": "https://arxiv.org/abs/1810.04805",
+      "source": "https://arxiv.org/abs/1810.04805v2",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Pack both sides of a task into one sequence",
+          "anchor": "paper-1",
+          "ref": "§3 · Figure 2 · Appendix A.5",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=5"
+        },
+        {
+          "heading": "What exactly does pre-training optimize?",
+          "anchor": "paper-2",
+          "ref": "§3.1 · Appendix A.1–A.2",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=13"
+        },
+        {
+          "heading": "Test what bidirectionality and next-sentence prediction add",
+          "anchor": "paper-3",
+          "ref": "§5.1 · Table 5",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=8"
+        },
+        {
+          "heading": "Teach the reader to withhold an answer",
+          "anchor": "paper-4",
+          "ref": "§4.2–4.3 · Tables 2–3",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=7"
+        },
+        {
+          "heading": "How broadly did the same encoder transfer?",
+          "anchor": "paper-5",
+          "ref": "§4.1 and §4.4 · Tables 1 and 4",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=6"
+        },
+        {
+          "heading": "Choose between updating the encoder and freezing it",
+          "anchor": "paper-6",
+          "ref": "§5.2–5.3 · Tables 6–7",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=9"
+        }
+      ],
       "figures": 6,
       "controls": 3
     },
@@ -165,8 +696,41 @@
       "headline": "How words become coordinates",
       "title": "Efficient Estimation of Word Representations in Vector Space",
       "authors": "Tomas Mikolov et al.",
-      "source": "https://arxiv.org/abs/1301.3781",
-      "figures": 6,
+      "source": "https://arxiv.org/abs/1301.3781v3",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "What did the authors remove from a language model?",
+          "anchor": "paper-1",
+          "ref": "§§2.1–3.2 · Equations 2–5",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=3"
+        },
+        {
+          "heading": "A tree scores the word without visiting every word",
+          "anchor": "paper-2",
+          "ref": "§2.1 · Hierarchical softmax",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=3"
+        },
+        {
+          "heading": "Distant words get fewer chances to teach",
+          "anchor": "paper-3",
+          "ref": "§3.2 · Figure 1",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=4"
+        },
+        {
+          "heading": "Where did extra training time pay off?",
+          "anchor": "paper-4",
+          "ref": "§4.2–4.4 · Tables 2, 5 and 6",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=8"
+        },
+        {
+          "heading": "Analogy and sentence completion test different skills",
+          "anchor": "paper-5",
+          "ref": "§§4.1, 4.5, 5 · Tables 1, 7 and 8",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=9"
+        }
+      ],
+      "figures": 7,
       "controls": 3
     },
     {
@@ -178,6 +742,39 @@
       "title": "GloVe: Global Vectors for Word Representation",
       "authors": "Jeffrey Pennington et al.",
       "source": "https://aclanthology.org/D14-1162/",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why does a difference between vectors encode a ratio?",
+          "anchor": "paper-1",
+          "ref": "§3 · Equations 3–8 and Table 1",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=3"
+        },
+        {
+          "heading": "Why train on pairs that were actually seen?",
+          "anchor": "paper-2",
+          "ref": "§3 · Equations 7–9 and Figure 1",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=4"
+        },
+        {
+          "heading": "What changes when counts are collected first?",
+          "anchor": "paper-3",
+          "ref": "§§3.1–3.2 · Equations 10–21",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=5"
+        },
+        {
+          "heading": "Corpus, window and width move different scores",
+          "anchor": "paper-4",
+          "ref": "§§4.2, 4.4–4.7 · Figures 2–4 and Table 2",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=9"
+        },
+        {
+          "heading": "Similar words and useful features are separate tests",
+          "anchor": "paper-5",
+          "ref": "§§4.1–4.3 · Tables 3–4",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=8"
+        }
+      ],
       "figures": 5,
       "controls": 2
     },
@@ -189,7 +786,40 @@
       "headline": "How context changes a word",
       "title": "Deep Contextualized Word Representations",
       "authors": "Matthew E. Peters et al.",
-      "source": "https://arxiv.org/abs/1802.05365",
+      "source": "https://arxiv.org/abs/1802.05365v2",
+      "tables": 3,
+      "topics": [
+        {
+          "heading": "What travels through the two language models?",
+          "anchor": "paper-1",
+          "ref": "§§3.1–3.4 · Appendix A",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=4"
+        },
+        {
+          "heading": "Learn a mix, a scale and a place to insert it",
+          "anchor": "paper-2",
+          "ref": "§§3.2–3.3, 5.1–5.2 · Equation 1 and Tables 2–3",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=6"
+        },
+        {
+          "heading": "How do you test what a layer knows?",
+          "anchor": "paper-3",
+          "ref": "§5.3 · Tables 4–6",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=7"
+        },
+        {
+          "heading": "Pretraining changes how much labeled data you need",
+          "anchor": "paper-4",
+          "ref": "§§3.4, 5.4–5.5 · Figures 1–2 and Appendix Table 7",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=8"
+        },
+        {
+          "heading": "Read the six task scores in their own units",
+          "anchor": "paper-5",
+          "ref": "§4 · Table 1",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=5"
+        }
+      ],
       "figures": 5,
       "controls": 3
     },
@@ -201,7 +831,40 @@
       "headline": "How to adapt a model with less memory",
       "title": "LoRA: Low-Rank Adaptation of Large Language Models",
       "authors": "Edward J. Hu et al.",
-      "source": "https://arxiv.org/abs/2106.09685",
+      "source": "https://arxiv.org/abs/2106.09685v2",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Why start one factor at zero and the other at random?",
+          "anchor": "paper-1",
+          "ref": "§4.1 · Figure 1 and Equation 3",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=4"
+        },
+        {
+          "heading": "Where to spend one budget across the attention layer",
+          "anchor": "paper-2",
+          "ref": "§§4.2, 7.1–7.2 · Tables 5–6",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=10"
+        },
+        {
+          "heading": "Optimizer memory, stored changes and latency differ",
+          "anchor": "paper-3",
+          "ref": "§§3, 4.1–4.2 · Table 1 and footnotes 4–5",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=5"
+        },
+        {
+          "heading": "How the comparisons span classification and generation",
+          "anchor": "paper-4",
+          "ref": "§§5.1–5.5 · Tables 2–4 and Figure 2",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=8"
+        },
+        {
+          "heading": "Which directions does a small correction recover?",
+          "anchor": "paper-5",
+          "ref": "§§7.2–7.3 · Figures 3–4 and Table 7",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=11"
+        }
+      ],
       "figures": 5,
       "controls": 3
     },
@@ -213,7 +876,58 @@
       "headline": "Learning from examples in a prompt",
       "title": "Language Models are Few-Shot Learners",
       "authors": "Tom B. Brown et al.",
-      "source": "https://arxiv.org/abs/2005.14165",
+      "source": "https://arxiv.org/abs/2005.14165v4",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "What actually scaled from the smallest model to 175B?",
+          "anchor": "paper-1",
+          "ref": "§§2.1, 2.3 · Table 2.1 and Figures 2.2, 3.1",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=8"
+        },
+        {
+          "heading": "How the training mix sampled 300 billion tokens",
+          "anchor": "paper-2",
+          "ref": "§2.2 · Table 2.2 and Appendix A",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=9"
+        },
+        {
+          "heading": "How were prompts and answers scored?",
+          "anchor": "paper-3",
+          "ref": "§2.4 · Figure 2.1 and Appendix G",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=10"
+        },
+        {
+          "heading": "Examples helped on several tasks and barely moved others",
+          "anchor": "paper-4",
+          "ref": "§§3.1–3.8 · Tables 3.1–3.8",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=19"
+        },
+        {
+          "heading": "Synthetic tasks probe what a prompt can teach on the spot",
+          "anchor": "paper-5",
+          "ref": "§§3.9.1–3.9.3 · Tables 3.9–3.10 and Figure 3.12",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=23"
+        },
+        {
+          "heading": "A convincing continuation can still change the facts",
+          "anchor": "paper-6",
+          "ref": "§§3.9.4–3.9.6 · Tables 3.11–3.12 and Figure 3.17",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=27"
+        },
+        {
+          "heading": "Audit what was already in the training set",
+          "anchor": "paper-7",
+          "ref": "§§4–5 · Figures 4.1–4.2 and Appendix C",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=32"
+        },
+        {
+          "heading": "Scale leaves questions about bias, misuse and cost",
+          "anchor": "paper-8",
+          "ref": "§§6.1–6.3 · Figure 6.1 and Tables 6.1–6.2",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=39"
+        }
+      ],
       "figures": 5,
       "controls": 3
     },
@@ -225,7 +939,46 @@
       "headline": "What a scene looks like from another angle",
       "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
       "authors": "Ben Mildenhall et al.",
-      "source": "https://arxiv.org/abs/2003.08934",
+      "source": "https://arxiv.org/abs/2003.08934v2",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "One position, different looks",
+          "anchor": "paper-1",
+          "ref": "§3 · Figures 2–3 · Appendix A, Figure 7",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=5"
+        },
+        {
+          "heading": "Derive the color weights along a camera ray",
+          "anchor": "paper-2",
+          "ref": "§4 · Equations 1–3",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=6"
+        },
+        {
+          "heading": "Give the network coordinates at several scales",
+          "anchor": "paper-3",
+          "ref": "§5.1 · Equation 4 · Figure 4",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=7"
+        },
+        {
+          "heading": "Train both passes, then render with the fine pass",
+          "anchor": "paper-4",
+          "ref": "§5.2–5.3 · Equations 5–6",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=9"
+        },
+        {
+          "heading": "Check what each component contributed",
+          "anchor": "paper-5",
+          "ref": "§6.4 · Table 2",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=14"
+        },
+        {
+          "heading": "Understand which views the test actually holds out",
+          "anchor": "paper-6",
+          "ref": "§6.1–6.3 · Table 1 · Appendix A",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=10"
+        }
+      ],
       "figures": 6,
       "controls": 4
     },
@@ -237,7 +990,40 @@
       "headline": "Reading a picture in patches",
       "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
       "authors": "Alexey Dosovitskiy et al.",
-      "source": "https://arxiv.org/abs/2010.11929",
+      "source": "https://arxiv.org/abs/2010.11929v2",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Follow one turn through a ViT encoder block",
+          "anchor": "paper-1",
+          "ref": "§3.1 · Equations 1–4 · Appendix A",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=3"
+        },
+        {
+          "heading": "Change the resolution while preserving the patch rule",
+          "anchor": "paper-2",
+          "ref": "§3.2 · Appendix B.1",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=4"
+        },
+        {
+          "heading": "Measure how scale changes the useful model size",
+          "anchor": "paper-3",
+          "ref": "§4.1 and §4.3 · Figures 3–4 · Appendix D.1, Table 5",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=15"
+        },
+        {
+          "heading": "Compare pure, hybrid, and convolutional models",
+          "anchor": "paper-4",
+          "ref": "§4.2 and §4.4 · Tables 1–2 · Figure 5",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=7"
+        },
+        {
+          "heading": "Inspect what the model learned about flat images",
+          "anchor": "paper-5",
+          "ref": "§4.5 · Figures 6–7 · Appendix D.3–D.4",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=8"
+        }
+      ],
       "figures": 6,
       "controls": 2
     },
@@ -249,9 +1035,48 @@
       "headline": "A map of possible drawings",
       "title": "Auto-Encoding Variational Bayes",
       "authors": "Diederik P. Kingma and Max Welling",
-      "source": "https://arxiv.org/abs/1312.6114",
-      "figures": 6,
-      "controls": 4
+      "source": "https://arxiv.org/abs/1312.6114v11",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Which way does the model run?",
+          "anchor": "paper-1",
+          "ref": "§2.1 · Figure 1",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=2"
+        },
+        {
+          "heading": "Two KL divergences do different jobs",
+          "anchor": "paper-2",
+          "ref": "§2.2 · Equations 1–3",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=3"
+        },
+        {
+          "heading": "How to differentiate a random draw",
+          "anchor": "paper-3",
+          "ref": "§§2.3–2.4 · Algorithm 1",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=4"
+        },
+        {
+          "heading": "What does the decoder predict?",
+          "anchor": "paper-4",
+          "ref": "§3 · Appendix C",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=11"
+        },
+        {
+          "heading": "What did the wake-sleep comparison test?",
+          "anchor": "paper-5",
+          "ref": "§5 · Figure 2",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=7"
+        },
+        {
+          "heading": "A second experiment checks the bound",
+          "anchor": "paper-6",
+          "ref": "Figure 3 · Appendices D–F",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=8"
+        }
+      ],
+      "figures": 7,
+      "controls": 5
     },
     {
       "id": "clip",
@@ -261,9 +1086,54 @@
       "headline": "How images and words find each other",
       "title": "Learning Transferable Visual Models From Natural Language Supervision",
       "authors": "Alec Radford et al.",
-      "source": "https://arxiv.org/abs/2103.00020",
-      "figures": 6,
-      "controls": 4
+      "source": "https://arxiv.org/abs/2103.00020v1",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Why match captions instead of writing them?",
+          "anchor": "paper-1",
+          "ref": "§§2.2–2.3 · Figure 2",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=3"
+        },
+        {
+          "heading": "How one batch produces a billion comparisons",
+          "anchor": "paper-2",
+          "ref": "Figure 3 · §§2.4–2.5",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=4"
+        },
+        {
+          "heading": "What is trained and what can be reused?",
+          "anchor": "paper-3",
+          "ref": "§§2.4–2.5 · Training",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=5"
+        },
+        {
+          "heading": "Can a sentence make a better classifier?",
+          "anchor": "paper-4",
+          "ref": "§3.1 · Figures 4–5",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=8"
+        },
+        {
+          "heading": "Will the accuracy travel to new photos?",
+          "anchor": "paper-5",
+          "ref": "§3.3 · Figures 14–15",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=15"
+        },
+        {
+          "heading": "What did the evaluation rule out?",
+          "anchor": "paper-6",
+          "ref": "§4 · Table 2 and §5",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=17"
+        },
+        {
+          "heading": "How a label list changes who gets hurt",
+          "anchor": "paper-7",
+          "ref": "§7 · Table 7",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=22"
+        }
+      ],
+      "figures": 7,
+      "controls": 5
     },
     {
       "id": "latent",
@@ -273,9 +1143,54 @@
       "headline": "Drawing in a smaller space",
       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
       "authors": "Robin Rombach et al.",
-      "source": "https://arxiv.org/abs/2112.10752",
-      "figures": 6,
-      "controls": 4
+      "source": "https://arxiv.org/abs/2112.10752v2",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Which details survive compression?",
+          "anchor": "paper-1",
+          "ref": "§3.1 · Perceptual image compression",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=3"
+        },
+        {
+          "heading": "What gets updated during denoising?",
+          "anchor": "paper-2",
+          "ref": "§§3.2–3.3 · Equations 2–3 and Figure 3",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=4"
+        },
+        {
+          "heading": "How small should the grid be?",
+          "anchor": "paper-3",
+          "ref": "§4.1 · Figures 6–7",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
+        },
+        {
+          "heading": "How strongly should a prompt steer the picture?",
+          "anchor": "paper-4",
+          "ref": "§4.3 · Table 2",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
+        },
+        {
+          "heading": "Which pictures disappear when scores improve?",
+          "anchor": "paper-5",
+          "ref": "Tables 1 and 3 · ImageNet",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=7"
+        },
+        {
+          "heading": "What does it mean to restore an image?",
+          "anchor": "paper-6",
+          "ref": "§§4.4–4.5 · Tables 4–6",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=8"
+        },
+        {
+          "heading": "When does the first stage become a liability?",
+          "anchor": "paper-7",
+          "ref": "Table 7 · Limitations and societal impact",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=9"
+        }
+      ],
+      "figures": 7,
+      "controls": 5
     },
     {
       "id": "dqn",
@@ -285,9 +1200,42 @@
       "headline": "How a computer learns from rewards",
       "title": "Playing Atari with Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
-      "source": "https://arxiv.org/abs/1312.5602",
-      "figures": 6,
-      "controls": 3
+      "source": "https://arxiv.org/abs/1312.5602v1",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "What counts as the same situation?",
+          "anchor": "paper-1",
+          "ref": "§2 and §4.1",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=5"
+        },
+        {
+          "heading": "Why does the target use the best next move?",
+          "anchor": "paper-2",
+          "ref": "§2 · Equations 1–3",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=3"
+        },
+        {
+          "heading": "Who tried the move and who gets credit?",
+          "anchor": "paper-3",
+          "ref": "§4 · Algorithm 1",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=5"
+        },
+        {
+          "heading": "What made the seven-game experiment comparable?",
+          "anchor": "paper-4",
+          "ref": "§5–5.2 · Figures 2–3",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=6"
+        },
+        {
+          "heading": "How much did the result vary by game?",
+          "anchor": "paper-5",
+          "ref": "§5.3 · Table 1",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=8"
+        }
+      ],
+      "figures": 7,
+      "controls": 4
     },
     {
       "id": "dreamer",
@@ -297,9 +1245,42 @@
       "headline": "Practicing in an imagined world",
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
       "authors": "Danijar Hafner et al.",
-      "source": "https://arxiv.org/abs/1912.01603",
-      "figures": 6,
-      "controls": 2
+      "source": "https://arxiv.org/abs/1912.01603v3",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "What does the world model remember?",
+          "anchor": "paper-1",
+          "ref": "§2 and §4 · Equations 1 and 9–10",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=6"
+        },
+        {
+          "heading": "What does the critic add to an imagined return?",
+          "anchor": "paper-2",
+          "ref": "§3 · Equations 4–6 and Figure 4",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=4"
+        },
+        {
+          "heading": "How can a future imagined reward change an early push?",
+          "anchor": "paper-3",
+          "ref": "§3 · Equations 3 and 7–8",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=5"
+        },
+        {
+          "heading": "Why learn an actor if the model can already plan?",
+          "anchor": "paper-4",
+          "ref": "§2–3, §6 and Appendix D · Figures 4 and 10",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=17"
+        },
+        {
+          "heading": "Which parts of the evidence concern experience, compute or representation?",
+          "anchor": "paper-5",
+          "ref": "§6 · Figures 6 and 8",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=8"
+        }
+      ],
+      "figures": 7,
+      "controls": 3
     },
     {
       "id": "shades",
@@ -310,8 +1291,41 @@
       "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
       "authors": "Joy Buolamwini and Timnit Gebru",
       "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
-      "figures": 5,
-      "controls": 2
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "The benchmark was built for an audit",
+          "anchor": "paper-1",
+          "ref": "§3.1–3.5 · Tables 1–3 · Figure 3",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=7"
+        },
+        {
+          "heading": "Follow the denominator through the audit",
+          "anchor": "paper-2",
+          "ref": "§4.2–4.4 · Table 4 · Supplement Tables 1–2",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
+        },
+        {
+          "heading": "The three products showed different error patterns",
+          "anchor": "paper-3",
+          "ref": "§4.4–4.5 · Table 4",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
+        },
+        {
+          "heading": "What did the more consistent photos test?",
+          "anchor": "paper-4",
+          "ref": "§4.4, §4.7 · Table 5",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=10"
+        },
+        {
+          "heading": "What a confidence score could and could not reveal",
+          "anchor": "paper-5",
+          "ref": "§4.6–5 · Figure 4",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11"
+        }
+      ],
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "datasheets",
@@ -321,9 +1335,42 @@
       "headline": "Where did the training data come from?",
       "title": "Datasheets for Datasets",
       "authors": "Timnit Gebru et al.",
-      "source": "https://arxiv.org/abs/1803.09010",
-      "figures": 5,
-      "controls": 2
+      "source": "https://arxiv.org/abs/1803.09010v8",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Start the questions before collecting the first file",
+          "anchor": "paper-1",
+          "ref": "§1–3 · Development process and workflow",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=3"
+        },
+        {
+          "heading": "Design the composition and collection records together",
+          "anchor": "paper-2",
+          "ref": "§3.1–3.3 · Motivation, composition and collection",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=5"
+        },
+        {
+          "heading": "Reconstruct the movie-review example",
+          "anchor": "paper-3",
+          "ref": "Appendix · Figures 1–3",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=17"
+        },
+        {
+          "heading": "Distribution and maintenance matter after publication",
+          "anchor": "paper-4",
+          "ref": "§3.6–3.7 · Appendix, Figures 3–4",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=9"
+        },
+        {
+          "heading": "Use unknowns to improve the next release",
+          "anchor": "paper-5",
+          "ref": "§3.5, §4 · Impact and challenges",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=10"
+        }
+      ],
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "cards",
@@ -333,9 +1380,42 @@
       "headline": "What should a model tell you?",
       "title": "Model Cards for Model Reporting",
       "authors": "Margaret Mitchell et al.",
-      "source": "https://arxiv.org/abs/1810.03993",
-      "figures": 5,
-      "controls": 2
+      "source": "https://arxiv.org/abs/1810.03993v2",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Build a card that another team can use",
+          "anchor": "paper-1",
+          "ref": "§4.1–4.3, §4.5–4.9 · Figure 1",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=3"
+        },
+        {
+          "heading": "The same four cells answer four different questions",
+          "anchor": "paper-2",
+          "ref": "§4.4.1 · Classification systems",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=5"
+        },
+        {
+          "heading": "How much evidence is there for a difference?",
+          "anchor": "paper-3",
+          "ref": "§4.4.3, §4.7, §5.1 · Figure 2",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=7"
+        },
+        {
+          "heading": "A rating curve can test separation without choosing a threshold",
+          "anchor": "paper-4",
+          "ref": "§4.4.2, §5.2 · Figure 3",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=8"
+        },
+        {
+          "heading": "Make room for missing evidence and ethical questions",
+          "anchor": "paper-5",
+          "ref": "§4.3–4.9, §6",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=6"
+        }
+      ],
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "matching",
@@ -345,7 +1425,40 @@
       "headline": "Recognizing something after one example",
       "title": "Matching Networks for One Shot Learning",
       "authors": "Oriol Vinyals et al.",
-      "source": "https://arxiv.org/abs/1606.04080",
+      "source": "https://arxiv.org/abs/1606.04080v2",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Which part is learned and which part comes from the examples?",
+          "anchor": "paper-1",
+          "ref": "§2.1–2.1.1 · Equation 1 and Figure 1",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=2"
+        },
+        {
+          "heading": "How can a reference set change what the model notices?",
+          "anchor": "paper-2",
+          "ref": "§2.1.2 and Appendix A · Equations 3–6",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=10"
+        },
+        {
+          "heading": "What exactly does a training episode optimize?",
+          "anchor": "paper-3",
+          "ref": "§2.2 · Equation 2",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=4"
+        },
+        {
+          "heading": "When did full context and more examples help?",
+          "anchor": "paper-4",
+          "ref": "§4.1.1–4.1.2 · Tables 1–3",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=7"
+        },
+        {
+          "heading": "Does the same scheme work when the examples are sentences?",
+          "anchor": "paper-5",
+          "ref": "§4.1.3 · One-shot language modeling",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=8"
+        }
+      ],
       "figures": 6,
       "controls": 2
     },
@@ -357,7 +1470,40 @@
       "headline": "Learning a good place to start",
       "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
       "authors": "Chelsea Finn et al.",
-      "source": "https://arxiv.org/abs/1703.03400",
+      "source": "https://arxiv.org/abs/1703.03400v3",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "What is a training example at the outer level?",
+          "anchor": "paper-1",
+          "ref": "§2.1–2.2 · Figure 1 and Algorithm 1",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=2"
+        },
+        {
+          "heading": "What changes when you differentiate through the inner step?",
+          "anchor": "paper-2",
+          "ref": "§2.2–3.1 · Equation 1 and Algorithm 2",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=3"
+        },
+        {
+          "heading": "What does the sine-wave trial actually test?",
+          "anchor": "paper-3",
+          "ref": "§5.1 · Figures 2–3 and Appendix C Table 2",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=6"
+        },
+        {
+          "heading": "How does fast adaptation show up in image recognition?",
+          "anchor": "paper-4",
+          "ref": "§5.2 · Table 1",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=7"
+        },
+        {
+          "heading": "What replaces the support examples for a controller?",
+          "anchor": "paper-5",
+          "ref": "§3.2 and §5.3 · Algorithm 3 and Figures 4–5",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=8"
+        }
+      ],
       "figures": 6,
       "controls": 2
     },
@@ -369,7 +1515,40 @@
       "headline": "Learning from the center of a group",
       "title": "Prototypical Networks for Few-shot Learning",
       "authors": "Jake Snell et al.",
-      "source": "https://arxiv.org/abs/1703.05175",
+      "source": "https://arxiv.org/abs/1703.05175v2",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Why does averaging work with squared distance?",
+          "anchor": "paper-1",
+          "ref": "§2.2–2.3 · Equations 1–6",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
+        },
+        {
+          "heading": "How does a distance rule become a linear classifier?",
+          "anchor": "paper-2",
+          "ref": "§2.4 · Equations 7–8",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=4"
+        },
+        {
+          "heading": "What does a training episode change?",
+          "anchor": "paper-3",
+          "ref": "§2.2 and §2.5–2.6 · Algorithm 1",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
+        },
+        {
+          "heading": "Why can training with more choices help a five-way test?",
+          "anchor": "paper-4",
+          "ref": "§3.1–3.2 and Appendix B · Figure 2 and Table 5",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=13"
+        },
+        {
+          "heading": "Where does a prototype come from with zero labeled photographs?",
+          "anchor": "paper-5",
+          "ref": "§2.7 and §3.3 · Figure 1 and Table 3",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=7"
+        }
+      ],
       "figures": 6,
       "controls": 3
     },
@@ -381,8 +1560,41 @@
       "headline": "How neighbors share information",
       "title": "Semi-Supervised Classification with Graph Convolutional Networks",
       "authors": "Thomas N. Kipf and Max Welling",
-      "source": "https://arxiv.org/abs/1609.02907",
-      "figures": 5,
+      "source": "https://arxiv.org/abs/1609.02907v4",
+      "tables": 2,
+      "topics": [
+        {
+          "heading": "Why call it a convolution?",
+          "anchor": "paper-1",
+          "ref": "§2.1–2.2 · Equations 3–8",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=2"
+        },
+        {
+          "heading": "What can the network learn from two labels?",
+          "anchor": "paper-2",
+          "ref": "§3.1 · Equations 9–10",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=4"
+        },
+        {
+          "heading": "How did the authors test different kinds of links?",
+          "anchor": "paper-3",
+          "ref": "§5.1–5.2 · Table 1",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=5"
+        },
+        {
+          "heading": "What did the graph and renormalization each add?",
+          "anchor": "paper-4",
+          "ref": "§6.1–6.2 · Tables 2–3",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=7"
+        },
+        {
+          "heading": "Sparse computation can still run out of memory",
+          "anchor": "paper-5",
+          "ref": "§6.3–7.2 · Figure 2 · Appendix B",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=8"
+        }
+      ],
+      "figures": 6,
       "controls": 2
     },
     {
@@ -393,8 +1605,41 @@
       "headline": "How to understand an unseen node",
       "title": "Inductive Representation Learning on Large Graphs",
       "authors": "William L. Hamilton et al.",
-      "source": "https://arxiv.org/abs/1706.02216",
-      "figures": 5,
+      "source": "https://arxiv.org/abs/1706.02216v4",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Follow the computation in a real batch",
+          "anchor": "paper-1",
+          "ref": "§3.1 · Algorithm 1 · Appendix A, Algorithm 2",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=12"
+        },
+        {
+          "heading": "What can max pooling pick up that a mean dilutes?",
+          "anchor": "paper-2",
+          "ref": "§3.3 · Equations 2–3",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=5"
+        },
+        {
+          "heading": "Learn the recipe even without community labels",
+          "anchor": "paper-3",
+          "ref": "§3.2 · Equation 1",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=5"
+        },
+        {
+          "heading": "Test both later nodes and wholly new graphs",
+          "anchor": "paper-4",
+          "ref": "§4.1–4.2 · Table 1",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=7"
+        },
+        {
+          "heading": "How far should the model look?",
+          "anchor": "paper-5",
+          "ref": "§4.3–5 · Figure 2 · Theorem 1",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=8"
+        }
+      ],
+      "figures": 6,
       "controls": 2
     },
     {
@@ -405,8 +1650,41 @@
       "headline": "Which neighbors should matter most?",
       "title": "Graph Attention Networks",
       "authors": "Petar Veličković et al.",
-      "source": "https://arxiv.org/abs/1710.10903",
-      "figures": 6,
+      "source": "https://arxiv.org/abs/1710.10903v3",
+      "tables": 1,
+      "topics": [
+        {
+          "heading": "Open up the pair-scoring rule",
+          "anchor": "paper-1",
+          "ref": "§2.1 · Equations 1–4",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=3"
+        },
+        {
+          "heading": "Compare graph attention with equal shares",
+          "anchor": "paper-2",
+          "ref": "§2.1–2.2 · Equations 2, 4–6 · Figure 1",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
+        },
+        {
+          "heading": "Why use softmax for papers and sigmoid for proteins?",
+          "anchor": "paper-3",
+          "ref": "§3.1, §3.3 · Table 1",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=6"
+        },
+        {
+          "heading": "Read the citation and protein results together",
+          "anchor": "paper-4",
+          "ref": "§3.4 · Tables 2–3",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=8"
+        },
+        {
+          "heading": "What does the picture of attention show?",
+          "anchor": "paper-5",
+          "ref": "§3.4 · Figure 2 · §4",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=9"
+        }
+      ],
+      "figures": 7,
       "controls": 2
     }
   ]

@@ -6,6 +6,8 @@
 
 Explore AI research through animated illustrations, short explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
 
+The library follows your device theme. The sun or moon control remembers an override in this browser. Each guide has a short illustrated route, an expandable outline and a longer “Inside the paper” section. [Browse the questions and page citations](docs/PAPER-MAP.md) or [read the Transformer audit](docs/TRANSFORMER-AUDIT.md).
+
 ## Run locally
 
 Use Node.js 22 or later. The builder uses only Node built-ins.
@@ -29,6 +31,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 
 - Edit the reading order, introduction on the card, year and topic in `catalog.mjs`.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
+- Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
 - The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.
 - `covers.mjs` draws the card artwork. Shared layout, accessibility controls and illustration primitives live in `src/`.
 - If adding categories, update category coverage in the builder and tests. Rebuild and commit the refreshed `coverage.json` with the source.

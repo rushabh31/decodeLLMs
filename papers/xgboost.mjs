@@ -2,7 +2,7 @@ export default {
   id: 'xgboost',
   title: 'XGBoost: A Scalable Tree Boosting System',
   authors: 'Tianqi Chen & Carlos Guestrin',
-  source: 'https://arxiv.org/abs/1603.02754',
+  source: 'https://arxiv.org/abs/1603.02754v3',
   year: 2016,
   intro: 'A delivery estimate says 20 minutes and the order takes 22. How can a small tree improve the estimate, and how can thousands of these trees be trained quickly?',
   sections: [
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading: 'Size the correction using the mistakes',
-      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add five minutes if it only tried to fit the past. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks.\nAt a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.',
+      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add their average miss, five minutes, before any penalty. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks.\nAt a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.',
       figure: {
         alt: 'Two past delivery misses average five minutes. The learned leaf correction shrinks as the penalty increases.',
         label: 'Penalty on large leaf scores (λ)', min: 0, max: 8, step: 1, value: 2,

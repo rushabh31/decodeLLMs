@@ -294,3 +294,13 @@ The coverage inventory records sources, figure counts and control counts. It can
 - [ ] **Teaching.** Ask a fresh reader to predict the transfer case before opening the answer. If they can only repeat a definition, revise the worked example.
 
 **Handoff.** Give the next reviewer the ID, learner question, primary source locations, toy inputs, one checked calculation, relevant breakpoints, test outcomes and unresolved limitations. Include an image of the most complex figure at its narrowest useful width. Say which checks remain unperformed.
+
+## 9. Read the whole paper
+
+Keep one example moving through the illustrated introduction. Give readers a direct route from there to **Inside the paper** and the transfer question. In the longer section, use the same example to explain assumptions, intermediate calculations, experimental design, controls, important counterexamples and what the data cannot establish. For theory papers, trace the argument and its conditions. For documentation proposals, show who uses each decision and when the record must change.
+
+For numerical comparisons, identify the dataset, denominator, split, metric direction and what changed between rows. Preserve disagreements between text and tables. Mark constructed examples clearly. Cite the audited PDF edition and record the page number from the first sheet. The [paper map](PAPER-MAP.md) and [Transformer audit](TRANSFORMER-AUDIT.md) show the expected level of detail.
+
+### Theme and identity
+
+Set decodeLLMs upright throughout. Use violet for LLMs and gold for the prediction tile. The dark theme uses a deep indigo surface, pale text and lighter violet links. Keep diagram ink and paper together to preserve the meaning of each color. Preview both themes on mobile and desktop. Provide keyboard controls for wide tables, diagrams, the theme and motion.

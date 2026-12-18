@@ -2,7 +2,7 @@ export default {
   id: 'attention',
   title: 'Attention Is All You Need',
   authors: 'Ashish Vaswani et al.',
-  source: 'https://arxiv.org/abs/1706.03762',
+  source: 'https://arxiv.org/abs/1706.03762v5',
   year: 2017,
   intro: 'In “New laws make voting more difficult,” the words “make” and “difficult” belong together. How can a translation model connect them across the sentence?',
   sections: [
@@ -30,7 +30,7 @@ export default {
         },
         note: 'The toy translation uses whole words for clarity. Figure 1 shows the Transformer’s encoder and decoder.'
       },
-      after: 'The encoder runs once for this sentence. The decoder repeats its next-piece calculation until it produces an end marker. First, let’s see how the English descriptions get their context.'
+      after: 'The encoder runs once for this sentence. The decoder repeats its next-piece calculation until it reaches an end marker or the length limit. First, let’s see how the English descriptions get their context.'
     },
     {
       heading: 'Give each token a row and a position',
@@ -41,7 +41,7 @@ export default {
         h: 209,
         draw: (v, g) => {
           const {text, rect, arrow} = g
-          const pos = [(v - 3) / 2, 1 - v / 2]
+          const pos = [Math.sin(v - 1), Math.cos(v - 1)]
           const rows = [[0.8, 0.4], pos, [0.8 + pos[0], 0.4 + pos[1]]]
           const names = ['Token “make”', 'Position ' + v, 'Input row']
           const fills = ['#e6ddff', '#dceaff', '#c8f2e6']
@@ -50,16 +50,16 @@ export default {
             const cx = [106, 322, 538][i]
             return text(cx, 48, names[i], 23, inks[i])
               + row.map((n, j) => rect(cx - 74 + j * 77, 77, 70, 65, fills[i], 8)
-                + text(cx - 39 + j * 77, 117, n.toFixed(1), 25, inks[i])).join('')
+                + text(cx - 39 + j * 77, 117, n.toFixed(2), 23, inks[i])).join('')
           }).join('')
             + text(214, 119, '+', 29, '#202238')
             + arrow(408, 109, 449, 109)
             + text(320, 184, 'Add corresponding numbers', 23)
         },
-        readout: v => 'At position ' + v + ', “make” starts with the row [' + (0.8 + (v - 3) / 2).toFixed(1) + ', ' + (1.4 - v / 2).toFixed(1) + '].',
-        note: 'Toy two-number rows. The original base model used 512 numbers per row and sine and cosine waves for the position rows.'
+        readout: v => 'At position ' + v + ', “make” starts with the row [' + (0.8 + Math.sin(v - 1)).toFixed(2) + ', ' + (0.4 + Math.cos(v - 1)).toFixed(2) + '].',
+        note: 'The first pair of the paper’s 512 position coordinates, counted from zero. The third word uses index 2. The token row is a toy example after scaling.'
       },
-      after: 'Attention’s comparisons alone would give no special status to the third token. Changing the order while carrying along each token’s numbers would simply rearrange the rows. Adding positions lets the model distinguish sequences made of the same pieces.',
+      after: 'Without position information, the encoder’s self-attention gives no special status to the third token. Changing the order while carrying along each token’s numbers would simply rearrange the rows. Adding positions lets the model distinguish sequences made of the same pieces.',
       aside: {
         title: 'Why use more than one position number?',
         body: 'The paper uses sine and cosine pairs at several wavelengths, so some coordinates change rapidly across positions and others slowly. It also tested learned position rows and found nearly identical translation results in that comparison.',
@@ -89,7 +89,7 @@ export default {
             }).join('')
             + text(26, 39, 'One word’s view', 23, '#6746ce', 650, 'start')
         },
-        note: 'A shorter sentence and illustrative line weights inspired by Figure 3. The authors show a head linking “making” to “more difficult” in a longer sentence.'
+        note: 'These four links illustrate the idea. Figure 3 shows several heads attending from “making” to “more difficult” in a longer sentence. The next exercise uses a separate set of four words.'
       }
     },
     {
@@ -153,7 +153,7 @@ export default {
     },
     {
       heading: 'Use the shares to mix the value rows',
-      text: 'Each share tells us how much of that position’s value row to take. Start again at score 2. With “difficult” at 57.9% and its toy value [2, 0], it contributes about [1.16, 0]. “Voting” has value [0, 2] and a 21.3% share, contributing [0, 0.43]. Add the contributions from all four positions one coordinate at a time. The new row for “make” is about [1.24, 0.43].\nLower the score to 0. Can the share for “more” grow while its contribution stays exactly zero?',
+      text: 'Each share tells us how much of that position’s value row to take. Start again at score 2. With “difficult” at 57.9% and its toy value [2, 0], it contributes about [1.16, 0]. “Voting” has value [0, 2] and a 21.3% share, contributing [0, 0.43]. Add the contributions from all four positions one coordinate at a time. This head’s output for “make” is about [1.24, 0.43].\nLower the score to 0. Can the share for “more” grow while its contribution stays exactly zero?',
       figure: {
         alt: 'Four value rows are multiplied by their attention shares and then added to make a new two-number row.',
         h: 289, label: 'Score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
@@ -232,7 +232,7 @@ export default {
     },
     {
       heading: 'Build a block that can be repeated',
-      text: 'Attention is the part that shares information between positions. Around it is a **residual connection**. Add its output row to the original row, so the block can keep earlier information and add a change. Then **layer normalization** rescales the row to keep its numbers manageable. A small **feed-forward network** transforms each row on its own, followed by another addition and normalization.',
+      text: 'Attention is the part that shares information between positions. Around it is a **residual connection**. Add its output row to the original row, so the block can keep earlier information and add a change. Then **layer normalization** centers the row around its mean, divides by a measure of its spread and applies learned scales and shifts. A **feed-forward network** transforms each row on its own, followed by another addition and normalization.',
       figure: {
         alt: 'Each encoder block adds a shortcut around attention and around the feed-forward step. The diagram labels the two normalizations.',
         h: 262,
@@ -245,11 +245,12 @@ export default {
             + tag(531, 43, 'Add & norm', '#c8f2e6', '#00796e', 151, 45, 22)
             + path('M169 43 V87 H531 V68', '#6746ce', 2.5)
             + text(318, 113, 'Input shortcut', 22, '#6746ce')
-            + path('M608 43 H625 V132 H106 V155 H202', '#285db5', 2.5)
+            + path('M608 43 H625 V132 H106 V163 H174', '#285db5', 2.5)
+            + arrow(174, 163, 205, 163, '#285db5', 2.5)
             + tag(307, 163, 'Feed-forward', '#dceaff', '#285db5', 192, 45, 22)
             + arrow(407, 163, 449, 163, '#285db5')
             + tag(531, 163, 'Add & norm', '#c8f2e6', '#00796e', 151, 45, 22)
-            + path('M171 157 V204 H531 V190', '#285db5', 2.5)
+            + path('M171 163 V204 H471 V188', '#285db5', 2.5)
             + text(318, 231, 'Second shortcut', 22, '#285db5')
             + arrow(531, 188, 531, 232, '#00796e')
             + text(531, 253, 'To next block', 22, '#00796e')
@@ -325,7 +326,7 @@ export default {
     },
     {
       heading: 'Turn one hidden row into a next-token prediction',
-      text: 'The last decoder row is another list of numbers. A learned output calculation turns it into one score, or **logit**, per token in the vocabulary. Another softmax turns these scores into probabilities.\nIf the scores for “das,” “den” and “der” were 2, 1 and 0, their shares would be about 67%, 24% and 9%. Picking the highest gives “das.” The paper’s translation system uses **beam search**, which keeps several promising prefixes in play instead of picking just one at each step.',
+      text: 'The last decoder row is another list of numbers. A learned output calculation turns it into one score, or **logit**, per token in the vocabulary. Another softmax turns these scores into probabilities.\nIf the vocabulary contained only “das,” “den” and “der” and their scores were 2, 1 and 0, their shares would be about 67%, 24% and 9%. Picking the highest gives “das.” The paper’s translation system uses **beam search**, which keeps several promising prefixes in play instead of picking just one at each step.',
       figure: {
         alt: 'A decoder row becomes three candidate logits and then three output probabilities. Increasing the das logit makes it more likely.',
         label: 'Output logit for “das”', min: -1, max: 4, step: 0.5, value: 2,
@@ -353,7 +354,7 @@ export default {
         },
         note: 'Invented vocabulary and scores for the step after “Neue Gesetze machen.” These probabilities are over possible next tokens, while the earlier attention shares were over input positions.'
       },
-      after: 'Training compares each predicted distribution with the known next token. If “das” is the answer, assigning it high probability makes that row’s loss small. The training signal works backward through the output layer, decoder and encoder to update their weights.',
+      after: 'Training compares each prediction with a target distribution. If “das” is the answer, the target gives it most of the probability and leaves a little for alternatives. The paper calls this label smoothing. The training signal works backward through the output layer, decoder and encoder to update their weights.',
       aside: {
         title: 'See the one-token shift',
         body: 'Inputs start with the beginning marker, followed by Neue, Gesetze, machen, das, and so on. The matching answers start with Neue, then Gesetze, machen, das, Wählen, and so on. Thus the training row with “machen” at the end of its visible prefix must predict “das.”',

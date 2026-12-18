@@ -2,7 +2,7 @@ export default {
   id:'resnet',
   title:'Deep Residual Learning for Image Recognition',
   authors:'Kaiming He et al.',
-  source:'https://arxiv.org/abs/1512.03385',
+  source:'https://arxiv.org/abs/1512.03385v1',
   year:2015,
   intro:'A deeper image network should be able to keep everything its shallower cousin learned. Yet adding layers can make training worse. How can a shortcut help a network keep what already works?',
   sections:[

@@ -17,7 +17,7 @@ export function drawing(dark=false){
   const ink=dark?'#ffffff':'#202238',purple=dark?'#c5b4ff':'#6141c8'
   const [w,letters]=lettering.decodeLLMs
   return `<g transform="translate(36 789) scale(1 -1)">${letters.map(([x,d],i)=>
-    `<path transform="translate(${x} 0)${i>=6?' skewX(9)':''}" fill="${i>=6?purple:ink}" d="${d}"/>`).join('')}<rect x="${w+155}" y="25" width="751" height="527" rx="125" fill="#ffc447"/></g>`
+    `<path transform="translate(${x} 0)" fill="${i>=6?purple:ink}" d="${d}"/>`).join('')}<rect x="${w+155}" y="25" width="751" height="527" rx="125" fill="#ffc447"/></g>`
 }
 const width=lettering.decodeLLMs[0]+982
 export function wordSvg(dark=false){

@@ -73,7 +73,7 @@ export default {
       }
     },
     {
-      heading: 'Follow one bootstrap sample into a real split calculation',
+      heading: 'Follow one bootstrap sample through a split',
       text: 'Follow tree 1’s five draws, A, A, C, B and E. A and C are firm, and both have keep labels. B and E are soft, with reject labels. Firmness divides the sample into two groups with no mixed labels. Speckles divide it differently. A is clean, so the clean group has two keep votes. C, B and E have speckles, giving that group one keep and two reject votes.',
       figure: {
         alt: 'The same five training draws are sorted by firmness or speckles. Each leaf’s practice labels determine its vote for the new apple.',

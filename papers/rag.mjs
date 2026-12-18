@@ -2,7 +2,7 @@ export default {
   id: 'rag',
   title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',
   authors: 'Patrick Lewis et al.',
-  source: 'https://arxiv.org/abs/2005.11401',
+  source: 'https://arxiv.org/abs/2005.11401v4',
   year: 2020,
   intro: 'Which world has methane lakes, and what does it orbit? A model could guess from memory. What if it could first look up a few short passages about the question?',
   sections: [
@@ -113,7 +113,7 @@ export default {
     {
       heading: 'How much did retrieval help?',
       text: 'On the Natural Questions test, the model had to produce short answers to real search questions. Table 1 counts an answer when it matches a reference after simple text normalization. RAG-Sequence scored 44.5%, compared with 36.6% for T5+SSM, a text generator working from its trained weights alone. The paper also compared against DPR, a system that searched passages and extracted an answer.',
-      after: 'DPR scored 41.5%. Even the best reported Natural Questions result missed more than half the answers. A helpful passage can be absent, and a generator can still write a claim that its passages fail to support.',
+      after: 'DPR scored 41.5%. RAG-Sequence missed more than half the answers. The authors also report 11.8% accuracy for RAG in cases where the retrieved text lacked the exact answer. A generator can draw on its own learned knowledge, and it can also write a claim its passages fail to support.',
       figure: {
         alt: 'Natural Questions exact-match scores were 36.6 percent for T5+SSM, 41.5 for DPR, and 44.5 for RAG-Sequence.',
         h: 218,

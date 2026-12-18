@@ -1,0 +1,79 @@
+#theme{width:40px;height:42px;display:none;align-items:center;justify-content:center;color:var(--ink);border-radius:12px;flex-shrink:0}
+[data-theme] #theme{display:flex}
+#theme:hover{background:var(--soft,#f3f0ff);color:var(--purple,#6141c8)}
+[data-theme=light] #theme .sun,[data-theme=dark] #theme .moon{display:none}
+.launch #theme{position:absolute;right:16px;top:12px}
+@media screen{
+ :root[data-theme=dark]{color-scheme:dark;--bg:#151522;--layer:#212135;--ink:#f3f1fc;--dim:#b9bad1;--purple:#c1adff;--soft:#30284f;--line:#393850;--blue:#a2c6ff;--pink:#ff9fbe;--clean:#73e3ca;--iris:var(--purple);--muted:var(--dim);--paper:var(--soft)}
+ [data-theme=dark] :is(body,header,.filters,.skip),[data-theme=dark] .filters:before{background:var(--bg);color:var(--ink)}
+ [data-theme=dark] .wordmark{color:var(--ink)}
+ [data-theme=dark] .wordmark span:nth-child(n+6){color:var(--purple)}
+ [data-theme=dark] h1 span:after{background:#624795}
+ [data-theme=dark] :is(.hero p,.crumb,.mast #mark,em,.query input::placeholder){color:var(--dim)}
+ [data-theme=dark] :is(.purple,.result,.crumb a,summary,.study .citation,.reason,.mast #mark[aria-pressed=true]){color:var(--purple)}
+ [data-theme=dark] .tools i{background:var(--line)}
+ [data-theme=dark] :is(.blue){color:var(--blue)}
+ [data-theme=dark] .teal{color:var(--clean)}
+ [data-theme=dark] .pink{color:var(--pink)}
+ [data-theme=dark] .orange{color:#ffb48a}
+ [data-theme=dark] select option{background:var(--layer);color:var(--ink)}
+ [data-theme=dark] .field:not(.active),[data-theme=dark] :is(.formats select,.toggle button:not([aria-pressed=true])){border-color:#64617f;background:var(--layer)}
+ [data-theme=dark] .field:hover{border-color:var(--purple)}
+ [data-theme=dark] #shuffle:hover{background:#493977}
+ [data-theme=dark] :is(#message,#status):not(:empty){color:var(--bg)}
+ [data-theme=dark] :is(.scene,.cover img,.pair img,.card img){filter:brightness(.88)}
+ [data-theme=dark] .scene>ellipse{fill:#30294b}
+ [data-theme=dark] details:not(.outline),[data-theme=dark] .comparison tbody tr:nth-child(even){background:var(--layer)}
+ [data-theme=dark] .comparison thead{background:var(--soft);color:#dfd2ff}
+ [data-theme=dark] .comparison tbody th{color:var(--ink)}
+ [data-theme=dark] .inside{border-color:#625781}
+ [data-theme=dark] input[type=range]{accent-color:var(--purple)}
+ /* Keep the original diagram inks together on a muted sheet. */
+ [data-theme=dark] :is(.art-scroll,.lesson-figure>svg){border-radius:14px;background:#f9f8ff;filter:brightness(.87)}
+ [data-theme=dark] body[data-paper=diffusion] :is(.under span,.return span,.loopback .pen){background:var(--bg)}
+ [data-theme=dark] body[data-paper=diffusion] :is(.diff,.net,.patch span){color:#202238}
+ [data-theme=dark] body[data-paper=diffusion] :is(.meter,.loss>div){background:var(--line)}
+ [data-theme=dark] #intro svg>rect{fill:var(--bg)}
+ [data-theme=dark] #intro .signature [fill="#202238"]{fill:var(--ink)}
+ [data-theme=dark] #intro .signature [fill="#6141c8"]{fill:var(--purple)}
+ [data-theme=dark] #intro .byline g{fill:var(--dim)}
+ [data-theme=dark] :is(.primary,.toggle button[aria-pressed=true]){color:#201737}
+ [data-theme=dark] .primary:hover{background:#d6ccff}
+ [data-theme=dark] .end{background:#173337}
+ [data-theme=dark] .demo{background:var(--layer)}
+ [data-theme=dark] .demo svg:not(a svg){background:#f2efff;border-radius:14px}
+ [data-theme=dark] .sentence mark{color:#382812}
+ [data-theme=dark] #again{color:var(--purple)}
+}
+@media(max-width:740px){
+ #theme{width:33px}
+ .mast .tools{gap:10px}
+ .mast #mark span,.mast .tools i,.mast .tools a span{display:none}
+}
+@media(max-width:530px){
+ .mast .tools{gap:7px}
+ .mast .logo{font-size:18px}
+ .mast #motion{font-size:12px;gap:3px}
+ header nav .links{gap:9px}
+ header nav .links a[aria-current]{display:none}
+}
+@media(max-width:470px){
+ .mast .wordmark{display:inline-flex}
+ .mast .small-icon{display:none}
+ .mast .logo{font-size:18px}
+ .mast #motion{font-size:0;gap:0;width:28px;height:42px;justify-content:center}
+ .mast #motion svg{width:16px}
+ .mast .tools{gap:11px}
+ body#top header .tools{gap:8px}
+ body#top .tools a[aria-current]{display:none}
+}
+@media(max-width:370px){
+ header nav .visit svg{display:none}
+ body#top header .logo{font-size:17px}
+ body#top #shuffle{width:36px}
+ body#top header .tools{gap:4px}
+ .mast .tools{gap:7px}
+ .mast .logo{font-size:16px}
+ .mast #theme{width:28px}
+}
+@media print{[data-theme] #theme{display:none}}

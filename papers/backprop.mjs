@@ -37,7 +37,7 @@ export default {
     },
     {
       heading: 'Run the network forward',
-      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit. In this toy calculation, we set the other incoming weights to zero and leave them alone.\nWe also fix the hidden-to-output weight at 2 and the output’s starting offset at −1. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap. Here that is ½ × 0.50², or 0.125. A good change to the adjustable weight should make this loss smaller.',
+      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit. In this toy calculation, we set the other incoming weights to zero and leave them alone.\nWe also fix the hidden-to-output weight at 2 and the output’s **bias**, an additive offset, at −1. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap. Here that is ½ × 0.50², or 0.125. A good change to the adjustable weight should make this loss smaller.',
       figure: {
         alt: 'A single adjustable weight on the path from a lit input changes the hidden activation, the guess, and the resulting loss.',
         label: 'Weight into hidden unit', min: -4, max: 4, step: 0.5, value: 0,

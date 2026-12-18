@@ -1,5 +1,5 @@
 export default {
- id:'clip',year:2021,title:'Learning Transferable Visual Models From Natural Language Supervision',authors:'Alec Radford et al.',source:'https://arxiv.org/abs/2103.00020',
+ id:'clip',year:2021,title:'Learning Transferable Visual Models From Natural Language Supervision',authors:'Alec Radford et al.',source:'https://arxiv.org/abs/2103.00020v1',
  intro:'Give a computer a picture of a sailboat and the phrases “a photo of a boat” and “a photo of a kite.” How could it choose without a special lesson on boats and kites?',
  takeaway:'CLIP learns which images and descriptions go together. Once it has learned that comparison, we can offer new choices just by writing them down.',
  sections:[

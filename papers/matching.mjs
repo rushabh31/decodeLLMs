@@ -2,7 +2,7 @@ export default {
   id: 'matching',
   title: 'Matching Networks for One Shot Learning',
   authors: 'Oriol Vinyals et al.',
-  source: 'https://arxiv.org/abs/1606.04080',
+  source: 'https://arxiv.org/abs/1606.04080v2',
   year: 2016,
   intro: 'You have one labeled tile from each workshop and one unmarked tile. How can a classifier guess where the new tile came from?',
   sections: [
@@ -63,7 +63,7 @@ export default {
     },
     {
       heading: 'Add votes that carry the same label',
-      text: 'Add a second Reed tile. Now suppose the similarities to the query are 0.60 and 0.40 for Reed and 0.90 for Cove. Softmax takes the exponential of each score and divides it by the sum of all three. Rounded, the three voting shares are 32%, 26% and 43%. Cove has the closest individual match. The Reed votes together are worth about 57%, so Reed wins.',
+      text: 'Add a second Reed tile. Now suppose the similarities to the query are 0.60 and 0.40 for Reed and 0.90 for Cove. Softmax takes the exponential of each score and divides it by the sum of all three. The three voting shares round to 31.6%, 25.8% and 42.6%. Cove has the closest individual match. Reed gets 57.4% in total, so Reed wins.',
       figure: {
         alt: 'The best individual support match is Cove at about 43 percent. Reed has two votes, about 32 and 26 percent, which sum to about 57 percent before rounding.',
         h: 222,

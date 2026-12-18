@@ -2,7 +2,7 @@ export default {
   id: 'elmo',
   title: 'Deep Contextualized Word Representations',
   authors: 'Matthew E. Peters et al.',
-  source: 'https://arxiv.org/abs/1802.05365',
+  source: 'https://arxiv.org/abs/1802.05365v2',
   year: 2018,
   intro: 'A shortstop makes a play. An actor rehearses a play. How can a model use the same spelling and still tell those meanings apart?',
   sections: [
@@ -71,7 +71,7 @@ export default {
     },
     {
       heading: 'Blend the three lists for the task at hand',
-      text: 'A model that extracts answers can learn a different blend from a model that labels nouns and verbs. Imagine the task gives spelling 20%, the lower layer 30%, and the upper layer 50%. If their second entries are 0.5, 0.7, and 0.9, the blended entry is 0.20 × 0.5 + 0.30 × 0.7 + 0.50 × 0.9, or 0.76. With “on Broadway” and the toy upper entry 0.1, the same calculation gives 0.36.\nRepeat the weighted sum for every entry. The task feeds the resulting ELMo vector to its own model, alongside its existing inputs. The blend is learned from task examples. The pretrained language models stay fixed while learning this combination.',
+      text: 'A model that extracts answers can learn a different blend from a model that labels nouns and verbs. Imagine the task gives spelling 20%, the lower layer 30%, and the upper layer 50%. If their second entries are 0.5, 0.7, and 0.9, the blended entry is 0.20 × 0.5 + 0.30 × 0.7 + 0.50 × 0.9, or 0.76. Hold the first two entries fixed in the toy example and change the upper entry to 0.1 for “on Broadway.” The blend now gives 0.36.\nRepeat the weighted sum for every entry, then apply a learned overall scale. The task model receives the resulting ELMo vector alongside its existing inputs. The blend is learned from task examples. The pretrained language models stay fixed while learning this combination.',
       figure: {
         alt: 'An adjustable stacked bar shows the mix of spelling features, lower contextual features, and upper contextual features.',
         label: 'Weight on the upper layer', min: 10, max: 70, step: 10, value: 50,

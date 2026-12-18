@@ -1,3 +1,4 @@
+import {themeButton,themeHead} from './theme.mjs'
 import fs from 'node:fs'
 import {crc32,deflateRawSync} from 'node:zlib'
 import {wordSvg,icon,logo,intro,line,drawing} from './identity.mjs'
@@ -71,17 +72,17 @@ const kit=archive({...art,'colors.txt':colors.map(c=>c.join(' ')).join('\n'),'DM
 function layout(page,title,desc,main){
  const brand=page==='branding'
  const fonts=read('assets/fonts.css').replace(/url\(([^)]+\.woff2)\)/g,(_,file)=>'url(data:font/woff2;base64,'+b64(fs.readFileSync('assets/'+file))+')')
- const css=fonts+read('src/identity.css')+read('src/studio.css')
+ const css=fonts+read('src/identity.css')+read('src/studio.css')+read('src/theme.css')
  const link=(id,title)=>`<a href="${id}.html" ${id===page?'aria-current="page"':''}>${title}</a>`
  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · decodeLLMs</title><meta name="description" content="${desc}">
 <meta property="og:title" content="${title} · decodeLLMs"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}/share.png">
-<link rel="icon" href="${svgData(icon)}"><style>${css}</style></head>
+<link rel="icon" href="${svgData(icon)}"><style>${css}</style>${themeHead}</head>
 <body class="${page}">
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap"><a class="logo" href="${root}/" aria-label="decodeLLMs home">${logo}</a>
-<div class="links">${link('branding','Brand kit')}${link('marketing','About')}<a class="visit" href="${root}/">Library ${arrow}</a></div></nav></header>
+<div class="links">${themeButton}${link('branding','Brand kit')}${link('marketing','About')}<a class="visit" href="${root}/">Library ${arrow}</a></div></nav></header>
 <main id="main" class="wrap">${main}</main>
 <footer class="wrap"><a class="logo" href="${root}/" aria-label="decodeLLMs home">${logo}</a><div class="links">${brand?link('marketing','About the library'):link('branding','Brand kit')}<a href="launch.html">Logo intro</a><a href="${root}/">Browse papers ${arrow}</a></div></footer>
 <div role="status" id="status" aria-live="polite"></div>
@@ -166,7 +167,7 @@ function launch(){
  @media(max-width:650px) and (orientation:portrait){body{font-size:14px}nav{margin:42px auto 0;gap:14px}a{padding:12px 15px}#intro svg{width:110%;margin-left:-5%}}
  @media(max-height:540px){nav{margin:8px auto}#intro svg{max-height:73svh}}
  @media(prefers-reduced-motion:reduce){#again{display:none}}
- </style></head><body><main><h1 id="intro">${art['intro.svg']}</h1>
+ ${read('src/theme.css')}</style>${themeHead}</head><body class="launch">${themeButton}<main><h1 id="intro">${art['intro.svg']}</h1>
  <nav aria-label="Explore"><a href="${root}/">Explore the library ${arrow}</a><button id="again" type="button">${replay} Replay</button></nav></main>
  <script>document.querySelector('#again').onclick=()=>document.querySelector('#intro').getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play()})</script></body></html>`
 }

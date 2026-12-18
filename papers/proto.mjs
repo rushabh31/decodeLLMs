@@ -2,7 +2,7 @@ export default {
   id: 'proto',
   title: 'Prototypical Networks for Few-shot Learning',
   authors: 'Jake Snell et al.',
-  source: 'https://arxiv.org/abs/1703.05175',
+  source: 'https://arxiv.org/abs/1703.05175v2',
   year: 2017,
   intro: 'You have a handful of labeled shells and a new specimen. Can two well-chosen points on a map tell you which label fits?',
   sections: [
@@ -85,7 +85,7 @@ export default {
       }
     },
     {
-      heading: 'Turn distances into confidence scores',
+      heading: 'Turn distances into class probabilities',
       text: 'Leave the query at 4. Its squared distances are 4 to the fan center at 2 and 1 to the spiral center at 5. Prototypical Networks put a minus sign in front of each distance so closer centers get larger scores.\nThen they use **softmax**. Exponentiate −4 and −1, and divide each result by their sum. This gives the fan class about 5% and the spiral class about 95%. Move the query halfway between the centers and the two scores tie.',
       figure: {
         alt: 'Two bars display class probabilities from a softmax over negative squared distances as the query slides across the embedding map.',

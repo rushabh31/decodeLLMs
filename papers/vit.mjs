@@ -2,7 +2,7 @@ export default {
   id:'vit',
   title:'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale',
   authors:'Alexey Dosovitskiy et al.',
-  source:'https://arxiv.org/abs/2010.11929',
+  source:'https://arxiv.org/abs/2010.11929v2',
   year:2020,
   intro:'A language Transformer reads a row of tokens. What would that row look like if the input were a photograph of a bird?',
   sections:[

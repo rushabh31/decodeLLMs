@@ -1,0 +1,45 @@
+// References are tied to the edition used for each guide. Page numbers count PDF sheets.
+import './graphics.js'
+const esc=PI.escape
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+const paragraphs=s=>s?String(s).split(/\n+/).filter(Boolean).map(t=>'<p>'+inline(t)+'</p>').join(''):''
+export function reference(p,s) {
+  const url=new URL(p.source)
+  if(url.hostname==='arxiv.org')url.pathname=url.pathname.replace('/abs/','/pdf/')
+  if(url.hostname==='aclanthology.org')url.pathname=url.pathname.replace(/\/$/,'')+'.pdf'
+  if(url.hostname==='proceedings.mlr.press')url.pathname=url.pathname.replace(/\/([^/]+)\.html$/,'/$1/$1.pdf')
+  url.hash='page='+s.page
+  return url.href
+}
+function comparison(rows,label) {
+  if(!rows)return ''
+  const row=(cells,head=false)=>'<tr>'+cells.map((v,i)=>{
+    const value=inline(v)
+    if(head)return '<th scope="col">'+value+'</th>'
+    return i===0?'<th scope="row">'+value+'</th>':'<td>'+value+'</td>'
+  }).join('')+'</tr>'
+  return `<div class="comparison" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead>${row(rows[0],true)}</thead><tbody>${rows.slice(1).map(r=>row(r)).join('')}</tbody></table></div>`
+}
+export function deepDive(p,depth,figure=()=> ''){
+ if(!depth.length)return ''
+ const sections=depth.map((s,i)=>{
+   const ref=reference(p,s)
+   return `<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
+     <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${s.page?' · PDF p. '+s.page:''} ↗</a>
+     ${paragraphs(s.text)}${figure(s.figure)}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
+ }).join('\n')
+ return `<div id="inside" class="inside"><div class="divider"><b>Inside the paper</b><a href="#contents">Contents ↑</a></div>
+ <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p></div>${sections}`
+}
+export function checkDepth(p,depth){
+ const ids=new Set()
+ if(depth.length<4||!depth.some(s=>s.table))throw Error(p.id+' needs an evidence section')
+ for(const s of depth){
+   const label=p.id+' · '+s.heading
+   if(!s.heading||!s.text||!s.ref||ids.has(s.heading))throw Error('Incomplete or repeated topic '+label)
+   ids.add(s.heading)
+   if(!Number.isInteger(s.page)||s.page<1)throw Error('Bad PDF page '+label)
+   if(s.table&&(!Array.isArray(s.table)||s.table.length<2||s.table[0].length<2||
+      s.table.some(r=>!Array.isArray(r)||r.length!==s.table[0].length||r.some(v=>v==null||typeof v==='object'))))throw Error('Malformed table '+label)
+ }
+}

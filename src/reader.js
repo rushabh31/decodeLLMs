@@ -24,8 +24,22 @@
     const from=new URL(document.referrer)
     if(from.origin===location.origin&&/\/(index.html)?$/.test(from.pathname)){
       back.href=from.href
-      back.onclick=e=>{if(history.length>1&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back()}}
+      back.onclick=e=>{if(!location.hash&&history.length>1&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back()}}
     }
+  }
+  const outline=document.querySelector('#contents details')
+  document.querySelectorAll('a[href="#contents"]').forEach(link=>link.addEventListener('click',()=>{
+    if(outline)outline.open=true
+  }))
+  // Give narrow screens a visible cue even when the OS hides scrollbars.
+  for(const region of document.querySelectorAll('.comparison')){
+    const hint=document.createElement('span')
+    hint.className='scroll-hint'
+    hint.textContent='Scroll across the table →'
+    region.before(hint)
+    const check=()=>{hint.hidden=region.scrollWidth<=region.clientWidth+1}
+    new ResizeObserver(check).observe(region)
+    document.fonts.ready.then(check)
   }
   // Keep the slider in place and the original SVG live when zooming on small screens.
   const narrow=matchMedia('(max-width:670px)')

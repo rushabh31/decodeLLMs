@@ -1,6 +1,6 @@
 .wordmark{font:800 1em/1.32 DM,Arial,sans-serif;letter-spacing:-.044em;color:#202238;display:inline-flex;align-items:center;white-space:nowrap}
 .wordmark span{display:inline-block}
-.wordmark span:nth-child(n+6){color:#6141c8;transform:skewX(-9deg)}
+.wordmark span:nth-child(n+6){color:#6141c8;font-style:normal}
 .wordmark i{margin:0 0 0 .155em;display:block;border-radius:.125em;background:#ffc447;width:.751em;height:.527em;transform:translateY(.065em)}
 .small-icon{display:none}
 @keyframes letterbeat{0%,100%{translate:0}9%{translate:0 .19em}}

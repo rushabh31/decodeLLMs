@@ -2,7 +2,7 @@ export default {
   id:'gat',
   title:'Graph Attention Networks',
   authors:'Petar Veličković et al.',
-  source:'https://arxiv.org/abs/1710.10903',
+  source:'https://arxiv.org/abs/1710.10903v3',
   year:2017,
   intro:'Two stations connect directly to Central. One has a small delay and the other a big one. How can a network learn how much to listen to each station?',
   sections:[

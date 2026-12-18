@@ -2,7 +2,7 @@ export default {
   id:'yolo',
   title:'You Only Look Once: Unified, Real-Time Object Detection',
   authors:'Joseph Redmon et al.',
-  source:'https://arxiv.org/abs/1506.02640',
+  source:'https://arxiv.org/abs/1506.02640v5',
   year:2016,
   intro:'A street photo can contain a cyclist, a dog and several cars. How did the original YOLO find and label objects like these fast enough to keep up with a camera?',
   sections:[
@@ -90,7 +90,7 @@ export default {
         },
         note:'Teaching numbers. The multiplier is shared by the two candidates from the same cell.'
       },
-      after:'During training, the labeled bicycle supplies a real box and class. For that object the model assigns responsibility to the candidate that currently has the higher overlap. A cell with no labeled object is trained toward zero box confidence. For a photo at test time, YOLO estimates confidences from the image and has no labeled rectangle to calculate overlap against.'
+      after:'During training, the labeled bicycle supplies a real box and class. For that object the model trains the coordinates of the candidate with the higher overlap. That candidate’s confidence learns to estimate its overlap. A cell with no labeled object is trained toward zero box confidence. For a photo at test time, YOLO estimates confidences from the image and has no labeled rectangle to calculate overlap against.'
     },
     {
       heading:'Keep the strongest box for each bicycle',

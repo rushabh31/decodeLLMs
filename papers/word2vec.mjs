@@ -2,7 +2,7 @@ export default {
   id: 'word2vec',
   title: 'Efficient Estimation of Word Representations in Vector Space',
   authors: 'Tomas Mikolov et al.',
-  source: 'https://arxiv.org/abs/1301.3781',
+  source: 'https://arxiv.org/abs/1301.3781v3',
   year: 2013,
   intro: '“Dogs chase balls” and “cats chase mice” have something in common. Can a computer learn that dogs and cats are related just by practicing guesses about nearby words?',
   sections: [
@@ -58,7 +58,7 @@ export default {
     },
     {
       heading: 'Watch one guess move a word vector',
-      text: 'Move the center to “dogs.” Look up its input **vector**, a trainable list of numbers, and score candidate neighbors. Each candidate also has a list in a separate output table. To score a candidate, multiply matching entries from the two lists and add the products. This is a **dot product**. A larger score makes that candidate more probable under the same input.\nIn the toy example below, “chase” and “sleep” both start with score 0.40. The observed neighbor is “chase.” If the second entry of “dogs” rises from 0 to 0.4, its contribution to “chase” becomes +0.20 and its contribution to “sleep” becomes −0.20. The correct neighbor now leads.',
+      text: 'Move the center to “dogs” and look up its input **vector**, a trainable list of numbers. In this simplified scoring example, give each candidate neighbor a separate output vector. To score a candidate, multiply matching entries from the two lists and add the products. This is a **dot product**. A larger score makes the candidate more probable under the same input.\n“Chase” and “sleep” both start with score 0.40. The observed neighbor is “chase.” If the second entry of “dogs” rises from 0 to 0.4, its contribution to “chase” becomes +0.20 and its contribution to “sleep” becomes −0.20. The observed neighbor now leads.',
       figure: {
         alt: 'A toy skip-gram example shows dog input vector [1, 0] or [1, 0.4] against two output vectors. Chase rises from 0.40 to 0.60 and sleep falls from 0.40 to 0.20.',
         label: 'Second entry for “dogs”', min: 0, max: 4, step: 1, value: 0,

@@ -2,7 +2,7 @@ export default {
   id: 'maml',
   title: 'Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks',
   authors: 'Chelsea Finn et al.',
-  source: 'https://arxiv.org/abs/1703.03400',
+  source: 'https://arxiv.org/abs/1703.03400v3',
   year: 2017,
   intro: 'You have a few readings from an unfamiliar harbor. Can experience with other tides help you sketch a full tide cycle after just one correction?',
   sections: [
@@ -57,7 +57,7 @@ export default {
       aside: {
         title: 'What changes in the inner step?',
         formula: 'θ′ = θ − α ∇θ L_support(θ)',
-        body: 'The starting weights are θ and the adapted weights are θ′. The gradient ∇ gives the direction in which the error on the readings grows fastest. Subtract a fraction α of it to move downhill.',
+        body: 'The starting weights are θ and the adapted weights are θ′. The gradient ∇ gives the direction in which the error on the readings grows fastest. Subtract the gradient multiplied by the step size α to move downhill.',
         ref: 'Equation 1'
       }
     },

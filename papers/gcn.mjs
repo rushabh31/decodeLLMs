@@ -2,7 +2,7 @@ export default {
   id:'gcn',
   title:'Semi-Supervised Classification with Graph Convolutional Networks',
   authors:'Thomas N. Kipf and Max Welling',
-  source:'https://arxiv.org/abs/1609.02907',
+  source:'https://arxiv.org/abs/1609.02907v4',
   year:2016,
   intro:'One paper mentions “sensors” in its abstract. Its citations include papers about roots and soil. Could those links help you file it under the right research topic?',
   sections:[
