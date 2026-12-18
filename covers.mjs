@@ -12,7 +12,11 @@ const star=(x,y,f=white,k=1)=>G(P('M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 
 const accents=(c=pur)=>star(42,65,white,1.4)+star(66,44,c,.68)+star(395,147,c,.83)+star(355,166,white,1.25)+star(97,164,white,.84)+C(332,36,3,c,'none')+C(38,136,3,c,'none')
 const arrow=(x,y,k=1,color=ink)=>G(P('M0 0H24M15 -8L24 0L15 8','none',color,3.5),x,y,k)
 const svg=(bg,s)=>`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200"><rect width="440" height="200" fill="${bg}"/>${s}</svg>`
-const save=(id,bg,s)=>fs.writeFileSync('assets/'+id+'.svg',svg(bg,s))
+const backgrounds=new Map()
+const save=(id,bg,s)=>{
+ backgrounds.set(id,bg)
+ fs.writeFileSync('assets/'+id+'.svg',svg(bg,s))
+}
 let bands=[[62,262,86,'#aa86f0'],[262,146,124,pur],[183,349,90,pink],[262,349,67,blue],[146,183,60,teal]]
 let words=[['The',65,50],['cat',139,51],['chased',223,92],['its',301,42],['tail',367,55]]
 let att=accents('#9379ee')
@@ -104,16 +108,16 @@ save('gcn',mint,stars(teal)+graph(nodes,edges,[teal,white,teal,pur,blue,coral,wh
 save('sage',rose,stars(pink)+graph(nodes,edges.filter(([i,j])=>j!==6),[white,coral,light,pur,pink,teal,white])+dashed('M288 45L364 85L310 145')+C(363,85,22,pur)+T(363,93,'+',31,white))
 const st=[[101,57],[101,142],[212,34],[212,166],[338,141],[338,57]]
 save('gat',lav,stars(pur)+st.map(([x,y],i)=>P(`M${x} ${y}L219 100`,'none',[light,pur,teal,pink,blue,coral][i],[3,12,4,8,4,9][i])+C(x,y,16,pal[i])).join('')+C(219,100,31,white)+C(219,100,20,pur)+star(219,100))
+const film=(x,y,w,c)=>R(x,y,w,w,white,8)+C(x+w*.69,y+w*.29,w*.12,gold,'none')+P(`M${x+6} ${y+w-9}l${w*.3} -${w*.5}l${w*.25} ${w*.33}l${w*.13} -${w*.14}L${x+w-6} ${y+w-9}Z`,c,ink,2)
+const feel=(x,y,c)=>C(x,y,29,c)+eyes(x,y-5)
+const eyes=(x,y)=>C(x-8,y,3,ink)+C(x+8,y,3,ink)+G(P('M-6 7Q0 13 6 7','none',ink,2),x,y)
+
 // Original covers for the remaining works in the reading list.
 {
 const chip=(x,y,w,label,c=white,size=19)=>R(x-w/2,y-22,w,50,'#453862',11,'none')+R(x-w/2,y-25,w,48,c,11)+T(x,y+6,label,size)
 const axes=P('M72 36V158H371','none',ink,4)+P('M80 116H367M80 70H367','none','#ffffff',2)
-const eyes=(x,y)=>C(x-8,y,3,ink)+C(x+8,y,3,ink)+G(P('M-6 7Q0 13 6 7','none',ink,2),x,y)
-
 const spark=(id,bg,art)=>save(id,bg,accents(pur)+art)
 const paper=(x,y,c=white)=>R(x,y,99,120,c,8)+A(4,i=>R(x+13,y+17+i*14,72-i*5,6,'#beb9db',3,'none'))
-const film=(x,y,w,c)=>R(x,y,w,w,white,8)+C(x+w*.69,y+w*.29,w*.12,gold,'none')+P(`M${x+6} ${y+w-9}l${w*.3} -${w*.5}l${w*.25} ${w*.33}l${w*.13} -${w*.14}L${x+w-6} ${y+w-9}Z`,c,ink,2)
-const feel=(x,y,c)=>C(x,y,29,c)+eyes(x,y-5)
 spark('perceptron',lav,A(3,i=>P(`M110 ${45+55*i}L228 100`,'none',ink,3+i*1.6)+C(110,45+i*55,19,[blue,teal,gold][i]))+C(230,100,45,white)+T(230,111,'Σ',35)+arrow(286,100,1.45)+vote(357,100))
 spark('dartmouth',peach,G(paper(0,0),125,47,1,-10)+G(paper(0,0,'#fff7d9'),185,31,1.05,8)+G(robot(0,0),302,115,.79,6)+star(168,122,pur,1.45)+G(T(0,10,'?',47,pur),294,43,1,13))
 spark('esl',mint,axes+A(22,i=>dot(93+12*i,133-3.7*i+17*Math.sin(4*i),i%4?pur:coral,6))+P('M90 146Q160 87 215 96T357 42','none',ink,4)+G(lens(0,0),255,87,.84,-13))
@@ -143,3 +147,9 @@ spark('patchy-san',lav,patch(111,100,3)+arrow(194,100,1.5)+A(9,i=>R(259+34*(i%3)
 spark('gin',sun,patch(108,100,2)+T(220,113,'≠',38)+patch(332,100,3))
 }
 for (let {id} of catalog)if(!fs.existsSync('assets/'+id+'.svg'))throw new Error('Missing '+id)
+
+// Posters and their short demonstrations share the same artwork.
+export const coverArt={backgrounds,svg,P,R,C,T,G,A,arrow,star,tree,vote,sheet,lens,bike,radio,fox,robot,cloud,
+ ink,pur,light,teal,coral,gold,pink,blue,white,night,mint,lav,peach,sky,rose,sun,pal,noise:t=>run.state[t],
+ sprout,mag,cube,dot,stack,digit,label,ice,mug,board,camera,birdCard,boat,mountain,quilt,shell,film,feel,eyes,
+ dashed,sheetCheck,goldStar,graph,wave}

@@ -349,6 +349,7 @@ Use a short lowercase ID throughout. Work in a clean checkout and pair each new 
 4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.
 5. Export the new animations from `visuals/<id>.mjs`. Every deeper topic needs a working interactive visual. Map every registered figure to an animation. When a topic has two distinct operations, give each space to be read separately.
 6. Add an entry keyed by guide ID in `research/visual-readings.json`. Use `title`, the verified HTTPS `url`, the exact unique slider `label` and a short `lesson` telling readers what to compare. Open the link, check the artwork and anchor, then verify that the new drawing teaches the comparison. See the [examples](VISUAL-SOURCES.md).
+7. Create a [tile preview](TILE-PREVIEWS.md) in `src/previews/`. Reuse the cover’s objects to show one input, a change and its result in three 1.6-second stages. The last drawing must also work alone with reduced motion. Run `python3 qa/previews.py` after rebuilding.
 
 ### Wire a deeper topic to a drawing
 

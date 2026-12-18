@@ -58,19 +58,23 @@ const aliases = {
   'faster-rcnn':'Faster RCNN region proposal', a3c:'A3C asynchronous advantage actor critic', lottery:'lottery ticket pruning',
   shannon:'entropy', proto:'ProtoNet', shades:'bias'
 }
-function card({id, name, concept, headline, title, year, authors, category}, i) {
+function card({id, preview, name, concept, headline, title, year, authors, category}, i) {
   const names = (sourceNames.get(id)??[]).filter(r=>r.title!==title).map(r=>r.title+' '+r.year).join(' ')
   if (!concept?.trim() || !title?.trim()) throw Error('Missing tile concept or paper title for '+id)
   const label = selectedNames[category] || category
   return `<article data-id="${escape(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(names)} ${escape(name)} ${escape(shortCategories[category]||category)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
-      <a href="papers/${escape(id)}.html" title="${escape(title)}" aria-labelledby="title-${escape(id)}" aria-describedby="meta-${escape(id)}">
+      <a href="papers/${escape(id)}.html" title="${escape(title)}" aria-labelledby="title-${escape(id)}" aria-describedby="meta-${escape(id)} idea-${escape(id)}">
         <div class="cover"><img width="550" height="250" src="assets/${escape(id)}.svg" alt="" ${i>=6?'loading="lazy"':''}></div>
         <div class="meta" id="meta-${escape(id)}"><span class="concept ${categoryColor[category] || 'purple'}">${escape(concept)}</span><span class="category-name">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
         <h2 id="title-${escape(id)}">${escape(title)}</h2>
         <p>${escape(headline)}</p>
         <small>${escape(authors)}</small>
+        <span id="idea-${escape(id)}" hidden>${escape(preview)}</span>
       </a>
       <button type="button" class="bookmark" aria-label="Save ${escape(title)}" aria-pressed="false" title="Save paper">${icon('save')}</button>
+      <button class="preview-toggle" type="button" aria-label="Preview ${escape(concept)}" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="start" d="M4 2L16 9 4 16Z"/><path class="stop" d="M3 3H15V15H3Z"/></svg>
+      </button>
     </article>`
 }
 
@@ -92,7 +96,7 @@ export function home(catalog) {
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home.js" defer></script>
-  <noscript><style>.tools,.filters,.bookmark,.sort,#reset{display:none!important}</style></noscript>
+  <noscript><style>.tools,.filters,.bookmark,.preview-toggle,.sort,#reset{display:none!important}</style></noscript>
 ${themeHead}</head>
 <body id="top">
   <a class="skip" href="#library">Skip to papers</a>

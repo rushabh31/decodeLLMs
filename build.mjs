@@ -9,7 +9,7 @@ import crypto from 'node:crypto'
 import {home,mark} from './src/home.mjs'
 import {header,crumb,end,article,addOutline,illustrations} from './src/article.mjs'
 import catalog from './catalog.mjs'
-import './covers.mjs'
+import {previews,render} from './src/previews/index.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
 const dist='dist/'
 const files=new Map()
@@ -21,6 +21,12 @@ for(const f of fs.readdirSync('assets')){
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
+files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))
+files.set('home.js',files.get('home.js')+'\n'+read('src/previews/preview.js'))
+for(const {id} of catalog){
+ if (!previews[id]) throw Error('Missing hover preview '+id)
+ files.set(id+'.preview.svg',render(id,previews[id]))
+}
 const runs=JSON.parse(read('pilot/runs.json'))
 // Sample the early, ambiguous predictions more densely. Ship only the
 // frames used by the teaching diagram alongside the full noisy sequences.
@@ -69,7 +75,7 @@ for(const c of catalog){
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)
 if(Object.keys(cats).length!==11||Object.values(cats).some(a=>a.length<3)||new Set(meta.map(x=>x.source)).size!==meta.length)throw Error('Coverage')
-fs.writeFileSync(dist+'index.html',home(meta).replaceAll('assets/',assets))
+fs.writeFileSync(dist+'index.html',home(meta.map(p=>({...p,preview:previews[p.id].slice(1).join('. ')}))).replaceAll('assets/',assets))
 fs.writeFileSync(dist+'_headers',`/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
