@@ -401,6 +401,8 @@ Recompute the three key frames independently. At zero, all boxes are empty. At t
 
 ### Playback and verification
 
+Give the everyday example three seconds per step. Sync the caption, drawing and selected number. Play once on entry, pause offscreen and hold the final picture. Keep Pause, Resume and Replay within reach. Choosing a number stops playback at that step. Test the [shared controls](TILE-PREVIEWS.md#playback-inside-the-guide) with reduced motion and a keyboard.
+
 The standard reader renders the default frame before JavaScript, then demonstrates the deeper animation once when visible. Ordered comparisons visit each short step. Continuous illustrations sweep the range. Replay starts at the low end. Manual slider input takes over. Avoid separate clocks. Use meaningful native units, whole steps for categories, and align the default and endpoints with the step size. Keep the dynamic result legible when the animation stops.
 
 Run the following from the repository root after replacing `attention` with the catalog ID. Use Node 22 or later and Python with Playwright, Chromium and Markdown installed.

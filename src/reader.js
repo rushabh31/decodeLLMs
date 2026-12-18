@@ -89,7 +89,8 @@
     box.append(zoom)
   })
   if(!window.widgets)return
-  let paused=read('motion',matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+  let paused=read('motion',reduceMotion.matches)
   function sync(){
     document.body.classList.toggle('still',!!paused)
     document.dispatchEvent(new CustomEvent('guide-motion',{detail:paused}))
@@ -98,6 +99,96 @@
   }
   sync()
   motion.onclick=()=>{paused=!paused;sync();write('motion',paused)}
+  function everydayPlayback(figure){
+    const scene=figure.querySelector('.preview')
+    const steps=figure.querySelectorAll('input[type=radio]')
+    const toggle=figure.querySelector('.example-toggle')
+    const replay=figure.querySelector('.example-replay')
+    // Each caption gets three seconds. Run the drawing, then hold it before
+    // changing captions. Skip the blank crossovers in the shorter tile loop.
+    const duration=3000, drawTime=2200, end=steps.length*duration
+    let elapsed=0, frame, last, visible=false, stopped=false, manual=false
+    let blocked=paused||reduceMotion.matches
+    function paint(){
+      const step=Math.min(steps.length-1,Math.floor(elapsed/duration))
+      const progress=Math.min(1,(elapsed-step*duration)/drawTime)
+      const start=step*1.6+.11, finish=step===2?5:step*1.6+1.48
+      const moment=start+(finish-start)*progress
+      if(!steps[step].checked)steps[step].checked=true
+      scene.style.setProperty('--moment',moment.toFixed(3)+'s')
+    }
+    function tick(now){
+      elapsed=Math.min(end,elapsed+Math.max(0,Math.min(now-last,100)))
+      last=now
+      paint()
+      if(elapsed<end)frame=requestAnimationFrame(tick)
+      else schedule()
+    }
+    function schedule(){
+      cancelAnimationFrame(frame)
+      const done=elapsed>=end
+      const run=!done&&!stopped&&visible&&!document.hidden&&(manual||!blocked)
+      const action=done?'done':run?'pause':elapsed?'resume':'play'
+      const label={done:'Done. Example complete',pause:'Pause example',resume:'Resume example',play:'Play example'}[action]
+      toggle.dataset.action=action
+      toggle.setAttribute('aria-disabled',String(done))
+      toggle.setAttribute('aria-label',label)
+      toggle.title=label
+      if(run){
+        paint()
+        last=performance.now()
+        frame=requestAnimationFrame(tick)
+      }
+    }
+    function start(){
+      manual=true
+      stopped=false
+      // The controls can still be on screen after the drawing scrolls past.
+      if(!visible)figure.scrollIntoView({block:'center'})
+      schedule()
+    }
+    toggle.onclick=()=>{
+      if(elapsed===end)return
+      if(toggle.dataset.action!=='pause')return start()
+      stopped=true
+      schedule()
+    }
+    replay.onclick=()=>{elapsed=0;start()}
+    steps.forEach((step,i)=>{
+      // Click also catches choosing the already checked step during playback.
+      step.onclick=step.onchange=()=>{
+        stopped=true
+        elapsed=i===steps.length-1?end:i*duration+drawTime
+        paint()
+        schedule()
+      }
+    })
+    document.addEventListener('guide-motion',e=>{
+      blocked=e.detail
+      manual=false
+      schedule()
+    })
+    reduceMotion.addEventListener('change',()=>{
+      blocked=paused||reduceMotion.matches
+      manual=false
+      schedule()
+    })
+    document.addEventListener('visibilitychange',schedule)
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([entry])=>{
+        visible=entry.intersectionRatio>=.6
+        schedule()
+      },{threshold:.6,rootMargin:'-74px 0px 0px'}).observe(scene)
+    }else{
+      visible=true
+      stopped=true
+    }
+    if(!blocked&&!stopped)paint()
+    schedule()
+    figure.classList.add('interactive')
+  }
+  const example=document.querySelector('#everyday figure')
+  if(example)everydayPlayback(example)
   const readouts=[]
   document.querySelectorAll('[data-widget]').forEach(box=>{
    const {draw,readout}=window.widgets[+box.dataset.widget],slider=box.querySelector('input'),svg=box.querySelector('svg')

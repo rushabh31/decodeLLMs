@@ -8,7 +8,7 @@ Explore AI research through animated illustrations, short explanations, optional
 
 Hover over a paper or focus its link to see a three-step visual explanation. On mobile, pause scrolling to play the nearest fully readable cover. Only one plays at a time. Use the button next to the bookmark to stop or replay it. Tapping the drawing opens the guide. Reduced motion disables autoplay and shows a completed diagram on request.
 
-Use **Everyday example** near the top of a guide to jump to a short story, step through its picture and try a new question. The numbered steps work with a keyboard and without JavaScript.
+Use **Everyday example** near the top of a guide to jump to a short story. When the drawing comes into view it plays once, one caption at a time. Pause, resume, replay or choose a numbered step to study it. The steps work with a keyboard and without JavaScript. Reduced motion keeps the drawing still until you choose to play it.
 
 The library follows your device theme. The sun or moon control remembers an override in this browser. Each guide has a short illustrated route, an expandable outline and a longer “Inside the paper” section. [Browse the questions and page citations](docs/PAPER-MAP.md) or [read the Transformer audit](docs/TRANSFORMER-AUDIT.md).
 

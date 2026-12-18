@@ -38,4 +38,12 @@ Add an entry under the guide ID in `src/everyday.mjs`. Its three strings have di
 2. **Give the relevant clues.** Describe the people, objects and choices. Show how two sorters can vote to keep the apple while one votes against it.
 3. **Explain the outcome.** Give the answer and identify the part of the method that produced it. Two votes decide the outcome. Each tree learns its questions from a different sample. State the limit of the comparison if a reader might mistake an invented number for a reported measurement.
 
-Keep the whole story visible and readable without motion. Use the numbered controls to revisit each stage without moving the page. The question appears in the guide outline and in the [paper map](PAPER-MAP.md). Check the `#everyday` link at phone width and test all three steps with `python3 qa/reading.py`.
+Keep the whole story visible and readable without motion. The question appears in the guide outline and in the [paper map](PAPER-MAP.md).
+
+### Playback inside the guide
+
+Use the shared reader in `src/reader.js`. It plays the same SVG once when at least 60% of the drawing is visible below the header. Each caption gets three seconds. Finish the visual change within the first 2.2 seconds and hold the result for the remaining 0.8 seconds. Keep the caption and numbered step in sync. Leave the third drawing visible when playback ends.
+
+Pause holds the current frame. Resume continues from it, and Replay starts at step one. A numbered step holds its finished drawing until the reader chooses another action. Scrolling away or hiding the tab freezes playback. A deliberate pause must survive scrolling back. Respect reduced motion and the guide's motion setting. Keep the native step controls usable without JavaScript and show the final drawing in print.
+
+Check the `#everyday` link at phone width. Run `python3 qa/everyday.py` to verify the playback sequence and `python3 qa/reading.py` to check all three steps with motion paused.

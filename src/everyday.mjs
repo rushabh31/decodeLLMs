@@ -326,6 +326,22 @@ const simple = {
   scaling:['Try several practice times','Trace the pattern of mistakes','Each extra hour helps a bit less']
 }
 
+// Keep the native step selector available even if the reader script is unavailable.
+const toggle=`<button type="button" class="example-toggle" data-action="play" aria-label="Play example" title="Play example">
+  <svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path class="start" d="M5 3.4Q5 2.2 6.1 2.8L17 9.3Q18 10 17 10.7L6.1 17.2Q5 17.8 5 16.6Z"/>
+    <path class="pause" d="M4 4Q4 3 5 3H7Q8 3 8 4V16Q8 17 7 17H5Q4 17 4 16ZM12 4Q12 3 13 3H15Q16 3 16 4V16Q16 17 15 17H13Q12 17 12 16Z"/>
+    <path class="done" d="m3 10 4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span class="play">Play</span><span class="pause">Pause</span><span class="resume">Resume</span><span class="done">Done</span>
+</button>`
+const replay=`<button type="button" class="example-replay" aria-label="Replay example from the beginning" title="Replay example from the beginning">
+  <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 3v5h5M3 8a7 7 0 1 1 .35 5.3"/>
+  </svg>
+  <span>Replay</span>
+</button>`
+
 export function everyday(id){
   const [art,...original]=previews[id]
   const stages=simple[id]||original
@@ -342,7 +358,12 @@ export function everyday(id){
     <p>${situation}</p>
     <figure>
       <div class="preview still" aria-hidden="true">${svg}</div>
-      <div class="example-steps" role="radiogroup" aria-label="Review the example"><span>See each step</span>${choices}</div>
+      <div class="example-controls">
+        <span class="example-hint">Steps</span>
+        ${toggle}
+        <div class="example-steps" role="radiogroup" aria-label="Review the example">${choices}</div>
+        ${replay}
+      </div>
     </figure>
     <p>${lesson}</p>
   </section>`
