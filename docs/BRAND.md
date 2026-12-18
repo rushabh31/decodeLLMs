@@ -4,9 +4,11 @@ Use [the brand kit](https://decodellms.com/branding) to download artwork, [the l
 
 ## Identity
 
-Write **decodeLLMs** with a lowercase d. Keep the ink stem, upright violet suffix and golden blank together. Leave at least one blank tile of space around the wordmark. Use the light lettering variant on dark surfaces. At very small sizes use the stacked paper icon. The reading fox belongs in illustrations where it has enough space for the book and glasses to remain legible.
+Write **decodeLLMs** with a lowercase d and upright letters throughout. Keep the ink “decode”, iris “LLMs” and three overlapping tokens together. Leave at least one gold token of clear space around the wordmark. Use the dark-background artwork with light lettering on dark surfaces. At favicon sizes use the three tokens alone. Keep the reading fox in illustrations large enough to show its glasses and book.
 
-The blank comes from the original course sentence “The cat sat on the ___”. In the introduction, the answer arrives before the tiles separate and reveal the name. The six tokens, curved lines and nine letter movements recall the old course. The visual language uses the library’s DM Sans, Caveat, violet, warm gold and mint. The animation runs once. Readers can replay it, and a reduced-motion preference reveals the final illustration immediately. The SVG is self-contained and has a matching poster.
+In the header, a gold token opens into three layers over 1.6 seconds. The letters stay still. The motion plays once on load and can replay on hover or keyboard focus. In the 4.8-second introduction, “mat” completes “The cat sat on the ___” before the sentence separates to reveal the name. Both animations show the finished artwork immediately when reduced motion is enabled.
+
+The [downloadable kit](https://decodellms.com/decodeLLMs-brand.zip) contains still and animated SVGs for the wordmark and icon. Choose the default artwork for light surfaces or the `-dark` variant for dark surfaces. Files ending in `-motion.svg` animate once. The kit also includes the intro, its still poster, the reading fox, social artwork, color values and font licenses.
 
 ## Publishing
 
@@ -17,7 +19,7 @@ The blank comes from the original course sentence “The cat sat on the ___”. 
 
 ## Updating the artwork
 
-Run `npm run build`. The builder writes the three HTMLs, logo, animation, poster, social preview and asset ZIP into `dist/`. Source artwork and animation are in `src/identity.mjs` and `src/identity.css`. The campaign and asset downloads are in `src/studio.mjs`, `src/studio.css` and `src/studio.js`. The fox comes from `src/home.mjs`.
+Run `npm run build`. The builder writes the three HTMLs, logo, animation, poster, social preview and asset ZIP into `dist/`. The artwork is in `src/identity.mjs`. Keep token animation in `src/stack.css` so the website and exported SVGs use identical timing. Header sizing and replay live in `src/identity.css` and `src/identity.js`. The campaign and asset downloads are in `src/studio.mjs`, `src/studio.css` and `src/studio.js`. The attention demo and closing logo use `src/marketing.css` and `src/marketing.js`. The fox comes from `src/home.mjs`.
 
 The exported SVGs use letter outlines so they look the same without installed fonts. To change the letter outlines, install Python packages `fonttools` and `brotli`, edit the word list if needed, then run `python3 tools/lettering.py`. The source fonts are licensed under the SIL Open Font License.
 

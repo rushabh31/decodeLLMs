@@ -31,7 +31,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
   t.goto(root+path)
   assert t.locator('html').get_attribute('data-theme')=='dark',path
   assert t.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(21, 21, 34)'"),path
-  assert t.evaluate("""[...document.querySelectorAll('.wordmark span')].every(s=>getComputedStyle(s).fontStyle==='normal'&&getComputedStyle(s).transform==='none')"""),path
+  art=t.locator('.signature' if path=='launch.html' else 'header .brand-wordmark')
+  assert art.locator('.brand-letters path').count()==10,path
+  assert art.locator('.token-stack rect').count()==3,path
+  assert art.locator('.brand-letters path').last.evaluate("el=>getComputedStyle(el).fill")=='rgb(193, 173, 255)',path
+  assert art.locator('.front').evaluate("el=>getComputedStyle(el).fill")=='rgb(255, 196, 71)',path
+  assert art.evaluate("el=>el.getAnimations({subtree:true}).length===0"),path
   for w in (320,390,768,1280):
    t.set_viewport_size({'width':w,'height':768})
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,w)

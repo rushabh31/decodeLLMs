@@ -1,0 +1,31 @@
+/* The same two-sentence diagram works down to phone width. */
+.marketing .syntax{display:block;max-width:436px;margin:0 auto 8px}
+.marketing .demo{min-width:0;padding:10px 18px 28px}
+.marketing .sentence{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+.marketing .toggle{gap:8px}
+.marketing [data-pick]{min-height:46px;min-width:92px;justify-content:center}
+.marketing [data-pick]:hover{border-color:var(--iris)}
+.marketing .reason{max-width:38ch;margin-inline:auto;text-wrap:balance}
+.marketing .syntax path{transition:none}
+.marketing .syntax .mini-fox,.marketing .syntax .mini-book,.marketing #last{transform-box:fill-box;transform-origin:center}
+.marketing [data-target=book] .mini-fox,.marketing [data-target=fox] .mini-book{opacity:.58;transform:scale(.86)}
+.marketing [data-target=book] .fox-tip,.marketing [data-target=fox] .book-tip{visibility:hidden}
+.marketing .mark-stage{position:relative;display:flex;align-items:center;width:min(254px,100% - 86px);min-height:44px;margin:0 auto 26px}
+.marketing .mark-stage>svg{display:block;width:100%;height:auto}
+#replay-mark{position:absolute;left:calc(100% + 4px);width:44px;height:44px;border-radius:50%;color:var(--iris);justify-content:center}
+#replay-mark[hidden]{display:none}
+#replay-mark:hover{background:var(--bg,#fff)}
+@media(prefers-reduced-motion:no-preference){
+ .marketing .mini-fox,.marketing .mini-book{transition:transform .28s ease,opacity .22s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ #replay-mark{display:none}
+}
+@media(max-width:740px){
+ .marketing .demo{padding:6px 6px 22px}
+ .marketing .demo .reason{max-width:min(38ch,100% - 20px);font-size:16px}
+ .marketing .demo .note{margin:10px auto 18px;max-width:min(42ch,100% - 22px)}
+ .marketing .try{gap:20px}
+ .marketing .prompt .toggle{margin-top:16px}
+ .marketing .mark-stage{margin-bottom:18px}
+}

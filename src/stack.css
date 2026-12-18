@@ -1,0 +1,15 @@
+/* One gold tile opens into the three layers of the signature. */
+@media (prefers-reduced-motion:no-preference){
+  .token-stack.fan rect{
+    animation:token-fan 1.45s cubic-bezier(.22,.8,.3,1) both;
+    animation-delay:calc(var(--fan-start,0s) + var(--stagger,0s))
+  }
+  .token-stack .back{--from:28px,26px;--past:-4px,-4px}
+  .token-stack .middle{--from:14px,13px;--past:-2px,-2px;--stagger:.115s}
+  .token-stack .front{--from:0px,0px;--past:4px,4px;--stagger:.15s}
+  @keyframes token-fan{
+    0%,14%{transform:translate(var(--from))}
+    55%{transform:translate(var(--past))}
+    78%,100%{transform:translate(0,0)}
+  }
+}

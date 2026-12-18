@@ -30,6 +30,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=dist)) as serv
             assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),(page,w)
             assert t.evaluate("""()=>{const a=document.querySelector('header .logo'),b=document.querySelector('header .links,header .tools')
                 return !a||!b||a.getBoundingClientRect().right<=b.getBoundingClientRect().left}"""),(page,w,'nav')
+        if page!='launch':
+            word=t.locator('header .brand-wordmark')
+            assert word.count()==1 and word.locator('.token-stack rect').count()==3,page
+            assert word.evaluate('el=>el.getAnimations({subtree:true}).length')==0,page
+            t.set_viewport_size({'width':320,'height':800})
+            assert word.bounding_box()['width']>=109,(page,word.bounding_box())
         if page in ('launch','marketing','branding'):
             assert t.locator('video,iframe,audio').count()==0
             assert t.evaluate("Array.from(document.images).every(x=>x.complete&&x.naturalWidth>0)"),page
@@ -48,7 +54,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=dist)) as serv
     with ZipFile(d.value.path()) as z:
         assert not z.testzip()
         assert z.read('intro.svg')==(dist/'intro.svg').read_bytes()
-        assert len(z.namelist())==12
+        for base in ['wordmark','wordmark-dark','icon','icon-dark']:
+            for suffix in ['.svg','-motion.svg']:
+                name=base+suffix
+                data=z.read(name)
+                assert data==(dist/name).read_bytes(),name
+                assert b'token-stack' in data and b'#ffc447' in data,name
+                assert (b'@keyframes token-fan' in data)==('motion' in name),name
+        for name in ('poster.svg','share-wide.svg','share-square.svg','share-portrait.svg'):
+            assert b'token-stack' in z.read(name) and b'@keyframes token-fan' not in z.read(name)
+        assert len(z.namelist())==17
     for size,w,h in [('wide',1200,630),('square',1080,1080),('portrait',1080,1350)]:
         t.select_option('#size',size)
         with t.expect_download() as d:t.locator('#png').click()
@@ -63,6 +78,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=dist)) as serv
         assert t.locator('.signature').evaluate("el=>getComputedStyle(el).opacity")=='1'
         t.click(button)
         assert t.locator('.signature').evaluate("el=>getComputedStyle(el).opacity")=='0'
+    for page in ['index','papers/attention','branding','marketing']:
+        t.goto(url+page+'.html')
+        logo=t.locator('header .token-stack')
+        assert logo.evaluate('el=>el.getAnimations({subtree:true}).length')==3,page
+        def positions(time):
+            return logo.evaluate("""(el,ms)=>{
+                  el.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=ms})
+                  return [...el.children].map(r=>r.getBoundingClientRect().x)
+                }""",time)
+        a,b=positions(0),positions(1600)
+        assert max(a)-min(a)<0.1 and b[0]<b[1]<b[2],(page,a,b)
+        if page=='branding':
+            t.locator('#replay-logos').click()
+            assert t.locator('.resources .token-stack').count()==3
+            assert t.locator('.resources a[download$="-motion.svg"]').count()==3
+        if page=='marketing':
+            t.locator('#replay-mark').click()
+            assert t.locator('.mark-stage .token-stack').evaluate("el=>el.getAnimations({subtree:true}).length")==3
     assert not errors,errors
     browser.close()
     server.shutdown()

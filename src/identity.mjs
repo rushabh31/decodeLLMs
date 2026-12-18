@@ -1,28 +1,44 @@
+import fs from 'node:fs'
 import lettering from './lettering.mjs'
 
-export const icon = '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 22 17 32 35 22" stroke="#543cbd" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M1 16 17 26 35 16" stroke="#9882fa" stroke-width="3.5" stroke-linejoin="round" fill="none"/><path d="M0 10 17 0 36 10 17 20Z" fill="#7456e4"/><path d="M18 10 36 10 17 20Z" fill="#4529a6"/></svg>'
+const fanStyle=fs.readFileSync(new URL('./stack.css',import.meta.url),'utf8')
+const svg='xmlns="http://www.w3.org/2000/svg"'
+const palette=dark=>dark
+  ? ['#f3f1fc','#c1adff','#c0adff','#151522']
+  : ['#202238','#6141c8','#8866df','#fff']
 
-// The last two letters of “decode” move together, as in the original nine-beat mark.
-const beats = ['d','e','c','o','de','L','L','M','s']
-export const name = '<span class="wordmark" aria-hidden="true">'+beats.map((part,i)=>
-  '<span style="--beat:'+i+'">'+part+'</span>').join('')+'<i></i></span>'
-export const logo = '<span class="small-icon">'+icon+'</span>'+name
+function stack(dark,motion,surface){
+  const [,violet,lilac,bg]=palette(dark)
+  return `<g class="token-stack${motion?' fan':''}" stroke="${surface||bg}" stroke-width="3">
+    <rect class="back" x="3" y="14" width="64" height="40" rx="12" fill="${violet}"/>
+    <rect class="middle" x="17" y="27" width="64" height="40" rx="12" fill="${lilac}"/>
+    <rect class="front" x="31" y="40" width="64" height="40" rx="12" fill="#ffc447"/>
+  </g>`
+}
+export function iconSvg(dark=false,motion=false){
+  return `<svg ${svg} viewBox="0 0 98 98" width="196" height="196" role="img" aria-label="decodeLLMs layered tokens">${motion?'<style>'+fanStyle+'</style>':''}${stack(dark,motion)}</svg>`
+}
+export const icon=iconSvg()
+
+export function drawing(dark=false,motion=false,surface){
+  const [ink,violet]=palette(dark)
+  const [,letters]=lettering.decodeLLMs
+  return `<g class="brand-letters" transform="translate(4 97) scale(.1 -.1)">${letters.map(([x,d],i)=>
+    `<path transform="translate(${x} 0)" fill="${i>=6?violet:ink}" d="${d}"/>`).join('')}</g>
+    <g transform="translate(602 14)">${stack(dark,motion,surface)}</g>`
+}
+
+export function wordSvg(dark=false,motion=false,inline=false){
+  const attr=inline?'aria-hidden="true"':'role="img" aria-label="decodeLLMs"'
+  return `<svg ${svg} class="brand-wordmark" ${attr} viewBox="0 0 704 124" width="1408" height="248">${motion&&!inline?'<style>'+fanStyle+'</style>':''}${drawing(dark,motion)}</svg>`
+}
+export const logo=wordSvg(false,true,true)
 
 export function line(word,x,y,width,fill){
   const [w,letters]=lettering[word]
   return `<g fill="${fill}" transform="translate(${x} ${y}) scale(${width/w} ${-width/w})">${letters.map(([dx,d])=>`<path transform="translate(${dx})" d="${d}"/>`).join('')}</g>`
 }
 
-export function drawing(dark=false){
-  const ink=dark?'#ffffff':'#202238',purple=dark?'#c5b4ff':'#6141c8'
-  const [w,letters]=lettering.decodeLLMs
-  return `<g transform="translate(36 789) scale(1 -1)">${letters.map(([x,d],i)=>
-    `<path transform="translate(${x} 0)" fill="${i>=6?purple:ink}" d="${d}"/>`).join('')}<rect x="${w+155}" y="25" width="751" height="527" rx="125" fill="#ffc447"/></g>`
-}
-const width=lettering.decodeLLMs[0]+982
-export function wordSvg(dark=false){
-  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="decodeLLMs" viewBox="0 0 ${width} 924" width="${Math.round(width/5)}" height="185">${drawing(dark)}</svg>`
-}
 const sparkle=(x,y,r,color)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0 -14Q1 -1 12 0Q1 1 0 14Q-1 1 -12 0Q-1 -1 0 -14" fill="${color}"/>`
 
 export function intro(motion=true){
@@ -46,8 +62,8 @@ export function intro(motion=true){
  }).join('')
  const strands=Array.from({length:15},(_,i)=>`<path d="M-24 ${18+i*13}C${234+4*i} -20 ${12-i*7} ${390+i*10} ${367+i*12} 537"/>`).join('')
  const threads=`<g fill="none" stroke="#a88bed" stroke-width="1.5" opacity=".46">${strands}<g transform="translate(1200 500) rotate(180)">${strands}</g></g>`
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="The cat sat on the mat. Six word tiles move aside to reveal decodeLLMs, AI papers, illustrated.">
- ${motion?`<style>@media(prefers-reduced-motion:no-preference){${style}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="The cat sat on the mat. Six word tiles move aside to reveal decodeLLMs. A gold tile opens into a violet and gold stack. AI papers, illustrated.">
+ ${motion?`<style>${fanStyle}.signature .token-stack{--fan-start:2.92s}@media(prefers-reduced-motion:no-preference){${style}
  .prediction{animation:choice 4.8s ease both}.signature{animation:show 4.8s cubic-bezier(.22,.78,.2,1) both}
  .byline{animation:tagline 4.8s ease both}.ribbons{animation:threads 4.8s ease both}
  @keyframes choice{0%,22%{opacity:0;transform:translateY(-18px)}32%,100%{opacity:1;transform:translateY(0)}}
@@ -57,6 +73,6 @@ export function intro(motion=true){
  <rect width="1200" height="500" fill="#f2efff"/><g class="ribbons">${threads}
  ${sparkle(402,110,1.45,'#f9ad23')}${sparkle(828,395,1.1,'#8868ea')}${sparkle(855,375,.62,'#997ee6')}${sparkle(397,380,.75,'#13af98')}${sparkle(829,131,.85,'#27bfad')}</g>
  ${token}
- <g class="signature"><g transform="translate(261 176) scale(${678/width})">${drawing()}</g></g>
+ <g class="signature"><g transform="translate(261 157) scale(${678/704})">${drawing(false,motion,'#f2efff')}</g></g>
  <g class="byline">${line('AI papers, illustrated.',436,353,328,'#514d6c')}</g></svg>`
 }

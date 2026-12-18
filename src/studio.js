@@ -35,6 +35,22 @@
         animation.play()
       }
     }
+    const resources=document.querySelector('.resources')
+    const replayLogos=()=>{
+      for(const a of resources.getAnimations({subtree:true})){
+        if(a.animationName==='token-fan'){a.currentTime=0;a.play()}
+      }
+    }
+    $('replay-logos').onclick=replayLogos
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries)if(entry.isIntersecting){
+          for(const a of entry.target.getAnimations({subtree:true})){a.currentTime=0;a.play()}
+          observer.unobserve(entry.target)
+        }
+      },{threshold:.45})
+      resources.querySelectorAll('.token-stack').forEach(el=>observer.observe(el))
+    }
     const img=$('preview').querySelector('img'),select=$('size')
     const show=()=>{img.src=select.selectedOptions[0].dataset.src}
     select.onchange=show

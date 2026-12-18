@@ -26,13 +26,14 @@ for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])fi
 files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/story.js'))
 files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/data-art.js'))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
-for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
+for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/stack.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))
 files.set('home.js',files.get('home.js')+'\n'+read('src/previews/preview.js'))
 for(const {id} of catalog){
  if (!previews[id]) throw Error('Missing hover preview '+id)
  files.set(id+'.preview.svg',render(id,previews[id]))
 }
+for (const f of ['home.js','reader.js']) files.set(f,files.get(f)+'\n'+read('src/identity.js'))
 const runs=JSON.parse(read('pilot/runs.json'))
 // Sample the early, ambiguous predictions more densely. Ship only the
 // frames used by the teaching diagram alongside the full noisy sequences.
