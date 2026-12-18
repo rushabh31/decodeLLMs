@@ -17,7 +17,7 @@ export default [
     readout: v => `Training weight ${Math.min(1,(v/100)**0.75).toFixed(3)}`,
     draw: (v,g) => {
       const {text,line,path,circle}=g;
-      const x=n=>83+2.45*n, y=n=>167-116*Math.min(1,(n/100)**0.75);
+      const x=n=>83+2.45*n, y=n=>+(167-116*Math.min(1,(n/100)**0.75)).toFixed(6);
       const d=Array.from({length:41},(_,i)=>`${i?'L':'M'}${x(i*5)} ${y(i*5)}`).join(' ');
       return text(94,29,'Error weight',23)+line(83,50,83,167)+line(83,167,575,167)+line(83,51,573,51,'#ddd8ec')+path(d,'#6746ce',4)+line(x(v),y(v),x(v),167,'#b52e62',2)+circle(x(v),y(v),9,'#fff','#b52e62',3)+text(51,58,'1',22)+text(51,173,'0',22)+text(83,198,'0',22)+text(328,198,'100',22)+text(573,198,'200',22)+text(320,226,'Observed count',22);
     }
