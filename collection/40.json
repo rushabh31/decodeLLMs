@@ -58,7 +58,7 @@
     [
       "Train the model to stop and score at boundaries",
       "The authors fine-tune their generator for a newline-delimited step format so reviewers and models can identify step boundaries reliably. The process model predicts label tokens at the end of those steps. At inference a single model pass yields estimates for each boundary. Under their chosen scoring rule, multiply the step correctness probabilities to rank full candidate answers.",
-      "The product penalizes a single bad step and can also favor shorter solutions with fewer chances to lose score. The appendix tests alternative aggregations.",
+      "The reported product counts both positive and neutral label probabilities as acceptable. It penalizes a single bad step and can also favor shorter traces. The appendix tests alternative aggregations.",
       "flow",
       [
         "Newline",

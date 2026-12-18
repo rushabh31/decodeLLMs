@@ -41,7 +41,7 @@
     ],
     [
       "Keep useful, supported segments",
-      "A promising candidate should be readable and answer the question as well as cite the right evidence. Self-RAG predicts tokens assessing answer utility in addition to relevance and support. A decoding rule can use the relative probabilities of these tokens alongside its usual generation score. With a stronger support weight, the six o’clock segment can beat a more fluent eight o’clock segment.",
+      "A promising candidate should be readable and answer the question as well as cite the right evidence. Self-RAG predicts relevance and support for evidence-bearing segments and an overall utility rating for the response. A decoding rule can use the relative probabilities of these tokens alongside its usual generation score. With a stronger support weight, the six o’clock segment can beat a more fluent eight o’clock segment.",
       "Those signals are learned from training labels and are fallible. The decoding rule can be adjusted for an application’s priorities.",
       "filter",
       [

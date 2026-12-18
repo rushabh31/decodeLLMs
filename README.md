@@ -8,7 +8,7 @@ Explore AI research through animated illustrations, short explanations, optional
 
 Hover over a paper or focus its link to see a three-step visual explanation. On mobile, pause scrolling to play the nearest fully readable cover. Only one plays at a time. Use the button next to the bookmark to stop or replay it. Tapping the drawing opens the guide. Reduced motion disables autoplay and shows a completed diagram on request.
 
-[Browse the LLM Top 100](https://decodellms.com/?category=LLM+Top+100#library) in reading order or choose one of its 16 topic groups from the category menu. The library has 145 distinct guides. Twelve works belong to both reading lists and share the same bookmark.
+[Browse by subject](https://decodellms.com/#library) across 145 distinct guides. Five groups organize 23 subjects. Start with [Model Architecture](https://decodellms.com/?category=Model+Architecture#library), [Long Context](https://decodellms.com/?category=Long+Context#library) or [AI Agents](https://decodellms.com/?category=AI+Agents#library). Filters work with year, search and saved guides.
 
 As each illustration comes into view, three captioned steps explain the change. Use Pause, Resume or Replay, jump to a step or explore individual values with the slider. Leaving the viewport freezes playback. A manual pause or selection stays put when you return.
 
@@ -31,7 +31,7 @@ Open http://localhost:8080/. For a production release, use a clean checkout. The
 
 Open **Inside the paper** and choose **Find a figure from the paper**. Follow a numbered entry to its animation and compare the original PDF using the links below the drawing. The [figure map](docs/FIGURE-MAP.md) lists these links across the entire library. One animation may compare several related panels. The [visual review](docs/VISUAL-REVIEW.md) records the learning questions behind this pass.
 
-Each guide pairs one exercise with a visual tutorial or a passage from its primary source. [Browse those explanations by guide](docs/VISUAL-SOURCES.md) or [read the concept review](docs/CONCEPT-REVIEW.md). The notes beside the drawings explain which part of the example to compare. Previous and next buttons move each standard diagram one step. Returning to the top or the contents follows the reader’s motion preference.
+Each guide pairs an exercise with an illustrated explanation. Some comparisons focus on one shared technique. [Browse those explanations by guide](docs/VISUAL-SOURCES.md), [see the review of 88 expanded guides](docs/GUIDE-REVIEW.md) or [read the original concept review](docs/CONCEPT-REVIEW.md). The notes beside the drawings explain which part of the example to compare. Previous and next buttons move each standard diagram one step. Returning to the top or the contents follows the reader’s motion preference.
 
 ## Writing and reviewing a guide
 
@@ -43,9 +43,9 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 
 ### Source files
 
-- The [Top 100 index](docs/LLM-TOP-100.md) maps the second reading list. The new lessons pair `collection/<number>.json` with `experiments/<number>.mjs`. The [collection format](docs/COLLECTION.md) explains content, diagram states, source sheets and tests.
+- The [Top 100 index](docs/LLM-TOP-100.md) maps the second reading list. The new lessons pair `collection/<number>.json` with `experiments/<number>.mjs` and `deepening/<number>.mjs`. The [collection format](docs/COLLECTION.md) explains content, diagram states, source sheets and tests.
 
-- Edit reading order, concept badge (`concept`), headline, year and category in `catalog.mjs`. The guide’s `title` supplies its visible heading and hover text. Keep `name` as a searchable short name.
+- Assign each guide to a subject and reading order in [the subject registry](src/subjects.mjs). Edit the concept badge (`concept`), headline and year in `catalog.mjs` or the collection adapter. The guide’s `title` supplies its visible heading and hover text. Keep `name` as a searchable short name.
 - Build a small worked example in [src/previews](src/previews/). Use the same visual vocabulary as the poster. Write a matching everyday question, situation and conclusion in `src/everyday.mjs`. See [the tile instructions](docs/TILE-PREVIEWS.md) for timing and checks.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
@@ -53,7 +53,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 - Inventory all original figures and appendix panels using [the paper brief](docs/PAPER-BRIEF.md). Add a record in `research/figures.json` and an animation array in `visuals/<id>.mjs`. Chapters 10 and 11 of the [author guide](docs/DESIGN-SYSTEM.md) include the source mapping format, a complete animation and publication checks. Rebuild the indexes instead of editing them by hand.
 - The diffusion guide in `pilot/` uses a tiny illustrative sampler. Its precomputed states are checked in so builds do not need an ML runtime.
 - `covers.mjs` draws the card artwork. Shared layout, accessibility controls and illustration primitives live in `src/`.
-- If adding categories, update category coverage in the builder and tests. Rebuild and commit the refreshed `coverage.json` with the source.
+- If adding subjects, keep old URLs working through aliases and update category coverage tests. Rebuild and commit the refreshed `coverage.json` with the source.
 
 ## Test
 
@@ -74,7 +74,7 @@ The tests start local HTTP servers. They exercise the paper filters, browser his
 
 [LLM Must-Read Top 100 Papers](https://github.com/johnsonlee/llm.johnsonlee.io/blob/387f2f4b42541af0c11d06c002f9daad61fc3491/llm-must-read-top-100-papers.md) by Johnson Lee supplies the order and links for the [Top 100 collection](docs/LLM-TOP-100.md). The snapshot in `research/llm-top-100.json` preserves the listed aliases and primary sources. The 88 new guides include two web essays. They use author-created diagrams and link to selected figures, tables and sections in the cited editions.
 
-The [coverage index](docs/UPSTREAM.md) maps all 58 reading-list entries to 57 distinct guides across the 11 categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The selection adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The two entries pointing to the same 1986 Nature article both find the backpropagation guide. The companion to The Illustrated Transformer cites the web essay. The guide to The Elements of Statistical Learning uses the first publication year and follows all 18 chapters of the corrected second edition.
+The [coverage index](docs/UPSTREAM.md) maps all 58 reading-list entries to 57 distinct guides across the 11 categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The source index adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The two entries pointing to the same 1986 Nature article both find the backpropagation guide. The companion to The Illustrated Transformer cites the web essay. The guide to The Elements of Statistical Learning uses the first publication year and follows all 18 chapters of the corrected second edition.
 
 When the list changes, update the pinned commit and entries in `research/upstream.json`. The build verifies the links between the catalog and the snapshot, generates `docs/UPSTREAM.md` and indexes alternate titles. The home test searches for every listed title.
 

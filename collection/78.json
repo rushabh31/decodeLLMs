@@ -92,8 +92,8 @@
     ],
     [
       "Inspect which answers the scorer accepts",
-      "In Table 2's ChartQA column, Qwen2-VL 7B scores 41.2 with strict parsing and 77.5 with a flexible parser for the same model evaluation. Pixtral 12B scores 81.8 under the report's strict parsing. A scorer might reject a number surrounded by extra words when it expects a particular answer format. Flexible parsing can recover the intended answer, but a parser choice changes how results should be interpreted.",
-      "These are reported benchmark scores. The two Qwen figures differ in answer extraction, while comparing Qwen and Pixtral also changes the model.",
+      "In the reported ChartQA evaluation, Qwen2-VL 7B scores 41.2 with strict parsing and 77.5 with the most permissive parser. Pixtral 12B scores 81.8 under strict parsing. Flexibility can recover a correct number surrounded by words. The highest level can also credit a wrong number when it contains the right digits, so use its result as a diagnostic upper bound.",
+      "The 77.5 result uses Flexible Level 3, which can falsely accept “6000” when the expected answer is “6.”",
       [
         "bars",
         [
@@ -104,16 +104,16 @@
       ],
       [
         "Qwen strict",
-        "Qwen flex",
+        "Qwen level 3",
         "Pixtral"
       ],
       [
         "Strict parsing gives Qwen2-VL 7B a score of 41.2 on ChartQA.",
-        "Flexible parsing gives the same model 77.5 on the ChartQA benchmark.",
+        "The broadest parsing setting raises the same model to 77.5 on ChartQA.",
         "Pixtral 12B scores 81.8 in the report's strict ChartQA comparison."
       ],
-      6,
-      "§4, Table 2"
+      8,
+      "§4.3, Table 5"
     ],
     [
       "Specify the response format before measuring it",
@@ -147,7 +147,7 @@
     ],
     [
       "Qwen2-VL 7B",
-      "Flexible",
+      "Flexible Level 3, includes substring matches",
       "77.5"
     ],
     [

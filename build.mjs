@@ -23,6 +23,7 @@ for(const f of fs.readdirSync('assets')){
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
 files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/story.js'))
+files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/data-art.js'))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))

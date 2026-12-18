@@ -10,7 +10,7 @@
     [
       "Connect images and words to one question",
       "A user pairs a photograph with “Which fitting is cracked?” The reported model can take both the image and the written question and return text. This makes it possible to ask about visible features without translating the photo into a hand-written description beforehand. The official paper demonstrates image-plus-text input with a detailed multimodal prompt.",
-      "The public technical report describes the interface and observed capabilities. It does not specify the visual encoder design or how image representations enter the network.",
+      "The public technical report describes the interface and observed capabilities. Details of the visual encoder and its connection to the language model are undisclosed.",
       "merge",
       [
         "photograph",
@@ -25,7 +25,7 @@
     ],
     [
       "Separate pretraining from preference tuning",
-      "The report describes a Transformer-style model pretrained to predict the next token. That stage can teach patterns in a large text and image-related corpus. Post-training with human feedback adjusts what a reply should do, such as follow a user’s requested format. A troubleshooting question can benefit from both background knowledge and a response tailored to the request.",
+      "The report describes a Transformer-style model pretrained to predict the next token. The report says pretraining used publicly available and licensed data. It leaves the composition of that corpus unspecified. Post-training with human feedback adjusts what a reply should do, such as follow a user’s requested format. A troubleshooting question can benefit from both background knowledge and a response tailored to the request.",
       "The report does not identify the training mixture or parameter count. The general workflow is more public than its implementation details.",
       "route",
       [

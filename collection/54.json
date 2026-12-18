@@ -89,7 +89,7 @@
         "Store the less preferred response so the trainer can learn from the comparison."
       ],
       4,
-      "§3, Table 3"
+      "§4.2, Table 3"
     ],
     [
       "Where did memory savings trade against speed?",
@@ -114,7 +114,7 @@
         "The GaLore comparison used fifteen point four three gigabytes in that setup."
       ],
       6,
-      "§4, Table 4"
+      "§5.1, Table 4"
     ],
     [
       "Check quality as well as fit",
@@ -132,7 +132,7 @@
         "Read individual outputs to learn what the automatic score is actually rewarding."
       ],
       7,
-      "§4, Table 5"
+      "§5.2, Table 5"
     ]
   ],
   "aside": [

@@ -36,10 +36,10 @@
   const alphabetical = new Intl.Collator('en',{numeric:true,sensitivity:'base'})
   const normalize = value => value.normalize('NFKD').replace(/\p{Mark}/gu,'').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim()
   const papers = cards.map(node => {
-    const {id,year,category,keywords,topic,number} = node.dataset
+    const {id,year,category,keywords,order} = node.dataset
     const name = node.querySelector('h2').textContent
     const search = normalize([name,id,node.querySelector('p').textContent,year,category,keywords,node.querySelector('.concept').textContent].join(' '))
-    return {node,id,year,category,topic,number:+number,name,search,bookmark:node.querySelector('button')}
+    return {node,id,year,category,rank:+order,name,search,bookmark:node.querySelector('button')}
   })
   // Distinguish short names like Ho from “how”, and RAG from “average”.
   const wholeWords=new Set(papers.filter(p=>p.id.length<=3).map(p=>p.id))
@@ -48,6 +48,30 @@
       return (' '+search+' ').includes(' '+term+' ')
     }
     return search.includes(term)
+  }
+  // Old subject bookmarks use the former name in the query string.
+  // Canonicalize once and preserve any search, year and saved state.
+  const categorySelect=$('category')
+  const aliases=new Map()
+  for(const option of categorySelect.options){
+    if(!option.value)continue
+    const names=[option.value,option.dataset.short,...(option.dataset.aliases||'').split('|')]
+    for(const name of names)if(name)aliases.set(normalize(name),option.value)
+  }
+  function restoreCategory(url){
+    if(!url.searchParams.has('category'))return
+    const before=url.searchParams.get('category')
+    const subject=aliases.get(normalize(before))
+    if(before===subject)return
+    if(subject)url.searchParams.set('category',subject)
+    else url.searchParams.delete('category')
+    try{history.replaceState(history.state,'',url)}catch{}
+  }
+  function describeSubject(){
+    const option=categorySelect.selectedOptions[0]
+    $('label').textContent=option.textContent
+    categorySelect.title=option.textContent
+    categorySelect.parentElement.classList.toggle('active',!!option.value)
   }
   const sorts = {
     newest:(a,b)=>b.year-a.year,
@@ -112,9 +136,10 @@
   function filter(){
     const [query,category,year,order] = inputs.map(control=>control.value)
     const terms=normalize(query).split(' ')
-    const key=order||((category==='LLM Top 100'||papers.some(p=>category&&p.topic===category))?'collection':'')
+    const key=order||(category?'subject':'')
     if(key!==sort){
-      ordered=order?[...papers].sort(sorts[order]):key?[...papers].sort((a,b)=>a.number-b.number):papers
+      const compare=order?sorts[order]:(a,b)=>a.rank-b.rank
+      ordered=key?[...papers].sort(compare):papers
       $('cards').append(...ordered.map(p=>p.node))
       sort=key
     }
@@ -123,17 +148,18 @@
     visible=[]
     for(const paper of ordered){
       const match=(!savedOnly||saved.has(paper.id)) &&
-        (!category||paper.category===category||paper.topic===category||(category==='LLM Top 100'&&paper.number)) &&
+        (!category||paper.category===category) &&
         (!year||paper.year===year) &&
         terms.every(word=>matches(paper.search,word))
       paper.node.hidden=!match
       if(match)visible.push(paper)
     }
     const n=visible.length
-    const categorySelect=$('category')
-    categorySelect.parentElement.classList.toggle('active',!!category)
-    categorySelect.title=category||'All categories'
-    $('label').textContent=categorySelect.selectedOptions[0].dataset.short||'All categories'
+    describeSubject()
+    const availableYears=new Set(papers.filter(p=>(!savedOnly||saved.has(p.id))&&(!category||p.category===category)).map(p=>p.year))
+    for(const option of $('year').options){
+      option.disabled=!!option.value&&!option.selected&&!availableYears.has(option.value)
+    }
     $('year').parentElement.classList.toggle('active',!!year)
     $('erase').hidden=!query
     $('reset').hidden=!active||!n
@@ -163,7 +189,9 @@
   }
 
   function restore(){
-    const params=new URLSearchParams(location.search)
+    const url=new URL(location.href)
+    restoreCategory(url)
+    const params=url.searchParams
     savedOnly=params.get('saved')==='1'
     $('welcome').hidden=savedOnly
     $('shelf').hidden=!savedOnly

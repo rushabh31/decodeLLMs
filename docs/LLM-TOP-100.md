@@ -2,7 +2,7 @@
 
 The [reading list](https://github.com/johnsonlee/llm.johnsonlee.io/blob/387f2f4b42541af0c11d06c002f9daad61fc3491/llm-must-read-top-100-papers.md) includes papers, reports and two web essays. This index keeps the original order. Each link opens the illustrated guide for the work at the listed URL. The library displays the source title and also indexes the list’s shorter name.
 
-[Open the collection](https://decodellms.com/?category=LLM+Top+100#library)
+[Open the library](https://decodellms.com/#library)
 
 
 ## Transformer Foundations

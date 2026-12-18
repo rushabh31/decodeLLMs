@@ -57,8 +57,8 @@
     ],
     [
       "Follow eligibility into the harder subsets",
-      "The extended set contains 546 items. The 448-question main set requires agreement by at least one of two experts and correct responses from at most two of three nonexperts. Diamond contains 198 items and tightens the rules to both experts and at most one of three nonexperts correct. The filters explicitly use human responses.",
-      "Higher expert scores on Diamond partly follow from how it is selected and cannot independently validate the same claim.",
+      "GPQA Extended contains 546 released items. Table 2 gives the initial thresholds. The 448-question main set uses at least one correct expert answer and at most two correct nonexpert answers. The 198-question Diamond set asks for both experts and at most one of three nonexperts correct. The authors also admitted cases where the second expert documented a convincing post-hoc correction.",
+      "Higher expert scores on Diamond partly follow from this selection. The worked review below shows when post-hoc evidence changes eligibility.",
       "filter",
       [
         "Extended 546",
@@ -66,12 +66,12 @@
         "Diamond 198"
       ],
       [
-        "The extended pool holds the full set of written examples.",
-        "Main requires some expert agreement and limited nonexpert answer success.",
-        "Diamond requires agreement by both experts and fewer nonexpert successes."
+        "The extended pool contains the released items before harder subset selection.",
+        "Main uses expert agreement, low nonexpert success, and an adjudication exception.",
+        "Diamond tightens the thresholds and can credit documented expert corrections."
       ],
       6,
-      "§3, Table 2"
+      "§2.3 and Table 2, adjudication details on pages 7–8"
     ],
     [
       "Distinguish disagreement from flaws",

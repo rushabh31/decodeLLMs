@@ -2,7 +2,7 @@
 
 Use the first link to try a decodeLLMs exercise. The second opens the illustrated explanation that informed it. Some sources explain a shared technique or one part of a larger paper. The original publications, results and figure numbers are indexed in the [paper map](PAPER-MAP.md) and [figure map](FIGURE-MAP.md).
 
-## Foundational Papers
+## Model Architecture
 
 ### [The Transformer](https://decodellms.com/papers/attention#worked-example)
 
@@ -10,31 +10,67 @@ Use the first link to try a decodeLLMs exercise. The second opens the illustrate
 
 Follow the two matrix products in the scaled attention diagram. Our “make” example works through the first product one coordinate at a time and keeps the value aside until the shares are known.
 
-### [Information theory](https://decodellms.com/papers/shannon#visual-1-3)
+### [The Illustrated Transformer](https://decodellms.com/papers/illustrated#visual-3-2)
 
-[Christopher Olah · Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/)
+[Transformer Explainer · Georgia Tech Polo Club](https://poloclub.github.io/transformer-explainer/)
 
-In the variable-length coding diagrams, rectangle area represents average message length. Our weather exercise counts the transmitted bits for eight reports so you can check that average directly.
+This interactive explanation uses GPT-2 to show how attention heads rejoin. Our translation exercise isolates that shared operation with two small output rows and a projection you can check by hand.
 
-### [Backpropagation](https://decodellms.com/papers/backprop#worked-example)
+### [Mixtral](https://decodellms.com/papers/mixtral#visual-5-1)
 
-[3Blue1Brown · Backpropagation Calculus](https://www.3blue1brown.com/lessons/backpropagation-calculus/)
+[Mixture of Experts Explained · Hugging Face (method-level)](https://huggingface.co/blog/moe)
 
-Follow the arrows in the dependency tree and the matching factors in the chain-rule breakdown. Our mirror-light example lets you apply the factors one at a time and see the number that reaches the weight.
+Compare the Switch Transformer routing graphic with the expert-parallelism diagram. Mixtral chooses a pair per token, so our setup follows two-token assignments and counts their shared work.
 
-### [The Dartmouth proposal](https://decodellms.com/papers/dartmouth#visual-5-1)
+### [DeepSeek-V2](https://decodellms.com/papers/deepseek-v2#visual-5-1)
 
-[Artificial Intelligence: Foundations of Computational Agents · Informed Search](https://artint.info/3e/html/ArtInt3e.Ch3.S6.html)
+[DeepSeek-V2 Model Architecture · DeepSeek-AI project guide](https://github.com/deepseek-ai/DeepSeek-V2#5-model-architecture)
 
-Figure 3.12 shows how a promising-looking route can lead a greedy search into a cycle. Our shelf-search exercise tests the related trade-off between checking fewer candidates and keeping a fallback.
+Find the separate attention and MoE paths in the architecture drawing. Our decoding ledger counts why all those attention heads can consult the past through one shared latent and a small positional key.
 
-### [The perceptron](https://decodellms.com/papers/perceptron#worked-example)
+### [DeepSeek-V3](https://decodellms.com/papers/deepseek-v3#visual-5-1)
 
-[Cornell CS 4780 · Perceptron Algorithm](https://www.cs.cornell.edu/courses/cs4780/2022sp/notes/LectureNotes06.html)
+[A Visual Guide to Mixture of Experts · Maarten Grootendorst (method-level)](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts)
 
-Follow the update illustration to see how a labeled mistake changes a linear decision boundary. Our guide goes back to Rosenblatt’s circuit and shows which active associations contribute to a response.
+Compare the router and load-balancing drawings, where many tokens may converge on a few experts. Our diagram implements V3’s alternative selection bias and then recomputes weights from the unchanged affinities of the winners.
 
-## Generative and Multimodal AI
+### [FlashAttention](https://decodellms.com/papers/flashattention#visual-5-1)
+
+[A Deep Dive into FlashAttention · Tiling and Online Softmax](https://mseyfi.github.io/posts/LLM/FlashAttention.html)
+
+Follow the separate blue query and red key/value tile paths. Our worked backward pass opens one recreated probability and follows the gradient back through it.
+
+### [FlashAttention-2](https://decodellms.com/papers/flashattention2#visual-5-1)
+
+[FlashAttention-2 · Princeton NLP illustrated explanation](https://princeton-nlp.github.io/flash-atttention-2/)
+
+Compare the arrows for splitting keys and splitting queries inside a block. Our diagram follows which backward gradient still has to meet across workers.
+
+### [Grouped-Query Attention](https://decodellms.com/papers/gqa#visual-5-1)
+
+[Grouped-Query Attention · Head Sharing and KV Cache](https://www.abhik.xyz/concepts/attention/grouped-query-attention)
+
+Follow two queries into the same K/V group and inspect their separate score rows. Our example holds the shared values fixed while moving the focus between the two learned queries.
+
+### [Rotary Position Embedding](https://decodellms.com/papers/rope#visual-5-1)
+
+[Llama Nuts and Bolts · RoPE illustrated method guide](https://adalkiran.github.io/llama-nuts-and-bolts/10-ROPE-ROTARY-POSITIONAL-EMBEDDINGS/)
+
+Compare the frequency diagrams at positions 300 and 301. Our two-plane exercise shows why components with different rotation rates can disagree about whether a displacement looks familiar.
+
+### [Mamba](https://decodellms.com/papers/mamba#visual-5-1)
+
+[The Annotated S4 · illustrated state-space background](https://srush.github.io/annotated-s4/)
+
+Follow the recurrent diagram from the stored state into the next update. Our Mamba example adds the missing ingredient for selection by changing the effective step length with the input.
+
+### [Ring Attention](https://decodellms.com/papers/ringattention#visual-5-1)
+
+[Ring Attention Explained · Coconut Mode](https://coconut-mode.com/posts/ring-attention/)
+
+Follow one colored K/V block as it moves across the GPU ring in the overlap animation. Our drawing keeps the query blocks still and shows which key group each device can process in every round.
+
+## Image Generation
 
 ### [Diffusion models](https://decodellms.com/papers/diffusion#visual-1-2)
 
@@ -42,29 +78,23 @@ Follow the update illustration to see how a labeled mistake changes a linear dec
 
 Trace the two directions in the chain, then look at the shortcut to any noise level. Our experiment tracks the remaining signal through four steps and compares its distribution with one direct jump.
 
+### [Generative adversarial networks](https://decodellms.com/papers/gan#worked-example)
+
+[Google for Developers · Overview of GAN Structure](https://developers.google.com/machine-learning/gan/gan_structure)
+
+Follow both streams into the discriminator in the training diagram. Our handwritten-card example traces what changes when you train the discriminator or the generator.
+
 ### [Variational autoencoders](https://decodellms.com/papers/vae#worked-example)
 
 [From Autoencoder to Beta-VAE · Lil’Log](https://lilianweng.github.io/posts/2018-08-12-vae/)
 
 Compare the encoder and decoder arrows in the VAE graphical model. Our digit sketch keeps the same drawing visible while you change its toy description, then lets you move through an original latent map.
 
-### [CLIP](https://decodellms.com/papers/clip#worked-example)
-
-[CLIP: Connecting Text and Images · OpenAI](https://openai.com/index/clip/)
-
-In the training and zero-shot diagram, follow how photos and captions enter the same comparison space. Our sailboat slider rotates one toy image vector while keeping both caption options fixed.
-
 ### [Latent diffusion](https://decodellms.com/papers/latent#worked-example)
 
 [The Illustrated Stable Diffusion · Jay Alammar](https://jalammar.github.io/illustrated-stable-diffusion/)
 
 Compare the latent denoising loop with the one-time image decoder. Our mountain walkthrough separates the compact working grid from the reconstructed picture and shows how per-step costs accumulate.
-
-### [Flamingo](https://decodellms.com/papers/flamingo#visual-6-2)
-
-[Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind](https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
-
-Compare the different example input and output formats next to Figure 2. Our leaf example uses the same prompt format and opens the calculation for ranking whole candidate answers.
 
 ## Machine Learning
 
@@ -86,19 +116,13 @@ Compare the margin lines at low and high values of C. Our grain example isolates
 
 In the two-tree diagram, trace the same person to a leaf in each tree and add the two scores. Our delivery example lets you watch the running estimate change after each tree.
 
-### [The lottery ticket hypothesis](https://decodellms.com/papers/lottery#worked-example)
-
-[Lil’Log · Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#nm-sparsity-via-pruning)
-
-The structured-sparsity diagram makes the locations of removed weights visible. Our weight-grid exercise uses unstructured pruning and holds those locations fixed while you switch between starting values.
-
 ### [Statistical learning](https://decodellms.com/papers/esl#visual-6-4)
 
 [scikit-learn · Nearest Neighbors regression](https://scikit-learn.org/stable/auto_examples/neighbors/plot_regression.html)
 
 This method demonstration compares equal and distance-based weights on the same observations. Try those rules on the bike shop’s two nearest days, then decide whether the forecast alone settles how many bikes to prepare.
 
-## Large Language Models and Foundation Models
+## Retrieval & RAG
 
 ### [Retrieval-augmented generation](https://decodellms.com/papers/rag#worked-example)
 
@@ -106,47 +130,41 @@ This method demonstration compares equal and distance-based weights on the same 
 
 Trace the document lookup between the question and the generator. Our Titan example opens the training step to show how a known answer gives different amounts of credit to retrieved passages.
 
-### [LoRA](https://decodellms.com/papers/lora#worked-example)
+### [MTEB](https://decodellms.com/papers/mteb#visual-5-1)
 
-[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+[Hugging Face · Massive Text Embedding Benchmark](https://huggingface.co/blog/mteb)
 
-In the LoRA recap, trace the small matrix factors beside the frozen weights. Our drawing uses the paper’s column-vector convention and lets you change which correction directions the factors can represent.
+Use the task taxonomy and speed benchmark diagrams together. Our examples show why comparing a model’s score within the intended task tells you something a single leaderboard average can hide.
 
-### [GPT-3](https://decodellms.com/papers/gpt3#worked-example)
+### [ColBERT](https://decodellms.com/papers/colbert#visual-5-1)
 
-[Jay Alammar · How GPT3 Works](https://jalammar.github.io/how-gpt3-works-visualizations-animations/)
+[Weaviate · Overview of Late Interaction Retrieval Models](https://weaviate.io/blog/late-interaction-overview)
 
-Watch a single sentence supply several training examples. Move the boundary in Noor’s sentence here to see exactly what the model knows and how much the next prediction costs.
+Compare the full-interaction and late-interaction diagrams, then look at the single-vector versus multi-vector storage chart. Our example shows why ColBERT does an approximate token search before computing complete document scores.
 
-### [Direct preference optimization](https://decodellms.com/papers/dpo#worked-example)
+### [GraphRAG](https://decodellms.com/papers/graphrag#visual-5-1)
 
-[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+[Microsoft Research · GraphRAG for Narrative Data](https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/)
 
-Look at the dataset illustration with two answers to one prompt. Our example opens those two answers into token probabilities and shows why each answer is compared against its own frozen reference score.
+Look at the color-coded clusters in the graph illustration and compare the provenance table underneath the retrieval example. Our bridge timeline shows where a duplicate name can change whether evidence comes together.
 
-### [Chain-of-thought prompting](https://decodellms.com/papers/cot#worked-example)
+### [Ragas](https://decodellms.com/papers/ragas#visual-5-1)
 
-[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+[LangChain · Evaluating RAG Pipelines with Ragas and LangSmith](https://blog.langchain.com/evaluating-rag-pipelines-with-ragas-langsmith/)
 
-Compare the example prompts with and without worked steps before the answer. Our exercise follows a generated result into the next step and checks whether an apparently correct answer came from valid arithmetic.
+Look at the evaluation-run screenshots and track which input, answer and retrieved context are inspected. Our figures show how the original Ragas metrics can give different diagnoses for the same row.
 
-### [Chinchilla](https://decodellms.com/papers/chinchilla#worked-example)
+### [Self-RAG](https://decodellms.com/papers/self-rag#visual-5-1)
 
-[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
+[Self-RAG Project · Illustrated Overview and Examples](https://selfrag.github.io/)
 
-Locate Gopher and Chinchilla on the authors’ plot of parameters and training tokens. Our fixed-area exercise lets you change those two quantities together and check where the simplified cost estimate differs from the reported runs.
+Follow the document branches in the overview, then compare the annotated training examples. Our ferry example marks which tokens are read as context and which tokens the generator must learn to predict.
 
-### [ReAct](https://decodellms.com/papers/react#worked-example)
+### [Extrinsic Hallucinations](https://decodellms.com/papers/extrinsic-hallucinations#visual-5-1)
 
-[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+[SelfCheckGPT · Illustrated Consistency Prompt (method tutorial)](https://github.com/potsawee/selfcheckgpt)
 
-Follow the Wikipedia and household traces and distinguish each action from the reply it receives. Our drawings let you inspect when a failed search should switch to a fallback and how new evidence can redirect the next action.
-
-### [Language model scaling laws](https://decodellms.com/papers/scaling#visual-8-4)
-
-[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
-
-On slide 42, compare training a small model longer with stopping a larger model sooner. Our calculation separates the effect of model size from the work left unfinished at a fixed budget.
+In the worked prompt, compare a candidate sentence with another sample used as context. Our exercises distinguish finding contradictions among samples from collecting external support for factual coverage.
 
 ## Computer Vision
 
@@ -155,6 +173,12 @@ On slide 42, compare training a small model longer with stopping a larger model 
 [Anchor Boxes · Dive into Deep Learning](https://d2l.ai/chapter_computer-vision/anchor.html)
 
 Use the intersection-over-union drawing and the before-and-after suppression example to see why two boxes can represent one object. Our YOLO bicycle exercise lets you move the second box and watch it cross the suppression cutoff.
+
+### [ResNet](https://decodellms.com/papers/resnet#visual-3-2)
+
+[Dive into Deep Learning · Residual Networks](https://d2l.ai/chapter_convolutional-modern/resnet.html)
+
+Figure 7.4.3 shows both an identity shortcut and a projection for a shape change. Our shortcut diagrams let you calculate the addition in one location and see which locations survive a stride.
 
 ### [NeRF](https://decodellms.com/papers/nerf#worked-example)
 
@@ -167,6 +191,12 @@ Follow the camera rays into the scene and compare the observed and rendered pixe
 [Transformers for Image Recognition at Scale · Google Research](https://research.google/blog/transformers-for-image-recognition-at-scale/)
 
 Follow the patches into the Transformer and inspect the learned position grid. Our wing exercise lets you alter one pixel, calculate its projected token and see what changes when the identical patch moves.
+
+### [AlexNet](https://decodellms.com/papers/alexnet#worked-example)
+
+[Dive into Deep Learning · AlexNet and Learned Image Representations](https://d2l.ai/chapter_convolutional-modern/alexnet.html)
+
+Compare the first-layer filters with the succession of layers in Figures 7.1.1 and 7.1.2. Our leopard example follows one local clue through a filter, pooling and the ranked predictions.
 
 ### [Oriented gradients](https://decodellms.com/papers/hog#worked-example)
 
@@ -212,19 +242,39 @@ Follow the tree diagram from the selected branch to the leaf and then back up. O
 
 The A3C and A2C diagram shows which workers can send updates independently. Our warehouse example follows one worker whose local weights are already out of date when its update reaches the shared model.
 
-## Deep Learning
+## AI Foundations
 
-### [ResNet](https://decodellms.com/papers/resnet#visual-3-2)
+### [Information theory](https://decodellms.com/papers/shannon#visual-1-3)
 
-[Dive into Deep Learning · Residual Networks](https://d2l.ai/chapter_convolutional-modern/resnet.html)
+[Christopher Olah · Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/)
 
-Figure 7.4.3 shows both an identity shortcut and a projection for a shape change. Our shortcut diagrams let you calculate the addition in one location and see which locations survive a stride.
+In the variable-length coding diagrams, rectangle area represents average message length. Our weather exercise counts the transmitted bits for eight reports so you can check that average directly.
 
-### [Generative adversarial networks](https://decodellms.com/papers/gan#worked-example)
+### [Backpropagation](https://decodellms.com/papers/backprop#worked-example)
 
-[Google for Developers · Overview of GAN Structure](https://developers.google.com/machine-learning/gan/gan_structure)
+[3Blue1Brown · Backpropagation Calculus](https://www.3blue1brown.com/lessons/backpropagation-calculus/)
 
-Follow both streams into the discriminator in the training diagram. Our handwritten-card example traces what changes when you train the discriminator or the generator.
+Follow the arrows in the dependency tree and the matching factors in the chain-rule breakdown. Our mirror-light example lets you apply the factors one at a time and see the number that reaches the weight.
+
+### [The Dartmouth proposal](https://decodellms.com/papers/dartmouth#visual-5-1)
+
+[Artificial Intelligence: Foundations of Computational Agents · Informed Search](https://artint.info/3e/html/ArtInt3e.Ch3.S6.html)
+
+Figure 3.12 shows how a promising-looking route can lead a greedy search into a cycle. Our shelf-search exercise tests the related trade-off between checking fewer candidates and keeping a fallback.
+
+### [The lottery ticket hypothesis](https://decodellms.com/papers/lottery#worked-example)
+
+[Lil’Log · Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/#nm-sparsity-via-pruning)
+
+The structured-sparsity diagram makes the locations of removed weights visible. Our weight-grid exercise uses unstructured pruning and holds those locations fixed while you switch between starting values.
+
+### [The perceptron](https://decodellms.com/papers/perceptron#worked-example)
+
+[Cornell CS 4780 · Perceptron Algorithm](https://www.cs.cornell.edu/courses/cs4780/2022sp/notes/LectureNotes06.html)
+
+Follow the update illustration to see how a labeled mistake changes a linear decision boundary. Our guide goes back to Rosenblatt’s circuit and shows which active associations contribute to a response.
+
+## Language Models
 
 ### [BERT](https://decodellms.com/papers/bert#worked-example)
 
@@ -232,13 +282,85 @@ Follow both streams into the discriminator in the training diagram. Our handwrit
 
 Follow the missing word from its input slot to the prediction. Our exercise lets you swap the mask for a random or unchanged token while keeping the answer key fixed.
 
-### [AlexNet](https://decodellms.com/papers/alexnet#worked-example)
+### [GPT-3](https://decodellms.com/papers/gpt3#worked-example)
 
-[Dive into Deep Learning · AlexNet and Learned Image Representations](https://d2l.ai/chapter_convolutional-modern/alexnet.html)
+[Jay Alammar · How GPT3 Works](https://jalammar.github.io/how-gpt3-works-visualizations-animations/)
 
-Compare the first-layer filters with the succession of layers in Figures 7.1.1 and 7.1.2. Our leopard example follows one local clue through a filter, pooling and the ranked predictions.
+Watch a single sentence supply several training examples. Move the boundary in Noor’s sentence here to see exactly what the model knows and how much the next prediction costs.
 
-## Natural Language Processing (NLP)
+### [GPT-2](https://decodellms.com/papers/gpt2#worked-example)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Read one row of the triangular attention mask and count the positions it can use. Our library announcement shows how the same restriction supplies training targets before the model ever sees a summary cue.
+
+### [GPT-1](https://decodellms.com/papers/gpt1#visual-5-1)
+
+[The Illustrated GPT-2 · Jay Alammar (method-level)](https://jalammar.github.io/illustrated-gpt2/)
+
+In Masked Self-Attention, follow why a token position cannot see later words. Then compare GPT-1’s use of the final delimiter to summarize a complete formatted input.
+
+### [T5](https://decodellms.com/papers/t5#visual-5-1)
+
+[Exploring Transfer Learning with T5 · Google Research](https://research.google/blog/exploring-transfer-learning-with-t5-the-text-to-text-transfer-transformer/)
+
+Look at the animated text-to-text examples and the masked-segment flowchart. Follow our cross-attention drawing to see how one output position can read the entire input and only its available target prefix.
+
+### [RoBERTa](https://decodellms.com/papers/roberta#visual-5-1)
+
+[Fine-tuning a masked language model · Hugging Face LLM Course (method-level)](https://huggingface.co/learn/llm-course/chapter7/3)
+
+Compare the before-and-after token-prediction lists and the ULMFiT pretrain/transfer diagram. Our worked example opens up the collator and shows how a selected target can be masked, replaced or left visible.
+
+### [GPT-4](https://decodellms.com/papers/gpt4#visual-5-1)
+
+[Comparison of Calibration of Classifiers · scikit-learn (method-level)](https://scikit-learn.org/stable/auto_examples/calibration/plot_compare_calibration.html)
+
+Find the diagonal in the calibration plot and match the confidence bins to their histograms. Our scoring ledger shows how predictions with equal accuracy can carry very different probability errors.
+
+### [LLaMA](https://decodellms.com/papers/llama#visual-5-1)
+
+[Inside RoPE: Rotary Magic into Position Embeddings · LearnOpenCV (method-level)](https://learnopencv.com/rope-position-embeddings/)
+
+Start with the paired-dimension drawing and inspect the angular spacing in its fast-clock and slow-clock plots. Our two-arrow figure holds the query fixed and shows exactly how relative rotation changes one component of an attention comparison.
+
+### [Llama 2](https://decodellms.com/papers/llama2#visual-5-1)
+
+[Llama 2 is here · Hugging Face](https://huggingface.co/blog/llama2)
+
+Follow the alignment pipeline diagram from a base model through demonstrations and iterative feedback. Our Ghost Attention diagram enlarges one training example to show which turns become context and which reply contributes the loss.
+
+### [Llama 3](https://decodellms.com/papers/llama3#visual-5-1)
+
+[The Ultra-Scale Playbook · Hugging Face Nanotron (method-level)](https://nanotron-ultrascale-playbook.static.hf.space/index.html)
+
+Compare the pipeline timelines and the zig-zag context allocation diagram. Our worked timeline isolates pipeline idle slots, while the context tiles show why Llama 3 pairs early and late source chunks.
+
+### [Mistral 7B](https://decodellms.com/papers/mistral7b#visual-5-1)
+
+[Mistral 7B · Mistral AI](https://mistral.ai/news/announcing-mistral-7b/)
+
+In Flash and Furious: Attention drift, follow the local slots of each layer. Our procession diagram tracks the farthest token that can influence a specific position after one, two and three layers.
+
+### [Qwen3](https://decodellms.com/papers/qwen3#visual-5-1)
+
+[Qwen3 · Think Deeper, Act Faster](https://qwenlm.github.io/blog/qwen3/)
+
+Inspect the author team’s thinking-budget plot and mode example. Our controls separate turn-by-turn mode selection from the numerical benefit of later training stages.
+
+### [Gemma 2](https://decodellms.com/papers/gemma2#visual-5-1)
+
+[Sliding Window Attention · illustrated method guide](https://www.abhik.xyz/concepts/attention/sliding-window-attention)
+
+Switch between causal and symmetric windows and inspect the direct keys. Our Gemma 2 walkthrough keeps the causal setting and follows one distant clue through an intervening layer.
+
+### [ModernBERT](https://decodellms.com/papers/modernbert#visual-5-1)
+
+[Finally, a Replacement for BERT · ModernBERT](https://huggingface.co/blog/modernbert)
+
+Inspect the alternating-attention and sequence-packing diagrams to see how tokens receive contextual representations. Our MaxSim exercise starts with those representations and shows how their individual matches rank whole documents.
+
+## Word Embeddings
 
 ### [Word2Vec](https://decodellms.com/papers/word2vec#visual-2-1)
 
@@ -258,19 +380,89 @@ Look for the little cricket and football co-occurrence table. Our ice and steam 
 
 Follow the two arrows through the same word from opposite directions. Our exercise joins those states at “play,” then shows how their contribution changes when a downstream task reweights the layers.
 
-### [GPT-2](https://decodellms.com/papers/gpt2#worked-example)
+## Fine-Tuning
 
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+### [LoRA](https://decodellms.com/papers/lora#worked-example)
 
-Read one row of the triangular attention mask and count the positions it can use. Our library announcement shows how the same restriction supplies training targets before the model ever sees a summary cue.
+[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
 
-### [The Illustrated Transformer](https://decodellms.com/papers/illustrated#visual-3-2)
+In the LoRA recap, trace the small matrix factors beside the frozen weights. Our drawing uses the paper’s column-vector convention and lets you change which correction directions the factors can represent.
 
-[Transformer Explainer · Georgia Tech Polo Club](https://poloclub.github.io/transformer-explainer/)
+### [QLoRA](https://decodellms.com/papers/qlora#visual-5-1)
 
-This interactive explanation uses GPT-2 to show how attention heads rejoin. Our translation exercise isolates that shared operation with two small output rows and a projection you can check by hand.
+[Hugging Face · 4-bit Quantization and QLoRA](https://huggingface.co/blog/4bit-transformers-bitsandbytes)
 
-## AI Ethics and Fairness
+Compare the animated LoRA correction with the article’s description of 4-bit storage and 16-bit computation. Our block exercise isolates how compressing the frozen path changes its inputs before that correction is added.
+
+### [DoRA](https://decodellms.com/papers/dora#visual-5-1)
+
+[DoRA Project Page · Method Overview](https://nbasyl.github.io/DoRA-project-page/)
+
+Follow one weight column through the magnitude and direction branches in the overview. Our worked figures recombine a rotated column and compare the gradient with and without differentiation through normalization.
+
+### [Prefix-Tuning](https://decodellms.com/papers/prefix-tuning#visual-5-1)
+
+[Hugging Face PEFT · Soft Prompts](https://huggingface.co/docs/peft/main/en/conceptual_guides/prompting)
+
+Compare the prefix-tuning and prompt-tuning diagrams. Look for the difference between feeding a vector into the embedding layer and supplying trainable context directly across layers.
+
+### [A Guide to PEFT](https://decodellms.com/papers/peft-guide#visual-5-1)
+
+[Hugging Face · Beyond LoRA](https://huggingface.co/blog/peft-beyond-lora)
+
+Inspect the visual comparison of six PEFT techniques across quality and resource measures. Our examples open a layer to show why small task checkpoints, low memory and fast inference can favor different methods.
+
+### [LLaMA-Factory](https://decodellms.com/papers/llamafactory#visual-5-1)
+
+[LLaMA-Factory Documentation · WebUI](https://llamafactory.readthedocs.io/en/latest/getting_started/webui.html)
+
+Find the model, data and training controls in the WebUI screenshot. Our token exercise follows what those selections do to one training record before a recipe reaches the optimizer.
+
+## Multimodal Models
+
+### [CLIP](https://decodellms.com/papers/clip#worked-example)
+
+[CLIP: Connecting Text and Images · OpenAI](https://openai.com/index/clip/)
+
+In the training and zero-shot diagram, follow how photos and captions enter the same comparison space. Our sailboat slider rotates one toy image vector while keeping both caption options fixed.
+
+### [Flamingo](https://decodellms.com/papers/flamingo#visual-6-2)
+
+[Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind](https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
+
+Compare the different example input and output formats next to Figure 2. Our leaf example uses the same prompt format and opens the calculation for ranking whole candidate answers.
+
+### [LLaVA](https://decodellms.com/papers/llava#visual-5-1)
+
+[LLaVA project · visual instruction data and architecture](https://llava-vl.github.io/)
+
+Compare the architecture illustration with the conversation, detailed description, and reasoning example panels. A single connector handles the image features while the written request tells the decoder which kind of response to produce.
+
+### [Gemini 1.0](https://decodellms.com/papers/gemini#visual-5-1)
+
+[Introducing Gemini: Google’s most capable AI model yet](https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/)
+
+Compare the multimodal benchmark image with the article’s illustrated examples of mixed inputs. Then check how the report changes the MMMU result when it changes from one answer to aggregation.
+
+### [ColPali](https://decodellms.com/papers/colpali#visual-5-1)
+
+[ColPali: Efficient Document Retrieval with Vision Language Models](https://huggingface.co/blog/manu/colpali)
+
+Compare the indexing pipeline with the visual patch matching examples. The page heatmaps show where a term can match, and the worked loss here explains how the match scores change during training.
+
+### [Pixtral 12B](https://decodellms.com/papers/pixtral#visual-5-1)
+
+[Pixtral 12B · Architecture and multiple-image examples](https://mistral.ai/news/pixtral-12b/)
+
+Compare the vision encoder and full model drawings. The sequence can isolate pictures while it encodes them, then the language decoder can compare details across pictures.
+
+### [Molmo](https://decodellms.com/papers/molmo#visual-5-1)
+
+[Molmo · Ai2 demonstrations and evaluation charts](https://allenai.org/blog/molmo)
+
+Watch the pointing example, then compare the benchmark bars with the human-preference chart. A visually checkable point gives a different type of evidence from a benchmark score or a preference vote.
+
+## Ethics & Fairness
 
 ### [Gender Shades](https://decodellms.com/papers/shades#worked-example)
 
@@ -302,7 +494,7 @@ Follow the example from feature visualization to attribution and the hovered spa
 
 Compare the alternative Berkeley admissions diagrams to see how including another relationship can change the question being asked. Our library example widens the decision boundary to include confirmation and timely appeal.
 
-## Meta-Learning and Few-Shot Learning
+## Meta-Learning
 
 ### [Matching networks](https://decodellms.com/papers/matching#worked-example)
 
@@ -366,562 +558,362 @@ Compare the examples that show how sum, mean and max summarize node features. Ou
 
 Compare the two adjacency matrices for the same graph. Our PATCHY-SAN example shows how renaming devices changes their input IDs while the normalized patch follows their rooted structural roles.
 
-## Transformer Foundations
-
-### [GPT-1](https://decodellms.com/papers/gpt1#visual-1-1)
-
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
-
-Find the masked attention pattern in GPT-2. Which positions can the original GPT use to predict the next word?
-
-### [T5](https://decodellms.com/papers/t5#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Trace a decoder query to the encoder’s keys. Then trace it to earlier output tokens. The two routes use different masks.
-
-### [RoBERTa](https://decodellms.com/papers/roberta#visual-1-1)
-
-[The Illustrated BERT, ELMo, and co. · Masked Language Model](https://jalammar.github.io/illustrated-bert/#masked-language-model)
-
-Look at the masked word in the BERT example. Imagine erasing a different word each time the same sentence comes back.
-
-## The GPT Lineage
-
-### [Codex](https://decodellms.com/papers/codex#visual-1-1)
-
-[Codex · Figure 3](https://arxiv.org/pdf/2107.03374v2#page=3)
-
-Compare the test cases with the problem statement. Which behavior could pass those tests while still violating the request?
-
-### [InstructGPT](https://decodellms.com/papers/instructgpt#visual-3-1)
-
-[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
-
-Follow the winning answer and its rejected partner. Locate the separate reward model that InstructGPT trains before policy optimization.
-
-### [GPT-4](https://decodellms.com/papers/gpt4#visual-1-1)
-
-[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
-
-Look at the smaller runs that inform a scaling curve. Mark where a prediction for the largest run would sit beyond the observations.
-
-### [Deliberative Alignment](https://decodellms.com/papers/deliberative-alignment#visual-1-1)
-
-[Deliberative Alignment · Figure 3](https://arxiv.org/pdf/2412.16339v2#page=5)
-
-Find the point at which a written safety rule enters the training process. Which input will the deployed model still need?
-
-## Scaling Laws & Training Theory
-
-### [Emergent Abilities](https://decodellms.com/papers/emergent-abilities#visual-1-1)
-
-[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
-
-Compare the smooth trend in language modeling loss with the score on a single task. The two vertical axes measure different things.
-
-### [Emergence Mirage](https://decodellms.com/papers/emergence-mirage#visual-1-1)
-
-[Emergence Mirage · Figure 3](https://arxiv.org/pdf/2304.15004v2#page=5)
-
-Follow one set of predictions as the scoring rule changes. Which information does exact matching discard?
-
-### [Data-Constrained Scaling](https://decodellms.com/papers/data-constrained-scaling#visual-2-1)
-
-[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
-
-Trace the training tokens assigned to a model at one compute budget. Which of those tokens would be repeats if the supply of fresh text ran out?
-
-## Open-Source LLM Milestones
-
-### [LLaMA](https://decodellms.com/papers/llama#visual-2-1)
-
-[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
-
-Look at how the preferred model size changes with the training budget. Consider how the choice changes if the model must serve many more predictions later.
-
-### [Llama 2](https://decodellms.com/papers/llama2#visual-2-1)
-
-[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
-
-Identify the preference pair. In Llama 2, ask whether the rating rewards a helpful response or a safe one.
-
-### [Llama 3](https://decodellms.com/papers/llama3#visual-1-1)
-
-[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
-
-Trace the lowest loss attainable along each fixed compute budget. Those points help choose how to divide the next training run between model size and data.
-
-### [Mistral 7B](https://decodellms.com/papers/mistral7b#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Start with a single row of attention scores. Slide a short window across it and notice which older positions become unreachable in one layer.
-
-### [Mixtral](https://decodellms.com/papers/mixtral#visual-1-1)
-
-[Mixtral · Figure 1](https://arxiv.org/pdf/2401.04088v1#page=2)
-
-Count the routes that receive weight for a single token. Then compare that count with the total number of available experts.
-
-### [DeepSeek-V2](https://decodellms.com/papers/deepseek-v2#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Identify the keys and values associated with old positions. Which information would you need to recover from one stored latent vector?
-
-### [DeepSeek-V3](https://decodellms.com/papers/deepseek-v3#visual-2-1)
-
-[DeepSeek-V3 · Figure 5](https://arxiv.org/pdf/2412.19437v2#page=13)
-
-Identify the pieces of work that can run at once. A shorter wait for communication changes elapsed time without deleting model layers.
-
-### [DeepSeek-R1](https://decodellms.com/papers/deepseekr1#visual-1-1)
-
-[DeepSeek-R1 · Figure 2](https://arxiv.org/pdf/2501.12948v2#page=6)
-
-Read the horizontal axis as training progress. Compare how the evaluation score changes with how much reasoning the model generates.
-
-### [Qwen3](https://decodellms.com/papers/qwen3#visual-1-1)
-
-[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
-
-Find the worked reasoning in the prompt example. Qwen3 also lets the user influence whether the model spends tokens working through the answer.
-
-### [Gemma 2](https://decodellms.com/papers/gemma2#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Follow the scores just before the softmax. Soft-capping changes how far an extreme score can pull away from its neighbors.
-
-## Efficient Attention & Architecture Innovations
-
-### [FlashAttention](https://decodellms.com/papers/flashattention#visual-4-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Locate the large matrix between the query–key product and the value product. FlashAttention computes parts of that matrix only when needed.
-
-### [FlashAttention-2](https://decodellms.com/papers/flashattention2#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Trace one query row to its output. Which quantities would two workers have to combine if they split the row across keys?
-
-### [Grouped-Query Attention](https://decodellms.com/papers/gqa#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Count the query, key and value projections in the multi-head example. Keep the queries separate while sharing keys and values within a group.
-
-### [Rotary Position Embedding](https://decodellms.com/papers/rope#visual-1-1)
-
-[Rotary Position Embedding · Figure 1](https://arxiv.org/pdf/2104.09864v5#page=5)
-
-Trace each vector from its original direction to its rotated one. Move both positions equally and check what happens to their angular difference.
-
-### [Mamba](https://decodellms.com/papers/mamba#visual-1-1)
-
-[Mamba · Figure 2](https://arxiv.org/pdf/2312.00752v2#page=6)
-
-Follow the recurrent state through one input. Look for the quantities computed from the current token that control what enters and leaves that state.
-
-### [Ring Attention](https://decodellms.com/papers/ringattention#visual-1-1)
-
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
-
-Pick one block of queries. Follow the information it needs from keys and values as each new block reaches its device.
-
-### [ModernBERT](https://decodellms.com/papers/modernbert#visual-1-1)
-
-[The Illustrated BERT, ELMo, and co. · Masked Language Model](https://jalammar.github.io/illustrated-bert/#masked-language-model)
-
-Find the two directions of context in the masked-word example. A local layer keeps both directions but limits how far each one can reach.
-
 ## Alignment & Safety
 
-### [Helpful and Harmless RLHF](https://decodellms.com/papers/hh-rlhf#visual-2-1)
+### [Direct preference optimization](https://decodellms.com/papers/dpo#worked-example)
 
 [Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
 
-Track two answers to the same prompt. Which reward signal could prefer an answer that gives less information to a risky request?
+Look at the dataset illustration with two answers to one prompt. Our example opens those two answers into token probabilities and shows why each answer is compared against its own frozen reference score.
 
-### [Constitutional AI](https://decodellms.com/papers/constitutional-ai#visual-1-1)
+### [InstructGPT](https://decodellms.com/papers/instructgpt#visual-5-1)
 
-[Constitutional AI · Figure 1](https://arxiv.org/pdf/2212.08073v1#page=2)
+[Illustrating Reinforcement Learning from Human Feedback · Hugging Face and collaborators](https://huggingface.co/blog/rlhf)
 
-Locate the written principle used to critique a draft. Then find where model-generated comparisons change later training.
+Follow the reward-model diagram from pairwise feedback to a score, then look at the PPO diagram’s separate reference model. Our worked comparison shows exactly what the reference penalty can subtract from one token’s reward.
 
-### [GRPO](https://decodellms.com/papers/grpo#visual-1-1)
+### [Deliberative Alignment](https://decodellms.com/papers/deliberative-alignment#visual-5-1)
 
-[Hugging Face Deep RL Course · The Clipped Surrogate Objective Function](https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective)
+[Deliberative alignment: reasoning enables safer language models · OpenAI](https://openai.com/index/deliberative-alignment/)
 
-Find the ratio comparing the current and old policies. GRPO also needs an advantage, which it estimates from other answers to the same prompt.
+Find the diagram that distinguishes policy-conditioned training from prompting with a policy at inference. Our three-stage view tracks when the relevant excerpt is visible to the teacher, to the learner, and to the policy grader.
 
-### [SPIN](https://decodellms.com/papers/spin#visual-1-1)
+### [Helpful and Harmless RLHF](https://decodellms.com/papers/hh-rlhf#visual-5-1)
 
-[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+[Illustrating Reinforcement Learning from Human Feedback · general workflow](https://huggingface.co/blog/rlhf)
 
-Trace the source of the losing answer in a preference pair. In SPIN the current model supplies its own competing response.
+Trace the reward-model and policy arrows as distinct parts of the diagram. Our worked example compares reward before and after the reference penalty and shows why a better raw score can still lose.
 
-### [DAPO](https://decodellms.com/papers/dapo#visual-1-1)
+### [Constitutional AI](https://decodellms.com/papers/constitutional-ai#visual-5-1)
 
-[Hugging Face Deep RL Course · The Clipped Surrogate Objective Function](https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective)
+[Constitutional AI with Open LLMs · illustrated workflow](https://huggingface.co/blog/constitutional_ai)
 
-Inspect both boundaries of the clipping region. What changes if only the upper boundary moves farther from one?
+Trace the fork from critique and revision into different kinds of training data. The tutorial uses DPO for its own implementation, while our figures follow the original paper’s learned preference model and reinforcement stage.
 
-### [Let’s Verify Step by Step](https://decodellms.com/papers/verify-step-by-step#visual-1-1)
+### [GRPO](https://decodellms.com/papers/grpo#visual-5-1)
 
-[Let’s Verify Step by Step · Figure 2](https://arxiv.org/pdf/2305.20050v1#page=6)
+[Hugging Face TRL · GRPO Trainer, method guide](https://huggingface.co/docs/trl/grpo_trainer)
 
-Compare scoring the final answer with scoring each line. Find the earliest place a faulty solution could be detected.
+Follow the sampling group, advantages and reference policy in the GRPO diagram. Our calculation keeps the token fixed and shows how the reference term changes as its probability moves.
 
-## Prompting & Reasoning Strategies
+### [SPIN](https://decodellms.com/papers/spin#visual-5-1)
 
-### [Zero-Shot CoT](https://decodellms.com/papers/zero-shot-cot#visual-1-1)
+[Self-Play Fine-Tuning · author project diagrams](https://uclaml.github.io/SPIN/)
+
+Follow the algorithm figure to see how the previous checkpoint supplies rivals. Our update opens the distribution-level step and shows how the target-to-old ratio tilts an already-trained writer.
+
+### [DAPO](https://decodellms.com/papers/dapo#visual-5-1)
+
+[DAPO · author project overview](https://dapo-sia.github.io/)
+
+Inspect the cumulative AIME results and read how the mixed-group filter was introduced. Our experiment opens a single input buffer so you can count discarded groups and kept responses separately.
+
+### [Let’s Verify Step by Step](https://decodellms.com/papers/verify-step-by-step#visual-5-1)
+
+[Improving Mathematical Reasoning with Process Supervision · OpenAI](https://openai.com/index/improving-mathematical-reasoning-with-process-supervision/)
+
+Compare the process and outcome curves as the candidate pool grows. Our small worksheet opens that selection step and shows why the chosen reduction can favor a different solution.
+
+## Prompting
+
+### [Chain-of-thought prompting](https://decodellms.com/papers/cot#worked-example)
 
 [Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
 
-Locate the examples in the illustrated prompt. What information disappears when only a short instruction to reason remains?
+Compare the example prompts with and without worked steps before the answer. Our exercise follows a generated result into the next step and checks whether an apparently correct answer came from valid arithmetic.
 
-### [Tree of Thoughts](https://decodellms.com/papers/tree-of-thoughts#visual-1-1)
+### [Zero-Shot CoT](https://decodellms.com/papers/zero-shot-cot#visual-5-1)
 
-[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+[Prompt Engineering Guide · Zero-Shot CoT illustration](https://www.promptingguide.ai/techniques/cot)
 
-Trace one chain of intermediate results. At which point could a second candidate be worth keeping until a later check?
+Compare the two responses in the zero-shot illustration and spot the first arithmetic difference. Our diagrams follow the answer suffix into the parser and then test cases where better formatting cannot repair faulty reasoning.
 
-### [Self-Consistency](https://decodellms.com/papers/self-consistency#visual-2-1)
+### [Tree of Thoughts](https://decodellms.com/papers/tree-of-thoughts#visual-5-1)
 
-[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+[Prompt Engineering Guide · Tree of Thoughts](https://www.promptingguide.ai/techniques/tot)
 
-Cover the intermediate steps and compare only the proposed final answers. Different paths can vote for the same outcome.
+Look at the value prompt under Game of 24, where a partial arithmetic state gets a qualitative rating. Our exercise shows how repeating that prompt can switch which branch is expanded.
 
-### [The Prompt Report](https://decodellms.com/papers/prompt-report#visual-1-1)
+### [Self-Consistency](https://decodellms.com/papers/self-consistency#visual-5-1)
 
-[The Prompt Report · Figure 2.2](https://arxiv.org/pdf/2406.06608v6#page=9)
+[Learn Prompting · Self-Consistency Prompting](https://learnprompting.org/docs/intermediate/self_consistency)
 
-Locate a technique you use in the taxonomy. Which of its neighboring techniques could you test without changing the task?
+Follow the separate reasoning arrows into the repeated answer in the opening example. Our scoring exercise shows how changing from a count to raw path likelihood can select a different ending from those same attempts.
 
-### [Scaling Test-Time Compute](https://decodellms.com/papers/test-time-compute#visual-2-1)
+### [The Prompt Report](https://decodellms.com/papers/prompt-report#visual-5-1)
 
-[Scaling Test-Time Compute · Figure 2](https://arxiv.org/pdf/2408.03314v1#page=8)
+[Learn Prompting · Understanding Prompt Structure](https://learnprompting.org/docs/basics/prompt_structure)
 
-Follow the score for one level of problem difficulty as the budget changes. Repeat at another difficulty before choosing a search strategy.
+Use the formal prompt diagram to identify instructions, examples and query input. Then hold our library ticket fixed while the reply parser changes how those same outputs score.
 
-### [STaR](https://decodellms.com/papers/star#visual-4-1)
+## Data & Scaling
 
-[STaR · Figure 4](https://arxiv.org/pdf/2203.14465v2#page=6)
+### [Chinchilla](https://decodellms.com/papers/chinchilla#worked-example)
 
-Find the return arrow from accepted explanations to training. Which attempted explanations get a second chance with an answer hint?
+[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
 
-## Parameter-Efficient Fine-Tuning
+Locate Gopher and Chinchilla on the authors’ plot of parameters and training tokens. Our fixed-area exercise lets you change those two quantities together and check where the simplified cost estimate differs from the reported runs.
 
-### [QLoRA](https://decodellms.com/papers/qlora#visual-4-1)
+### [Language model scaling laws](https://decodellms.com/papers/scaling#visual-8-4)
 
-[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
 
-Separate the frozen weights from the update path. Identify which storage cost falls when the frozen part uses fewer bits.
+On slide 42, compare training a small model longer with stopping a larger model sooner. Our calculation separates the effect of model size from the work left unfinished at a fixed budget.
 
-### [DoRA](https://decodellms.com/papers/dora#visual-1-1)
+### [Emergent Abilities](https://decodellms.com/papers/emergent-abilities#visual-5-1)
 
-[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+[Characterizing Emergent Phenomena in Large Language Models · Google Research](https://research.google/blog/characterizing-emergent-phenomena-in-large-language-models/)
 
-Trace direction and magnitude separately in the weight diagram. Which part changes if you turn a vector without stretching it?
+Find the small worked examples in the prompt graphic and then inspect the accuracy graphs for arithmetic, MMLU, and word context. Our examples separate target probability and task score while using the same outputs.
 
-### [Prefix-Tuning](https://decodellms.com/papers/prefix-tuning#visual-1-1)
+### [Emergence Mirage](https://decodellms.com/papers/emergence-mirage#visual-5-1)
 
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+[The Unpredictable Abilities Emerging From Large AI Models · Quanta Magazine](https://www.quantamagazine.org/the-unpredictable-abilities-emerging-from-large-ai-models-20230316/)
 
-Locate the key and value rows. Imagine inserting learned rows before the positions occupied by the example.
+Read the illustrated discussion of arithmetic, few-shot examples and the sudden appearance of new scores in The Emergence of Emergence. Then apply the paper’s two scoring rules to the same answer probabilities below and compare where their curves start changing.
 
-### [A Guide to PEFT](https://decodellms.com/papers/peft-guide#visual-1-1)
+### [Data-Constrained Scaling](https://decodellms.com/papers/data-constrained-scaling#visual-5-1)
 
-[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+[Will we run out of data? · Epoch AI (method-level)](https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data)
 
-Mark the trainable matrices in the adapter. Then compare their placement with methods that add new positions to attention.
+Inspect Figure 4, where the toy data bottleneck flattens gains from extra training compute. Then compare our worked equal-compute allocations to see what changes once distinct documents are capped.
 
-### [LLaMA-Factory](https://decodellms.com/papers/llamafactory#visual-1-1)
+### [FineWeb](https://decodellms.com/papers/fineweb#visual-5-1)
 
-[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+[FineWeb · Interactive data curation report](https://huggingfacefw-blogpost-fineweb-v1.static.hf.space/index.html)
 
-Identify the small trainable update. Which other settings must stay fixed for a fair comparison between two fine-tuning runs?
+Look at the MinHash parameter figure and the different curves for global and local deduplication. The example below turns one amount of similarity into its match probability.
 
-## Retrieval-Augmented Generation
+## AI Agents
 
-### [MTEB](https://decodellms.com/papers/mteb#visual-1-1)
-
-[The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/#skipgram)
-
-Look at the distance between two vectors. The benchmark changes what counts as a good neighbor from task to task.
-
-### [ColBERT](https://decodellms.com/papers/colbert#visual-1-1)
-
-[The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/#skipgram)
-
-Trace one word to its vector. For late interaction, keep a vector for each contextualized token and find its best partner separately.
-
-### [GraphRAG](https://decodellms.com/papers/graphrag#visual-1-1)
-
-[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
-
-Find the point where passages enter the generator. Compare this evidence with a set of reports summarizing communities in a graph.
-
-### [Ragas](https://decodellms.com/papers/ragas#visual-1-1)
-
-[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
-
-Separate the retrieved passages from the generated answer. Which comparison would catch a true statement unrelated to the question?
-
-### [Self-RAG](https://decodellms.com/papers/self-rag#visual-1-1)
-
-[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
-
-Follow the retriever’s output into the generator. Mark the extra decisions needed to skip retrieval or reject weak support.
-
-### [Extrinsic Hallucinations](https://decodellms.com/papers/extrinsic-hallucinations#visual-1-1)
-
-[Extrinsic Hallucinations · Retrieval-Augmented Evaluation](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
-
-Trace a claim back to its apparent support. Ask whether the evidence actually entails the statement or simply shares its vocabulary.
-
-## Agents & Tool Use
-
-### [Toolformer](https://decodellms.com/papers/toolformer#visual-4-1)
+### [ReAct](https://decodellms.com/papers/react#worked-example)
 
 [ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
 
-Find where an observation enters the model’s context. Toolformer evaluates whether the inserted result helps predict the text that follows.
+Follow the Wikipedia and household traces and distinguish each action from the reply it receives. Our drawings let you inspect when a failed search should switch to a fallback and how new evidence can redirect the next action.
 
-### [Voyager](https://decodellms.com/papers/voyager#visual-1-1)
+### [Toolformer](https://decodellms.com/papers/toolformer#visual-5-1)
 
-[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+[Lil’Log · Prompt Engineering, External APIs](https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/#external-apis)
 
-Trace action and observation around one cycle. Voyager adds a library so a verified behavior can be retrieved in another cycle.
+Follow the illustrated Toolformer pipeline from sampled calls into executed results and the scored suffix. Our trace makes the additional distinction between the tokens the model writes and the result the tool inserts.
 
-### [MemGPT](https://decodellms.com/papers/memgpt#visual-1-1)
+### [Voyager](https://decodellms.com/papers/voyager#visual-5-1)
 
-[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
+[Voyager project walkthrough](https://voyager.minedojo.org/)
 
-Identify what sits outside the prompt. What operation would let a reader revise a stored fact instead of only retrieving it?
+Compare the automatic curriculum and iterative prompting diagrams. Follow the inventory into task choice and then watch execution feedback return to the program writer.
 
-### [SWE-bench](https://decodellms.com/papers/swe-bench#visual-1-1)
+### [MemGPT](https://decodellms.com/papers/memgpt#visual-5-1)
 
-[SWE-bench · Figure 2](https://arxiv.org/pdf/2310.06770v3#page=2)
+[Agent Memory: How to Build Agents That Learn and Remember](https://www.letta.com/blog/agent-memory/)
 
-Locate the issue, the initial repository state and the tests. Which of these establishes whether a proposed repair succeeds?
+Use the memory hierarchy illustration to locate current context, recall, and archival data. The tool trace here isolates when an archived result becomes visible to the model.
 
-### [SWE-agent](https://decodellms.com/papers/swe-agent#visual-1-1)
+### [SWE-agent](https://decodellms.com/papers/swe-agent#visual-5-1)
 
-[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+[Workflows and agents — LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents#agents)
 
-Follow one action into the environment and examine the returned observation. What would change if the tool showed a smaller part of a file?
+In the illustrated Agent loop, follow a tool result back to the model. SWE-agent changes what that result contains, including a focused view of a file and enough information to retry a rejected edit.
 
-### [Effective Agents](https://decodellms.com/papers/effective-agents#visual-1-1)
+### [Effective Agents](https://decodellms.com/papers/effective-agents#visual-5-1)
 
-[Effective Agents · Workflow: Prompt chaining and Workflow: Evaluator-optimizer](https://www.anthropic.com/research/building-effective-agents)
+[Workflows and agents — LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
 
-Compare who chooses the next operation in a fixed chain and in the agent loop. Locate where a person could inspect a result.
+Compare the parallelization, routing, and orchestrator diagrams. All can contain several model calls, and the arrows show whether routing, predefined branches, or an LLM decides what tasks to run.
 
-### [Generative Agents](https://decodellms.com/papers/generative-agents#visual-1-1)
+### [Generative Agents](https://decodellms.com/papers/generative-agents#visual-5-1)
 
-[Generative Agents · Figure 7](https://arxiv.org/pdf/2304.03442v2#page=10)
+[Generative Agents · Smallville simulation and replays](https://github.com/joonspk-research/generative_agents)
 
-Trace a remembered event into a later plan. Look for the separate operation that turns several observations into a broader reflection.
+Look at the Smallville map and its character replays. Compare locations visible to the viewer with the smaller hierarchy of surroundings available to one simulated resident.
 
 ## Code Generation
 
-### [StarCoder](https://decodellms.com/papers/starcoder#visual-2-1)
+### [Codex](https://decodellms.com/papers/codex#visual-5-1)
 
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+[StarCoder: A State-of-the-Art LLM for Code · BigCode](https://huggingface.co/blog/starcoder#evaluation)
 
-Look at the tokens available before each prediction. Consider how rearranging a suffix into the prefix lets a causal model fill a gap.
+In the evaluation tables, compare how the same leaderboard displays HumanEval and MBPP for each code model. Our selector diagram shows why performance on such function tests depends on how the candidate handed to the test is chosen.
 
-### [DeepSeek-Coder](https://decodellms.com/papers/deepseek-coder#visual-2-1)
+### [SWE-bench](https://decodellms.com/papers/swe-bench#visual-5-1)
 
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+[SWE-bench project overview and benchmark diagram](https://github.com/SWE-bench/SWE-bench)
 
-Trace the earlier context a generated token can use. What changes when related source files are presented together in a useful order?
+Follow the teaser from issue and repository to patch and tests. Compare its full benchmark task with the narrower oracle setup that reveals where to look.
 
-### [AlphaCode](https://decodellms.com/papers/alphacode#visual-1-1)
+### [StarCoder](https://decodellms.com/papers/starcoder#visual-5-1)
 
-[AlphaCode · Figure 4](https://arxiv.org/pdf/2203.07814v1#page=9)
+[StarCoder: A State-of-the-Art LLM for Code](https://huggingface.co/blog/starcoder)
 
-Find the transition from generated candidates to submissions. Which tests can eliminate a candidate without identifying the correct solution?
+Compare the illustrated chat examples with the code completion discussion. The same pretrained model can use different prompt layouts, including the marked infilling example in this guide.
 
-### [Qwen2.5-Coder](https://decodellms.com/papers/qwen25-coder#visual-1-1)
+### [DeepSeek-Coder](https://decodellms.com/papers/deepseek-coder#visual-5-1)
 
-[Qwen2.5-Coder · Figure 2](https://arxiv.org/pdf/2409.12186v3#page=6)
+[DeepSeek Coder · data creation and pretraining walkthrough](https://github.com/deepseek-ai/DeepSeek-Coder)
 
-Track which data enters each training stage. Look for the change from learning code patterns to answering explicit requests.
+Follow the data creation pipeline into the pretraining diagram. The walkthrough here isolates how the chosen deduplication unit can preserve the files a training example depends on.
 
-### [AlphaCodium](https://decodellms.com/papers/alphacodium#visual-1-1)
+### [AlphaCode](https://decodellms.com/papers/alphacode#visual-5-1)
 
-[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+[Competitive programming with AlphaCode](https://deepmind.google/blog/competitive-programming-with-alphacode/)
 
-Follow the model’s action into a tool. A failed test can become a concrete observation for the next proposed program.
+Trace the architecture diagram from large-scale sampling through filtering and clustering. Compare that search with the separate work of building trustworthy contest tests.
 
-## Multimodal Models
+### [Qwen2.5-Coder](https://decodellms.com/papers/qwen25-coder#visual-5-1)
 
-### [LLaVA](https://decodellms.com/papers/llava#visual-1-1)
+[Qwen2.5-Coder Series: Powerful, Diverse, Practical](https://qwenlm.github.io/blog/qwen2.5-coder-family/)
 
-[Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind](https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
+Compare the code completion chart with the separate code-generation and repair results. Its discussion of execution and exact match explains why completion and repair scores answer different questions.
 
-Find where image features enter the language model. Compare a learned projection with a separate cross-attention pathway.
+### [AlphaCodium](https://decodellms.com/papers/alphacodium#visual-5-1)
 
-### [Gemini 1.0](https://decodellms.com/papers/gemini#visual-1-1)
+[AlphaCodium flow diagrams and example problem](https://github.com/Codium-ai/AlphaCodium)
 
-[CLIP: Connecting Text and Images · OpenAI](https://openai.com/index/clip/)
+Trace the proposed-flow diagram from reflection to public tests to generated tests. Compare it with the iteration picture and watch for the moment earlier passes become conditions on a later repair.
 
-Compare pairing a whole image with a caption to reasoning over a mixture of visual and written information in one input.
+## Reasoning
 
-### [ColPali](https://decodellms.com/papers/colpali#visual-4-1)
+### [DeepSeek-R1](https://decodellms.com/papers/deepseekr1#visual-5-1)
 
-[Transformers for Image Recognition at Scale · Google Research](https://research.google/blog/transformers-for-image-recognition-at-scale/)
+[Open-R1 · DeepSeek-R1 training pipeline](https://huggingface.co/blog/open-r1)
 
-Trace one patch from a page into the visual encoder. Keep that patch representation available so an individual query token can select it.
+Trace the separate training branches for R1-Zero and final R1. Our vote exercise picks up after training and shows what happens when one trained checkpoint tries the same question several times.
 
-### [Pixtral 12B](https://decodellms.com/papers/pixtral#visual-1-1)
+### [Scaling Test-Time Compute](https://decodellms.com/papers/test-time-compute#visual-5-1)
 
-[Transformers for Image Recognition at Scale · Google Research](https://research.google/blog/transformers-for-image-recognition-at-scale/)
+[Hugging Face H4 · Scaling Test-Time Compute for Open Models](https://huggingfaceh4-blogpost-scaling-test-time-compute.hf.space/)
 
-Count the patches along the width and height of the input. Which counts change if the image becomes wider at the same patch size?
+Compare the search-strategy diagrams that spend the same generation budget on different paths. Our probability exercise shows one condition that favors independent starts and one that favors revision.
 
-### [Molmo](https://decodellms.com/papers/molmo#visual-1-1)
+### [STaR](https://decodellms.com/papers/star#visual-5-1)
 
-[Molmo · Figure 2](https://arxiv.org/pdf/2409.17146v2#page=3)
+[Learn Prompting · Chain-of-Thought Prompting (method overview)](https://learnprompting.org/docs/intermediate/chain_of_thought)
 
-Follow one description or pointing example into training. What extra information does a location provide beyond an object’s name?
+Look at the side-by-side examples where one answer includes intermediate reasoning and the other omits it. STaR uses the worked output as training material after checking its final answer.
+
+### [Reasoning Survey](https://decodellms.com/papers/reinforced-reasoning-survey#visual-5-1)
+
+[Learning to Reason with LLMs · Evals](https://openai.com/index/learning-to-reason-with-llms/)
+
+Look at the solid pass@1 bars and shaded 64-sample consensus. Both use the same evaluation questions, while the second spends more samples and adds a rule for selecting an answer.
+
+### [Reasoning Blueprint](https://decodellms.com/papers/reasoning-blueprint#visual-5-1)
+
+[Prompt Engineering Guide · Tree of Thoughts](https://www.promptingguide.ai/techniques/tot)
+
+Find the 24-game diagram and follow one candidate from generation to evaluation. The exercise here keeps the mathematical task small and makes changes to the active tree explicit.
+
+### [s1](https://decodellms.com/papers/s1#visual-5-1)
+
+[s1 · Test-time scaling plots](https://github.com/simplescaling/s1#s1-simple-test-time-scaling)
+
+Trace the horizontal thinking-token budget on the repository’s scaling figure. Our scorecard separates following a budget from improving under a larger one.
+
+### [Kimi k1.5](https://decodellms.com/papers/kimi-k15#visual-5-1)
+
+[Kimi k1.5 · Training system overview](https://github.com/MoonshotAI/Kimi-k1.5#key-ingredients-of-kimi-k15)
+
+Compare the system’s reinforcement-learning diagram with the response segments below. Notice why a long response can span more than one training iteration.
+
+### [LIMO](https://decodellms.com/papers/limo#visual-5-1)
+
+[LIMO · Overview and original v1 resources](https://github.com/GAIR-NLP/LIMO#overview)
+
+Compare the 100,000- and 800-example runs in the project overview’s AIME24 chart. The exercise below opens one of the curation decisions behind the smaller training set.
+
+### [Long Chain of Thought](https://decodellms.com/papers/long-cot#visual-5-1)
+
+[Understanding Reasoning LLMs · Sebastian Raschka](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms)
+
+Compare the diagram of a short direct answer and an answer with intermediate steps. This guide adds a way to distinguish repeated text from a new line of useful work.
 
 ## Long Context
 
-### [ALiBi](https://decodellms.com/papers/alibi#visual-1-1)
+### [ALiBi](https://decodellms.com/papers/alibi#visual-5-1)
 
-[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+[ALiBi visual walkthrough and implementation notes](https://github.com/ofirpress/attention_with_linear_biases)
 
-Find the score matrix before normalization. Place a larger penalty on each successively more distant key and compare two heads with different slopes.
+Read the illustrated bias matrix row by row. Compare its fixed linear penalty with the evaluation windows below, which change which earlier tokens are even available to receive a score.
 
-### [YaRN](https://decodellms.com/papers/yarn#visual-3-1)
+### [YaRN](https://decodellms.com/papers/yarn#visual-5-1)
 
-[YaRN · Figure 3](https://arxiv.org/pdf/2309.00071v3#page=8)
+[Adil Alper Dalkıran · RoPE in Llama Nuts and Bolts](https://adalkiran.github.io/llama-nuts-and-bolts/10-ROPE-ROTARY-POSITIONAL-EMBEDDINGS/)
 
-Separate the curve for next-token surprise from the passkey result. Which measurement actually requires returning one specific distant fact?
+Scroll to the polar charts for positions 300 and 301. Follow the same coordinate pair across both. Which pairs turn a long way in one step? Compare that with the two clocks here.
 
-### [LongBench v2](https://decodellms.com/papers/longbench-v2#visual-2-1)
+### [LongBench v2](https://decodellms.com/papers/longbench-v2#visual-5-1)
 
-[LongBench v2 · Figure 2](https://arxiv.org/pdf/2412.15204v2#page=5)
+[Chroma · Context Rot](https://research.trychroma.com/context-rot)
 
-Follow a submitted question through both review steps. Which answers cause the question to return to its author for revision?
+Find the plots under “Impact of Distractors”. Compare adding unrelated text with adding a plausible alternative answer. Which change does the second travel memo model? Those plots use a separate experiment.
 
-### [Self-Route](https://decodellms.com/papers/self-route#visual-2-1)
+### [Self-Route](https://decodellms.com/papers/self-route#visual-6-1)
 
-[Self-Route · Figure 2](https://arxiv.org/pdf/2407.16833v2#page=3)
+[Anthropic · Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)
 
-Locate the cases where the paired scores agree. Agreement alone leaves open the possibility that both answers are wrong.
+Find the ACME filing and the diagram showing how context is added before indexing. Which part of the search below might that change? Self-Route makes its decision later, after the passages have been selected.
 
-### [Michelangelo](https://decodellms.com/papers/michelangelo#visual-3-1)
+### [Michelangelo](https://decodellms.com/papers/michelangelo#visual-5-1)
 
-[Michelangelo · Figure 3](https://arxiv.org/pdf/2409.12640v2#page=12)
+[Context Rot · Needle-in-a-haystack setup](https://www.trychroma.com/research/context-rot)
 
-Track the requested turn through the conversation. How would you distinguish selecting the wrong occurrence from copying the right occurrence incorrectly?
+Compare Chroma’s diagram of one inserted needle with the list exercise below. The first asks where an answer is written. The second asks what state follows from several distant edits.
 
-## Reasoning Models
+## Efficient Inference
 
-### [Reasoning Survey](https://decodellms.com/papers/reinforced-reasoning-survey#visual-1-1)
+### [GPTQ](https://decodellms.com/papers/gptq#visual-5-1)
 
-[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+[Hugging Face · Quantization schemes in Transformers](https://huggingface.co/blog/overview-quantization-transformers#diving-into-speed-benchmarks)
 
-Locate the generated intermediate steps. Which could receive a reward while training, and which consume extra time only when answering?
+Compare the A100 and T4 benchmark figures. The curves change with hardware and batch size. Here we open the weight update so you can follow the source of reconstruction accuracy before looking at timing.
 
-### [Reasoning Blueprint](https://decodellms.com/papers/reasoning-blueprint#visual-1-1)
+### [AWQ](https://decodellms.com/papers/awq#visual-5-1)
 
-[Reasoning Blueprint · Figure 5](https://arxiv.org/pdf/2501.11223v5#page=8)
+[MIT Han Lab · AWQ method overview](https://github.com/mit-han-lab/llm-awq#awq-activation-aware-weight-quantization-for-llm-compression-and-acceleration)
 
-Locate the components that affect training and those used during inference. Which could you change while keeping model weights fixed?
+Follow the activation-aware overview from measured activations to channel scaling. Here the same scaling can also change a neighboring channel’s ruler.
 
-### [s1](https://decodellms.com/papers/s1#visual-1-1)
+### [vLLM](https://decodellms.com/papers/vllm#visual-5-1)
 
-[s1 · Figure 2](https://arxiv.org/pdf/2501.19393v3#page=3)
+[vLLM · How PagedAttention shares memory](https://vllm.ai/blog/2023-06-20-vllm)
 
-Find where the model tries to stop. Compare ending the response there with extending the available reasoning budget.
+In the animated parallel-sampling example, follow the shared block references. Our exercise pauses at the instant one reply needs to write into the shared tail.
 
-### [Kimi k1.5](https://decodellms.com/papers/kimi-k15#visual-2-1)
+### [Speculative Decoding](https://decodellms.com/papers/speculative-decoding#visual-5-1)
 
-[Kimi k1.5 · Figure 7](https://arxiv.org/pdf/2501.12599v4#page=14)
+[Hugging Face · Assisted Generation](https://huggingface.co/blog/assisted-generation)
 
-Follow the relationship between response length and performance. Compare a long reasoning trace with a model trained to produce a shorter one.
+Look at the sampling-temperature speed plot and the explanation of how one target pass scores several positions. Our timing exercise lets you ask where drafting more tokens stops paying off.
 
-### [LIMO](https://decodellms.com/papers/limo#visual-1-1)
+### [Medusa](https://decodellms.com/papers/medusa#visual-5-1)
 
-[LIMO · Figure 2](https://arxiv.org/pdf/2502.03387v3#page=4)
+[Medusa project · Tree attention and typical acceptance](https://sites.google.com/view/medusa-llm)
 
-Look at how the examples are chosen. Which control would separate the effect of the selection process from the effect of dataset size?
+Compare the project’s tree-attention diagram with its typical acceptance explanation. Our threshold exercise opens the decision made at one checked position on that tree.
 
-### [Long Chain of Thought](https://decodellms.com/papers/long-cot#visual-1-1)
+## Model Evaluation
 
-[Long Chain of Thought · Figure 3](https://arxiv.org/pdf/2502.03373v1#page=5)
+### [MMLU](https://decodellms.com/papers/mmlu#visual-5-1)
 
-Compare two reasoning paths reaching the same answer. Check how a length-dependent reward can rank the two paths differently.
+[Hugging Face · MMLU evaluation implementations](https://huggingface.co/blog/open-llm-leaderboard-mmlu)
 
-## Quantization & Inference Optimization
+Compare the illustrated prompts and scoring paths for the same MMLU item. The exercise below shows why the selected letter can differ from the most likely unrestricted next token.
 
-### [GPTQ](https://decodellms.com/papers/gptq#visual-1-1)
+### [GPQA](https://decodellms.com/papers/gpqa#visual-5-1)
 
-[GPTQ · Figure 2](https://arxiv.org/pdf/2210.17323v2#page=4)
+[Learning to Reason with LLMs · GPQA Diamond evaluation](https://openai.com/index/learning-to-reason-with-llms/#evals)
 
-Follow the error introduced by rounding a weight. Locate where the algorithm adjusts the weights still waiting to be rounded.
+Compare the GPQA Diamond pass@1 bar with its 64-response consensus region. The guide’s validation panels distinguish changes in model inference budget from changes to the questions admitted to a subset.
 
-### [AWQ](https://decodellms.com/papers/awq#visual-2-1)
+### [IFEval](https://decodellms.com/papers/ifeval#visual-5-1)
 
-[AWQ · Figure 2](https://arxiv.org/pdf/2306.00978v6#page=3)
+[Scale Labs · Instruction-following evaluation](https://labs.scale.com/leaderboard/instruction_following)
 
-Identify the channels activated most strongly by the calibration data. Look for how scaling those channels changes the effect of rounding.
+Compare the chart of prompt categories in this benchmark with IFEval’s verifiable types. Ask which conditions could be reduced to a deterministic checker and which require a person to judge the answer.
 
-### [vLLM](https://decodellms.com/papers/vllm#visual-1-1)
+### [On the Measure of Intelligence](https://decodellms.com/papers/arc#visual-5-1)
 
-[vLLM · Figure 6](https://arxiv.org/pdf/2309.06180v1#page=6)
+[ARC Prize · ARC-AGI-1 and ARC-AGI-2 technical guide](https://arcprize.org/guide/1)
 
-Follow a request’s logical blocks to their physical locations. Adjacent tokens can occupy different regions of memory.
-
-### [Speculative Decoding](https://decodellms.com/papers/speculative-decoding#visual-2-1)
-
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
-
-Find the next-token distribution of the large model. A smaller proposer can draft several guesses before the larger model verifies them.
-
-### [Medusa](https://decodellms.com/papers/medusa#visual-3-1)
-
-[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
-
-Trace a single next-token prediction. What extra guesses become possible if different heads predict farther ahead from the same state?
-
-## Data Engineering & Evaluation
-
-### [FineWeb](https://decodellms.com/papers/fineweb#visual-1-1)
-
-[FineWeb · Figure 3](https://arxiv.org/pdf/2406.17557v2#page=5)
-
-Compare the document collections before and after each filtering decision. Check what the authors measure to decide whether a filter helped.
-
-### [MMLU](https://decodellms.com/papers/mmlu#visual-2-1)
-
-[Jay Alammar · How GPT3 Works](https://jalammar.github.io/how-gpt3-works-visualizations-animations/)
-
-Find the examples placed before a test question. What would you hold constant when comparing scores across different subjects?
-
-### [GPQA](https://decodellms.com/papers/gpqa#visual-1-1)
-
-[GPQA · §3, Table 2](https://arxiv.org/pdf/2311.12022v1#page=6)
-
-Look at how the benchmark separates expert and non-expert responses. Which evidence would help distinguish a hard question from an ambiguous one?
-
-### [IFEval](https://decodellms.com/papers/ifeval#visual-3-1)
-
-[IFEval · Figure 2](https://arxiv.org/pdf/2311.07911v1#page=5)
-
-Identify the verifiable requirements in the instruction. Which ones can be tested separately, and when does the entire response pass?
-
-### [On the Measure of Intelligence](https://decodellms.com/papers/arc#visual-1-1)
-
-[On the Measure of Intelligence · Figure 4](https://arxiv.org/pdf/1911.01547v2#page=48)
-
-Trace one colored cell from the demonstration input to the output. Apply the same transformation to a test grid with a different color.
+Compare the example’s color grids with their numeric JSON. Look for where the solver decides which cells form objects and what dimensions to return. Here that choice can change the score.

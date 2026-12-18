@@ -58,7 +58,7 @@
     [
       "How difficulty changes the recipe",
       "The authors group MATH questions by a model-dependent difficulty estimate, based either on known correctness from repeated samples or on verifier scores. Then they choose inference settings across budgets within each group. For a weakly challenging question, a good initial answer may benefit from extra revision. For a harder question, several starting routes can help uncover a solution skeleton the first try missed.",
-      "Their practical strategy estimates difficulty without access to the correct answer. The oracle bins are an analysis tool and use more information.",
+      "The paper also bins by average verifier score without using an answer key. That initial estimate still uses 2,048 samples per question, and the comparison largely excludes that assessment cost.",
       "filter",
       [
         "Sample",
@@ -125,7 +125,7 @@
         "Compare against extra training and per-question costs for a larger model."
       ],
       14,
-      "§7, Tying Training and Test-Time Compute"
+      "§7, Exchanging Pretraining and Test-Time Compute"
     ]
   ],
   "aside": [

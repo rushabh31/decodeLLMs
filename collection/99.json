@@ -76,7 +76,7 @@
     [
       "Let formatting repairs change the check",
       "A response might end with the correct words in bold Markdown. A literal matcher can fail because the last characters are asterisks. The loose metric tries eight variants including identity and combinations of three operations. The operations remove Markdown emphasis markers, drop the first line, or drop the last line. A condition passes if any tested variant passes.",
-      "Loose checks can also falsely credit answers, for example when dropping a line brings the word count down.",
+      "The released evaluator checks variants separately for each instruction, then combines their flags. Dropping lines can rescue a formatting issue or mask a real violation.",
       "fork",
       [
         "Raw answer",

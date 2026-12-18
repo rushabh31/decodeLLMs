@@ -107,7 +107,7 @@
         "Maximum generation throughput rises to 5.76 times that baseline in testing."
       ],
       15,
-      "§3.3, Table 2 and §3.4 inference comparison on p. 16"
+      "§3.3, Table 2 and §3.2.3 inference comparison on p. 16"
     ],
     [
       "Extend the context and test one kind of retrieval",
@@ -125,7 +125,7 @@
         "Ask a question with a known answer from that inserted clue."
       ],
       13,
-      "§3.2.3, Figure 4"
+      "§3.1.4, Figure 4"
     ]
   ],
   "aside": [

@@ -75,7 +75,7 @@
     ],
     [
       "Construct close errors on purpose",
-      "WikiEval creates pairs so humans can choose which answer or context is better on one dimension. The authors generate answers from Wikipedia-derived context and perturb them to produce differences in support or relevance. For context relevance they create a comparison by adding related but distracting material. Annotators then judge the pairs rather than scoring a live assistant on a fully open distribution.",
+      "WikiEval creates pairs so humans can choose which answer or context is better on one dimension. The authors generate one answer from each article introduction. For faithfulness they compare with an answer generated without that introduction. For answer relevance they generate an incomplete answer. For context relevance they append related but distracting sentences from backlinks. Annotators then judge the pairs rather than scoring a live assistant on a fully open distribution.",
       "Subtle constructed contrasts help test the metric but may differ from typical mistakes in a deployed search system.",
       "fork",
       [

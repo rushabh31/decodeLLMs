@@ -89,7 +89,7 @@
         "Re-score the resulting passages using their full stored token vector sets."
       ],
       6,
-      "§3.5, End-to-End Retrieval"
+      "§3.6, End-to-End Retrieval"
     ],
     [
       "How much work did re-ranking save?",

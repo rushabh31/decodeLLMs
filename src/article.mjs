@@ -4,6 +4,7 @@ import {themeButton,themeHead} from './theme.mjs'
 import {deepDive,workType} from './depth.mjs'
 import './graphics.js'
 import catalog from '../catalog.mjs'
+import {subjects} from './subjects.mjs'
 const esc=PI.escape
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
 const para=t=>t?String(t).split(/\n+/).map(s=>'<p>'+inline(s)+'</p>').join(''):''
@@ -11,13 +12,18 @@ import {logo} from './identity.mjs'
 export function header(c,p){return `<header class="mast"><nav>
 <a class="logo" href="../index.html" aria-label="decodeLLMs home">${logo}</a>
 <div class="tools">${themeButton}<button id="motion" aria-pressed="false">Pause motion</button><i></i><button id="mark" aria-pressed="false" aria-label="Save guide" title="Save guide"><svg width="19" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 3H18V21L11 16L4 21Z"/></svg><span>Save</span></button><i></i><a href="${esc(p.source)}" target="_blank" rel="noopener"><span>Read </span>${workType(p)} ↗</a></div></nav></header>`}
-export function crumb(c,p){return `<div class="crumb"><a href="../index.html" id="back">← Library</a><span>/</span><a href="../index.html?category=${encodeURIComponent(c.category)}">${esc(c.category)}</a><span>·</span>${c.year}</div><p class="paper-name"><a target="_blank" rel="noopener" href="${esc(p.source)}">${esc(p.title)} ↗</a></p>`}
+export function crumb(c,p){return `<div class="crumb"><a href="../index.html" id="back">← Library</a><span>/</span><a href="../index.html?category=${encodeURIComponent(c.category)}#library">${esc(c.category)}</a><span>·</span>${c.year}</div><p class="paper-name"><a target="_blank" rel="noopener" href="${esc(p.source)}">${esc(p.title)} ↗</a></p>`}
 export function end(c,p) {
- const other=catalog.filter(z=>z.category===c.category&&z.id!==c.id).slice(0,2)
+ const {ids}=subjects.get(c.category)
+ const index=ids.indexOf(c.id)
+ // Keep related guides close to the current one in the subject sequence.
+ const other=ids.slice(Math.max(0,index-1),index+2).filter(id=>id!==c.id)
+ if(other.length<2)other.push(ids[index===0?2:index-2])
+ const neighbors=other.map(id=>catalog.find(item=>item.id===id))
  return `<aside class="related">
  <p class="source"><b>Original ${workType(p)}</b><br><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><br>${esc(p.authors)} · ${c.year}</p>
  <h2>Keep exploring</h2>
- <div class="pair">${other.map(z=>`<a href="${z.id}.html"><img width="440" height="200" loading="lazy" src="../assets/${z.id}.svg" alt=""><b>${esc(z.name)}</b><span>${esc(z.headline)} →</span></a>`).join('')}</div>
+ <div class="pair">${neighbors.map(z=>`<a href="${z.id}.html"><img width="440" height="200" loading="lazy" src="../assets/${z.id}.svg" alt=""><b>${esc(z.name)}</b><span>${esc(z.headline)} →</span></a>`).join('')}</div>
  <div class="guide-end"><a href="../index.html" class="allpapers">← All illustrated guides</a><a href="#top">Back to top ↑</a></div></aside>`
 }
 export function illustrations(p) {
@@ -66,8 +72,16 @@ export function addOutline(html) {
  const sections = [...html.matchAll(/<section[^>]* id="([^"]+)"[^>]*>\s*<h2>([^<]+)<\/h2>/g)]
  const links = sections.map(([,id,title])=>`<li><a href="#${id}">${title}</a></li>`)
  const index=sections.findIndex(([,id])=>id.startsWith('paper-'))
- const chapters=index===-1?links.join(''):links.slice(0,index).join('')+
-   '</ol><strong>Inside the '+type+'</strong><ol>'+links.slice(index).join('')
+ const marker=html.indexOf('id="worked"')
+ const start=sections.findIndex(s=>s.index>marker&&marker>=0)
+ const review=sections.findIndex(([_,id])=>id==='everyday'||id==='check')
+ const group=(at,title)=>{
+   if(at>=0)links[at]='</ol><strong>'+title+'</strong><ol>'+links[at]
+ }
+ group(index,'Inside the '+type)
+ group(start,'Worked examples')
+ group(review,'Check your understanding')
+ const chapters=links.join('')
  const example=html.includes('id="everyday"')?'<a href="#everyday">Everyday example ↓</a>':''
  const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a>'+example+'<a href="#check">Test yourself ↓</a>'
  const outline=`<div class="guide-nav" id="contents"><details class="outline"><summary>In this guide</summary><ol>${chapters}</ol></details>${jump}</div>`

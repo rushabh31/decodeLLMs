@@ -40,8 +40,8 @@
     ],
     [
       "Save a preference before older messages leave",
-      "Suppose the current chat includes a clear preference for jasmine tea. A memory edit can place this fact in a small persistent block that appears in later prompts. By contrast, a long historical transcript can be stored for retrieval. Separating concise ongoing facts from detailed records gives the system more choices than keeping only the most recent turns.",
-      "The initial description can be wrong or become stale. Editing or checking it against a dated message remains useful.",
+      "Suppose the current chat includes a clear preference for jasmine tea. A memory edit can place this fact in a small persistent block that appears in later prompts. Meanwhile, the queue manager logs the longer conversation in recall storage, including turns that are still in the current context. The model can retrieve those turns when it needs the original details.",
+      "Conversation recall is written automatically. Archival memory is a separate store accessed through explicit functions.",
       "flow",
       [
         "Tea choice",
@@ -51,12 +51,12 @@
       [
         "Hear a stable preference while the detail is still visible.",
         "Choose a compact memory edit or leave the full message searchable.",
-        "Use the short fact later when the original conversation is far away."
+        "Keep the old conversation searchable even after its turns leave the message queue."
       ]
     ],
     [
       "Lay out the levels of memory",
-      "MemGPT divides editable working context into a persistent memory area and a message queue that can be summarized. Separate recall storage contains past conversational events. Archival storage can hold more general information that the model writes or retrieves with function calls. The model moves information between these areas through tool requests, while the runtime controls what actually fits in the input.",
+      "MemGPT builds the prompt from read-only system instructions, editable working context, and a rolling message queue. Separate recall storage contains past conversational events and includes turns that are still visible. Archival storage can hold information the model writes or retrieves with function calls. The model requests memory operations while the runtime controls what fits in the input.",
       "An item outside the current input cannot affect the language model until a summary or a retrieved result brings it back.",
       "stack",
       [
@@ -88,7 +88,7 @@
         "Let a tool response trigger another step without a new user question."
       ],
       3,
-      "§2, Figure 3"
+      "§2.2–2.4, Figure 3"
     ],
     [
       "Measure whether an old detail comes back",

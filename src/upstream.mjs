@@ -13,7 +13,7 @@ export function checkSources(catalog){
   assert(['http:','https:'].includes(new URL(e.url).protocol))
   if(byLink.has(e.url))assert.equal(byLink.get(e.url),e.id,e.url)
   byLink.set(e.url,e.id)
-  assert(sourceNames.get(e.id).some(r=>r.category===guide.category&&r.year===guide.year),'Check category and year for '+e.id)
+  assert(sourceNames.get(e.id).some(r=>r.year===guide.year),'Check publication year for '+e.id)
  }
  assert.equal(byLink.size,sourceNames.size,'Different listed URLs must have their own guides')
 }
@@ -21,7 +21,7 @@ export function upstreamMap(articles){
  checkSources(articles)
  const out=['# Reading list coverage','',
  'All '+entries.length+' entries in the [pinned reading list](https://github.com/awelist/awesome-ai-research-papers/blob/'+commit+'/README.md) lead to '+sourceNames.size+' distinct guides. The title and year on the left follow the list. Each guide cites the edition used for its diagrams.','',
- 'The 1989 entry “Neural Networks and Deep Learning” points to the same Nature article as “Learning Representations by Back-Propagating Errors” (1986). Both names are searchable. The year and category filters use the 1986 article. The Elements of Statistical Learning uses the first edition year in the catalog and follows the authors’ corrected second edition in the guide. The Illustrated Transformer is a reading companion to Jay Alammar’s web essay.','',
+ 'The 1989 entry “Neural Networks and Deep Learning” points to the same Nature article as “Learning Representations by Back-Propagating Errors” (1986). Both names are searchable. The year filter uses the 1986 article. This internal index preserves the original categories. The public library organizes papers by subject. The Elements of Statistical Learning uses the first edition year in the catalog and follows the authors’ corrected second edition in the guide. The Illustrated Transformer is a reading companion to Jay Alammar’s web essay.','',
  'See the [topic index](PAPER-MAP.md) and [original figure index](FIGURE-MAP.md). The catalog adapts the work of awelist and contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).','']
  for(const [category,rows] of Map.groupBy(entries,e=>e.category)){
   out.push('## '+category,'','| Year | Original list entry | Illustrated guide |','|---|---|---|')

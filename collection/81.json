@@ -41,7 +41,7 @@
     ],
     [
       "Let different clocks do different jobs",
-      "RoPE uses many clocks, each ticking at its own speed. A fast hand can complete many turns inside a training passage. It already visits every angle and can separate nearby words. A slow hand might never complete one turn. At longer distances it can land at an angle the model has never seen.",
+      "RoPE uses many clocks, each ticking at its own speed. A fast hand can complete many turns inside a training passage. It has sampled angles around the circle and can help separate nearby words. A slow hand might never complete one turn. At longer distances it can land at an angle the model has never seen.",
       "YaRN stretches the slow clocks most. Its designers preserve the speed of the fastest clocks and blend the adjustments for the rest.",
       "fork",
       [
@@ -51,7 +51,7 @@
       ],
       [
         "Look at how many turns this pair completed during training.",
-        "A fast hand has seen every angle. Keep its local precision.",
+        "A fast hand has already made many turns. Keep its local precision.",
         "A slow hand gets more room by turning less per token."
       ]
     ],

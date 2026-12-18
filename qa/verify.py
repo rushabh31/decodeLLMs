@@ -12,9 +12,14 @@ class Handler(SimpleHTTPRequestHandler):
 folder=sys.argv[1] if len(sys.argv)>1 else 'dist'
 docs=json.loads(Path('coverage.json').read_text())['articles']
 assert len({a['source'] for a in docs})==len(docs) and len(docs)>=145
-assert len(Counter(a['category'] for a in docs))>=27
+assert len(Counter(a['category'] for a in docs))==23
 assert min(Counter(a['category'] for a in docs).values())>=3
 root=Path(folder)
+# Check for removed directory branding separately from the paper citations.
+for file in [*root.rglob('*.html'),root/'assets'/json.loads(Path('coverage.json').read_text())['version']/'home.js']:
+ text=file.read_text().lower()
+ for term in ['llm top 100','llm+top+100','awesome ai research papers','reading list','reading-list','johnsonlee','awelist']:
+  assert term not in text,(file,term)
 checks='''(flag)=>{
 const issues=[]
 const scan=(svg,id,val)=>{

@@ -16,6 +16,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
  errors=[]
  t.on('pageerror',lambda e: errors.append(str(e)))
  t.set_default_timeout(4000)
+ expanded={json.loads(f.read_text())['id'] for f in Path('collection').glob('*.json')}
  for guide in json.loads(Path('coverage.json').read_text())['articles']:
   slug=guide['id']
   t.goto(root+slug+'.html')
@@ -24,6 +25,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.locator('.outline a').count()==t.locator('article section h2').count(),slug
   assert t.locator('.outline a').count()>=5
   assert t.locator('.study').count()==len(guide['topics'])>=4,slug
+  if slug in expanded:
+   assert guide['figures']>=14 and len(guide['topics'])>=9,slug
+   assert t.locator('.jump-worked[href="#worked"]').count()==1,slug
+   assert t.locator('#worked ~ .study').count()>=5,slug
+   assert t.locator('#worked ~ .study .visual-reading a').get_attribute('href')==guide['reading']['url'],slug
+   assert t.locator('.outline strong').all_text_contents()[-2:]==['Worked examples','Check your understanding'],slug
   assert t.locator('.comparison table').count()==guide['tables']>=1,slug
   companion=guide['reading']
   target=t.locator('figure#'+companion['anchor']+'[data-widget]')

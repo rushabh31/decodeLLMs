@@ -25,7 +25,7 @@
     ],
     [
       "Judge the partial state",
-      "The numbers 12, 2 and 4 suggest a quick way forward because 12 needs a factor of 2, and 4 − 2 yields exactly that. The 36, 2, 3 state takes more work to assess. A model grader can mark states as promising, uncertain or impossible. The aim is to spend more attempts on branches with remaining numbers that fit the goal.",
+      "The numbers 12, 2 and 4 suggest a quick way forward because 12 needs a factor of 2, and 4 − 2 yields exactly that. The 36, 2, 3 state can also work, by dividing 36 by 3 ÷ 2. A model grader can mark states as promising, uncertain or impossible. The aim is to spend more attempts on branches with remaining numbers that fit the goal.",
       "A mistaken judgment can discard a useful branch. Keeping a few promising states gives the search room to recover.",
       "filter",
       [

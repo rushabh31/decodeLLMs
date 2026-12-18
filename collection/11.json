@@ -9,7 +9,7 @@
   "sections": [
     [
       "Read what the user is asking you to do",
-      "The useful clue is the requested action, not the raw presence of a sharp word. Translating an existing quote and adding a new insult produce different effects. Deliberative alignment teaches a reasoning model to identify which rule bears on a request and apply that rule while planning its reply.",
+      "The useful clue is what the request asks the assistant to do with the existing text. Translating an existing quote and adding a new insult produce different effects. Deliberative alignment teaches a reasoning model to identify which rule bears on a request and apply that rule while planning its reply.",
       "The model is trained to use a written safety specification. At ordinary inference its policy knowledge has to come from training.",
       "fork",
       [
@@ -71,7 +71,7 @@
         "Reinforcement learning increases the likelihood of answers receiving higher reward."
       ],
       5,
-      "§3, Figure 3"
+      "§2.3–2.4, Figure 3"
     ],
     [
       "Check policy recall as a separate event",
@@ -89,7 +89,7 @@
         "Score the final response independently to check its actual behavior."
       ],
       17,
-      "Table 2 and §5, with ablations in Figure 14 on p. 16"
+      "§4.2, Table 2, with ablations in Figure 14 on p. 16"
     ],
     [
       "Measure unnecessary refusals as well as safety",
@@ -107,7 +107,7 @@
         "Measure whether the assistant still answers benign cases that resemble unsafe ones."
       ],
       14,
-      "§4.2, Figures 2 and 12"
+      "§3.2, Figures 2 and 12"
     ],
     [
       "Hold out some situations and check adaptation",
@@ -125,7 +125,7 @@
         "Check whether the learned policy transfers to the withheld examples."
       ],
       18,
-      "§5, Table 3"
+      "§4.3, Table 3"
     ]
   ],
   "aside": [

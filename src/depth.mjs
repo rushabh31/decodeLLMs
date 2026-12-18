@@ -42,14 +42,16 @@ function visualIndex(depth,p){
 }
 export function deepDive(p,depth,figure=()=> ''){
  if(!depth.length)return ''
+ const start=depth.findIndex(s=>s.worked)
  const sections=depth.map((s,i)=>{
    const ref=reference(p,s)
-   return `<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
+   const marker=i===start?'<div class="worked-start" id="worked"><b>Worked examples</b></div>':''
+   return `${marker}<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
      <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${!p.web&&!s.fragment&&p.id!=='illustrated'&&s.page?' · PDF p. '+s.page:''} ↗</a>
      ${paragraphs(s.text)}${figure(s.figure)}${(s.art??[]).map(figure).join('')}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
  }).join('\n')
  return `<div id="inside" class="inside"><div class="divider"><b>Inside the ${workType(p)}</b><a href="#contents">Contents ↑</a></div>
- <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p>${visualIndex(depth,p)}</div>${sections}`
+ <p class="study-title">${esc(p.title)}</p><p class="byline">${esc(p.authors)} · ${p.year}</p>${start<0?'':'<a class="jump-worked" href="#worked">Jump to worked examples ↓</a>'}${visualIndex(depth,p)}</div>${sections}`
 }
 export function checkDepth(p,depth){
  const ids=new Set()

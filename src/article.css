@@ -454,3 +454,11 @@ details.fig-sources{background:none!important;margin:5px auto 0;padding:0}
  .has-scenes:not(.scene-paused) .checkpoint{transform-box:fill-box;transform-origin:center;animation:reveal-step .42s ease-out both}
  @keyframes reveal-step{from{transform:translateY(6px) scale(.96);opacity:.3}to{transform:none;opacity:1}}
 }
+@media screen and (prefers-reduced-motion:no-preference){
+ .has-scenes:not(.scene-paused) .measure-shift{animation:measure-shift .58s ease-in-out}
+ @keyframes measure-shift{from{x:var(--old-x);width:var(--old-w)}}
+}
+.jump-worked{display:inline-block;font-weight:600;font-size:16px;text-decoration:none;margin:12px 0 3px}
+.jump-worked:hover{text-decoration:underline}
+.worked-start{color:var(--purple);font:600 35px/1.2 Pen,cursive;margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line);scroll-margin-top:95px}
+.worked-start+.study{margin-top:20px}

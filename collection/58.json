@@ -93,7 +93,7 @@
     ],
     [
       "What did the head-to-head study find?",
-      "Figure 2 compares answers on 125 generated questions per dataset using a language-model judge. Graph conditions win on comprehensiveness against semantic-search RAG at 72–83% for podcast transcripts and 72–80% for news articles. In the Table 2 news comparison, root-level community summaries use 39,770 context tokens per query versus 1,707,694 for global summarization over source-text chunks.",
+      "Figure 2 compares answers on 125 generated questions per dataset using a language-model judge. Each comparison is repeated five times and averaged. Graph conditions win on comprehensiveness against semantic-search RAG at 72–83% for podcast transcripts and 72–80% for news articles. In the Table 2 news comparison, root-level community summaries use 39,770 context tokens per query versus 1,707,694 for global summarization over source-text chunks.",
       "Those are judged preferences on global questions. The pipeline pays for index generation, and the same gains need not apply to narrowly scoped questions.",
       "filter",
       [

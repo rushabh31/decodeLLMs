@@ -23,6 +23,13 @@ let count = 0, checked = 0
 for (const c of selected) {
   const addition=newGuides.has(c.id)?compile(c.id):null
   const depth = await visualTopics(c.id)
+  if (addition) {
+    const worked=depth.filter(section=>section.worked)
+    assert(worked.length>=5&&depth.length>=9,c.id+' needs five worked examples after the initial four deeper topics')
+    assert(worked.every(s=>s.art.length>0&&s.art.every(f=>f.label&&f.max-f.min>=2*(f.step??1))),c.id+' each example needs three playable stops')
+    assert(worked.some(s=>s.art.some(f=>f.label===addition.reading.label)),c.id+' comparison must match a worked example')
+    assert.notEqual(addition.reading.url,addition.paper.source,c.id+' needs a separate visual reading')
+  }
   checkDepth(c, depth)
   checkInventory(c.id,depth,addition?.inventory??inventory[c.id])
   if (c.id === 'diffusion') {

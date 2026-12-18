@@ -2,7 +2,7 @@
 
 All 58 entries in the [pinned reading list](https://github.com/awelist/awesome-ai-research-papers/blob/9a0aaa4570a8c2e0f1b26449de1c06d2d1e94dfb/README.md) lead to 57 distinct guides. The title and year on the left follow the list. Each guide cites the edition used for its diagrams.
 
-The 1989 entry “Neural Networks and Deep Learning” points to the same Nature article as “Learning Representations by Back-Propagating Errors” (1986). Both names are searchable. The year and category filters use the 1986 article. The Elements of Statistical Learning uses the first edition year in the catalog and follows the authors’ corrected second edition in the guide. The Illustrated Transformer is a reading companion to Jay Alammar’s web essay.
+The 1989 entry “Neural Networks and Deep Learning” points to the same Nature article as “Learning Representations by Back-Propagating Errors” (1986). Both names are searchable. The year filter uses the 1986 article. This internal index preserves the original categories. The public library organizes papers by subject. The Elements of Statistical Learning uses the first edition year in the catalog and follows the authors’ corrected second edition in the guide. The Illustrated Transformer is a reading companion to Jay Alammar’s web essay.
 
 See the [topic index](PAPER-MAP.md) and [original figure index](FIGURE-MAP.md). The catalog adapts the work of awelist and contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

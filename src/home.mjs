@@ -1,4 +1,5 @@
-import {categories as extraCategories,sourceList,top100,listName,topics} from './collection.mjs'
+import {top100} from './collection.mjs'
+import {subjects,subjectGroups} from './subjects.mjs'
 import {readingFox} from './fox.mjs'
 import {sourceNames} from './upstream.mjs'
 import {themeButton,themeHead} from './theme.mjs'
@@ -19,39 +20,6 @@ const paths = {
 const icon = key => `<svg class="icon ${key}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`
 
 const escape = input => String(input).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const shortCategories = {
-  'Natural Language Processing (NLP)': 'Natural language processing',
-  'Large Language Models and Foundation Models': 'LLMs & foundation models',
-  'Meta-Learning and Few-Shot Learning': 'Meta & few-shot learning',
-  'Generative and Multimodal AI': 'Generative & multimodal AI',
-  'AI Ethics and Fairness': 'AI ethics & fairness',
-  'Foundational Papers': 'Foundational papers',
-  'Deep Learning': 'Deep learning',
-  'Machine Learning': 'Machine learning',
-  'Graph Neural Networks': 'Graph neural networks',
-  'Computer Vision': 'Computer vision',
-  'Reinforcement Learning': 'Reinforcement learning'
-}
-const selectedNames = {
-  ...Object.fromEntries(extraCategories),[listName]:listName,
-  'Natural Language Processing (NLP)': 'NLP',
-  'Large Language Models and Foundation Models': 'LLMs',
-  'Meta-Learning and Few-Shot Learning': 'Meta-learning',
-  'Generative and Multimodal AI': 'Generative AI',
-  'AI Ethics and Fairness': 'AI ethics',
-  'Foundational Papers': 'Foundations',
-  'Deep Learning': 'Deep learning',
-  'Machine Learning': 'ML',
-  'Graph Neural Networks': 'GNNs',
-  'Computer Vision': 'Vision',
-  'Reinforcement Learning': 'RL',
-}
-const categoryColor = {
-  ...Object.fromEntries(topics.map((topic,i)=>[topic,['purple','orange','teal','pink','blue'][i%5]])),
-  'Foundational Papers': 'purple', 'Machine Learning': 'teal', 'Generative and Multimodal AI': 'blue',
-  'Natural Language Processing (NLP)': 'pink', 'Computer Vision': 'orange', 'AI Ethics and Fairness': 'pink',
-  'Reinforcement Learning': 'teal', 'Meta-Learning and Few-Shot Learning': 'blue', 'Graph Neural Networks': 'orange',
-}
 const aliases = {
   diffusion:'DDPM', latent:'LDM', forest:'RF', matching:'FSL',
   esl:'ESL The Elements of Statistical Learning Data Mining Inference and Prediction',
@@ -65,11 +33,11 @@ function card({id, preview, name, concept, headline, title, year, authors, categ
   const entry=top100.get(id)
   const names = (sourceNames.get(id)??[]).filter(r=>r.title!==title).map(r=>r.title+' '+r.year).join(' ')
   if (!concept?.trim() || !title?.trim()) throw Error('Missing tile concept or paper title for '+id)
-  const label = selectedNames[category] || category
-  return `<article data-id="${escape(id)}" data-number="${entry?.n||''}" data-topic="${escape(entry?.category||'')}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(entry?.keywords||'')} ${escape(entry?.title||'')} ${escape(entry?.category||'')} ${escape(names)} ${escape(name)} ${escape(shortCategories[category]||category)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
+  const {short:label,color,keywords,ids}=subjects.get(category)
+  return `<article data-id="${escape(id)}" data-order="${ids.indexOf(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape([entry?.keywords,entry?.title,names,name,authors,label,keywords,aliases[id]].filter(Boolean).join(' '))}">
       <a href="papers/${escape(id)}.html" title="${escape(title)}" aria-labelledby="title-${escape(id)}" aria-describedby="meta-${escape(id)} idea-${escape(id)}">
         <div class="cover"><img width="550" height="250" src="assets/${escape(id)}.svg" alt="" ${i>=6?'loading="lazy"':''}></div>
-        <div class="meta${(concept.length+label.length>24)?' compact':''}" id="meta-${escape(id)}"><span class="concept ${categoryColor[category] || 'purple'}">${escape(concept)}</span><span class="category-name">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
+        <div class="meta${(concept.length+label.length>24)?' compact':''}" id="meta-${escape(id)}"><span class="concept ${color}">${escape(concept)}</span><span class="category-name">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
         <h2 id="title-${escape(id)}">${escape(title)}</h2>
         <p>${escape(headline)}</p>
         <small>${escape(authors)}</small>
@@ -84,15 +52,18 @@ function card({id, preview, name, concept, headline, title, year, authors, categ
 
 export function home(catalog) {
   const years = Array.from(new Set(catalog.map(item=>item.year))).sort((a,b)=>b-a)
-  const categories = Array.from(new Set(catalog.map(item=>item.category))).sort()
-  const options = values => values.map(item=>`<option data-short="${escape(selectedNames[item]||item)}">${escape(item)}</option>`).join('')
+  const subjectOptions = subjectGroups.map(({name,items})=>
+    `<optgroup label="${escape(name)}">${items.map(({category,short,aliases})=>
+      `<option data-short="${escape(short)}"${aliases.length?' data-aliases="'+escape(aliases.join('|'))+'"':''}>${escape(category)}</option>`
+    ).join('')}</optgroup>`
+  ).join('')
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>decodeLLMs · AI papers, illustrated</title>
-  <meta name="description" content="Learn the ideas behind landmark AI research papers with interactive diagrams, worked examples and step-by-step visual guides. Browse by category or publication year.">
+  <meta name="description" content="Learn the ideas behind landmark AI research papers with interactive diagrams, worked examples and step-by-step visual guides. Browse by subject or publication year.">
   <meta property="og:image" content="https://decodellms.com/share.png">
   <meta property="og:title" content="decodeLLMs · AI papers, illustrated">
   <meta name="twitter:card" content="summary_large_image">
@@ -118,11 +89,11 @@ ${themeHead}</head>
     <div class="hero">
       <div id="welcome">
         <h1>AI papers, <span>illustrated.</span></h1>
-        <p>Explore landmark AI research with step‑by‑step diagrams, or start with the <a class="reading-list" href="?category=LLM+Top+100#library">LLM Top 100</a>.</p>
+        <p>Explore AI research through interactive diagrams, everyday examples and step‑by‑step explanations.</p>
       </div>
       <div id="shelf" hidden>
         <h1>Saved <span>papers</span></h1>
-        <p>Your reading list is saved in this browser.</p>
+        <p>These papers are saved in this browser.</p>
       </div>
       <div class="fox-stage">
         ${readingFox}
@@ -143,12 +114,12 @@ ${themeHead}</head>
         </div>
         <label class="field category">
           ${icon('grid')}<span id="label" aria-hidden="true">All categories</span>
-          <select id="category" aria-label="Category"><option value="">All categories</option><option data-short="${listName}">${listName}</option><optgroup label="LLM Top 100 topics">${options(topics)}</optgroup><optgroup label="AI research">${options(categories.filter(c=>!topics.includes(c)))}</optgroup></select>
+          <select id="category" aria-label="Category"><option value="">All categories</option>${subjectOptions}</select>
           ${icon('down')}
         </label>
         <label class="field year">
           ${icon('year')}
-          <select id="year" aria-label="Publication year"><option value="">All years</option>${options(years)}</select>
+          <select id="year" aria-label="Publication year"><option value="">All years</option>${years.map(year=>'<option>'+year+'</option>').join('')}</select>
           ${icon('down')}
         </label>
       </div>
@@ -181,7 +152,7 @@ ${themeHead}</head>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Selected from <a href="https://github.com/awelist/awesome-ai-research-papers">Awesome AI Research Papers</a> and the <a href="${sourceList}">LLM Top 100</a></span><div class="more"><a href="branding.html">Brand kit</a><a href="marketing.html">About the library</a><a href="#top">Back to top ${icon('up')}</a></div></footer>
+  <footer class="wrap"><span>decodeLLMs · AI papers, illustrated</span><div class="more"><a href="branding.html">Brand kit</a><a href="marketing.html">About the library</a><a href="#top">Back to top ${icon('up')}</a></div></footer>
   <div role="status" id="message" aria-live="polite"></div>
 </body></html>`
 }

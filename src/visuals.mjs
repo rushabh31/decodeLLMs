@@ -40,7 +40,7 @@ export function checkInventory(id,depth,spec){
 }
 export function figureMap(articles){
  const lines=['# Figures in the illustrated library','',
- 'The first link in each row opens the original PDF at the cited sheet. The second jumps to an interactive explanation. A shared link means that the animation compares a family of related figures. Check each caption for simplifications, illustrative values and readings estimated from graphs. The LLM Top 100 additions index selected figures discussed in the lessons. Other illustrations are original teaching examples.','']
+ 'The first link in each row opens the original PDF at the cited sheet. The second jumps to an interactive explanation. A shared link means that the animation compares a family of related figures. Check each caption for simplifications, illustrative values and readings estimated from graphs. The index covers the figures discussed in the lessons. Other illustrations are original teaching examples.','']
  for(const a of articles){
   const base='https://decodellms.com/papers/'+a.id
   const groups=new Map()

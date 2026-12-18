@@ -212,7 +212,7 @@ export const examples = {
     'Across many practice tasks, a small learning system learns what to keep from its previous rule and how much to change after each new clue. That helps it adapt when only a few labeled examples are available.'
   ],
   gcn: [
-    'Can a neighboring paper help you sort a reading list?',
+    'Can a citation help you classify a paper?',
     'Two papers cite related work. You give the first a topic score of one and the second a score of three. Imagine that the pair is linked only to each other and each paper also keeps its own signal.',
     'With equal shares, the second paper now gets two. A graph convolution combines clues from an item and its neighbors. In larger networks the share can depend on how many links each item has.'
   ],

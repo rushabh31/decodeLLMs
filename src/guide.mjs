@@ -1,12 +1,17 @@
 // Compile the compact lesson records into the same interactive guide as a hand-written module.
-import {comparisons} from './comparisons.mjs'
+import {addWorkedSections} from './worked.mjs'
 import fs from 'node:fs'
-const readings=JSON.parse(fs.readFileSync(new URL('../research/visual-readings.json',import.meta.url)))
 import assert from 'node:assert/strict'
 import {newGuides} from './collection.mjs'
-import {reference} from './depth.mjs'
 import './graphics.js'
 import './story.js'
+
+const directory=new URL('../deepening/',import.meta.url)
+const worked=new Map()
+for(const file of fs.readdirSync(directory).filter(f=>/^\d+\.mjs$/.test(f))){
+ const module=await import(new URL(file,directory))
+ worked.set(parseInt(file,10),module.default)
+}
 const guides=new Map()
 const encode=o=>JSON.stringify(o).replaceAll('<','\\u003c')
 const text=v=>typeof v==='string'&&v.trim()
@@ -35,7 +40,28 @@ export function compile(id){
  const web=[61,67].includes(row.n)
  const paper={...g,web,check:{question:g.check[0],answer:g.check[1]},sections:[]}
  const inventory={pages:row.pages,figures:{}},depth=[]
- let diagram
+ // A paper may use chapter numbering (e.g. 6.2–6.4). A range identifies
+ // figures, not contiguous sheets. Resolve each caption independently.
+ function references(ref){
+   const ids=new Set()
+   for(const match of ref.matchAll(/\bFig(?:ures?|\.)\s+(\d+(?:\.\d+)?)(?:([–-]| and )(\d+(?:\.\d+)?))?/gi)){
+     const [,start,join,end]=match
+     ids.add(start)
+     if(!end)continue
+     if(join!==' and '){
+       const a=start.split('.'),b=end.split('.'),from=Number(a.pop()),to=Number(b.pop())
+       assert(a.join('.')===b.join('.')&&to>=from&&to-from<100,'Check figure range '+ref)
+       for(let j=from+1;j<to;j++)ids.add([...a,j].join('.'))
+     }
+     ids.add(end)
+   }
+   return [...ids].map(n=>{
+     const sheet=row.figures?.[n]
+     assert(sheet,'Check figure '+n+' for '+id)
+     inventory.figures[n]=sheet
+     return [n,sheet]
+   })
+ }
  for(const [i,section] of g.sections.entries()){
    const [heading,body,lesson,,,,page,ref]=section
    const f=illustration(section,i,g)
@@ -44,33 +70,14 @@ export function compile(id){
      continue
    }
    // Only index numbered figures explicitly discussed in the guide.
-   const refs=[]
-   for(const match of ref.matchAll(/\bFig(?:ures?|\.)\s+([0-9]+(?:\.\d+)?(?:[–-][0-9]+)?(?: and \d+)?)/gi)){
-     const ids=match[1].split(/[–-]| and /)
-     if(ids.length===2&&!match[1].includes(' and ')){
-       for(let j=+ids[0]+1;j<+ids[1];j++)ids.push(String(j))
-     }
-     for(const n of ids){
-       const sheet=row.figures?.[n]
-       assert(sheet,'Check figure '+n+' for '+g.id)
-       refs.push([n,sheet])
-       inventory.figures[n]=sheet
-       diagram??={f,page:sheet,title:'Figure '+n}
-     }
-   }
+   const refs=references(ref)
    const index=i-2
    depth.push({heading,text:body,ref,page,index,art:[{...f,refs,anchor:'visual-'+index+'-1'}],
      table:i===g.sections.length-2?g.evidence.map(r=>r.map(String)):null})
  }
  assert(g.experiment?.figure?.label,'Missing experiment for '+id)
  paper.sections.push(g.experiment)
- const selected=diagram??{f:depth[0].art[0],page:depth[0].page,title:depth[0].ref}
- const {related,lesson}=comparisons.get(row.n)
- const reading=related!=='-'?{...readings[related],label:selected.f.label,lesson}:{
-   label:selected.f.label,title:g.name+' · '+selected.title,
-   url:reference(paper,{page:selected.page}),
-   lesson
- }
+ const reading=addWorkedSections(depth,worked.get(row.n),id,inventory,references)
  assert.deepEqual(inventory.figures,row.figures??{},'Reconcile the selected figures for '+id)
  const data={paper,depth,inventory,reading}
  guides.set(id,data)

@@ -25,8 +25,8 @@
     ],
     [
       "Ask the old model to make a rival reply",
-      "For the same prompt, sample a completion from the current checkpoint and freeze it as the opponent for the round. Its answer may be vague or may resemble the demonstration. The training pair is the stored target and the sampled reply. Comparing the new model’s scores relative to the old model encourages it to shift weight toward the target.",
-      "These are source labels rather than a guarantee that every sampled reply is worse. A good sampled response can still be used as the negative example.",
+      "Freeze the current checkpoint as the opponent for the round and sample one of its completions for the same prompt. Its answer may be vague or may resemble the demonstration. The training pair is the stored target and the sampled reply. Comparing the new model’s scores relative to the old model encourages it to shift weight toward the target.",
+      "The actual target replies come from UltraChat200k, a filtered subset of machine-generated dialogues. The labels distinguish this existing dataset from newly sampled opponents. A good sampled response can still receive the negative label.",
       "fork",
       [
         "Same prompt",

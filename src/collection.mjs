@@ -1,14 +1,11 @@
 // The two lists share twelve papers. Keep their original route, year and saved ID.
 import fs from 'node:fs'
+import {subjectFor} from './subjects.mjs'
 import assert from 'node:assert/strict'
 const read=url=>JSON.parse(fs.readFileSync(new URL(url,import.meta.url),'utf8'))
 const {entries,commit}=read('../research/llm-top-100.json')
 export const newGuides=new Map()
 export const top100=new Map()
-export const categories=new Map()
-export const listName='LLM Top 100'
-export const topicLabels=['Transformers','GPT models','Scaling laws','Open models','Architecture','Alignment','Prompting','Fine-tuning','Retrieval','Agents','Code','Multimodal','Long context','Reasoning','Inference','Evaluation']
-export const topics=entries.filter((e,i)=>!i||e.topic!==entries[i-1].topic).map(e=>e.category)
 export const sourceList='https://github.com/johnsonlee/llm.johnsonlee.io/blob/'+commit+'/llm-must-read-top-100-papers.md'
 // The full concept is also indexed. Compact badges leave room for the year on phones.
 const badges={
@@ -37,7 +34,7 @@ for(const [i,row] of entries.entries()){
    const {name,headline}=item
    row.keywords=item.concept
    const concept=badges[row.n]
-   const c={id,name,concept,headline,category:row.category,year:row.year}
+   const c={id,name,concept,headline,category:subjectFor(id),year:row.year}
    assert(Object.values(c).every(Boolean),path)
    const lab=new URL('../experiments/'+row.n+'.mjs',import.meta.url)
    const experiment=(await import(lab)).default
@@ -45,14 +42,13 @@ for(const [i,row] of entries.entries()){
  }
  assert(!top100.has(id),'Duplicate Top 100 entry '+id)
  top100.set(id,row)
- categories.set(row.category,topicLabels[row.topic-1])
 }
 assert.equal(entries.length,100)
 export function listMap(articles){
  const ids=new Map(articles.map(p=>[p.id,p]))
  const lines=['# LLM Must-Read Top 100','',
  'The [reading list]('+sourceList+') includes papers, reports and two web essays. This index keeps the original order. Each link opens the illustrated guide for the work at the listed URL. The library displays the source title and also indexes the list’s shorter name.','',
- '[Open the collection](https://decodellms.com/?category=LLM+Top+100#library)','']
+ '[Open the library](https://decodellms.com/#library)','']
  for(const [id,e] of top100){
    const a=ids.get(id)
    assert(a,'Missing guide '+id)
