@@ -5,9 +5,19 @@ The production origin is [decodellms.com](https://decodellms.com). Publish only 
 ## Release process
 
 1. Run `npm test` with Node.js 22 or later, Python Playwright and Chromium. Check the inventory and inspect the desktop and phone views. Push the reviewed commit to this repository.
-2. Cloudflare Pages currently builds from [rushabh31/learnLLMs](https://github.com/rushabh31/learnLLMs). Update the full release commit in its `tools/build.mjs` to the reviewed SHA. This pin makes a library release deliberate and reproducible. Pushing to the library alone does not update production.
-3. Test the pinned build in a clean hosting checkout with `CF_PAGES=1 npm run build`. Compare its output with the tested library build. Publish through the connected production branch and wait for the Cloudflare Pages check to complete.
-4. Verify HTTPS, the homepage, a filtered link, the sitemap, all guide routes, static asset responses and retired URLs. If necessary, roll back in Cloudflare Pages or restore the last good pin. The course source remains in the hosting repository, outside the library deployment.
+2. Publish the clean build directly to the existing Cloudflare Pages project. After signing into the correct Cloudflare account with Pages deployment access, use the following command from the root of this repository with Wrangler 4 installed.
+
+```sh
+wrangler pages deploy dist --project-name decodellms --branch main --commit-hash "$(git rev-parse HEAD)"
+```
+
+3. Verify HTTPS on the apex domain, a filtered link, the sitemap, all guide routes, static asset responses and retired URLs. If necessary, roll back to a known good library deployment in Cloudflare Pages.
+
+### Git integration
+
+The initial library release was deployed directly. The existing Pages project has the repository name `decodeLLMs` but the repository ID for [rushabh31/learnLLMs](https://github.com/rushabh31/learnLLMs). Its automated build failed while fetching the commit, before any build steps ran. A push alone does not confirm deployment. Verify the repository identity and a successful build in Cloudflare before relying on automatic releases.
+
+The hosting repository retains the former course for local development. Its Cloudflare build entry point pins library release `4224af3`. The current library also builds independently with `npm run build` and output directory `dist`.
 
 ## Capacity planning
 
