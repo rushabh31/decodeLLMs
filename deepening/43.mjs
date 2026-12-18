@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"How three judgments can change a branch ranking",
       page:5,ref:"§4.1 · Figure 2",
-      text:"A tree can have sensible proposals and still go nowhere if its grader ranks them badly. Figure 2 illustrates the prompting roles. On the 24 puzzle, the generator proposes an operation and the grader replies sure, maybe or impossible for its remaining numbers. Reveal three invented judgments for each branch. Rank the branches by how many sure votes they have, using maybe votes to break ties.",
+      text:"A tree can have sensible proposals and still go nowhere if its grader ranks them badly. Figure 2 illustrates the prompting roles. On the 24 puzzle, the generator proposes an operation and the grader replies sure, maybe or impossible for its remaining numbers. Reveal three invented judgments for each branch. Rank the branches by how many sure votes they have, using maybe votes to break ties.\nThe figure keeps the arithmetic states fixed. The first judgment wrongly favors the dead end, the second leaves a tie, and the third favors the solvable state. The calculation is about uncertainty in the grader, so the extra judgment comes before any new arithmetic proposal.",
       figure:{
  label:'Judgments revealed',min:1,max:3,step:1,value:2,h:274,
  alt:'Two rows of three judgments are revealed in order, changing which arithmetic state has more sure votes.',
@@ -29,7 +29,7 @@ export default {
     },
     {heading:"Two histories, one arithmetic situation",
       page:3,ref:"§3 · State and thought decomposition",
-      text:"The tree stores the original input and the thoughts along each route. With 2, 3, 4 and 9, one route makes 9 + 3 first and another makes 4 − 2 first. After both operations the remaining numbers match. A value grader that receives only those numbers sees the same arithmetic opportunity twice, although reconstructing a solution requires preserving the operations that used the original numbers.",
+      text:"The tree stores the original input and the thoughts along each route. With 2, 3, 4 and 9, one route makes 9 + 3 first and another makes 4 − 2 first. After both operations the remaining numbers match. A value grader that receives only those numbers sees the same arithmetic opportunity twice, although reconstructing a solution requires preserving the operations that used the original numbers.\nKeeping the history also gives the verifier enough information to check compliance. Two different puzzles could leave the same numbers on their tables after several steps. A compact state can tell you what remains possible, while the recorded path tells you which source numbers have already been used.",
       figure:{
   "kind": "tokens",
   "label": "Orders of operations",
@@ -66,7 +66,7 @@ export default {
     },
     {heading:"When a crossing reopens a decision",
       page:8,ref:"§4.3 · Figure 6",
-      text:"A miniature crossword uses language clues and letter intersections. Suppose our invented grid has a crossing at a down answer’s first letter. A clue for money kept by a teller suggests CASH, while one for a thin flexible container suggests SACK. Both are plausible until the cross makes one spelling necessary. The paper’s depth-first search can return to queued alternatives and change a previous placement.",
+      text:"A miniature crossword uses language clues and letter intersections. Suppose our invented grid has a crossing at a down answer’s first letter. A clue for money kept by a teller suggests CASH, while one for a thin flexible container suggests SACK. Both are plausible until the cross makes one spelling necessary. The paper’s depth-first search can return to queued alternatives and change a previous placement.\nThe crossing letter is fresh evidence. When it arrives, inspect the branch containing C and see exactly where the incompatibility begins. Returning to the earlier clue retains the usable work around it and changes the decision that created the conflict.",
       figure:{
   "kind": "tokens",
   "label": "Crossing check",
@@ -103,7 +103,7 @@ export default {
     },
     {heading:"Why writing needs a vote among plans",
       page:7,ref:"§4.2 · Figures 4–5",
-      text:"The writing experiment asks for four coherent paragraphs with four supplied ending sentences in order. In our miniature, one paragraph must end at a locked pier and the next with a boat leaving. A plan can introduce the spare key first or move straight to a rescue. The paper samples candidate plans and asks a judge to choose among them. It also judges completed stories.",
+      text:"The writing experiment asks for four coherent paragraphs with four supplied ending sentences in order. In our miniature, one paragraph must end at a locked pier and the next with a boat leaving. A plan can introduce the spare key first or move straight to a rescue. The paper samples candidate plans and asks a judge to choose among them. It also judges completed stories.\nCompare the plans before comparing their finished prose. One proposal says why the character can leave a locked pier. Another only promises a rescue. A plan that addresses the causal gap gives the model a clearer next drafting step even before a sentence is written.",
       figure:{
   "kind": "tokens",
   "label": "Plan comparison",
@@ -140,7 +140,7 @@ export default {
     },
     {heading:"Why an oracle and a vote are different baselines",
       page:6,ref:"§4.1 · Table 2 and Figure 3",
-      text:"Suppose twenty completed expressions contain one valid 24 solution and nineteen mistakes, each with a different derivation. A perfect checker can recover the right expression from the pile. A voter which only sees a standardized final answer can lose it if several mistakes repeat one wrong ending. Table 2 distinguishes best of 100 chain samples, self-consistency with 100, and width-five tree search.",
+      text:"Suppose twenty completed expressions contain one valid 24 solution and nineteen mistakes, each with a different derivation. A perfect checker can recover the right expression from the pile. A voter which only sees a standardized final answer can lose it if several mistakes repeat one wrong ending. Table 2 distinguishes best of 100 chain samples, self-consistency with 100, and width-five tree search.\nIf the oracle and tree both return a winning expression, you still need to compare what each generated along the way. An expanded arithmetic state and a full sampled chain may require different numbers of tokens or model calls. The same count of items is not necessarily the same cost.",
       figure:{
   "kind": "bars",
   "label": "Compare success rates",

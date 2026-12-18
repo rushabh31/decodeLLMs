@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Derive the chance that two pages share a bucket",
-      "text": "A hash summarizes a set of five-word windows. For documents with Jaccard similarity s, their MinHash matches with probability s in the idealized calculation. FineWeb checks buckets of eight hashes. One bucket matches with probability s⁸, and any of 14 buckets matches with probability 1 − (1 − s⁸)¹⁴. Change document overlap to see why there is no sharp cutoff.",
+      "text": "A hash summarizes a set of five-word windows. For documents with Jaccard similarity s, their MinHash matches with probability s in the idealized calculation. FineWeb checks buckets of eight hashes. One bucket matches with probability s⁸, and any of 14 buckets matches with probability 1 − (1 − s⁸)¹⁴. Change document overlap to see why there is no sharp cutoff.\nJaccard similarity divides the number of common windows by the number of distinct windows in the union of both documents. A single bucket requires all eight hash values to match. Comparing fourteen buckets gives fourteen chances at a match, which is why overall detection rises faster than the single-bucket bar.",
       "page": 21,
       "ref": "Appendix E.1 · Deduplication parameters",
       "figure": {
@@ -40,7 +40,7 @@ export default {
     },
     {
       "heading": "Check why a late snapshot can distort the early one",
-      "text": "For a toy example imagine two recurring repair articles and five transient ads in one old crawl. The articles also appear in a newer crawl. If a global pass keeps newer copies, the remaining old crawl can contain all five ads and none of its articles. A within-crawl pass can remove a repeat while preserving the recurring articles for that snapshot.",
+      "text": "For a toy example imagine two recurring repair articles and five transient ads in one old crawl. The articles also appear in a newer crawl. If a global pass keeps newer copies, the remaining old crawl can contain all five ads and none of its articles. A within-crawl pass can remove a repeat while preserving the recurring articles for that snapshot.\nThe old snapshot can lose a useful article because a newer duplicate represents it elsewhere. If you train on just the retained older portion, the balance between persistent guides and transient pages has now shifted. Retention counts alone can miss that compositional effect.",
       "page": 5,
       "ref": "§3.4 · Figure 4, retained vs removed 2013-48 text",
       "figure": {
@@ -75,7 +75,7 @@ export default {
     },
     {
       "heading": "Combine filters without double counting",
-      "text": "A page can have few punctuated lines and many duplicated lines at once. The paper’s custom filters individually remove 10.14%, 12.47%, and 3.73% of tokens in the cited ablations, while the three applied together remove about 22% rather than their naive sum of 26.34%. Considering overlap explains why token removal does not add up.",
+      "text": "A page can have few punctuated lines and many duplicated lines at once. The paper’s custom filters individually remove 10.14%, 12.47%, and 3.73% of tokens in the cited ablations, while the three applied together remove about 22% rather than their naive sum of 26.34%. Considering overlap explains why token removal does not add up.\nA page rejected for two reasons contributes its tokens only once to the final removed pool. Adding three individual percentages assumes the rejected sets are disjoint. The joint filtering number answers which share is actually absent after all the chosen rules are applied.",
       "page": 7,
       "ref": "§3.6 · Figure 8 and filtering thresholds",
       "figure": {
@@ -118,7 +118,7 @@ export default {
     },
     {
       "heading": "Separate the labeler score from the held-out check",
-      "text": "FineWeb-Edu reports 82% validation F1 at threshold 3 against synthetic labels from Llama-3-70B-Instruct. Imagine 80 selected documents match the labeler and 20 are extra selections, while another 20 positive documents are missed. Precision and recall would both be 80% in this toy example, so F1 would also be 80%.",
+      "text": "FineWeb-Edu reports 82% validation F1 at threshold 3 against synthetic labels from Llama-3-70B-Instruct. Imagine 80 selected documents match the labeler and 20 are extra selections, while another 20 positive documents are missed. Precision and recall would both be 80% in this toy example, so F1 would also be 80%.\nPrecision asks how many selected cases the teacher also regards as positive. Recall asks how many teacher-positive cases the student retains. F1 blends both, so rejecting nearly everything can avoid false positives and still score poorly for missed positives. The classifier’s validation result evaluates its imitation of those teacher labels.",
       "page": 8,
       "ref": "§4 · FineWeb-Edu classifier training",
       "figure": {
@@ -157,7 +157,7 @@ export default {
     },
     {
       "heading": "Look for a task that needs the text you removed",
-      "text": "A model trained on polished instructional pages might reproduce textbook definitions fluently but assign low probability to casual forum language. Another trained on the full web may do better on those forums. Paloma’s per-domain perplexity exposes this difference. A lower perplexity means the model assigns higher typical probability to the words in that domain under the scoring procedure.",
+      "text": "A model trained on polished instructional pages might reproduce textbook definitions fluently but assign low probability to casual forum language. Another trained on the full web may do better on those forums. Paloma’s per-domain perplexity exposes this difference. A lower perplexity means the model assigns higher typical probability to the words in that domain under the scoring procedure.\nPerplexity measures the average surprise assigned to test text. A model trained on text more like a given forum can show lower perplexity there. It might still perform differently on standardized questions, which reward choosing correct answers rather than predicting the distribution of an entire domain.",
       "page": 10,
       "ref": "§4 · Figure 12, Paloma domain fit",
       "figure": {

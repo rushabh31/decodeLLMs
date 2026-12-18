@@ -1,6 +1,6 @@
 export default {
   heading:'Try counting the chance of a passing sample',
-  text:'An invented run produced ten candidate programs. Four passed the full test suite. Change the number of distinct candidates sampled uniformly from those ten and see the chance that at least one passes.',
+  text:"An invented run produced ten candidate programs. Four passed the full test suite. Change the number of distinct candidates sampled uniformly from those ten and see the chance that at least one passes.\n\nSet the control to two candidates and trace the complement. A failed pair must select a failure twice, with five failing choices left after the first one. The panel plots the chance of finding any passing program. It uses the same ten original programs at every setting.",
   figure:{
     label:'Candidates sampled',min:1,max:6,step:1,value:3,h:219,
     alt:'A plot highlights the estimated probability that a randomly chosen candidate set contains a passing program.',
@@ -22,5 +22,5 @@ export default {
     },
     note:'Equivalent to one minus the probability of drawing only failures without replacement, as used by the pass-at-k estimator.'
   },
-  after:'At two samples the passing chance is 30 out of 45. A real user still needs a test or another way to recognize a passing program.'
+  after:"At two samples the passing chance is 30 out of 45. A real user still needs a test or another way to recognize a passing program.\n\nIncreasing the sample budget lets you include more successful sets. The slope gradually flattens because there are fewer ways for a larger set to consist entirely of failures. Look at the five-candidate point and ask how much a sixth candidate can help when many of the five-member sets already contain a pass."
 }

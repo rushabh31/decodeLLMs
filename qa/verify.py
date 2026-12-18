@@ -117,7 +117,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
   assert t.locator('.related a').count()>=4
   for href in t.eval_on_selector_all('a[href]','els=>els.map(e=>e.href)'):
    if href.startswith(url): assert (root/href.split(url)[1].split('?')[0].split('#')[0]).exists(),href
- t.goto(url+'?saved=1')
+ t.goto(url+'?saved=1&size=all')
  assert t.locator('article:visible').count()==len(docs)
  t.click('article[data-id=diffusion] a')
  t.wait_for_selector('#loupe canvas')

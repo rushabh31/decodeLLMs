@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Let calibration inputs decide the compensation",
-      "text": "Consider a toy row with weights (1.4, 0.6) and round the first to 1. On one calibration input, (1, 1), the remaining weight should rise to 1 to match the original output. Add an equally weighted input (1, −1) and moving the second weight in either direction sacrifices one of the examples. Vary the balance between the two input patterns.",
+      "text": "Consider a toy row with weights (1.4, 0.6) and round the first to 1. On one calibration input, (1, 1), the remaining weight should rise to 1 to match the original output. Add an equally weighted input (1, −1) and moving the second weight in either direction sacrifices one of the examples. Vary the balance between the two input patterns.\nAt the middle setting there are as many aligned as opposed patterns. An upward second-weight change benefits one half and hurts the other. In this symmetric example their average ideal adjustment is zero. The model can be unable to repair a rounded term on all inputs with one global weight.",
       "page": 4,
       "ref": "§3 · Equation 2, with the layer objective on page 3",
       "figure": {
@@ -38,7 +38,7 @@ export default {
     },
     {
       "heading": "Delay many tiny writes into one block update",
-      "text": "Imagine a row of six weights processed two columns at a time. Rounding within the first two columns immediately updates the undecided partner so its next choice uses current information. Corrections to the four distant columns can be accumulated and written together at the block boundary. This improves how data moves around memory while preserving the mathematical sequence of effects.",
+      "text": "Imagine a row of six weights processed two columns at a time. Rounding within the first two columns immediately updates the undecided partner so its next choice uses current information. Corrections to the four distant columns can be accumulated and written together at the block boundary. This improves how data moves around memory while preserving the mathematical sequence of effects.\nWithin a block, the next rounding decision should see changes from earlier columns. Beyond the block, several corrections can be accumulated before being written. Grouping reduces frequent short memory writes while preserving the intended update for the later weights.",
       "page": 5,
       "ref": "§3 · Algorithm 1, lazy batch updates",
       "figure": {
@@ -89,7 +89,7 @@ export default {
     },
     {
       "heading": "Stabilize the inverse when inputs are redundant",
-      "text": "Suppose two input features are exactly the same. A toy curvature matrix with all four entries equal to 2 has a zero direction, so it cannot be inverted. Add 0.02 to each diagonal entry, as a toy version of damping by one percent of the mean diagonal. The flat direction now has curvature 0.02 and the inverse becomes well defined.",
+      "text": "Suppose two input features are exactly the same. A toy curvature matrix with all four entries equal to 2 has a zero direction, so it cannot be inverted. Add 0.02 to each diagonal entry, as a toy version of damping by one percent of the mean diagonal. The flat direction now has curvature 0.02 and the inverse becomes well defined.\nA flat direction is like a handle the calibration loss cannot feel. Changing two exactly redundant coefficients in opposite directions leaves the measured outputs intact. Adding a tiny amount to the diagonal makes the computation better behaved and discourages relying on such nearly unconstrained adjustments.",
       "page": 5,
       "ref": "§3 · Cholesky reformulation",
       "figure": {
@@ -146,7 +146,7 @@ export default {
     },
     {
       "heading": "Use grouping to change the quantization ruler",
-      "text": "A single 3-bit ruler shared across a long row may spend much of its range on a few large coefficients. Splitting that row into groups gives each group its own scale and zero point. In an invented symmetric toy ruler with four intervals, ranges of 8 and 2 yield steps of 2 and 0.5, respectively.",
+      "text": "A single 3-bit ruler shared across a long row may spend much of its range on a few large coefficients. Splitting that row into groups gives each group its own scale and zero point. In an invented symmetric toy ruler with four intervals, ranges of 8 and 2 yield steps of 2 and 0.5, respectively.\nThe number of groups determines which weights share numerical marks. An extreme value in one group expands that local scale. Smaller groups can isolate it, though their scales and offsets take storage too. Quantization formats trade those metadata costs against the error they prevent.",
       "page": 8,
       "ref": "Table 5 · Groups of 128 and 1024 weights",
       "figure": {
@@ -181,7 +181,7 @@ export default {
     },
     {
       "heading": "Distinguish bytes saved from time saved",
-      "text": "For single-sequence OPT-175B generation, GPTQ reports 230 milliseconds per token for FP16 across five A100 GPUs and 71 milliseconds for 3-bit on one A100. Consider ten tokens at those average rates. The arithmetic gives 2.30 seconds and 0.71 seconds. This rough calculation excludes any separate request setup or serving delay.",
+      "text": "For single-sequence OPT-175B generation, GPTQ reports 230 milliseconds per token for FP16 across five A100 GPUs and 71 milliseconds for 3-bit on one A100. Consider ten tokens at those average rates. The arithmetic gives 2.30 seconds and 0.71 seconds. This rough calculation excludes any separate request setup or serving delay.\nAt 71 milliseconds per token, ten tokens take about 710 milliseconds under a simple constant-rate extrapolation. That calculation excludes initial prompt processing and scheduling. A user measuring time to the first token would need both the per-token rates and the earlier work.",
       "page": 8,
       "ref": "§5 · Table 6",
       "figure": {

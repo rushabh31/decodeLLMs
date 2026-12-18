@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Can sampling find a correct answer and still deliver the wrong one?",
-      "text": "Suppose a model samples five solutions to the theater problem. The answer key is 48. The samples finish at 42, 42, 48, 48 and 48. **Pass at k** asks whether any of the first k solutions reached 48. It can count a success from the third sample even when the answer a user actually sees is 42. A **consensus vote** instead returns the most frequently generated answer. Inspect how the third, fourth and fifth samples change those two measures.",
+      "text": "Suppose a model samples five solutions to the theater problem. The answer key is 48. The samples finish at 42, 42, 48, 48 and 48. **Pass at k** asks whether any of the first k solutions reached 48. It can count a success from the third sample even when the answer a user actually sees is 42. A **consensus vote** instead returns the most frequently generated answer. Inspect how the third, fourth and fifth samples change those two measures.\n\nAt three samples you can truthfully say that sampling found a correct answer and still give a user the wrong count. In a real benchmark the checker can identify the correct sample after the fact. A deployed procedure needs a rule for selecting it before that label arrives.",
       "page": 60,
       "ref": "§E.4 · Test-time scaling",
       "figure": {
@@ -35,7 +35,7 @@ export default {
     },
     {
       "heading": "Follow correct reasoning samples into the supervised mix",
-      "text": "The first reasoning reinforcement stage produces a checkpoint that can propose demonstrations for another training run. For the theater prompt, generate several explanations, score their answers and keep the correct, readable samples. This **rejection sampling** changes what enters supervised training. The report keeps roughly 600,000 reasoning samples after filtering, then adds approximately 200,000 non-reasoning samples from writing, translation and other skills.",
+      "text": "The first reasoning reinforcement stage produces a checkpoint that can propose demonstrations for another training run. For the theater prompt, generate several explanations, score their answers and keep the correct, readable samples. This **rejection sampling** changes what enters supervised training. The report keeps roughly 600,000 reasoning samples after filtering, then adds approximately 200,000 non-reasoning samples from writing, translation and other skills.\n\nEach accepted theater explanation is a complete response. The ratio describes examples used for imitation, not a fixed fraction of later responses that must contain long reasoning. A simple location query can still be appropriate for a short answer.",
       "page": 26,
       "ref": "Appendix B.3.3 · 800K supervised data",
       "figure": {
@@ -70,7 +70,7 @@ export default {
     },
     {
       "heading": "Use a language consistency score without grading the math twice",
-      "text": "In reasoning reinforcement learning for R1, the language-consistency term is the proportion of words in the requested language inside the visible work. In this exercise each trace contains ten counted words and arrives at the same correct number. A trace with six target-language words receives 0.6 for this term. Replacing two foreign-language filler words raises it to 0.8 without changing the answer score.",
+      "text": "In reasoning reinforcement learning for R1, the language-consistency term is the proportion of words in the requested language inside the visible work. In this exercise each trace contains ten counted words and arrives at the same correct number. A trace with six target-language words receives 0.6 for this term. Replacing two foreign-language filler words raises it to 0.8 without changing the answer score.\n\nFor example, adding one more requested-language word to a ten-word trace gives 7/11, about 0.64, rather than 0.70. The denominator grows because the model added a word. The figure instead holds length fixed so you can isolate the effect of replacing a word.",
       "page": 7,
       "ref": "§3.2.1 · Equation 7",
       "figure": {
@@ -105,7 +105,7 @@ export default {
     },
     {
       "heading": "Split a benchmark by difficulty before claiming progress",
-      "text": "On LiveCodeBench the R1 team compares easy, medium and hard items rather than relying only on an overall score. Easy items are already near ceiling for R1-Zero at 98.07%. For the hard tier, only 17.09% of items pass at first with R1-Zero. The final R1 reaches 34.44%. An overall number hides that the hard group had much more room to improve and still contains many failures.",
+      "text": "On LiveCodeBench the R1 team compares easy, medium and hard items rather than relying only on an overall score. Easy items are already near ceiling for R1-Zero at 98.07%. For the hard tier, only 17.09% of items pass at first with R1-Zero. The final R1 reaches 34.44%. An overall number hides that the hard group had much more room to improve and still contains many failures.\n\nOn easy problems, an improvement of two percentage points may be near the largest increase mathematically possible. On hard problems, a larger increase can still leave the system unfit for unattended use. Read each tier against the number of unsolved problems as well as the gain.",
       "page": 60,
       "ref": "§E.5 · Table 14",
       "figure": {
@@ -144,7 +144,7 @@ export default {
     },
     {
       "heading": "Keep readability rewards and correctness rewards separate",
-      "text": "R1’s reward stages treat types of request differently. For an arithmetic answer the equality checker supplies a correctness signal. In general tasks a learned helpfulness model evaluates the final reply, and a separate safety model considers the entire visible reply, including the preceding reasoning. Suppose a response has a clear final summary but includes an inappropriate disclosure in its explanation. The two learned assessments can react differently.",
+      "text": "R1’s reward stages treat types of request differently. For an arithmetic answer the equality checker supplies a correctness signal. In general tasks a learned helpfulness model evaluates the final reply, and a separate safety model considers the entire visible reply, including the preceding reasoning. Suppose a response has a clear final summary but includes an inappropriate disclosure in its explanation. The two learned assessments can react differently.\n\nThe scoring scope matters even when two replies end in exactly the same sentence. If one preceding paragraph exposes a detail that the final sentence omits, a final-summary-only judge would miss that part of the response.",
       "page": 7,
       "ref": "§3.1 · Equations 5–6",
       "figure": {

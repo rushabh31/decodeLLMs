@@ -5,11 +5,11 @@
   "authors": "François Chollet",
   "concept": "Skill acquisition and ARC",
   "headline": "How quickly can a solver learn?",
-  "intro": "A child sees two mosaics before and after a missing half was filled. Given a third mosaic, they carry the pattern across without practicing thousands of nearly identical puzzles. Chollet asks how to measure that kind of learning, when both the examples and the solver’s starting knowledge matter.",
+  "intro": "A child sees two mosaics before and after a missing half was filled. Given a third mosaic, they carry the pattern across without practicing thousands of nearly identical puzzles. Chollet asks how to measure that kind of learning, when both the examples and the solver’s starting knowledge matter.\nThe child can point to which squares should be copied and where, without being taught the meaning of a new word. The Abstraction and Reasoning Corpus, or ARC, uses small grid tasks to turn that kind of rule discovery into a measurable event. The paper also asks what the solver was allowed to know beforehand.",
   "sections": [
     [
       "Infer a rule from demonstrations",
-      "A toy grid shows a red cell just above the main diagonal on the input and an extra red cell mirrored below it on the output. A second example puts blue cells elsewhere, and the outputs mirror those too. Those pairs suggest a rule that applies to colors and positions beyond the examples the solver first saw.",
+      "A toy grid shows a red cell just above the main diagonal on the input and an extra red cell mirrored below it on the output. A second example puts blue cells elsewhere, and the outputs mirror those too. Those pairs suggest a rule that applies to colors and positions beyond the examples the solver first saw.\nA grid is a rectangle of cells, and each cell stores one symbol drawn as a color. An input-output pair gives a before and after view. In the first toy pair, a mark at row one, column three gains a reflection at row three, column one. In the next pair the color changes but the row and column still swap.\nThe unknown operation is what ties the two examples together. This kind of problem asks you to infer a transformation from observations. Generalization means that the proposed transformation also yields the right answer when the exact observed colors and positions change.",
       "Each ARC task presents input-output pairs instead of a sentence naming its hidden transformation.",
       "grid",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Construct a grid for a new input",
-      "A third toy grid contains green cells and leaves the output blank. Preserve each original green cell and reflect it across the same diagonal. The solver has to decide the output’s dimensions and fill every location. A rule matching most of the grid can still fail if it adds a single green cell in the wrong position.",
+      "A third toy grid contains green cells and leaves the output blank. Preserve each original green cell and reflect it across the same diagonal. The solver has to decide the output’s dimensions and fill every location. A rule matching most of the grid can still fail if it adds a single green cell in the wrong position.\nTest your rule on a cell at row two, column four. Swapping the coordinates puts an added mark at row four, column two. If another mark already lies at row three, column three, reflection across the main diagonal keeps it there. Check the entire output rectangle, leaving the other background cells unchanged in this particular task.\nThe solver sometimes has to infer a new size. A cropping rule may reduce the canvas to only the outline around the marked object. In a reflection task of the type pictured the canvas stays the same. Treat size and placement as separate decisions before comparing your grid with the demonstration.",
       "The ARC task grade requires exact outputs for its test inputs.",
       "grid",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Separate knowing from adapting",
-      "Two solvers get the same score on reflection puzzles. One was trained on many reflection examples and knows what the task will be. The other infers which transformation applies from a few demonstrations on a new puzzle. Their final skill is equal on this example, but how they reached it reveals different abilities to acquire a skill.",
+      "Two solvers get the same score on reflection puzzles. One was trained on many reflection examples and knows what the task will be. The other infers which transformation applies from a few demonstrations on a new puzzle. Their final skill is equal on this example, but how they reached it reveals different abilities to acquire a skill.\nSuppose both solvers achieve ten correct answers. If the first had studied hundreds of related solutions, it may be showing the skill it has acquired over long practice. If the second was given an unfamiliar pattern and a few pairs, its score supplies evidence of fast rule acquisition. To compare those behaviors fairly, record what each solver encountered beforehand.\nPriors are abilities or assumptions already available before a task starts. A human might recognize symmetry immediately. A program may have reflection explicitly available as an operation. The paper’s proposal asks how efficiently a system learns a new skill with its priors and available experience.",
       "The paper’s proposal treats prior knowledge, experience, scope, and generalization difficulty as relevant to measuring intelligence.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Make prior knowledge explicit",
-      "ARC assumes a small family of building blocks inspired by human Core Knowledge, including objectness, goal-directedness, small quantities, and basic geometry and topology. For the mirror puzzle, spatial geometry gives a solver a plausible reflection hypothesis. Other puzzles can require treating touching same-color cells as one object and applying the operation to an entire shape.",
+      "ARC assumes a small family of building blocks inspired by human Core Knowledge, including objectness, goal-directedness, small quantities, and basic geometry and topology. For the mirror puzzle, spatial geometry gives a solver a plausible reflection hypothesis. Other puzzles can require treating touching same-color cells as one object and applying the operation to an entire shape.\nObjectness lets the solver treat neighboring cells as one unit. Goal-directedness helps interpret a start and end state as motion toward a marker. Small-number concepts let the solver count shapes or find the most frequent one. Geometry includes rotation, reflection, and position, while topology concerns relations such as being inside a border. A toy grid exercise might require recognizing a group of blue cells, counting three groups, and moving them together. A different rule can use the same palette and still rely on a different building block.",
       "Making these assumptions explicit helps readers see what information a solver is expected to bring.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Evaluate generalization beyond the developer",
-      "A public development set lets researchers try approaches. If a system gets tuned repeatedly against known evaluation puzzles, success can depend on transformations the developer added after seeing those puzzles. Chollet’s developer-aware generalization asks whether a method handles tasks unknown to both solver developers and the solver before the evaluation session.",
+      "A public development set lets researchers try approaches. If a system gets tuned repeatedly against known evaluation puzzles, success can depend on transformations the developer added after seeing those puzzles. Chollet’s developer-aware generalization asks whether a method handles tasks unknown to both solver developers and the solver before the evaluation session.\nA developer can build general operations after studying public examples. Exposure to the exact evaluation puzzles creates another possibility, encoding a special-case answer for each one. A test that hides those puzzles from both developer and solver is better suited to measuring unfamiliar-task performance. During the test itself, the demonstrations are still visible by design. They are the evidence the solver should use to infer the new operation. Asking whether the test sequences leaked before the session therefore differs from asking whether the system saw the task’s own demonstrations during the session.",
       "Test-time demonstrations are intentionally available. Access to the specific evaluation tasks during system design is the concern.",
       "route",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the corpus design as evidence",
-      "The original paper describes 400 training tasks, 400 public evaluation tasks, and 200 private evaluation tasks. It reports an average of 3.3 demonstration examples per task. Each test input permits three trials in the original protocol with binary correctness feedback. These are corpus and evaluation design facts, and the paper presents them as a benchmark proposal.",
+      "The original paper describes 400 training tasks, 400 public evaluation tasks, and 200 private evaluation tasks. It reports an average of 3.3 demonstration examples per task. Each test input permits three trials in the original protocol with binary correctness feedback. These are corpus and evaluation design facts, and the paper presents them as a benchmark proposal.\nA task is an entire puzzle, which usually includes multiple demonstration pairs and one or more test inputs. Counting 400 evaluation tasks is different from counting 400 individual grids. If a task has two test inputs, the original protocol requires the correct grid for both to earn credit. A trial supplies a binary signal such as “correct” but no highlighted error. A guess that fixes one cell and a guess that has the wrong dimensions both receive the same failure feedback. These details affect the difficulty of comparing a solver that revises across attempts with one that tries only once.",
       "The split counts describe this paper’s original ARC. They should be read with the protocol, including task-level all-or-nothing scoring.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Check what a puzzle score can establish",
-      "A grid benchmark samples some kinds of task abstraction. It makes simple rules and tiny demonstrations concrete enough to study. The paper argues that a broad claim about an ability needs evidence of how scores relate to other tasks and what experience was available. Search budget, memorized rule libraries, and human familiarity can complicate a comparison.",
+      "A grid benchmark samples some kinds of task abstraction. It makes simple rules and tiny demonstrations concrete enough to study. The paper argues that a broad claim about an ability needs evidence of how scores relate to other tasks and what experience was available. Search budget, memorized rule libraries, and human familiarity can complicate a comparison.\nA good result supports a claim about the tested grid transformations. Extending it to real-world reasoning would require showing that related skills predict success elsewhere and that the evaluation did not simply reward prior familiarity with the puzzle genre. Compare solvers under stated limits on examples, computation and attempts. The rules the developer includes can help solve certain tasks, just as a human’s experience with puzzles can help recognize familiar arrangements. Knowing those resources helps interpret what an identical accuracy score means for each solver’s ability to learn.",
       "A reported success rate is most interpretable alongside the solver’s priors and the resources it could use.",
       "merge",
       [
@@ -187,6 +187,6 @@
   ],
   "check": [
     "Both a copy rule and a mirror rule fit a demonstration. What would a useful second demonstration look like?",
-    "Choose an asymmetric input for which copying and mirroring put the marked cell in different places. Its output distinguishes the candidate rules."
+    "Choose an asymmetric input for which copying and mirroring put the marked cell in different places. Its output distinguishes the candidate rules.\nPlace a mark away from the mirror axis and choose the output so the two rules predict different destinations. Copying into one fixed offset may preserve the direction of a move, while reflection swaps the relevant coordinates. Read the new result against each prediction and rule out the one it contradicts."
   ]
 }

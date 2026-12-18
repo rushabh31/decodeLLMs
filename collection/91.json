@@ -5,11 +5,11 @@
   "authors": "Elias Frantar et al.",
   "concept": "Second-order weight quantization",
   "headline": "Can nearby weights repair a rounding error?",
-  "intro": "When a giant language model’s weights must fit in fewer bits, how can changing one remaining number help repair a rounded one?",
+  "intro": "When a giant language model’s weights must fit in fewer bits, how can changing one remaining number help repair a rounded one?\nThink of a recipe where two measurements contribute to a single total. Rounding one down can be repaired by moving the other up if both are used together. A language model layer adds many weighted inputs. GPTQ compresses those stored weights and uses sample inputs to decide which compensations make sense.",
   "sections": [
     [
       "Use fewer marks on the ruler",
-      "A neural layer multiplies inputs by learned weights. Imagine a weight of 1.4 and an allowed ruler with marks at 0, 1 and 2. Quantization stores the nearest mark using fewer bits. The new weight of 1 takes less space and changes the product. GPTQ asks how to choose the other stored weights so the layer’s output remains close to the original on representative inputs.",
+      "A neural layer multiplies inputs by learned weights. Imagine a weight of 1.4 and an allowed ruler with marks at 0, 1 and 2. Quantization stores the nearest mark using fewer bits. The new weight of 1 takes less space and changes the product. GPTQ asks how to choose the other stored weights so the layer’s output remains close to the original on representative inputs.\nA weight is a learned coefficient. If a feature has value 3 and its weight is 1.4, that term contributes 4.2 to the result. Storing the nearby value 1 changes the contribution to 3. The stored number differs by only 0.4, but the output term differs by 1.2 because the input magnifies that error.\nA bit is one binary digit. Fewer bits allow fewer distinct codes. A scale maps those codes onto the allowed numerical marks, so a weight does not have to become an integer in its original units. An engineer saves memory by storing the code and the scale information, while the layer works with values reconstructed from them.",
       "The goal is a small change in outputs, measured using calibration examples.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Repair a rounded term with a related term",
-      "For a toy row with weights 1.4 and 0.6, suppose both inputs equal 1 on one calibration example. The original output is 2. If the first weight rounds to 1 while the second stays at 0.6, the output becomes 1.6. Moving the unrounded second weight up to 1 restores 2 on that example. With thousands of inputs the same idea becomes a least-squares problem.",
+      "For a toy row with weights 1.4 and 0.6, suppose both inputs equal 1 on one calibration example. The original output is 2. If the first weight rounds to 1 while the second stays at 0.6, the output becomes 1.6. Moving the unrounded second weight up to 1 restores 2 on that example. With thousands of inputs the same idea becomes a least-squares problem.\nNow follow the two terms together. With inputs (1, 1), the rounded weight lost 0.4 of output. Adding 0.4 to the other coefficient also adds 0.4 of output, because its input is one. If the second input were zero, that adjustment would have no effect. If the second input were minus one, the same positive adjustment would make the mistake worse.\nCalibration means running representative examples through the model and recording the inputs to the layer. Least squares means choosing the allowed adjustment that minimizes a sum of squared output differences over those examples. Squaring prevents mistakes in opposite directions from canceling in the measurement.",
       "This toy uses one correlated pair, so the exact cancellation need not hold on new inputs.",
       "merge",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Work through a layer at a time",
-      "A large Transformer can be compressed without training it from scratch. GPTQ records layer inputs from a small calibration set, rounds weights and corrects remaining weights as it progresses. Once one layer or block is compressed, the examples move through the altered model to prepare the next part. The model can later read compressed weights and unpack them inside a computation kernel.",
+      "A large Transformer can be compressed without training it from scratch. GPTQ records layer inputs from a small calibration set, rounds weights and corrects remaining weights as it progresses. Once one layer or block is compressed, the examples move through the altered model to prepare the next part. The model can later read compressed weights and unpack them inside a computation kernel.\nA model has many layers that use the output of an earlier stage as their next input. Compressing a layer changes the numbers it hands downstream. For example, if one rounded projection shifts a feature value from 2.0 to 1.9, the next layer will actually see 1.9 at inference. Passing calibration inputs through the compressed stages as the process advances gives later stages input statistics closer to that future situation.\nPost-training quantization means altering the number representation after the main learning process. GPTQ uses sample data to guide reconstruction. It does not need to start over with all the original training examples.",
       "Weight compression and activation precision are separate choices.",
       "route",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Measure sensitivity from the input matrix",
-      "The layer objective compares the original outputs WX with the compressed outputs WqX across calibration columns X. The squared difference is quadratic, and its curvature for one row is proportional to XXᵀ. This matrix says which input channels tend to vary together and which output deviations are expensive. The inverse curvature supplies directions for compensating after a weight is rounded. Damping helps when the sample statistics are ill-conditioned.",
+      "The layer objective compares the original outputs WX with the compressed outputs WqX across calibration columns X. The squared difference is quadratic, and its curvature for one row is proportional to XXᵀ. This matrix says which input channels tend to vary together and which output deviations are expensive. The inverse curvature supplies directions for compensating after a weight is rounded. Damping helps when the sample statistics are ill-conditioned.\nA matrix is a rectangular array of numbers. Each row of the layer’s weights produces an output feature. Each column of X records a calibration input vector. For one output row, think of changing two weights slightly and watching the squared errors grow. If their inputs usually have the same sign, opposite changes to the weights can cancel. If those inputs are redundant, there can be a nearly flat direction where many solutions look similar on calibration data. Curvature describes how strongly that error changes in each direction, and damping adds a small stabilizing term before inversion.",
       "The statistics come from input activations instead of annotations.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Quantize a shared column order in blocks",
-      "Earlier Optimal Brain Quantization greedily chose which weight to round for each row. GPTQ uses the same column order across rows so they can share curvature operations. It groups updates into blocks, applies immediate corrections within a block and then sends the accumulated correction to remaining columns. The algorithm uses a Cholesky factor to make updates numerically stable at larger model sizes.",
+      "Earlier Optimal Brain Quantization greedily chose which weight to round for each row. GPTQ uses the same column order across rows so they can share curvature operations. It groups updates into blocks, applies immediate corrections within a block and then sends the accumulated correction to remaining columns. The algorithm uses a Cholesky factor to make updates numerically stable at larger model sizes.\nFixing the order means row one and row two both round the first available input column before proceeding to the next. Although the rounded errors differ by output row, the shared input statistics allow common matrix bookkeeping. Organizing several columns into blocks lets the algorithm perform many updates together, reducing traffic through memory. The Cholesky factor expresses the relevant symmetric matrix through a triangular factor and its transpose. It avoids repeatedly building intermediate inverses in ways that can accumulate numerical error. These choices make the compensation practical for large models.",
       "These changes make a second-order approximation practical on large Transformers.",
       "route",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read timing under its actual configuration",
-      "Table 6 reports OPT-175B generation latency at batch size one and sequence length 128. With A100 GPUs, FP16 averages 230 ms per token across five GPUs, while three-bit GPTQ takes 71 ms per token on one. On A6000 hardware the table reports 589 ms versus 130 ms and eight versus two GPUs. These are distinct configurations with a kernel that dynamically unpacks weights.",
+      "Table 6 reports OPT-175B generation latency at batch size one and sequence length 128. With A100 GPUs, FP16 averages 230 ms per token across five GPUs, while three-bit GPTQ takes 71 ms per token on one. On A6000 hardware the table reports 589 ms versus 130 ms and eight versus two GPUs. These are distinct configurations with a kernel that dynamically unpacks weights.\nThe latency values measure generation when one sequence is in flight. That often makes it expensive to read all the weights for every new token. Packed three-bit weights move fewer bytes, while the specialized computation needs extra steps to unpack them. Comparing 230 with 71 shows that those added steps did not erase the benefit in the tested configuration. It also reflects a change from five GPUs to one. A higher-load service with many sequences sharing weight reads will have a different timing balance, so use the result as a measured example of the whole deployment.",
       "The latency ratios apply to this memory-bound generation setting.",
       "merge",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Calibrate before trusting an aggressive bit width",
-      "A three-bit grid has only eight codes per quantization group, so a poorly chosen scale or unrepresentative calibration inputs can produce conspicuous errors. The paper compares perplexity and zero-shot accuracy as well as speed, and observes larger degradation for naive rounding at three bits on many models. Evaluate the compressed model on the workload you care about. A configuration that saves memory can still alter its outputs.",
+      "A three-bit grid has only eight codes per quantization group, so a poorly chosen scale or unrepresentative calibration inputs can produce conspicuous errors. The paper compares perplexity and zero-shot accuracy as well as speed, and observes larger degradation for naive rounding at three bits on many models. Evaluate the compressed model on the workload you care about. A configuration that saves memory can still alter its outputs.\nPerplexity measures how surprised a language model is by test text according to its next-token probabilities. It can detect degradation even when generated outputs still look fluent. Zero-shot accuracy measures success on a task without adding target-task training examples in that evaluation procedure. Compare these with latency and memory. For example, a compressed model can retain common sentence patterns while changing infrequent mathematical tokens. A production team should run numerical questions and ordinary text separately before trusting a configuration chosen only on one benchmark.",
       "Grouped quantization and bit width trade storage against representation error.",
       "fork",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "If the two input channels switch from equal values to opposite signs, will the same compensation necessarily work?",
-    "No. Corrections depend on the activation patterns used for calibration. Adding to the other weight can compound the first error when the channels take opposite signs."
+    "No. Corrections depend on the activation patterns used for calibration. Adding to the other weight can compound the first error when the channels take opposite signs.\nFor equal positive inputs, moving the second coefficient up restores the lost output. For the opposite-sign pair, that increase subtracts from the result, so it makes the original underestimate worse. If opposed inputs dominate calibration, a downward correction can be better. Always interpret the update through the input values it multiplies."
   ]
 }

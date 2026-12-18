@@ -48,7 +48,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(root))) a
         t.set_default_timeout(3500)
         t.on('pageerror',lambda e:errors.append(str(e)))
         t.on('console',lambda m:errors.append(m.text[:140]) if m.type=='error' else None)
-        t.goto(url)
+        t.goto(url+'?size=all')
         t.evaluate("document.fonts.ready")
         return t
     t=page(viewport={'width':1280,'height':830},reduced_motion='no-preference')

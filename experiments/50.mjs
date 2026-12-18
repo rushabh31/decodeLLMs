@@ -1,6 +1,6 @@
 export default {
   heading:'Try counting compressed weights and their scales',
-  text:'Use blocks of 64 frozen weights. Compare a bare 4-bit code with a 32-bit scale per block and with the paper’s approximate 0.37-bit-per-weight saving from compressing the scale storage. The slider changes how many blocks you store.',
+  text:'Use blocks of 64 frozen weights. Compare a bare 4-bit code with a 32-bit scale per block and with the paper’s approximate 0.37-bit-per-weight saving from compressing the scale storage. The slider changes how many blocks you store.\nStart with a single block. The codes-only bar counts four bits for every weight, and the next bar adds one 32-bit number. Increase the number of blocks and watch how both bars grow. Each group carries its own scale, so its overhead does not vanish just because the collection gets bigger.',
   figure:{
     label:'Weight blocks',min:1,max:5,step:1,value:3,h:255,
     alt:'Three horizontal memory bars lengthen as more 64-weight blocks are stored with different scale overhead.',
@@ -17,5 +17,5 @@ export default {
     },
     readout(v){return v*64+' weights. 4-bit codes use '+v*256+' bits. Adding scales gives '+v*288+' bits, or about '+Math.round(v*264.32)+' with the reported average saving.';}
   },
-  after:'Bits per weight should include the metadata required to recover approximate numbers. At model scale even a fraction of a bit per weight matters.'
+  after:'Bits per weight should include the metadata required to recover approximate numbers. At model scale even a fraction of a bit per weight matters.\nThe compressed-scale bar is an average estimate using the paper’s reported saving. It counts the storage needed for codes and scales. A GPU training budget must also include activations and arithmetic buffers that appear as the model actually reads those codes.'
 };

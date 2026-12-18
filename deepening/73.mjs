@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Catch a bad generated test before accepting a regression',page:6,ref:'§3.3 · Test anchors',
-      text:'A generated test can have a mistaken expected answer. The paper safeguards repairs by requiring a candidate to keep passing accumulated anchor tests. In an invented task that counts distinct letters, the model fabricates a duplicate case with an incorrect count. A change that satisfies it by counting all letters also breaks a previously passed public duplicate test.',
+      text:"A generated test can have a mistaken expected answer. The paper safeguards repairs by requiring a candidate to keep passing accumulated anchor tests. In an invented task that counts distinct letters, the model fabricates a duplicate case with an incorrect count. A change that satisfies it by counting all letters also breaks a previously passed public duplicate test.\nIn the third state, the new generated row turns green while a public row turns red. The new pass is poor evidence of progress because the proposed repair lost a known requirement. The failure provides a reason to investigate the generated expectation.",
       figure:{
         label:'Revision step',min:1,max:4,step:1,value:2,h:235,
         alt:'Public test anchors and a generated test switch state as a bad proposed repair is rejected.',
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading:'Validate invariants before generating an implementation',page:4,ref:'§3.2 · Figure 2',
-      text:'Reflection extracts requirements and edge conditions from a long contest statement. For an invented task asking for the largest difference in a sorted list, the phrase “between adjacent entries” changes the algorithm. In the input 2, 7, 10, the full span is eight, but the maximum adjacent gap is five. Stating the adjacency rule first turns an ambiguous proposal into a checkable one.',
+      text:"Reflection extracts requirements and edge conditions from a long contest statement. For an invented task asking for the largest difference in a sorted list, the phrase “between adjacent entries” changes the algorithm. In the input 2, 7, 10, the full span is eight, but the maximum adjacent gap is five. Stating the adjacency rule first turns an ambiguous proposal into a checkable one.\nTry writing the words “adjacent entries” beside the first-to-last span. This emphasizes why the attractive larger value eight is excluded. Making that requirement explicit early lets the program choose which pairs are valid to compare.",
       figure:{
         label:'Interpretation checked',kind:'bars',names:['Full span','Gap A','Gap B'],
         frames:[[8,0,0],[8,5,0],[8,5,3]],
@@ -43,7 +43,7 @@ export default {
     },
     {
       heading:'Use response fields to preserve competing approaches',page:6,ref:'§3.3 · Figure 3',
-      text:'The paper asks for structured outputs during stages such as proposing solutions. In a toy sequence problem, one approach compares all neighboring entries and another sorts the data first. A response field for assumptions exposes that sorting changes which entries are neighbors. A separate cost field distinguishes a linear scan from sorting. Keeping both proposals available gives the next call a concrete basis for choosing or recovering after a test failure.',
+      text:"The paper asks for structured outputs during stages such as proposing solutions. In a toy sequence problem, one approach compares all neighboring entries and another sorts the data first. A response field for assumptions exposes that sorting changes which entries are neighbors. A separate cost field distinguishes a linear scan from sorting. Keeping both proposals available gives the next call a concrete basis for choosing or recovering after a test failure.\nRead the assumptions field before choosing the approach. Sorting can destroy the ordering the answer is supposed to describe. A later repair can revisit the second plan if the first fails, because both approaches and their constraints were retained.",
       figure:{
         label:'Structured choice',kind:'tokens',names:['Rules','Scan','Sort','Cost','Select'],
         frames:[[2,1,1,0,0],[2,2,3,4,0],[2,2,3,2,4]],
@@ -53,7 +53,7 @@ export default {
     },
     {
       heading:'Use smaller tests first to accumulate useful anchors',page:6,ref:'§3.3 · Ordering generated tests',
-      text:'The authors prefer to process generated tests in an easy-to-hard order. Consider an invented array operation that should leave a one-element input alone, preserve duplicate values, and work on a very long array. Passing small cases first makes them anchors. If a performance repair for the long input drops duplicates, the small test delivers a precise explanation of what went wrong.',
+      text:"The authors prefer to process generated tests in an easy-to-hard order. Consider an invented array operation that should leave a one-element input alone, preserve duplicate values, and work on a very long array. Passing small cases first makes them anchors. If a performance repair for the long input drops duplicates, the small test delivers a precise explanation of what went wrong.\nThe simple duplicate test acts like a checkpoint. Optimizing for the large list becomes safer when the small example continues to pass. A repair that discards duplicates may improve speed and still violate the actual problem.",
       figure:{
         label:'Test sequence',kind:'tokens',names:['One item','Duplicate','Long list','Retry'],
         frames:[[2,0,0,0],[2,2,1,0],[2,2,3,4]],
@@ -63,7 +63,7 @@ export default {
     },
     {
       heading:'Read validation and held-out results as different populations',page:7,ref:'§5.2 · Table 2',
-      text:'AlphaCodium reports 44% on the validation split and 29% on the test split with GPT-4 at pass@5. The two groups can differ in problem mix and tuning exposure. A toy evaluation could place many familiar tasks in validation and more rare tasks in test. A larger validation score can be a useful development signal without being a reliable estimate for unseen problems of a different mix.',
+      text:"AlphaCodium reports 44% on the validation split and 29% on the test split with GPT-4 at pass@5. The two groups can differ in problem mix and tuning exposure. A toy evaluation could place many familiar tasks in validation and more rare tasks in test. A larger validation score can be a useful development signal without being a reliable estimate for unseen problems of a different mix.\nThe validation result says how the recipe performed on a set used in development comparisons. The held-out result reports its behavior on a separate group. Interpret both next to the model and inference budget rather than averaging them indiscriminately.",
       figure:{
         label:'Results revealed',kind:'bars',names:['Validation','Test'],
         frames:[[44,0],[44,29],[0,29]],

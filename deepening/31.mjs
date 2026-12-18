@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Give an old clue a longer or shorter half-life",
-      "text": "In the paper’s scalar gating special case, a stored feature and a new input trade off. Let the stored gate feature be 7 and the next token contribute 2. With A = −1 and B = 1, a step length delta turns into a retention of exp(−delta). The new state is retention × 7 plus the remaining share × 2. Try small and large deltas before deciding how strongly the gate feature should move.",
+      "text": "In the paper’s scalar gating special case, a stored feature and a new input trade off. Let the stored gate feature be 7 and the next token contribute 2. With A = −1 and B = 1, a step length delta turns into a retention of exp(−delta). The new state is retention × 7 plus the remaining share × 2. Try small and large deltas before deciding how strongly the gate feature should move.\n\nTry delta near the lower end and look at the portion of the bar contributed by the old state. Since exp(−delta) starts near one, the new input gets little weight. Larger steps give the incoming feature more influence.",
       "page": 8,
       "ref": "§3.5.1 · Theorem 1",
       "figure": {
@@ -33,7 +33,7 @@ export default {
     },
     {
       "heading": "Read an earlier token by following a retrieval cue",
-      "text": "The induction-heads toy task asks a model to complete a repeated cue. In the small sequence “B7 train weather map B7,” the model should continue with “train” because that token followed the earlier B7. Distractors can intervene. The paper’s test trains on length 256 and evaluates at lengths up to 1,048,576. Compare cue repetition with copying the most recently seen distractor.",
+      "text": "The induction-heads toy task asks a model to complete a repeated cue. In the small sequence “B7 train weather map B7,” the model should continue with “train” because that token followed the earlier B7. Distractors can intervene. The paper’s test trains on length 256 and evaluates at lengths up to 1,048,576. Compare cue repetition with copying the most recently seen distractor.\n\nThe target is “train” because it followed the earlier B7, not because it was the most recent meaningful word. Copying the last thing seen would miss the cue-to-continuation association the experiment is designed to probe.",
       "page": 11,
       "ref": "§4.1.2 · Table 2",
       "figure": {
@@ -84,7 +84,7 @@ export default {
     },
     {
       "heading": "Change one selective parameter at a time",
-      "text": "The paper’s ablation asks whether choosing what to read, what to write or how quickly to update is sufficient. When all three are fixed, the model’s validation perplexity is 10.93. Making only delta input-dependent reduces it to 9.81. Making only B or C selective gives 10.15 and 9.98. When delta, B and C all depend on the input, perplexity falls further to 8.71.",
+      "text": "The paper’s ablation asks whether choosing what to read, what to write or how quickly to update is sufficient. When all three are fixed, the model’s validation perplexity is 10.93. Making only delta input-dependent reduces it to 9.81. Making only B or C selective gives 10.15 and 9.98. When delta, B and C all depend on the input, perplexity falls further to 8.71.\n\nPerplexity measures how surprising held-out text is to the language model. Lower values mean the model assigns more probability to the observed continuations. The comparison uses that measure to ask how much making coefficients input-dependent helped.",
       "page": 16,
       "ref": "§4.6.2 · Table 7",
       "figure": {
@@ -131,7 +131,7 @@ export default {
     },
     {
       "heading": "Compose recurrence steps without reversing them",
-      "text": "Parallel scans can group adjacent updates, but the earlier update must still run first. Start from state 4. Apply map A, which halves the state and adds 2, then map B, which quarters it and adds 1. The intermediate state is 4 and the final state is 2. Reverse A and B, and the intermediate state is 2 while the final state is 3. Grouping is allowed even when reordering is not.",
+      "text": "Parallel scans can group adjacent updates, but the earlier update must still run first. Start from state 4. Apply map A, which halves the state and adds 2, then map B, which quarters it and adds 1. The intermediate state is 4 and the final state is 2. Reverse A and B, and the intermediate state is 2 while the final state is 3. Grouping is allowed even when reordering is not.\n\nYou can verify by applying the two operations to the same starting state in both orders. A scan can group them as one function, but the functions’ order is part of that group’s definition.",
       "page": 7,
       "ref": "§3.3.2 · Parallel scan",
       "figure": {
@@ -170,7 +170,7 @@ export default {
     },
     {
       "heading": "Combine the scanned branch with a token gate",
-      "text": "The Mamba block creates two streams from an input representation. One goes through a short convolution and selective SSM. The other applies a nonlinear gate. Their product goes through an output projection. In a toy scalar coordinate, if the scan gives 0.8 and the gate gives 0.25, the product is only 0.20. The scan can carry a useful feature over time while a gate adjusts how much reaches the block’s output.",
+      "text": "The Mamba block creates two streams from an input representation. One goes through a short convolution and selective SSM. The other applies a nonlinear gate. Their product goes through an output projection. In a toy scalar coordinate, if the scan gives 0.8 and the gate gives 0.25, the product is only 0.20. The scan can carry a useful feature over time while a gate adjusts how much reaches the block’s output.\n\nA zero output from the gate would hide this coordinate from the next block even if the state had retained it. That is different from forgetting the coordinate inside the recurrence.",
       "page": 8,
       "ref": "§3.4 · Figure 3",
       "figure": {

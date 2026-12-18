@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Generate a harder test and check its true answer',page:8,ref:'§3.2.1 · Table 2',
-      text:'AlphaCode’s authors make the CodeContests test suite harder to pass accidentally by changing existing inputs. They retain a mutated input when 30 accepted programs agree on its output. In an invented range-counting problem, a simple mutation puts an item exactly at the upper limit. The correct output changes even though a baseline draft incorrectly returns the same count.',
+      text:"AlphaCode’s authors make the CodeContests test suite harder to pass accidentally by changing existing inputs. They retain a mutated input when 30 accepted programs agree on its output. In an invented range-counting problem, a simple mutation puts an item exactly at the upper limit. The correct output changes even though a baseline draft incorrectly returns the same count.\nIn the second view, the number moves right onto the decision boundary. This is a tiny change in the input and a decisive change in the expected count. A reliable generated test needs a way to verify its new expected result.",
       figure:{
         label:'Test-building stage',min:1,max:4,step:1,value:2,h:237,
         alt:'Number ticks expose the shifted boundary item, then reference agreement and the candidate result are shown separately.',
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading:'Measure how curation changes test false positives',page:8,ref:'§3.2.1 · Table 2',
-      text:'The paper’s manual review estimates a 62% false-positive rate for raw CodeContests, versus 4% for the curated version in the specified sampling procedure. Broader test coverage also reduces the combined category for incorrect or too-slow solutions from 88% to 46%. The latter gap shows that test curation did not remove every performance issue. The authors inspected one passing program for each sampled problem in their analysis.',
+      text:"The paper’s manual review estimates a 62% false-positive rate for raw CodeContests, versus 4% for the curated version in the specified sampling procedure. Broader test coverage also reduces the combined category for incorrect or too-slow solutions from 88% to 46%. The latter gap shows that test curation did not remove every performance issue. The authors inspected one passing program for each sampled problem in their analysis.\nThe first two snapshots count solutions that were accepted even though they were wrong. The last snapshot also counts answers too slow under the authors’ review. Its larger values come from including another kind of failure, not from measuring a new model.",
       figure:{
         label:'Verification results',kind:'bars',names:['Raw','Curated'],
         frames:[[62,0],[62,4],[88,46]],
@@ -43,7 +43,7 @@ export default {
     },
     {
       heading:'Separate generation coverage from selection quality',page:15,ref:'§5.2 · Evaluation setup',
-      text:'Candidate search has two hurdles. It must generate a successful program, and it must choose that program for submission. Suppose ten toy tasks yield eight sets containing at least one hidden-test solution. The filter preserves a correct candidate in seven cases, and selection actually submits one in five. Testing all generated samples estimates an upper bound that a limited submission system cannot automatically achieve.',
+      text:"Candidate search has two hurdles. It must generate a successful program, and it must choose that program for submission. Suppose ten toy tasks yield eight sets containing at least one hidden-test solution. The filter preserves a correct candidate in seven cases, and selection actually submits one in five. Testing all generated samples estimates an upper bound that a limited submission system cannot automatically achieve.\nThe count can only stay the same or shrink as each stage passes along its candidates. If a problem disappears at filtering, later selection cannot recover it from that pool. When it disappears at submission, the generator may already have done its job.",
       figure:{
         label:'Pipeline stage',kind:'tiles',names:['Generated','Survived','Submitted'],
         frames:[[8,0,0],[8,7,0],[8,7,5]],
@@ -53,7 +53,7 @@ export default {
     },
     {
       heading:'Prevent strong-looking output from hiding high cost',page:12,ref:'§4.4 · Large scale sampling',
-      text:'Sampling more candidate programs can improve the chance of seeing a useful algorithm. It also increases compute before execution, filtering, and grouping. An invented task has 100 samples in a small batch, 1,000 in the next, and 10,000 in a large batch. Its allowed submission count stays at ten. The changing sample pool can improve the available choices, but it does not expand the judge’s submission budget.',
+      text:"Sampling more candidate programs can improve the chance of seeing a useful algorithm. It also increases compute before execution, filtering, and grouping. An invented task has 100 samples in a small batch, 1,000 in the next, and 10,000 in a large batch. Its allowed submission count stays at ten. The changing sample pool can improve the available choices, but it does not expand the judge’s submission budget.\nDistinguish what the system can generate from what it has time to execute and submit. A large pool helps only when selection improves. In a practical comparison you would measure how many extra successes came from the added computation.",
       figure:{
         label:'Sample budget',kind:'trace',names:['Small','Medium','Large'],
         frames:[[100,null,null],[100,1000,null],[100,1000,10000]],
@@ -63,7 +63,7 @@ export default {
     },
     {
       heading:'Why raise the sampling temperature?',page:12,ref:'§4.4 · Large scale sampling',
-      text:'Temperature changes how sharply the next-token probability distribution favors its current leaders. In a toy choice between options with original probabilities 80% and 20%, doubling the temperature is equivalent to taking square roots of the probabilities and renormalizing. The result becomes roughly 67% versus 33%. With more draws the less common branch can appear more often, at the cost of more samples that follow weak alternatives.',
+      text:"Temperature changes how sharply the next-token probability distribution favors its current leaders. In a toy choice between options with original probabilities 80% and 20%, doubling the temperature is equivalent to taking square roots of the probabilities and renormalizing. The result becomes roughly 67% versus 33%. With more draws the less common branch can appear more often, at the cost of more samples that follow weak alternatives.\nSquaring the toy probabilities at half temperature and renormalizing makes the leading choice even more likely. Doubling temperature softens that gap instead. Neither operation decides whether a particular candidate program handles the required edge case.",
       figure:{
         label:'Temperature setting',kind:'shares',names:['Likely','Less likely'],
         frames:[[94.12,5.88],[80,20],[66.67,33.33]],

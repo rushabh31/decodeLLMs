@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Use two clocks to tell a short gap from a long one",
-      "text": "Let two four-entry vectors each have coordinates [1,0,1,0]. RoPE treats them as two independent arrows. Give the first plane a turn of 90 degrees per position and the second a turn of 30 degrees. When the gap is four positions, the first arrow makes a full circle and points right again. On the second plane the arrow still points 120 degrees away. Add the two dot-product contributions to see why the query can distinguish four steps from zero.",
+      "text": "Let two four-entry vectors each have coordinates [1,0,1,0]. RoPE treats them as two independent arrows. Give the first plane a turn of 90 degrees per position and the second a turn of 30 degrees. When the gap is four positions, the first arrow makes a full circle and points right again. On the second plane the arrow still points 120 degrees away. Add the two dot-product contributions to see why the query can distinguish four steps from zero.\n\nAt zero displacement both unit contributions equal one, giving two. At four steps they give one plus cosine 120 degrees, or one minus one half. That total of 0.5 distinguishes two situations the fast plane alone confuses.",
       "page": 5,
       "ref": "§3.2.2 · Equation 15 and Figure 1",
       "figure": {
@@ -36,7 +36,7 @@ export default {
     },
     {
       "heading": "Compute a rotated four-entry vector without a large matrix",
-      "text": "Figure 1 depicts a rotation acting on each pair separately. At 90 degrees, the rule is [x,y] → [−y,x]. For a toy query with entries [2,1,3,0], let the first pair rotate 90 degrees and the second 30 degrees. The first outcome is [−1,2]. The second is approximately [2.60,1.50], from multiplying its original x coordinate by cosine and sine.",
+      "text": "Figure 1 depicts a rotation acting on each pair separately. At 90 degrees, the rule is [x,y] → [−y,x]. For a toy query with entries [2,1,3,0], let the first pair rotate 90 degrees and the second 30 degrees. The first outcome is [−1,2]. The second is approximately [2.60,1.50], from multiplying its original x coordinate by cosine and sine.\n\nRotation mixes the two coordinates without changing the arrow’s length. A 90-degree counterclockwise turn moves the original x contribution into y and moves the original y contribution into negative x.",
       "page": 7,
       "ref": "§3.4.2 · Equation 34",
       "figure": {
@@ -79,7 +79,7 @@ export default {
     },
     {
       "heading": "Shift an entire phrase without changing an offset",
-      "text": "The identity works even when the two content vectors already point in different directions. Begin with the query content at 0 degrees and the key content at 60 degrees. A toy rate of 30 degrees per position puts their directions at 30 and 150 degrees for positions 1 and 3. If both positions move forward by two, the directions become 90 and 210 degrees. Their gap is still 120.",
+      "text": "The identity works even when the two content vectors already point in different directions. Begin with the query content at 0 degrees and the key content at 60 degrees. A toy rate of 30 degrees per position puts their directions at 30 and 150 degrees for positions 1 and 3. If both positions move forward by two, the directions become 90 and 210 degrees. Their gap is still 120.\n\nThe initial 60-degree content gap still contributes after repositioning. Add 30 degrees per position for the query and key separately, then subtract their two resulting directions to recover 120.",
       "page": 5,
       "ref": "§3.2.2 · Equation 16",
       "figure": {
@@ -118,7 +118,7 @@ export default {
     },
     {
       "heading": "Read the long-context training schedule as a changing experiment",
-      "text": "The Chinese RoFormer alternates maximum sequence lengths rather than extending them in one uninterrupted progression. For the first three stages in Table 4, it moves from 512 to 1,536, then back to 256. Their training steps are 200,000, 12,500 and 120,000. The later stages move through 128, 1,536 and 512. Samples, batch settings and stage lengths need to be considered when comparing the reported training accuracy across stages.",
+      "text": "The Chinese RoFormer alternates maximum sequence lengths rather than extending them in one uninterrupted progression. For the first three stages in Table 4, it moves from 512 to 1,536, then back to 256. Their training steps are 200,000, 12,500 and 120,000. The later stages move through 128, 1,536 and 512. Samples, batch settings and stage lengths need to be considered when comparing the reported training accuracy across stages.\n\nTraining steps count how often the model updates its weights. A phase can use a larger maximum input but fewer updates. Read those settings together before comparing accuracies across the six stages.",
       "page": 11,
       "ref": "§4.5.2 · Table 4",
       "figure": {
@@ -169,7 +169,7 @@ export default {
     },
     {
       "heading": "Trace what the translation comparison actually holds fixed",
-      "text": "The English–German experiment trains both the replicated Transformer and RoFormer using the same evaluation style, then averages the last five checkpoints and decodes with beam size four. BLEU aggregates overlap against reference translations. Under the shared setup, the baseline scores 27.3 and RoFormer scores 27.5. The difference is 0.2 BLEU, a measured improvement rather than a change in decoding method.",
+      "text": "The English–German experiment trains both the replicated Transformer and RoFormer using the same evaluation style, then averages the last five checkpoints and decodes with beam size four. BLEU aggregates overlap against reference translations. Under the shared setup, the baseline scores 27.3 and RoFormer scores 27.5. The difference is 0.2 BLEU, a measured improvement rather than a change in decoding method.\n\nKeeping the beam size fixed means each system searches over the same number of surviving partial translations at each step. That helps focus this comparison on the architecture under the reported training and decoding setup.",
       "page": 9,
       "ref": "§4.1 · Table 1",
       "figure": {

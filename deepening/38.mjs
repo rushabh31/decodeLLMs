@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Tilt an old answer distribution toward its demonstrations",
-      "text": "Imagine two possible completions of the ebook question. The old model assigns them probabilities 0.25 and 0.75. The demonstration distribution favors them with probabilities 0.75 and 0.25. In the logistic-loss theorem, each old probability is multiplied by its target-to-old ratio raised to 1/λ, then normalized. Try λ values that make the tilt strong or mild. At λ = 1, the multiplication directly recovers the demonstration distribution in this toy model.",
+      "text": "Imagine two possible completions of the ebook question. The old model assigns them probabilities 0.25 and 0.75. The demonstration distribution favors them with probabilities 0.75 and 0.25. In the logistic-loss theorem, each old probability is multiplied by its target-to-old ratio raised to 1/λ, then normalized. Try λ values that make the tilt strong or mild. At λ = 1, the multiplication directly recovers the demonstration distribution in this toy model.\n\nRead λ as a dial controlling how large a tilt the distribution takes. Raising λ reduces the exponent on the target-to-old ratios and keeps the update closer to the old distribution in the illustrated calculation.",
       "page": 7,
       "ref": "§5 · Theorem 5.4",
       "figure": {
@@ -34,7 +34,7 @@ export default {
     },
     {
       "heading": "Resample to find a subtler mismatch with the same example",
-      "text": "Figure 1 compares an old generation with the next iteration against a single demonstration. The original gave precise commuting percentages without support. The later answer avoids the specific numbers while still discussing local transport. In a toy ebook parallel, one old answer omits a library card and a later rival mentions the card but gives the wrong loan period. Reusing the demonstration with a fresher rival isolates a smaller gap.",
+      "text": "Figure 1 compares an old generation with the next iteration against a single demonstration. The original gave precise commuting percentages without support. The later answer avoids the specific numbers while still discussing local transport. In a toy ebook parallel, one old answer omits a library card and a later rival mentions the card but gives the wrong loan period. Reusing the demonstration with a fresher rival isolates a smaller gap.\n\nA fresh rival can be more plausible even while it is still wrong in a way that matters. For the ebook example, verify the loan period independently before treating the newer draft as an improvement.",
       "page": 5,
       "ref": "§4.1 · Figure 1",
       "figure": {
@@ -81,7 +81,7 @@ export default {
     },
     {
       "heading": "Count new generation work separately from training work",
-      "text": "The authors generate 50,000 opponents’ responses per iteration on eight A100 80GB GPUs. Table 2 estimates 1.45 hours of generation in every iteration. Estimated training time is 4.32 hours initially and 8.64 hours for later reported rounds because those rounds train on the current 50,000 synthetic samples plus the previous iteration’s 50,000. The next round creates new contrastive examples even when some earlier ones are retained.",
+      "text": "The authors generate 50,000 opponents’ responses per iteration on eight A100 80GB GPUs. Table 2 estimates 1.45 hours of generation in every iteration. Estimated training time is 4.32 hours initially and 8.64 hours for later reported rounds because those rounds train on the current 50,000 synthetic samples plus the previous iteration’s 50,000. The next round creates new contrastive examples even when some earlier ones are retained.\n\nThe second round can reuse selected samples from the first and still generate new comparisons. Count those reused examples in the training work, but count only fresh samples when estimating generation time.",
       "page": 16,
       "ref": "Appendix B.2 · Table 2",
       "figure": {
@@ -120,7 +120,7 @@ export default {
     },
     {
       "heading": "Check what a later preference stage adds",
-      "text": "The authors run two epochs of DPO after the final SPIN model using 62,000 comparison examples from UltraFeedback Binarized. SPIN’s existing demonstration labels and this new preference corpus serve different roles. The reported six-task average rises from 63.16 to 64.05, and TruthfulQA from 54.90 to 60.07. GSM8K falls from 38.97 to 37.98 under the same additional training.",
+      "text": "The authors run two epochs of DPO after the final SPIN model using 62,000 comparison examples from UltraFeedback Binarized. SPIN’s existing demonstration labels and this new preference corpus serve different roles. The reported six-task average rises from 63.16 to 64.05, and TruthfulQA from 54.90 to 60.07. GSM8K falls from 38.97 to 37.98 under the same additional training.\n\nDirect Preference Optimization, or DPO, trains on preferred and rejected answers. In this additional experiment it uses a separate set of scored preference pairs, so the extra result combines self-play with new feedback.",
       "page": 16,
       "ref": "Appendix B.3 · Table 3",
       "figure": {
@@ -155,7 +155,7 @@ export default {
     },
     {
       "heading": "Recognize when provenance stops separating distributions",
-      "text": "Suppose demonstrations choose between two replies in proportions 60% and 40%. When the opponent also samples 60% and 40%, observing a reply gives no information about whether it came from the demonstration data or the old policy. For a binary source classifier with equal source priors, both replies then give equal odds to either source. This illustrates the fixed point rather than claiming that finite training always reaches it.",
+      "text": "Suppose demonstrations choose between two replies in proportions 60% and 40%. When the opponent also samples 60% and 40%, observing a reply gives no information about whether it came from the demonstration data or the old policy. For a binary source classifier with equal source priors, both replies then give equal odds to either source. This illustrates the fixed point rather than claiming that finite training always reaches it.\n\nEqual source priors mean that the toy classifier starts by assigning the same chance to “demonstration” and “model sample.” When the conditional distributions also match, seeing either reply does not change those starting odds.",
       "page": 6,
       "ref": "§5 · Theorem 5.2",
       "figure": {

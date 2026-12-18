@@ -1,6 +1,6 @@
 export default {
   heading: "Change the educational cutoff",
-  text: "Five invented bicycle pages carry educational scores and different token counts. Change the minimum passing score to see which text enters the teaching corpus.",
+  text: "Five invented bicycle pages carry educational scores and different token counts. Change the minimum passing score to see which text enters the teaching corpus.\nStart with all five bike pages in view. Before raising the cutoff from two to three, predict which title disappears and how many tokens that removes. The strips mark token counts rather than equal pieces per page. The small checklist costs less than the long repair guide. Raise the cutoff once more and compare both how many pages remain and which kinds of explanation still survive.",
   figure: {
     label: "Minimum score",
     alt: "The retained document strips disappear one by one and the corpus width shrinks.",
@@ -29,5 +29,5 @@ const remaining = [180, 140, 80, 240, 300].slice(v - 1)
       return `Score ≥ ${v} keeps ${remaining.length} documents and ${remaining.reduce((a, b) => a + b, 0)} of 940 tokens.`
     }
   },
-  after: "Thresholds remove entire documents. A stricter rule can remove many tokens at once or preferentially keep one style of writing, even when every score is internally consistent."
+  after: "Thresholds remove entire documents. A stricter rule can remove many tokens at once or preferentially keep one style of writing, even when every score is internally consistent.\nAt threshold three the checklist, repair guide, and training manual stay. Their token counts sum to 80 + 240 + 300 = 620. Threshold four removes one document and 80 tokens. Earlier removing a forum transcript can change linguistic coverage much more than that token subtotal suggests. The values illustrate selection, without predicting the actual topic shares of FineWeb-Edu."
 }

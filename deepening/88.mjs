@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Resume a rollout under a new policy version",
-      "text": "A response needs nine tokens. Suppose each training iteration can generate three more for this response. Start with three tokens written by version A, store them in a buffer, and use them as context for version B. Move forward until version C finishes. The continuation follows the current policy, while the earlier prefix was sampled before that policy existed.",
+      "text": "A response needs nine tokens. Suppose each training iteration can generate three more for this response. Start with three tokens written by version A, store them in a buffer, and use them as context for version B. Move forward until version C finishes. The continuation follows the current policy, while the earlier prefix was sampled before that policy existed.\nAt version B, the three stored tokens came from version A. The next three come from B, and the current rollout knows which checkpoint produced what. The saved prefix avoids replaying an already generated start. Treating it as context still allows an update to omit it from some loss calculations.",
       "page": 9,
       "ref": "§2.6.1 · Partial rollouts and replay buffer",
       "figure": {
@@ -37,7 +37,7 @@ export default {
     },
     {
       "heading": "Find the shortest correct teacher answer",
-      "text": "The report’s shortest rejection sampling generated eight answers per prompt. For an invented batch of three, consider a nine-token wrong response, a 16-token correct response, and a 24-token correct response. The shorter wrong response goes out first. The 16-token answer then becomes the supervised training target over the longer correct variant.",
+      "text": "The report’s shortest rejection sampling generated eight answers per prompt. For an invented batch of three, consider a nine-token wrong response, a 16-token correct response, and a 24-token correct response. The shorter wrong response goes out first. The 16-token answer then becomes the supervised training target over the longer correct variant.\nWrite the candidates down as length and correctness pairs. A wrong nine-token trace leaves the eligible pool immediately. Sixteen then beats twenty-four only among successes. When none pass, there is no valid short demonstration to promote, and the selection procedure needs more data or a different generator.",
       "page": 7,
       "ref": "§2.4 · Shortest rejection sampling",
       "figure": {
@@ -76,7 +76,7 @@ export default {
     },
     {
       "heading": "Compare merging and preference training",
-      "text": "With two compatible checkpoints, simple model merging averages weight tensors. A toy aligned parameter has values 0.2 and 0.8, which average to 0.5. Direct Preference Optimization operates on example pairs instead. It labels the shortest verified response as preferred, and some longer answers as dispreferred, including correct ones meeting the paper’s length criterion.",
+      "text": "With two compatible checkpoints, simple model merging averages weight tensors. A toy aligned parameter has values 0.2 and 0.8, which average to 0.5. Direct Preference Optimization operates on example pairs instead. It labels the shortest verified response as preferred, and some longer answers as dispreferred, including correct ones meeting the paper’s length criterion.\nA checkpoint is a stored set of parameters. Averaging coordinates presupposes that the two models’ parameter layouts are compatible. It creates a new set of parameters directly. A preference learner needs examples instead, which gives it a way to focus the training change on successful short responses.",
       "page": 7,
       "ref": "§2.4 · Model merging and DPO",
       "figure": {
@@ -115,7 +115,7 @@ export default {
     },
     {
       "heading": "See what the old policy anchors",
-      "text": "At a chosen response token, suppose the old policy assigned the selected token probability 0.40. The new policy can assign 0.20, 0.40, or 0.70. Its log-ratio relative to the old policy is about −0.69, 0, or 0.56. The report’s update objective includes a penalty for policy drift and rewards promising samples.",
+      "text": "At a chosen response token, suppose the old policy assigned the selected token probability 0.40. The new policy can assign 0.20, 0.40, or 0.70. Its log-ratio relative to the old policy is about −0.69, 0, or 0.56. The report’s update objective includes a penalty for policy drift and rewards promising samples.\nA log-ratio measures change in the probability of a selected action or response. Reducing its probability from .40 to .20 means the ratio is .5, and the logarithm is negative. A divergence considers changes throughout a probability distribution, so the log-ratio of one event alone cannot tell you the whole penalty.",
       "page": 5,
       "ref": "§2.3.2 · Online policy optimization, Equation 2",
       "figure": {
@@ -150,7 +150,7 @@ export default {
     },
     {
       "heading": "Measure a short model by both axes",
-      "text": "The paper’s Long2short comparison gives the RL-shortened model 60.8 pass@1 on AIME2024 at an average 3,272 tokens over eight runs. Suppose a future model scored 60.8 at 5,000 tokens on the same setting. The answers would tie on accuracy and differ by about 1,728 tokens. A further experiment should keep decoding settings and the benchmark fixed.",
+      "text": "The paper’s Long2short comparison gives the RL-shortened model 60.8 pass@1 on AIME2024 at an average 3,272 tokens over eight runs. Suppose a future model scored 60.8 at 5,000 tokens on the same setting. The answers would tie on accuracy and differ by about 1,728 tokens. A further experiment should keep decoding settings and the benchmark fixed.\nUse both axes when comparing points. One checkpoint might be preferable at the same accuracy and fewer average tokens. If it improves the mean but occasionally writes a huge response, a service with a strict latency cap may still care about the spread around that mean.",
       "page": 14,
       "ref": "§3.4 · Figure 7",
       "figure": {

@@ -1,6 +1,6 @@
 export default {
   heading:'Try stopping a revision loop at acceptance',
-  text:'Move through four invented submissions for a delivery notice. An evaluator checks that it names the arrival day and keeps the notice at five words or fewer. The producer only sees the criteria that failed.',
+  text:"Move through four invented submissions for a delivery notice. An evaluator checks that it names the arrival day and keeps the notice at five words or fewer. The producer only sees the criteria that failed.\nMove through all four drafts. Before the checks light up, ask which checks the next attempt should address. Looking at the day and length separately makes it easier to see why the intermediate drafts can improve one while losing the other.",
   figure:{
     label:'Revision attempt',min:1,max:4,step:1,value:2,h:235,
     alt:'The current draft changes and fills the two acceptance boxes as its unmet criteria are repaired.',
@@ -21,5 +21,5 @@ export default {
       return ['Six words and no arrival day. Ask for both fixes.','Friday is explicit, but seven words exceed the limit. Ask for a shorter notice.','Four words fit, but the arrival day disappeared. Ask to restore Friday.','Three words and a clear day. Both checks pass, so stop.'][v-1];
     }
   },
-  after:'The evaluator-optimizer pattern is effective when feedback is specific and the acceptance rule is clear. A maximum attempt budget is still useful when revisions keep cycling.'
+  after:"The evaluator-optimizer pattern is effective when feedback is specific and the acceptance rule is clear. A maximum attempt budget is still useful when revisions keep cycling.\nThe successful draft gives a concrete stopping case. If a later reviewer asks for a shipping date that the source never supplied, another rewrite cannot discover it. That calls for returning to the source or getting new information."
 };

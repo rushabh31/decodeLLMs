@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"How often must a revision rescue its first draft?",
       page:5,ref:"§3.1–3.2 · Compute-optimal strategy and difficulty",
-      text:"Give an invented model two calls. Each fresh solution has a 30 percent chance of working, and a perfect verifier can spot any correct result. Two independent attempts therefore succeed with probability 1 − 0.7² = 0.51. A revision strategy keeps a correct first draft and tries to repair a wrong one. Move the chance of repair and find where that chain catches up to two fresh starts.",
+      text:"Give an invented model two calls. Each fresh solution has a 30 percent chance of working, and a perfect verifier can spot any correct result. Two independent attempts therefore succeed with probability 1 − 0.7² = 0.51. A revision strategy keeps a correct first draft and tries to repair a wrong one. Move the chance of repair and find where that chain catches up to two fresh starts.\nThe failed-first-draft cases have total probability 0.70. If 30 percent of them can be rescued, they contribute another 0.21 success probability, bringing the total to 0.51. The sum is valid because the already-correct and rescued cases are disjoint.",
       figure:{
  label:'Rescue chance (%)',min:0,max:60,step:10,value:30,h:253,
  alt:'Two fixed fresh-start bars are contrasted with an expanding success share from rescuing a failed initial draft.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"Why measuring difficulty also costs inference",
       page:6,ref:"§3.2 · Oracle and predicted difficulty",
-      text:"The paper bins questions using 2,048 sampled solutions per question to estimate either success rate or mean verifier score. In a toy preview of four samples, correctness is [1, 0, 0, 0], giving 25 percent. If verifier scores are [0.7, 0.5, 0.2, 0.2], their mean is 0.4. Neither statistic is a guarantee about a particular next attempt.",
+      text:"The paper bins questions using 2,048 sampled solutions per question to estimate either success rate or mean verifier score. In a toy preview of four samples, correctness is [1, 0, 0, 0], giving 25 percent. If verifier scores are [0.7, 0.5, 0.2, 0.2], their mean is 0.4. Neither statistic is a guarantee about a particular next attempt.\nThe score of 0.7 for one answer might mean a verifier sees a promising path even when results later prove it wrong. Averaging many judgments can smooth random variation, but it cannot repair a consistent bias in which problems the verifier rates generously.",
       figure:{
   "kind": "trace",
   "label": "Preview estimates",
@@ -65,7 +65,7 @@ export default {
     },
     {heading:"Look ahead when a partial reward is misleading",
       page:8,ref:"§5 · Figure 2",
-      text:"Suppose one partial solution sets up the correct variables for the frame question but receives a process reward of 0.4. Another has smoother algebra and scores 0.7, yet contradicts the area condition. A one-step beam favors the second. Lookahead may spend extra generations and see that continuations from the first branch score better when they explicitly check the dimensions.",
+      text:"Suppose one partial solution sets up the correct variables for the frame question but receives a process reward of 0.4. Another has smoother algebra and scores 0.7, yet contradicts the area condition. A one-step beam favors the second. Lookahead may spend extra generations and see that continuations from the first branch score better when they explicitly check the dimensions.\nA lookahead call asks the model to finish more of one partial argument. A useful continuation can expose the inconsistency in the polished branch, but any generation spent looking ahead is unavailable to other branches. Compare the information it buys with the cost of opening a new line.",
       figure:{
   "kind": "bars",
   "label": "After looking ahead",
@@ -98,7 +98,7 @@ export default {
     },
     {heading:"Which verifier score survives a long derivation?",
       page:7,ref:"§5 · Training and aggregating verifier predictions",
-      text:"A process verifier supplies scores at individual written steps. For an invented three-step path, take 0.95, 0.20 and 0.95. A final-step rule reads confidence 0.95. A minimum rule reads 0.20, and a product reads approximately 0.18. These are different hypotheses for how an earlier weak step should influence selection. The authors compare aggregation choices before reusing a particular verifier recipe.",
+      text:"A process verifier supplies scores at individual written steps. For an invented three-step path, take 0.95, 0.20 and 0.95. A final-step rule reads confidence 0.95. A minimum rule reads 0.20, and a product reads approximately 0.18. These are different hypotheses for how an earlier weak step should influence selection. The authors compare aggregation choices before reusing a particular verifier recipe.\nThe minimum and product keep the effect of the bad middle step after the ending recovers. If the bad-looking move was justified by facts carried in the prompt, that penalty could be excessive. A verifier needs to track evidence, not only the apparent neatness of the current line.",
       figure:{
   "kind": "bars",
   "label": "Read step scores",
@@ -135,7 +135,7 @@ export default {
     },
     {heading:"Put training and inference on one budget",
       page:14,ref:"§7 · Exchanging Pretraining and Test-Time Compute",
-      text:"Under the paper’s approximation, pretraining costs 6NDₚ and generation costs 2NDᵢ, where N is parameter count and the D terms are token counts. Doubling the parameter count doubles each term under fixed token assumptions. If the small model’s base training cost is three units and its ordinary inference costs one, the large model costs eight total. After paying three to train, the small one has five units for inference.",
+      text:"Under the paper’s approximation, pretraining costs 6NDₚ and generation costs 2NDᵢ, where N is parameter count and the D terms are token counts. Doubling the parameter count doubles each term under fixed token assumptions. If the small model’s base training cost is three units and its ordinary inference costs one, the large model costs eight total. After paying three to train, the small one has five units for inference.\nFive available inference units here means five times the small model’s ordinary one-unit inference allowance under the cost assumptions. Doubling model parameters shifts both terms in the estimate. If the small model cannot make good use of more attempts, equally expensive alternatives can still have very different quality.",
       figure:{
   "kind": "bars",
   "label": "Match total computation",

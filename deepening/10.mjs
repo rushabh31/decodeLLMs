@@ -10,7 +10,7 @@ export default {
       "text": "A toy collection has ten exam questions. The chosen top answer is correct for seven, whatever confidence we attach to it. Assign one confidence level to all ten answers and move it from 60 to 100 percent. The line at 70 percent stays fixed, and a second marker moves with confidence. Probability calibration asks whether events called likely happen that often.",
       "page": 12,
       "ref": "§5.1 · Figure 8",
-      "after": "At 90 percent confidence, accuracy remains 70 percent, but the confidence gap is 20 percentage points. The report says post-training reduced calibration on its MMLU subset. This is separate from the proportion of top choices judged correct.",
+      "after": "At 90 percent confidence, accuracy remains 70 percent, but the confidence gap is 20 percentage points. The report says post-training reduced calibration on its MMLU subset. This is separate from the proportion of top choices judged correct.\n\nThink of the green marker as the historical frequency of right answers and the ring as what the system claims. Moving the ring by ten points changes nothing about the model’s selected options in this example. It changes how reliable its probability claims are.",
       "figure": {
         "label": "Stated confidence (%)",
         "min": 60,
@@ -42,7 +42,7 @@ export default {
       "text": "The report fits a power law in compute with an irreducible term to forecast code-domain validation loss. Take a toy situation with a loss floor of 1.0 and an excess of 0.8 at one compute unit. With an exponent of minus one half, four times the compute halves the excess to 0.4. Sixteen units reduce the excess again to 0.2, so total loss becomes 1.2.",
       "page": 2,
       "ref": "§3.1 · Loss Prediction",
-      "after": "The report does not publish a universal loss floor. These numbers trace the form of the fit and show why reaching the floor takes increasingly large compute increments.",
+      "after": "The report does not publish a universal loss floor. These numbers trace the form of the fit and show why reaching the floor takes increasingly large compute increments.\n\nFour times more compute reduces the modeled excess of 0.8 to 0.4 here, making the total 1.4. Another fourfold jump produces only 0.2 improvement in total. The savings slow because the remaining excess has shrunk, even though the assumed proportional rule remains the same.",
       "figure": {
         "label": "Loss above a floor",
         "kind": "bars",
@@ -81,7 +81,7 @@ export default {
       "text": "GPT-4’s code forecast uses a mean of log pass rates over a subset of problems. Suppose solution probability is 0.9 on a simple function and 0.1 on a harder function. The plain mean is 0.5, while the exponentiated mean log rate is the geometric mean, 0.3. Raise the weaker rate to 0.4 and the geometric mean rises to 0.6.",
       "page": 3,
       "ref": "§3.2 · Figure 2",
-      "after": "A hard case with a tiny pass probability has a large negative logarithm. A smooth mean can still conceal a nonmonotonic change on an individual problem.",
+      "after": "A hard case with a tiny pass probability has a large negative logarithm. A smooth mean can still conceal a nonmonotonic change on an individual problem.\n\nThe geometric mean cannot be read as a typical question’s chance of passing. It is obtained by doing the averaging in logarithmic space and then turning the result back into a common numerical scale. One hard case has more leverage than it would under an ordinary mean.",
       "figure": {
         "label": "Toy pass rates and means",
         "kind": "bars",
@@ -124,7 +124,7 @@ export default {
       "text": "Table 2 reports GPT-4 and GPT-3.5 on groups of tasks with different k-shot settings. Five example questions precede each MMLU query in the reported five-shot setup. HellaSwag uses ten shots and tests a different continuation task. A high accuracy on one says very little about whether the model has solved the other’s problems, because the inputs and judgment criteria differ.",
       "page": 7,
       "ref": "§4 · Table 2",
-      "after": "A between-model gap on one row addresses a narrower question than a comparison across different rows. Record the model version, shot count and how the answer is graded.",
+      "after": "A between-model gap on one row addresses a narrower question than a comparison across different rows. Record the model version, shot count and how the answer is graded.\n\nStart by reading each row’s prompt count and task definition, then compare the two bars. HellaSwag and MMLU use different questions and answer conditions, which can change the absolute heights. The between-version gap has a clearer interpretation within each reported setup.",
       "figure": {
         "label": "Reported benchmark rows",
         "kind": "bars",
@@ -159,7 +159,7 @@ export default {
       "text": "A user pairs a photograph with a question about an object at its lower left. A strong answer requires at least three operations: locate the relevant region, describe the visible object, then determine whether it supports the requested conclusion. Table 3 demonstrates an image prompt with a textual question and explanation. The model’s response is still an ordinary text answer.",
       "page": 9,
       "ref": "§4 · Table 3",
-      "after": "If one operation fails, a fluent result can appear confident. The illustration highlights which intermediate observation a reviewer would need to check in a harmless toy example.",
+      "after": "If one operation fails, a fluent result can appear confident. The illustration highlights which intermediate observation a reviewer would need to check in a harmless toy example.\n\nPractice splitting a proposed answer into a direct observation and an inference. An image can show a shadow or a bright line on a fitting. Deciding that the line is a break in the metal may require another viewpoint. That is where better evidence matters more than fluent wording.",
       "figure": {
         "label": "Inspect a visual claim",
         "kind": "tokens",

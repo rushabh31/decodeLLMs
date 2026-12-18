@@ -5,11 +5,11 @@
   "authors": "Yaowei Zheng et al.",
   "concept": "Training frameworks",
   "headline": "What makes fine-tuning recipes fairly comparable?",
-  "intro": "A team wants to test the same help-desk conversations on several language models. Their preferred model formats and memory needs differ. A shared training framework can hold the data and evaluation fixed while the team changes one part of the recipe.",
+  "intro": "A team wants to test the same help-desk conversations on several language models. Their preferred model formats and memory needs differ. A shared training framework can hold the data and evaluation fixed while the team changes one part of the recipe.\nFollow one help-desk example from a raw file to a model’s training targets. Then change one setting at a time so the comparison keeps a clear meaning.",
   "sections": [
     [
       "Turn a conversation into training tokens",
-      "A raw ticket might contain the user’s question and a proposed assistant reply. The data adapter maps those roles into a common conversation form. A model-specific template then inserts the role markers the selected model expects. The tokenizer converts the resulting text and markers into numerical IDs. Keeping those steps distinct means changing the model need not require hand-editing every ticket.",
+      "A raw ticket might contain the user’s question and a proposed assistant reply. The data adapter maps those roles into a common conversation form. A model-specific template then inserts the role markers the selected model expects. The tokenizer converts the resulting text and markers into numerical IDs. Keeping those steps distinct means changing the model need not require hand-editing every ticket.\nOne team may store ticket examples as a question field and an answer field. Another may store a conversation with messages labeled “human” and “assistant.” Standardizing the record means putting both into a shared internal form containing the role and text for each message. A chat template converts that form into the concrete separators and markers used by the chosen model.\nA tokenizer maps parts of that text to integer identifiers. These identifiers stand for pieces of text rather than factual scores. The same ticket can use different IDs and separators on different tokenizers, even when the request and desired reply mean the same thing.",
       "Templates affect the exact input. A model can react differently when familiar role separators go missing.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Give matching recipes comparable inputs",
-      "Full fine-tuning updates the model’s weights. LoRA trains compact factors while freezing most weights. QLoRA uses compressed storage for the frozen base. The framework exposes these as choices alongside model, objective and data. To test memory use, keep the ticket corpus and training target fixed while selecting a different adaptation option. Training choices can still need their own tuned settings.",
+      "Full fine-tuning updates the model’s weights. LoRA trains compact factors while freezing most weights. QLoRA uses compressed storage for the frozen base. The framework exposes these as choices alongside model, objective and data. To test memory use, keep the ticket corpus and training target fixed while selecting a different adaptation option. Training choices can still need their own tuned settings.\nA model’s weights are learned numerical settings. Full fine-tuning lets the training procedure alter the weights throughout the model. LoRA, or low-rank adaptation, freezes the base and learns small corrections through trainable matrices. QLoRA also keeps an approximate compressed representation of the frozen base. These are different treatments to try on the same recipe.\nBefore comparing results, record which model and tokenizer you started from, which examples reached training, and what target the model was asked to predict. Then you can ask whether a change in adaptation reduced peak memory, whether it sped up work, and whether the replies remained useful.",
       "A common interface removes some engineering differences. It also makes settings visible for peers who want to repeat the comparison.",
       "tree",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Evaluate with the deployment format",
-      "A help-desk model trained on a user role and an assistant role should see those roles again when someone asks a real question. The framework connects training, metric-based evaluation and interactive testing. Hold out some tickets to compare the generated answers under the same template. An automatic overlap metric can help quantify a change, while reading replies exposes problems such as incorrect routing.",
+      "A help-desk model trained on a user role and an assistant role should see those roles again when someone asks a real question. The framework connects training, metric-based evaluation and interactive testing. Hold out some tickets to compare the generated answers under the same template. An automatic overlap metric can help quantify a change, while reading replies exposes problems such as incorrect routing.\nThe training template may distinguish a beginning user message from the following assistant response with special markers. At deployment, include the user role and the marker that tells the model it is now the assistant’s turn. If a new answering wrapper omits those cues, a decline in quality could come from formatting before it comes from fine-tuning.\nA held-out ticket is one that did not contribute its target reply to training. Compare the variants on the same held-out tickets and keep the same decoding settings where possible. A different temperature or length limit may change the style of replies without any change to learned weights.",
       "A tool that can launch a model and score it does not make a metric adequate for every deployment goal.",
       "route",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Separate model, data and method",
-      "Figure 1 shows three cooperating components. A model loader handles the pretrained checkpoint and preparation for selected techniques. A data worker transforms different data structures into tokens. A training component selects the objective and runs optimization. A user interface and configuration options expose these choices. A recipe therefore specifies a pipeline with several dependencies, even when the UI presents one action.",
+      "Figure 1 shows three cooperating components. A model loader handles the pretrained checkpoint and preparation for selected techniques. A data worker transforms different data structures into tokens. A training component selects the objective and runs optimization. A user interface and configuration options expose these choices. A recipe therefore specifies a pipeline with several dependencies, even when the UI presents one action.\nThe loader reads the checkpoint, a saved set of model parameters, and prepares it for the selected adaptation. The data worker sorts out roles, templates and tokenization. The trainer computes a loss that measures whether outputs move toward the chosen learning target, then an optimizer turns gradients from that loss into updates. A successful run depends on choices at all three points. This explains why a reproducible training recipe includes data settings as well as model and optimizer settings.",
       "Compatibility still depends on architecture, training objective and precision mode. Table 2 indicates which backend options can be combined in the tested framework.",
       "merge",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Why preference data is different",
-      "Plain supervised training can use one target reply per prompt. Preference tuning needs comparable alternatives, for example a helpful answer and a less useful one for the same ticket. The framework handles multiple data structures so the training routine can find the chosen and rejected text. In a multi-turn example, speaker roles and conversation order still matter.",
+      "Plain supervised training can use one target reply per prompt. Preference tuning needs comparable alternatives, for example a helpful answer and a less useful one for the same ticket. The framework handles multiple data structures so the training routine can find the chosen and rejected text. In a multi-turn example, speaker roles and conversation order still matter.\nFor a user who asks when the library opens, one annotated pair might prefer “Nine on weekdays” over “Our staff are happy to help.” The second is grammatical and polite but misses the specific request. A preference-trained model sees which answer to favor under the same user context. If the pairing puts answers under different questions, the training signal confounds reply quality with the difficulty of the prompt. These examples therefore need consistent grouping, roles and ordering before optimization starts.",
       "A shared data loader cannot infer missing preferences or correct inconsistent labels. Match the data format to the learning objective.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Where did memory savings trade against speed?",
-      "Table 4 reports that in the 7B column, LoRA used 16.32 GB and processed 1,954.07 tokens per second, while QLoRA used 7.52 GB and processed 1,579.16 tokens per second. GaLore used 15.43 GB in the same column. Memory savings and throughput move differently because compressed weights also need handling during computation. The framework records both.",
+      "Table 4 reports that in the 7B column, LoRA used 16.32 GB and processed 1,954.07 tokens per second, while QLoRA used 7.52 GB and processed 1,579.16 tokens per second. GaLore used 15.43 GB in the same column. Memory savings and throughput move differently because compressed weights also need handling during computation. The framework records both.\nA gigabyte measures stored or working data, while throughput measures how many text tokens pass through training per second in that setup. A low-memory recipe can fit a smaller device and still perform less work each second than another recipe. In a valid comparison, check the hardware and the software paths alongside the numbers. The paper enables Unsloth optimizations for its LoRA and QLoRA efficiency runs, so the throughput measures the configured system, not just the abstract adaptation method.",
       "Measurements depend on the model, device, batch and software. Keep these settings in view when interpreting head-to-head figures.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Check quality as well as fit",
-      "Table 5 reports ROUGE comparisons on specific tasks across training methods. The choice of technique changes both memory use and learned behavior. A fast configuration may generate a shorter help-desk reply, which changes text overlap even if the crucial information is present. Keep the end task visible when picking a metric and when choosing sample replies to inspect.",
+      "Table 5 reports ROUGE comparisons on specific tasks across training methods. The choice of technique changes both memory use and learned behavior. A fast configuration may generate a shorter help-desk reply, which changes text overlap even if the crucial information is present. Keep the end task visible when picking a metric and when choosing sample replies to inspect.\nROUGE refers to metrics that compare overlaps between a generated text and a reference. Depending on the variant, it counts shared words, word pairs or common subsequences. This can distinguish a useful summary from one missing many facts, but coordination and alternate wording can affect its result. In the help-desk example, “Open from nine” and “The doors open at 9 a.m.” can be equivalent for the visitor. A difference in overlap should be investigated alongside judgments about accuracy and task completion.",
       "Support for many model families speaks to integration coverage. Benchmarks on a subset of those families give the narrower empirical comparison.",
       "filter",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Team A changes both the prompt template and adaptation method. Accuracy rises. What experiment would help explain it?",
-    "Compare each method with the same template, then compare templates for one fixed method. That separates two changes that the original result combined."
+    "Compare each method with the same template, then compare templates for one fixed method. That separates two changes that the original result combined.\nFor a simple comparison, make a two-by-two grid of the old and new templates crossed with the old and new adaptation methods. Assign the same training and test tickets to all four. This lets you see whether either change helps on its own or whether the benefit appears mainly in one pairing."
   ]
 }

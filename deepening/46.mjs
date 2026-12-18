@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"Why the parser can change the measured winner",
       page:34,ref:"§6.1.4 · Evaluating Responses",
-      text:"Two invented classifiers route four library tickets. A verbose prompt gives four correct labels with different wrappers. A short prompt gives three correct labels and one incorrect label. Try progressively accepting different output shapes with the same team’s scoring rules. The classifiers’ original text never changes. Only the answer extractor changes, exposing how an experiment can record improvements from recognizing outputs it had previously rejected.",
+      text:"Two invented classifiers route four library tickets. A verbose prompt gives four correct labels with different wrappers. A short prompt gives three correct labels and one incorrect label. Try progressively accepting different output shapes with the same team’s scoring rules. The classifiers’ original text never changes. Only the answer extractor changes, exposing how an experiment can record improvements from recognizing outputs it had previously rejected.\nFollow one of the gray tickets in the verbose row as an extraction rule begins accepting it. The transition shows a previously unreadable answer becoming scoreable. No model was run again, which isolates an evaluation change from any improvement in generated text.",
       figure:{
  label:'Extraction rule',min:1,max:3,step:1,value:2,h:268,
  alt:'Four ticket results per prompt are colored correct, incorrect or unreadable as output shapes become accepted.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"One demonstration can shift several settings together",
       page:10,ref:"§2.2.1 · Figure 2.3",
-      text:"A template starts with four examples, three about borrowing and one about a blocked door. Replace one borrowing example with a jammed hatch to balance the labels. The replacement also changes how similar the examples are to a new hatch ticket. If performance rises you cannot tell whether balance or similarity helped. Run the complementary case with a distant facilities example first, then vary proximity.",
+      text:"A template starts with four examples, three about borrowing and one about a blocked door. Replace one borrowing example with a jammed hatch to balance the labels. The replacement also changes how similar the examples are to a new hatch ticket. If performance rises you cannot tell whether balance or similarity helped. Run the complementary case with a distant facilities example first, then vary proximity.\nFor a controlled second run, replace the jammed hatch example with another facilities record such as a loose stair rail. Both runs have two examples per label. If hatch tickets improve with the nearby example, that better isolates similarity than the first replacement did.",
       figure:{
   "kind": "tokens",
   "label": "Control label and similarity",
@@ -65,7 +65,7 @@ export default {
     },
     {heading:"What changes when instructions and examples disagree?",
       page:10,ref:"§2.2.1 · Figures 2.4–2.5",
-      text:"Ask for one label from {OPEN, CLOSED} but give a demonstration that answers “The library is open.” On a new record the model may imitate the sentence shape even if it understands the underlying decision. A pure instruction prompt and a demonstration prompt provide different channels for showing the task. Put the same format in both and use output validation if only a small answer space is permitted.",
+      text:"Ask for one label from {OPEN, CLOSED} but give a demonstration that answers “The library is open.” On a new record the model may imitate the sentence shape even if it understands the underlying decision. A pure instruction prompt and a demonstration prompt provide different channels for showing the task. Put the same format in both and use output validation if only a small answer space is permitted.\nThe two label names define allowed values. The demonstration shows how those values are written. A model that follows the demonstration can produce a full sentence even though its semantic decision is sound. Alignment makes that bit of compliance easier to measure.",
       figure:{
   "kind": "tokens",
   "label": "Align output cues",
@@ -106,7 +106,7 @@ export default {
     },
     {heading:"Why prompt searches need an untouched split",
       page:16,ref:"§2.3 · Automatic Prompt Engineering",
-      text:"Automatic prompt engineering generates several possible instructions, scores them and creates variations of promising ones. Suppose three toy variants route seven, eight and nine of ten development tickets correctly. If dozens of nearby variants are tested, it becomes easier to find one that fits peculiarities of those ten examples. A separate ten-ticket test can then expose the difference between selecting a prompt and estimating its generalization.",
+      text:"Automatic prompt engineering generates several possible instructions, scores them and creates variations of promising ones. Suppose three toy variants route seven, eight and nine of ten development tickets correctly. If dozens of nearby variants are tested, it becomes easier to find one that fits peculiarities of those ten examples. A separate ten-ticket test can then expose the difference between selecting a prompt and estimating its generalization.\nInspect what happens as variants are created near the best-looking instruction. The experiment can end up finding a phrase that handles a few development records unusually well. Its score on those records combines general routing skill with sensitivity to the chosen sample.",
       figure:{
   "kind": "bars",
   "label": "Select and test prompts",
@@ -143,7 +143,7 @@ export default {
     },
     {heading:"When a named technique depends on its template",
       page:34,ref:"§6.1.3–6.1.5 · Figures 6.2–6.4",
-      text:"The survey also compares techniques with different multiple-choice formats and prompt variations. Its study finds zero-shot chain of thought below direct zero-shot for the conditions tested, while few-shot chain of thought is strongest overall. Self-consistency improves accuracy for its zero-shot comparison but not for every setting. A format that makes answer extraction harder can interact with reasoning style even when the answer choices are unchanged.",
+      text:"The survey also compares techniques with different multiple-choice formats and prompt variations. Its study finds zero-shot chain of thought below direct zero-shot for the conditions tested, while few-shot chain of thought is strongest overall. Self-consistency improves accuracy for its zero-shot comparison but not for every setting. A format that makes answer extraction harder can interact with reasoning style even when the answer choices are unchanged.\nA template can put the question and choices on separate lines or collapse them into one string. The same technique label covers both. Keep the question wording, output interpretation and decoding setup visible when using the survey results to design a comparison.",
       figure:{
   "kind": "tokens",
   "label": "Benchmark ingredients",

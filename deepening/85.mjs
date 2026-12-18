@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Score a partial solution by finishing it repeatedly",
-      "text": "Two invented first moves leave the same algebra problem unfinished. Four completions from each move produce successful endings with patterns shown below. Reveal one completion at a time and watch the average reward change. This is a Monte Carlo estimate of how readily a particular completion policy can finish from a partial step.",
+      "text": "Two invented first moves leave the same algebra problem unfinished. Four completions from each move produce successful endings with patterns shown below. Reveal one completion at a time and watch the average reward change. This is a Monte Carlo estimate of how readily a particular completion policy can finish from a partial step.\nThe score at one draw is either all or nothing. With four outcomes it is a fraction, such as three successes out of four. If the continuation policy becomes more capable, that fraction may rise even when the first step stays word-for-word identical. The estimated value belongs to their combination.",
       "page": 8,
       "ref": "§3.2 · Monte Carlo and tree-search simulation",
       "figure": {
@@ -42,7 +42,7 @@ export default {
     },
     {
       "heading": "Turn a preference pair into feedback",
-      "text": "Two toy traces both return 36. The first derives it by multiplying six by six. The second picks 36 after an invalid cancellation. An outcome checker gives both traces a point. A reviewer can still prefer the first. Direct Preference Optimization uses a pair such as this to move the model’s relative likelihood toward the preferred trace, measured against a reference policy.",
+      "text": "Two toy traces both return 36. The first derives it by multiplying six by six. The second picks 36 after an invalid cancellation. An outcome checker gives both traces a point. A reviewer can still prefer the first. Direct Preference Optimization uses a pair such as this to move the model’s relative likelihood toward the preferred trace, measured against a reference policy.\nA preference tells the learner which completed trace the reviewer wants favored. A reference policy provides the comparison for how those outputs were ranked before preference training. The exact objective works with relative probabilities, so comparing the pair differs from treating both traces as equally good examples to imitate.",
       "page": 10,
       "ref": "§4.2 · Direct preference optimization",
       "figure": {
@@ -99,7 +99,7 @@ export default {
     },
     {
       "heading": "Use process and outcome feedback together",
-      "text": "Consider two three-step solutions. One adds a correction after an early mistaken step and finishes correctly. The other has sound opening steps and finishes with a copying error. The terminal verifier favors the first. A step checker can identify where each one went wrong. Engineers can combine these signals or use one for generating training data and the other for final acceptance.",
+      "text": "Consider two three-step solutions. One adds a correction after an early mistaken step and finishes correctly. The other has sound opening steps and finishes with a copying error. The terminal verifier favors the first. A step checker can identify where each one went wrong. Engineers can combine these signals or use one for generating training data and the other for final acceptance.\nFollow the trace whose first calculation is wrong but later repaired. A terminal reward can label it a successful response, while a step verifier can still point out where the mistake began. If steps earn local credit, the system needs to avoid rewarding confident explanations of unsupported calculations.",
       "page": 9,
       "ref": "§4 · Figure 2, panels (b) and (c)",
       "figure": {
@@ -163,7 +163,7 @@ export default {
     },
     {
       "heading": "Compare majority vote with best-of-three selection",
-      "text": "Suppose a model writes three invented answers to one question, 12, 12, and 18. Two share the wrong result. Majority vote emits 12. A verifier that recognizes 18 as valid can choose the minority answer instead, so having more samples only creates useful alternatives when the selection rule can distinguish them.",
+      "text": "Suppose a model writes three invented answers to one question, 12, 12, and 18. Two share the wrong result. Majority vote emits 12. A verifier that recognizes 18 as valid can choose the minority answer instead, so having more samples only creates useful alternatives when the selection rule can distinguish them.\nMore votes help when useful reasoning shows up often enough to win them. Even three independent attempts may select the same popular wrong answer. Best-of-three selection asks a different question. It uses a judge to choose among the sampled answers, so accuracy can fall if the judge prefers a polished failure.",
       "page": 17,
       "ref": "§7 · Figure 4, training-free test-time methods",
       "figure": {
@@ -206,7 +206,7 @@ export default {
     },
     {
       "heading": "Check what an exact benchmark reward leaves out",
-      "text": "An algebra puzzle and a navigation puzzle both finish with scorable answers. For a toy navigation task, two plans end at the same location, but one walks through a blocked square. A terminal checker that tests only the location gives both a point. A benchmark whose verifier also tests intermediate legality gives the second route zero.",
+      "text": "An algebra puzzle and a navigation puzzle both finish with scorable answers. For a toy navigation task, two plans end at the same location, but one walks through a blocked square. A terminal checker that tests only the location gives both a point. A benchmark whose verifier also tests intermediate legality gives the second route zero.\nA checker can verify every listed grid coordinate as well as the final location. That extra observation changes the reward and makes a shortcut through a wall visible. For a task such as planning from ambiguous natural language, defining which intermediate moves count as legal may require additional judgment.",
       "page": 22,
       "ref": "§8 · Figure 5, reasoning tasks and benchmarks",
       "figure": {

@@ -8,7 +8,7 @@
   "sections": [
     [
       "Give the model both sides of a gap",
-      "A language model ordinarily guesses what comes next. StarCoder can also fill in a blank. Put the code before the blank and the code after it into a prompt with markers. The model then produces the missing code at the end of that reorganized prompt. It can use a later return statement to choose an earlier variable name.",
+      "A language model ordinarily guesses what comes next. StarCoder can also fill in a blank. Put the code before the blank and the code after it into a prompt with markers. The model then produces the missing code at the end of that reorganized prompt. It can use a later return statement to choose an earlier variable name.\nCall the code before the gap its prefix and the code afterward its suffix. A special marker announces each piece. The model reads both pieces in the prompt and writes the middle after another marker. The editor can then insert just the new middle at the original gap.\nTry a function that returns subtotal but has a missing assignment just above that line. With only the prefix, a candidate name such as total might look fine. With the suffix visible, the return line supplies a concrete name to use. An infill can still get the calculation itself wrong, so this clue solves one part of the problem.",
       "The prompt changes the order seen by the model. The final program puts the generated text back in the gap.",
       "tokens",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Learn patterns across many kinds of code",
-      "The training set includes code across more than 80 languages, alongside projects' issue text, commits, and notebook material. These sources expose different clues. A function body shows how code is written. An issue describes what someone wants changed. A notebook can pair an explanation of an analysis with the lines that execute it.",
+      "The training set includes code across more than 80 languages, alongside projects' issue text, commits, and notebook material. These sources expose different clues. A function body shows how code is written. An issue describes what someone wants changed. A notebook can pair an explanation of an analysis with the lines that execute it.\nThe collection gives the model more than isolated expressions. In a notebook it might see a sentence explaining a data transformation alongside the code that implements it. In a commit it can see a recorded edit and related text. These patterns can help it respond when the user gives a mixture of natural-language instructions and code.\nTraining on many languages allows the same model to learn shared ideas such as a variable being defined before it is used. The details still differ. A common Python idiom or library call gives weaker evidence about an idiom in a language with less training material.",
       "The data mix supports several code-related uses, and performance can still differ across languages and tasks.",
       "merge",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Measure a suggestion by running tests",
-      "A plausible-looking function can give the wrong output on a special input. Code generation benchmarks provide a task prompt and tests that check behavior. The model writes a completion and the evaluator runs it. If a temperature conversion works for positive numbers but mishandles a negative value, the test can expose that even when the code looks ordinary.",
+      "A plausible-looking function can give the wrong output on a special input. Code generation benchmarks provide a task prompt and tests that check behavior. The model writes a completion and the evaluator runs it. If a temperature conversion works for positive numbers but mishandles a negative value, the test can expose that even when the code looks ordinary.\nA test supplies a particular input and checks an expected result or behavior. A function that doubles numbers may pass on four and still fail on zero if its writer made an extra assumption. The benchmark evaluates the completion by executing the selected checks, so convincing comments or careful formatting cannot improve an incorrect result.\nThe output can pass even when the model uses a different expression from the author. If the exercise expects a doubled integer, adding the integer to itself and multiplying it by two agree on that behavior. Tests measure behavior on chosen examples, so cases outside the suite can still reveal a difference.",
       "A test suite samples behavior. Passing it does not prove a program is correct for every input.",
       "flow",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Format an infilling example for causal prediction",
-      "During training, some source examples are split into prefix, middle, and suffix and represented through special sentinel tokens. The fill-in-the-middle transform exposes the surrounding pieces before the held-out region the model must predict. The model also reads normal left-to-right code. Both modes train the same model to predict a following token in the presented sequence.",
+      "During training, some source examples are split into prefix, middle, and suffix and represented through special sentinel tokens. The fill-in-the-middle transform exposes the surrounding pieces before the held-out region the model must predict. The model also reads normal left-to-right code. Both modes train the same model to predict a following token in the presented sequence.\nCausal prediction means a token is predicted from tokens earlier in the sequence the model receives. It cannot consult later tokens in that sequence. Moving the suffix in front of the middle therefore makes it legitimate context for causal prediction, even though it belongs later in the final file.\nThe special tokens have stable identities in the training vocabulary, which gives the model landmarks when the pieces move. Ordinary file examples continue to present code in its original order. The two kinds of examples specialize the input format while using the same next-token learning rule.",
       "A sentinel token marks which segment is being supplied. It gives the model a consistent convention for alternating between tasks.",
       "tokens",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Curate code and flag potential private information",
-      "The authors curate permissively licensed code and reduce duplicates. To address sensitive information, they collect annotated examples and train a detector to identify types of personal information and secrets in source text. Found spans can be replaced before training. The paper additionally presents attribution tools that can help users check whether a generated passage resembles training material.",
+      "The authors curate permissively licensed code and reduce duplicates. To address sensitive information, they collect annotated examples and train a detector to identify types of personal information and secrets in source text. Found spans can be replaced before training. The paper additionally presents attribution tools that can help users check whether a generated passage resembles training material.\nA near duplicate can be a copied script with some low-impact edits. Keeping every version can overrepresent the same pattern. Deduplication attempts to reduce that repetition. Sensitive-information filtering addresses another problem, such as removing text judged to carry private data before it becomes a training example.\nAn attribution result later can point to candidate source files with substantial overlap. For example, an unusual block with the same comments can be more informative than a one-line loop. A missing attribution hit cannot establish that a passage has no analogue elsewhere, because the tools search a defined index and use chosen similarity rules.",
       "Redaction and deduplication reduce some risks. Both can miss cases, so a generated snippet still deserves review before use.",
       "filter",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Measure Python completions with two test suites",
-      "Table 12 reports first-sample pass rates on HumanEval and MBPP. The 15.5-billion-parameter StarCoderBase gets 30.4% on HumanEval. The Python-adapted StarCoder reaches 33.6%, while CodeGen-Mono reaches 29.3%. The two StarCoder models also differ on MBPP, where the reported results are 49.0% for Base and 52.7% for the adapted model.",
+      "Table 12 reports first-sample pass rates on HumanEval and MBPP. The 15.5-billion-parameter StarCoderBase gets 30.4% on HumanEval. The Python-adapted StarCoder reaches 33.6%, while CodeGen-Mono reaches 29.3%. The two StarCoder models also differ on MBPP, where the reported results are 49.0% for Base and 52.7% for the adapted model.\nHumanEval and MBPP are collections of Python problems evaluated by tests. Pass@1 estimates how likely a first sampled program is to pass a problem’s tests. A figure of 33.6% in one evaluation therefore describes success under that prompt, model variant, and sampling setup.\nThe Python-adapted variant has additional practice in that language compared with StarCoderBase. That comparison tells you more about Python tasks than about completing a notebook in a different language. The two benchmarks have different tasks and test sets, so also avoid reading the gap between their scores as a controlled training effect.",
       "These Python benchmarks compare particular model variants under the paper's evaluation. They do not predict success in every programming language.",
       [
         "bars",
@@ -117,7 +117,7 @@
     ],
     [
       "Understand long inputs and costs",
-      "StarCoder uses an 8,192-token context and multi-query attention. Multiple attention heads can have separate queries while sharing key and value representations. Sharing reduces the cache required during generation relative to retaining separate keys and values for all heads. This can make serving larger batches easier, which matters when processing several long source files.",
+      "StarCoder uses an 8,192-token context and multi-query attention. Multiple attention heads can have separate queries while sharing key and value representations. Sharing reduces the cache required during generation relative to retaining separate keys and values for all heads. This can make serving larger batches easier, which matters when processing several long source files.\nDuring generation, a query tells attention what the current position seeks. Keys are features it compares against, and values carry information it can mix into the next representation. The model saves the keys and values for earlier tokens so that it does not have to compute them all again for every newly generated token.\nSharing the saved keys and values across query heads reduces the memory footprint of that saved state. It does not remove the file length limit or ensure that the right definition is noticed. Those are separate questions about what fits in the window and how the model uses it.",
       "A long window can fit more source text. It cannot ensure the model identifies the right definition within that text.",
       "route",
       [
@@ -156,7 +156,7 @@
       "52.7%"
     ]
   ],
-  "intro": "A file already contains a function header and a later return line. Can a code model complete the missing middle while keeping both of those clues visible?",
+  "intro": "A file already contains a function header and a later return line. Can a code model complete the missing middle while keeping both of those clues visible?\nThe later line says to return subtotal. A plausible middle that calculates exactly the right value under the name total would still leave the function broken. Showing StarCoder that later reference gives it a concrete clue the header alone cannot supply.",
   "aside": [
     "What pass at one asks",
     "For a toy benchmark of 20 prompts, suppose one generated program per prompt passes all tests on five prompts. Its first-sample pass rate is 5 divided by 20, or 25%."
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A completion renames the variable to total, but the preserved suffix still returns subtotal. What can infilling learn from this mistake?",
-    "The suffix reveals the name the later code expects. A completion that uses that clue can fit with the surrounding program instead of leaving a name the program cannot find."
+    "The suffix reveals the name the later code expects. A completion that uses that clue can fit with the surrounding program instead of leaving a name the program cannot find.\nAfter preserving the expected name, look at what value is assigned to it. A completion can agree with the suffix and still fail a calculation test, so the name and the computed result are distinct checks."
   ]
 }

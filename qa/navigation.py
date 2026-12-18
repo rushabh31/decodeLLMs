@@ -54,7 +54,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=sys.argv[1] i
                 assert start>1500 and end==0,(slug,width,start,end)
                 assert (positions==2 if motion=='reduce' else positions>2),(slug,width,positions)
         for route,selector in [('index','footer a[href="#top"]'),('papers/diffusion','.guide-end a[href="#top"]'),('papers/esl','.return-link')]:
-            t.goto(url+route+'.html')
+            t.goto(url+route+'.html'+('?size=all' if route=='index' else ''))
             t.evaluate('document.fonts.ready')
             if route.endswith('diffusion'):
                 t.wait_for_function("document.querySelector('#checkpoint').textContent.includes('steps')")

@@ -5,11 +5,11 @@
   "authors": "Omar Khatab and Matei Zaharia",
   "concept": "Late interaction",
   "headline": "Can search keep a separate clue per word?",
-  "intro": "Someone searches an archive for waterproof hiking boots. A result might mention trail shoes and dry feet without using every search word. ColBERT checks separate clues before combining their scores.",
+  "intro": "Someone searches an archive for waterproof hiking boots. A result might mention trail shoes and dry feet without using every search word. ColBERT checks separate clues before combining their scores.\nWatch one query move from individual clues to document scores. Then see why a fast search needs both an index for finding candidates and a second step to check them.",
   "sections": [
     [
       "Read the query and document separately",
-      "A language encoder turns tokens into numbers informed by nearby tokens. In “hiking boots,” the boots vector sees hiking. In “reboots the router,” the surrounding words point to a different sense. ColBERT encodes every document in advance into a sequence of token vectors. At query time it independently encodes the search terms by the same model architecture and matches them against the stored vectors.",
+      "A language encoder turns tokens into numbers informed by nearby tokens. In “hiking boots,” the boots vector sees hiking. In “reboots the router,” the surrounding words point to a different sense. ColBERT encodes every document in advance into a sequence of token vectors. At query time it independently encodes the search terms by the same model architecture and matches them against the stored vectors.\nA token is a word piece fed into the encoder. A vector is a list of numbers the encoder produces for that piece. Contextualized means those numbers depend on other tokens in the same input. The token for “boots” in a description of trail gear can therefore differ from the same written piece in “the computer boots.” Each keeps information from its own surroundings.\nColBERT processes a stored passage using only its passage text. When a shopper later includes the word “waterproof,” the document vectors are already ready to read. The fresh query gets encoded separately, then its numbers interact with the stored ones.",
       "The stored vectors preserve local detail inside the document, while the expensive encoding work can happen before a query arrives.",
       "merge",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Find each clue's best match",
-      "For “waterproof” the highest toy similarity in a passage might be 0.8 against “sealed.” For “hiking” it might be 0.7 against “trail,” and for “boots” it might be 0.9 against “boots.” ColBERT takes the maximum similarity over document tokens for each query vector. It adds the three maxima to give 2.4. This method is called MaxSim.",
+      "For “waterproof” the highest toy similarity in a passage might be 0.8 against “sealed.” For “hiking” it might be 0.7 against “trail,” and for “boots” it might be 0.9 against “boots.” ColBERT takes the maximum similarity over document tokens for each query vector. It adds the three maxima to give 2.4. This method is called MaxSim.\nDraw a small table with one row for each query clue and a column for each passage token. In the row for waterproof, 0.8 beside “sealed” beats a 0.55 beside “rubber,” so carry forward only 0.8. In the row for hiking, carry forward the best value there, even if its winning word appears earlier in the passage than “sealed.” Repeat for boots.\nEach maximum is local to its row. A weak match in one row is still counted if it was the best that row could find. That preserves the need to explain why the passage covers several clues rather than relying on one high score.",
       "A different document can win on one clue and still lose the sum. The internal matches are learned signals and need not be exact word matches.",
       "merge",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Use the cache to avoid repeated reading",
-      "A cross-encoder feeds the query and passage into one model pass, letting both attend to each other early. That is expressive but expensive for many candidate passages. A single-vector search can precompute one vector per passage. ColBERT keeps multiple vectors per passage, meeting the query later through token matching. A candidate re-ranker can reuse the same document vectors for many queries.",
+      "A cross-encoder feeds the query and passage into one model pass, letting both attend to each other early. That is expressive but expensive for many candidate passages. A single-vector search can precompute one vector per passage. ColBERT keeps multiple vectors per passage, meeting the query later through token matching. A candidate re-ranker can reuse the same document vectors for many queries.\nSuppose the archive starts with one million passages and a first search returns a thousand candidates. A cross-encoder may run its expensive text-processing network again for each query–candidate pair. The passage part repeats across user queries. A single-vector index avoids repeated encoding but pools the passage into one number list, so differences between the hiking and waterproof clues can be harder to isolate.\nColBERT pays to store many lists and later compare them quickly. Re-ranking means revisiting a candidate list produced by an earlier search and sorting it by a more detailed score.",
       "The trade-off is extra index size and matching work in exchange for more local matching detail than a single aggregate vector.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "How a query vector reaches the index",
-      "Figure 3 shows query and document markers, BERT encodings, projections and normalization. The model adds a query marker and uses masked slots to give the query representation room for learned expansion. On the document side it can discard vectors for punctuation. A low-dimensional projection reduces the storage cost of each contextual token vector. Unit-length vectors let a dot product act like cosine similarity.",
+      "Figure 3 shows query and document markers, BERT encodings, projections and normalization. The model adds a query marker and uses masked slots to give the query representation room for learned expansion. On the document side it can discard vectors for punctuation. A low-dimensional projection reduces the storage cost of each contextual token vector. Unit-length vectors let a dot product act like cosine similarity.\nA projection is a learned transformation from one vector to another. After BERT encodes a passage token into a larger vector, a projection can produce a smaller list that retains useful matching information. Normalizing then divides all its entries by its length. Dot products between unit vectors measure angles without rewarding large vector magnitudes. By preparing the same shape of vectors for query and document, the matching stage can compare rows and columns with consistent arithmetic.",
       "The encoder still reads context within each input before the query and document token vectors meet.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Why nearest neighbors can supply candidates",
-      "A document that scores well usually contains strong matches for some query vectors. ColBERT retrieves nearest document token vectors for each query token with approximate vector search. It takes the union of their containing documents as candidates, then computes the full MaxSim scores for those documents. This avoids fully scoring every passage in a collection of millions.",
+      "A document that scores well usually contains strong matches for some query vectors. ColBERT retrieves nearest document token vectors for each query token with approximate vector search. It takes the union of their containing documents as candidates, then computes the full MaxSim scores for those documents. This avoids fully scoring every passage in a collection of millions.\nThe first-stage search works at the level of document tokens. Imagine a query vector finds three very similar tokens, two in passage A and one in passage B. Those hits yield two distinct candidate IDs, A and B. A second query clue can add passage C even if the first never mentioned it. Refine the union by computing each query–document row maximum over its own token vectors. Only the candidates that reached this stage can appear in the final result list.",
       "Candidate selection can miss a document whose strength comes from several moderate matches. Retrieval quality also depends on the approximate index.",
       "search",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "How much work did re-ranking save?",
-      "On MS MARCO development queries, Table 1 reports MRR@10 of 34.9 for ColBERT and 36.0 for the authors’ BERT-base cross-encoder. ColBERT takes 61 milliseconds to re-rank 1,000 candidates, versus 10,700 milliseconds for that cross-encoder in the measured setup. MRR@10 rewards high ranks of the first relevant answer up to rank ten.",
+      "On MS MARCO development queries, Table 1 reports MRR@10 of 34.9 for ColBERT and 36.0 for the authors’ BERT-base cross-encoder. ColBERT takes 61 milliseconds to re-rank 1,000 candidates, versus 10,700 milliseconds for that cross-encoder in the measured setup. MRR@10 rewards high ranks of the first relevant answer up to rank ten.\nMean reciprocal rank, shortened to MRR, rewards how early the first relevant item appears. A result at rank one contributes one, a result at rank four contributes one-quarter, and the @10 cutoff gives no credit if none appears in the first ten. The paper averages this rule over development queries and reports numbers on a percentage-style scale. In that setup ColBERT re-ranks much faster while giving up a small amount of the reported rank measure to the stronger cross-encoder.",
       "Those latencies exclude initial candidate retrieval and depend on hardware. Table 2 separately measures retrieval from the entire collection.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "What efficiency costs remain?",
-      "The index contains vectors for many tokens rather than one vector per passage. Lower dimensions and compact storage can shrink it. Table 4 compares storage footprints and retrieval quality as those representations change. A search engineer should look at index size as well as latency. Reusing an encoded document only helps after the initial time and disk space to build the index.",
+      "The index contains vectors for many tokens rather than one vector per passage. Lower dimensions and compact storage can shrink it. Table 4 compares storage footprints and retrieval quality as those representations change. A search engineer should look at index size as well as latency. Reusing an encoded document only helps after the initial time and disk space to build the index.\nIf roughly 100 tokens from a passage are kept, one record occupies about 100 vectors instead of just one. Reducing the width or storage precision of each list can therefore save meaningful space. The index also has to associate those vectors with the passage they came from and make nearest-neighbor lookup possible. When comparing repeated search cost, include time to encode an incoming query, find candidates, move stored representations to the scoring device and compute the final ranking.",
       "The method chooses a different point on the quality, latency and storage trade-off from a cross-encoder or single-vector index.",
       "stack",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A document scores well for waterproof and hiking but has no match for boots. Must it finish first?",
-    "No. Its total depends on all best-match scores. A balanced document with good matches for all three can outrank a document with two strong matches and a very weak third."
+    "No. Its total depends on all best-match scores. A balanced document with good matches for all three can outrank a document with two strong matches and a very weak third.\nFor instance, a passage that scores 0.95, 0.90 and 0.05 totals 1.90. A steadier passage with scores 0.70 in all three rows totals 2.10 and wins. This is one reason to inspect the per-clue winners when a high overall match seems surprising."
   ]
 }

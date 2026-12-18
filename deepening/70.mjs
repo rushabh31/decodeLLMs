@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Deduplicate without breaking a chain of imports',page:5,ref:'§2.3 · Repo-Level Deduplication',
-      text:'DeepSeek-Coder groups code at repository level before near-deduplication to retain whole project structure. In this invented dataset, two copies of a small project both import a utility file. A file-level rule might keep the utility under the first project and leave the second project’s context incomplete. A repository-level rule can eliminate the near-copy while leaving one self-contained example.',
+      text:"DeepSeek-Coder groups code at repository level before near-deduplication to retain whole project structure. In this invented dataset, two copies of a small project both import a utility file. A file-level rule might keep the utility under the first project and leave the second project’s context incomplete. A repository-level rule can eliminate the near-copy while leaving one self-contained example.\nIn the middle view, the missing utility matters because the application still imports it. Keeping the remaining file from that project does not repair the relationship. The complete project retained in the last view offers both ends of the import.",
       figure:{
         label:'Dataset snapshot',min:1,max:3,step:1,value:2,h:242,
         alt:'Two rows of related project files appear, with a duplicated utility removed in one scenario and an entire project removed in the other.',
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading:'Trade infilling practice against continuation practice',page:7,ref:'§3.1.2 · Figure 3',
-      text:'The authors compare training recipes that apply prefix-suffix-middle infilling to 0%, 50%, or 100% of code examples. In a toy batch of ten eligible examples, a 50% rate gives about five rearranged examples and five ordinary continuations on average. Their ablation found the 100% case strongest on the tested Python infill benchmark and weakest on their evaluated continuation tasks. They chose the middle rate for broader use.',
+      text:"The authors compare training recipes that apply prefix-suffix-middle infilling to 0%, 50%, or 100% of code examples. In a toy batch of ten eligible examples, a 50% rate gives about five rearranged examples and five ordinary continuations on average. Their ablation found the 100% case strongest on the tested Python infill benchmark and weakest on their evaluated continuation tasks. They chose the middle rate for broader use.\nThe ten examples are a way to picture a rate. A random draw at 50% need not produce exactly five transformed examples in every small batch. Over many examples, some use the gap format and the rest preserve natural code order.",
       figure:{
         label:'Training mix',kind:'shares',names:['Continuation','Infill'],
         frames:[[10,0],[5,5],[0,10]],
@@ -40,7 +40,7 @@ export default {
     },
     {
       heading:'Follow a near match through decontamination',page:5,ref:'§2.4 · Quality Screening and Decontamination',
-      text:'Training data copied from an evaluation problem can inflate benchmark performance. The report filters matches to specific benchmark text using identical ten-part strings and exact matches for shorter strings in a specified range. In the toy example below a program mirrors twelve consecutive terms from a task statement. It remains easy to flag until rewriting interrupts every ten-term run, even if the underlying program idea is unchanged.',
+      text:"Training data copied from an evaluation problem can inflate benchmark performance. The report filters matches to specific benchmark text using identical ten-part strings and exact matches for shorter strings in a specified range. In the toy example below a program mirrors twelve consecutive terms from a task statement. It remains easy to flag until rewriting interrupts every ten-term run, even if the underlying program idea is unchanged.\nWatch the longest uninterrupted match rather than the total number of common terms. A small edit near one end can leave a long matched stretch intact. Paraphrasing can preserve the same task even when no long string is shared.",
       figure:{
         label:'Longest exact run',kind:'trace',names:['Copied','Small edit','Paraphrase'],
         frames:[[12,null,null],[12,10,null],[12,10,7]],
@@ -50,7 +50,7 @@ export default {
     },
     {
       heading:'Connect position scaling to a long code prompt',page:9,ref:'§3.6 · Long Context',
-      text:'The authors continue training with a longer context and adjust the rotary position encoding base. Position interactions then reach over more tokens in a project. Suppose an API declaration is 9,000 tokens before the call site, with its docstring another 3,000 earlier. An 8,000-token budget drops both clues; a wider budget can include them. The model still has to locate the right API and use its parameter convention.',
+      text:"The authors continue training with a longer context and adjust the rotary position encoding base. Position interactions then reach over more tokens in a project. Suppose an API declaration is 9,000 tokens before the call site, with its docstring another 3,000 earlier. An 8,000-token budget drops both clues; a wider budget can include them. The model still has to locate the right API and use its parameter convention.\nOnce the declaration enters the input, the model can in principle read its expected parameter. The longer span has not established that it will do so. A separate task can measure whether it finds and uses the specific older evidence.",
       figure:{
         label:'Prompt span',kind:'tokens',names:['Docstring','API','Call'],
         frames:[[0,0,4],[0,2,4],[2,2,4]],
@@ -60,7 +60,7 @@ export default {
     },
     {
       heading:'Keep executable infill and exact-text scores in view',page:13,ref:'§4.2 · Table 6',
-      text:'DeepSeek-Coder evaluates generation, infilling, and cross-file completion with different tasks. An invented blank may have the reference line “return x * 2”. A proposed “return x + x” can be functionally correct for the tested integers while receiving zero under literal exact match. Another answer can copy the reference exactly. When interpreting a result, identify whether the protocol compares text, executes tests, or measures both.',
+      text:"DeepSeek-Coder evaluates generation, infilling, and cross-file completion with different tasks. An invented blank may have the reference line “return x * 2”. A proposed “return x + x” can be functionally correct for the tested integers while receiving zero under literal exact match. Another answer can copy the reference exactly. When interpreting a result, identify whether the protocol compares text, executes tests, or measures both.\nChoose a test input where subtraction demonstrably differs from doubling. Then compare addition and multiplication for the same input. This exposes which comparisons reflect a true behavior difference and which comparisons only reveal a different spelling.",
       figure:{
         label:'Infill candidates',kind:'tiles',names:['Exact match','Test passes'],
         frames:[[0,1],[0,0],[1,1]],

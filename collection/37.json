@@ -9,7 +9,7 @@
   "sections": [
     [
       "Use peers from the same problem",
-      "A policy is the model’s distribution over replies. Imagine sampling four solutions to the rectangle problem. Their rewards are [0, 0, 1, 1] because two finish with 40 and two use the wrong operation. A baseline gives us a point of comparison for those scores. The mean reward of this group is 0.5, reflecting how the current model did on that exact question.",
+      "A policy is the model’s distribution over replies. Imagine sampling four solutions to the rectangle problem. Their rewards are [0, 0, 1, 1] because two finish with 40 and two use the wrong operation. Group Relative Policy Optimization, or GRPO, compares each reward with the average of all attempts at that question. The mean reward of this group is 0.5, reflecting how the current model did on that exact question.\n\nThe model starts each attempt with the same rectangle question. It draws one small piece of the reply, called a token, from its list of probabilities. Then it adds the token to the work so far and uses that longer text to choose another one. One attempt may start by adding sides, while another starts with multiplication. A **reward** summarizes how well the completed attempt meets the goal. In this toy group, the check is simply whether the result is 40.\n\nThe steps exposed during practice are different even when the model begins each attempt from the same weights. Grouping attempts by question lets us ask which routes went better under similar conditions. Compare a success on a rarely solved problem with a success on one the model already answers reliably. The first success has more room to stand out.",
       "Using the same question keeps the comparison local. A correct answer to a hard problem can be informative even when the model’s average score over all prompts is low.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Turn rewards into relative advantages",
-      "The advantage is the signal that tells an update which sampled choices did better or worse than their baseline. For [0, 0, 1, 1], subtract the mean 0.5 and divide by the standard deviation 0.5. The two correct replies get +1 and the two incorrect replies get −1. Reward magnitudes are now measured relative to the variation in that group.",
+      "The advantage is the signal that tells an update which sampled choices did better or worse than their baseline. For [0, 0, 1, 1], subtract the mean 0.5 and divide by the standard deviation 0.5. The two correct replies get +1 and the two incorrect replies get −1. Reward magnitudes are now measured relative to the variation in that group.\n\nThe **standard deviation** tells how spread out the rewards are around their average. For this group every score sits a half-point from 0.5, so its population standard deviation is 0.5. Subtracting the mean gives either −0.5 or +0.5. Dividing by the spread gives −1 and +1. This puts the group differences on a comparable numerical scale even if one question’s rewards are close together and another’s vary more.\n\nImagine applying the resulting signal to the words inside a successful attempt. If it used “multiply” at a useful moment, the update can make that sampled choice more probable in similar text. That signal applies across the whole answer when only the final outcome is graded. It can encourage phrases that happened to occur in a correct attempt even if a human would not call those phrases important.",
       "In outcome supervision every token in a reply receives that reply’s group advantage. The signal helps assign credit at the response level.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Limit how far a single update pushes",
-      "The updated policy can become more likely to write the useful tokens. GRPO compares each sampled token’s current probability with its sampling-time probability. If the old probability of “multiply” was 0.20 and the new one is 0.26, the ratio is 1.30. A clipped objective with an upper bound of 1.20 stops rewarding additional increases for this positively advantaged token.",
+      "The updated policy can become more likely to write the useful tokens. GRPO compares each sampled token’s current probability with its sampling-time probability. If the old probability of “multiply” was 0.20 and the new one is 0.26, the ratio is 1.30. A clipped objective with an upper bound of 1.20 stops rewarding additional increases for this positively advantaged token.\n\nThe **ratio** compares the same token at the same point in the same reply. A ratio of one means confidence stayed fixed. A ratio of 1.30 means the current model is 30% more likely to use the sampled token under that prefix. It does not mean that its probability is 130%. The example moves from a one-in-five chance to a little over one in four.\n\nThe **objective** is the number the training process seeks to improve. For this winning token, it stops increasing the credit once the improvement in ratio passes the chosen bound. That keeps one batch of samples from repeatedly rewarding a large move. Other examples the model is learning at the same time can still affect its probability of the token.",
       "The limit applies to an objective term. It does not literally force every probability ratio in the model to lie within the clip interval.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Remove one large learned baseline",
-      "Proximal Policy Optimization commonly uses a value model to predict how much reward an action prefix can be expected to earn. GRPO replaces this learned baseline with statistics of sampled completions for the same question. It still needs a reward source. The paper shows both approaches in Figure 4 and keeps a separate reference policy for a regularization penalty.",
+      "Proximal Policy Optimization commonly uses a value model to predict how much reward an action prefix can be expected to earn. GRPO replaces this learned baseline with statistics of sampled completions for the same question. It still needs a reward source. The paper shows both approaches in Figure 4 and keeps a separate reference policy for a regularization penalty.\n\nA value model tries to estimate expected return before an attempt has ended, based on the work written so far. In rectangle practice, it may judge that a prefix starting with multiplication will do well. GRPO uses the observed spread of actual answers to produce a comparison instead. If a group contains enough informative answers, their mean provides a local reference for what the sampled policy currently achieves on that problem. The method saves the separate value-estimation model, while generating many candidate answers still costs compute.",
       "The old policy samples and supplies probability ratios. The reference policy is the anchor for a penalty on distribution shift. The two roles can use different snapshots.",
       "fork",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Place reward at steps as well as endings",
-      "The report examines process supervision as well as outcome supervision. A process reward model scores individual solution steps. GRPO standardizes the collection of step rewards within the question group, then adds the normalized scores of steps at or after a token to give that token its advantage. For a toy two-step trace with normalized rewards 0.8 and −0.3, the first step’s tokens receive 0.5.",
+      "The report examines process supervision as well as outcome supervision. A process reward model scores individual solution steps. GRPO standardizes the collection of step rewards within the question group, then adds the normalized scores of steps at or after a token to give that token its advantage. For a toy two-step trace with normalized rewards 0.8 and −0.3, the first step’s tokens receive 0.5.\n\nSuppose the model first calculates the number of tiles in one row, then accidentally adds the rows rather than multiplying. An end-of-reply label marks the whole answer unsuccessful. A **process** score can indicate that the early calculation was reasonable and the later operation was poor. The suffix sum sends a learning signal to earlier tokens when they affect more than one later step. Which step receives which score depends on the process grader being able to identify boundaries and evaluate the actual work.",
       "Outcome supervision uses one normalized reply score at every token, while process supervision can change the signal at each boundary. These are variants explored in the paper.",
       "tokens",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Check the change on held-out math problems",
-      "The reported DeepSeekMath-RL-7B run starts from the instruction-tuned model and uses about 144,000 reasoning questions for reinforcement learning. On GSM8K, chain-of-thought accuracy moves from 82.9% to 88.2%. On the more demanding MATH dataset it moves from 46.8% to 51.7%. A separate result takes a majority over 64 samples for MATH.",
+      "The reported DeepSeekMath-RL-7B run starts from the instruction-tuned model and uses about 144,000 reasoning questions for reinforcement learning. On GSM8K, chain-of-thought accuracy moves from 82.9% to 88.2%. On the more demanding MATH dataset it moves from 46.8% to 51.7%. A separate result takes a majority over 64 samples for MATH.\n\nA **held-out** problem is kept away from training updates so solving it gives evidence of transfer. GSM8K focuses on grade-school math word problems. MATH covers competition-level questions, where one early decision may affect several later steps. The reported comparison uses the same instruction-tuned starting model before and after reinforcement learning. Fit the single-response numbers next to each other before reading the separate majority-vote number. Voting uses additional generation and tests a different way to select an answer.",
       "The 60.9% many-sample result costs more generation than a single sample. The gains also incorporate the math-focused pretraining and instruction-tuning pipeline.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Keep the scorer useful as the policy changes",
-      "In iterative GRPO, the answers sampled for a question can improve or change style over time. The paper explores training the reward model further using new samples and replaying some older data. Algorithm 1 also replaces the reference policy at the beginning of outer iterations. Sampling still uses an old snapshot for the current group so the later update has a probability baseline.",
+      "In iterative GRPO, the answers sampled for a question can improve or change style over time. The paper explores training the reward model further using new samples and replaying some older data. Algorithm 1 also replaces the reference policy at the beginning of outer iterations. Sampling still uses an old snapshot for the current group so the later update has a probability baseline.\n\nThe sampled replies change as training advances. A scorer that learned to notice obvious arithmetic slips may now see only polished derivations with subtle errors. Giving it newer examples keeps the judging task closer to what the current policy produces. **Replay** means keeping some training examples from earlier rounds, which can preserve older distinctions rather than training only on whatever errors the latest model happens to make. Updating a reference for the regularization term controls another part of the algorithm.",
       "An iterative reward-model update is distinct from repeating the inner policy updates. Group sampling can cost substantial generation time even without a separate value model.",
       "loop",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Two groups have the same best raw reward. Why might the corresponding best replies get different advantages?",
-    "Each reward is centered and scaled using its own group. The lead over other attempts and the spread among those attempts can differ."
+    "Each reward is centered and scaled using its own group. The lead over other attempts and the spread among those attempts can differ.\n\nFor example, a single correct attempt among three wrong ones sits farther above the local mean than a correct attempt in a group of three successes and one miss. Its standardized advantage can be larger even though both raw rewards are one. The label tells whether the answer passed. The advantage tells how much it stood out."
   ]
 }

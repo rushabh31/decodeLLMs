@@ -1,6 +1,6 @@
 export default {
  heading:'Can your window keep the exception?',
- text:'Arrange twelve equal pieces of the claim file in order. Piece 1 holds the general policy, 7 holds the exception, and 12 holds the itinerary. Model the benchmark’s middle truncation by keeping equal amounts from both ends. How much room do you need to see all three clues?',
+ text:'Arrange twelve equal pieces of the claim file in order. Piece 1 holds the general policy, 7 holds the exception, and 12 holds the itinerary. Model the benchmark’s middle truncation by keeping equal amounts from both ends. How much room do you need to see all three clues?\nThink of a colored piece as text that reaches the model. Purple marks an important clue, green marks other material that also takes up space, and the pale gaps mark pieces left out. The question and answer choices stay available throughout this small example.\nStart with a budget of eight. Count four pieces from the left and four from the right. Before pressing the next arrow, name the pieces you expect to come back. Will either of them contain the memo?',
  figure:{
    label:'Pieces kept',min:2,max:12,step:2,value:8,h:239,
    alt:'The ends of a twelve-piece document grow toward the middle as the reading window expands. The exception in piece seven returns last.',
@@ -19,5 +19,5 @@ export default {
    readout(v){return v===12?'All twelve pieces fit. Now the reader can apply the exception.':'Keeping '+v/2+' pieces at each end leaves piece 7 outside the window.'},
    note:'This deliberately small example treats each piece as equal in size. Real input limits count tokens.'
  },
- after:'If the exception moved to piece 2, four pieces would suffice. Moving a single clue can turn the same budget from inadequate to sufficient, without changing the question.'
+ after:'Moving from eight to ten restores pieces 5 and 8. Pieces 6 and 7 are still missing. It takes all twelve to bring back the exception at 7. The slider jumps by two because the rule always adds one piece at each end.\nIf the exception moved to piece 2, four pieces would suffice. Moving a single clue can turn the same budget from inadequate to sufficient, without changing the question.\nThis is a useful check on any reading system. Save the exact input after shortening it. Can you point to a sentence in that input that supports each step of the answer?'
 }

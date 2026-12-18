@@ -5,11 +5,11 @@
   "authors": "Colin Raffel et al.",
   "concept": "Text-to-text transfer",
   "headline": "What if every task answered with text?",
-  "intro": "One message needs a French translation and another needs a short summary. Could the same model receive both requests through one interface, and could controlled experiments tell us which training choices actually help?",
+  "intro": "One message needs a French translation and another needs a short summary. Could the same model receive both requests through one interface, and could controlled experiments tell us which training choices actually help?\n\nIn both cases the answer is text, but its job changes. In one case the answer should preserve the meaning in another language. In the other it should condense the message. T5 offers one way to make both jobs fit into the same training loop.",
   "sections": [
     [
       "Put the instruction in front",
-      "Write “translate English to French” before “the train is late”. The prefix tells the model what to do with the following text. Change the prefix and supply a timetable notice to request a summary instead. T5 presents both jobs as a string going in and a string coming out, so the outer interface stays the same.",
+      "Write “translate English to French” before “the train is late”. The prefix tells the model what to do with the following text. Change the prefix and supply a timetable notice to request a summary instead. T5 presents both jobs as a string going in and a string coming out, so the outer interface stays the same.\n\nThe prefix is part of the model’s input, like a typed instruction on the first line of a form. The words after it provide the material needed to do the job. A translation prompt can supply one sentence and ask for its French equivalent. A sentiment prompt can supply a rider’s review and ask whether it is positive or negative.\n\nBoth replies are generated one piece at a time. A token is the model’s unit of input or output, often a word or part of one. For sentiment the model’s short generated reply serves as the class label. That lets the team reuse the same output mechanism for a one-word decision and for a long translated message.",
       "A classification task can also emit text. For sentiment the target might be the single word “positive”.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Take out whole stretches of words",
-      "Start with “the morning train arrives at platform five”. Remove “morning train” and “platform five” as two spans. T5 inserts a different sentinel, a special marker, for each missing span. The decoder has to emit each marker followed by the words that filled that hole, then a final sentinel marks the end.",
+      "Start with “the morning train arrives at platform five”. Remove “morning train” and “platform five” as two spans. T5 inserts a different sentinel, a special marker, for each missing span. The decoder has to emit each marker followed by the words that filled that hole, then a final sentinel marks the end.\n\nRead the diagram as two sequences. The source becomes something like “the A arrives at B.” The target becomes “A morning train B platform five C.” The marker A tells the decoder which recovered words go into the first gap. B starts the second, and C marks the end of the spans. The visible words “the” and “arrives at” never need to be copied into that target.\n\nCreating the gaps supplies the answers automatically. A training program saves the original words before it removes them. The reader must use surrounding clues, such as “arrives at,” to learn what kind of content belongs in a missing piece. There can be several plausible completions even though the original supplies only one target.",
       "The input reveals which parts are missing. The output concentrates on predicting the removed content.",
       "tokens",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Transfer the reader to a requested task",
-      "During pretraining the model sees many artificial blank-filling examples created from ordinary text. When adapting it to translation, the inputs get translation prefixes and their paired translations become the targets. The model still predicts output tokens in order, but it now learns from the text that an actual task requires.",
+      "During pretraining the model sees many artificial blank-filling examples created from ordinary text. When adapting it to translation, the inputs get translation prefixes and their paired translations become the targets. The model still predicts output tokens in order, but it now learns from the text that an actual task requires.\n\nImagine switching from the pretraining target “morning train” to a human-written French answer. Each new training example supplies both an English sentence and its associated French text. The model starts with the numbers learned in the blank-filling stage, so it brings experience with sentence structure and surrounding clues. Fine-tuning adjusts those numbers to the new data.\n\nThe prefix distinguishes which job the decoder should perform at use time. An instruction alone cannot supply missing training experience. If the same system has never seen tasks that connect railway codes to timetable entries, a prefix asking for such a code may still produce an unreliable answer.",
       "The paper compares many transfer configurations. The shared format makes it easier to hold the interface fixed during comparisons.",
       "route",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "See which words each side can read",
-      "The default Transformer has a separate encoder and decoder. Every unmasked input position can attend to the rest of the input in the encoder. The decoder attends across the encoded source but reads its own generated sequence causally, so it cannot see future target words. The paper also compares architectures with shared or decoder-only layers.",
+      "The default Transformer has a separate encoder and decoder. Every unmasked input position can attend to the rest of the input in the encoder. The decoder attends across the encoded source but reads its own generated sequence causally, so it cannot see future target words. The paper also compares architectures with shared or decoder-only layers.\n\nAn encoder turns input tokens into learned numeric records, called representations, that retain information about their context. The decoder makes a new token prediction by consulting those records and the target tokens already available. It can therefore use a clue from the last source word on its first output step.\n\nOn the target side, letting it read the next French word during training would give away the answer. The mask is the rule specifying those permitted comparisons before the system learns how to weight them.",
       "The attention diagrams make each visibility pattern explicit. Sharing the text interface still permits different models behind it.",
       "grid",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Vary the amount of missing text",
-      "The experiments compare corruption rates and how removed tokens are grouped. Removing 15 percent of tokens with an average span length of three fits the recipe selected later. Grouping adjacent misses under one sentinel keeps input and target strings shorter than marking many individual misses. That changes the cost of pretraining even when the same fraction of content disappears.",
+      "The experiments compare corruption rates and how removed tokens are grouped. Removing 15 percent of tokens with an average span length of three fits the recipe selected later. Grouping adjacent misses under one sentinel keeps input and target strings shorter than marking many individual misses. That changes the cost of pretraining even when the same fraction of content disappears.\n\nConsider twelve missing tokens. Twelve single-word gaps take twelve distinct markers. Four spans of three take four markers. The count of missing tokens is identical. The target with fewer markers is shorter and takes less work to generate during training.\n\nThe prediction problem also changes, since longer gaps offer fewer nearby visible clues and can hold phrases. Comparing a variety of span lengths lets readers see where this efficiency came with comparable measured task performance in the authors’ setup.",
       "The paper’s 15 percent is a corpus-level design choice. Short individual examples can mask a larger or smaller fraction.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the big model’s task scores",
-      "The largest reported model has about 11 billion parameters. It reaches 90.3 on GLUE and 88.53 on SuperGLUE in the paper’s reported comparison. Both are composite benchmark scores whose ingredients differ. To isolate a recipe choice, use the smaller controlled experiments rather than comparing the final model with older systems that used other training data and compute.",
+      "The largest reported model has about 11 billion parameters. It reaches 90.3 on GLUE and 88.53 on SuperGLUE in the paper’s reported comparison. Both are composite benchmark scores whose ingredients differ. To isolate a recipe choice, use the smaller controlled experiments rather than comparing the final model with older systems that used other training data and compute.\n\nGLUE and SuperGLUE collect several language tasks into benchmark suites. A number such as 90.3 summarizes the component scores across many tasks. Each task can have its own result and scoring rule.\n\nThe tasks can check different things, including whether a pair of sentences expresses the same idea or whether a passage supports an answer. Use the final table to see what the selected recipe achieved at several scales. Use the ablations, which change a specific training choice, to ask why a setting was chosen.",
       "The paper includes results for several sizes under the scaled recipe. Their comparisons and the earlier ablations answer different questions.",
       "stack",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Keep data quantity separate from relevance",
-      "T5 pretrains on the Colossal Clean Crawled Corpus, a filtered collection from Common Crawl. The study also tries smaller and more specialized collections and studies repeating the same examples. Domain similarity can help a targeted downstream task, while a broader collection supports a general recipe. A new archive with more words may therefore move results differently across tasks.",
+      "T5 pretrains on the Colossal Clean Crawled Corpus, a filtered collection from Common Crawl. The study also tries smaller and more specialized collections and studies repeating the same examples. Domain similarity can help a targeted downstream task, while a broader collection supports a general recipe. A new archive with more words may therefore move results differently across tasks.\n\nA rail specialist would rather read useful notices than more unrelated prose when asked to explain station timetables. A general translation and summarization model needs experience in a broader range of styles.\n\nThe comparisons distinguish those two benefits by changing what goes into the corpus, meaning the collection of text, and checking several downstream tasks. Repeating a small relevant corpus can also give the same examples extra weight. It can increase practice time without providing the variety you would get from additional distinct passages.",
       "Corpus rules affect which language and topics are represented. A shared output format cannot undo a narrow or uneven source collection.",
       "fork",
       [
@@ -170,6 +170,6 @@
   ],
   "check": [
     "Why would a new sentinel for each hole matter if the decoder outputs only missing words?",
-    "It identifies which words belong at which input hole. It makes span boundaries explicit even when two holes contain the same number of words."
+    "It identifies which words belong at which input hole. It makes span boundaries explicit even when two holes contain the same number of words.\n\nEven if both missing spans are two words long, the independent identifiers let the decoder distinguish where each answer goes. Think of them like labels on drawers whose contents temporarily sit on the same desk."
   ]
 }

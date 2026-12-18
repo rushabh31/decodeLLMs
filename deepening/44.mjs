@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"Can a short mistake outweigh two longer solutions?",
       page:3,ref:"§2 · Equation 1 and Table 1",
-      text:"A model’s raw likelihood for a path multiplies the probability of every token. Give the two invented paths ending at 15 four tokens each, with every token probability 0.65 or 0.60 respectively. Their combined raw weight is about 0.308. Give a wrong path ending at 13 an average token probability of 0.70. Change its length and watch what happens to the raw likelihood vote.",
+      text:"A model’s raw likelihood for a path multiplies the probability of every token. Give the two invented paths ending at 15 four tokens each, with every token probability 0.65 or 0.60 respectively. Their combined raw weight is about 0.308. Give a wrong path ending at 13 an average token probability of 0.70. Change its length and watch what happens to the raw likelihood vote.\nAt three tokens the wrong path weighs 0.70 × 0.70 × 0.70, or 0.343. When it grows to four tokens with the same per-token likelihood, it weighs 0.2401. That drop is enough to flip the raw winner in this example without changing any ending.",
       figure:{
  label:'Wrong path length',min:1,max:5,step:1,value:3,h:272,
  alt:'As a wrong answer path gets longer, its raw weight falls below the two correct paths, while majority vote and normalized weights are fixed.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"Why averaging each group loses its size",
       page:3,ref:"§2 · Table 1",
-      text:"Three invented solutions give two weights of 0.65 and 0.60 for answer 15 and one weight of 0.70 for answer 13. Summing by answer yields 1.25 versus 0.70. Dividing each group by its own count gives 0.625 versus 0.70 and changes the winner. An averaged group measures typical confidence among paths for that answer. A sum accumulates support across all its paths.",
+      text:"Three invented solutions give two weights of 0.65 and 0.60 for answer 15 and one weight of 0.70 for answer 13. Summing by answer yields 1.25 versus 0.70. Dividing each group by its own count gives 0.625 versus 0.70 and changes the winner. An averaged group measures typical confidence among paths for that answer. A sum accumulates support across all its paths.\nTry tracing the second answer group when you move between the sum and the average. A group with a single path keeps the same score in both. The two-path group loses the contribution of having another agreeing path when you divide by its size.",
       figure:{
   "kind": "bars",
   "label": "Aggregation rule",
@@ -57,7 +57,7 @@ export default {
     },
     {heading:"Choose a search objective before decoding",
       page:7,ref:"§3.4 · Table 6 and Figure 3",
-      text:"Beam search keeps a fixed number of promising text prefixes and extends them together. If its strongest three prefixes all begin “18 − 7,” they may give diverse wording but similar arithmetic routes. Independent sampling can also propose a route beginning “−7 + 4.” Table 6 tests beam search against self-consistency. Figure 3 compares output selection by likelihood with answer voting under the same sample budget.",
+      text:"Beam search keeps a fixed number of promising text prefixes and extends them together. If its strongest three prefixes all begin “18 − 7,” they may give diverse wording but similar arithmetic routes. Independent sampling can also propose a route beginning “−7 + 4.” Table 6 tests beam search against self-consistency. Figure 3 compares output selection by likelihood with answer voting under the same sample budget.\nA beam may keep three small variations of “subtract seven,” whereas three independent samples can include a later start with the total change. Diversity of wording only helps this decision if it gives the system chances to explore useful alternative arithmetic before the vote.",
       figure:{
   "kind": "tokens",
   "label": "Where paths branch",
@@ -98,7 +98,7 @@ export default {
     },
     {heading:"Why parsing can erase an otherwise correct answer",
       page:3,ref:"§2 · Arithmetic answer parser",
-      text:"Imagine three completions ending in “15,” “15 apples,” and “The total is fifteen.” They all mean the same number. A parser looking only for a digit after “The answer is” can miss them unless their exact preceding wording matches. The paper uses a task-specific marker followed by the first numeric part for arithmetic, and a string for commonsense choices.",
+      text:"Imagine three completions ending in “15,” “15 apples,” and “The total is fifteen.” They all mean the same number. A parser looking only for a digit after “The answer is” can miss them unless their exact preceding wording matches. The paper uses a task-specific marker followed by the first numeric part for arithmetic, and a string for commonsense choices.\nAn evaluation can record extra categories for outputs with no detectable answer and outputs with invalid formatting. That lets a poor parser show up as a source of loss, instead of silently merging it into a tally of mathematical errors.",
       figure:{
   "kind": "tokens",
   "label": "Resolve the same total",
@@ -139,7 +139,7 @@ export default {
     },
     {heading:"What thirty more attempts can actually buy",
       page:6,ref:"§3.3 · Figure 2",
-      text:"Suppose the model returns the correct number independently with probability 0.7, and every mistake returns one competing wrong answer. A three-sample vote succeeds if at least two samples are right. Its probability is 3 × 0.7² × 0.3 + 0.7³, or 0.784. If the single-attempt probability were 0.3, the three-sample result would instead be 0.216.",
+      text:"Suppose the model returns the correct number independently with probability 0.7, and every mistake returns one competing wrong answer. A three-sample vote succeeds if at least two samples are right. Its probability is 3 × 0.7² × 0.3 + 0.7³, or 0.784. If the single-attempt probability were 0.3, the three-sample result would instead be 0.216.\nFor two right answers, either of three positions can hold the wrong one, which explains the multiplier of three. With all three right, there is only one arrangement. Independence lets us multiply the probabilities along each arrangement and then add the separate cases.",
       figure:{
   "kind": "bars",
   "label": "Toy voting accuracy",

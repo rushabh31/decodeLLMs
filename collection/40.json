@@ -9,7 +9,7 @@
   "sections": [
     [
       "Compare two solutions with the same number",
-      "Suppose a homework problem asks how many stickers remain after taking five from three packs of four. One solution computes 12 and then subtracts five for seven. Another says three times four equals 13, then incorrectly claims 13 minus five equals seven. Both finish at seven, but only one provides valid arithmetic. An outcome label records just the final result.",
+      "Suppose a homework problem asks how many stickers remain after taking five from three packs of four. One solution computes 12 and then subtracts five for seven. Another says three times four equals 13, then incorrectly claims 13 minus five equals seven. Both finish at seven, but only one provides valid arithmetic. An outcome label records just the final result.\n\nTake a pencil and check the two arithmetic lines separately. Both answers end with the same written count, so a checker that compares the last number to seven gives both a pass. A reviewer who reads the intermediate lines can see that, in the faulty solution, the first line adds an extra sticker and the second subtracts an extra sticker in effect. Those errors cancel at the end while the explanation remains invalid.\n\n**Outcome supervision** gives feedback about the complete result. A model trained to predict this sort of label may learn shortcuts about answers that usually look right. The paper calls it an **outcome reward model**, or ORM. It can still rank answers usefully. The question is whether reviewers can give it better evidence by showing where the work itself starts to go wrong.",
       "Checking the whole result is cheap when there is an answer key. It can hide two mistakes that cancel in the final answer.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Mark each step so an error has a location",
-      "With process supervision, a reviewer judges steps as correct, incorrect or ambiguous. On the second sticker trace, the first multiplication can receive an incorrect tag even though the final answer is right. The paper trains a process reward model, or PRM, to predict these judgments. It gives a score after it reads the part of the solution under inspection.",
+      "With process supervision, a reviewer judges steps as correct, incorrect or ambiguous. On the second sticker trace, the first multiplication can receive an incorrect tag even though the final answer is right. The paper trains a process reward model, or PRM, to predict these judgments. It gives a score after it reads the part of the solution under inspection.\n\nA **process label** belongs to one intermediate step in a proposed solution. “Three packs of four give 12” can be judged directly from the question. “We should use the total next” may be a harmless suggestion or a misleading one, depending on what the learner means by the total. A neutral label gives the reviewer a way to express uncertainty about ambiguous steps.\n\nTrain a model to read the prefix of the answer through the end of the step and predict one of those labels. The prefix is the text that is already in front of it, including the original question and earlier lines. The probability assigned to a correct step can now reveal where an explanation loses credibility. It remains a learned estimate, so a polished but false premise can still fool it.",
       "A neutral label lets reviewers preserve ambiguity. The scheme distinguishes a subtle or inconclusive step from a clearly invalid operation.",
       "tokens",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Pick among several finished solutions",
-      "A generator writes several possible solutions and a separate reward model ranks them. Suppose the valid sticker solution gets step scores 0.95 and 0.96. Multiplying gives about 0.91. If the lucky solution gets 0.25 for its first step and 0.8 for its second, its product is only 0.20. The grader selects the higher-ranked attempt.",
+      "A generator writes several possible solutions and a separate reward model ranks them. Suppose the valid sticker solution gets step scores 0.95 and 0.96. Multiplying gives about 0.91. If the lucky solution gets 0.25 for its first step and 0.8 for its second, its product is only 0.20. The grader selects the higher-ranked attempt.\n\nThe **generator** is the model writing candidate solutions. It can produce different text each time because the generation procedure samples from its probabilities. The reward model acts as a reader after a solution is written. It assigns a score to each candidate and selects the highest-ranked one. That is **reranking**, using a second model to put an existing set of possibilities in a better order.\n\nWith the sticker problem, compare the two early multiplications before looking at the last line. The correct one gets a strong estimate, and the faulty one gets a weak estimate. Taking a product preserves the influence of that weak line even if later lines sound confident. If every generated candidate does the arithmetic incorrectly, reranking can only select among those faulty attempts. It cannot invent the missing valid solution.",
       "This method improves which answer we choose from a set. The generator has to produce a strong candidate before the grader can select it.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Train the model to stop and score at boundaries",
-      "The authors fine-tune their generator for a newline-delimited step format so reviewers and models can identify step boundaries reliably. The process model predicts label tokens at the end of those steps. At inference a single model pass yields estimates for each boundary. Under their chosen scoring rule, multiply the step correctness probabilities to rank full candidate answers.",
+      "The authors fine-tune their generator for a newline-delimited step format so reviewers and models can identify step boundaries reliably. The process model predicts label tokens at the end of those steps. At inference a single model pass yields estimates for each boundary. Under their chosen scoring rule, multiply the step correctness probabilities to rank full candidate answers.\n\nA boundary tells the scorer which piece it is supposed to judge. If a generated paragraph contains multiplication, subtraction and a conclusion in one long sentence, it becomes hard to say which operation a label refers to. The line-break format lets the generator write separate units of work and gives the grader a consistent place to emit a label after each. That makes the training signal easier to align to the solution than a single label at its end.",
       "The reported product counts both positive and neutral label probabilities as acceptable. It penalizes a single bad step and can also favor shorter traces. The appendix tests alternative aggregations.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Spend annotation time on plausible mistakes",
-      "Most randomly selected completions may be easy for the current grader to classify. During data collection, the authors prioritize convincing wrong answers. These have a high score from the current process reward model even though their final answer is wrong. Such examples reveal where the grader is overconfident and can teach it to distinguish a subtle mistake from a good derivation.",
+      "Most randomly selected completions may be easy for the current grader to classify. During data collection, the authors prioritize convincing wrong answers. These have a high score from the current process reward model even though their final answer is wrong. Such examples reveal where the grader is overconfident and can teach it to distinguish a subtle mistake from a good derivation.\n\n**Annotation** means supplying a review label. Imagine paying for one label and choosing between two candidate steps. One blatantly says two plus two is seven. The other makes a subtle cancellation error in a longer derivation that the current grader thinks looks reasonable. The second might reveal a distinction the scorer has not learned. The paper selects these convincing misses using both a high model score and an incorrect checked answer, rather than relying on the scorer alone to tell which candidate is informative.",
       "The study releases PRM800K, around 800,000 step labels across 75,000 solutions to 12,000 problems. The selection affects which kinds of reasoning faults reviewers see.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare graders at a fixed generation budget",
-      "On the study’s subset of MATH test problems, both reward models rank responses generated for the same question. At best-of-1,860 the process reward model solves 78.2%, outcome supervision solves 72.4%, and voting for the most common answer solves 69.6%. The process model also gains more from a larger pool of candidates in the reported curves.",
+      "On the study’s subset of MATH test problems, both reward models rank responses generated for the same question. At best-of-1,860 the process reward model solves 78.2%, outcome supervision solves 72.4%, and voting for the most common answer solves 69.6%. The process model also gains more from a larger pool of candidates in the reported curves.\n\nIn **best-of-N** selection, generate N proposed solutions, let the model score them, and return the top-rated one. When N is 1,860, the reported number reflects a very large search pool. Comparing all three strategies on the same candidates helps reveal whether one grader selects useful work more reliably. The majority vote does not inspect intermediate steps. It counts which final answer appears most often. A common error can therefore attract votes even if a correct explanation is present.",
       "This is selection among 1,860 outputs per question, with a cost very different from single-answer generation. The result depends on the generator and test subset.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Separate label quality from label granularity",
-      "The main process and outcome models use different training collections. To isolate supervision, the authors run a smaller controlled comparison with the same generated solutions. Their large process model acts as a labeling oracle and can supply either fine-grained labels or one outcome label. They also compare against automated checks of final answers, which may accidentally accept invalid derivations.",
+      "The main process and outcome models use different training collections. To isolate supervision, the authors run a smaller controlled comparison with the same generated solutions. Their large process model acts as a labeling oracle and can supply either fine-grained labels or one outcome label. They also compare against automated checks of final answers, which may accidentally accept invalid derivations.\n\nThe **granularity** of feedback means how finely it is divided. A grader can return a label for every line or one label for the entire attempt. Its labels can also be better or worse at detecting subtleties. If the outcome baseline uses a weaker check than the process baseline, their score gap may reflect both differences. Using the same solutions and a large process model as a common label source helps isolate how much information gets lost when many labels are collapsed into one.",
       "The control helps test whether more localized feedback matters. An automated labeler is still a proxy for human judgment, and solving math remains a specific domain.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "The generator never produces a valid answer in ten tries. Can a perfect reranker solve the question by selecting one of them?",
-    "No. Reranking can only choose an existing candidate. A better generator or a larger sample pool would be needed to place a correct answer in the set."
+    "No. Reranking can only choose an existing candidate. A better generator or a larger sample pool would be needed to place a correct answer in the set.\n\nIf nine replies show incorrect calculations and the tenth guesses a wrong number without work, a very capable grader might recognize that every candidate is bad. Selecting still returns one of those ten. A system allowed to ask for new samples or say it has no trustworthy result can respond differently."
   ]
 }

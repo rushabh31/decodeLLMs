@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"The same ticket can become different training targets",
       page:4,ref:"§4.2 · Data Worker and Table 3",
-      text:"Take an invented support exchange with a user asking about hours and an assistant answering nine. A tokenizer gets the role-marked text. A supervised recipe can mask the prefix so the loss grades reply tokens only, or can include both the prompt and reply in the training objective. Step through the same sequence and see which tokens contribute loss. The input format can be identical while the set of targets changes.",
+      text:"Take an invented support exchange with a user asking about hours and an assistant answering nine. A tokenizer gets the role-marked text. A supervised recipe can mask the prefix so the loss grades reply tokens only, or can include both the prompt and reply in the training objective. Step through the same sequence and see which tokens contribute loss. The input format can be identical while the set of targets changes.\nMasking a token for loss means skipping its contribution to the training grade. It can still influence what the model predicts next because it remains present as input context. Track that difference when the user’s question stops contributing loss but continues to guide the assistant reply.",
       figure:{
  label:'Mask walkthrough',min:1,max:3,step:1,value:2,h:247,
  alt:'A role-tagged support exchange shifts from serialized tokens to reply-only loss and then all-content training loss.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"Why pairwise training stores both replies",
       page:4,ref:"§4.2 · Table 3, Pairwise data",
-      text:"A ticket asks when the library opens. One reply answers nine directly. A second gives an unrelated postcode. A paired-preference example stores both responses under the same question so the training method can judge relative preference. In supervised fine-tuning a chosen response could instead be a single target. Saving only the preferred reply removes information about the particular contrast.",
+      text:"A ticket asks when the library opens. One reply answers nine directly. A second gives an unrelated postcode. A paired-preference example stores both responses under the same question so the training method can judge relative preference. In supervised fine-tuning a chosen response could instead be a single target. Saving only the preferred reply removes information about the particular contrast.\nThe preferred answer and rejected answer can contain the same tone and many of the same words. What gives the pair value is the shared question plus the agreement that one continues it more usefully. A reversed label changes the direction of that learning signal.",
       figure:{
   "kind": "tokens",
   "label": "Pairwise record",
@@ -65,7 +65,7 @@ export default {
     },
     {heading:"What GaLore compresses is different from QLoRA",
       page:5,ref:"§4.2 · Parameter-efficient fine-tuning",
-      text:"In LoRA, trainable factors describe a weight correction while a base matrix is frozen. QLoRA also compresses the frozen base. GaLore projects a large gradient into fewer coordinates for optimizer state and updates, then projects an update back to model weights. For an invented gradient of size 1,000 by 1,000, keeping one dimension at rank 32 changes where the saved state lives.",
+      text:"In LoRA, trainable factors describe a weight correction while a base matrix is frozen. QLoRA also compresses the frozen base. GaLore projects a large gradient into fewer coordinates for optimizer state and updates, then projects an update back to model weights. For an invented gradient of size 1,000 by 1,000, keeping one dimension at rank 32 changes where the saved state lives.\nA gradient describes how the loss would change if weights moved. Compressing its representation for the optimizer changes the working state of training. Compressing a frozen weight matrix changes how the pretrained values are stored and read. These can save memory in different parts of the run.",
       figure:{
   "kind": "tokens",
   "label": "What the recipe compresses",
@@ -102,7 +102,7 @@ export default {
     },
     {heading:"Read the benchmark conditions before comparing memory",
       page:6,ref:"§5.1 · Table 4",
-      text:"The framework compares training memory and throughput across Gemma-2B, Llama2-7B and Llama2-13B. For the 7B column, LoRA’s 16.32 GB is larger than QLoRA’s 7.52 GB, yet its reported throughput is about 1,954 versus 1,579 tokens a second. With the 13B model, QLoRA uses 12.61 GB and LoRA 30.09 GB. Your batch and checkpointing policy can change the gap.",
+      text:"The framework compares training memory and throughput across Gemma-2B, Llama2-7B and Llama2-13B. For the 7B column, LoRA’s 16.32 GB is larger than QLoRA’s 7.52 GB, yet its reported throughput is about 1,954 versus 1,579 tokens a second. With the 13B model, QLoRA uses 12.61 GB and LoRA 30.09 GB. Your batch and checkpointing policy can change the gap.\nStart each frame by checking which model size or resource it shows. The bar lengths compare the two methods within that frame. A six-gigabyte difference and a throughput ratio describe different outcomes of the recipe, even when both values are normalized to a baseline.",
       figure:{
   "kind": "bars",
   "label": "Percent of LoRA baseline",
@@ -135,7 +135,7 @@ export default {
     },
     {heading:"One adaptation can win a metric and lose another job",
       page:7,ref:"§5.2 · Table 5",
-      text:"Table 5 averages ROUGE-1, ROUGE-2 and ROUGE-L on the evaluated generation tasks. For Llama3-8B, QLoRA leads LoRA on CNN/Daily Mail and XSum by 0.64 and 0.31 points. On AdGen, LoRA scores 21.44 and QLoRA 21.20. The tasks ask for different kinds of generation, and averaging overlap measures does not make their scores interchangeable.",
+      text:"Table 5 averages ROUGE-1, ROUGE-2 and ROUGE-L on the evaluated generation tasks. For Llama3-8B, QLoRA leads LoRA on CNN/Daily Mail and XSum by 0.64 and 0.31 points. On AdGen, LoRA scores 21.44 and QLoRA 21.20. The tasks ask for different kinds of generation, and averaging overlap measures does not make their scores interchangeable.\nAverages over ROUGE variants combine several kinds of wording overlap for one task. They do not convert the three test datasets into interchangeable measures of reply quality. Choose which result matters by matching the held-out task to the use case.",
       figure:{
   "kind": "bars",
   "label": "Reported mean ROUGE",

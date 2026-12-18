@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Follow a majority decision over sampled answers',page:14,ref:'§5.2.1 · Table 8',
-      text:'Gemini Ultra’s MMMU result is reported with pass@1 and with aggregation over 32 samples. These are two ways to use the same model. In an invented question about an axis, the observed votes arrive in order B, A, A, C, A. Reveal the samples to see why one response and an aggregated response can point to different options.',
+      text:"Gemini Ultra’s MMMU result is reported with pass@1 and with aggregation over 32 samples. These are two ways to use the same model. In an invented question about an axis, the observed votes arrive in order B, A, A, C, A. Reveal the samples to see why one response and an aggregated response can point to different options.\nLook at the case where B arrives before anything else. A single draw would report B. Counting five answers can favor A because it appears again, and the benchmark’s aggregate approach still requires extra model work.",
       figure:{
         label:'Answers sampled',min:1,max:5,step:1,value:3,h:252,
         alt:'New sampled answer chips appear across the top and the tally bars underneath grow for options A, B, and C.',
@@ -31,7 +31,7 @@ export default {
     },
     {
       heading:'Read the MMMU result across subjects',page:14,ref:'§5.2.1 · Table 8',
-      text:'Table 8 gives Gemini Ultra’s one-sample MMMU percentages separately by discipline. The report lists 70.0% in Art and Design, 48.0% in Science, and 47.1% in Technology and Engineering. A benchmark can mix chart reading, contextual facts, and calculation; the combined score will depend on how the test allocates questions. These three values stay within one reported inference protocol and make the subject differences visible.',
+      text:"Table 8 gives Gemini Ultra’s one-sample MMMU percentages separately by discipline. The report lists 70.0% in Art and Design, 48.0% in Science, and 47.1% in Technology and Engineering. A benchmark can mix chart reading, contextual facts, and calculation; the combined score will depend on how the test allocates questions. These three values stay within one reported inference protocol and make the subject differences visible.\nCompare the three subject bars under the same one-sample rule. A gap in accuracy can reflect different mixes of visual reading and disciplinary knowledge. The overall percentage does not tell you every domain has similar coverage.",
       figure:{
         label:'Disciplines shown',kind:'bars',names:['Art & Design','Science','Engineering'],
         frames:[[70,0,0],[70,48,0],[70,48,47.1]],
@@ -41,7 +41,7 @@ export default {
     },
     {
       heading:'Follow a video question through time',page:16,ref:'§5.2.2 · Table 10',
-      text:'Video understanding can require ordering observations. For an invented clip of a pendulum, a frame shows it at the left, then a frame at the center, then a frame at the left again. One visible frame cannot establish the direction of motion. Compare adjacent representations as well as the repeated endpoints. The report evaluates video tasks including question answering on multiple frames and treats video as a distinct modality.',
+      text:"Video understanding can require ordering observations. For an invented clip of a pendulum, a frame shows it at the left, then a frame at the center, then a frame at the left again. One visible frame cannot establish the direction of motion. Compare adjacent representations as well as the repeated endpoints. The report evaluates video tasks including question answering on multiple frames and treats video as a distinct modality.\nA first frame and a later frame can reveal a change in position without showing the complete trajectory. The third frame makes the return visible. Be cautious about claiming an exact path or intervening event unless the clip supplies that evidence.",
       figure:{
         label:'Video frames present',kind:'tokens',names:['Left','Center','Left again','Answer'],
         frames:[[2,0,0,0],[2,2,0,1],[2,2,2,4]],
@@ -51,7 +51,7 @@ export default {
     },
     {
       heading:'Use common visual cues to align audio events',page:19,ref:'§5.2.5 · Table 13',
-      text:'The report demonstrates an exchange where audio and images provide complementary information. For a toy science setup, an image shows three unlabelled beakers, while a narrator says the one next to the red stand was warmed. A reader must link a location from the image to a short spoken condition. A transcript might preserve the words, but by itself it does not identify which beaker has the red stand beside it.',
+      text:"The report demonstrates an exchange where audio and images provide complementary information. For a toy science setup, an image shows three unlabelled beakers, while a narrator says the one next to the red stand was warmed. A reader must link a location from the image to a short spoken condition. A transcript might preserve the words, but by itself it does not identify which beaker has the red stand beside it.\nThe words “next to the red stand” provide a rule for picking a beaker. The picture identifies which one satisfies it. Either input alone leaves part of the conclusion unresolved even if both are individually easy to read.",
       figure:{
         label:'Evidence combined',kind:'tokens',names:['Image','Speech','Location','Answer'],
         frames:[[2,0,1,0],[2,2,1,0],[2,2,2,4]],
@@ -61,7 +61,7 @@ export default {
     },
     {
       heading:'Separate claiming an answer from getting it right',page:12,ref:'§5.1.6 · Table 6',
-      text:'The factuality section considers inaccuracy, attribution, and model hedging. For an invented batch of ten factual questions, a cautious model may attempt seven and answer six correctly. A bolder model may attempt all ten and answer seven correctly. The bolder model provides one more correct answer, while its error rate among answered questions is higher. When a report changes coverage, its accuracy denominator matters.',
+      text:"The factuality section considers inaccuracy, attribution, and model hedging. For an invented batch of ten factual questions, a cautious model may attempt seven and answer six correctly. A bolder model may attempt all ten and answer seven correctly. The bolder model provides one more correct answer, while its error rate among answered questions is higher. When a report changes coverage, its accuracy denominator matters.\nCount correct answers out of every attempt and then out of all ten questions. The cautious setting can look better on the answered subset and still leave more of the batch unresolved. Reporting both rates helps interpret a change in hedging.",
       figure:{
         label:'Answering policy',kind:'shares',names:['Correct','Incorrect','Hedged'],
         frames:[[6,1,3],[7,3,0],[5,0,5]],

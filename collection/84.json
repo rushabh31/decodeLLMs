@@ -5,11 +5,11 @@
   "authors": "Kiran Vodrahalli et al.",
   "concept": "Long-context evaluation",
   "headline": "Can a model find the original reply?",
-  "intro": "A long chat contains two poems about trains and a riddle about trains. Can a model copy the second train poem without mixing the replies?",
+  "intro": "A long chat contains two poems about trains and a riddle about trains. Can a model copy the second train poem without mixing the replies?\nImagine scrolling past the original rhyme, finding many other rhymes, and finally reaching the request to reproduce it. The surprising difficulty is that all of the necessary text is already on the page. The model must work out which part plays which role before it can answer.",
   "sections": [
     [
       "Read the request inside the request",
-      "Imagine a conversation in which a writer first asks for a train poem, next asks for a train riddle and then requests another train poem. The last user asks for the second train poem. First look for responses to train prompts, then keep only the poems. Now count the poems in the order they appeared. The object to return is an earlier reply, even if the model could write a better poem now.",
+      "Imagine a conversation in which a writer first asks for a train poem, next asks for a train riddle and then requests another train poem. The last user asks for the second train poem. First look for responses to train prompts, then keep only the poems. Now count the poems in the order they appeared. The object to return is an earlier reply, even if the model could write a better poem now.\nGive each earlier turn an index as you read. Turn one contains a poem on the right topic. Turn two contains a train riddle. Turn three is another poem on the right topic. After the topic filter, all three turn numbers remain. After the form filter, the candidate list is [1, 3], so its second member points us to turn three.\nThe first paint-by-numbers answer is therefore a location in the conversation. Once you have that location, reproducing the text is a different job from selecting it. An error in either job can lower the score even though the two failures look similar from the final answer alone.",
       "The term second applies only after both filters.",
       "filter",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Keep each prompt and reply together",
-      "Each earlier turn has two parts. A request gives the writing form and topic. The reply gives the text to recover. Copying the second occurrence of the word train could land on a request or on a line inside a poem. Instead, treat the request as the address of the reply and use the order of matching turns to resolve which address the final user meant.",
+      "Each earlier turn has two parts. A request gives the writing form and topic. The reply gives the text to recover. Copying the second occurrence of the word train could land on a request or on a line inside a poem. Instead, treat the request as the address of the reply and use the order of matching turns to resolve which address the final user meant.\nThink of the request and reply as a row on an index card. The request side can tell you “train poem,” even if the reply itself never uses the word train. A reply about “iron tracks beneath the moon” still belongs to the train-poem list because of the prompt attached to it. Conversely, a train riddle can contain the word poem and still fail the form test.\nMulti-round coreference resolution, or MRCR, is the name for resolving what a later request refers to across earlier turns. If you swap two matched replies while leaving their prompts in place, the answer changes. The benchmark expects the content paired with the selected request in the actual transcript.",
       "This is the coreference puzzle in MRCR.",
       "search",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Separate finding from copying",
-      "Suppose the correct reply begins with the line Night trains cross the bridge. The model may find the right reply and accidentally omit the word night. The test then needs to distinguish a nearly correct copy from selection of the wrong reply. An approximate string similarity score gives some credit for overlap. A marker supplied in the query helps identify where the model’s copied text begins.",
+      "Suppose the correct reply begins with the line Night trains cross the bridge. The model may find the right reply and accidentally omit the word night. The test then needs to distinguish a nearly correct copy from selection of the wrong reply. An approximate string similarity score gives some credit for overlap. A marker supplied in the query helps identify where the model’s copied text begins.\nImagine comparing “Night trains cross the bridge” with “Trains cross the bridge.” The shorter version has much of the target’s text in the right order, so a similarity grader can distinguish it from an unrelated riddle. It may have found the right place and still lost an opening word during generation.\nThe other error can be harder to diagnose. If both rain poems end with the same line, copying the wrong one can produce a nonzero score. The string score measures the answer, and a separate inspection of the reply beginnings can show which earlier turn the model probably chose. A missing output marker is another failure to track separately when debugging the run.",
       "A polished paraphrase can still score below a faithful copy.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Hide an ordered collection in the conversation",
-      "The paper frames this task as a latent structure query. The chat presents prose, but the evaluator knows the structure underneath it. Treat topic and writing form as keys to an ordered list of replies. The train poet’s query selects one list and then its second entry. Generating similar requests with overlapping keys means that a salient phrase alone can point to more than one answer.",
+      "The paper frames this task as a latent structure query. The chat presents prose, but the evaluator knows the structure underneath it. Treat topic and writing form as keys to an ordered list of replies. The train poet’s query selects one list and then its second entry. Generating similar requests with overlapping keys means that a salient phrase alone can point to more than one answer.\nA structure is latent when we have to reconstruct it from the messages. Nobody prints a table of topic, form, and reply order inside the task. The generator can use such a table to build and grade examples, and the model has to recover just enough of it to answer. Change the requested topic to snow and you are consulting a different row group. Change second to first and you are choosing a different reply inside the same group. Those two edits test different parts of the same inference.",
       "Latent List and IDK probe other tasks in the same framework.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Build a test across several context budgets",
-      "The authors place requests and model-written outputs into long synthetic conversations. For measurement they provide cumulative subsets up to 32K, 128K and one million tokens. Overlapping context buckets can be normalized so the shortest examples do not gain extra weight simply by appearing in several subsets. Few-shot demonstrations use short examples to teach the same task before the longer context is presented.",
+      "The authors place requests and model-written outputs into long synthetic conversations. For measurement they provide cumulative subsets up to 32K, 128K and one million tokens. Overlapping context buckets can be normalized so the shortest examples do not gain extra weight simply by appearing in several subsets. Few-shot demonstrations use short examples to teach the same task before the longer context is presented.\nA token is a unit of text the model consumes, often a word part or punctuation mark. The maximum input length determines which text can be supplied at all. Measuring accuracy at different lengths asks another question about what the model can still use. In a toy combined report, if an identical short bucket enters three cumulative subsets, a one-third weight per appearance keeps its total contribution equal to one bucket. An aggregate can still hide a very low score on the longest cases, so check the axis and what was included at each point.",
       "A cumulative curve mixes all examples up to the stated length.",
       "stack",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the length curve as cumulative evidence",
-      "Figure 3 plots mean MRCR score up to successive context lengths. Gemini models lead the illustrated comparison at 128K tokens. Figure 6 extends the Gemini comparison to one million, where the authors describe a leveling after the early decline. The leading model family differs across the companion tasks, so a high MRCR rank gives only partial evidence about other forms of long-context reasoning.",
+      "Figure 3 plots mean MRCR score up to successive context lengths. Gemini models lead the illustrated comparison at 128K tokens. Figure 6 extends the Gemini comparison to one million, where the authors describe a leveling after the early decline. The leading model family differs across the companion tasks, so a high MRCR rank gives only partial evidence about other forms of long-context reasoning.\nTo read a cumulative plot, imagine adding five new long examples to fifteen shorter ones. If all five added examples fail, the combined average can still look fairly high because the fifteen older ones remain. A flattening curve can reflect reasonably stable new results, the weighting of earlier cases, or both. This is why a report about a one-million-token context should state the task, the models tested there, and whether the figure summarizes the whole range or only examples near that length.",
       "Model versions and prompt format matter when interpreting the chart.",
       "route",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Treat the scoring rule as part of the task",
-      "Choosing a random reply can earn a little similarity credit even without resolving the reference. Appendix B estimates about 4% on MRCR for a baseline that picks uniformly from all earlier replies. That baseline depends on how many replies appear and how alike they are. A different scoring rule, such as binary exact match, would change this baseline as well as the meaning of small score changes.",
+      "Choosing a random reply can earn a little similarity credit even without resolving the reference. Appendix B estimates about 4% on MRCR for a baseline that picks uniformly from all earlier replies. That baseline depends on how many replies appear and how alike they are. A different scoring rule, such as binary exact match, would change this baseline as well as the meaning of small score changes.\nTry a random picker on a chat with four candidate replies. It has one chance in four of producing the exact earlier reply when each choice is distinct, but the three wrong options can still share phrases with it. Under a fuzzy grader, those wrong choices add partial credit. In the paper’s much longer constructed chats the random-pick baseline is much lower. When comparing two setups, keep the choice pool and similarity procedure in view, since changing either can move the baseline before any model gets better at reading.",
       "The benchmark tests text reproduction under structured distractors, with limited claims about general reasoning.",
       "fork",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "The train riddle is moved earlier. Does the requested reply change?",
-    "The ordinal is computed among train poems, so moving a riddle leaves their order and the selected reply unchanged."
+    "The ordinal is computed among train poems, so moving a riddle leaves their order and the selected reply unchanged.\nFor example, moving the riddle ahead of turn one changes the raw transcript positions. The two surviving poems keep their relative order, so selecting the second survivor still gives the same reply. Swapping the actual poems would change it. This test isolates which kind of reordering the request depends on."
   ]
 }

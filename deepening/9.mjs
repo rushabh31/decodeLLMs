@@ -10,7 +10,7 @@ export default {
       "text": "Imagine writing a meeting summary. The initial supervised policy assigns probability 0.25 to the phrase token “Friday.” During refinement, the new policy assigns a higher probability to it. For this toy prompt, keep the reward-model score at 1.2 and set the penalty weight to 0.2. The sample-level penalty for this token is 0.2 times the natural log of the new probability divided by 0.25.",
       "page": 9,
       "ref": "§3.5 · Equation 2",
-      "after": "At 50 percent, the ratio is two and the contribution is about 0.139. The cost discourages the tuned policy from leaning too heavily on that token merely to win a higher learned reward.",
+      "after": "At 50 percent, the ratio is two and the contribution is about 0.139. The cost discourages the tuned policy from leaning too heavily on that token merely to win a higher learned reward.\n\nAt equal probabilities the ratio is one and its logarithm is zero. The extra cost appears only as we make this chosen token more likely than the reference does. The full training penalty averages over sampled decisions. One date word gives only the contribution plotted here.",
       "figure": {
         "label": "New chance of Friday",
         "min": 25,
@@ -44,7 +44,7 @@ export default {
       "text": "The supervised stage uses prompts and human-written ideal replies. Reward modeling uses prompts with several generated replies and a human ranking. PPO training needs prompts on which the policy can try answers, though its learning signal comes from the learned scorer and reference constraint. The paper reports around 13 thousand, 33 thousand and 31 thousand training prompts for these stages, respectively.",
       "page": 33,
       "ref": "Appendix A.2 · Table 6",
-      "after": "A prompt can exist in different formats depending on how it was collected and what supervision is attached. Counts of ranked comparisons are therefore different from counts of prompts.",
+      "after": "A prompt can exist in different formats depending on how it was collected and what supervision is attached. Counts of ranked comparisons are therefore different from counts of prompts.\n\nA request’s role matters as much as its text. In supervised learning, the desired reply tells the reader how to continue it. In reward learning, the comparisons tell the judge how to order possibilities. In PPO, the policy supplies a fresh reply whose score becomes feedback.",
       "figure": {
         "label": "What a prompt carries",
         "kind": "tokens",
@@ -91,7 +91,7 @@ export default {
       "text": "A reviewer ranks three drafts A, B and C. The ordering says A wins over B, A wins over C and B wins over C. These are three training pairs, yet the evidence comes from one reviewer comparing responses to one prompt. InstructGPT groups comparisons from the same prompt to reduce repeated processing and avoid treating the same completion as a separate item for each pair.",
       "page": 9,
       "ref": "§3.5 · Reward modeling",
-      "after": "If you collect a fourth response, the total rises to six pairs. That gives more constraints on the score ordering, though it still covers only one prompt’s intent.",
+      "after": "If you collect a fourth response, the total rises to six pairs. That gives more constraints on the score ordering, though it still covers only one prompt’s intent.\n\nThree opinions from three independent reviewers could disagree in interesting ways. Three implied pairs from one complete ranking cannot reveal that disagreement. They still give a useful ordering signal, and it is worth keeping track of which judgments came from the same prompt and reviewer.",
       "figure": {
         "label": "Rankings and comparison pairs",
         "kind": "tiles",
@@ -130,7 +130,7 @@ export default {
       "text": "The reference penalty uses the prediction probabilities of the supervised policy on instruction prompts. PPO-ptx also trains on text from the original pretraining distribution with an additional next-token objective. Picture a weekly schedule with a meeting-summary task and separate practice predicting the next sentence of a story. Both terms can influence the same weights, but they supply different examples and targets.",
       "page": 9,
       "ref": "§3.5 · Equation 2",
-      "after": "The alternative PPO condition sets the weight on the pretraining gradient to zero. The comparison tests whether preserving prior-language modeling practice can reduce losses on some established tasks.",
+      "after": "The alternative PPO condition sets the weight on the pretraining gradient to zero. The comparison tests whether preserving prior-language modeling practice can reduce losses on some established tasks.\n\nAt the rightmost frame, “old text” means a separate sample for the next-token objective. The supervised reference serves a different role by assigning probabilities on the very prompt whose policy is being adjusted. Remembering the two input sources makes the distinction more concrete than the acronyms alone.",
       "figure": {
         "label": "Ingredients in one update",
         "kind": "tokens",
@@ -173,7 +173,7 @@ export default {
       "text": "A model can please people whose feedback it has already seen. The paper therefore compares training labelers with held-out labelers on the API evaluation distribution and measures their win rate against the 175B supervised baseline. In a simple illustration, reviewers see two anonymized meeting summaries, choose the better one or tie, and repeat on other prompts.",
       "page": 11,
       "ref": "§4.1 · Figure 3",
-      "after": "Agreement with unfamiliar people who were recruited under the same process is useful evidence about generalization. Populations with different priorities or tasks can produce different results.",
+      "after": "Agreement with unfamiliar people who were recruited under the same process is useful evidence about generalization. Populations with different priorities or tasks can produce different results.\n\nEven a fair single comparison can depend on which answer happens to be paired with the tuned one. A response might beat a verbose baseline while losing to a better-grounded alternative. The setup therefore records the comparison model as part of the result.",
       "figure": {
         "label": "Toy preference tallies",
         "kind": "shares",

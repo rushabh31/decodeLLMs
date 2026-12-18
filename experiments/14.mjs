@@ -1,6 +1,6 @@
 export default {
   heading:'Try connecting the missing checkpoints',
-  text:'This invented accuracy curve shows one task at five model sizes. With only the endpoints, the skill seems to switch on. Reveal the intermediate checkpoints to see how measurement density changes that impression.',
+  text:"This invented accuracy curve shows one task at five model sizes. With only the endpoints, the skill seems to switch on. Reveal the intermediate checkpoints to see how measurement density changes that impression.\n\nStart with two visible checkpoints, then reveal three. The leftmost and rightmost dots represent the same observations throughout. A connecting line is useful for following their order, but it stands for no tests in the gaps. When a new dot appears, use its position to see how much of the rise was visible before the final size.",
   figure:{
     label:'Checkpoints shown',min:2,max:5,step:1,value:3,h:223,
     alt:'Intermediate measured points appear along a task score curve between fixed endpoints.',
@@ -18,5 +18,5 @@ export default {
     note:'This example isolates measurement density. The actual paper compares specific runs and task metrics across model families.',
     readout:v=>['With only endpoints, the rise could be sharp or gradual.','The middle checkpoint shows performance already rising before the largest run.','The smaller intermediate checkpoint reveals some progress early in the family.','All five measured points are visible. The staggered rise extends over several model sizes.'][v-2]
   },
-  after:'The end results did not change. Additional measurements support a more detailed story about how the score changes with scale.'
+  after:"The end results did not change. Additional measurements support a more detailed story about how the score changes with scale.\n\nAt five checkpoints, a rise that could have happened all at once is spread across more measured sizes in this invented case. A denser sweep can also reveal a sharp change more precisely if one really is present. Either way, close checkpoints tell us more than repeating the original two measurements alone."
 }

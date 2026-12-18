@@ -1,6 +1,6 @@
 export default {
   heading:'Try spending DAPO’s length buffer',
-  text:'Suppose a generated math answer remains correct as it gets longer. Add tokens beyond the reported nominal limit of 16,384 and see how the optional length reward changes its score.',
+  text:"Suppose a generated math answer remains correct as it gets longer. Add tokens beyond the reported nominal limit of 16,384 and see how the optional length reward changes its score.\n\nThe first dividing shelf counts as the nominal limit of 16,384 generated tokens in the experiment. The variable part extends for 4,096 additional tokens. Predict the penalty after spending a quarter or half of that buffer. In the toy setup the correct answer still earns the same raw correctness score, so all movement in the final bar comes from length.",
   figure:{
     label:'Extra tokens',alt:'The length penalty bar grows as the answer uses more of the 4,096-token buffer.',note:'This uses the reported buffer size and Equation 13, with a toy correctness reward of one.',
     min:0,max:4096,step:1024,value:2048,h:256,
@@ -14,5 +14,5 @@ export default {
     },
     readout(v){const p=v/4096;return 'The answer uses '+v+' extra tokens, or '+Math.round(100*p)+'% of the buffer. The penalty is '+p.toFixed(2)+' and the adjusted reward is '+(1-p).toFixed(2)+'.';}
   },
-  after:'Length changes the reward without changing whether the answer passed the checker. A smooth buffer avoids treating every answer near the boundary as an abrupt failure.'
+  after:"Length changes the reward without changing whether the answer passed the checker. A smooth buffer avoids treating every answer near the boundary as an abrupt failure.\n\nAt 2,048 extra tokens, half the buffer is gone and the adjustment is −0.5. Keeping the correctness reward fixed isolates that term. In a real rollout, shortening the response could also change whether the answer was written clearly enough for the checker to find it."
 };

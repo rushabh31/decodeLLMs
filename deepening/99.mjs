@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Let two loose checks pass on different edits",
-      "text": "An invented response has three lines, “Notice,” “FRIDAY,” and “Thanks all.” It is asked to use exactly three words and end with FRIDAY. Advance through the unchanged response and three line-removal variants. The official loose evaluator can count a success for each instruction separately even when no single variant satisfies both.",
+      "text": "An invented response has three lines, “Notice,” “FRIDAY,” and “Thanks all.” It is asked to use exactly three words and end with FRIDAY. Advance through the unchanged response and three line-removal variants. The official loose evaluator can count a success for each instruction separately even when no single variant satisfies both.\nAt the second setting, “FRIDAY” is not the last line, but the word count is three. At the third setting, it is the end, and the count is two. The loose implementation can credit the two conditions through distinct variants without locating one that satisfies both simultaneously.",
       "page": 4,
       "ref": "§2.2 · Equation 2 and released evaluation code",
       "figure": {
@@ -37,7 +37,7 @@ export default {
     },
     {
       "heading": "A long prompt has more ways to lose credit",
-      "text": "Suppose a toy test has one prompt with one instruction and a second prompt with three. The first passes. Two instructions pass on the second. Prompt accuracy is one of two, while instruction accuracy is three of four. Fix one remaining check and prompt accuracy jumps by 50 percentage points even though only one condition changed.",
+      "text": "Suppose a toy test has one prompt with one instruction and a second prompt with three. The first passes. Two instructions pass on the second. Prompt accuracy is one of two, while instruction accuracy is three of four. Fix one remaining check and prompt accuracy jumps by 50 percentage points even though only one condition changed.\nUse the count after the fix in both fractions. The instruction score gains one because one additional check passes. If the repaired response now passes its last unmet constraint, prompt score gains a full success too. Otherwise its all-or-nothing outcome stays the same.",
       "page": 5,
       "ref": "§3 · Four aggregate metrics",
       "figure": {
@@ -67,7 +67,7 @@ export default {
     },
     {
       "heading": "Test what happens when phrasing misleads",
-      "text": "“Use three bullet points” and “Put the notice into a trio of bullets” designate the same count. If a toy model meets the former and misses the latter, the checker should apply the same three-bullet condition. The authors intentionally rephrase prompts and then review them, because variation in request wording is part of the behavior being measured.",
+      "text": "“Use three bullet points” and “Put the notice into a trio of bullets” designate the same count. If a toy model meets the former and misses the latter, the checker should apply the same three-bullet condition. The authors intentionally rephrase prompts and then review them, because variation in request wording is part of the behavior being measured.\nThe same checker applies to the direct and reworded request, even if the model follows one more often. A useful rephrasing test preserves exactly how many bullets are required. If the rewrite accidentally changes the condition, the difference no longer measures sensitivity to wording alone.",
       "page": 4,
       "ref": "§2.1 · Prompt synthesis and manual review",
       "figure": {
@@ -110,7 +110,7 @@ export default {
     },
     {
       "heading": "See how a checker’s convenience can hide an error",
-      "text": "A requirement forbids commas. A toy response contains one comma only in the opening greeting. Under the strict checker it fails. Under the loose checker dropping the first line can make it pass, even though the delivered text still contains the forbidden punctuation. The paper notes a similar problem for word limits after dropping a line.",
+      "text": "A requirement forbids commas. A toy response contains one comma only in the opening greeting. Under the strict checker it fails. Under the loose checker dropping the first line can make it pass, even though the delivered text still contains the forbidden punctuation. The paper notes a similar problem for word limits after dropping a line.\nA genuinely forbidden comma can be discarded by the transformation that removes the greeting. That makes the loose grade less reliable if downstream software receives the original response and rejects any comma. Compare failures in both modes for demanding output protocols.",
       "page": 5,
       "ref": "§2.2 · False positives under loose verification",
       "figure": {
@@ -157,7 +157,7 @@ export default {
     },
     {
       "heading": "Survey checks with genuinely different operations",
-      "text": "Citation-style formatting, keyword presence, and output language illustrate different kinds of requirement. In IFEval some checks are as local as finding an ending string. Others count structure, parse JSON, or verify language. In a toy notice, the correct closing phrase can coexist with too many bullets. A valid JSON answer can also be missing a required word.",
+      "text": "Citation-style formatting, keyword presence, and output language illustrate different kinds of requirement. In IFEval some checks are as local as finding an ending string. Others count structure, parse JSON, or verify language. In a toy notice, the correct closing phrase can coexist with too many bullets. A valid JSON answer can also be missing a required word.\nParsing JSON can fail due to one missing quote, even though humans understand the intended structure. Keyword matching might succeed on that same text. An evaluator that records the individual checks can identify why a response is unusable without collapsing errors with distinct causes into one diagnosis.",
       "page": 3,
       "ref": "§2 · Table 1, verifiable instruction types",
       "figure": {

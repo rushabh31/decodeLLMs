@@ -9,7 +9,7 @@
   "sections": [
     [
       "Give each word a representation from both sides",
-      "To create retrieval features for a search engine, encode the manual and the search query. A bidirectional encoder can use both earlier and later words when representing each position. In a pretraining exercise, some input words are hidden and the encoder predicts the original word. The same ability later helps distinguish a part number from an unrelated digit.",
+      "To create retrieval features for a search engine, encode the manual and the search query. A bidirectional encoder can use both earlier and later words when representing each position. In pretraining, the model’s initial stage of learning from text, some input words are hidden and the encoder predicts the original word. The same ability later helps distinguish a part number from an unrelated digit.\n\nSuppose a manual says “Replace [missing word] if the pressure drops” and later names the valve. During pretraining the encoder can use the instruction before the missing position and the clues after it. A decoder predicting the next word could only see the text written so far. ModernBERT learns a **representation**, a list of numbers for each piece of text, using its bidirectional view.\n\nFor search, you can feed it an unmasked query such as “stuck valve” and a manual containing “jammed valve.” The search system can compare their representations to find a match even when the strings differ. How you turn those representations into a ranking is a separate decision, explored later. The encoder supplies the contextual clues that make such a comparison possible.",
       "The encoder supplies features for later classification or search. The paper uses a masked-word training objective, in contrast to the next-token task of a decoder.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Use local windows and reopen the whole manual",
-      "A global attention layer compares every position in a manual with every other position. Local attention restricts comparisons to a moving neighborhood, so most layers spend their time on nearby clues. ModernBERT uses global attention every third layer, with local layers in between. A distant appendix can affect the symptom representation during a global step.",
+      "A global attention layer compares every position in a manual with every other position. Local attention restricts comparisons to a moving neighborhood, so most layers spend their time on nearby clues. ModernBERT uses global attention every third layer, with local layers in between. A distant appendix can affect the symptom representation during a global step.\n\nAn **attention layer** builds a new representation by finding relevant token positions and combining information from them. In a local layer, the word “valve” might compare itself only with nearby words such as “jammed” and “pressure.” It can use neighbors on both sides because this is an encoder. A global layer gives that same position permission to inspect the whole sequence, including an appendix with a part number far from the original symptom.\n\nThe next local layer reads those globally updated representations. A representation for “valve” can now carry a clue from the appendix even while the local layer only reads nearby positions. A long route therefore survives the change back to a short window. The existence of that route alone does not guarantee the model noticed the right part number.",
       "Local layers can then refine that representation using nearby context. This layout preserves long-distance routes while concentrating many calculations on small windows.",
       "stack",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Remove blanks before running the model",
-      "A four-token search query and a six-token query are often padded into two rows of six so they fit a rectangular tensor. ModernBERT removes the two blank tokens before embedding the batch. It concatenates the ten real tokens and keeps boundaries, so the two queries remain separate even though their tokens now sit next to each other in memory.",
+      "A four-token search query and a six-token query are often padded into two rows of six so they fit a rectangular tensor. ModernBERT removes the two blank tokens before embedding the batch. It concatenates the ten real tokens and keeps boundaries, so the two queries remain separate even though their tokens now sit next to each other in memory.\n\nA **batch** is a group of inputs processed together. Computers often prefer a rectangular grid of numbers, so shorter inputs can get placeholders at the end to reach a common row length. Padding makes the rows easy to organize but uses space and can make the model perform work on positions that contain no text.\n\nAfter dropping the empty slots, ModernBERT places the real tokens together in one buffer. It also records where each original row starts and ends. For the four-token query, stop attention at its fourth word, and restart the next query’s position counting at its own first piece. Think of the boundary as a divider that can be represented by offsets instead of a whole row of placeholder tokens. This is why concatenation preserves separate searches.",
       "The attention kernel and positional encoding receive the sequence boundaries. Optional repadding happens after the encoder when a caller needs the original shape.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Tell global and local layers apart by scale",
-      "ModernBERT uses rotary positions, which rotate pairs of query and key entries by angles related to their positions. A base called theta determines the range of frequencies. The paper uses theta 160,000 for global attention and 10,000 for local attention, where each layer’s sliding window limits how far it looks. Layer normalization is placed before the attention and feedforward blocks.",
+      "ModernBERT uses rotary positions, which rotate pairs of query and key entries by angles related to their positions. A base called theta determines the range of frequencies. The paper uses theta 160,000 for global attention and 10,000 for local attention, where each layer’s sliding window limits how far it looks. Layer normalization is placed before the attention and feedforward blocks.\n\nRotary position encoding, or **RoPE**, lets the similarity between two token positions depend on their separation. It turns pairs of entries in their lists at different rates. The larger theta used for the global layers changes those rates so the layer can handle its longer distances. The window governs which tokens can interact, independently of which rotation rates apply inside that window. **Layer normalization** adjusts the scale of a token’s feature values before the next transformation, making them easier to handle consistently during training.",
       "The design combines several architectural changes. The global cadence is what creates direct paths to distant passages inside the full sequence.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Extend context late in pretraining",
-      "The authors first train on a mix of web text, code and other sources at shorter lengths. They extend positional capacity and continue training at 8,192 tokens for the long-context phase. Code-aware tokenization helps represent the kinds of strings used in programming, alongside ordinary words. A short-input encoder initialized from the same process can reuse much of what earlier training learned.",
+      "The authors first train on a mix of web text, code and other sources at shorter lengths. They extend positional capacity and continue training at 8,192 tokens for the long-context phase. Code-aware tokenization helps represent the kinds of strings used in programming, alongside ordinary words. A short-input encoder initialized from the same process can reuse much of what earlier training learned.\n\nTraining first on shorter sequences allows more tokens to pass through the early training stages without paying the costs of the full context every time. The length expansion stage then gives global attention actual examples that need farther-away positions. **Tokenization** is how the model chops a string into reusable pieces. Training on code and using code-aware pieces matters because a function name or a block of punctuation can otherwise be split inefficiently. These changes help produce an encoder usable on manuals, code or ordinary search text.",
       "Part of the long phase uses longer documents. Positional capacity alone does not guarantee skill on text that exercises the whole length.",
       "route",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Measure the long-document throughput",
-      "The authors time synthetic sets of 8,192-token documents on a single RTX 4090. The paper reports 46,801 tokens per second for ModernBERT-large and 16,532 for GTE-en-MLM-large in its comparison. It lists 47,507 tokens per second for the smaller GTE-en-MLM-base. The authors also create variable-length sets to see when skipping blank positions has more room to help.",
+      "The authors time synthetic sets of 8,192-token documents on a single RTX 4090. The paper reports 46,801 tokens per second for ModernBERT-large and 16,532 for GTE-en-MLM-large in its comparison. It lists 47,507 tokens per second for the smaller GTE-en-MLM-base. The authors also create variable-length sets to see when skipping blank positions has more room to help.\n\nThroughput is how many pieces of input the model processes per second. A benchmark where every manual fills the full window leaves little padding to remove. A benchmark mixing a short quick-start guide with an instruction book can leave large stretches of unused slots in a rectangular batch. When reading the results, look for whether a batch has fixed or variable lengths and whether the comparison uses the same class of hardware. Throughput does not directly measure the time for one specific user’s query.",
       "These speeds apply to the reported benchmark and configurations. They compare encoder inference rates, and are distinct from retrieval quality.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Choose a retrieval representation to match the task",
-      "One retrieval setup compresses a whole manual into one vector and compares it with a query vector. Another stores many token vectors. It finds the best matching manual token for each query token, then adds the matches. That makes a rare part number easier to match explicitly, at the cost of a larger index and more search work.",
+      "One retrieval setup compresses a whole manual into one vector and compares it with a query vector. Another stores many token vectors. It finds the best matching manual token for each query token, then adds the matches. That makes a rare part number easier to match explicitly, at the cost of a larger index and more search work.\n\nWith one vector per manual the index stores a compact summary, and retrieving candidates mainly compares that summary with the query vector. With many vectors per manual, a precise term such as a model number can have a very strong local match even if the rest of the manual discusses another topic. In the second design the system must store and search many more numbers. Choose the setup based on which kinds of misranked documents matter as well as the available memory.",
       "The paper’s long-context results distinguish this multi-vector comparison from single-vector retrieval. Training on long retrieval examples also changes the single-vector benchmarks.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "If two manuals are concatenated after removing padding, why keep their boundaries?",
-    "Without a boundary-aware mask, one manual could attend to words in another unrelated manual. Unpadding only removes unused computation. It should preserve each document’s context."
+    "Without a boundary-aware mask, one manual could attend to words in another unrelated manual. Unpadding only removes unused computation. It should preserve each document’s context.\n\nIf “valve” ends the first manual and “leak” begins the second, those tokens lie side by side in memory only because we packed the inputs. The boundary-aware mask prevents the first manual from being indexed as though the second supplied its context."
   ]
 }

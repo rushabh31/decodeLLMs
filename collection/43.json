@@ -5,11 +5,11 @@
   "authors": "Shunyu Yao et al.",
   "concept": "Deliberate search",
   "headline": "What if a model explores before answering?",
-  "intro": "What can you do with 2, 3, 4 and 9 to make 24? The first move that feels clever may leave you stuck. A model can keep a second promising route open while it checks the first.",
+  "intro": "What can you do with 2, 3, 4 and 9 to make 24? The first move that feels clever may leave you stuck. A model can keep a second promising route open while it checks the first.\nUse each number once, with addition, subtraction, multiplication or division. The puzzle is small enough to inspect what the search actually does when a promising first move turns out to be a dead end.",
   "sections": [
     [
       "Make the first move a candidate",
-      "Imagine the model tries 9 × 4 and gets 36. That leaves the smaller numbers 2 and 3 available. Another first move, 9 − 3, leaves 6, 2 and 4. The method calls each purposeful chunk of text a thought. Here a thought contains one operation and describes the new numbers still available. Both moves can be written down before we commit to a full solution.",
+      "Imagine the model tries 9 × 4 and gets 36. That leaves the smaller numbers 2 and 3 available. Another first move, 9 − 3, leaves 6, 2 and 4. The method calls each purposeful chunk of text a thought. Here a thought contains one operation and describes the new numbers still available. Both moves can be written down before we commit to a full solution.\nThink of the numbers as cards on a table. When you multiply 9 by 4, remove those two cards and put a card marked 36 in their place. Keep the expression 9 × 4 in your notes, because you will need it when you write the answer. On the other branch, 9 − 3 makes a 6 and leaves the 2 and the 4 untouched.\nBoth branches begin with the same four cards, so a move on one branch uses none of the numbers on the other. The search can try a few moves from each branch and compare where they lead.",
       "A thought is a chosen unit of progress. The same system could use a line of an outline on a writing task.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Judge the partial state",
-      "The numbers 12, 2 and 4 suggest a quick way forward because 12 needs a factor of 2, and 4 − 2 yields exactly that. The 36, 2, 3 state can also work, by dividing 36 by 3 ÷ 2. A model grader can mark states as promising, uncertain or impossible. The aim is to spend more attempts on branches with remaining numbers that fit the goal.",
+      "Try two more opening moves. Adding 9 and 3 gives 12 and leaves 2 and 4 on the table. Adding 9 and 2 instead gives 11 and leaves 3 and 4. Which of these new branches would you explore first?\nThe numbers 12, 2 and 4 suggest a quick way forward because 12 needs a factor of 2, and 4 − 2 yields exactly that. The 36, 2, 3 state can also work, because 3 ÷ 2 gives 1.5 and 36 ÷ 1.5 gives 24. A model grader can mark states as promising, uncertain or impossible. The aim is to spend more attempts on branches with remaining numbers that fit the goal.\nThe grader can ask a much smaller question than the original puzzle. With 12, 2 and 4 left, it can spot that 12 is already one useful factor and that the other two numbers can produce the missing factor. With 11, 3 and 4 left, the same shortcut fails. You could still ask what each of the three pairs can produce, then whether that number can be combined with the remaining card to make 24.\nA model grader makes a judgment about this future work. You can use a stronger checker here when the state is small enough to enumerate.",
       "A mistaken judgment can discard a useful branch. Keeping a few promising states gives the search room to recover.",
       "filter",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Finish and verify a branch",
-      "Follow the promising state by making 4 − 2 = 2. Now the only numbers left are 12 and 2. Multiplying them gives 24, so trace the operations back to the start and write (9 + 3) × (4 − 2). A full solution collects the little decisions made at previous nodes. The verifier checks the completed expression before the search can declare success.",
+      "Follow the promising state by making 4 − 2 = 2. Now the only numbers left are 12 and 2. Multiplying them gives 24, so trace the operations back to the start and write (9 + 3) × (4 − 2). A full solution collects the little decisions made at previous nodes. The verifier checks the completed expression before the search can declare success.\nAfter the move 4 − 2, there are two cards on the table, both marked with numbers. One says 12 and stands for 9 + 3. The other says 2 and stands for 4 − 2. Join these new expressions with a multiplication sign, retaining parentheses so that both additions and subtractions happen before multiplication. Verify the result by circling the four original numbers and evaluating the two parentheses before multiplying.\nThe check at the end is more decisive than the grader at the beginning. A completed expression either meets the puzzle rules or it needs another attempt.",
       "The final verifier can check this expression exactly and confirm that each original number appears once.",
       "route",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "A state includes the earlier choices",
-      "Figure 1 places direct prompting, chain-of-thought, self-consistency and tree search next to each other. In the tree, a state comprises the original question and the sequence of thoughts chosen so far. Expanding the state means proposing several possible next thoughts. The authors sample independent thoughts for steps such as drafting a plan, and request a list of distinct proposals for tightly structured arithmetic steps.",
+      "Figure 1 places direct prompting, chain-of-thought, self-consistency and tree search next to each other. In the tree, a state comprises the original question and the sequence of thoughts chosen so far. Expanding the state means proposing several possible next thoughts. The authors sample independent thoughts for steps such as drafting a plan, and request a list of distinct proposals for tightly structured arithmetic steps.\nA direct prompt asks for one complete expression. A chain-of-thought prompt asks for intermediate written steps. Self-consistency samples several finished chains and groups them by answer. The tree procedure puts its choice earlier, while each chain is still incomplete. It can give a promising arithmetic state more chances to branch before committing to an output. A thought that is too small to assess, such as the first digit of a number, gives the grader little evidence.",
       "Two nodes can display identical remaining numbers but preserve different expressions that got there. State construction controls what the model and final checker can recover.",
       "tree",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Keep several candidates alive",
-      "On Game of 24, the model grades candidate states as sure, maybe or impossible. It makes several judgments per state in the reported implementation. Breadth-first search expands states at the same depth, ranks the results and keeps up to b before moving another layer deeper. In the crossword experiment, a depth-first variant can return to earlier placements when letters clash or judgments turn unfavorable.",
+      "On Game of 24, the model grades candidate states as sure, maybe or impossible. It makes several judgments per state in the reported implementation. Breadth-first search expands states at the same depth, ranks the results and keeps up to b before moving another layer deeper. In the crossword experiment, a depth-first variant can return to earlier placements when letters clash or judgments turn unfavorable.\nA layer contains states that have each used the same number of operations. Say two states survive one layer and the model supplies three moves for each. The next layer has up to six candidates. With width two, only two of those six get expanded. If all the promising states sit below the same earlier choice, one faulty grade can cost the search several routes at once. Backtracking is a way to revisit an earlier choice and give another route a chance.",
       "Choosing b = 1 saves work but can permanently discard the winning line. A larger b costs model calls and keeps room for recovery.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare search width on the same puzzles",
-      "Table 2 reports performance on 100 Game of 24 problems with GPT-4. The single chain-of-thought prompt solved 4.0%, compared with 45% for tree width one and 74% for width five. Figure 3 compares methods by nodes visited and examines how early single chains go wrong. Completed arithmetic can be checked directly, which makes this task unusually friendly to precise evaluation.",
+      "Table 2 reports performance on 100 Game of 24 problems with GPT-4. The single chain-of-thought prompt solved 4.0%, compared with 45% for tree width one and 74% for width five. Figure 3 compares methods by nodes visited and examines how early single chains go wrong. Completed arithmetic can be checked directly, which makes this task unusually friendly to precise evaluation.\nThe gap between widths one and five helps show what the extra room for alternatives bought on this puzzle set. The 49 percent oracle comparison answers a different question. It asks whether a correct solution appears anywhere among a hundred attempts, assuming it can be recognized once it appears. A system that lacks a reliable checker might find a winner somewhere in those attempts and still return an incorrect answer. These experiments count success on the supplied puzzles, and the paper separately looks at cost and failure depth.",
       "Choosing the best of a hundred completed chains gives 49% in this study. That comparison assumes an automated way to recognize a correct final answer.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "What should count as a thought?",
-      "For creative writing, a thought can hold an entire plan that leads to a separate passage. The evaluator chooses between completed candidates or compares plans. For a crossword, a thought can propose one clue answer, which affects intersecting entries. Search can backtrack when a crossing constrains an earlier guess. A phrase-level split is useful only if its quality can be judged at that point.",
+      "For creative writing, a thought can hold an entire plan that leads to a separate passage. The evaluator chooses between completed candidates or compares plans. For a crossword, a thought can propose one clue answer, which affects intersecting entries. Search can backtrack when a crossing constrains an earlier guess. A phrase-level split is useful only if its quality can be judged at that point.\nIn a crossword, a single filled word can give immediate feedback by fixing a crossing letter. In a story, a plan may only reveal its weakness after the model drafts the paragraph endings. A useful thought boundary is a place where enough information has appeared to justify a decision about what to explore next. If evaluating every proposed fragment takes a fresh model call, making thoughts very small adds many judgments about fragments that may tell the grader very little.",
       "When the judge systematically favors bad partial work, keeping several states may still leave all good routes unvisited. The search procedure spends more computation on guesses supplied by a model.",
       "loop",
       [
@@ -187,6 +187,6 @@
   ],
   "check": [
     "Your tree dropped every valid branch at the first rating. Can a wider search later recover?",
-    "Only if it can reopen earlier discarded candidates or regenerate them. A beam that has permanently pruned their first steps can expand its current survivors forever without reaching those routes."
+    "Only if it can reopen earlier discarded candidates or regenerate them. A beam that has permanently pruned their first steps can expand its current survivors forever without reaching those routes.\nA width increase helps while the first-layer alternatives are still available to select. If the surviving branches only descend from the dead end 11, 3, 4, another operation on those numbers cannot restore the original 9 and 2 separately. Revisit the earlier fork and pick a different first operation."
   ]
 }

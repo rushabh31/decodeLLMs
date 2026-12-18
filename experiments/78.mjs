@@ -1,6 +1,6 @@
 export default {
   heading:'Try reshaping twelve image patches into rows',
-  text:'Change the number of rows in an invented twelve-patch image. Compare the drawn grid with the flattened decoder stream. Purple squares are patch tokens, teal squares divide rows, and the final amber square closes the image.',
+  text:"Change the number of rows in an invented twelve-patch image. Compare the drawn grid with the flattened decoder stream. Purple squares are patch tokens, teal squares divide rows, and the final amber square closes the image.\nKeep an eye on the patch count as you increase the number of rows. The grid becomes taller and the colored stream stays at twelve purple squares. Teal markers increase because new row boundaries must be recorded. The last amber marker always closes the image.",
   figure:{
     label:'Image rows',min:1,max:4,step:1,value:2,h:238,
     alt:'Twelve squares reflow into taller or wider image grids, and the flattened stream gets more row markers.',
@@ -23,5 +23,5 @@ export default {
       return v+' rows × '+12/v+' columns. 12 patch tokens plus '+(v-1)+' row markers and 1 end marker gives '+(12+v)+' tokens.';
     }
   },
-  after:'Equal patch counts can describe very different pictures. Boundary markers expose the row structure to the decoder even when the patches arrive in one sequence.'
+  after:"Equal patch counts can describe very different pictures. Boundary markers expose the row structure to the decoder even when the patches arrive in one sequence.\nCompare the one-row and four-row examples. They have the same number of patches and different sequence lengths once the markers are included. Even equal length streams can still differ in their position codes and the features representing their content."
 };

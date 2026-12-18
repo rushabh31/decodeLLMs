@@ -5,11 +5,11 @@
   "authors": "Xuezhi Wang et al.",
   "concept": "Answer aggregation",
   "headline": "Can different reasoning paths agree on an answer?",
-  "intro": "A food stall starts with 18 apples, sells 7 and receives another 4. You can work forward through the transactions or combine both changes first. If a model tries both, should it keep the most fluent explanation or count where the attempts land?",
+  "intro": "A food stall starts with 18 apples, sells 7 and receives another 4. You can work forward through the transactions or combine both changes first. If a model tries both, should it keep the most fluent explanation or count where the attempts land?\nWe can check this little problem ourselves. That lets us watch what happens when several generated explanations reach the same answer, and when fluent ones reach something else.",
   "sections": [
     [
       "Give the same question several chances",
-      "A chain of thought is a written sequence of intermediate reasoning. Prompt the model with a few sample problems solved step by step, then ask it about the apples. A greedy decoder keeps the most likely next token each time, producing one answer. A sampling decoder draws tokens from its probability distribution, so separate attempts can choose different paths through the same question.",
+      "A chain of thought is a written sequence of intermediate reasoning. Prompt the model with a few sample problems solved step by step, then ask it about the apples. A greedy decoder keeps the most likely next token each time, producing one answer. A sampling decoder draws tokens from its probability distribution, so separate attempts can choose different paths through the same question.\nA token is a small piece of text, such as a whole short word, part of a longer word or a punctuation mark. At each position, the model assigns probabilities to possible next tokens. Greedy decoding takes the current favorite and then asks what comes after it. Sampling makes a random draw using the predicted probabilities, so a beginning like “First find the net change” can survive even if “Start with 18” is somewhat more likely.\nEach new attempt starts from the same examples and apple question. It receives its own generated prefix instead of beginning again from a previous answer.",
       "Reuse the same model and prompt each time. Diversity comes from the decoding random draws.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Extract a final answer from each path",
-      "One answer ends with “15 apples” after writing 18 − 7 = 11 and 11 + 4 = 15. Another says “15” after combining −7 + 4 first. The count needs those two endings to refer to the same answer. Extract the final answer in a consistent format before counting. In the arithmetic experiments the outputs follow a recognizable answer pattern learned from the prompt examples.",
+      "One answer ends with “15 apples” after writing 18 − 7 = 11 and 11 + 4 = 15. Another says “15” after combining −7 + 4 first. The count needs those two endings to refer to the same answer. Extract the final answer in a consistent format before counting. In the arithmetic experiments the outputs follow a recognizable answer pattern learned from the prompt examples.\nLook at the numbers an answer contains before you decide which one gets the vote. The chronological solution mentions 18, 7, 11, 4 and 15. The number 11 describes an intermediate shelf count, so it belongs to the explanation. The final line is what the answer extractor reads. A parser is a rule or small program that pulls the desired field out of a longer response.\nFor a total with units, check which forms are equivalent before grouping. “15 apples” and “15” can be combined here. “15 baskets” would need information about basket size before becoming the same answer.",
       "Answer normalization matters when unit labels or formatting differ. Open-ended responses offer fewer clean boundaries for a vote.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep the answer with most support",
-      "Suppose five sampled paths produce final answers 15, 15, 13, 15 and 21. Three outputs support 15, so it wins. The winning answer may have no single dominant explanation. One path can group all costs first while another works chronologically. Self-consistency uses the separate outputs to estimate how much support the model assigns to each answer across the paths it sampled.",
+      "Suppose five sampled paths produce final answers 15, 15, 13, 15 and 21. Three outputs support 15, so it wins. The winning answer may have no single dominant explanation. One path can group all costs first while another works chronologically. Self-consistency uses the separate outputs to estimate how much support the model assigns to each answer across the paths it sampled.\nImagine putting each attempt in an envelope labeled with its parsed ending. The envelope marked 15 receives three records, even if none uses the same wording. The other envelopes each contain one. This is a vote over answer groups rather than a comparison of the nicest single envelope. In this example the winner also happens to receive a majority, meaning more than half the votes.\nIf the counts were two, one and one, the leading answer would win by plurality, meaning it has the largest group. A tie needs an additional choice such as asking for another sample or reporting that the count is unresolved.",
       "A repeated mistake can win too. The model has provided votes, with no external arithmetic check involved.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Why count answers instead of explanations?",
-      "Think of a run as drawing both a reasoning path and an answer. In principle the probability of an answer comes from summing over every path that reaches it. An actual run sees only the sampled paths, so it estimates this quantity by counting. The paper compares plain voting with weighting by the probability of an output, including a version that normalizes for output length.",
+      "Think of a run as drawing both a reasoning path and an answer. In principle the probability of an answer comes from summing over every path that reaches it. An actual run sees only the sampled paths, so it estimates this quantity by counting. The paper compares plain voting with weighting by the probability of an output, including a version that normalizes for output length.\nThe term marginalizing out means adding together the outcomes of a variable you do not need to keep. Here that variable is the detailed path, and the answer is what remains. Two texts may say “subtract seven, add four” and “three fewer than at the start” with different token probabilities. Grouping both under 15 retains their contribution while letting their intermediate words disappear from the selection decision. The experiment later compares a weighted and an unweighted version of that grouping.",
       "Output likelihood includes many choices of words that need not indicate arithmetic correctness. The reported experiments often found simple voting competitive with weighting.",
       "merge",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Separate sampling from ranking",
-      "Sample-and-rank can generate as many outputs as self-consistency yet select a different result. It rewards one highly rated completion. Self-consistency groups completions by answer first. Beam search often keeps several sequences that share the same early words, so additional beams are less likely to explore independent ideas. A collection of different verbal starts can still entail the same underlying mistake.",
+      "Sample-and-rank can generate as many outputs as self-consistency yet select a different result. It rewards one highly rated completion. Self-consistency groups completions by answer first. Beam search often keeps several sequences that share the same early words, so additional beams are less likely to explore independent ideas. A collection of different verbal starts can still entail the same underlying mistake.\nConsider three drafts where the most confident explanation gives 13 but two less confident completions give 15. A system that ranks whole drafts by their likelihood can select 13. The vote sees two conclusions pointing to 15 and one pointing to 13. Both selection procedures can start from the exact same text. This matters when comparing decoding strategies, because a result attributed to generating diverse paths could partly come from how those paths are collected at the end.",
       "The paper tests different sampling methods and compares beam search and other ensembles. There is no requirement for independent solvers.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "How large were the measured gains?",
-      "The arithmetic comparison applies the same chain-of-thought prompts with two decoding approaches. With PaLM-540B, GSM8K accuracy increases from 56.5% to 74.4%, MAWPS from 79.0% to 86.6%, and MultiArith from 94.7% to 99.3%. Those datasets reward a final answer that can be matched to a reference. The paper also reports results for commonsense, language and symbolic tasks.",
+      "The arithmetic comparison applies the same chain-of-thought prompts with two decoding approaches. With PaLM-540B, GSM8K accuracy increases from 56.5% to 74.4%, MAWPS from 79.0% to 86.6%, and MultiArith from 94.7% to 99.3%. Those datasets reward a final answer that can be matched to a reference. The paper also reports results for commonsense, language and symbolic tasks.\nGSM8K contains grade-school word problems, so one question may require several arithmetic steps before the answer can be compared with the key. The 17.9 percentage-point increase in the reported PaLM-540B comparison is the distance between the two accuracy rates. It counts more questions with correct final results, rather than a 17.9 percent increase in the quality of each solved question. MultiArith begins much nearer 100 percent, leaving less room to improve on that test.",
       "An extra sample is an extra generated completion. A fair deployment comparison should account for latency, tokens and the amount of diversity a model produces.",
       "grid",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "What does confidence from agreement tell you?",
-      "If twenty sampled outputs disagree widely, one answer may win by a small margin. The paper examines how agreement correlates with accuracy on GSM8K. Higher agreement can be a useful diagnostic. It cannot certify truth for a question with a common false premise or for a prompt that teaches the same faulty shortcut in every path. Repeated samples estimate the model’s distribution under this prompt.",
+      "If twenty sampled outputs disagree widely, one answer may win by a small margin. The paper examines how agreement correlates with accuracy on GSM8K. Higher agreement can be a useful diagnostic. It cannot certify truth for a question with a common false premise or for a prompt that teaches the same faulty shortcut in every path. Repeated samples estimate the model’s distribution under this prompt.\nYou could record the winning share independently from the winner. An 11-to-9 vote and a 19-to-1 vote return the same answer when the same option is ahead, yet the first offers less evidence that another draw will agree. Neither share is a calibrated probability that the answer is true. If the prompt falsely suggests that deliveries decrease the stock, every sampled attempt is working with that suggestion. Check a doubtful premise separately before using repeated agreement as reassurance.",
       "If the same mistake attracts most of that distribution, more sampling makes the mistaken vote more stable. External evidence can still be needed.",
       "filter",
       [
@@ -180,6 +180,6 @@
   ],
   "check": [
     "Seven samples say 24 and three say 18. All seven assume that two identical sale signs refer to separate sales. Is the vote enough to trust 24?",
-    "The vote estimates which answer this model favors. If the signs describe the same sale, the seven paths have a shared error. Verify the premise or revise the prompt before trusting the tally."
+    "The vote estimates which answer this model favors. If the signs describe the same sale, the seven paths have a shared error. Verify the premise or revise the prompt before trusting the tally.\nChanging the sample count alone asks the same model to solve the same mistaken interpretation again. Instead, establish whether both signs point to one transaction and recompute the total under that reading. If the evidence is ambiguous, present the totals conditional on one sale or two before making a selection."
   ]
 }

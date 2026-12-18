@@ -5,11 +5,11 @@
   "authors": "Eric Zelikman et al.",
   "concept": "Bootstrapped rationales",
   "headline": "Can a model learn from its explanations?",
-  "intro": "An answer key tells a student which sum is right but gives no worked steps. STaR asks a model to write steps, checks the final answer, and uses the surviving attempts as practice.",
+  "intro": "An answer key tells a student which sum is right but gives no worked steps. STaR asks a model to write steps, checks the final answer, and uses the surviving attempts as practice.\nFollow one sum through three roles. The model proposes a possible worked solution, a training data filter checks its ending, and a new model learns from the examples that survived.",
   "sections": [
     [
       "Write a rationale before the answer",
-      "A rationale is a written explanation of the route to an answer. For 27 + 36, the model might add 7 and 6, write 3 and carry 1, then add the tens and the carry. That route ends at 63. STaR starts from a few worked examples to cue that format, then uses the model to propose rationales for many training questions with known answers.",
+      "A rationale is a written explanation of the route to an answer. For 27 + 36, the model might add 7 and 6, write 3 and carry 1, then add the tens and the carry. That route ends at 63. STaR starts from a few worked examples to cue that format, then uses the model to propose rationales for many training questions with known answers.\nWrite 27 and 36 in two columns. Adding the ones gives 13, so the 3 stays in the ones place and the extra ten is carried into the tens place. The tens calculation is now 2 + 3 + 1 = 6. Combine the two resulting digits to read 63. That is the kind of intermediate work a rationale can provide.\nFor a language model, examples appear as text in its current input. A few carefully chosen solved sums can show it how to put steps before a final answer. The remaining questions are drawn from the training set and have known endings but no requirement for a hand-written explanation each.",
       "The method can use an answer key already present in a training set, plus a small seed of manually supplied rationales.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Keep examples with the correct ending",
-      "Suppose the model offers 53 because it forgot the carry. The answer-key check rejects that training attempt. If the answer is 63, the rationale and ending survive together as a potential training target. Each iteration makes many such judgments and fits a new model on the successful pairs. Later iterations can generate valid examples for additional problems as the model improves.",
+      "Suppose the model offers 53 because it forgot the carry. The answer-key check rejects that training attempt. If the answer is 63, the rationale and ending survive together as a potential training target. Each iteration makes many such judgments and fits a new model on the successful pairs. Later iterations can generate valid examples for additional problems as the model improves.\nThe procedure tests a generated ending before it builds the training record. For our sum, keep “7 + 6 = 13, carry 1, tens 6” if it concludes with 63. Throw out “7 + 6 = 13, tens 5” if it concludes with 53. The next model learns to predict the entire kept explanation and the answer given the original problem.\nThis is supervised fine-tuning, a training pass that changes a pretrained model’s learned numerical weights using specific desired outputs. In this case, the answer key helps choose those outputs and the model itself supplies the intermediate text.",
       "The filter tests the answer. It can accidentally accept a faulty rationale ending in the right answer, especially with multiple choice.",
       "filter",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Use the answer as a temporary hint",
-      "A model that always fails with carries would never produce passing examples of that kind. STaR can show the correct answer, 63, as a hint and ask the model to explain how to arrive at it. If a returned rationale passes the answer check, it can join the training set. During training on that rationale the input again contains the question without the answer hint.",
+      "A model that always fails with carries would never produce passing examples of that kind. STaR can show the correct answer, 63, as a hint and ask the model to explain how to arrive at it. If a returned rationale passes the answer check, it can join the training set. During training on that rationale the input again contains the question without the answer hint.\nGive the failed attempt access to the known ending only while it is being rewritten. The hint supplies a target for the explanation. A useful new rationale can infer that the tens digit is 6 because a carry was missing. A weak one can assert the ending and invent some steps after the fact. The answer filter cannot distinguish those cases on its own.\nNow picture the final training pair. On the input side there is “27 + 36” with its normal demonstration context. On the output side there is the reconstructed explanation and 63. Removing the hint from the input teaches the model to predict the answer on unseen problems where a key is unavailable.",
       "This variant is called rationalization. It turns some incorrect attempts into supervised practice using known answers from training. Test prompts are given without that help.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Refresh the data every round",
-      "Figure 1 shows two routes feeding examples into the next round. First come rationales found without hints. Then rationalization produces some for the remaining failures. In Algorithm 1, the latest model supplies proposals, while supervised fine-tuning for each round starts again from the original pretrained weights. The current examples therefore teach the next model without accumulating the effects of successive fine-tuning runs.",
+      "Figure 1 shows two routes feeding examples into the next round. First come rationales found without hints. Then rationalization produces some for the remaining failures. In Algorithm 1, the latest model supplies proposals, while supervised fine-tuning for each round starts again from the original pretrained weights. The current examples therefore teach the next model without accumulating the effects of successive fine-tuning runs.\nThe outer loop creates new data by running the most recent trained model. Inside it, the fine-tuning pass changes weights using that round’s selected data. Imagine that the first pass can solve simple sums and its successor can also handle carries. The second pass generates both types of practice for another copy of the original model. It is the newly acquired examples that carry progress across rounds, while the starting checkpoint still contains the same pretrained weights.",
       "The recipe alternates inference to create supervision with training to change weights. It relies on enough useful initial reasoning to start bootstrapping.",
       "loop",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Why a solved problem can still be noisy",
-      "With five possible answers, an uninformed guess is right about one time in five. A plausible explanation could therefore survive by luck. Adding a hint makes it easier to find useful explanations but can also encourage post-hoc justifications. The arithmetic experiments can examine explicit calculation steps, whereas commonsense explanations are harder to verify automatically from their conclusion.",
+      "With five possible answers, an uninformed guess is right about one time in five. A plausible explanation could therefore survive by luck. Adding a hint makes it easier to find useful explanations but can also encourage post-hoc justifications. The arithmetic experiments can examine explicit calculation steps, whereas commonsense explanations are harder to verify automatically from their conclusion.\nSuppose every answer has five options. A random guesser can choose the correct option in about 20 of 100 trials on average, even when its explanatory text is useless. Some of its confident explanations therefore survive. Using a checked arithmetic step, a verified claim, or a separate annotation could help distinguish stronger explanations, but each adds a resource that basic STaR does not require. The attraction of this procedure is that correct answers already available in a dataset can still produce a useful training signal.",
       "STaR’s selection signal can improve end answers while leaving explanation fidelity uncertain. The authors separately consider how people judge the rationales.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare the GPT-J training variants",
-      "On the CommonsenseQA development set, directly fine-tuned GPT-J reached 60.0% accuracy. STaR without rationalization reached 68.8%, and with rationalization reached 72.5%. The final model using rationalization trained on examples covering 86.7% of the training set. The result compares complete training procedures that can differ in both example composition and supervision type.",
+      "On the CommonsenseQA development set, directly fine-tuned GPT-J reached 60.0% accuracy. STaR without rationalization reached 68.8%, and with rationalization reached 72.5%. The final model using rationalization trained on examples covering 86.7% of the training set. The result compares complete training procedures that can differ in both example composition and supervision type.\nThe direct baseline learns to output the answer label from the question. The STaR runs learn to output both an explanation and the final label when producing a successful answer. Development accuracy measures a held-aside partition, so it can compare the final behavior of those procedures on questions that were not in the training pairs. The coverage percentages report the fraction of training questions with a passing generated trace. A larger coverage is an opportunity to practice more kinds of problems, rather than another accuracy score.",
       "The benchmark checks answer choice. Its scores cannot establish that all generated rationales correctly describe their corresponding reasoning.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Can practice reach harder sums?",
-      "On n-digit addition the paper tracks accuracy by difficulty across rounds. Easy sums can enter the training data first, while longer sums remain absent when no attempt reaches the right answer. Hinted repairs can supply examples at a difficulty the unhinted model would rarely solve. The training signal can then include carries spanning more positions.",
+      "On n-digit addition the paper tracks accuracy by difficulty across rounds. Easy sums can enter the training data first, while longer sums remain absent when no attempt reaches the right answer. Hinted repairs can supply examples at a difficulty the unhinted model would rarely solve. The training signal can then include carries spanning more positions.\nA curriculum is an order in which examples become available for learning. In this case it can emerge from the filter. Early in training, simple sums are more likely to pass and fill the practice set. If the model keeps missing every multiple-carry example, it can keep training without seeing any valid traces of that kind. Providing the target temporarily can produce some usable examples at the missing difficulty level. The later unhinted test checks whether the model learned to handle that new pattern.",
       "A checked answer key and tractable target-conditioned explanations help this process. Tasks with ambiguous answers need another filtering criterion.",
       "grid",
       [
@@ -187,6 +187,6 @@
   ],
   "check": [
     "A model explains a correct multiple-choice option using an incorrect fact. Would the basic STaR filter catch it?",
-    "It would accept the sample if the final option matches the key. Checking intermediate claims would require another source of supervision or verification."
+    "It would accept the sample if the final option matches the key. Checking intermediate claims would require another source of supervision or verification.\nFor instance, the model could pick the correct animal and then justify it using a habitat fact about a different species. That still produces a matching option. If the explanation is going to serve as reliable instructional text, inspect the intermediate factual claims independently, not just the option letter."
   ]
 }

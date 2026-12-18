@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Watch a shared quantization group absorb a scale change",
-      "text": "For a toy pair of positive weights 0.6 and 1, use four intervals across the group’s largest weight. Scale the first channel by 1, 2, or 3 and divide its input by the same factor. The first weight may round closer in original units. Once it determines the group range, the second weight’s quantization steps change too.",
+      "text": "For a toy pair of positive weights 0.6 and 1, use four intervals across the group’s largest weight. Scale the first channel by 1, 2, or 3 and divide its input by the same factor. The first weight may round closer in original units. Once it determines the group range, the second weight’s quantization steps change too.\nFollow the blue and green positions together. When the first scaled weight becomes the group maximum, it changes the spacing even for the unchanged second input term. Recover each weight in original units before comparing the errors. The extra resolution intended for one channel need not help every term in the group.",
       "page": 4,
       "ref": "§3.2 · Equation 3 and Table 2",
       "figure": {
@@ -41,7 +41,7 @@ export default {
     },
     {
       "heading": "Find salience by watching activations",
-      "text": "Two weights have identical rounding errors of 0.1. The first input channel often has magnitude 8 in an invented calibration sample, while the second is usually around 1. On a sample with magnitudes 8 and 1, the corresponding absolute output changes from those individual terms are 0.8 and 0.1. Equal weight errors produce different effects.",
+      "text": "Two weights have identical rounding errors of 0.1. The first input channel often has magnitude 8 in an invented calibration sample, while the second is usually around 1. On a sample with magnitudes 8 and 1, the corresponding absolute output changes from those individual terms are 0.8 and 0.1. Equal weight errors produce different effects.\nFor equal weight errors, the ratio of magnitudes eight to one predicts the same eightfold ratio in isolated term error on these inputs. Real layer output adds terms, so different errors can partly cancel. This is why typical activation helps choose scales and the procedure still checks the layer output itself.",
       "page": 3,
       "ref": "§3.1 · Figure 2",
       "figure": {
@@ -76,7 +76,7 @@ export default {
     },
     {
       "heading": "Tune scales using the whole layer output",
-      "text": "Assume two channels have calibration magnitudes 4 and 1. In the paper’s stated search family, α equal to zero leaves both scales at 1. At α equal to one half, they become 2 and 1. At one, they become 4 and 1. Each option is tried after quantization and scored for resulting layer output error.",
+      "text": "Assume two channels have calibration magnitudes 4 and 1. In the paper’s stated search family, α equal to zero leaves both scales at 1. At α equal to one half, they become 2 and 1. At one, they become 4 and 1. Each option is tried after quantization and scored for resulting layer output error.\nA zero exponent makes any positive average magnitude into scale one. At one half, four becomes two. At one, four stays four. Treat this as a small set of testable interventions. The candidate exponent matters through quantized predictions, because changing scales by itself preserves the unrounded linear product.",
       "page": 5,
       "ref": "§3.3 · Equations 4 and 5",
       "figure": {
@@ -111,7 +111,7 @@ export default {
     },
     {
       "heading": "Follow a packed weight into the matrix product",
-      "text": "Four 4-bit values use 16 bits in a toy packed block. If they were each saved as FP16, the four values would use 64 bits. The runtime unpacks the small integers, applies the appropriate scale and offset, and feeds the recovered values to its arithmetic. A SIMD layout can recover several values in parallel on supported processors.",
+      "text": "Four 4-bit values use 16 bits in a toy packed block. If they were each saved as FP16, the four values would use 64 bits. The runtime unpacks the small integers, applies the appropriate scale and offset, and feeds the recovered values to its arithmetic. A SIMD layout can recover several values in parallel on supported processors.\nA nibble is four bits. Four nibbles fit into sixteen bits before grouping metadata, compared with sixty-four bits for four FP16 values. The hardware layout decides how easily those codes can be read as several values and combined with their scale while computing.",
       "page": 6,
       "ref": "§4.2 · Figure 4, SIMD-aware packing",
       "figure": {
@@ -158,7 +158,7 @@ export default {
     },
     {
       "heading": "Locate a potential bandwidth win",
-      "text": "Figure 3 uses the RTX 4090’s 1 TB/s memory bandwidth and 165 TFLOP/s peak to explain why arithmetic intensity matters. In the bandwidth-limited region, one operation per byte offers about 1 TFLOP/s, and four operations per byte offer about 4 TFLOP/s. Both lie well below the peak compute rate.",
+      "text": "Figure 3 uses the RTX 4090’s 1 TB/s memory bandwidth and 165 TFLOP/s peak to explain why arithmetic intensity matters. In the bandwidth-limited region, one operation per byte offers about 1 TFLOP/s, and four operations per byte offer about 4 TFLOP/s. Both lie well below the peak compute rate.\nA roofline is an upper bound on compute rate from the device’s throughput and memory bandwidth. Arithmetic intensity is operations per byte moved. In the memory-limited part, multiplying that intensity by available bytes per second gives attainable operations per second in the idealized account.",
       "page": 5,
       "ref": "§4.1 · Figure 3, RTX 4090 roofline",
       "figure": {

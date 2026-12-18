@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Keep attention inside one image while packing a batch',page:3,ref:'§2.2 · Figure 2',
-      text:'For efficient encoding, Pixtral can pack patches from multiple pictures into one attention input. A block-diagonal mask lets a patch read the other patches from its own picture. In an invented pack with two images of two patches each, select a query row and see which keys remain available. The decoder later receives the encoded pictures alongside the words.',
+      text:"For efficient encoding, Pixtral can pack patches from multiple pictures into one attention input. A block-diagonal mask lets a patch read the other patches from its own picture. In an invented pack with two images of two patches each, select a query row and see which keys remain available. The decoder later receives the encoded pictures alongside the words.\nMove from the second patch to the third. This crosses from image A to image B, and the allowed keys move to the new block. Packing increases processing efficiency while the mask keeps unrelated images separated for that layer.",
       figure:{
         label:'Query patch',min:1,max:4,step:1,value:2,h:259,
         alt:'A thick outline moves through attention matrix rows. Only the two cells belonging to the same image are colored.',
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading:'Count a more expensive picture in a shared context',page:4,ref:'§2 · Figure 3',
-      text:'A large picture consumes more patch positions than a small one. For an invented 6 by 4 patch grid, there are 24 patch tokens, three between-row markers, and one end marker, totaling 28. A second picture with a 2 by 3 grid contributes nine more positions. Within the same combined context window, earlier messages and eventual generated text must also fit.',
+      text:"A large picture consumes more patch positions than a small one. For an invented 6 by 4 patch grid, there are 24 patch tokens, three between-row markers, and one end marker, totaling 28. A second picture with a 2 by 3 grid contributes nine more positions. Within the same combined context window, earlier messages and eventual generated text must also fit.\nAdd the counts from the first and second images before including text. A larger image can claim more than one small picture in the example. That matters when a prompt needs to retain the original question and many turns alongside the photos.",
       figure:{
         label:'Input elements',kind:'shares',names:['First image','Second image','Text'],
         frames:[[28,0,0],[28,9,0],[28,9,11]],
@@ -43,7 +43,7 @@ export default {
     },
     {
       heading:'Check two instructions across image turns',page:11,ref:'§5 · Figure 8',
-      text:'Figure 8 gives a qualitative example of multiple-image instruction following. In a toy task a menu photo identifies two vegetarian meals and a separate receipt lists their prices. The first user asks for meal names. The follow-up asks for a two-column table with prices. Correctness now depends on joining matching names from both images and using a table format rather than simply recalling one earlier price.',
+      text:"Figure 8 gives a qualitative example of multiple-image instruction following. In a toy task a menu photo identifies two vegetarian meals and a separate receipt lists their prices. The first user asks for meal names. The follow-up asks for a two-column table with prices. Correctness now depends on joining matching names from both images and using a table format rather than simply recalling one earlier price.\nThe last step requires agreement with what was already discovered about the meals. Check that the two names in the output table are drawn from the first image and each listed price from the second rather than losing one constraint.",
       figure:{
         label:'Conversation state',kind:'tokens',names:['Menu','Names','Receipt','Prices','Table'],
         frames:[[2,4,0,0,0],[2,2,2,1,0],[2,2,2,2,4]],
@@ -53,7 +53,7 @@ export default {
     },
     {
       heading:'Recognize when flexible parsing becomes too generous',page:8,ref:'§4.3 · Table 5',
-      text:'The paper evaluates progressively looser response parsers. For ChartQA, Qwen2-VL 7B rises from 41.2 under the baseline parser to 73.8 in Flexible Level 1. The displayed 77.5 uses Flexible Level 3, which can mark a response containing “6000” right when the expected string is “6”. This makes the last setting a generous diagnostic upper bound rather than a fair estimate of semantic correctness.',
+      text:"The paper evaluates progressively looser response parsers. For ChartQA, Qwen2-VL 7B rises from 41.2 under the baseline parser to 73.8 in Flexible Level 1. The displayed 77.5 uses Flexible Level 3, which can mark a response containing “6000” right when the expected string is “6”. This makes the last setting a generous diagnostic upper bound rather than a fair estimate of semantic correctness.\nThe final gain in the plotted score comes from accepting a looser string match on the existing answers. A valid short equivalent may deserve credit, while a wrong longer number does not. The parser alone cannot always tell them apart.",
       figure:{
         label:'ChartQA parser',kind:'trace',names:['Baseline','Flexible 1','Flexible 2','Flexible 3'],
         frames:[[41.2,null,null,null],[41.2,73.8,73.8,null],[41.2,73.8,73.8,77.5]],
@@ -63,7 +63,7 @@ export default {
     },
     {
       heading:'Interpret the vision-encoder ablation',page:8,ref:'§4.4 · Figure 6',
-      text:'The report compares its vision encoder with CLIPA while initializing the same Mistral-Nemo decoder in short-horizon instruction tuning experiments. A document question can depend on a tiny currency symbol, while a natural-image question can depend mostly on a large visible object. Figure 6 reports stronger document understanding with the Pixtral encoder in this comparison, with similar performance on the plotted natural-image task.',
+      text:"The report compares its vision encoder with CLIPA while initializing the same Mistral-Nemo decoder in short-horizon instruction tuning experiments. A document question can depend on a tiny currency symbol, while a natural-image question can depend mostly on a large visible object. Figure 6 reports stronger document understanding with the Pixtral encoder in this comparison, with similar performance on the plotted natural-image task.\nA receipt question can demand very fine reading, while recognizing a single large object in a photo can succeed with coarser evidence. Holding the decoder constant for the compared runs helps attribute the measured difference to the vision choice under study.",
       figure:{
         label:'Evidence needed',kind:'tokens',names:['Page','Tiny text','Object','Compare'],
         frames:[[2,1,0,0],[2,2,1,0],[2,2,2,4]],

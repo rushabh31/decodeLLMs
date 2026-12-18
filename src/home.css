@@ -21,7 +21,7 @@ img,svg{display:block;max-width:100%}
 .skip:focus{top:10px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
 nav,.logo,.tools,.tools a,button,.field,.sort,.summary,.results,.meta,footer,footer a{display:flex;align-items:center}
-nav{height:var(--header);justify-content:space-between}
+header nav{height:var(--header);justify-content:space-between}
 .logo{font-size:24px;font-weight:800;letter-spacing:-1px;gap:9px}
 .logo svg{width:29px}
 .tools{gap:32px;font-weight:600;font-size:15px}
@@ -63,7 +63,16 @@ h1 span:after{content:"";position:absolute;bottom:-1px;left:-.01em;width:102%;he
 #erase{position:absolute;right:0;width:44px;height:44px;justify-content:center;color:var(--dim)}
 #erase:hover{color:var(--ink)}
 .results,footer{justify-content:space-between}
-.results{margin:8px 0 14px}
+.results{margin:8px 0 14px;gap:8px;outline:none}
+.result-tools,.total,#pagination a,#page-numbers{display:flex;align-items:center}
+.result-tools{gap:22px}
+.sort.size::after{content:'';position:absolute;right:-12px;border-right:1px solid var(--line);height:18px}
+.total{position:relative;gap:6px;min-height:44px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total .down{color:var(--purple);width:18px;pointer-events:none}
+#jump-page{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#jump-page[hidden]+.down{display:none}
+.results:focus-visible .total,.total:focus-within{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px}
+.total:has(#jump-page:not([hidden])):hover{color:var(--purple)}
 .summary{gap:16px}
 .summary strong{font-weight:800;font-size:23px;letter-spacing:-.035em}
 #reset,.empty a,.empty button{font-size:15px;color:var(--purple);min-height:44px}
@@ -149,6 +158,14 @@ footer .icon{width:16px}
   .results{margin:0 0 10px}
   .summary strong{font-size:20px}
   .summary{gap:12px}
+  .result-tools{gap:14px}
+  .sort.size::after{right:-8px}
+}
+@media(max-width:710px){
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .summary,.result-tools{justify-content:space-between}
+  .sort.size::after{display:none}
+  .size select{padding-left:0}
 }
 @media(max-width:610px){
   .hero{display:flex;flex-direction:column;text-align:center;gap:14px;margin:32px auto 6px}
@@ -195,3 +212,38 @@ footer .icon{width:16px}
 footer.wrap .more{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){footer.wrap{flex-wrap:wrap}}
 @media(max-width:400px){.logo{font-size:19px}footer.wrap .more{gap:13px}}
+
+/* Keep a familiar window of pages, with the beginning and end in reach. */
+#pagination{margin:44px auto 0;justify-content:center;gap:22px;min-height:44px;font-size:16px;font-weight:600}
+#pagination a{justify-content:center;gap:9px;height:44px;min-width:44px;border-radius:12px;touch-action:manipulation}
+#pagination a[rel]{color:var(--purple);min-width:110px;padding-inline:9px}
+#pagination a[aria-disabled]{color:var(--dim);opacity:.68;cursor:default}
+#page-numbers{gap:6px;font-variant-numeric:tabular-nums}
+#page-numbers span{color:var(--dim);width:32px;text-align:center;letter-spacing:.08em}
+#pagination a[aria-current]{color:var(--bg,#fff);background:var(--purple);font-weight:800}
+#pagination a:focus-visible{outline-offset:1px}
+@media(hover:hover){
+  #pagination a[href]:not([aria-current]):hover{background:var(--soft);color:var(--purple)}
+}
+@media(max-width:740px){
+  #pagination{margin-top:32px;gap:10px}
+  #pagination a[rel]{min-width:auto;padding-inline:5px}
+  #page-numbers{gap:3px}
+}
+@media(max-width:610px){
+  #pagination{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;font-size:15px}
+  #page-numbers{grid-area:1/1/2/-1;justify-content:center}
+  #pagination a[rel]{background:var(--soft)}
+  #pagination a[aria-disabled]{background:none}
+}
+@media(max-width:370px){
+  #page-numbers{gap:0}
+  #page-numbers a{flex:1;min-width:0;max-width:44px}
+  .summary strong{font-size:17px}
+  .total{gap:3px}
+  .total .down{width:16px}
+  #reset{font-size:13px}
+}
+@media(forced-colors:active){
+  #pagination a[aria-current]{border:3px solid Highlight}
+}

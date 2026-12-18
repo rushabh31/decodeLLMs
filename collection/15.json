@@ -5,11 +5,11 @@
   "authors": "Rylan Schaeffer, Brando Miranda and Sanmi Koyejo",
   "concept": "Metric sensitivity",
   "headline": "Can a scoring rule create a sudden leap?",
-  "intro": "A student writes a five-digit answer with one wrong digit. Exact-match grading gives it the same zero as a completely wrong number. What would a scale curve look like if every review used only that rule?",
+  "intro": "A student writes a five-digit answer with one wrong digit. Exact-match grading gives it the same zero as a completely wrong number. What would a scale curve look like if every review used only that rule?\n\nThe authors ask whether the model’s answers changed abruptly or whether the way we turn those answers into numbers made them look that way. They test the distinction by rescoring the same predictions.",
   "sections": [
     [
       "Grade one answer in two different ways",
-      "Take the target “42618” and a prediction “42619”. The exact-match score is zero because the strings differ. The edit distance is one, since a single replacement fixes the prediction. Keep the output itself fixed and change only these two scoring rules. Now a learning improvement can be visible under one rule and hidden by the other.",
+      "Take the target “42618” and a prediction “42619”. The exact-match score is zero because the strings differ. The edit distance is one, since a single replacement fixes the prediction. Keep the output itself fixed and change only these two scoring rules. Now a learning improvement can be visible under one rule and hidden by the other.\n\nA metric is a recipe that turns answers into numbers. Exact match simply asks whether the prediction is identical to the specified target. An edit distance counts the smallest number of operations needed to fix the answer, such as changing, inserting or removing a token. A token is the piece into which the evaluation splits the generated text. In the toy number example, assume each digit is its own piece.\n\nCheck “42619” against “42618.” There is one change in the last position. Now check “42699.” It takes two replacements. Exact match assigns zero to both, while edit distance records a difference. The model outputs stay the same throughout that comparison.",
       "The paper’s claim concerns how an output becomes a benchmark number. A different score can reveal an improvement without making the original answer correct.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Compound several small chances of being right",
-      "Imagine each of the five digits has a 50 percent chance of being right, independently. Exact success takes five simultaneous hits, giving only about three successful answers per hundred. If individual digits improve smoothly, the chance of an entirely correct result can remain close to zero for much of the curve and rise later.",
+      "Imagine each of the five digits has a 50 percent chance of being right, independently. Exact success takes five simultaneous hits, giving only about three successful answers per hundred. If individual digits improve smoothly, the chance of an entirely correct result can remain close to zero for much of the curve and rise later.\n\nStart with a simpler case of two digits. If each has a one-in-two chance of being right and those events are independent, only one of the four equally likely right-or-wrong patterns gives a fully correct answer. For five digits, only one of 32 patterns works. That is why the whole-answer score starts so low even when individual digits are sometimes correct.\n\nIf per-digit accuracy rises from half to three quarters, the five-digit exact rate rises from about 3 percent to about 24 percent. The scoring rule magnifies some later gains. Independence makes the toy calculation easy, while real arithmetic can link mistakes across positions, for example through a wrong carry.",
       "Independence is a teaching assumption. Real generated tokens can have errors that depend on one another.",
       "stack",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Look more closely where the score is low",
-      "A low probability of a complete answer can go undetected in a small test. At a true one percent score, a test with ten items will usually observe no successes. Increase the number of items and rare correct responses can appear. The paper calls this an issue with measurement resolution in addition to the scoring rule.",
+      "A low probability of a complete answer can go undetected in a small test. At a true one percent score, a test with ten items will usually observe no successes. Increase the number of items and rare correct responses can appear. The paper calls this an issue with measurement resolution in addition to the scoring rule.\n\nA small test has coarse resolution. With ten questions, the score can only move in ten-point steps because a single correct answer changes it by one tenth. A model that would solve one question in a hundred often solves none of those ten. Another system with twice that success rate might also get a measured zero on the same-sized test.\n\nAdding more questions gives the evaluator a better chance of noticing rare correct answers. It also helps tell whether an apparent jump comes from a bigger model or from one lucky draw. New examples should still ask the same kind of question, so score changes can be compared without changing what the task requires.",
       "A measured zero still supplies information. Its uncertainty depends on the number of independent test cases and the sampling protocol.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Compare scores on the same generated numbers",
-      "Figure 3 evaluates arithmetic outputs using exact accuracy and token edit distance. For four- and five-digit targets, the accuracy figure looks much sharper. With the output strings held fixed, token edit distance improves much more smoothly. Figure 4 expands evaluation data and detects above-chance performance for the smaller models in the tested GPT family.",
+      "Figure 3 evaluates arithmetic outputs using exact accuracy and token edit distance. For four- and five-digit targets, the accuracy figure looks much sharper. With the output strings held fixed, token edit distance improves much more smoothly. Figure 4 expands evaluation data and detects above-chance performance for the smaller models in the tested GPT family.\n\nThis comparison controls for how the models answered. The study takes the same arithmetic outputs and applies a strict all-correct test and a measure based on edits. If the exact score is flat for early models while the edit score improves, then the generated strings already contain some progress that the all-correct test hides.\n\nThe authors also expand the set of arithmetic questions. Adding questions increases measurement resolution while holding the trained model fixed. It can uncover correct answers that were previously too rare to count.",
       "A metric intervention is especially informative when it leaves generation untouched. The comparison then isolates what the scoring rule does to the curve.",
       "fork",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Check the effect beyond large language models",
-      "To show the measurement mechanism can travel, the authors build examples in other model families and tasks. One example studies reconstruction with nonlinear autoencoders, which compress and rebuild inputs. Converting a graded reconstruction error into a thresholded success score can create a sharp onset as model size changes. The underlying errors still reveal gradual improvement.",
+      "To show the measurement mechanism can travel, the authors build examples in other model families and tasks. One example studies reconstruction with nonlinear autoencoders, which compress and rebuild inputs. Converting a graded reconstruction error into a thresholded success score can create a sharp onset as model size changes. The underlying errors still reveal gradual improvement.\n\nAn autoencoder is a model that packs an example into a shorter internal form and then tries to rebuild it. Consider squeezing a small image into a few numbers and returning a slightly blurrier image. Reconstruction error measures differences between the original and new pixels.\n\nIf a test declares success only when the error drops below a fixed limit, models with gradually improving reconstructions can appear to leap from all failures to successes as more images cross that line. This controlled experiment makes the measurement mechanism visible.",
       "An induced jump in a controlled example establishes a possible explanation. Whether it explains a given task requires examining that task’s outputs.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the frequency counts with their denominator",
-      "The meta-analysis checks preferred BIG-Bench scoring rules. Of 39 preferred metrics, at most five show emergence under the computed score, and four show it in the authors’ hand-annotated source set. Over 92 percent of those hand-annotated cases fall under either Multiple Choice Grade or Exact String Match. These are counts under an emergence criterion and benchmark selection.",
+      "The meta-analysis checks preferred BIG-Bench scoring rules. Of 39 preferred metrics, at most five show emergence under the computed score, and four show it in the authors’ hand-annotated source set. Over 92 percent of those hand-annotated cases fall under either Multiple Choice Grade or Exact String Match. These are counts under an emergence criterion and benchmark selection.\n\nThe reported 92 percent uses hand-annotated cases as its denominator. It is the share of those marked cases associated with two scoring rules. All models and all tasks would give much broader denominators.\n\nThe study also applies a numerical detection method to the larger set of preferred metrics, yielding a different count of flagged rules. These two views reinforce the idea that particular metrics often produce sharp-looking curves, while leaving room for differences in which tasks, model families and scoring methods appear together.",
       "A concentration under these metrics is consistent with the proposed explanation. Some metric and task pairings are more common than others.",
       "filter",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Keep both views when the decision needs both",
-      "For arithmetic used in billing, a one-digit error may be costly, so the exact score answers a real question. A graded score can describe how training changes the outputs before that operational threshold. Reporting both views and running tests at close model scales helps readers tell a thresholded decision from a strong claim about the underlying model.",
+      "For arithmetic used in billing, a one-digit error may be costly, so the exact score answers a real question. A graded score can describe how training changes the outputs before that operational threshold. Reporting both views and running tests at close model scales helps readers tell a thresholded decision from a strong claim about the underlying model.\n\nDifferent users need different measures. A misplaced digit on a bill can make the whole bill wrong, so an exact score protects that requirement. A model developer diagnosing progress can still benefit from knowing whether mistakes are scattered throughout answers or concentrated at the final digit.\n\nGive both views the same generated responses. If both curves remain sharp after enlarging the test and adding intermediate model sizes, the evidence goes beyond a single scoring artifact and calls for more investigation.",
       "The paper puts the burden on explanations of specific jumps. It does not show that underlying discontinuities are impossible.",
       "merge",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "If you double the test set and still see a jump under both exact and graded scores, does the paper’s explanation automatically settle it?",
-    "No. The jump would survive the two tests shown here. You would need finer scales, more output analysis, or a different explanation."
+    "No. The jump would survive the two tests shown here. You would need finer scales, more output analysis, or a different explanation.\n\nA remaining jump could come from a genuine behavioral change, another measurement assumption or an unobserved part of the scale curve. Compare examples around the transition and run more checkpoints near it before settling on one explanation."
   ]
 }

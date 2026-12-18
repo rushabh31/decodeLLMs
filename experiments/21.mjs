@@ -1,6 +1,6 @@
 export default {
   heading:'Try changing the second expert chosen',
-  text:'Use an invented four-expert layer with top-two routing. Scores for A, B and D stay at 4, 2 and 0. Move C’s score. Check which two experts run and how the weight assigned to each changes.',
+  text:"Use an invented four-expert layer with top-two routing. Scores for A, B and D stay at 4, 2 and 0. Move C’s score. Check which two experts run and how the weight assigned to each changes.\n\nStart with C’s score at one. A and B are the only rows that have a mix share. Move to two, where C ties B, then to three, where it overtakes B and enters the pair. Finally, raise it above A to watch the same pair remain selected while the heavier share switches to the other expert.",
   figure:{
     label:'Expert C routing score',min:0,max:5,step:1,value:3,h:238,
     alt:'The bar for one expert moves past the others, changing the two selected experts and their normalized weights.',
@@ -22,5 +22,5 @@ export default {
       return `With C at ${v}, experts A and ${chosen} run. Their shares are ${pct.toFixed(1)}% and ${(100-pct).toFixed(1)}%.`
     }
   },
-  after:'C takes the second slot when its score exceeds two. Changing C’s score can also change the blend even when the selected pair stays fixed.'
+  after:"C takes the second slot when its score exceeds two. Changing C’s score can also change the blend even when the selected pair stays fixed.\n\nThere are two separate changes to watch. Crossing the boundary into the winning pair causes one expert to start and another to stop. Adjusting the scores while the winners stay the same shifts the percentages between those two outputs. This lets a sparse model make a discrete routing choice and still blend the selected feature vectors smoothly within a fixed pair."
 }

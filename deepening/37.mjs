@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Measure how far one sampled token moved from the reference",
-      "text": "DeepSeekMath regularizes the updated policy with an estimator involving a reference probability. At one prefix, keep the reference probability of “multiply” at 0.20 and vary its current probability. Compute r = reference divided by current, then r − ln r − 1. The value is zero when r equals one. The estimator is one contribution, averaged over sampled tokens to estimate KL divergence. The policy’s reward advantage and ratio against its sampling snapshot are separate parts of the update.",
+      "text": "DeepSeekMath regularizes the updated policy with an estimator involving a reference probability. At one prefix, keep the reference probability of “multiply” at 0.20 and vary its current probability. Compute r = reference divided by current, then r − ln r − 1. The value is zero when r equals one. The estimator is one contribution, averaged over sampled tokens to estimate KL divergence. The policy’s reward advantage and ratio against its sampling snapshot are separate parts of the update.\n\nAt the setting of 20%, the reference and current probability match for the illustrated token. Moving either above or below that number gives a positive contribution. The formula is one estimator used to penalize changes to an entire distribution.",
       "page": 14,
       "ref": "§4.1.1 · Equation 4",
       "figure": {
@@ -34,7 +34,7 @@ export default {
     },
     {
       "heading": "See why clipping behaves differently for wins and losses",
-      "text": "In the policy term the algorithm takes the lower value of two products. One uses the raw current-to-old ratio and one clamps that ratio between 0.8 and 1.2 in the toy setting. For advantage +1 and ratio 1.4 it uses +1.2. For advantage −1 and the same ratio, it uses −1.4, because this is a change in the wrong direction for a bad token. The clamp cuts off improvements rather than hiding penalties.",
+      "text": "In the policy term the algorithm takes the lower value of two products. One uses the raw current-to-old ratio and one clamps that ratio between 0.8 and 1.2 in the toy setting. For advantage +1 and ratio 1.4 it uses +1.2. For advantage −1 and the same ratio, it uses −1.4, because this is a change in the wrong direction for a bad token. The clamp cuts off improvements rather than hiding penalties.\n\nTry the negative advantage after the positive one. A ratio above one means the undesirable token became more likely. The original product keeps a stronger penalty on that move because it is worse for the objective.",
       "page": 13,
       "ref": "§4.1.1 · Equation 3",
       "figure": {
@@ -73,7 +73,7 @@ export default {
     },
     {
       "heading": "Add future step rewards only after the current token",
-      "text": "Process supervision attaches a normalized score to each completed reasoning step. Suppose the token boundaries are three steps graded +0.8, −0.6 and +0.1 after standardization. Tokens before the first boundary receive +0.3 from summing all future step scores. Tokens after that boundary receive −0.5 from the last two. A token after the second boundary receives +0.1.",
+      "text": "Process supervision attaches a normalized score to each completed reasoning step. Suppose the token boundaries are three steps graded +0.8, −0.6 and +0.1 after standardization. Tokens before the first boundary receive +0.3 from summing all future step scores. Tokens after that boundary receive −0.5 from the last two. A token after the second boundary receives +0.1.\n\nAn early token’s future includes all three graded steps. Once the first boundary is past, its score no longer belongs in the sum for the current token. This difference follows from the timing of the step rewards.",
       "page": 14,
       "ref": "§4.1.3 · Process supervision",
       "figure": {
@@ -112,7 +112,7 @@ export default {
     },
     {
       "heading": "Train a corpus filter before training the reasoner",
-      "text": "DeepSeekMath begins by collecting math text. The authors train a fastText classifier on mathematical pages and use it to rank a deduplicated web collection. They look for domains with a high share of selected pages, annotate useful URL areas and feed additional examples into the next search iteration. The finished set contains 35.5 million pages and roughly 120 billion tokens. This selection process belongs to pretraining, before the instruction or reinforcement stages.",
+      "text": "DeepSeekMath begins by collecting math text. The authors train a fastText classifier on mathematical pages and use it to rank a deduplicated web collection. They look for domains with a high share of selected pages, annotate useful URL areas and feed additional examples into the next search iteration. The finished set contains 35.5 million pages and roughly 120 billion tokens. This selection process belongs to pretraining, before the instruction or reinforcement stages.\n\nA classifier is a model used to categorize or rank inputs. The page filter is used to find math material for the base model’s text prediction practice. It does not score the reinforcement answers shown later.",
       "page": 5,
       "ref": "§2.1 · Figure 2",
       "figure": {
@@ -159,7 +159,7 @@ export default {
     },
     {
       "heading": "Tell the two snapshots apart in an iterative run",
-      "text": "Algorithm 1 fixes a reference at the start of an outer iteration and refreshes the sampling policy more often, before generating each training group. Only the live policy is updated during the inner loop. For a toy token the live probability can move from 0.20 to 0.24 while both snapshots are 0.20. When the next group is generated, the sampler may become 0.24 and the reference can remain 0.20.",
+      "text": "Algorithm 1 fixes a reference at the start of an outer iteration and refreshes the sampling policy more often, before generating each training group. Only the live policy is updated during the inner loop. For a toy token the live probability can move from 0.20 to 0.24 while both snapshots are 0.20. When the next group is generated, the sampler may become 0.24 and the reference can remain 0.20.\n\nThe snapshot used to sample an answer is a record of how the answer was generated. If it moved together with the live model during optimization, the displayed ratio would always read one and would lose its comparison point.",
       "page": 14,
       "ref": "§4.1.4 · Algorithm 1",
       "figure": {

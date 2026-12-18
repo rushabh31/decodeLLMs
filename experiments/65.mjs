@@ -1,6 +1,6 @@
 export default {
   heading:'Try checking a patch for two kinds of failure',
-  text:'Move between four invented patch candidates for a temperature converter. There are two tests for the reported bug and three tests that worked before. A candidate resolves the issue only when it passes both groups.',
+  text:"Move between four invented patch candidates for a temperature converter. There are two tests for the reported bug and three tests that worked before. A candidate resolves the issue only when it passes both groups.\nBefore moving to the next candidate, decide what its green cells actually establish. In the first row they establish a fix for the reported examples. In the second row they establish that selected old behavior still passes its tests.",
   figure:{
     label:'Patch candidate',min:1,max:4,step:1,value:3,h:236,
     alt:'Two rows of test cells switch between a green tick and a red cross for each patch.',
@@ -23,5 +23,5 @@ export default {
       return ['Candidate 1 preserves old behavior and fixes neither failing test.','Candidate 2 fixes one of the two failing tests and preserves old behavior.','Candidate 3 fixes both failing tests but breaks an existing behavior.','Candidate 4 passes all five tests and resolves this toy issue.'][v-1];
     }
   },
-  after:'Candidate 3 illustrates why the reported bug alone is an incomplete check. Candidate 4 passes every test in the evaluation, with behavior outside those tests still unmeasured.'
+  after:"Candidate 3 illustrates why the reported bug alone is an incomplete check. Candidate 4 passes every test in the evaluation, with behavior outside those tests still unmeasured.\nCompare patches two and three. One leaves part of the bug and the other adds a regression. Those are different reasons to try another edit. The last candidate meets both sets of conditions, even though the diagram does not disclose how its code was written."
 };

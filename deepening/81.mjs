@@ -31,7 +31,7 @@ export default {
     },
     note:'One rotation wraps around. The model can use a combination of speeds to distinguish distances that either clock alone could confuse.'
    },
-   after:'Try gaps four and eight. The fast hand points straight up in both cases. The second hand now changes the sign of its contribution to the dot product. This is why discarding all but one clock loses information.'
+   after:'Try gaps four and eight. The fast hand points straight up in both cases. The second hand now changes the sign of its contribution to the dot product. This is why discarding all but one clock loses information.\nThese arrows held the word meanings constant. In a real sentence the key for “red” and the key for “blue” already contain different numbers before any rotation. The final score reflects both content and position.'
   },
   {
    heading:'Which distances survive a fourfold stretch?',
@@ -43,7 +43,7 @@ export default {
     captions:['Start with 1, 16.5 and 40 turns. Each row covers the same number of tokens.','Uniform interpolation divides all three counts by four. Even the fastest hand now makes just ten turns.','The ramp keeps the slow hand stretched, restores all forty fast turns and gives the middle hand 10.3125 turns.'],
     note:'These are constructed frequencies. The comparison isolates the interpolation part of YaRN before attention scaling.'
    },
-   after:'Look at the slowest row. One quarter turn over the old span becomes one full turn over the extended span. It can now cover the longer sequence without exploring new angles.'
+   after:'Look at the slowest row. One quarter turn over the old span becomes one full turn over the extended span. It can now cover the longer sequence without exploring new angles.\nA common error is to stretch the wavelength and the frequency in the same direction. The slower hand needs four times as many tokens to complete one turn, so its wavelength grows while its frequency shrinks.'
   },
   {
    heading:'What does a sharper attention distribution buy?',
@@ -55,7 +55,7 @@ export default {
     captions:['With one competitor the leading clue takes 88.1% of the weight.','Nine competitors together hold the majority even though each one still scores zero.','Sharpening gives the clue about 59.8%. The original split is only partly restored.'],
     note:'This two-group calculation uses invented scores and rounded percentages. The temperature multiplies every score by the same positive constant, so the winning key stays the same.'
    },
-   after:'What if the leading key points to an irrelevant sentence? Sharpening still boosts it. Adjusting the distribution cannot correct a bad ranking.'
+   after:'What if the leading key points to an irrelevant sentence? Sharpening still boosts it. Adjusting the distribution cannot correct a bad ranking.\nYou can check the dilution effect without softmax arithmetic. Give every clue exactly the same score. With two clues each receives half the attention. With ten, each receives one tenth. Scaling equal scores leaves them tied.'
   },
   {
    heading:'Why can yesterday’s cached key point the wrong way?',
@@ -67,7 +67,7 @@ export default {
     captions:['At the original speed the key sits at 60° and the query at 120°. Their separation is 60°.','Halve the speed for the query alone. A stale key would now appear perfectly aligned.','Rotate both from their original vectors at 15° per token. The correct gap is 30°.'],
     note:'The paper describes caching the key before the rotary transformation. That allows both vectors to be placed in the current coordinate system.'
    },
-   after:'A fixed scaling rule avoids this particular mismatch because old and new positions always use the same frequencies. The example describes changing scales during inference.'
+   after:'A fixed scaling rule avoids this particular mismatch because old and new positions always use the same frequencies. The example describes changing scales during inference.\nInference means using the trained model to answer a question or continue a passage. The cache is temporary working memory for that particular sequence. Recomputing the rotations changes the current calculation without retraining the model.'
   },
   {
    heading:'Does the extended model still handle short questions?',
@@ -79,7 +79,7 @@ export default {
     captions:['Record the original 7B model. Its MMLU score is 43.8.','At 16×, MMLU falls by 1.3 points and HellaSwag rises by one point.','At 32×, MMLU is 2.1 points below the original. HellaSwag is still 0.6 above it.'],
     note:'These are the reported 7B rows. A blank cell is a result waiting to be revealed. Higher scores are better within each test.'
    },
-   after:'The extension changed both the position rule and the training history. These rows measure the combined outcome. To separate the effects, compare models with matching fine-tuning data, steps and initialization while changing only the position rule.'
+   after:'The extension changed both the position rule and the training history. These rows measure the combined outcome. To separate the effects, compare models with matching fine-tuning data, steps and initialization while changing only the position rule.\nIt also matters how often a change would repeat. A single pair of runs does not tell us how much of a small difference would persist with a different draw of training passages.'
   }
  ]
 }

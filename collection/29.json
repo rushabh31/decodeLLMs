@@ -9,7 +9,7 @@
   "sections": [
     [
       "Store the earlier words for reuse",
-      "During generation, a model adds one token at a time. It saves key and value vectors for earlier tokens in a cache so it can use them again. Keys help match a new query. Values hold information to mix into the result. With four attention heads in an ordinary model, each head has its own set of stored keys and values.",
+      "During generation, a model adds one token at a time. It saves key and value vectors for earlier tokens in a cache so it can use them again. Keys help match a new query. Values hold information to mix into the result. With four attention heads in an ordinary model, each head has its own set of stored keys and values.\n\nSay a decoder has written “The library opens” and now needs the next piece of text. It creates a new **query**, a list of numbers describing what information the current position seeks. It compares that query with the earlier keys. A **key** is a matching representation and a **value** is the information that gets passed along when the match receives some weight.\n\nIf the model then adds “at” and prepares to choose an hour, it needs many of those same key and value lists again. It keeps them in the **KV cache**, temporary storage for the current conversation. The cache saves rebuilding earlier representations on every step, but gives the hardware more to read as the conversation grows. This paper changes how many copies of those lists a layer needs to keep.",
       "Repeat that across many layers and a long prompt. Fetching cached values for each new token can use much of the memory bandwidth.",
       "stack",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Keep different questions with shared memory",
-      "Grouped-query attention keeps all four query heads, the parallel attention channels that ask different questions. Put heads one and two in one group and heads three and four in another. Each group shares one key and value channel. The four heads still get separate attention distributions because their queries can produce different scores against the same keys.",
+      "Grouped-query attention keeps all four query heads, the parallel attention channels that ask different questions. Put heads one and two in one group and heads three and four in another. Each group shares one key and value channel. The four heads still get separate attention distributions because their queries can produce different scores against the same keys.\n\nAn attention **head** is a channel that makes its own comparisons and returns its own weighted mixture. For this exercise, let two heads read one shared binder of opening-hours clues. One head asks about the date and assigns more weight to “Saturday.” The other asks about the location and assigns more weight to “upstairs.” They consult the same contents while reaching different mixtures because their query vectors differ.\n\nOrdinary multi-head attention would give both heads separate key and value lists. Grouped-query attention gives them a shared pair. There is still a separate score row for each of the two queries. As you look at the diagram, count which arrows share a source without counting those query rows as if they had been combined.",
       "This toy layout halves the number of cached key and value channels. The queries themselves keep their own learned projections.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Convert a model that already knows language",
-      "A checkpoint is the set of saved model weights. Start with a checkpoint that has four key projections. For the new first group, average the weights of the old first and second key projections. Do the same separately for their value projections. Make the second group from the other pair. Then continue training so the model can adapt to the shared channels.",
+      "A checkpoint is the set of saved model weights. Start with a checkpoint that has four key projections. For the new first group, average the weights of the old first and second key projections. Do the same separately for their value projections. Make the second group from the other pair. Then continue training so the model can adapt to the shared channels.\n\nA **projection** is a learned transformation that turns one list of features into another. In a simple case it multiplies by stored weights and sums the products. The conversion works on those weights before the model reads a new conversation. If one projection gives two times the first feature and another gives four times the second, averaging their weights yields a shared projection that gives one times the first plus two times the second.\n\nThe model still knows a great deal from its original training, but its queries learned to work with their former keys. After pooling, part of the reason for additional training is to adjust to the new matches. Once uptraining is complete, a new task runs with the new weights, and the per-conversation cache starts out empty again.",
       "The average initializes shared projection matrices. Future key and value vectors are computed with those matrices as tokens arrive.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Place grouped attention between its two endpoints",
-      "At one extreme, multi-head attention assigns a distinct key and value head to every query head. At the other, multi-query attention gives every query head the same pair. For eight query heads, choosing two groups produces four queries per group and takes one quarter as many key and value channels as ordinary multi-head attention.",
+      "At one extreme, multi-head attention assigns a distinct key and value head to every query head. At the other, multi-query attention gives every query head the same pair. For eight query heads, choosing two groups produces four queries per group and takes one quarter as many key and value channels as ordinary multi-head attention.\n\nCount query heads and stored pairs separately. With eight query heads, eight groups means every head keeps its own key and value pair. Reducing to two groups gives a pair to each set of four query heads. Reducing to one group makes all eight read the same pair. Both changes preserve the eight output mixtures. The difference is how much independent stored information the different queries can ask for.",
       "The paper’s name GQA-G counts key and value groups. GQA-1 is multi-query, and GQA-H with H query heads is full multi-head attention.",
       "tree",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Adapt the structure with a short extra run",
-      "The authors start from public T5.1.1 checkpoints and compare different amounts of extra pretraining, called uptraining. The main converted models use 5% as many steps as original pretraining, under the original recipe. They change both decoder self-attention and the bridge from decoder to encoder called cross-attention. The encoder’s own attention stays multi-head.",
+      "The authors start from public T5.1.1 checkpoints and compare different amounts of extra pretraining, called uptraining. The main converted models use 5% as many steps as original pretraining, under the original recipe. They change both decoder self-attention and the bridge from decoder to encoder called cross-attention. The encoder’s own attention stays multi-head.\n\nFor a document summary, decoder self-attention looks at the summary words written so far. Cross-attention lets the next summary position look up the encoded document too. The authors apply the sharing change to both lookup routes in the decoder. Continuing the old pretraining recipe updates the model after that structural change. The five percent is a share of the original step count, not a guarantee of an equally small serving speed change or a promise that any converted checkpoint needs exactly that amount.",
       "Choosing a single original head or randomly initializing the shared projections performed worse than mean pooling in the reported conversion comparisons.",
       "flow",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare measured time with answer quality",
-      "On eight TPUv4 chips, the study times greedy decoding with batch sizes chosen to fit each model. The reported time per sample per chip went from 1.51 seconds for multi-head T5-XXL to 0.28 seconds for grouped attention and 0.24 seconds for multi-query. On TriviaQA, the grouped model’s answer overlap F1 sat between the other two.",
+      "On eight TPUv4 chips, the study times greedy decoding with batch sizes chosen to fit each model. The reported time per sample per chip went from 1.51 seconds for multi-head T5-XXL to 0.28 seconds for grouped attention and 0.24 seconds for multi-query. On TriviaQA, the grouped model’s answer overlap F1 sat between the other two.\n\nA **TPU** is a specialized processor for neural network operations. The reported time depends on how many samples the team fits in each batch and how it divides the model across those processors. **Greedy decoding** selects the highest-probability token at each step. Compare the three systems under that shared selection rule, then ask whether a measured quality gap is acceptable for the task. TriviaQA’s F1 credits overlap between predicted and reference answers, so the result is not a timing measurement.",
       "The figures compare optimized configurations for this hardware and workload. They do not establish a single-context latency multiplier for every serving setup.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Count replicated memory across devices too",
-      "Large models often split their work across chips. A single shared key and value head can have to be repeated on each partition so every query head can read it locally. Grouped attention offers several independent pairs, which can be placed with the query groups that need them. The paper expects this flexibility to matter for larger models.",
+      "Large models often split their work across chips. A single shared key and value head can have to be repeated on each partition so every query head can read it locally. Grouped attention offers several independent pairs, which can be placed with the query groups that need them. The paper expects this flexibility to matter for larger models.\n\nPicture two chips that each own a different half of the queries. With one pair for everyone, both chips may need a local copy, so the number of physical copies can exceed the number of logical pairs. With two groups laid out to match those chips, the first pair can live with the first group and the second with the second. This is why counting distinct vectors is a useful start and device placement matters when translating that count into memory savings.",
       "Going from four cached pairs to two gives a logical twofold memory reduction. Device layouts, copies and other model weights determine the actual savings.",
       "route",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "With 12 query heads and three groups, how many key and value vector pairs do you cache per token, and how many distinct attention distributions can you produce?",
-    "Three cached pairs, one per group. The 12 query heads are still separate, so they can produce 12 different distributions."
+    "Three cached pairs, one per group. The 12 query heads are still separate, so they can produce 12 different distributions.\n\nEach group of four query heads reads one key and value pair. Even if those four heads read exactly the same values, each head draws its own weights from its query and can emphasize a different stored token. The cache count follows the number of groups. The output distribution count follows the number of queries."
   ]
 }

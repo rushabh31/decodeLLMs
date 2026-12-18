@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Why extract from the second response instead of the scratch work?",
-      "text": "In the toy library problem, the scratch work first mentions 3 packs and later concludes that 7 labels remain. The numeric parser in Appendix A.6 takes the first number it finds in the text it receives. If you feed it the whole scratch response, it may extract 3. Instead, the original method copies the prefix and reasoning into a second prompt and asks the model to continue with the answer. The parser then acts on that short new suffix. Switch which text reaches the parser.",
+      "text": "In the toy library problem, the scratch work first mentions 3 packs and later concludes that 7 labels remain. The numeric parser in Appendix A.6 takes the first number it finds in the text it receives. If you feed it the whole scratch response, it may extract 3. Instead, the original method copies the prefix and reasoning into a second prompt and asks the model to continue with the answer. The parser then acts on that short new suffix. Switch which text reaches the parser.\n\nThe original number rule in the appendix scans what it is given. In the raw trace the first digit belongs to the number of packs. The shorter final completion restricts what that simple rule encounters.",
       "page": 18,
       "ref": "Appendix A.6 · Table 11",
       "figure": {
@@ -34,7 +34,7 @@ export default {
     },
     {
       "heading": "Keep the second prompt’s answer format aligned with the task",
-      "text": "The first cue can remain “Let’s think step by step,” while the second cue changes to match the answer format. A numeric answer trigger asks the model to finish with an Arabic numeral. Multiple choice can name the admissible letters. A yes-or-no question can ask for one of those words. Appendix A.5 gives the paper’s actual prompt variants, and Appendix A.6 states how each output type is cleaned for scoring.",
+      "text": "The first cue can remain “Let’s think step by step,” while the second cue changes to match the answer format. A numeric answer trigger asks the model to finish with an Arabic numeral. Multiple choice can name the admissible letters. A yes-or-no question can ask for one of those words. Appendix A.5 gives the paper’s actual prompt variants, and Appendix A.6 states how each output type is cleaned for scoring.\n\nThe first prompt asks for work in every case. The second prompt tells the model what answer shape the task expects. Those two controls can improve different things, such as reasoning trace length and ease of evaluating the result.",
       "page": 18,
       "ref": "Appendix A.5–A.6 · Tables 10–11",
       "figure": {
@@ -77,7 +77,7 @@ export default {
     },
     {
       "heading": "Find an unnecessary last step that spoils correct work",
-      "text": "In a MultiArith error example, a model gets the useful intermediate result, then adds an operation that the question never asked for. A similar invented trace computes twelve labels bought and seven left, then adds the five used labels back and returns twelve. More tokens made a correct intermediate result available but also gave the model another opportunity to misuse it.",
+      "text": "In a MultiArith error example, a model gets the useful intermediate result, then adds an operation that the question never asked for. A similar invented trace computes twelve labels bought and seven left, then adds the five used labels back and returns twelve. More tokens made a correct intermediate result available but also gave the model another opportunity to misuse it.\n\nMark the point before the extra addition. The correct answer already exists there. Continuing the text can lower measured accuracy if the extra step replaces that answer with one solving a different question.",
       "page": 39,
       "ref": "Appendix C.2 · Table 24",
       "figure": {
@@ -124,7 +124,7 @@ export default {
     },
     {
       "heading": "Separate the cue’s effect from the judge’s formatting dependence",
-      "text": "Table 1 reports two answer-extraction settings on MultiArith. With a task-specific extraction cue, direct prompting gives 17.7% and zero-shot CoT gives 78.7%. With the generic answer trigger, they give 22.7% and 79.3%. The reasoning cue helps under both conditions, though the size of the gain depends on how the final completion is elicited and parsed.",
+      "text": "Table 1 reports two answer-extraction settings on MultiArith. With a task-specific extraction cue, direct prompting gives 17.7% and zero-shot CoT gives 78.7%. With the generic answer trigger, they give 22.7% and 79.3%. The reasoning cue helps under both conditions, though the size of the gain depends on how the final completion is elicited and parsed.\n\nWithin each frame the reasoning condition changes while the extraction rule is shared between the two bars. Comparing across frames asks how sensitive the reported benefit is to the final cue, rather than redoing the model training.",
       "page": 6,
       "ref": "§4 · Table 1",
       "figure": {
@@ -159,7 +159,7 @@ export default {
     },
     {
       "heading": "Add a vote across many reasoning paths",
-      "text": "Appendix D tries PaLM-540B with self-consistency, sampling forty reasoning paths and returning the most frequent extracted answer. On GSM8K the direct zero-shot baseline is 12.5%, single-path zero-shot CoT reaches 43.0% and the forty-path vote reaches 70.1%. On SVAMP, single-path CoT exactly ties the direct 63.1%, while voting raises the result to 80.5%. The two settings test additional reasoning tokens and additional attempts at different budgets.",
+      "text": "Appendix D tries PaLM-540B with self-consistency, sampling forty reasoning paths and returning the most frequent extracted answer. On GSM8K the direct zero-shot baseline is 12.5%, single-path zero-shot CoT reaches 43.0% and the forty-path vote reaches 70.1%. On SVAMP, single-path CoT exactly ties the direct 63.1%, while voting raises the result to 80.5%. The two settings test additional reasoning tokens and additional attempts at different budgets.\n\nSelf-consistency spends more generation by sampling many chains for one test problem and voting on their answers. If a systematic mistake appears in most chains, the vote can still favor it.",
       "page": 42,
       "ref": "Appendix D · Table 25",
       "figure": {

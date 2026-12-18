@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"Why a fact score can penalize a perfect but thin answer",
       page:1,ref:"Retrieval-Augmented Evaluation · SAFE and F₁@K",
-      text:"An invented archive biography has four supported claims and one unsupported claim, so its precision is 0.8. SAFE also compares the number of supported facts with a target K. Set K to four and the coverage term is one. Set K to eight and four supported facts give only 0.5. The harmonic mean combines the two terms. Move K to see how a fuller target can lower the score.",
+      text:"An invented archive biography has four supported claims and one unsupported claim, so its precision is 0.8. SAFE also compares the number of supported facts with a target K. Set K to four and the coverage term is one. Set K to eight and four supported facts give only 0.5. The harmonic mean combines the two terms. Move K to see how a fuller target can lower the score.\nThe coverage term is capped at one when the supported count meets or exceeds the target. With four supported facts and a target of eight it falls to one-half. The harmonic mean declines because it gives the smaller of precision and coverage substantial influence.",
       figure:{
  label:'Supported fact target',min:2,max:8,step:1,value:5,h:275,
  alt:'Precision stays at 0.8 while the target coverage bar and harmonic mean shrink when the requested count rises.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"Separate fact verification from the original draft",
       page:1,ref:"Chain of Actions · Chain-of-Verification",
-      text:"A draft invents 1910. A joint verification prompt that keeps the original sentence in view may repeat that year. The factored CoVe variant first writes a clean verification question, such as “In which year did the town archive open?”, then answers that question separately. A later pass compares the independent answer with the draft and revises if they disagree.",
+      text:"A draft invents 1910. A joint verification prompt that keeps the original sentence in view may repeat that year. The factored CoVe variant first writes a clean verification question, such as “In which year did the town archive open?”, then answers that question separately. A later pass compares the independent answer with the draft and revises if they disagree.\nWhen the draft remains in context, the verifier can copy its mistaken year as if it were given evidence. Separating the question avoids showing that number to the second generation. Without new evidence, however, agreement between two passes still cannot establish the date.",
       figure:{
   "kind": "tokens",
   "label": "Break the draft’s influence",
@@ -65,7 +65,7 @@ export default {
     },
     {heading:"What calibrated confidence would look like",
       page:1,ref:"Calibration of Unknown Knowledge",
-      text:"Suppose ten invented date questions all receive 80 percent confidence. If eight answers are correct, that bin is calibrated on the sample. If only five are correct, the predicted confidence exceeds accuracy by thirty percentage points. Repeating this comparison across confidence bands gives a calibration curve. The survey discusses verbal confidence, estimates from logits and judging a separate true-or-false token.",
+      text:"Suppose ten invented date questions all receive 80 percent confidence. If eight answers are correct, that bin is calibrated on the sample. If only five are correct, the predicted confidence exceeds accuracy by thirty percentage points. Repeating this comparison across confidence bands gives a calibration curve. The survey discusses verbal confidence, estimates from logits and judging a separate true-or-false token.\nAccuracy counts which dates are correct. Calibration asks whether answers marked with a certain confidence are right about that often over a group. Estimating the second quantity from only ten examples makes it easy to confuse random variation with a reliable gap.",
       figure:{
   "kind": "bars",
   "label": "Confidence versus accuracy",
@@ -98,7 +98,7 @@ export default {
     },
     {heading:"Check whether an edit preserves what was already good",
       page:1,ref:"RAG → Edits and Attribution · RARR",
-      text:"An archive draft makes three claims about a year, building and founder. Search uncovers evidence against the year, supplies support for the building, and says nothing about the founder. One editor changes the year and qualifies the last claim. Another deletes every detail except the building. Both can improve the fraction of supported text, but the second preserves less useful information.",
+      text:"An archive draft makes three claims about a year, building and founder. Search uncovers evidence against the year, supplies support for the building, and says nothing about the founder. One editor changes the year and qualifies the last claim. Another deletes every detail except the building. Both can improve the fraction of supported text, but the second preserves less useful information.\nTrace each original claim to a separate decision. The station description stays when the source confirms it. The date changes when the record contradicts it. The founder’s name may need qualification if nothing confirms it. This preserves value while aligning the details with what was found.",
       figure:{
   "kind": "tokens",
   "label": "Preserve useful facts",
@@ -139,7 +139,7 @@ export default {
     },
     {heading:"How a training-time reward can disagree with grounding",
       page:1,ref:"Fine-tuning for Factuality · FLAME",
-      text:"Imagine two archive replies. One quotes a new official date the model had never seen. The other repeats familiar facts, three checked and one unsupported. Factuality-aware training can select examples or preference pairs using fact-level support. Yet distilling a source-based answer into the weights and rewarding already factual behavior are distinct experiments. A model that copies a new date correctly in training may still misstate dates on nearby questions.",
+      text:"Imagine two archive replies. One quotes a new official date the model had never seen. The other repeats familiar facts, three checked and one unsupported. Factuality-aware training can select examples or preference pairs using fact-level support. Yet distilling a source-based answer into the weights and rewarding already factual behavior are distinct experiments. A model that copies a new date correctly in training may still misstate dates on nearby questions.\nA learned reward assigns a training score to candidate behavior. Rewarding factual replies can favor ways of expressing supported knowledge, but it does not give the model a durable record of every new fact. Test related questions separately before relying on changed behavior.",
       figure:{
   "kind": "bars",
   "label": "Toy claim support",

@@ -1,6 +1,6 @@
 export default {
   heading:'Try scoring a cached vector without expanding it',
-  text:'In this invented scalar version of MLA, the cache holds 3 and the key projector multiplies by 4. Move the query score. Compare expanding the key first with moving that same factor to the query side before the dot product.',
+  text:"In this invented scalar version of MLA, the cache holds 3 and the key projector multiplies by 4. Move the query score. Compare expanding the key first with moving that same factor to the query side before the dot product.\n\nAt a query value of two, read the top row as making a key of 12 from the saved 3, then multiplying by two. In the bottom row the query becomes eight and the stored 3 stays compact. Move to three and check that both bars grow to the same result. The bold number to the right compares scores before the model adds any positional term.",
   figure:{
     label:'Query value',min:1,max:5,step:1,value:3,h:233,
     alt:'Two paths multiply the same factors in different groupings. Both output bars grow together.',
@@ -17,5 +17,5 @@ export default {
     note:'In the real model, moving a learned linear map across a dot product requires its transpose, and the positional term stays separate.',
     readout:v=>`With query ${v}, expanding the key gives ${v} times 12. Transforming the query gives ${v*4} times 3. Both equal ${v*12}.`
   },
-  after:'These are equivalent groupings, so the score is identical. Moving the expansion lets all heads reuse a compact stored latent instead of caching the larger expanded content keys.'
+  after:"These are equivalent groupings, so the score is identical. Moving the expansion lets all heads reuse a compact stored latent instead of caching the larger expanded content keys.\n\nThe reason the two paths agree is that both multiply the same three numbers. In the full model, a linear map replaces the tiny multiplier and a transpose moves it across the dot product. Rearranging the arithmetic is possible for the content part. The small separate position record still needs to be stored for each old position."
 }

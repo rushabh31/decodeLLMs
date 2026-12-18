@@ -5,11 +5,11 @@
   "authors": "Niklas Muennighoff et al.",
   "concept": "Budget forcing",
   "headline": "Can a model be asked to think longer?",
-  "intro": "A model wants to hand in the first solution to a puzzle. What happens if you make it check its work one more time?",
+  "intro": "A model wants to hand in the first solution to a puzzle. What happens if you make it check its work one more time?\nA candidate route across town looks good until you notice that one bridge is closed. A model might declare success before making that check. The s1 paper studies what happens when the decoder gives that same attempt more time and when it requires the attempt to end on schedule.",
   "sections": [
     [
       "Pause at the end of a thought",
-      "A model solving a route puzzle may find a path that looks short and begin writing a final answer. If we want another check, we can intervene while it is still generating the reasoning trace. The paper proposes budget forcing, a way to control how much reasoning text is produced before an answer. The model’s trained weights stay the same during this intervention.",
+      "A model solving a route puzzle may find a path that looks short and begin writing a final answer. If we want another check, we can intervene while it is still generating the reasoning trace. The paper proposes budget forcing, a way to control how much reasoning text is produced before an answer. The model’s trained weights stay the same during this intervention.\nA reasoning trace is text generated between the problem and the model’s final response. The decoder produces it one token at a time. A token can be a short word, a word fragment, or punctuation. A special separator marks the transition out of thinking, so the program running the model can tell when that transition is about to happen.\nIn the route puzzle, imagine the trace ends with “take the bridge.” The transition marker is the opportunity to intervene. The method does not reopen a response that the user has already received. It acts at generation time, just before the answer phase begins.",
       "The budget controls continuation, so quality still depends on what the extra text does.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Ask for another pass",
-      "When the model attempts to end its thinking before the desired lower budget, the method suppresses the closing delimiter and appends Wait to the existing trace. The model then continues from this modified history. It may notice that its route used a closed bridge, work out an alternative, or simply repeat itself. This is one longer attempt in which later words can build on earlier work.",
+      "When the model attempts to end its thinking before the desired lower budget, the method suppresses the closing delimiter and appends Wait to the existing trace. The model then continues from this modified history. It may notice that its route used a closed bridge, work out an alternative, or simply repeat itself. This is one longer attempt in which later words can build on earlier work.\nWatch what the model reads on the next call. It still sees the original puzzle and its own earlier steps, and now it sees the added word “Wait.” The next generated line might ask whether crossing is allowed. From that extra check it can construct a detour and then give a different final answer.\nSuppressing the delimiter and adding a continuation cue are different parts of the intervention. Suppression prevents the transition at that point. The cue encourages a style of continuation that may compare alternatives or revisit a claim. A model can also continue by repeating the same route, so token count and real progress need separate checks.",
       "A prompt token changes the continuation without updating the model.",
       "loop",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Choose a hard exit when time is short",
-      "The same system can constrain reasoning from above. When a maximum number of thinking tokens is reached, it inserts the end-of-thinking delimiter and asks the model to generate the answer. A maximum can be valuable when a user needs predictable latency. It can also interrupt a necessary calculation, because the model has no guaranteed way to complete every puzzle within the same limit.",
+      "The same system can constrain reasoning from above. When a maximum number of thinking tokens is reached, it inserts the end-of-thinking delimiter and asks the model to generate the answer. A maximum can be valuable when a user needs predictable latency. It can also interrupt a necessary calculation, because the model has no guaranteed way to complete every puzzle within the same limit.\nFor a toy cap of 200 thinking tokens, wait until the reasoning section reaches that limit and then issue the separator. The answer section still has to say what the system thinks the route is. If the calculation ended well before the cap, an upper bound alone allows it to finish naturally. If the model is still investigating the bridge, the answer may be based on incomplete information.\nA soft instruction about length, such as “think briefly,” relies on the model understanding and obeying that instruction. A hard cap makes the transition a program decision. This distinction matters when a service promises a predictable budget.",
       "Minimum and maximum budgets control different stopping events.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Train with a carefully filtered thousand examples",
-      "The authors start with a much larger collection and select one thousand problems with teacher-generated reasoning traces. They use quality filters, difficulty signals from model performance and trace length, and diversity across source domains. The selected set spans 50 domains. They then fine-tune Qwen2.5-32B-Instruct on the selected demonstrations so the later inference intervention acts on a model accustomed to producing a reasoning stream.",
+      "The authors start with a much larger collection and select one thousand problems with teacher-generated reasoning traces. They use quality filters, difficulty signals from model performance and trace length, and diversity across source domains. The selected set spans 50 domains. They then fine-tune Qwen2.5-32B-Instruct on the selected demonstrations so the later inference intervention acts on a model accustomed to producing a reasoning stream.\nA teacher-generated trace gives the model an example of what a complete solution can look like. Fine-tuning repeatedly compares the model’s next-token probabilities with the recorded solution and adjusts parameters so it can better continue similar demonstrations. The number 32B refers to the approximate parameter count of the starting model. The 1,000 selected examples are a later training stage, far smaller than its prior training. The recipe combines a pretrained model that already recognizes the problem’s ingredients with demonstrations of how to work through those ingredients.",
       "Teacher traces are useful supervision even though some contain errors.",
       "filter",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Distinguish continuing from voting",
-      "Sequential scaling extends a single reasoning stream and can let a later step correct an earlier one. Parallel scaling generates separate answers and combines them, for instance by majority vote. The methods spend tokens in different places. Extra independent samples help if the model sometimes finds the right answer and the selector can recognize it. More tokens on a single trace help if the trace actually improves.",
+      "Sequential scaling extends a single reasoning stream and can let a later step correct an earlier one. Parallel scaling generates separate answers and combines them, for instance by majority vote. The methods spend tokens in different places. Extra independent samples help if the model sometimes finds the right answer and the selector can recognize it. More tokens on a single trace help if the trace actually improves.\nThink of spending a toy allowance of 300 tokens. You can devote all 300 to one trace that tests a detour, or split the allowance across three 100-token starts. If each short start misses the same closure, a vote repeats the shared error. If one start finds the detour and a valid route verifier catches it, variety helps. Match observed token totals and the final selection method when comparing experiments, since a more expensive verifier can change both elapsed time and which answers reach the user.",
       "Either method can waste compute, through repetition or correlated errors.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the comparison with and without forcing",
-      "On AIME24, Qwen2.5-32B-Instruct scored 26.7% while the fine-tuned s1-32B model scored 50.0% without budget forcing and 56.7% with it. These settings use the same underlying family but differ in training and test-time generation. The benchmark contains 30 contest problems, so two additional correct answers move the accuracy by about 6.7 points.",
+      "On AIME24, Qwen2.5-32B-Instruct scored 26.7% while the fine-tuned s1-32B model scored 50.0% without budget forcing and 56.7% with it. These settings use the same underlying family but differ in training and test-time generation. The benchmark contains 30 contest problems, so two additional correct answers move the accuracy by about 6.7 points.\nThe no-forcing and forcing rows share the fine-tuned model, making that comparison more directly about decoding than the jump from Qwen to s1. Among thirty AIME questions, 50% corresponds to 15 correct and 56.7% corresponds to about 17. On MATH500 the .4-point gap is also about two questions, because the set is larger. The percentages convey different measured changes even though the raw differences are both small counts. A useful report gives both the sample size and the endpoint the budget policy reached.",
       "AIME24 contains only 30 questions, and the resulting estimates can move with a few answers.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Test for a point of diminishing returns",
-      "Longer reasoning may correct an overlooked bridge closure early and then become repetitive. In a latency-sensitive application, compare several budgets instead of selecting the longest one by default. The paper plots quality against consumed thinking tokens and examines different continuation choices. Its results support evaluating crossover points for a fixed task, because a model can respond differently as the prompt or available context changes.",
+      "Longer reasoning may correct an overlooked bridge closure early and then become repetitive. In a latency-sensitive application, compare several budgets instead of selecting the longest one by default. The paper plots quality against consumed thinking tokens and examines different continuation choices. Its results support evaluating crossover points for a fixed task, because a model can respond differently as the prompt or available context changes.\nOn a prompt where the first answer works, a continuation can introduce a new error. On another, the first continuation might repair the route while the next two just restate it. An average curve combines both behaviors, so assess runs around the budget you would actually use. Track extra time, how often the model changes an answer, and whether those changes help. The same policy might be attractive on puzzles with checkable intermediate steps and less helpful on prompts that offer no obvious way to verify a revision.",
       "Useful budget control is a trade-off between computation and better answers.",
       "route",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "If the model already exceeds the lower budget before it tries to stop, should the system append Wait?",
-    "No. The lower-bound intervention is used when the model tries to stop too early. A separate upper cap can still force an exit."
+    "No. The lower-bound intervention is used when the model tries to stop too early. A separate upper cap can still force an exit.\nIf the minimum is already satisfied, this rule can let the model finish when it chooses the delimiter. Continuing purely because another wait is possible changes the tested policy and uses extra tokens. The upper bound still applies if the model continues much longer before proposing the separator."
   ]
 }

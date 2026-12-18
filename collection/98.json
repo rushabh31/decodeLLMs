@@ -5,11 +5,11 @@
   "authors": "David Rein et al.",
   "concept": "Expert-validated reasoning",
   "headline": "Can research questions resist quick lookups?",
-  "intro": "Imagine being asked to explain a surprising telescope observation. A quick search finds the relevant terms, but several mechanisms fit part of the description. The GPQA authors asked specialists to write questions for which finding the vocabulary and finding the answer are very different accomplishments.",
+  "intro": "Imagine being asked to explain a surprising telescope observation. A quick search finds the relevant terms, but several mechanisms fit part of the description. The GPQA authors asked specialists to write questions for which finding the vocabulary and finding the answer are very different accomplishments.\nA search result can teach you what “redshift” means in a sentence. Choosing the explanation that accounts for several observations may require combining equations, checking assumptions, and rejecting plausible alternatives. The Graduate-Level Google-Proof Q&A benchmark, or GPQA, builds and reviews questions intended to reveal that extra gap.",
   "sections": [
     [
       "Ask for a decision with plausible distractors",
-      "A toy astronomy question could describe two observations and ask which interpretation fits both. An answer that accounts for only one observation is a distractor, a tempting incorrect option. GPQA uses four choices per question. Its authors recruited writers with advanced backgrounds in biology, physics, or chemistry so that the questions could demand judgment within those scientific fields.",
+      "A toy astronomy question could describe two observations and ask which interpretation fits both. An answer that accounts for only one observation is a distractor, a tempting incorrect option. GPQA uses four choices per question. Its authors recruited writers with advanced backgrounds in biology, physics, or chemistry so that the questions could demand judgment within those scientific fields.\nSuppose two telescope observations look like the same object moving away. One explanation fits the first reading but predicts the opposite sign for the second reading. It is a plausible distractor if you read only halfway through the problem. Another explanation is consistent with both measurements and the stated assumptions. That is why demanding a conclusion from combined evidence can make a multiple-choice format challenging.\nA key records the intended correct option for grading. Strong alternatives give a reviewer evidence about mistakes a solver might make. If several alternatives are genuinely valid under the stated conditions, the item needs revision because a letter match alone will not resolve the ambiguity.",
       "This astronomy example is invented. GPQA’s actual items are much more specialized than a simple term-definition quiz.",
       "filter",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Route the question through independent experts",
-      "An expert other than the writer first attempts the question and gives feedback. The writer revises where needed and a second same-domain expert then attempts the revised version. If they flag incompatible assumptions or find another defensible answer, the curators get evidence that the item may be ambiguous even if it appears difficult.",
+      "An expert other than the writer first attempts the question and gives feedback. The writer revises where needed and a second same-domain expert then attempts the revised version. If they flag incompatible assumptions or find another defensible answer, the curators get evidence that the item may be ambiguous even if it appears difficult.\nImagine that the writer thinks two measurements were taken in the same reference frame. A validator, a person tasked with checking the question, might assume they are different and reach another conclusion. The first review can identify the missing premise before the question is passed along. Revising the text makes the next reviewer’s result more meaningful.\nThe second reviewer gets the revised question and attempts to solve it. An independent resolution matters because reproducing the author’s own derivation does not test whether the statement communicates the needed facts. Feedback can refer to the item’s clarity, to the answer key, or to how specialized the required knowledge is.",
       "Independent agreement is a useful quality signal and still allows some disagreement in the dataset.",
       "route",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Test access to information separately",
-      "Validators outside the item’s specialty could use the internet. Suppose they find clear definitions of both telescope measurements but cannot decide which physical explanation predicts the two together. That outcome supports the idea that lookup alone is insufficient for this item. Other questions may prove easy to solve by looking up a distinctive phrase, which makes them less useful for GPQA’s aim.",
+      "Validators outside the item’s specialty could use the internet. Suppose they find clear definitions of both telescope measurements but cannot decide which physical explanation predicts the two together. That outcome supports the idea that lookup alone is insufficient for this item. Other questions may prove easy to solve by looking up a distinctive phrase, which makes them less useful for GPQA’s aim.\nIn the baseline for nonexperts, a validator specializes in a different field and can use internet resources other than language models. They may find a definition, a relevant equation, and a worked example, while still failing to recognize which approximation applies to the telescope. Search is permitted because the benchmark wants to discriminate a deeper reasoning problem from a simple access problem.\nAn easy lookup would look different. If a phrase in the question can be matched directly to the correct answer on a reference page, several internet-assisted validators may solve it quickly. The protocol observes behavior under those conditions and then uses it as part of selecting the challenge set.",
       "Google-proof describes measured difficulty for a validator group under a protocol. It does not guarantee that an answer can never be found online.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Follow eligibility into the harder subsets",
-      "GPQA Extended contains 546 released items. Table 2 gives the initial thresholds. The 448-question main set uses at least one correct expert answer and at most two correct nonexpert answers. The 198-question Diamond set asks for both experts and at most one of three nonexperts correct. The authors also admitted cases where the second expert documented a convincing post-hoc correction.",
+      "GPQA Extended contains 546 released items. Table 2 gives the initial thresholds. The 448-question main set uses at least one correct expert answer and at most two correct nonexpert answers. The 198-question Diamond set asks for both experts and at most one of three nonexperts correct. The authors also admitted cases where the second expert documented a convincing post-hoc correction.\nUse two tallies for a question. If both experts agree and only one nonexpert does, the item meets the raw rule for Diamond as well as the wider subset. One expert and two nonexperts can meet the raw main rule and miss Diamond. The paper also considers why the second expert initially differed. A documented correction can make some items eligible despite an earlier mistake. Since these judgments helped build the final sets, evaluating the original validators on the selected set cannot serve as wholly independent evidence that every retained item is objective.",
       "Higher expert scores on Diamond partly follow from this selection. The worked review below shows when post-hoc evidence changes eligibility.",
       "filter",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Distinguish disagreement from flaws",
-      "A wrong answer can signal difficulty, a vague formulation, insufficient expert specialization, or a genuine key problem. The authors inspected explanations and assessed whether experts had adequate topic-specific expertise. They discuss an adjusted estimate around 74% for clear agreement once issues are accounted for. Such a judgment depends on the review criteria as well as the original answers.",
+      "A wrong answer can signal difficulty, a vague formulation, insufficient expert specialization, or a genuine key problem. The authors inspected explanations and assessed whether experts had adequate topic-specific expertise. They discuss an adjusted estimate around 74% for clear agreement once issues are accounted for. Such a judgment depends on the review criteria as well as the original answers.\nPost-hoc means after the fact. An expert can first choose a wrong letter, then read the writer’s explanation and give an independent derivation showing where their arithmetic went wrong. That is stronger evidence for the item than a simple “I agree,” since the first could show real understanding and the latter could be social deference. The authors examined disagreement categories when estimating objectivity. Their adjustment supports the idea that at least some initial wrong letters were solver mistakes, while the adjusted figure necessarily depends on how reviewers interpret the explanations.",
       "Expert accuracy and objectivity estimates answer different questions. The raw answer rate is directly observed.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare models and humans on the same split",
-      "On GPQA Extended the model-result table reports 38.7% for GPT-4 with few-shot chain-of-thought prompting and 39.4% for a GPT-4 search setup that falls back to the former on abstention. Expert validators in that table reach 65.4% and nonexpert validators 33.9%. Four choices imply a 25% random baseline.",
+      "On GPQA Extended the model-result table reports 38.7% for GPT-4 with few-shot chain-of-thought prompting and 39.4% for a GPT-4 search setup that falls back to the former on abstention. Expert validators in that table reach 65.4% and nonexpert validators 33.9%. Four choices imply a 25% random baseline.\nThe search-assisted baseline can decline to answer, or abstain. In that comparison it falls back to the chain-of-thought answer when search abstains, so 39.4% evaluates the combined procedure. Chain of thought here means giving the model room to write reasoning before its letter. When reading the human and model scores together, check how much information, time and assistance each participant had. A percentage from answered questions alone would also use a different denominator from the overall accuracy shown here. The random baseline of 25% presumes a guess on each of four equally likely options.",
       "The search system and human validators used different workflows. The filtered sets also introduce response-based selection.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Use hard questions to study oversight",
-      "The benchmark motivates scalable oversight, in which a person may need to verify a solution they cannot produce unaided. A model that gives multiple answers or abstains is a different intervention from one that offers a single explanation. GPQA’s human and model baselines establish a difficult starting point for studying such interventions.",
+      "The benchmark motivates scalable oversight, in which a person may need to verify a solution they cannot produce unaided. A model that gives multiple answers or abstains is a different intervention from one that offers a single explanation. GPQA’s human and model baselines establish a difficult starting point for studying such interventions.\nAn oversight experiment might ask a nonspecialist to review a model’s proposed answer together with its explanation. You can measure whether people with that explanation improve over people working alone. If the model proposes a convincing wrong explanation, extra information can make people less accurate. Another design might ask the model to provide independently checkable intermediate observations first. GPQA gives tasks where assistance has room to matter, because humans outside the field have difficulty even with search. The benchmark result on its own does not measure whether a specific style of assistance makes those humans better judges.",
       "Success on four-way answer selection does not establish that a model can explain its work or help someone reliably verify it.",
       "merge",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Can a Diamond expert score prove the key is right for every item?",
-    "The same expert judgments helped select Diamond. Independent re-annotation can test agreement without using those observations again as validating evidence."
+    "The same expert judgments helped select Diamond. Independent re-annotation can test agreement without using those observations again as validating evidence.\nExperts helped select Diamond, so strong raw agreement partly reflects how the set was constructed. To estimate reliability independently, commission a fresh review from suitable specialists who did not select the questions, and ask them for explanations before revealing the key. Record disagreements as evidence about the item as well as the reviewer."
   ]
 }

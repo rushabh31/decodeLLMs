@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"A learned prefix supplies keys and values, too",
       page:4,ref:"§4.2 · Figure 2 and Equation 3",
-      text:"At one layer in our toy catalogue writer, a query for the next description word reads a record value of 2 and then a learned prefix value of 8. Keep the record’s attention logit at zero. Raise the prefix slot’s logit from −2 to +2. Softmax turns both logits into shares and moves the combined value toward the prefix. This illustrates a layer interaction available even while the backbone weights stay frozen.",
+      text:"At one layer in our toy catalogue writer, a query for the next description word reads a record value of 2 and then a learned prefix value of 8. Keep the record’s attention logit at zero. Raise the prefix slot’s logit from −2 to +2. Softmax turns both logits into shares and moves the combined value toward the prefix. This illustrates a layer interaction available even while the backbone weights stay frozen.\nAn attention logit is an unnormalized match score. Softmax exponentiates the scores and divides by their sum. At equal scores each value receives half the share, and the average of two and eight is five. Raising only the prefix score makes the larger value count for more.",
       figure:{
  label:'Prefix match score',min:-2,max:2,step:1,value:0,h:264,
  alt:'A prefix slot gains softmax share as its match score rises, bringing a weighted output closer to the prefix value.',
@@ -21,7 +21,7 @@ export default {
     },
     {heading:"Why a prefix can affect both encoding and decoding",
       page:4,ref:"§4.2 · Figure 2",
-      text:"A causal generator can attend left, so positions placed before the record can influence record and answer alike. In an encoder–decoder model, the encoder processes the input before the decoder generates the answer. The paper supplies learned prefixes to both sides. An encoder prefix can change how “Station Road” is represented, while a decoder prefix can shape the wording as the answer is written.",
+      text:"A causal generator can attend left, so positions placed before the record can influence record and answer alike. In an encoder–decoder model, the encoder processes the input before the decoder generates the answer. The paper supplies learned prefixes to both sides. An encoder prefix can change how “Station Road” is represented, while a decoder prefix can shape the wording as the answer is written.\nTrace the address through the encoder first. Its representation helps the decoder choose the words that describe the location. A decoder prefix can still influence formatting and emphasis, but it works with whatever representation the encoder already generated for the record.",
       figure:{
   "kind": "tokens",
   "label": "Two learned contexts",
@@ -62,7 +62,7 @@ export default {
     },
     {heading:"Move the continuous context after the input",
       page:8,ref:"§7.3 · Table 4",
-      text:"The authors compare putting virtual activations before the record with infixing them between record and answer. In the causal model, an infix can affect generated words but sits too late to influence earlier record activations. This is like giving an editor the house style after they have finished reading and organizing the record. In Table 4, the full prefix scores 69.7 BLEU on E2E, whereas the length-ten infix scores 67.2.",
+      text:"The authors compare putting virtual activations before the record with infixing them between record and answer. In the causal model, an infix can affect generated words but sits too late to influence earlier record activations. This is like giving an editor the house style after they have finished reading and organizing the record. In Table 4, the full prefix scores 69.7 BLEU on E2E, whereas the length-ten infix scores 67.2.\nCausal attention prevents an earlier record token from seeing later positions. Move the learned slots between input and output and those slots can still influence generated words. They cannot go backward and change a representation the earlier part of the causal sequence had already made.",
       figure:{
   "kind": "tokens",
   "label": "Move the learned slots",
@@ -103,7 +103,7 @@ export default {
     },
     {heading:"How much do extra trainable layer slots help?",
       page:8,ref:"§7.1–7.2 · Figure 4 and Table 4",
-      text:"Compare three E2E variants reported in Table 4. One optimized embedding-only position gives 48.1 BLEU, ten embedding-only positions give 62.2, and the full prefix gives 69.7. Each embedding-only vector needs the frozen network to derive its intermediate activations. The full parameterization gives later layers more direct flexibility. Figure 4 independently studies prefix length and finds a peak at different lengths for table-to-text and summarization.",
+      text:"Compare three E2E variants reported in Table 4. One optimized embedding-only position gives 48.1 BLEU, ten embedding-only positions give 62.2, and the full prefix gives 69.7. Each embedding-only vector needs the frozen network to derive its intermediate activations. The full parameterization gives later layers more direct flexibility. Figure 4 independently studies prefix length and finds a peak at different lengths for table-to-text and summarization.\nMore embedding positions give the frozen model more vectors from which to derive context. Directly setting prefix activations at multiple layers offers a separate control. Compare the increase in scores with these two changes in mind, rather than attributing every gain to length.",
       figure:{
   "kind": "bars",
   "label": "Reported E2E BLEU",
@@ -140,7 +140,7 @@ export default {
     },
     {heading:"Out-of-topic splits change what you learn from a score",
       page:7,ref:"§6.3 · Table 3",
-      text:"The news-to-sports XSUM split uses news material for training and reserves sports articles for testing. Another split trains on world, UK and business news and evaluates remaining news categories. Table 3 shows a news-to-sports ROUGE-L of 31.51 for prefix-tuning and 30.26 for full tuning. On within-news the scores are 31.47 and 31.15. The shift changes the size of the comparison gap.",
+      text:"The news-to-sports XSUM split uses news material for training and reserves sports articles for testing. Another split trains on world, UK and business news and evaluates remaining news categories. Table 3 shows a news-to-sports ROUGE-L of 31.51 for prefix-tuning and 30.26 for full tuning. On within-news the scores are 31.47 and 31.15. The shift changes the size of the comparison gap.\nThe two split scores describe separate questions. A news-trained model asked for a sports summary faces a different change of topic from a model moving between news categories. ROUGE-L compares shared subsequences of words with reference summaries, so the gap indicates an overlap difference on the corresponding set.",
       figure:{
   "kind": "bars",
   "label": "Reported ROUGE",

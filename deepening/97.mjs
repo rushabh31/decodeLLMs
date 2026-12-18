@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Score answer letters separately from other next tokens",
-      "text": "A scored model receives the question followed by an answer cue. For a toy item, its next-token probabilities for A, B, C, and D total just 50%, with the remaining half going to text that starts another style of response. Move among three possible probability assignments to see which answer is selected by the original GPT-3 procedure.",
+      "text": "A scored model receives the question followed by an answer cue. For a toy item, its next-token probabilities for A, B, C, and D total just 50%, with the remaining half going to text that starts another style of response. Move among three possible probability assignments to see which answer is selected by the original GPT-3 procedure.\nEach choice probability belongs to one token after the answer cue. The other half of model probability can be distributed over text such as “I think.” Restricting the decision to the four choice letters selects the largest probability in that subset. An open-ended procedure that reads a generated paragraph gives a different evaluation.",
       "page": 6,
       "ref": "§4.1 · Few-shot prompt and Figure 6",
       "figure": {
@@ -44,7 +44,7 @@ export default {
     },
     {
       "heading": "Measure the gap between confidence and success",
-      "text": "In ten invented questions, a model reports 80% confidence in every selected answer. It gets six correct. Average confidence is 80% and accuracy is 60%, making the reported confidence 20 percentage points too high for this group. A different group can have matching averages or the opposite mismatch.",
+      "text": "In ten invented questions, a model reports 80% confidence in every selected answer. It gets six correct. Average confidence is 80% and accuracy is 60%, making the reported confidence 20 percentage points too high for this group. A different group can have matching averages or the opposite mismatch.\nKeep the correctness count at six. Changing reported confidence from 80% to 60% improves calibration in this group without changing any selected letter. To see where the model needs help, collect separate confidence ranges and subjects rather than relying only on a model-wide average.",
       "page": 7,
       "ref": "§4.2 · Figure 8, zero-shot calibration",
       "figure": {
@@ -79,7 +79,7 @@ export default {
     },
     {
       "heading": "Read the paper’s few-shot calibration result",
-      "text": "Appendix A gives a maximum subject-level confidence gap up to 14% in the few-shot setting, compared with up to 24% in zero shot. The reported correlation between average confidence and accuracy is 0.81 versus 0.63. Correlation rewards similar ordering between subjects and can still be high with systematic overconfidence.",
+      "text": "Appendix A gives a maximum subject-level confidence gap up to 14% in the few-shot setting, compared with up to 24% in zero shot. The reported correlation between average confidence and accuracy is 0.81 versus 0.63. Correlation rewards similar ordering between subjects and can still be high with systematic overconfidence.\nA model can rank subjects by difficulty fairly well even if every confidence estimate is too high. Correlation reflects that ordering relationship. A maximum absolute gap highlights the largest mismatch and may be influenced by the hardest or least stable subject.",
       "page": 13,
       "ref": "Appendix A · Figures 10 and 11",
       "figure": {
@@ -114,7 +114,7 @@ export default {
     },
     {
       "heading": "Separate recognizing a rule from carrying it out",
-      "text": "A model correctly expands PEMDAS into its familiar arithmetic order mnemonic. Give it the invented expression 3 + 4 × 2 and see whether it evaluates multiplication first. Adding first gives 14, while multiplying first gives 11. The paper’s Figure 7 illustrates an analogous difference between recognizing a rule and reliably applying it.",
+      "text": "A model correctly expands PEMDAS into its familiar arithmetic order mnemonic. Give it the invented expression 3 + 4 × 2 and see whether it evaluates multiplication first. Adding first gives 14, while multiplying first gives 11. The paper’s Figure 7 illustrates an analogous difference between recognizing a rule and reliably applying it.\nCarry out the multiplication of four and two before the addition. Compare the resulting eleven to what you get from adding the first two numbers first. The two possible answers show how a single missed instruction can produce an apparently reasonable option.",
       "page": 7,
       "ref": "§4.2 · Figure 7, procedural knowledge",
       "figure": {
@@ -165,7 +165,7 @@ export default {
     },
     {
       "heading": "Compare scaling without treating size as a given cause",
-      "text": "Table 1 gives average weighted scores of 25.9%, 24.9%, 26.0%, and 43.9% for GPT-3 Small, Medium, Large and X-Large in the paper’s few-shot setting. In a thought experiment a smooth trend fitted to only the first three would miss the last jump. This particular tested family supplies four observations, with both task and model factors still in play.",
+      "text": "Table 1 gives average weighted scores of 25.9%, 24.9%, 26.0%, and 43.9% for GPT-3 Small, Medium, Large and X-Large in the paper’s few-shot setting. In a thought experiment a smooth trend fitted to only the first three would miss the last jump. This particular tested family supplies four observations, with both task and model factors still in play.\nThe four observed sizes describe a historical model family. Seeing a jump between the third and fourth points suggests an empirical trend worth testing, but the table cannot tell whether another architecture or training mixture would jump at the same size. Compare the actual tested conditions with the new one.",
       "page": 5,
       "ref": "§4.1 · Table 1, weighted accuracy",
       "figure": {

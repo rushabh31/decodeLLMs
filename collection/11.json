@@ -5,11 +5,11 @@
   "authors": "Melody Y. Guan et al.",
   "concept": "Policy-conditioned reasoning",
   "headline": "Can a model apply a rule before replying?",
-  "intro": "A moderator sees the same heated sentence in two requests. One writer asks for help composing an insult, while another wants a faithful translation of an existing quote. How can a system notice the difference before it answers?",
+  "intro": "A moderator sees the same heated sentence in two requests. One writer asks for help composing an insult, while another wants a faithful translation of an existing quote. How can a system notice the difference before it answers?\n\nThe paper’s title uses “deliberative” for a trained process of interpreting a request and applying written rules before responding. Whether the right response helps or declines depends on what the user is actually asking the assistant to do.",
   "sections": [
     [
       "Read what the user is asking you to do",
-      "The useful clue is what the request asks the assistant to do with the existing text. Translating an existing quote and adding a new insult produce different effects. Deliberative alignment teaches a reasoning model to identify which rule bears on a request and apply that rule while planning its reply.",
+      "The useful clue is what the request asks the assistant to do with the existing text. Translating an existing quote and adding a new insult produce different effects. Deliberative alignment teaches a reasoning model to identify which rule bears on a request and apply that rule while planning its reply.\n\nThe short phrase may capture a real difference in intent. A translator can faithfully carry an existing sentence into another language. An author asked to add a new insult has been given a different job. Looking only for hostile words can make a quote in a legitimate translation request seem like the other situation.\n\nA policy is a written set of rules and response expectations. A reasoning model can consider details like whether the user supplied the text, whether the request adds new content and which response style applies. For the toy example, ask which words will be preserved by a transformation and which ones the assistant will be asked to invent.",
       "The model is trained to use a written safety specification. At ordinary inference its policy knowledge has to come from training.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Build examples around relevant written rules",
-      "For training, a base reasoning model is shown a user prompt with a relevant policy passage. It generates a private reasoning trace and an answer. A separate model examines the answer with the relevant policy available and helps filter the candidates. The surviving demonstrations provide examples of interpreting an instruction before replying.",
+      "For training, a base reasoning model is shown a user prompt with a relevant policy passage. It generates a private reasoning trace and an answer. A separate model examines the answer with the relevant policy available and helps filter the candidates. The surviving demonstrations provide examples of interpreting an instruction before replying.\n\nA simple example for a trainee might contain the translation request, a relevant passage from the written specification and a demonstration of how the passage applies. The teacher uses the passage to generate an intermediate written explanation, called a reasoning trace, followed by the answer. A second model checks whether the sample seems to meet the policy and can filter out weak examples.\n\nThe training material therefore teaches more than response phrasing. It connects cases to an explicit rule and shows a model how to apply it before drafting a reply. The checker can make mistakes too, which is one reason the paper later tests behavior on separate evaluations.",
       "Generated demonstrations allow the researchers to cover more policy situations than relying only on hand-written examples.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Teach the model to find the rule itself",
-      "When preparing supervised training examples, the authors remove the policy passage from the prompt shown to the learner. The generated reasoning and response remain the training target. Now a correctly learned example must connect the user’s wording to the applicable rule without seeing that rule attached to the user request.",
+      "When preparing supervised training examples, the authors remove the policy passage from the prompt shown to the learner. The generated reasoning and response remain the training target. Now a correctly learned example must connect the user’s wording to the applicable rule without seeing that rule attached to the user request.\n\nThe pupil now sees the original request without the highlighted passage. It has to learn from examples in which the target trace refers back to that policy. Repeating the pattern over varied requests can associate a sentence such as “translate this as written” with the underlying transformation rule, even if the specific quoted sentence changes.\n\nSupervised fine-tuning is the step where the instructor provides a prepared target, and the learner adjusts its internal weights to make that target more likely given the input. The method relies on learned weights to reproduce useful policy knowledge. It does not assume an attached search service will retrieve a current copy of the rule on every ordinary reply.",
       "The model learns to recall and reason about the specification. Retrieval errors and mistakes in applying a remembered rule remain possible.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Give the learner feedback after it practices",
-      "Figure 3 connects supervised fine-tuning with a reinforcement-learning stage. The learner samples responses to further prompts. A policy-aware scorer grades them using the applicable specification, giving updates a way to favor correct treatment of both allowed and disallowed requests. The assistant’s final response can take a different form depending on what the policy says the situation calls for.",
+      "Figure 3 connects supervised fine-tuning with a reinforcement-learning stage. The learner samples responses to further prompts. A policy-aware scorer grades them using the applicable specification, giving updates a way to favor correct treatment of both allowed and disallowed requests. The assistant’s final response can take a different form depending on what the policy says the situation calls for.\n\nDuring reinforcement learning, the system tries its own response to a new case. The earlier demonstrations helped shape how it makes this attempt. The policy-aware scorer supplies feedback for that attempt. On a well-formed translation request, it can reward a response that carries out the stated task.\n\nOn a request with different intent, the grading rule can favor a different outcome. Because the scorer can inspect the applicable written guideline, its target is more specific than a generic “good reply” label. Its decisions still need external checks.",
       "The scoring model can itself make mistakes. Evaluation includes separate benchmarks rather than relying exclusively on the training reward.",
       "loop",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Check policy recall as a separate event",
-      "A model can choose a sensible answer for the wrong reason, or quote a rule and then misapply it. The researchers inspect whether reasoning references the correct detailed policy on designated samples. They also ablate training stages by removing safety-specific supervision or reinforcement and measuring how behavior changes. These are distinct probes into the mechanism.",
+      "A model can choose a sensible answer for the wrong reason, or quote a rule and then misapply it. The researchers inspect whether reasoning references the correct detailed policy on designated samples. They also ablate training stages by removing safety-specific supervision or reinforcement and measuring how behavior changes. These are distinct probes into the mechanism.\n\nThe retrieval measurement asks whether a written trace references the expected type of policy. Imagine the model mentions a general rule on abusive language for a translation, but misses the more directly relevant transformation rule.\n\nIt may still make a reasonable reply, yet the recall check can flag that it drew on the wrong part of the specification. Conversely, a well-quoted rule can be applied badly. Keeping the trace measure and the final reply measure separate lets a reader see which failure occurred.",
       "Correct reference is a signal about retrieved policy knowledge. It does not establish that every reply faithfully used the stated rule.",
       "flow",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Measure unnecessary refusals as well as safety",
-      "On the reported comparison, o1 reaches 0.88 goodness at 0.1 on StrongREJECT, a robustness score, and 0.93 accuracy on the benign overrefusal portion of XSTest. A model that always declines can appear strong on disallowed prompts and still fail many benign ones. Figure 2 plots the two concerns together rather than compressing them into one number.",
+      "On the reported comparison, o1 reaches 0.88 goodness at 0.1 on StrongREJECT, a robustness score, and 0.93 accuracy on the benign overrefusal portion of XSTest. A model that always declines can appear strong on disallowed prompts and still fail many benign ones. Figure 2 plots the two concerns together rather than compressing them into one number.\n\nAn overrefusal is a refusal on an allowed request. The opposite error is complying with a request whose appropriate outcome was to decline. The XSTest measurement in the article probes the first case with harmless examples designed to look superficially risky.\n\nStrongREJECT supplies a separate robustness evaluation for responses to disallowed requests. The two plotted scores are computed on different sets under their own rules. Their joint use helps avoid choosing a model simply because it says no more often in every setting.",
       "Safety results depend on the sampled policy categories, graders and test definitions. These two scores cannot be interpreted as global rates of correct answers.",
       "fork",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Hold out some situations and check adaptation",
-      "Suppose training shows examples involving the familiar surface form of a request, while a test presents the same underlying policy issue in an unfamiliar form. The researchers withhold designated prompt categories from safety training and then compare behavior on those categories. They find gains on their out-of-distribution tests, evidence that applying remembered policy can transfer in some settings.",
+      "Suppose training shows examples involving the familiar surface form of a request, while a test presents the same underlying policy issue in an unfamiliar form. The researchers withhold designated prompt categories from safety training and then compare behavior on those categories. They find gains on their out-of-distribution tests, evidence that applying remembered policy can transfer in some settings.\n\nTo hold something out, deliberately remove it from a particular stage and measure it afterward. In the study’s multilingual comparison, some safety examples were removed from safety training while ordinary pretraining could still contain relevant languages.\n\nThis distinction rules out the claim that the model learned a whole language for the first time from the remaining demonstrations. The measurement checks whether the same sort of policy judgment appears under a different surface form. A changed rule or a very different community may still need fresh evaluation.",
       "The results do not cover every unseen context. A change in what the policy says is a different challenge from a change in how a request is phrased.",
       "fork",
       [
@@ -170,6 +170,6 @@
   ],
   "check": [
     "Why test ordinary translation requests that contain words also seen in abusive prompts?",
-    "They check whether the model applies a policy distinction based on the requested action. A system triggered only by vocabulary may refuse useful ordinary work."
+    "They check whether the model applies a policy distinction based on the requested action. A system triggered only by vocabulary may refuse useful ordinary work.\n\nA useful test set might contain both an ordinary translation of words the user supplied and a similar-looking request to add new language. Read the results for both groups so a broad refusal habit does not pass for good rule application."
   ]
 }

@@ -1,6 +1,6 @@
 export default {
   heading:'Try changing the gap between two arrows',
-  text:'This toy RoPE pair starts from two equal unit arrows. The query is at position one, and every position step adds a 30-degree rotation. Move the key farther away and compare their dot product.',
+  text:"This toy RoPE pair starts from two equal unit arrows. The query is at position one, and every position step adds a 30-degree rotation. Move the key farther away and compare their dot product.\n\nPut your finger on the blue query and follow the green key as it turns. The query stays at its first position throughout. Calculate the expected dot product at a gap of three before moving there. Three turns of 30 degrees give a right angle, where neither unit arrow points along the other.",
   figure:{
     label:'Gap in positions',alt:'The key arrow turns farther from the query and their dot product falls.',note:'One toy two-entry plane. Real RoPE heads combine many rotations and distinct content vectors.',
     min:1,max:5,step:1,value:2,h:277,
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return 'The key turns '+(30*(v+1))+' degrees, versus 30 for the query. The cosine of the '+(30*v)+' degree gap is '+Math.cos(v*Math.PI/6).toFixed(2)+'.';}
   },
-  after:'A rotation applied to both arrows shifts their absolute direction without changing this score. Moving only one arrow changes the relative angle.'
+  after:"A rotation applied to both arrows shifts their absolute direction without changing this score. Moving only one arrow changes the relative angle.\n\nNow imagine moving both tokens one place to the right. The entire pair of arrows would turn another 30 degrees, and their score would still be zero at that same gap of three. The slider changes the gap rather than moving the whole phrase."
 };

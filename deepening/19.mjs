@@ -10,7 +10,7 @@ export default {
       "text": "Split four layers into two stages, one on each device. A microbatch is one slice of the current training batch. The second stage cannot work on a slice until the first has produced its activations. Increase the number of slices from one to five and see how the stages fill. In this forward-only toy pipeline, there are always two directed idle slots across the start and end.",
       "page": 12,
       "ref": "§3.3 · Figure 6 and pipeline scheduling",
-      "after": "The same idle cost takes up a smaller share of the timeline as more microbatches run. Actual training schedules include backward computation, activation memory and communication, so the paper’s pipeline is more complex.",
+      "after": "The same idle cost takes up a smaller share of the timeline as more microbatches run. Actual training schedules include backward computation, activation memory and communication, so the paper’s pipeline is more complex.\n\nCount empty tiles at each end as you increase microbatches. The first waiting slot belongs to the second device, which has no completed activation yet. The last belongs to the first device, which has finished its part. More slices increase the filled middle.",
       "figure": {
         "label": "Microbatches",
         "min": 1,
@@ -46,7 +46,7 @@ export default {
       "text": "At the beginning of a sequence, causal attention can compare with only a short prefix. Later chunks have longer prefixes and more active comparisons. Suppose toy chunks one through four need roughly one, two, three and four units of work, based on the amount of preceding text. The paper assigns mirrored chunks to the same device. Pairing one with four and two with three gives five units each in this model.",
       "page": 11,
       "ref": "§3.3 · Context parallelism",
-      "after": "The implementation carries sequence partitions without blocking distant attention. It gathers keys and values across context ranks before calculating outputs for local queries.",
+      "after": "The implementation carries sequence partitions without blocking distant attention. It gathers keys and values across context ranks before calculating outputs for local queries.\n\nWith adjacent pairing, a device receives the easy beginning while another gets the work near the end. Mirrored pairing mixes the difficulty. This allocation is useful specifically because the causal mask, which hides future tokens, gives later positions more allowed comparisons.",
       "figure": {
         "label": "Toy causal attention work",
         "kind": "tiles",
@@ -81,7 +81,7 @@ export default {
       "text": "Llama 3’s long-context phase expands from roughly 8K to 128K in six stages. To decide whether a stage has adapted, the paper checks whether the model recovers its short-context scores and solves needle-in-a-haystack cases up to the new maximum length. Suppose a toy 16K stage retrieves distant text but its original short-context score steadily falls.",
       "page": 14,
       "ref": "§3.4.2 · Long-context pretraining",
-      "after": "The long-context gain alone would not meet the study’s two checks. Testing ordinary short requests as well as synthetic retrieval helps detect a trade-off introduced by the curriculum.",
+      "after": "The long-context gain alone would not meet the study’s two checks. Testing ordinary short requests as well as synthetic retrieval helps detect a trade-off introduced by the curriculum.\n\nThe long-context phase checks both new retrieval and preservation of earlier skills. Imagine a system that recovers the distant clause but stops giving reliable explanations on one-page excerpts. Comparing both tests tells you it has not yet met the study’s criterion for moving on.",
       "figure": {
         "label": "Two tests before extending",
         "kind": "tiles",
@@ -116,7 +116,7 @@ export default {
       "text": "Suppose a good archive reply and a worse reply contain the same assistant header and end marker. Llama 3 masks formatting tokens out of the preference loss for both replies. That focuses the pair signal on the different content. The paper also adds a scaled likelihood term on the chosen sequence to reduce the chance that its overall probability slips while its relative advantage grows.",
       "page": 16,
       "ref": "§4.1.4 · Direct Preference Optimization",
-      "after": "The preference term and chosen-answer term can push on different goals. One separates a pair, while the other continues asking for a good answer by itself.",
+      "after": "The preference term and chosen-answer term can push on different goals. One separates a pair, while the other continues asking for a good answer by itself.\n\nFormatting chips mark positions such as message boundaries. The chosen and rejected replies can share them exactly. Removing them from one comparison focuses attention on the differences the reviewer judged. A separate likelihood term can reinforce good output text that might otherwise lose absolute probability.",
       "figure": {
         "label": "Which tokens carry preference",
         "kind": "tokens",
@@ -159,7 +159,7 @@ export default {
       "text": "Table 2 reports a five-shot MMLU gain from 69.4 to 83.6 to 87.3 across the 8B, 70B and 405B instruction variants. MMLU-Pro, using five-shot chain of thought in that table, reports 48.3, 66.4 and 73.3. The intervals between successive sizes are not equal, and the test format changes between these rows. Use the named model version and prompt setup when quoting a score.",
       "page": 3,
       "ref": "Table 2 · Instruction-tuned evaluation",
-      "after": "These comparisons characterize the instruction variants, not base checkpoints or the developing vision and speech extensions. When choosing a model, track which tasks benefit at your serving budget.",
+      "after": "These comparisons characterize the instruction variants, not base checkpoints or the developing vision and speech extensions. When choosing a model, track which tasks benefit at your serving budget.\n\nThe curves use the same names for the model family but different measurement rows. The more demanding evaluation changes the apparent value of moving from one size to the next. Pick the task row that resembles your actual use and still check fresh archive questions.",
       "figure": {
         "label": "Same model family, new probe",
         "kind": "bars",

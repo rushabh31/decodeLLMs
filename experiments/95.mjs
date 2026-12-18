@@ -1,6 +1,6 @@
 export default {
   heading: "Read only the matching branch",
-  text: "Two invented candidate continuations share the prompt “The blue.” Change the token being checked and find which earlier positions the tree mask lets it read.",
+  text: "Two invented candidate continuations share the prompt “The blue.” Change the token being checked and find which earlier positions the tree mask lets it read.\nStart with “shirt,” then move the control to “bag” and see which node shares the root line. At “fits,” predict which earlier word can affect its score. The highlighted path should include “shirt” and “the blue” while excluding even a nearby word on another branch. At the “costs” position the branch changes. Read the highlighting as an allowed context, not as a claim about the next word’s score.",
   figure: {
     label: "Token being checked",
     alt: "The highlighted path reaches the selected candidate and excludes siblings.",
@@ -32,5 +32,5 @@ const nodes = [
 return ['Shirt checks its score using “The blue.”', 'Bag checks its score using “The blue.”', 'Fits checks its score using “The blue shirt.”', 'Costs checks its score using “The blue bag.”'][v - 1]
     }
   },
-  after: "With the mask, “fits” is scored after “shirt,” and “costs” after “bag.” Packing both paths into the same computation preserves each token’s own context."
+  after: "With the mask, “fits” is scored after “shirt,” and “costs” after “bag.” Packing both paths into the same computation preserves each token’s own context.\nA first-level token reads the common prompt. A child sees that prompt plus the particular earlier word on its own branch. The two displayed child scores could differ even for identical spellings, since each reads a different history. Masking makes the packed score match the score of its own candidate prefix."
 }

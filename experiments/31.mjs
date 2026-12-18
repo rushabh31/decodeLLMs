@@ -1,6 +1,6 @@
 export default {
   heading:'Try carrying a gate code past filler',
-  text:'Start our toy state at 7 for gate B7. Each filler token contributes zero. Compare a fixed update that keeps 80% of the old state with one that recognizes filler and keeps 98%.',
+  text:"Start our toy state at 7 for gate B7. Each filler token contributes zero. Compare a fixed update that keeps 80% of the old state with one that recognizes filler and keeps 98%.\n\nBefore increasing the filler count, notice that the two updates begin with the same gate state and get the same zero input. Only the retained fraction changes. Each additional filler token multiplies whatever state is left, so the two bars should pull steadily apart as you continue.",
   figure:{
     label:'Filler tokens read',alt:'The fixed-update bar shrinks faster than the selective-update bar as more filler tokens pass.',note:'Toy scalar retentions illustrate the selective recurrence. The paper’s learned state has many entries.',
     min:0,max:8,step:2,value:4,h:236,
@@ -14,5 +14,5 @@ export default {
     },
     readout(v){return 'After '+v+' filler tokens, fixed retention leaves '+(7*.8**v).toFixed(2)+' and selective retention leaves '+(7*.98**v).toFixed(2)+'.';}
   },
-  after:'Near-one retention preserves the clue through filler. If the announcement names a new gate, the learned update can change direction and write new information.'
+  after:"Near-one retention preserves the clue through filler. If the announcement names a new gate, the learned update can change direction and write new information.\n\nAt four tokens, the 80% rule retains 0.8 multiplied by itself four times, about 41% of the original gate feature. The 98% rule retains about 92%. When a genuine new gate arrives, higher retention may be a disadvantage. The model needs a way to make enough room for the corrected information."
 };

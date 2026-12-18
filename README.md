@@ -4,11 +4,13 @@
 
 [Brand kit](https://decodellms.com/branding) · [Interactive introduction](https://decodellms.com/marketing) · [Animated logo](https://decodellms.com/launch) · [Asset guide](docs/BRAND.md)
 
-Explore AI research through animated illustrations, short explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
+Explore AI research through animated illustrations, step-by-step explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
 
 Hover over a paper or focus its link to see a three-step visual explanation. On mobile, pause scrolling to play the nearest fully readable cover. Only one plays at a time. Use the button next to the bookmark to stop or replay it. Tapping the drawing opens the guide. Reduced motion disables autoplay and shows a completed diagram on request.
 
 [Browse by subject](https://decodellms.com/#library) across 145 distinct guides. Five groups organize 23 subjects. Start with [Model Architecture](https://decodellms.com/?category=Model+Architecture#library), [Long Context](https://decodellms.com/?category=Long+Context#library) or [AI Agents](https://decodellms.com/?category=AI+Agents#library). Filters work with year, search and saved guides.
+
+The library opens with 10 guides per page. Jump to a page above the results or use the numbered links below them. Choose 20, 50 or [Show all](https://decodellms.com/?size=all#library) for a longer list. The address records your page, filters and sort order, so you can bookmark [page two](https://decodellms.com/?page=2#library) or return to the same results after reading. With JavaScript disabled, the full catalog stays available.
 
 As each illustration comes into view, three captioned steps explain the change. Use Pause, Resume or Replay, jump to a step or explore individual values with the slider. Leaving the viewport freezes playback. A manual pause or selection stays put when you return.
 

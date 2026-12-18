@@ -28,7 +28,7 @@ export default {
     readout(v){return ['Both amounts concern other kinds of travel. Neither establishes a day-trip allowance.','The $20 rule is now visible. We still need to know whether the traveler stayed overnight.','The itinerary confirms a same-day return. The $20 rule applies and the $25 claim is $5 over.'][v-2]},
     note:'Ranks and amounts are illustrative. The paper varies the number of retrieved chunks. Here we keep the order of discovery visible so you can see when the evidence becomes sufficient.'
    },
-   after:'Reverse the first and last passages. The trip type will arrive earlier, but the reader still needs the exception. In a multi-document question, evidence coverage can matter more than the quality of the top hit.'
+   after:'Reverse the first and last passages. The trip type will arrive earlier, but the reader still needs the exception. In a multi-document question, evidence coverage can matter more than the quality of the top hit.\nCover the dollar amounts and look for the passages that describe the traveler instead. This changes what you search for. The itinerary contains no dinner price, yet it is essential evidence.'
   },
   {
    heading:'How much influence does each length group have?',
@@ -40,7 +40,7 @@ export default {
     captions:['In a 14-question miniature, answering the five short questions gives 5 ÷ 14, about 36%.','Add all six medium questions. Eleven of fourteen are now correct, about 79%.','The last three questions account for just over a fifth of the total. Solving them takes the score to 100%.'],
     note:'Each colored tile stands for a correct answer. The toy groups have sizes 5, 6 and 3. The empty spaces beyond a group’s size are unused.'
    },
-   after:'With the real counts, perfect performance on the first two groups alone gives 395 ÷ 503, or 78.5%. Averaging the three group percentages equally would give 66.7%. Check the denominator before comparing scorecards.'
+   after:'With the real counts, perfect performance on the first two groups alone gives 395 ÷ 503, or 78.5%. Averaging the three group percentages equally would give 66.7%. Check the denominator before comparing scorecards.\nThe denominator is the quantity you divide by. Here you can divide the number of correct answers by 503, or divide the sum of the three group scores by three. The first describes a typical question in this collection. The second gives each length group an equal say.'
   },
   {
    heading:'What can the question reveal on its own?',
@@ -52,7 +52,7 @@ export default {
     captions:['A uniform guess among four choices has 25% expected accuracy.','Without the documents GPT-4o scores 33.1%. Prior knowledge or clues in the question could help.','With the documents it scores 50.1%. The observed gap between the two runs is 17 percentage points.'],
     note:'The connected points compare three conditions. There is no measurement between them. The GPT-4o score here matches the August zero-shot row in Table 2.'
    },
-   after:'That difference is a net change. Two runs could switch which individual questions they solve. To count questions rescued by the document, inspect paired responses.'
+   after:'That difference is a net change. Two runs could switch which individual questions they solve. To count questions rescued by the document, inspect paired responses.\nSuppose one answer changes from wrong to right and a different answer from right to wrong. Total accuracy stays level. Looking at the individual changes reveals that the document helped in one place and got in the way in another.'
   },
   {
    heading:'Does a longer input always make a question harder?',
@@ -64,7 +64,7 @@ export default {
     captions:['The medium group scores 0.4 points above the short group under the direct prompt.','The reasoning prompt raises the short score by 12.1 points and the medium score by only 0.7.','For the long group the increase is 3.7 points. A single overall gain would hide these differences.'],
     note:'The bins use boundaries of 32k and 128k. Blank cells are hidden until their step. These rows describe one checkpoint and the benchmark’s particular mix of questions.'
    },
-   after:'A more controlled length test would hold the question and decisive clues fixed while adding unrelated material at specified positions. Then length and question type would no longer change together.'
+   after:'A more controlled length test would hold the question and decisive clues fixed while adding unrelated material at specified positions. Then length and question type would no longer change together.\nMove that extra material from the beginning to the end in a second trial. If the answer changes, the location of the evidence inside the window deserves attention as well as the total length.'
   },
   {
    heading:'How should “I don’t know” count?',
@@ -76,7 +76,7 @@ export default {
     captions:['Ten of twenty are correct, so strict accuracy is 50%. The four blanks get no credit.','In expectation, three of four guesses miss. Move three blanks into the wrong column.','The remaining expected correct answer brings the total to eleven out of twenty, or 55%.'],
     note:'This shows expected counts. In one real set of four guesses, anything from zero to four successes is possible.'
    },
-   after:'Compare the human row in Tables 2 and 5. The strict score is 53.7% and the compensated one is 55.7%. The reported 8.2% invalid rate explains roughly two extra percentage points of expected credit. Rounding the displayed inputs can shift the last decimal.'
+   after:'Compare the human row in Tables 2 and 5. The strict score is 53.7% and the compensated one is 55.7%. The reported 8.2% invalid rate explains roughly two extra percentage points of expected credit. Rounding the displayed inputs can shift the last decimal.\nFor an expense team, a blank response might trigger human review while a confident error leads to a wrong payment. Reporting the number of blanks alongside accuracy helps people judge those different consequences.'
   }
  ]
 }

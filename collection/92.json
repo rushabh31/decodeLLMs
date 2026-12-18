@@ -5,11 +5,11 @@
   "authors": "Ji Lin et al.",
   "concept": "Activation-aware quantization",
   "headline": "Which weights deserve finer rounding?",
-  "intro": "Two channels have identical rounding errors in their weights. One usually receives much larger inputs. Which error matters more at the output?",
+  "intro": "Two channels have identical rounding errors in their weights. One usually receives much larger inputs. Which error matters more at the output?\nUse a layer with two inputs, one near zero and one large. If both stored weights are rounded by the same amount, the input values determine how much each error changes the output. Activation-aware Weight Quantization, or AWQ, uses this observation to prepare learned weights for low-bit rounding.",
   "sections": [
     [
       "Follow the error through the multiplication",
-      "Take two terms in a layer. Rounding a weight by 0.1 changes a term by 0.1 when the input is 1, and by 1 when the input is 10. The same weight error can have very different effects on a downstream result. AWQ uses the typical magnitude of a channel’s inputs to identify weights whose quantization errors are likely to matter more.",
+      "Take two terms in a layer. Rounding a weight by 0.1 changes a term by 0.1 when the input is 1, and by 1 when the input is 10. The same weight error can have very different effects on a downstream result. AWQ uses the typical magnitude of a channel’s inputs to identify weights whose quantization errors are likely to matter more.\nA channel is one coordinate of the vector the layer receives. Its activation is the current input value on that coordinate. One channel might describe a strong pattern in the current text, while another is close to zero. Each uses a weight to turn its activation into a contribution to the next layer.\nTake the two .1 weight errors and multiply them by their input magnitudes. The channel at ten creates one unit of term error. The channel at one creates .1. By looking at typical input magnitudes across a calibration sample, AWQ looks for channels where a bit of lost precision can ripple into a larger change.",
       "An input channel can be important even when its weight values look ordinary.",
       "merge",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Shift the scale before rounding",
-      "Suppose the original product is a weight of 0.64 times an input of 5. Multiplying the weight by two and dividing the input by two preserves the product of 3.2 in exact arithmetic. Now round the scaled weight. If the grid spacing remains similar, the resulting rounding error is multiplied by the smaller input. This is the intuition behind protecting a useful weight channel with a scale.",
+      "Suppose the original product is a weight of 0.64 times an input of 5. Multiplying the weight by two and dividing the input by two preserves the product of 3.2 in exact arithmetic. Now round the scaled weight. If the grid spacing remains similar, the resulting rounding error is multiplied by the smaller input. This is the intuition behind protecting a useful weight channel with a scale.\nWrite the product as two factors before rounding. With scaling two it becomes 1.28 × 2.5, still 3.2. On a toy grid spaced by .5, 1.28 rounds to 1.5, giving 3.75. The original weight rounds to .5 and would give 2.5. The rescaled result happens to land closer in this example.\nThe useful symmetry is multiplying one factor and dividing the other by the same scale. In exact arithmetic those operations cancel. Quantization takes place between them and can change the recovered result. A different grid or a different channel in the same group might react differently.",
       "Group scales interact, so this benefit is not guaranteed for every channel.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep the packed representation friendly to hardware",
-      "One way to preserve the most important weights is to leave them in half precision and quantize the rest. The paper uses this comparison to reveal how important a small subset can be. Mixing precisions complicates efficient kernels. AWQ instead keeps a uniform low-bit weight representation after adjusting scales, while its serving system packs those weights and restores values during the layer operation.",
+      "One way to preserve the most important weights is to leave them in half precision and quantize the rest. The paper uses this comparison to reveal how important a small subset can be. Mixing precisions complicates efficient kernels. AWQ instead keeps a uniform low-bit weight representation after adjusting scales, while its serving system packs those weights and restores values during the layer operation.\nFP16 is a numerical format that stores each floating-point value in sixteen bits. A four-bit code has sixteen possible labels, and the layer needs a scale to interpret them. Keeping a few ordinary FP16 weights avoids rounding those values, but now a computation must find two kinds of stored data and handle different operations in the same layer.\nAWQ looks for a way to protect important channels while making the deployed weight layout easier to pack. The device first reads the compact codes. It reconstructs the needed values in the layer operation, while the activations can remain in higher precision. Storage and arithmetic precision are separate choices.",
       "The speed comes from both the quantization recipe and the inference implementation.",
       "route",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Search the compromise on calibration data",
-      "For a linear layer, scale a column of the weight matrix by a factor and divide the matching input coordinate by that factor. The exact matrix product is unchanged. Once quantization intervenes, raising one weight can also raise the quantizer’s group range, changing the error for its neighbors. AWQ searches a small family of activation-dependent scales by comparing the original and quantized layer outputs on calibration inputs.",
+      "For a linear layer, scale a column of the weight matrix by a factor and divide the matching input coordinate by that factor. The exact matrix product is unchanged. Once quantization intervenes, raising one weight can also raise the quantizer’s group range, changing the error for its neighbors. AWQ searches a small family of activation-dependent scales by comparing the original and quantized layer outputs on calibration inputs.\nA quantization group shares a ruler. Scaling one channel upward can make that ruler cover a larger range even for its unscaled neighbors. In the paper’s candidate family, a common exponent controls how strongly average activation magnitude affects each channel’s scale. For one setting, run a batch of representative inputs through the original layer and through the proposed compressed layer, then compare outputs. Repeating this for several exponents compares the total effect of finer treatment on salient channels and collateral error elsewhere. The smallest measured output error favors a setting, rather than a simple rule to scale everything as far as possible.",
       "The layer error guides a limited scale search, without updating weight matrices by fine-tuning.",
       "loop",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Read the salience experiment as a clue",
-      "Figure 2 contrasts direct three-bit rounding, keeping 1% of salient weights in FP16, and scaling before low-bit quantization. The figure’s illustration reports perplexity of 43.2 for direct rounding and 13.0 for each of the two protection methods. Table 1 compares salience based on activation magnitudes with other choices. This motivates the algorithm, rather than implying that each model has exactly 1% critical weights.",
+      "Figure 2 contrasts direct three-bit rounding, keeping 1% of salient weights in FP16, and scaling before low-bit quantization. The figure’s illustration reports perplexity of 43.2 for direct rounding and 13.0 for each of the two protection methods. Table 1 compares salience based on activation magnitudes with other choices. This motivates the algorithm, rather than implying that each model has exactly 1% critical weights.\nSalience here means importance to the layer’s output, operationalized through how strongly a channel tends to activate. Perplexity is a score based on how much probability the language model assigns to the actual test text, with lower values indicating less surprise on the same text. The Figure 2 comparison suggests that preserving a small chosen subset can reduce degradation substantially in that setting. The fraction is part of the study design. It does not assign a permanent importance label to a weight independently of data or show that any random 1% would work equally well.",
       "Perplexity is a next-token uncertainty measure and lower is better.",
       [
         "bars",
@@ -100,7 +100,7 @@
     ],
     [
       "Connect benchmark accuracy to device speed separately",
-      "The paper evaluates AWQ against round-to-nearest across several models and datasets. It also tests TinyChat, which uses device-aware weight packing and fused operations. Figure 10 reports speedups of 1.2 to 3.0 times over included existing systems for four-bit Llama inference on NVIDIA Jetson Orin. The range depends on model and baseline, so quantization quality and observed serving speed require separate tests.",
+      "The paper evaluates AWQ against round-to-nearest across several models and datasets. It also tests TinyChat, which uses device-aware weight packing and fused operations. Figure 10 reports speedups of 1.2 to 3.0 times over included existing systems for four-bit Llama inference on NVIDIA Jetson Orin. The range depends on model and baseline, so quantization quality and observed serving speed require separate tests.\nOn an accelerator, moving bytes can take longer than multiplying available numbers. A low-bit layout reduces movement but adds unpacking work. Fusing operations means doing multiple steps as part of one device computation, for example restoring packed values while multiplying with them, instead of storing a full expanded copy between stages. Figure 10 measures the resulting system under its device and baseline choices. A team comparing another runtime needs to check both how close the compressed model’s predictions stay to the original and whether its own serving implementation translates that representation into lower latency.",
       "Kernel and device details determine whether smaller weights make generation faster.",
       "merge",
       [
@@ -118,7 +118,7 @@
     ],
     [
       "Verify the assumption when the workload changes",
-      "Consider a layer calibrated on short English prose but later used for long code completions. Its active channels may differ, and a scale learned from one condition could preserve the wrong weights for another. The paper studies calibration-set size and transfer across workloads. A small calibration sample can work well, but a serving team should check quality in the target setting and measure the time spent unpacking values.",
+      "Consider a layer calibrated on short English prose but later used for long code completions. Its active channels may differ, and a scale learned from one condition could preserve the wrong weights for another. The paper studies calibration-set size and transfer across workloads. A small calibration sample can work well, but a serving team should check quality in the target setting and measure the time spent unpacking values.\nCalibration examples are inputs used to guide compression, and their usefulness depends on which channel activity they reveal. If a one-sentence prompt rarely uses the features needed for code, the average activation magnitudes from prose may be misleading for code examples. To test transfer, keep the compressed weights fixed and compare evaluation losses across the two workloads, then inspect which errors grew. Separately measure speed with actual prompt lengths, batch sizes and device bandwidth. Accuracy on one corpus and tokens per second on one device support different conclusions.",
       "Weight-only quantization reduces storage without changing every operation to low precision.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Could doubling the scale improve one channel and worsen another in the same group?",
-    "Yes. If the group’s largest weight grows, its grid can become coarser. That can magnify errors in another channel, which is why AWQ checks the whole layer."
+    "Yes. If the group’s largest weight grows, its grid can become coarser. That can magnify errors in another channel, which is why AWQ checks the whole layer.\nYes. When scaled values stretch the group’s maximum, the marks spread farther apart for its neighbors. The salient channel still multiplies its rounded error by a smaller input after rescaling. Compare both reconstructed output terms, because one may improve even while the other worsens."
   ]
 }

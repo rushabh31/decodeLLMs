@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "How does the same grader choose between two valid traces?",
-      "text": "One solution to the sticker problem has two steps rated 0.92 each. Another breaks the same arithmetic into several steps, all rated 0.95 each. The minimum-step score favors the second trace because its weakest step is still stronger. A product multiplies every score together, so the longer solution can lose despite a better score on each step. Adjust the number of written steps in the longer trace and check where the product ranking reverses.",
+      "text": "One solution to the sticker problem has two steps rated 0.92 each. Another breaks the same arithmetic into several steps, all rated 0.95 each. The minimum-step score favors the second trace because its weakest step is still stronger. A product multiplies every score together, so the longer solution can lose despite a better score on each step. Adjust the number of written steps in the longer trace and check where the product ranking reverses.\n\nIf you keep splitting a good explanation into ever more lines, each additional factor below one shrinks the product. The minimum rule has a different failure mode. It can ignore several middling steps if none is worse than the weakest one.",
       "page": 20,
       "ref": "Appendix F.2 · Table 4",
       "figure": {
@@ -36,7 +36,7 @@ export default {
     },
     {
       "heading": "Decide how an ambiguous label affects ranking",
-      "text": "The process reward model estimates three label probabilities at each boundary. Suppose a step has positive probability 0.65, neutral 0.25 and negative 0.10. Taking only the positive probability gives a per-step score of 0.65. Treating a neutral as acceptable gives 0.90. With another step scoring 0.95, the corresponding products are about 0.62 and 0.86. The appendix explicitly tests both variants.",
+      "text": "The process reward model estimates three label probabilities at each boundary. Suppose a step has positive probability 0.65, neutral 0.25 and negative 0.10. Taking only the positive probability gives a per-step score of 0.65. Treating a neutral as acceptable gives 0.90. With another step scoring 0.95, the corresponding products are about 0.62 and 0.86. The appendix explicitly tests both variants.\n\nA neutral label can mean that the step is technically valid but unhelpful. Grouping it with positives makes ranking more tolerant of that ambiguity. The alternative scoring rule tests how much that tolerance affects the final choice.",
       "page": 20,
       "ref": "Appendix F.2 · Table 4",
       "figure": {
@@ -75,7 +75,7 @@ export default {
     },
     {
       "heading": "Spend a five-solution review budget on diagnostic errors",
-      "text": "The active-learning experiment selects 80% of its review set from convincing wrong-answer solutions and 20% from the best remaining samples. In a toy budget of five, inspect four wrong-looking-by-answer-key traces that the current process judge rated highly. Then add one remaining high-rated trace, which can be correct or incorrect. The goal is to find mistakes that reveal a weakness in the existing judge, while still showing it some examples outside that bucket.",
+      "text": "The active-learning experiment selects 80% of its review set from convincing wrong-answer solutions and 20% from the best remaining samples. In a toy budget of five, inspect four wrong-looking-by-answer-key traces that the current process judge rated highly. Then add one remaining high-rated trace, which can be correct or incorrect. The goal is to find mistakes that reveal a weakness in the existing judge, while still showing it some examples outside that bucket.\n\nThe 80% rule applies to the annotations gathered in this study. It does not assign every wrong answer a high reward. It chooses cases that are worth sending to the stronger grader or to reviewers.",
       "page": 9,
       "ref": "§4.2 · Active learning, Figure 4 discussion",
       "figure": {
@@ -110,7 +110,7 @@ export default {
     },
     {
       "heading": "Count which problems ever reached the labelers",
-      "text": "The MATH benchmark originally provides 7,500 training problems and 5,000 test problems. The researchers added 4,500 problems from the original test split to their labeling pool and then held out a uniformly selected set of 500 for evaluation. A solution to one of those 500 could enter a test candidate pool, but that test problem did not supply the process labels used to train the grader.",
+      "text": "The MATH benchmark originally provides 7,500 training problems and 5,000 test problems. The researchers added 4,500 problems from the original test split to their labeling pool and then held out a uniformly selected set of 500 for evaluation. A solution to one of those 500 could enter a test candidate pool, but that test problem did not supply the process labels used to train the grader.\n\nThe relevant set size is 500 for the reported comparison. A test result from all 5,000 original problems would include many questions used in this training collection and would answer a different evaluation question.",
       "page": 18,
       "ref": "Appendix C · Figure 5",
       "figure": {
@@ -149,7 +149,7 @@ export default {
     },
     {
       "heading": "Explain why more candidate solutions can hurt a faulty ranker",
-      "text": "Suppose a correct solution with reward score 0.8 is already in the set. An erroneous but convincing solution arriving later receives 0.9. The set still contains the original correct solution, but a flawed judge now chooses the new wrong one. More samples improve coverage without necessarily improving ranking. Figure 6 reports that the outcome reward model’s performance can fall slightly in the easiest quintile as the pool grows, while the tested process model remains robust on that slice.",
+      "text": "Suppose a correct solution with reward score 0.8 is already in the set. An erroneous but convincing solution arriving later receives 0.9. The set still contains the original correct solution, but a flawed judge now chooses the new wrong one. More samples improve coverage without necessarily improving ranking. Figure 6 reports that the outcome reward model’s performance can fall slightly in the easiest quintile as the pool grows, while the tested process model remains robust on that slice.\n\nA larger pool gives a good ranker more opportunities to find a valid explanation. It also gives a weak ranker more tempting mistakes. Separate “is the good answer anywhere in the list?” from “did the scorer move it to the top?”",
       "page": 21,
       "ref": "Appendix G · Figure 6",
       "figure": {

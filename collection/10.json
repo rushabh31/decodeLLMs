@@ -5,11 +5,11 @@
   "authors": "OpenAI",
   "concept": "Multimodal evaluation and scaling",
   "headline": "Can small runs predict a much larger model?",
-  "intro": "A mechanic sends a photo with a written question about a broken fitting. A language model used to seeing only text would need a description first. What does GPT-4 accept, and which parts of its behavior were predictable before the longest training run finished?",
+  "intro": "A mechanic sends a photo with a written question about a broken fitting. A language model used to seeing only text would need a description first. What does GPT-4 accept, and which parts of its behavior were predictable before the longest training run finished?\n\nThe report covers two separate questions. One is what a person can give the system and what it returns. The other is how the team checked its performance before and after training.",
   "sections": [
     [
       "Connect images and words to one question",
-      "A user pairs a photograph with “Which fitting is cracked?” The reported model can take both the image and the written question and return text. This makes it possible to ask about visible features without translating the photo into a hand-written description beforehand. The official paper demonstrates image-plus-text input with a detailed multimodal prompt.",
+      "A user pairs a photograph with “Which fitting is cracked?” The reported model can take both the image and the written question and return text. This makes it possible to ask about visible features without translating the photo into a hand-written description beforehand. The official paper demonstrates image-plus-text input with a detailed multimodal prompt.\n\n“Multimodal” means the model accepts more than one kind of input. In this case a user can send words and images together, and the model replies in words. The question gives a purpose to inspecting the photograph. A prompt asking which fitting is cracked should make the model look for visible damage, while a question asking how many fittings appear requires a count.\n\nThe image can make the question easier to communicate. A hurried mechanic may leave out where two parts touch if forced to describe the scene from memory. An answer still depends on what the photo shows. The image might hide the back of the fitting, or a reflection might look like a crack.",
       "The public technical report describes the interface and observed capabilities. Details of the visual encoder and its connection to the language model are undisclosed.",
       "merge",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Separate pretraining from preference tuning",
-      "The report describes a Transformer-style model pretrained to predict the next token. The report says pretraining used publicly available and licensed data. It leaves the composition of that corpus unspecified. Post-training with human feedback adjusts what a reply should do, such as follow a user’s requested format. A troubleshooting question can benefit from both background knowledge and a response tailored to the request.",
+      "The report describes a Transformer-style model pretrained to predict the next token. The report says pretraining used publicly available and licensed data. It leaves the composition of that corpus unspecified. Post-training with human feedback adjusts what a reply should do, such as follow a user’s requested format. A troubleshooting question can benefit from both background knowledge and a response tailored to the request.\n\nA token is a piece of text that the model predicts, sometimes a word and sometimes part of one. In pretraining, the observed next piece supplies the target and the model learns numerical patterns for which continuations are likely. GPT-4’s report calls its model Transformer-style, referring to a network that learns which parts of the context to consult while processing text.\n\nIn post-training, the evaluation target moves closer to the usefulness of an entire reply. For the mechanic, “list two things you can see” calls for a different answer than “give me the repair history.” Preference feedback can encourage following the first request and expressing uncertainty where the photograph cannot establish the second.",
       "The report does not identify the training mixture or parameter count. The general workflow is more public than its implementation details.",
       "route",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Ask what smaller models can forecast",
-      "A team cannot afford many full-scale training runs. It can train smaller models using a similar method, then plot a measurable quantity at each compute budget. The report shows that a curve fitted to smaller runs forecast GPT-4’s final loss on a held-out code-derived dataset. This does not require smaller models to pass every downstream test.",
+      "A team cannot afford many full-scale training runs. It can train smaller models using a similar method, then plot a measurable quantity at each compute budget. The report shows that a curve fitted to smaller runs forecast GPT-4’s final loss on a held-out code-derived dataset. This does not require smaller models to pass every downstream test.\n\nA compute budget measures how much arithmetic the training machines can perform. The team can spend a little of that budget several times to gather small-scale results before committing to the most costly run. A validation dataset is a collection reserved for measurement. The report uses code-derived data from its own codebase for a particular loss forecast and says that data was held out of training.\n\nLoss measures how much probability the model places on the observed answers. A forecast built on loss is like predicting how many errors a mechanic will spot in a standardized practice set. It can guide an expensive run while leaving hard diagnoses and other tasks open to direct testing.",
       "Forecasting next-token loss and forecasting success on a specific task are different targets. A good result for one supplies limited evidence for the other.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Track how the forecast changes with the metric",
-      "Figure 1 fits a power-law term plus a loss floor. The code-derived validation loss decreases smoothly with compute in the reported tests. For a subset of coding problems, Figure 2 instead forecasts mean log pass rate. The report also describes tasks where small models get worse before a larger model improves, including Hindsight Neglect.",
+      "Figure 1 fits a power-law term plus a loss floor. The code-derived validation loss decreases smoothly with compute in the reported tests. For a subset of coding problems, Figure 2 instead forecasts mean log pass rate. The report also describes tasks where small models get worse before a larger model improves, including Hindsight Neglect.\n\nA power law describes a systematic relation between changing the training compute and changing the estimated loss. The fitted floor is the part the simple model assumes will remain even with very large budgets. The curve tracks the excess above that floor.\n\nHumanEval, a benchmark where programs must pass tests, supplies a different kind of outcome. Some easy functions are often solved at small scale while a few difficult ones remain nearly untouched. An average across problems can follow a smooth trend and still hide those individual trajectories.",
       "The curve can guide decisions when its assumptions hold. Which datasets and scores happen to scale smoothly is an empirical question.",
       "fork",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Give confidence its own test",
-      "Calibration asks whether predictions given a certain confidence are right about that often. If many answers are made with 80 percent confidence, a well-calibrated model gets about 80 percent of those right. In the report’s MMLU subset, the pretrained GPT-4 model was better calibrated than the post-trained system under their procedure.",
+      "Calibration asks whether predictions given a certain confidence are right about that often. If many answers are made with 80 percent confidence, a well-calibrated model gets about 80 percent of those right. In the report’s MMLU subset, the pretrained GPT-4 model was better calibrated than the post-trained system under their procedure.\n\nAccuracy and calibration answer different questions. Suppose two systems choose the same eight correct and two incorrect answers out of ten. If one calls them 80 percent likely and the other calls them all certain, their accuracy ties but their confidence does not.\n\nA calibration plot groups predictions by the confidence assigned to them and compares the observed outcomes in each group. Figure 8 compares reported base and post-trained behavior under that kind of measurement on a subset of subject questions.",
       "Preference tuning can improve the user-facing behavior while changing confidence properties. Read calibration and accuracy as distinct results.",
       "grid",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read exam results as tests with a protocol",
-      "On the reported simulation of the Uniform Bar Examination, GPT-4 scores 298 out of 400 while GPT-3.5 gets 213. The report maps those to roughly the 90th and 10th percentiles. GPT-4 also gets 86.4 percent on five-shot MMLU, versus 70.0 percent for GPT-3.5. Example selection, scoring and exam conditions shape the comparison.",
+      "On the reported simulation of the Uniform Bar Examination, GPT-4 scores 298 out of 400 while GPT-3.5 gets 213. The report maps those to roughly the 90th and 10th percentiles. GPT-4 also gets 86.4 percent on five-shot MMLU, versus 70.0 percent for GPT-3.5. Example selection, scoring and exam conditions shape the comparison.\n\nFive-shot means putting five worked examples into the prompt before the model answers the question being measured. The model does not update its weights on those examples. The bar-exam simulation instead combines different components into a scaled score and uses an estimated percentile mapping.\n\nA 90th percentile rank places a score near or above the scores of 90 percent of the comparison group. The fraction of questions answered correctly is a separate calculation. Keep the exact protocol visible when citing either result because the same system can behave differently if the setup changes.",
       "A percentile from the reported mapping measures performance on a simulated examination. It cannot establish the reliability needed in everyday professional work.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Look for confidently invented details",
-      "The report illustrates incorrect answers even after the model becomes more capable. Its TruthfulQA discussion measures a particular kind of factual response, while red-teaming and additional safety evaluations look at other behaviors. Each uses a different set of prompts and judgments. The resulting tests are informative about those samples, and a mechanic still has to corroborate a physical diagnosis.",
+      "The report illustrates incorrect answers even after the model becomes more capable. Its TruthfulQA discussion measures a particular kind of factual response, while red-teaming and additional safety evaluations look at other behaviors. Each uses a different set of prompts and judgments. The resulting tests are informative about those samples, and a mechanic still has to corroborate a physical diagnosis.\n\nA model can produce a convincing explanation for a feature it has misread. The practical consequence is that evidence for each important claim should be identified separately. A visible split across an edge is a claim you can test by examining a better picture.\n\nA statement about when that split occurred needs another source, such as an inspection record. The report’s factuality tests and expert probing look for different kinds of errors under controlled prompts. They do not provide that independent evidence for a new image.",
       "A detailed answer can include a plausible but wrong claim about the image. Good grounding and verification matter when consequences are high.",
       "filter",
       [
@@ -177,6 +177,6 @@
   ],
   "check": [
     "If a series of models has smoothly improving loss, can you assume its bar exam pass rate is smooth too?",
-    "No. Loss and passing an exam measure different things, and a pass cutoff can turn small score changes into a sudden jump."
+    "No. Loss and passing an exam measure different things, and a pass cutoff can turn small score changes into a sudden jump.\n\nEven a small increase in a continuous exam score can move a cluster of attempts over the passing cutoff. To predict that outcome, collect comparable exam scores directly and check how they change around the decision boundary."
   ]
 }

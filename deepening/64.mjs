@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Resume the model after a memory tool returns',page:3,ref:'§2.2–2.4 · Figure 3',
-      text:'A single user message can require several model inferences. In a toy question about hotel dates, the model first asks recall storage for the city. The returned city enters its context. A heartbeat request schedules immediate inference so the model can look up the hotel booking without waiting for another user turn. The same mechanism can give the model a chance to retry after a function error.',
+      text:"A single user message can require several model inferences. In a toy question about hotel dates, the model first asks recall storage for the city. The returned city enters its context. A heartbeat request schedules immediate inference so the model can look up the hotel booking without waiting for another user turn. The same mechanism can give the model a chance to retry after a function error.\nCheck what changes between tool calls. The city name returned by the first search gives the next invocation a usable key. Without the extra inference step, a helper that merely prints the city would stop with partial information.",
       figure:{
         label:'Function event',min:1,max:4,step:1,value:2,h:245,
         alt:'A cursor advances across a short tool trace as the recall result and booking details enter view.',
@@ -32,7 +32,7 @@ export default {
     },
     {
       heading:'Account for tokens before and after a flush',page:3,ref:'§2.2 · Queue Manager',
-      text:'Suppose this toy context has a budget of 100 tokens. System instructions and editable memory use 35. A message queue uses 30, then grows to 67. A warning lets the model identify an important preference before eviction. In the final snapshot a smaller queue and a short recursive summary together occupy 35 tokens. The archived messages remain searchable outside the counted prompt.',
+      text:"Suppose this toy context has a budget of 100 tokens. System instructions and editable memory use 35. A message queue uses 30, then grows to 67. A warning lets the model identify an important preference before eviction. In the final snapshot a smaller queue and a short recursive summary together occupy 35 tokens. The archived messages remain searchable outside the counted prompt.\nUse the numbers under the strip because the strips themselves all take up the same width. Add the pieces to decide whether they fit. A growing queue can cross the budget even when the working facts and instructions stay exactly the same size.",
       figure:{
         label:'Context snapshot',kind:'shares',names:['Fixed','Working','Queue','Summary'],
         frames:[[20,15,30,0],[20,15,67,0],[20,15,25,10]],
@@ -42,7 +42,7 @@ export default {
     },
     {
       heading:'Track how a nested lookup can fail',page:7,ref:'§3.2 · Figures 7–8',
-      text:'The paper measures retrieval in records that map keys to values, where a value can name another key. Try an invented three-hop chain. A model that stops after the first valid lookup returns an intermediate address rather than the final value. Missing the second entry also prevents the third lookup even when that answer exists in storage.',
+      text:"The paper measures retrieval in records that map keys to values, where a value can name another key. Try an invented three-hop chain. A model that stops after the first valid lookup returns an intermediate address rather than the final value. Missing the second entry also prevents the third lookup even when that answer exists in storage.\nTry predicting how many tool results are still needed once K33 appears. The name indicates where to look next, while Teal is usable as the final output. Storing every key externally cannot help if the model stops at the first pointer.",
       figure:{
         label:'Lookup completed',kind:'tokens',names:['Start','K14','K33','Teal'],
         frames:[[2,1,0,0],[2,2,1,0],[2,2,2,4]],
@@ -52,7 +52,7 @@ export default {
     },
     {
       heading:'Separate storage breadth from how much gets read',page:6,ref:'§3.2.1 · Figures 5–6',
-      text:'MemGPT’s document task compares a context-limited baseline with an agent that can search external passages. Suppose an invented index contains ten text passages, two on the correct book, and one paragraph stating the exact date. Searching can bring a few promising passages into context. The answer gains support only if one available passage actually contains the date and the model reads it accurately.',
+      text:"MemGPT’s document task compares a context-limited baseline with an agent that can search external passages. Suppose an invented index contains ten text passages, two on the correct book, and one paragraph stating the exact date. Searching can bring a few promising passages into context. The answer gains support only if one available passage actually contains the date and the model reads it accurately.\nThe first two retrieved passages may still be useful because they tell the agent which book it has found. The answer needs a narrower clue. Keep track of the difference between recognizing the right subject and finding evidence for the precise question.",
       figure:{
         label:'Search stage',kind:'tiles',names:['Indexed','Selected','Answer clue'],
         frames:[[10,0,0],[10,2,0],[10,3,1]],
@@ -62,7 +62,7 @@ export default {
     },
     {
       heading:'Compare exact-answer judgment with string overlap',page:5,ref:'§3.1.1 · Table 2',
-      text:'The deep memory retrieval table reports both accuracy and ROUGE-L recall. A toy reference answer “the green garden gate” and model answer “the green garden wall” share three words in the expected order, yielding 0.75 token recall in this simplified example. The wall still identifies the wrong place. Both metrics can help distinguish reproducing phrasing from recovering the particular fact a question requests.',
+      text:"The deep memory retrieval table reports both accuracy and ROUGE-L recall. A toy reference answer “the green garden gate” and model answer “the green garden wall” share three words in the expected order, yielding 0.75 token recall in this simplified example. The wall still identifies the wrong place. Both metrics can help distinguish reproducing phrasing from recovering the particular fact a question requests.\nImagine both candidate replies naming a green object by the garden. Their overlap can look similar, and only one identifies the gate. Treat the overlap score as information about shared wording and check the decisive answer separately.",
       figure:{
         label:'Response compared',kind:'tiles',names:['Matching','Correct fact'],
         frames:[[2,0],[3,0],[4,1]],

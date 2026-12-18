@@ -5,11 +5,11 @@
   "authors": "Dan Hendrycks et al.",
   "concept": "Broad subject knowledge",
   "headline": "What does one exam score hide?",
-  "intro": "Imagine a student who can identify the flaw in a history argument but guesses on a basic equation. A single score can hide both traits. MMLU gives a language model many short multiple-choice exams and reports how well it selects answers across different subject areas.",
+  "intro": "Imagine a student who can identify the flaw in a history argument but guesses on a basic equation. A single score can hide both traits. MMLU gives a language model many short multiple-choice exams and reports how well it selects answers across different subject areas.\nImagine comparing two report cards with the same average. One student is consistently adequate, while the other has strong history and weak physics. The Massive Multitask Language Understanding benchmark, MMLU, puts scores from many tests on one scale and makes the spread visible enough to investigate.",
   "sections": [
     [
       "Turn knowledge into a choice",
-      "Consider a toy physics question asking which object accelerates when its net force is nonzero. Four answer statements make the grading exact. A model sees the question and choices, then picks a letter. Repeating that arrangement with economics, history, and many other subjects provides a common scoring method across very different kinds of knowledge.",
+      "Consider a toy physics question asking which object accelerates when its net force is nonzero. Four answer statements make the grading exact. A model sees the question and choices, then picks a letter. Repeating that arrangement with economics, history, and many other subjects provides a common scoring method across very different kinds of knowledge.\nGive the model a question about three forces acting on a shopping cart and four possible statements about its motion. To get the right letter, it might need to add forces in opposite directions and distinguish velocity from acceleration. When the scoring code compares the answer to the key, a correct letter earns a point whether it came from calculation, memory, or luck.\nOne common response format makes it possible to combine many exams. It also leaves a limit. The score cannot tell which reasoning steps took place. Seeing a calculation in the output can add evidence, but the original grade still measures the selected answer.",
       "A correct letter can reflect recall, reasoning, or a guess. The benchmark observes the choice.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Give examples with a defined role",
-      "A few-shot prompt can start with solved questions from the same subject. Begin with several examples of physics questions plus their correct letters, then present a new physics question with its answer left blank. The examples establish how to reply and demonstrate the kind of problem. The new answer still has to be predicted.",
+      "A few-shot prompt can start with solved questions from the same subject. Begin with several examples of physics questions plus their correct letters, then present a new physics question with its answer left blank. The examples establish how to reply and demonstrate the kind of problem. The new answer still has to be predicted.\nA prompt is the text given to a language model before it generates a response. Few-shot means adding a small number of solved examples to that text. The model might see two older questions, each ending with “Answer” and one letter, then the new question with the same cue and an empty answer slot.\nThe examples are useful for setting expectations. They can suggest that the output should be a letter, that a subject has certain conventions, and that the question may require a familiar operation. In-context examples change what the model reads for this answer. They do not update its stored parameters during the evaluation.",
       "In-context examples appear in the prompt and do not change the evaluated model’s weights.",
       "stack",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep the subject visible",
-      "If a toy score combines 80 correct out of 100 history items and 40 out of 100 physics items, the total is 60%. That number summarizes both exams but hides the 40-point gap. MMLU reports both broad discipline and individual task results so readers can discover what contributes to the aggregate.",
+      "If a toy score combines 80 correct out of 100 history items and 40 out of 100 physics items, the total is 60%. That number summarizes both exams but hides the 40-point gap. MMLU reports both broad discipline and individual task results so readers can discover what contributes to the aggregate.\nCount the items, then count the points. Here the two subjects each contribute one hundred items, so 80 + 40 = 120 correct out of 200, yielding .60. If history becomes a larger share of the test while each subject’s accuracy holds, the aggregate rises because more points are available in the stronger subject. A different average might give each subject equal weight even when their question counts differ.\nReport what a number is averaging. A question-weighted number estimates performance under the benchmark’s mixture. A per-subject view helps identify what to study next, such as procedural gaps that a high history score conceals.",
       "The overall statistic can move because performance changes in already strong subjects.",
       [
         "bars",
@@ -64,7 +64,7 @@
     ],
     [
       "Understand the benchmark splits",
-      "The paper compiled 57 subjects from publicly available exams and other practice sources. Each subject provides five few-shot development questions, and the total validation and test sets contain 1,540 and 14,079 items respectively. Validation can guide configuration, while using the test answers for that purpose would compromise the test as a held-out check.",
+      "The paper compiled 57 subjects from publicly available exams and other practice sources. Each subject provides five few-shot development questions, and the total validation and test sets contain 1,540 and 14,079 items respectively. Validation can guide configuration, while using the test answers for that purpose would compromise the test as a held-out check.\nA dataset split gives parts of a benchmark different jobs. Development examples can be copied into a few-shot prompt, validation can help select an evaluation procedure, and the held-out test is for the final measurement. For example, you might use validation to compare two answer-letter formats and then finalize one before scoring the test. If you keep editing the procedure based on the test results, it can start adapting to quirks of those tested items. Publicly sourced questions also raise the distinct possibility that the model saw some during its earlier training.",
       "The benchmark spans different levels within some subjects, as well as different subject domains.",
       "stack",
       [
@@ -82,7 +82,7 @@
     ],
     [
       "Read the distribution behind the mean",
-      "For GPT-3 X-Large in the paper’s few-shot setup, the broad scores range from 36.7% in STEM to 50.4% in social science. Figure 6 zooms into tasks to show still larger variation. Procedure-heavy problems can require executing several steps, so a model that recalls related facts can still select the wrong answer.",
+      "For GPT-3 X-Large in the paper’s few-shot setup, the broad scores range from 36.7% in STEM to 50.4% in social science. Figure 6 zooms into tasks to show still larger variation. Procedure-heavy problems can require executing several steps, so a model that recalls related facts can still select the wrong answer.\nSTEM groups science, technology, engineering, and mathematics questions. A broad category score can hide variation among topics within it. A model may know Newton’s second law and still get the cart question wrong when it has to apply it to forces with opposing directions. To investigate, read several errors and group them by where the answer goes wrong, such as memory, setup, arithmetic, or interpretation of the choice. Moving from a group average to concrete questions helps separate a missing fact from a difficulty using the fact in a procedure.",
       "Uneven performance suggests which capabilities to inspect. Item-level causes need more evidence than the chart supplies.",
       "fork",
       [
@@ -100,7 +100,7 @@
     ],
     [
       "Read the historical scores in context",
-      "The reported few-shot GPT-3 X-Large score is 43.9% across the full test, compared with the 25% expectation from uniform guessing over four choices. The paper estimates expert-level accuracy of 89.8% using high-percentile exam statistics where available and educated guesses elsewhere. This is a proxy assembled across source exams and should be interpreted as such.",
+      "The reported few-shot GPT-3 X-Large score is 43.9% across the full test, compared with the 25% expectation from uniform guessing over four choices. The paper estimates expert-level accuracy of 89.8% using high-percentile exam statistics where available and educated guesses elsewhere. This is a proxy assembled across source exams and should be interpreted as such.\nThe chance line corresponds to assigning equal probability to each of four options independently of the question. An observed score close to that line does not prove the model was random. It might know certain topics and be systematically misled by distractors in others. At the other end, the paper’s expert-level estimate is assembled from exam records and estimates, rather than a single person taking all 57 subjects. Read the three values as a random expectation, a measured model result, and a human comparison built through a different procedure.",
       "Large models improved markedly in this evaluation. The table alone cannot separate prior exposure, factual knowledge, and reasoning.",
       [
         "bars",
@@ -125,7 +125,7 @@
     ],
     [
       "Compare predicted confidence with accuracy",
-      "The authors compare GPT-3’s average confidence in its chosen answer with its actual performance by subject. A topic with high predicted answer probabilities and low correctness produces a large mismatch. Figure 8 shows that the order of topics by confidence can differ substantially from their order by accuracy, even though the questions share a multiple-choice format.",
+      "The authors compare GPT-3’s average confidence in its chosen answer with its actual performance by subject. A topic with high predicted answer probabilities and low correctness produces a large mismatch. Figure 8 shows that the order of topics by confidence can differ substantially from their order by accuracy, even though the questions share a multiple-choice format.\nSuppose a model reports 80% on each of ten answers, yet gets only six right. It is overconfident by 20 percentage points for that group. Being calibrated would mean that among answers given a confidence near .8, about eight in ten are correct over many such cases. Accuracy says how many landed on the right letter. Calibration says how meaningful the confidence numbers are. A model could improve one without improving the other, so checking the subject-by-subject mismatches can help a reader decide when a prediction needs extra verification.",
       "Calibration is a separate property from choosing the most likely answer.",
       "merge",
       [
@@ -189,6 +189,6 @@
   ],
   "check": [
     "What if two models both score 60% overall?",
-    "Compare the subject scores, test-set item counts, and confidence. They may reach the same overall score while succeeding on very different questions."
+    "Compare the subject scores, test-set item counts, and confidence. They may reach the same overall score while succeeding on very different questions.\nLook for subjects that trade places, such as one model reaching 80 and 40 and another reaching 60 and 60. Their averages can both be 60 under equal weights while the second is much stronger on physics. If your task needs reliable physics answers, that distinction matters more than the shared average."
   ]
 }

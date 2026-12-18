@@ -1,6 +1,6 @@
 export default {
   heading:'Try grading an answer-checked rationale',
-  text:'The target answer to 27 + 36 is 63. Inspect three invented traces. One has the right answer with faulty working. Predict which traces pass a filter that sees only the final number.',
+  text:'The target answer to 27 + 36 is 63. Inspect three invented traces. One has the right answer with faulty working. Predict which traces pass a filter that sees only the final number.\nInspect both cards in each trace. The first contains the ones calculation and the second the tens calculation. Compare the second trace’s stated final number against its written operations. Then look at the green or coral outcome, which follows the final answer alone.',
   figure:{
     label:'Rationale sample',min:1,max:3,step:1,value:2,h:266,
     alt:'Two addition steps appear on cards, and an answer-key gate changes its decision for different samples.',
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return ['Correct working and correct answer. This trace passes.','The working is faulty, but the claimed answer is 63. This trace still passes.','The trace drops the carry and returns 53, so it fails.'][v-1];}
   },
-  after:'Answer-key supervision gives a useful cheap filter. In the second attempt its scope is visible because it cannot verify the explanation.'
+  after:'Answer-key supervision gives a useful cheap filter. In the second attempt its scope is visible because it cannot verify the explanation.\nThe second trace returns 63 even though its ones and tens computations do not justify that ending. The third trace visibly drops the carry and is rejected because it returns 53. A strong verification pipeline could check the sum column by column, at a cost beyond consuming the existing answer key.'
 };

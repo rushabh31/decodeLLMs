@@ -9,7 +9,7 @@
   "sections": [
     [
       "Open one rectangle of scores",
-      "For each word, attention uses a query vector to ask which other words matter. The key of each word helps produce a match score, while its value supplies information to mix. In a four-word toy notice, four queries and four keys produce 16 scores. Look only at the first two queries and the first two keys to make a four-score tile.",
+      "For each word, attention uses a query vector to ask which other words matter. The key of each word helps produce a match score, while its value supplies information to mix. In a four-word toy notice, four queries and four keys produce 16 scores. Look only at the first two queries and the first two keys to make a four-score tile.\n\nUse “library opens at noon” as the four-word notice. Imagine a query on “opens” comparing itself with the keys for “library,” “opens,” “at” and “noon.” Its query is a list of numbers generated from its current representation. A key is another list, representing what a word can match. Multiply matching entries from the query and key and add their products to make one score. The four rows represent four queries. The four columns represent the keys each of them might consult.\n\nA **value** is the information associated with the matched word. The scores tell the model how much of each value to include. Opening one corner of the score grid lets us see which scores can be computed together before we need to combine their effects.",
       "A tile is a rectangular slice of the comparison grid. Smaller tiles can fit in the GPU’s fast on-chip memory.",
       "tile",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Carry the right totals across tiles",
-      "For one query, imagine a first tile with scores 0 and 0 and scalar values 2 and 6. Exponentiating the scores gives two weights of 1, so the temporary weighted sum is 8 and the weight total is 2. The next tile has one score 0 and value 10. Carry forward the totals and add 10 and 1.",
+      "For one query, imagine a first tile with scores 0 and 0 and scalar values 2 and 6. Exponentiating the scores gives two weights of 1, so the temporary weighted sum is 8 and the weight total is 2. The next tile has one score 0 and value 10. Carry forward the totals and add 10 and 1.\n\nThe scores themselves can be positive, negative or zero. Turning each score into its exponential makes the weights positive. The exponential of a score x is e raised to x, where e is about 2.72. A score of zero gives e⁰ = 1. Then dividing all the weights in the row by their shared total produces a distribution, a step called **softmax**. In this toy row, all scores are zero, their exponentials are one, and the three values all get one third of the final say.\n\nAfter the first tile, the average is 8 ÷ 2 = 4. After the second by itself, its average is 10. If you take the midpoint of 4 and 10, you give the one value in the second tile as much influence as both earlier values together. Carry the numerator and denominator, and every key receives the right share when the chunks meet.",
       "The final result is 18 divided by 3, which is 6. Averaging the two tile averages equally would give 7.",
       "merge",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep temporary scores close to the chip",
-      "A basic GPU implementation writes the score grid to its large device memory, reads it to turn scores into probabilities, then writes and reloads those probabilities for the final mix. FlashAttention loads pieces of the query, key and value matrices into on-chip storage and does those steps together. It sends out small running summaries and the eventual result.",
+      "A basic GPU implementation writes the score grid to its large device memory, reads it to turn scores into probabilities, then writes and reloads those probabilities for the final mix. FlashAttention loads pieces of the query, key and value matrices into on-chip storage and does those steps together. It sends out small running summaries and the eventual result.\n\nThe graphics processing unit, or **GPU**, can perform many of the small multiplications in a tile at once. Its fast storage right on the chip holds only a limited amount of data, while the larger high-bandwidth memory can hold a much longer notice. Accessing that larger memory for every temporary score can become the slow part even if the GPU can calculate the scores quickly.\n\nFollow the word “opens” into the tile. It enters as a query with the first few keys and values. After computing those matches, the GPU can keep the running statistics for that one query and release its temporary scores. When the next tile arrives, the statistics are enough to incorporate the new keys. This replaces a full grid stored between operations with a small record for each active query.",
       "The paper targets movement between high-bandwidth memory, or HBM, and on-chip SRAM. Even HBM can be the bottleneck when tens of millions of short-lived values cross that boundary.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Change the scale when a larger score arrives",
-      "To avoid huge exponentials, the algorithm represents each subtotal relative to the largest score seen so far. Start with two scores of 0 and two unit weights. Now add a score of ln 2. Relative to the new maximum, each old weight becomes 0.5 and the new weight is 1. Both old totals need that rescaling.",
+      "To avoid huge exponentials, the algorithm represents each subtotal relative to the largest score seen so far. Start with two scores of 0 and two unit weights. Now add a score of ln 2. The natural logarithm, abbreviated ln, reverses the exponential. Saying that the score is ln 2 means its exponential equals 2.\n\nRelative to the new maximum, each old weight becomes 0.5 and the new weight is 1. Both old totals need that rescaling.\n\nA common shift to every score in a softmax row leaves its probabilities unchanged. Exponentiating after subtracting the maximum multiplies all original weights by the same positive factor, which cancels when the denominator is applied. When only some tiles are processed and a new maximum appears, the old totals are in the old units. Here dividing both by two puts their contributions on the same scale as the newly arrived key. Rescaling only the numerator would incorrectly change the saved average before we saw any new evidence.",
       "With values 2, 6 and 10, the rescaled sum is 14 and the total weight is 2. The answer is 7.",
       "loop",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Rebuild the temporary probabilities during training",
-      "Training also needs derivatives, the signals that tell weight updates how to change the result. Standard attention can save its entire probability grid for this backward pass. FlashAttention saves the output and small row statistics. In backward, it reloads the input tile and uses those same statistics to recreate the exact attention probabilities needed for gradients.",
+      "Training also needs derivatives, the signals that tell weight updates how to change the result. Standard attention can save its entire probability grid for this backward pass. FlashAttention saves the output and small row statistics. In backward, it reloads the input tile and uses those same statistics to recreate the exact attention probabilities needed for gradients.\n\nThe model runs **forward** to produce an output and calculate a loss, which measures how far that output is from the training target. It then works **backward** through the operations to compute gradients. A gradient is the sensitivity of the loss to a small change in an input or weight. The attention probabilities are needed for these gradients, but they are a deterministic function of the query, keys and normalizer. Rebuilding one tile gives the same gradients mathematically while reducing the amount of information held between the passes.",
       "Recomputing a few products can save time when moving a large saved matrix would have been slower. Dense pairwise arithmetic still grows quadratically with sequence length.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Time both implementations at the same task",
-      "Table 2 reports GPT-2 training on eight A100 GPUs. For the medium model, the reported time dropped from 21.0 days in the Hugging Face baseline to 6.9 days with FlashAttention. Its OpenWebText perplexity, a measure of surprise on text, was 14.3 against 14.2 for that baseline. A different baseline took 11.5 days.",
+      "Table 2 reports GPT-2 training on eight A100 GPUs. For the medium model, the reported time dropped from 21.0 days in the Hugging Face baseline to 6.9 days with FlashAttention. Its OpenWebText perplexity, a measure of surprise on text, was 14.3 against 14.2 for that baseline. A different baseline took 11.5 days.\n\nCompute the ratio of the two times, 21.0 ÷ 6.9, and you get about 3.0. Use the 11.5-day baseline instead and the ratio is about 1.7. The same FlashAttention run has both speedups because two different baseline runs are in play. **Perplexity** summarizes how much probability a model gives to the actual text it reads. Those very similar values help show that shortening the run did not involve switching to a different attention objective.",
       "The model still computes dense attention. The observed speedup is an implementation and workload comparison, so it depends on how well the alternative moves data.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Separate exact tiling from leaving pairs out",
-      "In the dense algorithm every allowed pair contributes even if the pair exists only briefly in a tile. The authors also implement a block-sparse version, in which a chosen mask excludes entire blocks. Imagine a notice with disconnected sections. A mask that skips cross-section pairs saves further work and would also remove a link from the appendix back to the first section.",
+      "In the dense algorithm every allowed pair contributes even if the pair exists only briefly in a tile. The authors also implement a block-sparse version, in which a chosen mask excludes entire blocks. Imagine a notice with disconnected sections. A mask that skips cross-section pairs saves further work and would also remove a link from the appendix back to the first section.\n\nA sparse **mask** acts like a permission grid. If it blocks a rectangle, every query in those rows loses direct access to the corresponding keys. Consider an earlier sentence naming the library and a later date correction in its appendix. Removing the cross-section rectangle could make the date correction unavailable in a single attention layer. Compare that choice with ordinary tiling, where the rectangle is still evaluated even if its temporary scores never leave the chip.",
       "Sparsity is a separate model choice. The dense method’s memory saving already comes from dropping temporary matrices rather than skipping any allowed pair.",
       "filter",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "You normalize each key tile by itself and then average the results. Will that recover full attention?",
-    "Only in special cases, such as when the tiles have equal total unnormalized weight. Track a shared scale and each tile’s total weight to get the global result."
+    "Only in special cases, such as when the tiles have equal total unnormalized weight. Track a shared scale and each tile’s total weight to get the global result.\n\nTry a case with two tiles. The first averages 4 from two equally weighted values 2 and 6. The second averages 10 from one equally weighted value. The midpoint of the tile averages is 7, but weighting all three keys evenly gives 6. Combining the saved sums and denominators recovers that 6."
   ]
 }

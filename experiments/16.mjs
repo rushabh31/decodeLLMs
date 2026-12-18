@@ -1,6 +1,6 @@
 export default {
   heading:'Try discounting another pass through the corpus',
-  text:'Use the paper’s effective-data formula with 100 million unique tokens and a fitted repetition scale rounded to 15. Move the number of epochs. Compare how many tokens are processed with how many fresh tokens the fit treats them as equivalent to.',
+  text:"Use the paper’s effective-data formula with 100 million unique tokens and a fitted repetition scale rounded to 15. Move the number of epochs. Compare how many tokens are processed with how many fresh tokens the fit treats them as equivalent to.\n\nSet one epoch first. Both bars reach the same amount because every visit is to material the model has not previously processed in that run. Now move to four epochs. Count the actual visits from the upper bar and read the lower one as a fitted equivalent. The gap shows how much the fitted equation discounts past visits. The same distinct pages remain available on every pass.",
   figure:{
     label:'Epochs over the corpus',min:1,max:9,step:1,value:4,h:223,
     alt:'Bars count token visits and modeled effective data while the latter increasingly falls behind.',
@@ -20,5 +20,5 @@ export default {
       return `${v} epochs process ${v*100} million tokens. The scaling fit estimates ${Math.round(100*d)} million effective tokens.`
     }
   },
-  after:'The first epochs still add substantial effective data. Each later epoch adds slightly less, so the gap between the two counts grows.'
+  after:"The first epochs still add substantial effective data. Each later epoch adds slightly less, so the gap between the two counts grows.\n\nThe estimate that generates the purple bar was fitted to a set of training experiments. It is useful for comparing costs, but it does not watch a model’s exact memory or know which passages were redundant. If a corpus is highly repetitive even in its first pass, the meaning of “new position” can differ from “new information.”"
 }

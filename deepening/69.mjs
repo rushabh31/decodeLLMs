@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Compare what the attention cache must keep',page:17,ref:'§5.4 · Table 11',
-      text:'StarCoder uses multi-query attention. In an invented layer with four query heads and equal-width vectors, each token contributes four separate key and value pairs to a standard multi-head cache. With multi-query attention it contributes one pair shared by the four heads. Increase the cached sequence length to see why this matters when a model reads long files and then emits code one token at a time.',
+      text:"StarCoder uses multi-query attention. In an invented layer with four query heads and equal-width vectors, each token contributes four separate key and value pairs to a standard multi-head cache. With multi-query attention it contributes one pair shared by the four heads. Increase the cached sequence length to see why this matters when a model reads long files and then emits code one token at a time.\nIncrease the cached length by one token and count the added pairs in each row. This is the marginal cost of keeping that token available for attention. Four distinct queries still get to score the same cached keys in the lower row.",
       figure:{
         label:'Cached tokens',min:1,max:6,step:1,value:3,h:240,
         alt:'Rows of key and value pair icons grow across tokens, with four pairs per token for standard attention and one for multi-query.',
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading:'Count how often sampling can find a rare correct program',page:19,ref:'§6.1 · pass@k evaluation',
-      text:'Pass at k measures whether any of k sampled programs passes a problem’s tests. For intuition, suppose independent draws each have a 20% chance of passing. The probability all draws fail is 80% raised to k. One attempt gives 20% success, while five give about 67%. An actual developer still needs evidence to know which candidate works, and the paper can use different sampling temperatures for different k settings.',
+      text:"Pass at k measures whether any of k sampled programs passes a problem’s tests. For intuition, suppose independent draws each have a 20% chance of passing. The probability all draws fail is 80% raised to k. One attempt gives 20% success, while five give about 67%. An actual developer still needs evidence to know which candidate works, and the paper can use different sampling temperatures for different k settings.\nThe second draw is valuable on runs where the first failed and the second passes. Subtracting the chance that all draws fail counts such cases once. The toy calculation assumes repeated draws with the same independent success probability.",
       figure:{
         label:'Sampling budget',kind:'trace',names:['1','2','3','4','5'],
         frames:[[20,null,null,null,null],[20,36,48.8,null,null],[20,36,48.8,59.04,67.23]],
@@ -40,7 +40,7 @@ export default {
     },
     {
       heading:'Separate privacy precision from recall',page:13,ref:'§4.3 · Table 8',
-      text:'The paper evaluates detection methods on annotated personal-information spans. In a toy group of ten true spans, a cautious detector flags four correctly and one incorrectly. Precision is four of five flags, while recall is four of ten real spans. Expanding detection can uncover more sensitive content and also mask ordinary text. False alarms and misses affect how much readable data remains and what sensitive material might survive.',
+      text:"The paper evaluates detection methods on annotated personal-information spans. In a toy group of ten true spans, a cautious detector flags four correctly and one incorrectly. Precision is four of five flags, while recall is four of ten real spans. Expanding detection can uncover more sensitive content and also mask ordinary text. False alarms and misses affect how much readable data remains and what sensitive material might survive.\nAt the broadest setting, eight of ten real spans are found, but eight of thirteen alerts are correct. The difference between those denominators explains why recall can improve while precision gets worse. The right setting depends on what errors cost.",
       figure:{
         label:'Toy detector setting',kind:'bars',names:['True flags','False flags','Misses'],
         frames:[[4,1,6],[6,2,4],[8,5,2]],
@@ -50,7 +50,7 @@ export default {
     },
     {
       heading:'Spot a near duplicate even after small edits',page:9,ref:'§3.5 · Deduplication',
-      text:'A copied function may acquire a new comment or a renamed variable while retaining most of its contents. Exact equality misses those examples. StarCoder uses MinHash signatures and locality-sensitive hashing to propose near-duplicate groups. Imagine simplified fingerprints over overlapping snippets. Identical copies share ten of ten snippets, while a small edit may retain nine. With ten distinct snippets in each file, nine shared snippets gives 9 ÷ 11 ≈ 0.82 Jaccard similarity, above the reported 0.7 threshold. An unrelated file might share a single commonplace snippet.',
+      text:"A copied function may acquire a new comment or a renamed variable while retaining most of its contents. Exact equality misses those examples. StarCoder uses MinHash signatures and locality-sensitive hashing to propose near-duplicate groups. Imagine simplified fingerprints over overlapping snippets. Identical copies share ten of ten snippets, while a small edit may retain nine. With ten distinct snippets in each file, nine shared snippets gives 9 ÷ 11 ≈ 0.82 Jaccard similarity, above the reported 0.7 threshold. An unrelated file might share a single commonplace snippet.\nCount the union carefully. If two files have ten snippets each and share nine, there are eleven distinct snippets between them. Using nine divided by ten would use only one file as the denominator and give a different comparison.",
       figure:{
         label:'Candidate compared',kind:'tiles',names:['Identical','Small edit','Unrelated'],
         frames:[[10,0,0],[10,9,0],[10,9,1]],
@@ -60,7 +60,7 @@ export default {
     },
     {
       heading:'Read an attribution match as a retrieval clue',page:32,ref:'§10.2 · Code attribution tools',
-      text:'Attribution tooling searches for generated code resembling training examples. For an invented completion, an isolated return statement produces hundreds of weak or generic matches. A longer, distinctive pattern, alongside matching comments and nearby lines, can narrow the search to a few source candidates. That supports inspecting licenses and provenance. An index can miss rewritten text or overlapping fragments below its matching resolution.',
+      text:"Attribution tooling searches for generated code resembling training examples. For an invented completion, an isolated return statement produces hundreds of weak or generic matches. A longer, distinctive pattern, alongside matching comments and nearby lines, can narrow the search to a few source candidates. That supports inspecting licenses and provenance. An index can miss rewritten text or overlapping fragments below its matching resolution.\nA generic line can occur independently in many programs. Several matching uncommon lines provide more useful evidence for manual inspection. A long match is an invitation to inspect the underlying source and its license rather than a standalone judgment.",
       figure:{
         label:'Evidence extent',kind:'bars',names:['Candidates','Strong hits'],
         frames:[[12,0],[7,1],[3,2]],

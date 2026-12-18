@@ -1,6 +1,6 @@
 export default {
   heading:'Try widening the community-summary view',
-  text:'A meeting archive has two invented parent communities, transit and parks. Move through three stages of the global answer. Open more detailed reports to discover the link between their flooding and access problems.',
+  text:'A meeting archive has two invented parent communities, transit and parks. Move through three stages of the global answer. Open more detailed reports to discover the link between their flooding and access problems.\nAt two reports, the transit and parks topics are visible as broad categories. At four, the detail about bus closures and flooded trails appears. Predict which additional connection might tie them together before moving to the last setting. The bridge link is a detail produced by reading more specific source material.',
   figure:{
     label:'Reports in scope',min:2,max:6,step:2,value:4,h:294,
     alt:'A graph expands from two top summaries to four and six named reports, adding a shared bridge link.',
@@ -17,5 +17,5 @@ export default {
     },
     readout(v){return v===2?'Two high-level summaries expose transport and park issues.':v===4?'Four reports identify the specific effects, bus closures and flooded trails.':'Six reports reveal that both problems concern the same bridge, but supporting that connection takes more context.';}
   },
-  after:'Broad reports can provide coverage at lower cost. Finer reports can add connections that were compressed away, while also increasing query-time reading.'
+  after:'Broad reports can provide coverage at lower cost. Finer reports can add connections that were compressed away, while also increasing query-time reading.\nThe experiment lets extra reports appear together to expose the missing relationship. In the paper, individual hierarchy levels are compared as different query-time settings. The next level of detail supplies more material, while the final answer still has to choose what to include.'
 };

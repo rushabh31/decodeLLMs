@@ -5,11 +5,11 @@
   "authors": "Xiang Lisa Li and Percy Liang",
   "concept": "Continuous prefixes",
   "headline": "Can a frozen model learn a new preface?",
-  "intro": "A café record lists a name, street and cuisine. A model can turn it into prose, but you want a consistent one-line listing. Could you teach a frozen model a task-specific preface that readers never see?",
+  "intro": "A café record lists a name, street and cuisine. A model can turn it into prose, but you want a consistent one-line listing. Could you teach a frozen model a task-specific preface that readers never see?\nKeep the café record fixed and follow two things through the example, the facts we give the model and the task context it learns to read.",
   "sections": [
     [
       "Put learned context ahead of the record",
-      "Say the record contains Nori Café, Station Road and noodles. A hard prompt might say “Write a short listing.” Prefix-tuning learns a row of vectors instead of a phrase a person can read. The vectors occupy reserved positions ahead of the input and influence attention. An attention operation chooses which pieces of earlier context should supply information to the current position.",
+      "Say the record contains Nori Café, Station Road and noodles. A hard prompt might say “Write a short listing.” Prefix-tuning learns a row of vectors instead of a phrase a person can read. The vectors occupy reserved positions ahead of the input and influence attention. An attention operation chooses which pieces of earlier context should supply information to the current position.\nWhen a model reads ordinary text, it turns small text pieces called tokens into lists of numbers, or vectors. A hard prompt begins with words that have token IDs and lookup vectors. Prefix-tuning supplies learned vectors directly for its virtual positions. They can affect the calculation without corresponding to any instruction sentence in the vocabulary. Then the model also sees the normal tokens for the café name, address and food.\nAttention matches what the current position needs with information at available positions. Putting the prefix first makes its information accessible to later tokens in a model that reads from left to right.",
       "The same learned prefix conditions every record for the task. The record itself still supplies the specific facts to mention.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Tape down the large model",
-      "Show the model a target sentence such as “Nori Café serves noodles on Station Road.” Compute ordinary next-token training loss against the target words. The loss gives a direction for changing the prefix variables. The rest of the model keeps its pretrained parameters while the prefix improves. Repeat across many record and sentence pairs for a reusable listing prefix.",
+      "Show the model a target sentence such as “Nori Café serves noodles on Station Road.” Compute ordinary next-token training loss against the target words. The loss gives a direction for changing the prefix variables. The rest of the model keeps its pretrained parameters while the prefix improves. Repeat across many record and sentence pairs for a reusable listing prefix.\nDuring a training example, the model predicts the target text one token at a time while its preceding target words are available. After “Nori Café” it may predict a common connector before the desired “serves.” The next-token loss gets larger when the actual target receives less probability. Changing the prefix can make the desired continuation more likely on the next pass.\nThe gradient from that error travels through the frozen model’s computations to the learned context. Freezing a parameter means leaving its stored value alone. The surrounding layers still turn the prefix and the record into the model’s decisions.",
       "The weight updates live in the prefix. The frozen model still does the forward computation that makes those vectors matter.",
       "loop",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Swap the prefix for a different job",
-      "To generate a shorter amenity label, load another learned prefix. To produce restaurant introductions, restore the listing prefix. Both use the same large model. The prefix can be thought of as virtual positions the model can read. Their content does not have to match any actual vocabulary words, and they are never emitted as text in the final listing.",
+      "To generate a shorter amenity label, load another learned prefix. To produce restaurant introductions, restore the listing prefix. Both use the same large model. The prefix can be thought of as virtual positions the model can read. Their content does not have to match any actual vocabulary words, and they are never emitted as text in the final listing.\nA task can teach a prefix to organize the facts as a brief directory line. Another might teach a prefix to generate a short amenity label. For a new café, pick the intended task’s prefix, supply the record, and let the shared model generate ordinary text. The learned vectors provide style or task guidance. They do not tell the model that a newly supplied café serves noodles unless the input or some other knowledge gives it that fact.\nIf a prefix is swapped at inference, the underlying layers run on a new context. The output can change even when every original weight stays exactly the same.",
       "A new prefix is a training artifact. Merely changing the requested style in ordinary language is a different intervention.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Why every layer gets context",
-      "Figure 2 contrasts an autoregressive model with an encoder–decoder. In the first, prefix activations precede the combined input and output sequence. In the second, the encoder and decoder get prefixes so both sides can use learned task context. The full method sets prefix activations throughout the depth of the model. An embedding-only variant can influence higher layers through their ordinary transformations but cannot set those activations directly.",
+      "Figure 2 contrasts an autoregressive model with an encoder–decoder. In the first, prefix activations precede the combined input and output sequence. In the second, the encoder and decoder get prefixes so both sides can use learned task context. The full method sets prefix activations throughout the depth of the model. An embedding-only variant can influence higher layers through their ordinary transformations but cannot set those activations directly.\nAn autoregressive model predicts its next token from earlier tokens and repeats the action. An encoder–decoder instead first builds a representation of the input with an encoder and then uses a decoder to write the output while consulting that representation. A prefix on the encoder route can influence how the restaurant facts are represented before writing begins. On the decoder route it can influence how the wording is produced. These two places can matter even if the same task label describes both prefixes.",
       "Extra prefix positions need attention resources. The shared model can still be far larger than the stored task variables.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "How training stabilizes those vectors",
-      "Directly optimizing a full table of prefix activations was difficult in the authors’ experiments. They learn a smaller prefix representation and feed it through a small reparameterization network while training. The network maps the compact input to activations of the needed shape. At deployment they keep the resulting prefix and do not need to run the training network again.",
+      "Directly optimizing a full table of prefix activations was difficult in the authors’ experiments. They learn a smaller prefix representation and feed it through a small reparameterization network while training. The network maps the compact input to activations of the needed shape. At deployment they keep the resulting prefix and do not need to run the training network again.\nReparameterization changes which values the optimizer adjusts directly. Imagine the final prefix needs a long row of values for each reserved position. Start with a shorter learned row and train a small function to expand it to the required shape. The shorter row and function’s own weights change during training, while the resulting long row is what the main model uses. Once the task is fitted, precompute the long row and save it, since its contents are the same for all new inputs on that task.",
       "The paper also finds that initialization from real-word activations can help with little data. Random initialization fared worse in some low-data experiments.",
       "flow",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "When did the small prefix compare well?",
-      "On E2E restaurant generation with GPT-2 Medium, Table 1 reports BLEU 68.2 for full fine-tuning, 69.7 for prefix-tuning, and 66.3 for a similarly small adapter. BLEU estimates overlap with reference wording. The prefix is around 0.1% of parameters in this setting. XSUM summarization experiments use a different model family and show a modest gap versus full tuning in the full-data setting.",
+      "On E2E restaurant generation with GPT-2 Medium, Table 1 reports BLEU 68.2 for full fine-tuning, 69.7 for prefix-tuning, and 66.3 for a similarly small adapter. BLEU estimates overlap with reference wording. The prefix is around 0.1% of parameters in this setting. XSUM summarization experiments use a different model family and show a modest gap versus full tuning in the full-data setting.\nE2E is a dataset where structured restaurant records come with reference descriptions. BLEU rewards overlapping word sequences against those references. It can respond differently to “serves noodles” and “offers noodle dishes” even when both preserve the facts. The comparable scores indicate that a small learned prefix produced competitively worded descriptions under this evaluation. They should be read together with a separate check of whether the restaurant name, address and other input fields are preserved correctly.",
       "Restaurant table-to-text generation and article summarization are distinct tasks. One result cannot predict parity in a harder text generation setting.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "What does extrapolation add to the test?",
-      "Randomly held-out examples can share topics with the training corpus. The paper also compares extrapolation to unseen topics, such as WebNLG categories held apart during training. The prefix and full-tuning models may score differently from their in-domain comparison. Another experiment varies how many examples the model gets, because limited data can reward stronger constraints on what parameters change.",
+      "Randomly held-out examples can share topics with the training corpus. The paper also compares extrapolation to unseen topics, such as WebNLG categories held apart during training. The prefix and full-tuning models may score differently from their in-domain comparison. Another experiment varies how many examples the model gets, because limited data can reward stronger constraints on what parameters change.\nAn in-domain split can hold out individual restaurant examples while still showing the model plenty of similar records during training. An out-of-topic split holds out groups, so the learned procedure must handle kinds of descriptions it saw less directly. The shared pretrained model may already know words used in those topic areas. Keeping its weights fixed can help preserve useful ability, but a narrow prefix can also bring along a stylistic expectation that works poorly in some new contexts.",
       "Topic shifts vary in severity. Experiments on held-out categories reveal one kind of generalization while leaving others open.",
       "filter",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "You change a trained prefix to a different one but freeze every original model weight. Can the output still change?",
-    "Yes. Attention can use the new learned context. The function remains fixed as a function of its inputs, but the prefix changes part of what it receives."
+    "Yes. Attention can use the new learned context. The function remains fixed as a function of its inputs, but the prefix changes part of what it receives.\nA different prefix can steer the same café record toward a directory sentence or toward a compact dining-category label. In both cases, the frozen model performs its usual calculations. Its earlier context has changed, so the resulting predicted words may change too."
   ]
 }

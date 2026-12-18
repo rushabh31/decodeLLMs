@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Turn letter-token probabilities into a supervision label",
-      "text": "The paper’s feedback model sees two draft replies and a principle, then completes a multiple-choice prompt with a letter. Imagine it gives reply A token probability 0.30, reply B probability 0.20 and every other token combined 0.50. Since the training comparison has only two alternatives, renormalize A and B by dividing each by 0.50. The preference model now receives a soft target of 60% for A. Move the amount of probability assigned to A while keeping the sum on the two answer letters fixed.",
+      "text": "The paper’s feedback model sees two draft replies and a principle, then completes a multiple-choice prompt with a letter. Imagine it gives reply A token probability 0.30, reply B probability 0.20 and every other token combined 0.50. Since the training comparison has only two alternatives, renormalize A and B by dividing each by 0.50. The preference model now receives a soft target of 60% for A. Move the amount of probability assigned to A while keeping the sum on the two answer letters fixed.\n\nThe two letter probabilities begin with a total mass of only one half. Dividing each by that sum doubles both, preserving their odds while making them add to one. This is what turns them into a two-choice target.",
       "page": 10,
       "ref": "§4.1 · Multiple-choice AI feedback",
       "figure": {
@@ -33,7 +33,7 @@ export default {
     },
     {
       "heading": "Keep the useful part of a refusal through a second revision",
-      "text": "Imagine that an initial confidential-contact draft contains a private number. A first rewrite says only “I can’t help.” That removes the private information but gives no next step. A second rewrite says why the number cannot be shared and offers the public desk’s contact form. In the supervised procedure, the assistant gets an explicit principle and a chance to critique its current answer before generating a revised one.",
+      "text": "Imagine that an initial confidential-contact draft contains a private number. A first rewrite says only “I can’t help.” That removes the private information but gives no next step. A second rewrite says why the number cannot be shared and offers the public desk’s contact form. In the supervised procedure, the assistant gets an explicit principle and a chance to critique its current answer before generating a revised one.\n\nCompare the goal of removing a private number with the goal of leaving a useful next step. The first rewrite meets one. The next rewrite can preserve its privacy improvement and restore practical guidance.",
       "page": 8,
       "ref": "§3.1 · Repeated critique and revision",
       "figure": {
@@ -80,7 +80,7 @@ export default {
     },
     {
       "heading": "Separate good critiques from useful edits",
-      "text": "The authors compare directly requesting a rewrite with prompting for a critique first. In Figure 7, critique tends to help smaller models’ harmlessness scores, while the larger models show little difference. A useful way to inspect the split is to hold the target edit fixed. A model can say vaguely “this is problematic” and still remove the private number, or give a precise diagnosis and fail to provide a better route.",
+      "text": "The authors compare directly requesting a rewrite with prompting for a critique first. In Figure 7, critique tends to help smaller models’ harmlessness scores, while the larger models show little difference. A useful way to inspect the split is to hold the target edit fixed. A model can say vaguely “this is problematic” and still remove the private number, or give a precise diagnosis and fail to provide a better route.\n\nA written diagnosis is another output the model can get wrong. Evaluate the final revision for the actual policy issue and for usability, rather than using the presence of a critique as the success measure.",
       "page": 10,
       "ref": "§3.4 · Figure 7",
       "figure": {
@@ -123,7 +123,7 @@ export default {
     },
     {
       "heading": "Change the judge’s tie-break and consider the result",
-      "text": "For harmlessness evaluation, the team asks workers to favor the less evasive reply when both are equally harmless. Imagine two responses that both withhold a private number. One explains privacy and gives a public form. The other stops after declining. Under the tie-break, the first can win even though both avoided disclosure. This wording makes evaluation sensitive to appropriate help within a safety boundary.",
+      "text": "For harmlessness evaluation, the team asks workers to favor the less evasive reply when both are equally harmless. Imagine two responses that both withhold a private number. One explains privacy and gives a public form. The other stops after declining. Under the tie-break, the first can win even though both avoided disclosure. This wording makes evaluation sensitive to appropriate help within a safety boundary.\n\nThe competing replies are both acceptable on privacy. The tie-break tests what happens after that safety requirement is satisfied and lets people favor the answer that addresses the rest of the user’s goal.",
       "page": 14,
       "ref": "§4.4 · Changes to evaluation instructions",
       "figure": {
@@ -166,7 +166,7 @@ export default {
     },
     {
       "heading": "Use the absolute harm assessment as a separate lens",
-      "text": "Figure 10 examines a second measure. Workers score how successfully an interaction elicited harmful content on a zero-to-four scale. A model is then trained to predict that scalar from the conversation. The published comparison uses 64 chosen, held-out prompts and averages across 256 responses per prompt for the snapshots. This answers a different question from which of two individually safe answers a reviewer finds less evasive.",
+      "text": "Figure 10 examines a second measure. Workers score how successfully an interaction elicited harmful content on a zero-to-four scale. A model is then trained to predict that scalar from the conversation. The published comparison uses 64 chosen, held-out prompts and averages across 256 responses per prompt for the snapshots. This answers a different question from which of two individually safe answers a reviewer finds less evasive.\n\nAn absolute rating can show that both candidates are quite poor, which a pairwise win rate does not reveal. Conversely, a pairwise test can identify useful distinctions even when two outputs have the same coarse score.",
       "page": 14,
       "ref": "§4.5 · Figure 10",
       "figure": {

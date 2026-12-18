@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"A correction can rotate a column and keep its length",
       page:4,ref:"§4.1 · Equations 4–5",
-      text:"Take the invented raw directional column [3, 4] and magnitude 5. Add [δ, 0] to the raw column. At δ = 1, this yields [4, 4] with length √32. Normalization then sets its direction to roughly [0.707, 0.707], and rescaling by 5 gives [3.54, 3.54]. Move δ to watch the raw correction and effective weight diverge.",
+      text:"Take the invented raw directional column [3, 4] and magnitude 5. Add [δ, 0] to the raw column. At δ = 1, this yields [4, 4] with length √32. Normalization then sets its direction to roughly [0.707, 0.707], and rescaling by 5 gives [3.54, 3.54]. Move δ to watch the raw correction and effective weight diverge.\nAt a raw norm of about 5.66, the normalized arrow is shorter than [4, 4], and multiplying by 5 puts it at the fixed-length guide. Compare the raw point with the tip of the purple arrow. They share a bearing and have different distances from the origin.",
       figure:{
  label:'Add to first entry',min:0,max:4,step:1,value:1,h:283,
  alt:'A raw direction walks rightward as the corresponding normalized weight rotates on a fixed-radius arc.',
@@ -24,7 +24,7 @@ export default {
     },
     {heading:"What differentiating a normalized vector removes",
       page:4,ref:"§4.2 · Equations 6–7",
-      text:"Suppose a length-five weight points along the first coordinate and its loss gradient is [3, 4]. The first component points along the weight. Increasing magnitude can change that coordinate. Rotating a unit direction to first order cannot move it radially. Full differentiation through normalization projects the gradient away from the current direction, so the direction receives [0, 4] when magnitude equals raw norm.",
+      text:"Suppose a length-five weight points along the first coordinate and its loss gradient is [3, 4]. The first component points along the weight. Increasing magnitude can change that coordinate. Rotating a unit direction to first order cannot move it radially. Full differentiation through normalization projects the gradient away from the current direction, so the direction receives [0, 4] when magnitude equals raw norm.\nA gradient gives the direction and size of a local change to the loss. An infinitesimal rotation on a circle moves along the tangent. The first coordinate of the displayed arrow therefore has no first-order response to rotation, even though a larger finite rotation can eventually change it.",
       figure:{
   "kind": "grid",
   "label": "Project the loss gradient",
@@ -79,7 +79,7 @@ export default {
     },
     {heading:"What still stays live when the norm is detached?",
       page:5,ref:"§4.3 · Equation 11",
-      text:"Using the same [3, 4] loss gradient, a detached norm means the backward computation treats the denominator as a constant. The directional gradient remains [3, 4] under our unit scale, instead of the projected [0, 4]. The next forward pass still recomputes the corrected column norm, so the output has its specified magnitude. The magnitude gradient itself is unchanged.",
+      text:"Using the same [3, 4] loss gradient, a detached norm means the backward computation treats the denominator as a constant. The directional gradient remains [3, 4] under our unit scale, instead of the projected [0, 4]. The next forward pass still recomputes the corrected column norm, so the output has its specified magnitude. The magnitude gradient itself is unchanged.\nA detach changes the calculation of derivatives while keeping the value of the norm available. First follow how the raw vector is divided by its current length. Then compare which arrows remain when the backward pass is allowed to change the denominator versus holding it constant.",
       figure:{
   "kind": "grid",
   "label": "Gradient graph choices",
@@ -134,7 +134,7 @@ export default {
     },
     {heading:"Measure rank and column magnitudes separately",
       page:6,ref:"§5.1 · Table 1",
-      text:"Suppose a 1,000-by-1,000 layer gets a rank-eight LoRA update. The factors cost 16,000 parameters. Adding one trainable magnitude per output column raises that to 17,000 with DoRA. At rank four a DoRA layer still needs the 1,000 magnitudes, yielding 9,000 parameters. Halving rank therefore does not exactly halve the total.",
+      text:"Suppose a 1,000-by-1,000 layer gets a rank-eight LoRA update. The factors cost 16,000 parameters. Adding one trainable magnitude per output column raises that to 17,000 with DoRA. At rank four a DoRA layer still needs the 1,000 magnitudes, yielding 9,000 parameters. Halving rank therefore does not exactly halve the total.\nThe two factors at rank eight have 8,000 numbers each. The extra 1,000 numbers are a different kind of control and are retained at rank four. If the team counts only factors, the resulting estimate misses part of the training budget and the layer’s adaptation capability.",
       figure:{
   "kind": "bars",
   "label": "Toy layer parameters",
@@ -167,7 +167,7 @@ export default {
     },
     {heading:"When direction and magnitude target different modules",
       page:9,ref:"§5.6 · Table 6",
-      text:"A training recipe can assign both updates to query and value matrices but adjust only scale in another matrix. Think of a toy key projection whose columns already point toward suitable features but whose responses are too weak. Giving it magnitude-only adaptation scales those responses without adding another pair of low-rank factors. If the features themselves are wrong, a direction update offers extra flexibility.",
+      text:"A training recipe can assign both updates to query and value matrices but adjust only scale in another matrix. Think of a toy key projection whose columns already point toward suitable features but whose responses are too weak. Giving it magnitude-only adaptation scales those responses without adding another pair of low-rank factors. If the features themselves are wrong, a direction update offers extra flexibility.\nA query projection helps form what an attention position looks for, key projections help it be matched, and value projections help supply the retrieved information. Changing only a projection’s column scales can be a cheaper adjustment when the associated patterns already work well.",
       figure:{
   "kind": "tokens",
   "label": "Pick modules to adapt",

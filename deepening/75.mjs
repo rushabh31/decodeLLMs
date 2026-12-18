@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'See why detecting both objects can still give a wrong answer',page:8,ref:'§5.1 · Table 6',
-      text:'In a reported refrigerator example, LLaVA sees yogurt and strawberries but incorrectly answers that strawberry-flavored yogurt is present. The two nouns are compatible with the photo, yet the requested property belongs to one object. Use this original toy refrigerator drawing to separate seeing strawberries, seeing a yogurt cup, and reading the flavor on that cup.',
+      text:"In a reported refrigerator example, LLaVA sees yogurt and strawberries but incorrectly answers that strawberry-flavored yogurt is present. The two nouns are compatible with the photo, yet the requested property belongs to one object. Use this original toy refrigerator drawing to separate seeing strawberries, seeing a yogurt cup, and reading the flavor on that cup.\nMoving the highlight from the berries to the yogurt does not carry the berry label over to the cup. The actual attribute must come from a clue tied to that object, such as writing on its label or a clearly associated visual mark.",
       figure:{
         label:'Evidence checked',min:1,max:4,step:1,value:2,h:248,
         alt:'Highlights move from the fruit to the cup and then to its label, where a strawberry claim can be checked.',
@@ -32,7 +32,7 @@ export default {
     },
     {
       heading:'Follow the dimensions of a single projected patch',page:4,ref:'§4.1 · Figure 1',
-      text:'The visual encoder and language decoder can produce vectors of different widths. The projection maps each visual feature vector independently into the decoder’s embedding width. In a toy patch representation [2, 1], use projection rows [1, 0], [0, 1], and [1, 1]. Their dot products produce [2, 1, 3]. The projection changes the representation of a patch, while the sequence can preserve one position for each feature.',
+      text:"The visual encoder and language decoder can produce vectors of different widths. The projection maps each visual feature vector independently into the decoder’s embedding width. In a toy patch representation [2, 1], use projection rows [1, 0], [0, 1], and [1, 1]. Their dot products produce [2, 1, 3]. The projection changes the representation of a patch, while the sequence can preserve one position for each feature.\nEach row in this toy projection combines the two input numbers into one output coordinate. Using three rows therefore produces the three-coordinate vector required by the decoder example. This operation does not itself answer any question about the photo.",
       figure:{
         label:'Output coordinates',kind:'bars',names:['First','Second','Third'],
         frames:[[2,0,0],[2,1,0],[2,1,3]],
@@ -42,7 +42,7 @@ export default {
     },
     {
       heading:'Read the data mixture behind a single image',page:3,ref:'§3 · Table 1',
-      text:'The visual instruction dataset includes approximately 58,000 conversation examples, 23,000 detailed descriptions, and 77,000 complex reasoning examples. Suppose the bike photo’s text says it stands beside a window. Conversation can request its position, description can ask for a scene account, and reasoning can ask why a rack would be preferable. These prompts provide related but different signals about how the same visual evidence should shape the answer.',
+      text:"The visual instruction dataset includes approximately 58,000 conversation examples, 23,000 detailed descriptions, and 77,000 complex reasoning examples. Suppose the bike photo’s text says it stands beside a window. Conversation can request its position, description can ask for a scene account, and reasoning can ask why a rack would be preferable. These prompts provide related but different signals about how the same visual evidence should shape the answer.\nThe quantities describe the mix of training examples, and one picture can give rise to several kinds of prompts. A request to locate the bicycle and one to consider why someone parked it there exercise different uses of scene information.",
       figure:{
         label:'Instruction data added',kind:'shares',names:['Chat','Details','Reasoning'],
         frames:[[58,0,0],[58,23,0],[58,23,77]],
@@ -52,7 +52,7 @@ export default {
     },
     {
       heading:'Choose which answers a judge needs to reconsider',page:8,ref:'§5.2 · ScienceQA ensembles; Table 7 on sheet 9',
-      text:'The paper’s judge procedure asks GPT-4 again when GPT-4 and LLaVA initially give different answers. The complement procedure instead uses LLaVA when the text-only model supplies no answer. In a chart question the missing plot may cause text-only abstention. In a question solvable from the prompt text, a disagreement can be a signal to compare the two explanations. Neither procedure treats every request the same way.',
+      text:"The paper’s judge procedure asks GPT-4 again when GPT-4 and LLaVA initially give different answers. The complement procedure instead uses LLaVA when the text-only model supplies no answer. In a chart question the missing plot may cause text-only abstention. In a question solvable from the prompt text, a disagreement can be a signal to compare the two explanations. Neither procedure treats every request the same way.\nThe judge procedure and complement procedure address different cases. A disagreement produces two candidate answers to reconsider. A text-only abstention leaves a gap for the visual model’s answer. The decision rule is part of the reported system.",
       figure:{
         label:'Ensemble situation',kind:'tokens',names:['Question','LLaVA','GPT-4','Judge'],
         frames:[[4,2,2,0],[4,2,3,0],[4,2,1,4]],
@@ -62,7 +62,7 @@ export default {
     },
     {
       heading:'Measure the alignment stage by removing it',page:9,ref:'§5.2 · Table 8',
-      text:'The ScienceQA ablation removes the feature-alignment pretraining stage and reports 85.81%, compared with 90.92% for the best setting. A separate variant using the last CLIP layer rather than its preceding layer scores 89.96%. The first gap is 5.11 percentage points, much larger than 0.96 in the second comparison. These measured deltas support stage usefulness and feature choice separately within the reported setup.',
+      text:"The ScienceQA ablation removes the feature-alignment pretraining stage and reports 85.81%, compared with 90.92% for the best setting. A separate variant using the last CLIP layer rather than its preceding layer scores 89.96%. The first gap is 5.11 percentage points, much larger than 0.96 in the second comparison. These measured deltas support stage usefulness and feature choice separately within the reported setup.\nCompare each variant with the best setting rather than adding the two drops together. The experiment changes the alignment stage in one case and the selected feature layer in the other. The two effects can interact in a different setup.",
       figure:{
         label:'Ablation result',kind:'bars',names:['Best','No alignment','Last layer'],
         frames:[[90.92,0,0],[90.92,85.81,0],[90.92,85.81,89.96]],

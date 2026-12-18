@@ -1,6 +1,6 @@
 export default {
   heading:'Try placing dependencies before the code that uses them',
-  text:'An invented mini repository has three files. scale.py uses config.py, and report.py uses scale.py. Move the slider to reveal a valid dependency order for a cross-file training sequence.',
+  text:"An invented mini repository has three files. scale.py uses config.py, and report.py uses scale.py. Move the slider to reveal a valid dependency order for a cross-file training sequence.\nRead the arrows as prerequisites for training order. A user of a module comes later in this toy chain. Reveal each file and ask which earlier definition it can now use as evidence for its own lines.",
   figure:{
     label:'Files ordered',min:1,max:3,step:1,value:2,h:245,
     alt:'A dependency chain accumulates active edges and the training strip gains one file tile at each step.',
@@ -21,5 +21,5 @@ export default {
       return ['config.py is first because it has no prerequisite here.','scale.py comes next and can see its configuration dependency earlier in the sequence.','report.py follows scale.py, so both dependencies are available in this order.'][v-1];
     }
   },
-  after:'Neighboring files in the training sequence can illustrate real API use across a repository. A dependency order helps make those examples visible to a causal model.'
+  after:"Neighboring files in the training sequence can illustrate real API use across a repository. A dependency order helps make those examples visible to a causal model.\nWhen the report file is added last, both modules it relies on indirectly have already appeared. An unusual call in the report can be explained by the earlier files. A pair of files that import one another would require an additional ordering decision."
 };

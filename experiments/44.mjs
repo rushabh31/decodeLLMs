@@ -1,6 +1,6 @@
 export default {
   heading:'Try counting answers after each new attempt',
-  text:'The apple problem has five invented sampled answers in this order, 13, 15, 15, 21, 15. Reveal the samples one at a time. The first rationale sounds confident and still ends at the wrong number.',
+  text:'The apple problem has five invented sampled answers in this order, 13, 15, 15, 21, 15. Reveal the samples one at a time. The first rationale sounds confident and still ends at the wrong number.\nRead the colored bar for each ending as a count. At the first setting the bar for 13 leads because one answer has appeared. Before revealing the third answer, inspect what the second answer has done to that lead. The equality at two samples is a tied vote, not a preference for the answer that arrived first.',
   figure:{
     label:'Samples revealed',min:1,max:5,step:1,value:3,h:265,
     alt:'Individual answer chips arrive in order and add length to their answer group’s tally bar.',
@@ -21,5 +21,5 @@ export default {
     },
     readout(v){return ['13 leads with one vote.','13 and 15 are tied with one vote each.','15 leads with two of three votes.','15 still leads with two votes. 13 and 21 have one each.','15 wins with three votes out of five.'][v-1];}
   },
-  after:'Voting joins explanations with the same ending. The lead becomes correct in this example because those samples support the actual answer.'
+  after:'Voting joins explanations with the same ending. The lead becomes correct in this example because those samples support the actual answer.\nAt four samples, 15 has two votes and still leads, though it has only half the total. At five it has an outright majority. A procedure that insists on a majority would respond differently from a procedure that always picks the largest group.'
 };

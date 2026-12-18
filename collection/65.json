@@ -8,7 +8,7 @@
   "sections": [
     [
       "Start before the maintainers fixed it",
-      "SWE-bench turns real maintenance work into a benchmark. It pairs an issue description with the version of the source repository from before the maintainers solved the issue. The model reads the issue and a representation of the code. It must produce a patch, a small record of the lines to change, that can be applied to the old checkout.",
+      "The task begins with the issue text and a checkout of the project from before its maintainers fixed the bug. A repository holds the project’s code and change history. A commit records a particular version, so checking out the earlier commit puts the evaluator and the model at the same starting point.\nThe model can now search for where the charting function handles input. It reports its proposed change as a patch, a record of which lines to replace or add. In the empty chart case, a patch could add a check before the function tries to read its first data point. The evaluator can apply the model’s patch to a copy of the original code without handing it the maintainer’s solution.\nKeeping the old commit matters because method names and file contents may have changed since then. A model given today’s version could see a repair already in place, or write an edit against code that did not exist when the issue was reported.",
       "A historical repository state keeps the answer from being built into the task itself.",
       "flow",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Require the new behavior and preserve the old",
-      "Imagine a test for the empty chart first fails on the old repository. A successful patch should make that new behavior pass. The authors also track tests that pass before the change and should continue to pass. Together these checks separate fixing one example from repairing it without regressions, which are new failures introduced by the attempted fix.",
+      "A regression is a new break in behavior that used to work. The empty chart needs one kind of test, while preserving ordinary plotting needs another. The tester first calls the chart function with no data and observes a crash on the original version. Then it applies the proposed patch and makes the same call. If the chart now returns the expected empty result, that test goes from failing to passing.\nA separate test can pass a series with three real data points and check that they still appear on the chart. That one should pass both before and after the patch. If the model changed the function to return a blank chart for every input, it would fix the crash example and the second test would expose its new mistake.\nThe expected result also matters. A patch that suppresses the crash by returning an error message may fail if the documented behavior says callers should get a chart object. A test can check that requirement as well as the absence of an exception.",
       "A patch counts as resolved only when it passes both sets under the evaluation harness.",
       "fork",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Find the few relevant files",
-      "A repository may contain thousands of files. In a retrieval setup, the evaluator searches by terms from the issue and sends only some high-ranked files to the model. A description about an empty chart might retrieve the chart renderer but miss a utility where empty arrays are handled. The ability to find the right code becomes part of the challenge.",
+      "An issue about an empty chart can match a help page, several renderers, and the chart’s test file. The program that actually crashes could be a general utility that assumes every collection has a first element. Finding that utility becomes part of the work when a model cannot read every file in the project at once.\nOne retrieval setup uses BM25, a word-matching ranker that gives relatively little weight to terms that occur nearly everywhere. It can put a file that mentions “empty chart” high in the list. If the implementation instead calls the case “no observations,” a related test or import can provide a better lead. The ranking supplies candidates, and the model still needs to inspect relevant code to decide where an edit belongs.\nSuppose the renderer delegates input conversion to a utility and is itself unaware of how missing collections are represented. Reading both files can reveal where to handle the case. Sending only the renderer may leave just enough context to propose a plausible but misplaced condition.",
       "If the right file is missing, an otherwise capable model may never see the evidence needed for a good repair.",
       "search",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Build tasks from issue-linked changes",
-      "The benchmark begins with merged pull requests that link to issues in selected popular Python repositories. The construction requires a runnable environment and checks that changed tests can detect the fix. Each instance keeps the pre-fix commit, the issue text, and the human change and test material for scoring. This produces tasks grounded in real changes that can be evaluated reproducibly.",
+      "The benchmark begins with merged pull requests that link to issues in selected popular Python repositories. The construction requires a runnable environment and checks that changed tests can detect the fix. Each instance keeps the pre-fix commit, the issue text, and the human change and test material for scoring. This produces tasks grounded in real changes that can be evaluated reproducibly.\nA pull request proposes changes to a repository. The benchmark uses merged pull requests associated with issues and checks that the tests can exhibit a before-and-after change. This provides one task description, a base code state, and an independent expected outcome from code maintainers.\nSome details from a real task can be messy. The issue may give an example that assumes familiarity with the project, and the applicable expectation still has to be inferred from tests and nearby code. Selecting tasks with runnable verification limits which issue types are represented.",
       "The filter favors issues with detectable tests and reproducible setup. It cannot represent all kinds of maintenance work.",
       "filter",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Read the oracle comparison carefully",
-      "Ordinary retrieval uses a keyword scoring method called BM25. The oracle condition supplies the files the maintainers actually edited. It offers a privileged file list, while the correct code edits remain withheld from the model. A further collapsed oracle condition shows the immediate surroundings of changed lines to test how locating a decision within a large file affects results.",
+      "Ordinary retrieval uses a keyword scoring method called BM25. The oracle condition supplies the files the maintainers actually edited. It offers a privileged file list, while the correct code edits remain withheld from the model. A further collapsed oracle condition shows the immediate surroundings of changed lines to test how locating a decision within a large file affects results.\nAn oracle is a privileged diagnostic that gives information the model normally would not know. Knowing the list of files that the maintainers touched makes it easier to focus on the relevant parts of a large checkout. The collapsed variant goes farther by keeping nearby lines around actual edit locations. Neither reveals the exact replacement text.\nWhen an oracle improves the score, localization contributed to some failures. A model can still misunderstand an identified function, implement a mistaken rule, or produce an invalid patch. A full-repository result answers a different question than results from either privileged input.",
       "An oracle score measures performance with additional information and should be compared with that condition clearly labeled.",
       "fork",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Explain why a clean patch is not enough",
-      "The paper reports 2,294 full tasks from 12 repositories. In Table 5 with BM25 retrieval, Claude 3 Opus produces patches that apply on 46.56% of tasks, but resolves 3.79%. GPT-4 Turbo resolves 1.31%, and Claude 2 resolves 1.97%. The apply rate only says the patch format and targeted lines fit the checkout.",
+      "The paper reports 2,294 full tasks from 12 repositories. In Table 5 with BM25 retrieval, Claude 3 Opus produces patches that apply on 46.56% of tasks, but resolves 3.79%. GPT-4 Turbo resolves 1.31%, and Claude 2 resolves 1.97%. The apply rate only says the patch format and targeted lines fit the checkout.\nThe denominator is all tasks in the particular evaluated run. For example, among 10,000 toy tasks, 4,656 could apply and 379 could meet all test requirements if the same proportions held. Most applicable patches would still not resolve the issue.\n“Applies” means the specified edits line up with the file versions the runner checked out. That is useful mechanically and can still change behavior in the wrong way. Testing checks the result of the edit. Compare models with the same retrieval and task split when using the table.",
       "Even a successful run can leave untested behavior wrong. The benchmark evaluates the specified tests, not every possible input.",
       [
         "bars",
@@ -117,7 +117,7 @@
     ],
     [
       "Understand what the benchmark measures",
-      "The authors note that a real repository forces the model to work with implementation decisions spread across files. The task label, environment, and test suite make scoring more realistic than an isolated function prompt, but still select a particular kind of issue from popular Python projects. Changes such as redesigning a library or improving a user interface may need kinds of review this harness cannot provide.",
+      "The authors note that a real repository forces the model to work with implementation decisions spread across files. The task label, environment, and test suite make scoring more realistic than an isolated function prompt, but still select a particular kind of issue from popular Python projects. Changes such as redesigning a library or improving a user interface may need kinds of review this harness cannot provide.\nThe benchmark’s strength comes from keeping the real file layout, problem statement, and test environment connected. It does not treat a generated patch as correct merely for resembling the merged text. Different edits can pass the same behavior checks.\nA test suite also cannot measure all properties a maintainer cares about. An acceptable solution in practice may need a clear design, readable names, or sensible performance on cases the test suite omits. The issue resolution result should be understood as a specific, repeatable evaluation rather than complete code review.",
       "A resolved rate is useful within a named benchmark and version. It is not a general probability of success on private software projects.",
       "route",
       [
@@ -156,7 +156,7 @@
       "1.31%"
     ]
   ],
-  "intro": "A charting library crashes when a chart has no data. How can we tell whether a suggested code change solves that issue without breaking anything else?",
+  "intro": "A charting library crashes when a chart has no data. How can we tell whether a suggested code change solves that issue without breaking anything else?\nStart with a call to the charting function using an empty list. The reported crash tells you what happens today. A useful fix also needs to leave the chart working when you give it real values. SWE-bench turns real maintenance issues into experiments with those two aims in view.",
   "aside": [
     "Separate application rate from resolution",
     "In a toy set of 100 tasks, suppose 40 patches apply and three pass all required tests. Application is 40%. Resolution is 3% across the same 100 tasks, not 3 divided by 40."
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A patch fixes the empty chart test but makes a normal chart test fail. Does it resolve the instance?",
-    "No. It improves the fail-to-pass test but fails a pass-to-pass test. The protocol requires the new fix and the previously working behavior together."
+    "No. It improves the fail-to-pass test but fails a pass-to-pass test. The protocol requires the new fix and the previously working behavior together.\nA targeted new test could be added for either kind of problem once it is known. Keep tests for previously working behavior too, because a narrowly fixed report can otherwise hide a new regression in a different input or exporter."
   ]
 }

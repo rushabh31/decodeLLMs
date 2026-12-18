@@ -5,11 +5,11 @@
   "authors": "Edward Yeo et al.",
   "concept": "Reasoning reward design",
   "headline": "Does a longer solution actually help?",
-  "intro": "Two models solve the same arithmetic puzzle. One adds useful checks, and one repeats a paragraph. How can training tell those outcomes apart?",
+  "intro": "Two models solve the same arithmetic puzzle. One adds useful checks, and one repeats a paragraph. How can training tell those outcomes apart?\nAn inventory check is helpful when it connects an intermediate count to a source of error. Writing that you checked something can sound just as reassuring. This study looks at how initial demonstrations, answer rewards, and penalties for repetition affect which kind of long response a model learns to produce.",
   "sections": [
     [
       "Distinguish progress from verbosity",
-      "A robot counts boxes in a warehouse by summing aisle totals. It can stop after the first total, or cross-check that each aisle contributed once. Writing another line helps if it changes the calculation or catches an omission. Training only on final answers gives the model little guidance about when to stop. This study tests which training choices lead to longer reasoning that is useful on new questions.",
+      "A robot counts boxes in a warehouse by summing aisle totals. It can stop after the first total, or cross-check that each aisle contributed once. Writing another line helps if it changes the calculation or catches an omission. Training only on final answers gives the model little guidance about when to stop. This study tests which training choices lead to longer reasoning that is useful on new questions.\nSuppose the aisles contain 18, 12, and 9 boxes. A first answer of 48 could come from counting the third aisle twice. A productive next line lists exactly one number per aisle and recomputes 18 + 12 + 9 = 39. A redundant line restates 48 without relating it to the list. Both make the answer longer by a line.\nChain of thought refers here to intermediate generated text. It is visible evidence of what a response says, without direct access to the internal computation. To study whether it is helping, compare the claims in the text and what the final answer does on problems with known outcomes.",
       "Length is an observed behavior, while answer quality is a separate outcome.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Choose the first reasoning patterns",
-      "The paper compares constructed long traces with traces distilled from a model that already produces extended reasoning. An artificially padded solution can be long with little revision. A naturally produced solution may attempt a shortcut, discover a mistake and then solve the problem differently. Supervised fine-tuning initializes the model with these patterns before reinforcement learning asks it to generate and improve its own answers.",
+      "The paper compares constructed long traces with traces distilled from a model that already produces extended reasoning. An artificially padded solution can be long with little revision. A naturally produced solution may attempt a shortcut, discover a mistake and then solve the problem differently. Supervised fine-tuning initializes the model with these patterns before reinforcement learning asks it to generate and improve its own answers.\nOne way to teach a model is to show a written demonstration of the expected response. Supervised fine-tuning trains it to predict such examples more readily. In this study some traces were constructed and some came from a teacher model already producing long reasoning, a process called distillation.\nA long constructed answer might give a full aisle subtotal one sentence at a time. An emergent teacher trace might give a provisional total, discover why it is too high, and restart from a cleaner inventory list. The distinction matters because fine-tuning makes those writing patterns easier to generate later, before any reward is computed.",
       "The quality of the starting traces affects what later rewards can reinforce.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Let success and length compete in the score",
-      "Imagine four attempts sorted by whether they are correct and how long they are. A short correct solution is useful and efficient. A wrong guess after one sentence provides little indication that the model checked its result. The authors design a reward that distinguishes these cases. The score remains sparse, meaning it is assigned once at the end rather than after every step.",
+      "Imagine four attempts sorted by whether they are correct and how long they are. A short correct solution is useful and efficient. A wrong guess after one sentence provides little indication that the model checked its result. The authors design a reward that distinguishes these cases. The score remains sparse, meaning it is assigned once at the end rather than after every step.\nA reward is a numerical training signal. Imagine being given one point for any correct inventory total, regardless of how it was reached. If an answer will likely be wrong, that rule gives no extra guidance about whether to check another aisle. A length-dependent reward can encourage a wrong-but-promising attempt to explore further or encourage a correct attempt to finish efficiently.\nBe precise about which attempt receives the signal. The length-shaped correctness reward in this comparison is computed from the whole response. A separate repeated-span penalty can be assigned at the point where the repetition occurs. They can exert different pressures on the same response.",
       "The signal shapes the overall use of tokens without verifying every intermediate claim.",
       "grid",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Read the two sides of the cosine reward",
-      "Figure 3 compares a constant correctness reward with the proposed length-dependent cosine reward. The design favors shorter correct answers over longer correct answers. Among wrong answers, a longer try is penalized less than a premature wrong guess under the reported ordering. A smooth cosine curve lets the researchers adjust that pressure by choosing endpoint values and a length scale. These are incentives applied to completed traces.",
+      "Figure 3 compares a constant correctness reward with the proposed length-dependent cosine reward. The design favors shorter correct answers over longer correct answers. Among wrong answers, a longer try is penalized less than a premature wrong guess under the reported ordering. A smooth cosine curve lets the researchers adjust that pressure by choosing endpoint values and a length scale. These are incentives applied to completed traces.\nImagine two completed correct answers, one brief and one long. They both pass the verifier, while the reward schedule can give the short success a larger score. Two wrong answers sit on a separate curve that becomes less punitive at longer lengths. Using a smooth cosine transition means another token changes the incentives gradually, rather than causing one large discontinuity halfway through a response. The endpoint numbers and maximum length specify that interpolation. Without a separate check, the reward can accidentally make unnecessary text profitable on hard questions.",
       "The design discourages both premature guessing and unnecessary work on solved tasks.",
       "fork",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Watch the training window and verifier",
-      "A larger context window can let a model try more steps, but the training runs can become unstable if length and repetition grow without control. The authors vary the window and add a penalty for repeated text. Later they compare a rule-based verifier for short final answers with a learned verifier. Filtering prompts toward checkable short answers changes which verifier performs well.",
+      "A larger context window can let a model try more steps, but the training runs can become unstable if length and repetition grow without control. The authors vary the window and add a penalty for repeated text. Later they compare a rule-based verifier for short final answers with a learned verifier. Filtering prompts toward checkable short answers changes which verifier performs well.\nA context window places an upper bound on how much text fits in a run. If the model spends all available space repeating the aisles, it may produce no final number before truncation. A missing usable answer can score as a failure even when the earlier reasoning contains relevant facts. Verification also affects the questions used during training. A rule can easily match a whole-number total, while a written explanation about which aisle was double counted needs a more flexible checker. Filtering for short answers favors the first category.",
       "A verifier can change both measured quality and the behaviors rewarded during training.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare initial traces under the same prompts",
-      "Table 1 reports that supervised fine-tuning on emergent traces reaches 54.1 on MATH500, versus 48.2 with constructed traces. After reinforcement learning those numbers are 59.4 and 52.4 respectively. The variants use Llama-3.1-8B and the MATH training prompt set. These comparisons support the value of the initialization under these conditions. They do not establish that all naturally produced traces are superior.",
+      "Table 1 reports that supervised fine-tuning on emergent traces reaches 54.1 on MATH500, versus 48.2 with constructed traces. After reinforcement learning those numbers are 59.4 and 52.4 respectively. The variants use Llama-3.1-8B and the MATH training prompt set. These comparisons support the value of the initialization under these conditions. They do not establish that all naturally produced traces are superior.\nHold the model family and prompt set steady. Before reinforcement learning, the two sets of traces lead to different accuracies. After reinforcement learning, both improve in the reported comparison, with the distilled emergent traces still ahead. Subtracting each condition’s own baseline gives about 4.2 points versus 5.3. Since the richer traces can differ in structure and quality along with their source, this is evidence for the tested initialization recipe. Testing a new teacher or problem family would help determine how far that advantage transfers.",
       "The study separately varies reward shape, context windows and supervision.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Inspect behaviors before claiming general reasoning",
-      "The authors monitor reflection keywords and patterns associated with alternative approaches across tasks. These indicators can reveal changes in generated style, but a word like alternatively can occur in a wrong explanation. When evaluating a new warehouse puzzle, separately measure answer correctness, token length, repeated spans and how often a proposed check actually catches an error. This makes it harder to confuse a change in prose with a change in reasoning.",
+      "The authors monitor reflection keywords and patterns associated with alternative approaches across tasks. These indicators can reveal changes in generated style, but a word like alternatively can occur in a wrong explanation. When evaluating a new warehouse puzzle, separately measure answer correctness, token length, repeated spans and how often a proposed check actually catches an error. This makes it harder to confuse a change in prose with a change in reasoning.\nChoose one letter of the revised method and predict the outcome of a controlled check. If the problem adds two boxes to aisle B, a useful recomputation must change the total by two. A verbose answer could repeat “alternatively” many times without reacting to that change. Verification at the level of the result detects this mismatch. Comparing the generated trace to the changed input then tells you whether the model actually used the new observation or reached the new answer by some unrelated shortcut.",
       "A correlation between response length and score does not establish why the answer improved.",
       "route",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A model repeats the word check twenty times and its output grows longer. What evidence would show that the reward improved reasoning?",
-    "Measure correctness under the same evaluation, and inspect whether the added checks test a real constraint or repair an error. Keyword frequency alone is insufficient."
+    "Measure correctness under the same evaluation, and inspect whether the added checks test a real constraint or repair an error. Keyword frequency alone is insufficient.\nMeasure held-out answer accuracy at comparable token budgets, then check whether the supposedly reflective lines detect real contradictions or change what the solver does. If the total is unchanged when one aisle changes, counting words has given a misleading impression of reasoning. A real improvement should survive such a targeted change."
   ]
 }

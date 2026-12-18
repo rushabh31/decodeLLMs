@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Give a cross-file clue an address in the prompt',page:7,ref:'§3.2.2 · Figure 4',
-      text:'Repo-level infilling labels the repository and individual filenames before listing the target file and its gap. In an invented recipe app, two files define portions with different units. The missing line imports one function that returns grams. Follow the formatted prompt to see why the path and the source content together give a better clue than two unlabelled definitions.',
+      text:"Repo-level infilling labels the repository and individual filenames before listing the target file and its gap. In an invented recipe app, two files define portions with different units. The missing line imports one function that returns grams. Follow the formatted prompt to see why the path and the source content together give a better clue than two unlabelled definitions.\nWatch how the labeled files keep the two definitions apart. Before using one of them, read the expected unit at the target call site. The grams helper only resolves the gap when the surrounding code actually needs a mass.",
       figure:{
         label:'Prompt stage',min:1,max:4,step:1,value:2,h:236,
         alt:'A repository header opens into a set of labeled files before an arrow links the compatible helper to the missing line.',
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading:'Distinguish training length from a later context setting',page:7,ref:'§3.2.2 · Repo-Level Pretraining',
-      text:'The technical report describes 8,192-token file training, 32,768-token repository training, and a YaRN configuration that supports up to 131,072 positions. These numbers refer to different stages and do not imply that every model saw 128K-token training examples. In a toy project where a required helper is 50,000 positions back, only the last window can include it, and retrieval accuracy still has to be evaluated.',
+      text:"The technical report describes 8,192-token file training, 32,768-token repository training, and a YaRN configuration that supports up to 131,072 positions. These numbers refer to different stages and do not imply that every model saw 128K-token training examples. In a toy project where a required helper is 50,000 positions back, only the last window can include it, and retrieval accuracy still has to be evaluated.\nSeparate “saw inputs of this size during training” from “can accept inputs of this size at use time.” A configuration that extends the latter lets a distant helper enter the prompt. It still needs a task-specific check of successful retrieval.",
       figure:{
         label:'Context configuration',kind:'trace',names:['File train','Repo train','YaRN'],
         frames:[[8192,null,null],[8192,32768,null],[8192,32768,131072]],
@@ -40,7 +40,7 @@ export default {
     },
     {
       heading:'Reject a syntactically valid but behaviorally wrong answer',page:8,ref:'§4.1 · Multilingual verification sandbox',
-      text:'The post-training pipeline can generate tests, execute a candidate in an appropriate language environment, and compare its output to expected behavior. Suppose an invented function should keep repeated menu items but an answer silently deduplicates them. A syntax check and an ordinary distinct-item test both pass. Executing a duplicate case reveals the error so this candidate need not be selected as a good instruction example.',
+      text:"The post-training pipeline can generate tests, execute a candidate in an appropriate language environment, and compare its output to expected behavior. Suppose an invented function should keep repeated menu items but an answer silently deduplicates them. A syntax check and an ordinary distinct-item test both pass. Executing a duplicate case reveals the error so this candidate need not be selected as a good instruction example.\nCheck why the second case passes. Its distinct items never trigger the behavior the wrong program changes. A duplicate case exercises the gap between parsing the program successfully and satisfying the user’s request for preserving repetitions.",
       figure:{
         label:'Verification stage',kind:'tokens',names:['Syntax','Distinct','Duplicate','Keep'],
         frames:[[2,0,0,0],[2,2,0,0],[2,2,3,3]],
@@ -50,7 +50,7 @@ export default {
     },
     {
       heading:'Watch a stronger suite expose a near-miss',page:10,ref:'§6.1 · HumanEval+ and MBPP+ setup',
-      text:'The report discusses EvalPlus variants that expand the original test suites. In an invented sort task a program works for the three original examples, all positive integers. A fourth test includes negative entries and reveals that the proposed solution sorted by absolute value. Increasing coverage can reduce measured pass rates because it improves the ability to distinguish a plausible completion from the intended one.',
+      text:"The report discusses EvalPlus variants that expand the original test suites. In an invented sort task a program works for the three original examples, all positive integers. A fourth test includes negative entries and reveals that the proposed solution sorted by absolute value. Increasing coverage can reduce measured pass rates because it improves the ability to distinguish a plausible completion from the intended one.\nWhen the fourth test uses negative numbers, the metric changes because the check now probes a condition absent from the first three examples. The source code and original passes are the same. The evaluation is stronger because it measures another behavior.",
       figure:{
         label:'Tests visible',kind:'tiles',names:['Passed','Failed'],
         frames:[[1,0],[3,0],[3,1]],
@@ -60,7 +60,7 @@ export default {
     },
     {
       heading:'Test exact match and functionality side by side',page:11,ref:'§6 · Code Completion',
-      text:'The report describes several infill and repository benchmarks that score a completion by exact match, and uses execution accuracy on SAFIM. Imagine a correct call written with a named parameter in one candidate and its positional equivalent in another. They agree when executed for the checked inputs, but the string-based score credits only one. Knowing the metric is necessary before comparing values from two columns.',
+      text:"The report describes several infill and repository benchmarks that score a completion by exact match, and uses execution accuracy on SAFIM. Imagine a correct call written with a named parameter in one candidate and its positional equivalent in another. They agree when executed for the checked inputs, but the string-based score credits only one. Knowing the metric is necessary before comparing values from two columns.\nFor each candidate, ask which question a metric answers. The static comparison checks its text against a known answer. The execution comparison checks behavior on chosen cases. Both can help diagnose completion quality when interpreted together.",
       figure:{
         label:'Candidate checked',kind:'tiles',names:['Literal','Functional'],
         frames:[[0,1],[1,1],[0,0]],

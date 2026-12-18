@@ -1,6 +1,6 @@
 export default {
   heading:'Try focusing the file viewer on a bug',
-  text:'Move through an invented code viewer with a three-line window. A distance formatter labels raw meters as kilometers on line 5. The toolbar reveals one small window at a time, like a bounded repository tool response.',
+  text:"Move through an invented code viewer with a three-line window. A distance formatter labels raw meters as kilometers on line 5. The toolbar reveals one small window at a time, like a bounded repository tool response.\nMove the first visible line down the file and locate the formatter call whose argument matters. The annotated line on the file map is the one the prose asks you to investigate. It first appears when it fits at the bottom of the viewer.",
   figure:{
     label:'First visible line',min:1,max:5,step:1,value:3,h:225,
     alt:'A rectangular window travels down seven file lines while a pane shows the selected code.',
@@ -22,5 +22,5 @@ export default {
       return 'Lines '+v+' through '+(v+2)+' are visible. '+(v<3?'Line 5 is outside this view.':v===5?'The suspicious call is the first visible line.':'The view shows the meter value passed directly to the kilometer formatter.');
     }
   },
-  after:'A bounded view keeps observations focused. Moving the view and running a test later can connect the suspicious call to the reported behavior.'
+  after:"A bounded view keeps observations focused. Moving the view and running a test later can connect the suspicious call to the reported behavior.\nLine 5 can be visible while its context changes around it. A little earlier context tells you which branch reaches the call. Later lines show the smaller-unit helper. After editing, a test for a value above the threshold can confirm the correct conversion."
 };

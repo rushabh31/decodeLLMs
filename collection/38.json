@@ -9,7 +9,7 @@
   "sections": [
     [
       "Start with a prompt and its saved demonstration",
-      "A supervised fine-tuning dataset contains a prompt and a target response. Imagine a library’s ebook question paired with a clear answer describing the library card and loan steps. SPIN starts with that existing demonstration and a model already trained on this kind of data. The demonstration is reused each round as an example of the behavior to imitate.",
+      "A supervised fine-tuning dataset contains a prompt and a target response. Imagine a library’s ebook question paired with a clear answer describing the library card and loan steps. SPIN starts with that existing demonstration and a model already trained on this kind of data. The demonstration is reused each round as an example of the behavior to imitate.\n\nTake a familiar instruction such as “How do I borrow an ebook?” and put a clear response below it. A **demonstration** shows the procedure in the desired form. Here it explains how to sign in with a library card and what happens to the loan after the due date. **Supervised fine-tuning**, or SFT, adjusts a model to predict the tokens in these demonstrated responses when it sees the corresponding prompts.\n\nA token is a small piece of text the model chooses as it writes. A complete example gives the learner a target at every position, but it does not show how the target compares with the learner’s own alternative wording. **Self-Play Fine-Tuning**, abbreviated SPIN, creates that comparison out of the existing demonstration set by asking an earlier version of the model to reply too.",
       "The method uses the source of the response to build its pairs. It does not ask a person to compare a newly generated answer with the demonstration.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Ask the old model to make a rival reply",
-      "Freeze the current checkpoint as the opponent for the round and sample one of its completions for the same prompt. Its answer may be vague or may resemble the demonstration. The training pair is the stored target and the sampled reply. Comparing the new model’s scores relative to the old model encourages it to shift weight toward the target.",
+      "Freeze the current checkpoint as the opponent for the round and sample one of its completions for the same prompt. Its answer may be vague or may resemble the demonstration. The training pair is the stored target and the sampled reply. Comparing the new model’s scores relative to the old model encourages it to shift weight toward the target.\n\nA **checkpoint** is a saved set of model weights. Freezing the old checkpoint means the probability rule it uses stays put throughout that round. The newer model is trained against examples from this stable starting point. For one ebook question, the old model might say “download it from the library” and stop. Pair that with the saved reply that explains signing in and expiration.\n\nThe training machinery knows which text came from the saved demonstration and which text came from the previous model. That source is enough to decide which reply is the target for this method. Sometimes a generated rival can be clear and correct anyway. Ask what could happen when the saved demonstration is out of date. Favoring its source can still teach a detail that deserves independent checking.",
       "The actual target replies come from UltraChat200k, a filtered subset of machine-generated dialogues. The labels distinguish this existing dataset from newly sampled opponents. A good sampled response can still receive the negative label.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Train a new model and repeat the game",
-      "After one round of fine-tuning, save the updated model. It becomes the source of new rival responses for the next round, so the negative examples change even though the demonstration set stays in place. If it now explains library cards correctly, its new sampled answer might be missing only the part about loan expiration, giving the next round a subtler comparison.",
+      "After one round of fine-tuning, save the updated model. It becomes the source of new rival responses for the next round, so the negative examples change even though the demonstration set stays in place. If it now explains library cards correctly, its new sampled answer might be missing only the part about loan expiration, giving the next round a subtler comparison.\n\nPicture two desks. The first holds a frozen writer producing the comparison replies for this round. The second holds a writer that can update its weights after seeing each pair. At the end, move the newly trained writer to the first desk for the next round. The fixed demonstrations are still on hand, but its sampled replies can now contain features it earlier missed.\n\nThis is why the process is described as **self-play**. The earlier and later versions come from the same model lineage, and the improved version becomes the next opponent on the same set of prompts. The new writer does not have a conversation with the previous one. The connection between them is the collection of generated replies and the old probabilities used when they are compared.",
       "The opponents are successive versions of one language model. They do not need to exchange messages or debate the answer.",
       "loop",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Track how each reply’s likelihood changed",
-      "For each reply, SPIN scores a scaled log ratio between the new model’s sequence probability and the frozen old probability. In a toy pair the demonstration moves from 0.10 to 0.20, so its ratio is two. A rival that remains at 0.10 has ratio one. The difference in log ratios favors the demonstration even after accounting for the starting probabilities.",
+      "For each reply, SPIN scores a scaled log ratio between the new model’s sequence probability and the frozen old probability. In a toy pair the demonstration moves from 0.10 to 0.20, so its ratio is two. A rival that remains at 0.10 has ratio one. The difference in log ratios favors the demonstration even after accounting for the starting probabilities.\n\nThe probability of an entire reply can be calculated by multiplying the probabilities of its successive tokens, each conditioned on what came before. Multiplying a long list of small numbers makes a very small result, so models commonly add their **log probabilities** instead. Taking the log of a ratio similarly turns division into subtraction. The margin says how much the new writer raised the saved reply’s probability relative to the change for its rival, using the old model as the common starting point.",
       "The logistic loss rewards a larger margin. The old checkpoint also regulates the size of distribution changes implied by the construction.",
       "merge",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Read the fixed-point argument with its assumptions",
-      "The theoretical setup asks what happens when the model exactly reproduces the conditional response distribution of the demonstrations. In that ideal case new samples and target answers come from the same distribution, so their source no longer offers a learning signal on average. The proof relies on the assumed loss and ability of the model family to represent the required distributions.",
+      "The theoretical setup asks what happens when the model exactly reproduces the conditional response distribution of the demonstrations. In that ideal case new samples and target answers come from the same distribution, so their source no longer offers a learning signal on average. The proof relies on the assumed loss and ability of the model family to represent the required distributions.\n\nA **fixed point** is a state that the update would leave alone. Imagine the two candidate reply types being equally common in the demonstrations and the model’s generated answers. Simply seeing one reply type would give you no extra evidence of its provenance. With infinitely many examples of that distribution, a source preference would stop supplying a useful average push. In practice finite samples, imperfect training and too few diverse demonstrations can affect what any particular round learns.",
       "Matching a distribution is different from proving correctness on unseen prompts. A demonstration set can contain errors or overrepresent particular response styles.",
       "merge",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare averages and individual tasks",
-      "Table 4 starts from Zephyr-7B-SFT and reports a six-task average of 58.14. Iteration zero gives 60.80, iteration one 62.12 and iteration three 63.16. Gains become smaller across rounds. Individual results differ. GSM8K goes from 26.76 to 38.97, while MMLU goes from 60.92 to 59.99 in the last reported checkpoint.",
+      "Table 4 starts from Zephyr-7B-SFT and reports a six-task average of 58.14. Iteration zero gives 60.80, iteration one 62.12 and iteration three 63.16. Gains become smaller across rounds. Individual results differ. GSM8K goes from 26.76 to 38.97, while MMLU goes from 60.92 to 59.99 in the last reported checkpoint.\n\nGSM8K checks solutions to word problems. MMLU, short for Massive Multitask Language Understanding, covers a different collection of knowledge and reasoning questions. Reading both numbers guards against drawing a conclusion from an average that hides losses on a task you care about. The smaller remaining gains across iterations may make a further generation round harder to justify for some applications. The table does not show that the objective must plateau in exactly the same way with another dataset or starting model.",
       "An average bundles different benchmark tasks and can conceal regressions. The result describes the particular starting model and the named evaluation suite.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Compare against simply repeating demonstrations",
-      "The paper evaluates another epoch of supervised fine-tuning on the same general instruction data. Without generated rivals, that comparison asks whether more ordinary practice alone produces the observed gains. The authors also test generation costs and show examples from different rounds. Running SPIN repeatedly means paying for new samples and the corresponding additional optimization passes.",
+      "The paper evaluates another epoch of supervised fine-tuning on the same general instruction data. Without generated rivals, that comparison asks whether more ordinary practice alone produces the observed gains. The authors also test generation costs and show examples from different rounds. Running SPIN repeatedly means paying for new samples and the corresponding additional optimization passes.\n\nAn **epoch** is one pass through the training collection. The comparison with an extra supervised epoch asks whether the gains could come just from giving the same demonstrations more attention. SPIN spends extra effort creating rivals and comparing them against the saved examples, making each round more than copying the same target again. The reported timing lets a reader weigh that added expense alongside the score changes rather than treating the new samples as free.",
       "Where suitable demonstrations already exist, fresh rival answers are a way to use them differently. The method still needs a starting checkpoint and a trustworthy target dataset.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Why generate new rival answers after training a round?",
-    "The old rivals reflect weaknesses of an earlier model. A fresh sample can reveal the new model’s remaining differences from the demonstrations and keep the comparison relevant."
+    "The old rivals reflect weaknesses of an earlier model. A fresh sample can reveal the new model’s remaining differences from the demonstrations and keep the comparison relevant.\n\nIf the old rival always omitted the library card, a trained model may already beat it easily. Its latest rival might instead say the book disappears on the wrong date. Comparing that draft with the stored demonstration gives another round a chance to address the newer, smaller gap."
   ]
 }

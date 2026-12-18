@@ -14,6 +14,8 @@ const paths = {
   grid: 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
   year: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10H21M8 3v4M16 3v4',
   down: 'M6 9L12 15 18 9',
+  left: 'M11 5L4 12L11 19M4 12H20',
+  right: 'M13 5L20 12L13 19M20 12H4',
   up: 'M5 10l7-7 7 7M12 4v17',
   x: 'M6 6L18 18M18 6L6 18',
 }
@@ -71,7 +73,7 @@ export function home(catalog) {
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home.js" defer></script>
-  <noscript><style>.tools,.filters,.bookmark,.preview-toggle,.sort,#reset{display:none!important}</style></noscript>
+  <noscript><style>.tools,.filters,.bookmark,.preview-toggle,.result-tools,#reset{display:none!important}</style></noscript>
 ${themeHead}</head>
 <body id="top">
   <a class="skip" href="#library">Skip to papers</a>
@@ -123,21 +125,39 @@ ${themeHead}</head>
           ${icon('down')}
         </label>
       </div>
-      <div class="results" id="results">
+      <div class="results" id="results" tabindex="-1" role="group" aria-label="Library results">
         <div class="summary">
-          <strong role="status" aria-atomic="true" id="count">${catalog.length} guides</strong>
+          <div class="total">
+            <strong role="status" aria-atomic="true"><span id="range"></span><span id="count">${catalog.length} guides</span></strong>
+            <select id="jump-page" aria-label="Jump to page" aria-controls="cards" title="Jump to page" hidden></select>
+            ${icon('down')}
+          </div>
           <button type="button" id="reset" hidden>Clear filters</button>
         </div>
-        <label class="sort">${icon('order')}
-          <select id="sort" aria-label="Sort by">
-            <option value="">Curated order</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option>
-          </select>
-          ${icon('down')}
-        </label>
+        <div class="result-tools">
+          <label class="sort size">
+            <select id="page-size" aria-label="Guides per page" aria-controls="cards">
+              <option value="10">10 per page</option><option value="20">20 per page</option>
+              <option value="50">50 per page</option><option value="all">Show all</option>
+            </select>
+            ${icon('down')}
+          </label>
+          <label class="sort">${icon('order')}
+            <select id="sort" aria-label="Sort by" aria-controls="cards">
+              <option value="">Curated order</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option>
+            </select>
+            ${icon('down')}
+          </label>
+        </div>
       </div>
       <div id="cards">
         ${catalog.map(card).join('\n        ')}
       </div>
+      <nav id="pagination" aria-label="Library pages" hidden>
+        <a id="prev-page" rel="prev" aria-label="Previous page">${icon('left')}Previous</a>
+        <div id="page-numbers"></div>
+        <a id="next-page" rel="next" aria-label="Next page">Next${icon('right')}</a>
+      </nav>
       <div class="empty" id="nothing" hidden>
         ${icon('search')}
         <h2>No papers found</h2>

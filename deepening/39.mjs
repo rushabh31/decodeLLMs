@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Fill a batch with comparisons that can teach",
-      "text": "Imagine a buffer targeting two usable prompts. A sampler produces four replies per prompt and checks their answers. First it finds a question with four correct samples, then a question with one correct and three wrong, then one with all wrong, then one with two correct and two wrong. DAPO rejects the uniform groups and keeps all samples from the two mixed groups. Move the control to inspect what the buffer contains after each prompt.",
+      "text": "Imagine a buffer targeting two usable prompts. A sampler produces four replies per prompt and checks their answers. First it finds a question with four correct samples, then a question with one correct and three wrong, then one with all wrong, then one with two correct and two wrong. DAPO rejects the uniform groups and keeps all samples from the two mixed groups. Move the control to inspect what the buffer contains after each prompt.\n\nThe second group stays intact even though three of its replies are wrong. Those wrong answers give the policy something to compare with its one success. Dropping all failures would also remove that contrast.",
       "page": 7,
       "ref": "§3.2 and Algorithm 1 · Dynamic sampling",
       "figure": {
@@ -36,7 +36,7 @@ export default {
     },
     {
       "heading": "Check how much influence a long reply gains",
-      "text": "In a toy group, one completion has two tokens and another has eight. A per-reply average gives all of the short reply 50% of the group contribution, so each token has weight 25%. An average over all tokens gives that reply only 20%, and each of its tokens gets 10%. This difference changes how strongly the optimizer reacts to the many tokens within a long completion.",
+      "text": "In a toy group, one completion has two tokens and another has eight. A per-reply average gives all of the short reply 50% of the group contribution, so each token has weight 25%. An average over all tokens gives that reply only 20%, and each of its tokens gets 10%. This difference changes how strongly the optimizer reacts to the many tokens within a long completion.\n\nThe fraction of the objective assigned to a reply now follows its number of tokens in the group. This can give a long, high-quality explanation useful weight and also penalize repeated weak patterns in long attempts.",
       "page": 6,
       "ref": "§3.3 · Equation 12",
       "figure": {
@@ -71,7 +71,7 @@ export default {
     },
     {
       "heading": "Raise only the profitable upper boundary",
-      "text": "With positive advantage one, a clipped update whose probability ratio rose from 1 to 1.25 contributes a value of 1.20 under symmetric clipping at 0.20. Move the upper bound to 1.28, and it contributes 1.25 instead. A ratio of 1.40 stops gaining at 1.28. The lower boundary remains 0.80, preserving its role for moves that lower probabilities.",
+      "text": "With positive advantage one, a clipped update whose probability ratio rose from 1 to 1.25 contributes a value of 1.20 under symmetric clipping at 0.20. Move the upper bound to 1.28, and it contributes 1.25 instead. A ratio of 1.40 stops gaining at 1.28. The lower boundary remains 0.80, preserving its role for moves that lower probabilities.\n\nRatios above the upper cutoff can still occur. Read the chart as a cap on the profitable contribution to the training rule, rather than an instruction that clips the probability of the token itself.",
       "page": 5,
       "ref": "§3.1 · Equation 10 and Figure 3",
       "figure": {
@@ -106,7 +106,7 @@ export default {
     },
     {
       "heading": "Preserve comparable probabilities without a frozen KL penalty",
-      "text": "DAPO removes the additional KL-to-reference term used in the original GRPO objective. It still compares each token probability with the snapshot that sampled the current completions, which supplies the importance ratio for clipping. For example, a token moves from 0.20 in the sampler to 0.24 in the live policy, producing ratio 1.20. That local comparison remains even after dropping the separate long-term regularizer.",
+      "text": "DAPO removes the additional KL-to-reference term used in the original GRPO objective. It still compares each token probability with the snapshot that sampled the current completions, which supplies the importance ratio for clipping. For example, a token moves from 0.20 in the sampler to 0.24 in the live policy, producing ratio 1.20. That local comparison remains even after dropping the separate long-term regularizer.\n\nThe sampling snapshot answers how likely this token was when the attempt was made. A frozen initial reference asks how far the current system has moved overall. DAPO removes the latter comparison while retaining the former.",
       "page": 3,
       "ref": "§2.3 · Removing KL divergence",
       "figure": {
@@ -149,7 +149,7 @@ export default {
     },
     {
       "heading": "Rewrite the question so automatic checking can be precise",
-      "text": "The report builds DAPO-Math-17K by selecting or reformulating questions so their answers are integers. For a toy radical problem, the original solution might be 4 + √5/2 with a stipulated representation a + √b/c with integer a, square-free b and positive integer c. A rewritten question gives a unique representation convention and asks for a + b + c. The checker receives 11 and can verify that integer directly. The reasoning still has to recover the underlying expression.",
+      "text": "The report builds DAPO-Math-17K by selecting or reformulating questions so their answers are integers. For a toy radical problem, the original solution might be 4 + √5/2 with a stipulated representation a + √b/c with integer a, square-free b and positive integer c. A rewritten question gives a unique representation convention and asks for a + b + c. The checker receives 11 and can verify that integer directly. The reasoning still has to recover the underlying expression.\n\nThe reformulation makes it easier to score successful work because the extracted result has a fixed form. A clear question still has to state which representation determines a, b and c so several correct derivations agree.",
       "page": 8,
       "ref": "§3.5 · Dataset transformation",
       "figure": {

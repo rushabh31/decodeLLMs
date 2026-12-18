@@ -1,6 +1,6 @@
 export default {
   heading:'Try scoring a nearly correct answer',
-  text:'The target is 42618. This invented model copies the first few digits and fills the remaining positions with zeros. Increase the number of correct digits to see which scoring rule notices each improvement.',
+  text:"The target is 42618. This invented model copies the first few digits and fills the remaining positions with zeros. Increase the number of correct digits to see which scoring rule notices each improvement.\n\nMove from two correct digits to four. Count the colored boxes that now match the target and notice that the exact grade does not change. The right-hand number asks how many single-digit substitutions remain, so it falls one step each time. Finally move to five and compare which of the two outcomes changes more abruptly.",
   figure:{
     label:'Correct digits',min:0,max:5,step:1,value:3,h:229,
     alt:'Matching digits turn green when they are corrected, while exact match activates only after all five are right.',
@@ -15,5 +15,5 @@ export default {
     note:'Each mismatch here needs one replacement. The paper counts token edits on real model outputs with their tokenizer.',
     readout:v=>`The answer has ${v} matching digits and needs ${5-v} edits. Exact match scores it ${v===5?1:0}.`
   },
-  after:'Going from three to four right visibly improves the answer while leaving exact match at zero. Exact match rewards completion of the whole task, while edit distance measures partial progress.'
+  after:"Going from three to four right visibly improves the answer while leaving exact match at zero. Exact match rewards completion of the whole task, while edit distance measures partial progress.\n\nThe display separates progress toward a correct answer from crossing the line that makes it usable. On a scale plot where the number of correct digits improves gradually, the exact grade can conceal that progress until the whole answer becomes acceptable. This is the sort of measurement sensitivity the paper tests on recorded arithmetic outputs."
 }

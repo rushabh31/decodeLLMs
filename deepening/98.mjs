@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Credit a clear post-hoc correction cautiously",
-      "text": "An invented item gets two incorrect nonexpert answers and one correct one. The first domain expert gets it right. The second initially chooses another option, then reads the author’s solution and explains exactly where their calculation went wrong. Move through the review to see how the paper’s exception can move such a question from main-only to Diamond.",
+      "text": "An invented item gets two incorrect nonexpert answers and one correct one. The first domain expert gets it right. The second initially chooses another option, then reads the author’s solution and explains exactly where their calculation went wrong. Move through the review to see how the paper’s exception can move such a question from main-only to Diamond.\nDistinguish an unambiguous error from mere change of mind. If the reviewer can identify a specific missed assumption and show how it supports the keyed option, that supplies more evidence about the problem than accepting the key without explanation. The paper’s exception depends on that stronger form of review.",
       "page": 8,
       "ref": "§3.1 · Table 4, expert-validator disagreement analysis",
       "figure": {
@@ -37,7 +37,7 @@ export default {
     },
     {
       "heading": "Use a backoff after search abstains",
-      "text": "GPT-4 with search abstains on 37.2% of main questions, versus 4.0% for few-shot chain-of-thought GPT-4. In an invented set of 100 questions, let search abstain on 37. A fallback answers 33 of those and also abstains on four. The final system makes an answer attempt on 96, though its accuracy requires a separate count.",
+      "text": "GPT-4 with search abstains on 37.2% of main questions, versus 4.0% for few-shot chain-of-thought GPT-4. In an invented set of 100 questions, let search abstain on 37. A fallback answers 33 of those and also abstains on four. The final system makes an answer attempt on 96, though its accuracy requires a separate count.\nIn the search comparison, give the fallback only the questions search left unanswered. To learn whether coverage improved accuracy, count how many new attempts hit the key as well as how many questions are still blank. A wrong fallback increases coverage without earning a point.",
       "page": 10,
       "ref": "§4 · Table 5 and Appendix Table 7",
       "figure": {
@@ -76,7 +76,7 @@ export default {
     },
     {
       "heading": "Read a domain heatmap across two axes",
-      "text": "A physicist and a chemist can each act as an expert on one question domain and a nonexpert on the other. In a toy table the physicist answers 7 of 10 physics and 3 of 10 chemistry questions correctly. The chemist answers 4 of 10 physics and 8 of 10 chemistry questions correctly. The diagonal measures in-domain evaluation.",
+      "text": "A physicist and a chemist can each act as an expert on one question domain and a nonexpert on the other. In a toy table the physicist answers 7 of 10 physics and 3 of 10 chemistry questions correctly. The chemist answers 4 of 10 physics and 8 of 10 chemistry questions correctly. The diagonal measures in-domain evaluation.\nLook at the rows as question subjects and at the columns as validator backgrounds. In-domain counts sit on the matching diagonal. A scientist answering a field close to their own may still draw on overlapping knowledge, so an off-diagonal answer is evidence about that domain pairing, rather than about all nonspecialists.",
       "page": 9,
       "ref": "§3.2 · Figure 2, validator-by-domain heatmap",
       "figure": {
@@ -133,7 +133,7 @@ export default {
     },
     {
       "heading": "Compare a random choice with an abstention",
-      "text": "With four equally plausible choices, uniform guessing gets an expected 25 correct answers out of 100. If an imagined system knows ten answers and abstains on 90, it scores 10% overall and 100% among its attempted questions. Adding guesses on the remaining items would raise expected overall accuracy to 32.5% and lower accuracy among attempted responses.",
+      "text": "With four equally plausible choices, uniform guessing gets an expected 25 correct answers out of 100. If an imagined system knows ten answers and abstains on 90, it scores 10% overall and 100% among its attempted questions. Adding guesses on the remaining items would raise expected overall accuracy to 32.5% and lower accuracy among attempted responses.\nAccuracy among attempted questions can make an abstaining system look very strong. Read it alongside coverage, which measures how often it answers at all. If it answers ten known cases and leaves ninety blank, an overall evaluation counts ten points even though it was perfect on the answered subset.",
       "page": 10,
       "ref": "§4 · Table 5, chance and baseline scoring",
       "figure": {
@@ -168,7 +168,7 @@ export default {
     },
     {
       "heading": "Rebuild the authors’ objectivity estimate",
-      "text": "GPQA Extended has 546 questions. The second expert answered 191 differently from the author’s key. Among those disagreements, about 25.1% explicitly identify a mistake while affirming the key. The authors’ conservative adjustment raises the estimate from the measured 64.8% validation accuracy to 73.6% likely objective questions.",
+      "text": "GPQA Extended has 546 questions. The second expert answered 191 differently from the author’s key. Among those disagreements, about 25.1% explicitly identify a mistake while affirming the key. The authors’ conservative adjustment raises the estimate from the measured 64.8% validation accuracy to 73.6% likely objective questions.\nStart from the raw validation figure and see what the added points represent. They are cases adjudicated as likely objective after reviewing explanations, rather than additional initial answers that the expert got correct. The more generous estimate depends on which kinds of demonstrated agreement count.",
       "page": 8,
       "ref": "§3.1 · Table 4, disagreement categories",
       "figure": {

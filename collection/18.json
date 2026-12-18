@@ -5,11 +5,11 @@
   "authors": "Hugo Touvron et al.",
   "concept": "Chat post-training",
   "headline": "How does a base reader become a chat assistant?",
-  "intro": "A librarian asks a model to suggest books and remember the rule “keep each reply short.” The first answer obeys, then the conversation drifts. What has to change in training for the instruction to survive later turns?",
+  "intro": "A librarian asks a model to suggest books and remember the rule “keep each reply short.” The first answer obeys, then the conversation drifts. What has to change in training for the instruction to survive later turns?\n\nA conversation has two kinds of context to keep track of. There is the new request and there are older rules that should still apply. Llama 2 studies how to teach both behaviors after training the base reader.",
   "sections": [
     [
       "Build a stronger base before adapting chat",
-      "Llama 2 begins as a model trained to predict the next token in text. The paper increases the pretraining budget to two trillion tokens per model and doubles the standard context length from Llama 1 to 4,096 tokens. Chat adaptation then changes how that learned reader responds to actual conversational requests.",
+      "Llama 2 begins as a model trained to predict the next token in text. The paper increases the pretraining budget to two trillion tokens per model and doubles the standard context length from Llama 1 to 4,096 tokens. Chat adaptation then changes how that learned reader responds to actual conversational requests.\n\nA token is one piece of text the model processes. During pretraining, each available prefix is used to guess the next token, and the original document supplies the answer. The resulting base model can continue a lot of different kinds of text. It has not yet had the same kind of practice answering a conversation turn under a reader’s request to be brief.\n\nThe context is the text available in a single model run, including earlier messages. Its size determines whether an older rule can still be included at all. After several turns, the system might see both “keep each reply short” and a new book request. Chat training helps it make use of the older instruction.",
       "A longer context can contain more dialogue. The model still needs to learn to pay attention to the old instruction.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Give helpfulness and safety their own judges",
-      "Two replies might have different merits. One gives several useful book ideas but ignores a privacy concern, while another asks for appropriate context before giving suggestions. Human comparisons train reward models that score helpfulness and safety separately. Having separate signals helps the training procedure apply different judgment when the prompt raises a safety concern.",
+      "Two replies might have different merits. One gives several useful book ideas but ignores a privacy concern, while another asks for appropriate context before giving suggestions. Human comparisons train reward models that score helpfulness and safety separately. Having separate signals helps the training procedure apply different judgment when the prompt raises a safety concern.\n\nA reward model is a learned judge that turns a candidate reply into a score. It trains on pairs people have compared for the same question. If a librarian asks for two titles, a reply that gives four loosely relevant ones can be less helpful than a short, relevant pair.\n\nIf the prompt asks the assistant to reveal another reader’s private borrowing record, the way the assistant handles that private detail should be judged on a separate dimension.\n\nThe two scores can therefore identify different failures in the same text. The study needs examples that reveal when refusing a request is appropriate and when it would prevent a sensible ordinary answer. Treat a higher score as the learned judge’s prediction of how people would assess that behavior.",
       "The reward models are learned approximations to judgments collected under the study’s policy and instructions.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Try several replies before keeping one",
-      "The chat model produces multiple candidates for the same request, each sampled from its expected token probabilities. A reward model ranks them, and supervised learning on the selected answer will make similar replies more likely. This method is called rejection sampling. The paper also uses reinforcement learning, which updates the generation policy using the estimated reward.",
+      "The chat model produces multiple candidates for the same request, each sampled from its expected token probabilities. A reward model ranks them, and supervised learning on the selected answer will make similar replies more likely. This method is called rejection sampling. The paper also uses reinforcement learning, which updates the generation policy using the estimated reward.\n\nEach candidate is one reply produced by drawing a sequence of tokens from the model. With the same conversation, one reply may provide a compact pair of titles, another may add a paragraph of background, and a third may slip in an unreliable detail. Generating all three creates a choice that a learned judge can score.\n\nRejection sampling keeps the top-scoring reply as a later training target. During fine-tuning, the model practices generating that selected answer from the original conversation. Reinforcement learning pursues the score through policy updates instead. Saying which procedure is used matters because simply generating candidates leaves the model unchanged, while practicing on the winner changes later behavior.",
       "Trying more candidates gives the scorer a chance to find a better answer. Generating them also costs more.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Pack more context without duplicating every memory",
-      "The largest Llama 2 models use grouped-query attention. Several query heads share one key head and one value head. While answering the current turn, each query still compares with the stored history through its own projected query vector. Sharing reduces the number of key and value vectors kept in memory from earlier positions.",
+      "The largest Llama 2 models use grouped-query attention. Several query heads share one key head and one value head. While answering the current turn, each query still compares with the stored history through its own projected query vector. Sharing reduces the number of key and value vectors kept in memory from earlier positions.\n\nIn attention, a query represents what the current position is looking for, a key represents what an earlier position can match, and a value carries the information that position provides. A head is one way the model learns to make those comparisons.\n\nAt inference the model can keep past keys and values in a cache instead of recalculating them whenever a new token arrives. Grouping heads means several independent queries consult the same stored records. This lowers the memory cost of keeping a conversation available.",
       "Table 1 marks grouped-query attention for the 34B and 70B models. The mechanism changes the memory budget of longer decoding sequences.",
       "merge",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Teach an early instruction to matter on later turns",
-      "Ghost Attention is a method for synthetic dialogue preparation. During sample generation, the instruction is prepended to each user turn, reminding the teacher model about it throughout the conversation. For the selected training dialogue, later repeated instructions are removed and the training objective focuses on the final model answer. This creates examples where the original instruction still governs the later output.",
+      "Ghost Attention is a method for synthetic dialogue preparation. During sample generation, the instruction is prepended to each user turn, reminding the teacher model about it throughout the conversation. For the selected training dialogue, later repeated instructions are removed and the training objective focuses on the final model answer. This creates examples where the original instruction still governs the later output.\n\nNotice that the teacher gets help that the learner will not get in an ordinary session. It sees the early requirement restated at later turns. After generation, the training transcript leaves only the original reminder.\n\nThe final answer is still the short reply the teacher produced, so the learner has to practice discovering the connection to the first message. The intervening responses are readable history, even when the training loss does not grade every one of their tokens. This separates availability of context from what the training update rewards.",
       "A long context by itself gives visibility. This setup specifically supplies practice with persistent instructions.",
       "route",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the base benchmark before the chat ranking",
-      "In the base model comparison, MMLU improves from 45.3 at 7B to 54.8 at 13B and 68.9 at 70B. The human chat evaluation addresses a different question by comparing helpfulness and safety of fine-tuned systems. Apparent agreement or disagreement between the two tables can reflect these differences in model variant, prompt or scoring target.",
+      "In the base model comparison, MMLU improves from 45.3 at 7B to 54.8 at 13B and 68.9 at 70B. The human chat evaluation addresses a different question by comparing helpfulness and safety of fine-tuned systems. Apparent agreement or disagreement between the two tables can reflect these differences in model variant, prompt or scoring target.\n\nMMLU, or Massive Multitask Language Understanding, aggregates multiple-choice questions across many subjects. The cited scores come from base models using the paper’s five-example prompt setup. A helpful chat reply adds other demands, such as understanding a request with an implicit referent or staying within a word limit.\n\nThe base benchmark does not measure those directly. After fine-tuning, compare the chat variants with a chat-specific protocol and state what the judges were asked to check.",
       "Chat rankings depend on the reviewers and tasks in the sampling protocol. Report the exact model and benchmark each time.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Follow what changed after a new round of feedback",
-      "As the chat model improves, obvious mistakes become less representative of the choices people actually compare. The authors collect new comparisons on more recent model outputs, then update reward models and continue improving the assistant. Figure 11 shows snapshots after successive fine-tuning iterations. This gives the feedback process a moving target rather than one permanently fixed comparison set.",
+      "As the chat model improves, obvious mistakes become less representative of the choices people actually compare. The authors collect new comparisons on more recent model outputs, then update reward models and continue improving the assistant. Figure 11 shows snapshots after successive fine-tuning iterations. This gives the feedback process a moving target rather than one permanently fixed comparison set.\n\nConsider early replies that are all long and later replies that are already short. Asking reviewers to compare two early drafts often reveals whether the model learned brevity at all. Comparing recent drafts can expose finer choices, such as whether both requested authors are mentioned.\n\nA feedback round uses these updated judgments to adjust what the learned score rewards. Keep a fresh evaluation to distinguish actual progress from the reward judge responding favorably to examples near the ones it just learned from.",
       "A stronger reward score can partly reflect the way recent examples were collected. Independent human checks remain important.",
       "loop",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Why is a higher score on base MMLU insufficient to choose the best short-answer chat assistant?",
-    "The base score tests subject questions in a particular format. Chat brevity and instruction retention are behaviors influenced by post-training and should be evaluated directly."
+    "The base score tests subject questions in a particular format. Chat brevity and instruction retention are behaviors influenced by post-training and should be evaluated directly.\n\nIf readers care about brief, persistent instructions, give both candidates the same multistep dialogue and check each reply. That directly measures the desired behavior, which is different from accuracy on separate subject questions."
   ]
 }

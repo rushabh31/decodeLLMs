@@ -10,7 +10,7 @@ export default {
       "text": "Three toy experts have affinities A 0.60, B 0.55 and C 0.50. Select the best two after adding a routing bias to C. At zero it stays out. At plus 0.10 it joins A, and at plus 0.20 it places first. Once selection is done, the model uses original affinities for the mix. With A and C selected, their respective shares are 0.60 divided by 1.10 and 0.50 divided by 1.10.",
       "page": 9,
       "ref": "§2.1.2 · Equation 16",
-      "after": "The bias matters for deciding which work runs. It never substitutes for the learned affinity inside the averaging weights, so C’s share stays the same when its bias changes from 0.10 to 0.20.",
+      "after": "The bias matters for deciding which work runs. It never substitutes for the learned affinity inside the averaging weights, so C’s share stays the same when its bias changes from 0.10 to 0.20.\n\nCompare the last two frames and note where the first-place routing score moves. Expert C can outrank A for selection without having a larger original affinity. The mix still favors A. If you conflated the two scores, that stable percentage would look puzzling.",
       "figure": {
         "label": "Bias added to C",
         "min": 0,
@@ -43,7 +43,7 @@ export default {
       "text": "Read a sequence “the red train slows”. The base hidden representation at “red” predicts “train”. The extra module receives that hidden representation and the observed “train” embedding, combines them with a learned projection, and predicts “slows”. Training can supply the observed token as a condition for the extra loss. That token is still invisible when forecasting “train” itself.",
       "page": 11,
       "ref": "§2.2 · Equations 21–25",
-      "after": "One module adds one extra depth in V3. Standard inference may discard this module, while a speculative method can use it to draft tokens for verification.",
+      "after": "One module adds one extra depth in V3. Standard inference may discard this module, while a speculative method can use it to draft tokens for verification.\n\nTreat the known intervening word like a bridge available to the auxiliary target. The original last position cannot cross that bridge when guessing the word on it. This is why giving the module one more target does not show that the base sees future tokens.",
       "figure": {
         "label": "Two causal prediction losses",
         "kind": "tokens",
@@ -82,7 +82,7 @@ export default {
       "text": "In a toy number format, choose one spacing for a group and round values to the closest multiple. If the group includes 0.2, 0.4 and 100, spacing 10 preserves 100 but rounds the small numbers to zero. Give the small values their own group with spacing 0.1 and both can survive. V3 uses tile and block scales for low-precision representations and higher precision where needed.",
       "page": 16,
       "ref": "§3.3.2 · Fine-grained quantization",
-      "after": "The drawing uses decimal steps to show the effect of choosing separate scales. FP8 has exponents and its rounding grid is not uniform in the same way.",
+      "after": "The drawing uses decimal steps to show the effect of choosing separate scales. FP8 has exponents and its rounding grid is not uniform in the same way.\n\nThe toy spacing illustrates a problem with choosing a single scale for a wide range of values. A single large value determines what counts as small enough to round away. Grouping values locally makes it possible for a pair of small values to retain distinct representations.",
       "figure": {
         "label": "Toy rounding scales",
         "kind": "tokens",
@@ -121,7 +121,7 @@ export default {
       "text": "When experts live on different nodes, a token’s activations have to reach the selected experts and their outputs travel back. Imagine computation takes four time units and data movement three. If both must run serially, the total is seven. When a ready chunk can compute during another’s transfer, and resources support that overlap, the ideal lower bound becomes four.",
       "page": 13,
       "ref": "§3.2.1 · Figures 4–5",
-      "after": "DualPipe arranges forward and backward chunks to create such opportunities in the real pipeline. Overlap can shrink exposed waiting time even when the same number of bytes are sent.",
+      "after": "DualPipe arranges forward and backward chunks to create such opportunities in the real pipeline. Overlap can shrink exposed waiting time even when the same number of bytes are sent.\n\nThe transfer bar stays at three in all frames. Overlap reduces how much time it adds to the overall schedule, without reducing the amount of traffic in this example. A busy network and a busy worker can therefore show useful overlap even when neither task became simpler.",
       "figure": {
         "label": "Toy overlap scenarios",
         "kind": "bars",
@@ -160,7 +160,7 @@ export default {
       "text": "The MTP ablation trains two smaller model scales with and without the auxiliary module and discards that module at inference. For small-scale GSM8K, reported exact match rises from 25.4 to 31.4. At the larger scale it moves from 72.3 to 74.0. The same table shows a small HumanEval change from 20.7 to 26.8 and a larger-scale change from 44.5 to 53.7.",
       "page": 26,
       "ref": "§4.5.1 · Table 4",
-      "after": "The comparison holds other architecture and data choices fixed within each size. Gains differ across tasks, and the example does not prove every metric improves when adding the loss.",
+      "after": "The comparison holds other architecture and data choices fixed within each size. Gains differ across tasks, and the example does not prove every metric improves when adding the loss.\n\nRead each pair as a matched training comparison at one model size. The small variant’s gain on a test can appear different from the large variant’s gain. That is exactly why reporting both sizes and multiple tasks is more informative than citing one favorable percentage.",
       "figure": {
         "label": "Reported ablation pairs",
         "kind": "bars",

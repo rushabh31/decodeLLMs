@@ -1,6 +1,6 @@
 export default {
   heading:'Try retrieving a memory after a delay',
-  text:'In this invented example a character wonders where to meet later. Compare a relevant plan with a recent casual greeting. The plan has 0.7 relevance, 0.4 importance, and recency that drops 0.2 per time step. The greeting arrives at every step with fixed total 1.4.',
+  text:"In this invented example a character wonders where to meet later. Compare a relevant plan with a recent casual greeting. The plan has 0.7 relevance, 0.4 importance, and recency that drops 0.2 per time step. The greeting arrives at every step with fixed total 1.4.\nMove the delay past the point where the plan’s bar slips below the greeting. In each state the number for the plan changes because its recency changes. The example holds its connection to the question and its importance fixed.",
   figure:{
     label:'Time steps passed',min:0,max:5,step:1,value:2,h:232,
     alt:'A fixed greeting bar overtakes the shrinking bar for a planned meeting as recency decays.',
@@ -21,5 +21,5 @@ export default {
       return 'At step '+v+', the meeting scores '+a.toFixed(1)+' and the greeting scores 1.4. '+(a>1.4?'The meeting ranks first.':'The greeting ranks first.');
     }
   },
-  after:'A memory can lose rank as its recency fades while its relevance and importance stay the same. Retrieval weights shape which evidence reaches the character model.'
+  after:"A memory can lose rank as its recency fades while its relevance and importance stay the same. Retrieval weights shape which evidence reaches the character model.\nAn old event can still rank highly when it is a strong match, but only until the other scores outweigh it. A query that names the meeting location more precisely can change relevance, offering another way for the plan to return."
 };

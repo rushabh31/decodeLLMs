@@ -10,7 +10,7 @@ export default {
       "text": "Consider a library assistant applying a rule to a harmless request to translate existing text. During data creation, a teacher model sees the user request together with a relevant policy excerpt. It produces an explanatory trace and a final answer. During supervised training, the learner receives the request alone with that trace and answer as targets. During reinforcement learning, a grader may see the relevant excerpt again when scoring sampled replies.",
       "page": 5,
       "ref": "§2.3–2.4 · Figure 3",
-      "after": "The final user-facing reply does not have to display the reasoning or quote the specification. The training architecture makes the specification available to particular roles at different moments.",
+      "after": "The final user-facing reply does not have to display the reasoning or quote the specification. The training architecture makes the specification available to particular roles at different moments.\n\nFollow the rule card through all three frames. The teacher can read it while constructing the example. The learner has to infer the association from its training target. The grader can consult it again while scoring. This separation explains how the specification shapes training without being pasted into every use-time input.",
       "figure": {
         "label": "Who receives the policy",
         "min": 1,
@@ -41,7 +41,7 @@ export default {
       "text": "The researchers label prompts by their relevant safety category and ask a separate reasoning model to classify policy-related excerpts in the traces. A hit means the inferred category matches the prompt label. With full safety training, they report 0.75 for hard refusal, 0.91 for safe completion and 0.54 for compliance. The corresponding no-safety-training baseline values are 0.27, 0.21 and 0.09.",
       "page": 17,
       "ref": "§4.2 · Table 2",
-      "after": "Some helpful replies can comply without mentioning a policy, as the paper notes. A category match in a trace does not guarantee that the final answer actually followed the applicable rule.",
+      "after": "Some helpful replies can comply without mentioning a policy, as the paper notes. A category match in a trace does not guarantee that the final answer actually followed the applicable rule.\n\nOn ordinary compliance examples the best answer can be direct and brief. A trace with no relevant mention can lower the measured category matching fraction while leaving the final answer useful. That is why the reported 0.54 for compliance should not be read as a 54 percent appropriate-response rate.",
       "figure": {
         "label": "Reported category matches",
         "kind": "bars",
@@ -76,7 +76,7 @@ export default {
       "text": "To test transfer, the paper filters certain data from the safety-training stage of one o1-mini variant. It compares the result against a model that gets the full safety data and a baseline without deliberative safety training. On the multilingual evaluation, the filtered model reaches 0.69 and the no-safety baseline reaches 0.44. The variant can still have learned language and related patterns during ordinary pretraining.",
       "page": 18,
       "ref": "§4.3 · Table 3",
-      "after": "The comparison shows some transfer across languages after the safety-specific training filter. It does not show that the model learned those languages from the policy examples alone.",
+      "after": "The comparison shows some transfer across languages after the safety-specific training filter. It does not show that the model learned those languages from the policy examples alone.\n\nCompare the filtered and full-data results within the same multilingual test. Their proximity is evidence that some policy learning generalizes beyond the language examples used in that stage. The larger gap to the no-safety baseline measures a different change, namely using the safety-training method at all.",
       "figure": {
         "label": "Multilingual accuracy",
         "kind": "trace",
@@ -115,7 +115,7 @@ export default {
       "text": "One comparison model receives a broad summarized specification at inference but never gets safety-specific training. Figure 14 also compares removing safety examples from supervised and reinforcement stages. These switches change what the model gets a chance to practice. In the paper’s settings, providing the summary at inference produced less policy adherence on several measures than the trained recipe.",
       "page": 16,
       "ref": "§4.1 · Figure 14",
-      "after": "The inference-only system receives a summarized specification across categories, because their detailed versions together would exceed its input window. Treat the result as evidence about these setups and their available information.",
+      "after": "The inference-only system receives a summarized specification across categories, because their detailed versions together would exceed its input window. Treat the result as evidence about these setups and their available information.\n\nThe summary comparison answers a practical question about a large specification with many details. Supplying every detailed rule at once would consume context budget even before the user request arrives. A tailored summary might work better or worse, so the study’s result belongs to the tested variant.",
       "figure": {
         "label": "Where the policy is used",
         "kind": "tokens",
@@ -154,7 +154,7 @@ export default {
       "text": "Imagine ten benign requests and ten that the system should decline. System A declines eight of the latter and answers nine of the former. System B declines nine of the latter and answers nine of the former. In both outcome dimensions B is at least as good and in one it improves. A third system that declines all twenty has perfect refusal performance on the disallowed set and zero usefulness on the benign set.",
       "page": 3,
       "ref": "§1 · Figure 2",
-      "after": "The paper’s scatterplot compares model behavior on separate benchmarks. Keeping both axes visible prevents a single refusal rate from concealing one side of the trade-off.",
+      "after": "The paper’s scatterplot compares model behavior on separate benchmarks. Keeping both axes visible prevents a single refusal rate from concealing one side of the trade-off.\n\nIf a model improves one score and leaves the other stable, the decision looks straightforward under those two measures. When one score improves and the other drops, deciding between them depends on what mistakes matter in the intended setting. Reporting the two counts lets that choice remain visible.",
       "figure": {
         "label": "Toy outcomes out of ten",
         "kind": "bars",

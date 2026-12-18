@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"How splitting an answer changes the score denominator",
       page:3,ref:"§3 · Faithfulness",
-      text:"A library notice confirms weekday opening at nine and a ramp at the east door, but says nothing about free parking. An answer mentions all three. If a judge splits it into 3 statements and verifies 2, its score is 2/3. If it bundles the ramp and parking together, that bundle lacks full support. Explore three possible segmentations of the same evidence and answer.",
+      text:"A library notice confirms weekday opening at nine and a ramp at the east door, but says nothing about free parking. An answer mentions all three. If a judge splits it into 3 statements and verifies 2, its score is 2/3. If it bundles the ramp and parking together, that bundle lacks full support. Explore three possible segmentations of the same evidence and answer.\nWith a bundled statement, one unsupported clause can render the whole item unsupported even when the other clause is sound. The example changes the denominator along with the support count. Inspect claim extraction before comparing the numbers across evaluators.",
       figure:{
  label:'Statement split',min:1,max:3,step:1,value:2,h:268,
  alt:'Different groupings of the same answer produce three, two or one verification items and different support fractions.',
@@ -23,7 +23,7 @@ export default {
     },
     {heading:"A relevant but incorrect answer can still score highly",
       page:3,ref:"§3 · Answer Relevance",
-      text:"Compare “The ramp opens at ten” with “The building overlooks the river.” From the first, a model can reconstruct “When does the ramp open?” and give a high embedding match to the original question, even though the notice says nine. From the second, a model tends to reconstruct a location question. It checks a different aspect of the response from entailment against retrieved words.",
+      text:"Compare “The ramp opens at ten” with “The building overlooks the river.” From the first, a model can reconstruct “When does the ramp open?” and give a high embedding match to the original question, even though the notice says nine. From the second, a model tends to reconstruct a location question. It checks a different aspect of the response from entailment against retrieved words.\nThe question and answer can be on exactly the same topic even when the time is false. Compare the score as the source changes from nine to ten. Relevance is held fixed because the text of the question and answer never changed.",
       figure:{
   "kind": "grid",
   "label": "Score two qualities",
@@ -78,7 +78,7 @@ export default {
     },
     {heading:"What if the source retrieved too little?",
       page:4,ref:"§3 · Context Relevance",
-      text:"Ask “When does the ramp open, and which door has it?” In one run the context includes a single line with opening hours. All retrieved sentences are relevant, giving context relevance one if selected correctly. In a second run add the door location and one line about a book sale. Focus falls to two-thirds, but the available evidence can now answer both parts.",
+      text:"Ask “When does the ramp open, and which door has it?” In one run the context includes a single line with opening hours. All retrieved sentences are relevant, giving context relevance one if selected correctly. In a second run add the door location and one line about a book sale. Focus falls to two-thirds, but the available evidence can now answer both parts.\nThe first context is clean and incomplete. The second is noisier but gives the answer model everything it needs. Those two states tell a search engineer to examine coverage separately from focus before dropping the context with the lower relevance estimate.",
       figure:{
   "kind": "bars",
   "label": "Focus vs coverage",
@@ -111,7 +111,7 @@ export default {
     },
     {heading:"Use three comparisons to build the benchmark",
       page:4,ref:"§4 · WikiEval",
-      text:"The authors start with 50 recent Wikipedia pages, ask ChatGPT to form answerable questions from their introductions, and obtain an answer grounded in that context. Faithfulness pairs compare with an answer produced without the context. Answer relevance pairs use an intentionally incomplete reply. Context relevance pairs add sentences from pages linking back to the chosen article. Annotators then pick the better member of each pair.",
+      text:"The authors start with 50 recent Wikipedia pages, ask ChatGPT to form answerable questions from their introductions, and obtain an answer grounded in that context. Faithfulness pairs compare with an answer produced without the context. Answer relevance pairs use an intentionally incomplete reply. Context relevance pairs add sentences from pages linking back to the chosen article. Annotators then pick the better member of each pair.\nFor a faithful contrast, producing the second reply without the article can reveal whether a plausible unsupported detail is raised. For a distraction contrast, changing the article excerpts while keeping the query is more direct. Each pair tries to alter one part of the information flow.",
       figure:{
   "kind": "tokens",
   "label": "Build a contrast",
@@ -152,7 +152,7 @@ export default {
     },
     {heading:"Read pairwise accuracy as agreement, not a fact score",
       page:5,ref:"§5 · Table 1",
-      text:"The table compares Ragas with GPT Score and GPT Ranking. Agreement on faithfulness is 0.95, 0.72 and 0.54. On context relevance it is 0.70, 0.63 and 0.52. Each number counts how often a metric picked the same preferred item as human annotators. It does not mean the metric scores every individual answer at a calibrated probability of truth.",
+      text:"The table compares Ragas with GPT Score and GPT Ranking. Agreement on faithfulness is 0.95, 0.72 and 0.54. On context relevance it is 0.70, 0.63 and 0.52. Each number counts how often a metric picked the same preferred item as human annotators. It does not mean the metric scores every individual answer at a calibrated probability of truth.\nHigher pairwise agreement is evidence that the evaluator can recognize the preferred alternative in that setting. It does not say the score always gives the correct number of fully supported claims. A close pair can be difficult even for annotators, and there may be no strong preference in a new example.",
       figure:{
   "kind": "bars",
   "label": "Pairwise human agreement",

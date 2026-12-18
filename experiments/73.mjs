@@ -1,6 +1,6 @@
 export default {
   heading:'Try a generated case that breaks a plausible solution',
-  text:'An invented task counts unique digits in a string. The first solution counts characters. Reveal public and generated tests, then run the same tests after changing the solution to track distinct digits.',
+  text:"An invented task counts unique digits in a string. The first solution counts characters. Reveal public and generated tests, then run the same tests after changing the solution to track distinct digits.\nHighlight the difference between the input character count and the number of distinct digits. The public input agrees on both. The repeated-character inputs separate them, making it possible to say exactly which assumption in the first program caused the failure.",
   figure:{
     label:'Testing stage',min:1,max:4,step:1,value:2,h:246,
     alt:'A loop adds an edge case and then changes the candidate can clear the failing test.',
@@ -23,5 +23,5 @@ export default {
       return ['The public test 123 passes because each digit appears once.','For 112 the expected count is two, but the candidate returns three.','For 000 the expected count is one. The extra case confirms the duplicate problem.','Track a set of distinct digits. The revised candidate now passes all three shown tests.'][v-1];
     }
   },
-  after:'Public examples can reward a plausible shortcut. Generating a case directly from the definition gives the revision loop a reason to change the code.'
+  after:"Public examples can reward a plausible shortcut. Generating a case directly from the definition gives the revision loop a reason to change the code.\nThe repaired version retains a set of digits already seen. Adding a digit that is already present does not change the size. Check the old example again as well as the two new ones to see whether the fix preserves the originally correct behavior."
 };

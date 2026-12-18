@@ -1,6 +1,6 @@
 export default {
   heading:'Try locating where the decoder gets answer loss',
-  text:'Reveal positions in an invented LLaVA training turn about a bicycle photo. The two image features and two question tokens give context. Two assistant tokens carry target losses of 0.4 and 1.2.',
+  text:"Reveal positions in an invented LLaVA training turn about a bicycle photo. The two image features and two question tokens give context. Two assistant tokens carry target losses of 0.4 and 1.2.\nAs you reveal positions, separate “shown to the model” from “counted in the training loss.” The image features and question occur before the answer. The score stays at zero until an assistant target appears.",
   figure:{
     label:'Positions revealed',min:1,max:6,step:1,value:3,h:235,
     alt:'Colored token boxes fill from left to right and an amber loss meter grows only for assistant targets.',
@@ -23,5 +23,5 @@ export default {
       return 'Visible positions '+v+' of 6. Assistant loss sum '+sum.toFixed(1)+'. '+(v<=4?'Those tokens supply context only.':v===5?'The first assistant target contributes 0.4.':'Both assistant targets contribute.');
     }
   },
-  after:'Masking image and question tokens from the loss still lets the answer depend on them. The supervised signal comes from generating the assistant response.'
+  after:"Masking image and question tokens from the loss still lets the answer depend on them. The supervised signal comes from generating the assistant response.\nThe assistant’s errors tell training what to improve. The first four positions still matter because the model can use them to predict the last two. Loss masking changes which predictions are scored without removing the evidence each prediction reads."
 };

@@ -1,6 +1,6 @@
 export default {
   heading:'Try raising the maximum after a tile',
-  text:'The first toy tile has two scores of zero and values of 2 and 6. Add a final key with value 10 and the selected score. Watch how the earlier weights shrink on the new scale.',
+  text:"The first toy tile has two scores of zero and values of 2 and 6. Add a final key with value 10 and the selected score. Watch how the earlier weights shrink on the new scale.\n\nBefore moving the slider, work out the initial saved numerator and denominator. Values 2 and 6 at equal weight give 8 over 2. Now imagine that the new score is ln 2, the number whose exponential equals two. Ask how to express all three weights if we measure them relative to that new largest weight.",
   figure:{
     label:'New score in ln 2s',alt:'The old weights lose mass as the new score raises the maximum. All three weights still enter the sum.',note:'The scale shift leaves the exact softmax output unchanged compared with normalizing all three scores together.',
     min:0,max:3,step:1,value:1,h:253,
@@ -15,5 +15,5 @@ export default {
     },
     readout(v){const a=2**(-v);return 'Old weights become '+a.toFixed(3)+' each while the new weight is 1. Divide '+(8*a+10).toFixed(2)+' by '+(2*a+1).toFixed(2)+'.';}
   },
-  after:'Reduce both saved totals together when the maximum rises. The old tile never needs to be opened again to get the correct answer.'
+  after:"Reduce both saved totals together when the maximum rises. The forward pass can finish the calculation without reopening the older tiles.\n\nOnly the representation of the old contributions has changed at this point. Their ratio remains 4. When you add in the new value of 10, the output shifts toward it because it brings more mass than either old key did on its own."
 };

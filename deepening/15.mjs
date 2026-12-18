@@ -10,7 +10,7 @@ export default {
       "text": "A toy model chooses between two answers to the same question. You control its probability for the correct one. Above 50 percent, the top answer is correct and the exact score becomes one. The Brier score measures probability error by squaring the gap from the correct outcome, using the binary convention here. It improves on both sides of the cutoff as the probability moves toward one.",
       "page": 7,
       "ref": "§4 · Figure 6",
-      "after": "Observe what happens from 49 to 51 percent. The decision changes abruptly even though the probabilities and squared error barely move. Figure 6 uses this distinction to examine selected published multiple-choice curves.",
+      "after": "Observe what happens from 49 to 51 percent. The decision changes abruptly even though the probabilities and squared error barely move. Figure 6 uses this distinction to examine selected published multiple-choice curves.\n\nAt slightly below half, the model would choose the wrong answer if it must pick one, while a probability scorer can still see that it nearly favors the right one. A tiny change in that preference flips the top choice. The graded loss continues to respond smoothly.",
       "figure": {
         "label": "Chance of correct (%)",
         "min": 39,
@@ -41,7 +41,7 @@ export default {
       "text": "If one answer per hundred is correct and test examples are independent, the probability of no full successes in ten trials is 0.99 raised to the tenth power, about 90.4 percent. In 100 trials this falls to 36.6 percent and in 300 to about 4.9 percent. A low but nonzero score is easy to miss in a small evaluation.",
       "page": 4,
       "ref": "§2 · App. A.1",
-      "after": "The authors increase the amount of test data for their arithmetic tests. A finer measurement can separate “no observed successes” from true zero capability for a specific measured task.",
+      "after": "The authors increase the amount of test data for their arithmetic tests. A finer measurement can separate “no observed successes” from true zero capability for a specific measured task.\n\nA zero in the first frame is less surprising because the test made only ten attempts. The same observed zero in 300 comparable attempts is stronger evidence that the assumed one-percent success rate may be too generous. Sample size changes the strength of the conclusion.",
       "figure": {
         "label": "Chance all answers miss",
         "kind": "trace",
@@ -80,7 +80,7 @@ export default {
       "text": "Imagine the model gets each digit right with probability 0.8 and mistakes are independent. Exact success for a one-digit answer is 0.8, three simultaneous hits have probability 0.512, and five reach 0.32768. The expected number of wrong digits is simply 0.2 multiplied by length. One metric compounds the failures while the other adds them.",
       "page": 4,
       "ref": "§2 · App. A.2–A.3",
-      "after": "The edit-distance approximation in the paper is more nuanced because edits can include insertions and deletions. The digit toy shows the difference cleanly when errors are substitutions in fixed positions.",
+      "after": "The edit-distance approximation in the paper is more nuanced because edits can include insertions and deletions. The digit toy shows the difference cleanly when errors are substitutions in fixed positions.\n\nAnother useful test holds the scoring rule and prediction quality fixed while changing target length. A two-digit output has fewer chances to contain an error than a nine-digit one. That can create very different exact rates even when the same model achieves similar per-position performance.",
       "figure": {
         "label": "Exact and graded success",
         "kind": "bars",
@@ -115,7 +115,7 @@ export default {
       "text": "The authors first compute an emergence score across task, model family and metric combinations in BIG-Bench. That numerical screen flags at most five of the 39 preferred metrics. Separately they examine hand-annotated cases from earlier work, where emergence appears under four metrics. In the annotated set, Multiple Choice Grade and Exact String Match together account for more than 92 percent.",
       "page": 7,
       "ref": "§4 · Figure 5",
-      "after": "A numerical detector and an annotated corpus define their cases differently. The common conclusion is that the claims cluster under a small set of scoring choices in this analysis.",
+      "after": "A numerical detector and an annotated corpus define their cases differently. The common conclusion is that the claims cluster under a small set of scoring choices in this analysis.\n\nKeep “five preferred metrics flagged” apart from “over 92 percent of annotated cases.” One counts metric names and the other counts combinations that were judged to show emergence. Switching those denominators would turn a statement about where reports cluster into a claim about all tasks.",
       "figure": {
         "label": "How claims cluster",
         "kind": "bars",
@@ -154,7 +154,7 @@ export default {
       "text": "Consider a toy image model whose mean pixel error falls from 0.30 to 0.24 to 0.18 as its hidden layer grows. A rule that declares successful reconstruction only below 0.20 sees no successes at the first two widths and success at the third. The authors induce an analogous measurement effect in nonlinear autoencoders using thresholds on the error.",
       "page": 8,
       "ref": "§5 · Figure 7",
-      "after": "The threshold gives a practical statement when a certain reconstruction quality is required. The underlying error curve helps decide whether the model changed gradually before it crossed the line.",
+      "after": "The threshold gives a practical statement when a certain reconstruction quality is required. The underlying error curve helps decide whether the model changed gradually before it crossed the line.\n\nAt the middle checkpoint, the reconstruction might already be noticeably sharper. A pass/fail rule cannot express how much better the image looks while its error remains above the cutoff. Trace the raw curve as well before saying the system learned to reconstruct only at the last width.",
       "figure": {
         "label": "Raw error and cutoff",
         "kind": "trace",

@@ -5,11 +5,11 @@
   "authors": "Akari Asai et al.",
   "concept": "Adaptive retrieval",
   "headline": "When should a model interrupt itself to look up evidence?",
-  "intro": "A city assistant can rewrite an announcement from the text already supplied. A question about a holiday ferry schedule needs a current timetable. Self-RAG learns a small vocabulary of signals for deciding when to look and which results to trust.",
+  "intro": "A city assistant can rewrite an announcement from the text already supplied. A question about a holiday ferry schedule needs a current timetable. Self-RAG learns a small vocabulary of signals for deciding when to look and which results to trust.\nFollow the model’s decisions as it tries to write a ferry reply. Look for the point where an evidence question becomes a choice between two possible next sentences.",
   "sections": [
     [
       "Decide whether a segment needs a source",
-      "The model drafts a ferry reply piece by piece. Before a fact such as “The last service leaves at eight,” it can emit a retrieval signal that asks an external search system for passages. For a greeting or a rewrite based on supplied text, it can emit the signal for proceeding without fetching anything. The decision may be repeated for later segments.",
+      "The model drafts a ferry reply piece by piece. Before a fact such as “The last service leaves at eight,” it can emit a retrieval signal that asks an external search system for passages. For a greeting or a rewrite based on supplied text, it can emit the signal for proceeding without fetching anything. The decision may be repeated for later segments.\nA segment can be one sentence or another short piece of a response. For the first segment “Happy to help,” a schedule search would add little. For the next segment about the last holiday boat, the model has to choose whether current evidence would help. That decision becomes a special token, a marker the model can produce alongside the ordinary text tokens that make up the answer.\nA retriever is an external search component that returns passages related to the question. Self-RAG, short for self-reflective retrieval-augmented generation, lets the model ask for this search when needed rather than attaching some search results to every answer by default.",
       "Retrieval is a model prediction, and a model can skip a lookup it needed. At use time a threshold can make lookups more or less frequent.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Try a segment against each passage",
-      "Suppose one retrieval result contains the normal schedule and another contains holiday times. Self-RAG can produce a candidate continuation using each passage separately. With the normal timetable the draft mentions eight. With the holiday timetable it mentions six. A relevance token says whether the passage addresses the question. A support token says whether the generated segment follows from that passage.",
+      "Suppose one retrieval result contains the normal schedule and another contains holiday times. Self-RAG can produce a candidate continuation using each passage separately. With the normal timetable the draft mentions eight. With the holiday timetable it mentions six. A relevance token says whether the passage addresses the question. A support token says whether the generated segment follows from that passage.\nRead the two notices as separate branches. In one, the regular timetable correctly says eight on ordinary days. In the other, the holiday notice correctly says six on the specified date. A fresh continuation is drafted from each passage, so a reader of the wrong schedule can produce a coherent but misleading sentence. The search component found both passages and has not itself made the final decision.\nSource relevance asks whether the passage helps with this question. Support asks whether the statement the model just made follows from this passage in context. You can use the first check to downgrade the regular notice and the second to catch an answer that invents a departure absent from the right notice.",
       "A passage can be relevant yet fail to support some specific claim. Those receive distinct signals in the framework.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep useful, supported segments",
-      "A promising candidate should be readable and answer the question as well as cite the right evidence. Self-RAG predicts relevance and support for evidence-bearing segments and an overall utility rating for the response. A decoding rule can use the relative probabilities of these tokens alongside its usual generation score. With a stronger support weight, the six o’clock segment can beat a more fluent eight o’clock segment.",
+      "A promising candidate should be readable and answer the question as well as cite the right evidence. Self-RAG predicts relevance and support for evidence-bearing segments and an overall utility rating for the response. A decoding rule can use the relative probabilities of these tokens alongside its usual generation score. With a stronger support weight, the six o’clock segment can beat a more fluent eight o’clock segment.\nOrdinary generation assigns scores to possible continuations based on how likely they are as text. A smooth sentence can receive a high score even if it names the wrong timetable. Self-RAG adds evidence-related scores when deciding which continuation to carry forward. The model produces the critique tokens itself, so the score can be read from its probabilities for those markers.\nA useful reply should also address the question. A sentence can be fully grounded in the holiday notice but discuss the morning route when the visitor asks about the last boat. Separate ratings let the decoding rule favor both support and usefulness according to the job.",
       "Those signals are learned from training labels and are fallible. The decoding rule can be adjusted for an application’s priorities.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "How the generator learns to critique",
-      "Figure 2 shows annotated responses. A separately trained critic adds reflection tokens to a corpus of responses by labeling whether a passage should be retrieved and judging candidate evidence and text. The generator learns to output ordinary answer text interleaved with these labels through next-token training. At inference time the generator predicts the labels itself and queries the retriever when directed.",
+      "Figure 2 shows annotated responses. A separately trained critic adds reflection tokens to a corpus of responses by labeling whether a passage should be retrieved and judging candidate evidence and text. The generator learns to output ordinary answer text interleaved with these labels through next-token training. At inference time the generator predicts the labels itself and queries the retriever when directed.\nDuring preparation, the critic sees an example question, answer or passage and learns to label the appropriate decision. Its labeled traces help teach a generator what its special tokens should look like next to ordinary prose. Neither calling the retriever nor deciding when to search is a skill built into a normal token by name alone. The generator has to see examples where the signal appears before a factual lookup, and others where the answer can continue without it. This is training supervision for the decision as well as for the response.",
       "The critic supplies supervision during corpus preparation. It does not need to grade each answer as a separate deployed model.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "How scores change a beam search",
-      "When it retrieves K passages, the model proposes one segment per passage and can preserve several promising continuations across steps. That set is a beam. A segment gets a score based on its generation likelihood and weighted token probabilities for relevance, support and utility. A rule can also reject segments whose predicted token indicates no support.",
+      "When it retrieves K passages, the model proposes one segment per passage and can preserve several promising continuations across steps. That set is a beam. A segment gets a score based on its generation likelihood and weighted token probabilities for relevance, support and utility. A rule can also reject segments whose predicted token indicates no support.\nAt one step you might keep both the six-o’clock continuation and a carefully worded reply that asks for the exact holiday. At the next, each can try another sentence. A beam keeps a limited pool of the most promising partial responses so that one early choice need not decide the whole answer. A weighted score ranks the pool, and a hard filter can remove a candidate judged unsupported. The larger the pool and the more passages the model tries at each step, the more generation work the procedure can take.",
       "Boosting the support weight can favor cited claims without asking for new model weights. The result still depends on what the retriever found and what the model judged.",
       "tree",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Where do citations and correctness improve?",
-      "Table 2 reports PopQA accuracy of 54.9 for Self-RAG 7B, 55.8 for Self-RAG 13B and 51.8 for retrieval-augmented Llama2-chat 13B. On ASQA, Self-RAG 13B reports citation precision 70.3 and recall 71.3. The retrieval-augmented ChatGPT comparator scores 65.1 and 76.6 on those citation metrics. Higher precision and higher recall can favor different variants.",
+      "Table 2 reports PopQA accuracy of 54.9 for Self-RAG 7B, 55.8 for Self-RAG 13B and 51.8 for retrieval-augmented Llama2-chat 13B. On ASQA, Self-RAG 13B reports citation precision 70.3 and recall 71.3. The retrieval-augmented ChatGPT comparator scores 65.1 and 76.6 on those citation metrics. Higher precision and higher recall can favor different variants.\nAccuracy measures how often the benchmark marks a final answer correct. Citation precision asks how many citations actually support the associated statements. Citation recall asks how much of the material that should be cited receives supporting evidence. A system can gain precision by citing only its strongest sources while losing recall because other claims are left uncovered. The two ASQA columns help you notice that trade-off instead of reading stronger grounding from a single score.",
       "These are zero-shot benchmarks with particular retrievers and evaluation procedures. Citation accuracy is related to whether evidence supports claims and does not guarantee absolute truth.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "What happens when search is compulsory?",
-      "Figure 3 compares adaptive retrieval with other test-time settings and shows how the threshold affects retrieval frequency. Forcing a lookup may introduce distracting passages, while rarely retrieving can leave factual segments under-supported. The preferred setting depends on the input distribution, and tasks can reward different generation properties. Training includes segments that need no retrieval so the behavior can vary.",
+      "Figure 3 compares adaptive retrieval with other test-time settings and shows how the threshold affects retrieval frequency. Forcing a lookup may introduce distracting passages, while rarely retrieving can leave factual segments under-supported. The preferred setting depends on the input distribution, and tasks can reward different generation properties. Training includes segments that need no retrieval so the behavior can vary.\nA threshold decides how much confidence the model needs in a retrieval request before the search is launched. Lowering it can rescue factual questions the model initially underestimated. It can also bring in schedules for a different day or place when the current passage already answers the question. Raising it saves lookups but risks quietly relying on stale knowledge. Plot retrieval frequency beside task results to see whether extra calls helped the task under study, instead of judging success by call count alone.",
       "Measure both how often the system retrieves and how answer quality changes when you move the threshold.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Two passages mention the ferry, but only one confirms the claimed last departure. How should the critique signals differ?",
-    "Both may be relevant to the question. The one that specifies the claimed holiday departure should get stronger support for that segment."
+    "Both may be relevant to the question. The one that specifies the claimed holiday departure should get stronger support for that segment.\nA notice saying ferries run on holidays can be relevant without supporting a specific six-o’clock departure. The dated timetable supports that detail if it matches the requested day and route. If neither passage contains the time, a careful reply should seek another source or state that the exact departure is unconfirmed."
   ]
 }

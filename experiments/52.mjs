@@ -1,6 +1,6 @@
 export default {
   heading:'Try adding learned context ahead of a record',
-  text:'Imagine one attention operation with two ordinary record positions and up to four prefix positions, all given equal scores for this toy. Slide the prefix length. How much of the total attention share would go to the learned context under this assumption?',
+  text:'Imagine one attention operation with two ordinary record positions and up to four prefix positions, all given equal scores for this toy. Slide the prefix length. How much of the total attention share would go to the learned context under this assumption?\nFor two record positions and two virtual positions, equal scores produce four equal shares. The two prefix positions together then receive half the attention in this toy operation. Move to four prefix positions and count six total slots before reading the new fraction.',
   figure:{
     label:'Virtual positions',min:1,max:4,step:1,value:2,h:248,
     alt:'The number of purple virtual-position chips grows and occupies a larger fraction of an attention bar.',
@@ -20,5 +20,5 @@ export default {
     },
     readout(v){return v+' of '+(v+2)+' equally scored positions are prefix slots. They receive '+(100*v/(v+2)).toFixed(1)+'% of attention here.';}
   },
-  after:'Prefix vectors become extra inputs the pretrained layer can read. Learning their contents and their impact on scores is more consequential than simply making more slots.'
+  after:'Prefix vectors become extra inputs the pretrained layer can read. Learning their contents and their impact on scores is more consequential than simply making more slots.\nThe prefix’s share grows in this experiment because each new slot adds another equally scored possibility. During actual inference a head can emphasize one virtual position or focus mostly on the record. Added prefix slots influence the number of possibilities, but the trained keys and values determine what those possibilities do.'
 };

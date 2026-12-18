@@ -8,7 +8,7 @@
   "sections": [
     [
       "Give one picture several purposes",
-      "A caption pairs the bicycle photograph with one description. An instruction pair adds a request and a suitable response. Asking what the bike is leaning on calls for a short answer grounded in the window. Asking why it might be there calls for a plausible explanation and room for uncertainty. The requested task changes while the pixels stay the same.",
+      "A caption pairs the bicycle photograph with one description. An instruction pair adds a request and a suitable response. Asking what the bike is leaning on calls for a short answer grounded in the window. Asking why it might be there calls for a plausible explanation and room for uncertainty. The requested task changes while the pixels stay the same.\nAn instruction tells the model what kind of work the user wants. If the request is “describe the scene,” a useful response can mention the bike, the window, and the café storefront in one short paragraph. The narrower question “what is the bike leaning on?” calls for just the visible relationship.\nA reason question asks for another sort of response. Someone may have stopped to buy a coffee, but the scene does not establish their intention. Instruction tuning can show examples that distinguish a directly observed detail from a plausible explanation. The image remains the same across these cases, while the task changes with the wording.",
       "A caption supplies a useful starting point. Multiple instructions teach the model to tailor its response to the question.",
       "fork",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Ask a text model to propose conversations",
-      "The researchers give GPT-4 a text summary of each training image. Captions describe the scene and boxes specify where named objects appear. GPT-4 uses those clues to invent example questions and answers. If the captions mention a bicycle by a window, the teacher can write a short conversation about where it is parked from that supplied evidence.",
+      "The researchers give GPT-4 a text summary of each training image. Captions describe the scene and boxes specify where named objects appear. GPT-4 uses those clues to invent example questions and answers. If the captions mention a bicycle by a window, the teacher can write a short conversation about where it is parked from that supplied evidence.\nA bounding box is a rectangle marking an object’s approximate location. A text description of boxes and their labels can indicate that the bicycle is nearer the window than the door. The caption can add what the objects look like or what activity is visible. GPT-4 uses this supplied text to write pairs that resemble actual questions and answers.\nThe synthetic teacher is working with only part of the available visual evidence. If neither the caption nor the object list mentions a sign’s hours, the teacher has no basis for a reliable hours answer. Later training attaches the actual image to the written example so the student model reads it directly.",
       "The teacher sees textual clues during data generation. Fine-tuning later supplies the actual photograph as an input to LLaVA.",
       "flow",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Translate image features into tokens the decoder can read",
-      "The vision encoder turns the photograph into vectors, or lists of numbers describing different image regions. A learned projection maps those vectors into the width of the language model's word vectors. The projected image and the written question enter the same language decoder. It can then use both to generate an answer about the café window, one token at a time.",
+      "The vision encoder turns the photograph into vectors, or lists of numbers describing different image regions. A learned projection maps those vectors into the width of the language model's word vectors. The projected image and the written question enter the same language decoder. It can then use both to generate an answer about the café window, one token at a time.\nAn encoder turns incoming pixels into features that capture patterns such as edges or nearby objects. A decoder produces the answer as a sequence of tokens, where each token can be a word or piece of a word. LLaVA’s projection connects the two systems by giving the image features the length the language decoder expects for its text features.\nOne region can capture the bicycle’s frame, and another can carry information about the window beside it. The projected features and question tokens appear together in the decoder’s input. The model can use the request to attend to whichever visual details are relevant when choosing the next answer token.",
       "Giving the two streams matching dimensions lets the existing language model read them together. The projection still has to learn which visual features are useful.",
       "merge",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Separate alignment from instruction tuning",
-      "LLaVA pairs a CLIP ViT-L/14 visual encoder with Vicuna. In stage one, 595,000 filtered image-caption pairs teach the projection to connect their representations. Both large backbones remain fixed. In stage two, the projection and language model learn from the image instructions, with the visual encoder still fixed. These phases first establish a usable visual input and then teach responses to different requests.",
+      "LLaVA pairs a CLIP ViT-L/14 visual encoder with Vicuna. In stage one, 595,000 filtered image-caption pairs teach the projection to connect their representations. Both large backbones remain fixed. In stage two, the projection and language model learn from the image instructions, with the visual encoder still fixed. These phases first establish a usable visual input and then teach responses to different requests.\nA pretrained backbone is a model component that has already learned a broad skill from another dataset. CLIP provides a visual encoder and Vicuna provides a language decoder. Freezing a backbone means keeping its learned parameters fixed while another component changes.\nThe first stage asks the small connector to make visual features useful for caption prediction with both main parts frozen. The second stage presents a broader mix of requests. Updating the decoder then gives the system a way to change which visual details it uses and how it phrases the reply while the same encoder continues to supply the image features.",
       "Image-caption alignment is a narrower task than conversation. A well-aligned projection still needs examples of how to answer questions.",
       "stack",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Train the model on the assistant side of a conversation",
-      "The conversation is formatted as an image input and turns between the user and assistant. During instruction training, the loss measures errors on assistant answers and associated end markers. Image features and user tokens condition the prediction. For a café-photo conversation, that means the model learns to predict “against the window” after reading the question, and can use the first turn when a later question refers to “it.”",
+      "The conversation is formatted as an image input and turns between the user and assistant. During instruction training, the loss measures errors on assistant answers and associated end markers. Image features and user tokens condition the prediction. For a café-photo conversation, that means the model learns to predict “against the window” after reading the question, and can use the first turn when a later question refers to “it.”\nLoss is a quantity that increases when a model gives the expected token a low probability. The training program can ignore some positions when summing that quantity. If the question asks what holds up the bike, the answer portion is the target. The question is present to help predict those answer tokens.\nPredicting multiple answers in a conversation also exposes reference words such as “it.” The model can use the earlier bike question and answer to interpret the next question. Whether the reply correctly resolves “it” still depends on the examples and evidence it sees.",
       "Masking a token from the loss leaves it available as context. It does not remove the token from the input.",
       "tokens",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Read ScienceQA as a particular benchmark",
-      "On ScienceQA, the reported test accuracy is 90.92% for LLaVA and 82.69% for the text-only GPT-4 entry. The best 92.53% result belongs to an ensemble where GPT-4 judges answers from the two models. The experiment measures question answering under these setups. It cannot isolate the gain from one component or guarantee accurate answers to unrestricted questions about photographs.",
+      "On ScienceQA, the reported test accuracy is 90.92% for LLaVA and 82.69% for the text-only GPT-4 entry. The best 92.53% result belongs to an ensemble where GPT-4 judges answers from the two models. The experiment measures question answering under these setups. It cannot isolate the gain from one component or guarantee accurate answers to unrestricted questions about photographs.\nScienceQA is a multiple-choice question answering benchmark. Some examples pair the question with a diagram or photograph. A model with image access can use details that the text-only baselines do not directly see. An ensemble uses outputs from more than one model as part of its decision.\nThe 92.53% result describes the combined decision procedure rather than an extra improvement to the standalone LLaVA weights. When comparing entries, check whether each sees the same inputs and whether its answer comes from one model or from coordinating multiple responses.",
       "The standalone LLaVA entry and the judge ensemble are distinct systems. The test includes questions with different kinds of context.",
       [
         "bars",
@@ -117,7 +117,7 @@
     ],
     [
       "Test whether the supplied scene supports an answer",
-      "The paper builds conversation, detailed description, and higher-level reasoning examples from image captions and object locations. The sources constrain what a generated reply can reliably infer. A box near the café door can support a left-right relationship when both objects have boxes. It cannot establish that the café is open or why its visitor left the bike outside. Those distinctions matter when designing or auditing examples.",
+      "The paper builds conversation, detailed description, and higher-level reasoning examples from image captions and object locations. The sources constrain what a generated reply can reliably infer. A box near the café door can support a left-right relationship when both objects have boxes. It cannot establish that the café is open or why its visitor left the bike outside. Those distinctions matter when designing or auditing examples.\nScene text preserves some clues and drops others. Two object boxes can support the position of the bicycle relative to the shop entrance. The boxes cannot tell the teacher what a small printed sign says unless its words appear elsewhere in the input the teacher receives.\nThis creates a limit on the supervision. A generated answer may sound specific while relying on information that was never present. When inspecting an instruction example, find the particular input clue that licenses the claim, and mark as uncertain any reason or detail the source only suggests.",
       "A richer question can still have a short, cautious answer. Generated supervision inherits omissions and mistakes in the scene text.",
       "search",
       [
@@ -156,7 +156,7 @@
       "92.53%"
     ]
   ],
-  "intro": "You show a model a photograph of a bicycle leaning against a café window. You could ask it to describe the scene, explain where the bike is parked, or discuss why someone stopped there. What teaches a model to tell those requests apart?",
+  "intro": "You show a model a photograph of a bicycle leaning against a café window. You could ask it to describe the scene, explain where the bike is parked, or discuss why someone stopped there. What teaches a model to tell those requests apart?\nA bicycle and a window in the same scene support a question about what the bike touches. The reason someone stopped is harder to see. The teaching examples have to mark where the answer can be grounded and where it remains a guess.",
   "aside": [
     "What a projection changes",
     "In a toy version a patch vector can have two entries and the decoder can expect three. A learned matrix with three rows and two columns produces one three-entry vector for that same patch."
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Can a teacher generate reliable questions about a tiny shop hours sign from a caption that only says “a café”?",
-    "The caption lacks the hours. The teacher needs richer source evidence to generate a verified answer even if the later visual model receives the full photograph."
+    "The caption lacks the hours. The teacher needs richer source evidence to generate a verified answer even if the later visual model receives the full photograph.\nA teacher could reliably ask whether the visible text summary names a café, or ask for more detailed input before writing a question about opening times. Giving the student the full picture cannot retroactively make an unsupported target label true."
   ]
 }

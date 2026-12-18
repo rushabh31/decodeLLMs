@@ -8,7 +8,7 @@
   "sections": [
     [
       "Keep a small space for current work",
-      "The model only reads a limited amount of text at one time. MemGPT treats that limit like a small desk. Recent messages and important instructions sit on the desk. Older material can wait in storage outside the current view. When you ask about tea, the model can request relevant messages and bring selected details back into view.",
+      "The model only reads a limited amount of text at one time. MemGPT treats that limit like a small desk. Recent messages and important instructions sit on the desk. Older material can wait in storage outside the current view. When you ask about tea, the model can request relevant messages and bring selected details back into view.\nThe context window is the amount of text the model can consider during one response. It is counted in tokens, where a token may be part of a word. Even if the conversation exists on disk, the model can attend directly only to tokens included in its current input.\nPicture a chat that mentions jasmine tea, then spends many turns arranging a trip. The question “What tea do I prefer?” needs the old detail and may not need the itinerary. Search can recover the old line when it no longer fits among the recent chat turns. The search result then becomes part of the information available for answering.",
       "The assistant still works inside a fixed context window. The archive only helps when the system retrieves the right material.",
       "fork",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Let the model call memory tools",
-      "A question about a past conversation can trigger a search rather than an immediate reply. The model sends a memory function a query, receives hits, and reads those hits on its next turn. If it searched for beverages and found too many results, it can refine the query to tea before deciding what answer the stored messages support.",
+      "A question about a past conversation can trigger a search rather than an immediate reply. The model sends a memory function a query, receives hits, and reads those hits on its next turn. If it searched for beverages and found too many results, it can refine the query to tea before deciding what answer the stored messages support.\nThe search request is a tool call. The model supplies a query to a software function, and the surrounding application executes that function. The hit list is returned as text and added to a later model input. This gives the model new information before it answers the user.\nA broad search for drinks might return several restaurant conversations. Seeing those results can help the model try the narrower phrase “favorite tea.” The second call depends on what came back from the first. A single vague query can miss the useful stored detail even if the program has preserved every message.",
       "The ability to call a tool is separate from the ability to recognize that a tool is needed.",
       "loop",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Save a preference before older messages leave",
-      "Suppose the current chat includes a clear preference for jasmine tea. A memory edit can place this fact in a small persistent block that appears in later prompts. Meanwhile, the queue manager logs the longer conversation in recall storage, including turns that are still in the current context. The model can retrieve those turns when it needs the original details.",
+      "Suppose the current chat includes a clear preference for jasmine tea. A memory edit can place this fact in a small persistent block that appears in later prompts. Meanwhile, the queue manager logs the longer conversation in recall storage, including turns that are still in the current context. The model can retrieve those turns when it needs the original details.\nThere are two routes by which the jasmine preference can appear again. The agent may save a short statement in the editable working block, where it uses a small amount of space on later turns. Or it can search recall storage for the original line where the user said it. The durable log is useful when the exact phrasing or timing matters.\nIf the user later switches to mint tea, the model has a new task. It must revise the standing preference rather than placing equal weight on both quotations. The old line remains useful as a record of what was true earlier.",
       "Conversation recall is written automatically. Archival memory is a separate store accessed through explicit functions.",
       "flow",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Lay out the levels of memory",
-      "MemGPT builds the prompt from read-only system instructions, editable working context, and a rolling message queue. Separate recall storage contains past conversational events and includes turns that are still visible. Archival storage can hold information the model writes or retrieves with function calls. The model requests memory operations while the runtime controls what fits in the input.",
+      "MemGPT builds the prompt from read-only system instructions, editable working context, and a rolling message queue. Separate recall storage contains past conversational events and includes turns that are still visible. Archival storage can hold information the model writes or retrieves with function calls. The model requests memory operations while the runtime controls what fits in the input.\nRead the system instructions as rules for operating the memory tools. The working block carries chosen facts such as the standing tea preference. The rolling queue holds recent conversational messages, tool inputs and results. A summary can represent earlier turns compactly. Their combined text is what the next call sees.\nRecall storage and archival storage have different jobs. Recall is a searchable history written by the queue manager. Archival memory is an external store the model can write or search explicitly. Storing more in either only helps the answer after an appropriate retrieval or summary places the information in context.",
       "An item outside the current input cannot affect the language model until a summary or a retrieved result brings it back.",
       "stack",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Handle a context warning and continue",
-      "The runtime tracks how much context is available. If the prompt is close to capacity, it can send a warning so the model has a chance to record important details. Older messages can then be replaced by a summary while remaining available through recall. A requested follow-up, called a heartbeat, lets the model take another processing step after a tool response.",
+      "The runtime tracks how much context is available. If the prompt is close to capacity, it can send a warning so the model has a chance to record important details. Older messages can then be replaced by a summary while remaining available through recall. A requested follow-up, called a heartbeat, lets the model take another processing step after a tool response.\nThe warning is sent before the queue reaches the point where the runtime needs to flush it. This gives the model a chance to turn an important line from a long conversation into a short durable note. The runtime then frees space by evicting older entries and updating its summary.\nA heartbeat addresses timing rather than capacity. For example, the model searches recall storage for a booking number and then wants to find the record associated with that number. The heartbeat can request another inference immediately after a result, so the second lookup can happen within the same user exchange.",
       "Returning results in pages also bounds how much text one search can add to the context.",
       "loop",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Measure whether an old detail comes back",
-      "The deep memory retrieval task adds a narrow question that depends on one of five earlier sessions from the Multi-Session Chat dataset. Table 2 reports 32.1% accuracy for the fixed-context GPT-4 baseline and 92.5% for MemGPT with GPT-4. The task also reports ROUGE-L recall, which measures how much of a reference answer appears in the response in order.",
+      "The deep memory retrieval task adds a narrow question that depends on one of five earlier sessions from the Multi-Session Chat dataset. Table 2 reports 32.1% accuracy for the fixed-context GPT-4 baseline and 92.5% for MemGPT with GPT-4. The task also reports ROUGE-L recall, which measures how much of a reference answer appears in the response in order.\nIn the test, the question deliberately targets an earlier session. A baseline with only its current context may run out of room to include the needed conversation. MemGPT has a chance to select the old message through search, making this an evaluation of access to details rather than a general test of all kinds of reasoning.\nAccuracy and word overlap describe different response qualities. “The jasmine tea” and “jasmine” can identify the same preference despite their different lengths. Naming a different tea using much of the reference phrasing can achieve text overlap while failing the factual question.",
       "Questions are generated for this protocol and a model judges answer consistency. The result does not establish perfect memory in open-ended chat.",
       [
         "bars",
@@ -117,7 +117,7 @@
     ],
     [
       "Follow a chain of information across records",
-      "A nested key retrieval task asks for a value that may point to another key. The assistant must fetch the first record, recognize the pointer, and make another call. This is different from answering a question once a single paragraph is retrieved. Each new response can determine which lookup follows next, so persistent access enables a small sequence of decisions.",
+      "A nested key retrieval task asks for a value that may point to another key. The assistant must fetch the first record, recognize the pointer, and make another call. This is different from answering a question once a single paragraph is retrieved. Each new response can determine which lookup follows next, so persistent access enables a small sequence of decisions.\nA key is the name used to find a record. If searching for a trip name returns only a booking number, that number has to become the next query. Completing the first lookup puts the system on the correct trail without answering the original date question.\nThis setup makes missing a link consequential. If the stored trip name points to two old bookings, the model has to determine which key applies before continuing. Retrieving either booking record perfectly cannot rescue a mistaken choice of booking.",
       "The direct benefit is selective access to a larger external collection. Search quality, tool errors, and mistaken summaries can still interrupt the sequence.",
       "search",
       [
@@ -156,7 +156,7 @@
       "93.4%"
     ]
   ],
-  "intro": "You told an assistant about a favorite tea months ago. Can it find that detail without rereading every message you have ever sent?",
+  "intro": "You told an assistant about a favorite tea months ago. Can it find that detail without rereading every message you have ever sent?\nThe conversation might mention jasmine on the day you name a favorite and mint on the day you order a gift. A search for tea can find both sentences. The assistant still needs to identify which one actually describes your preference.",
   "aside": [
     "Why paging matters",
     "If a visible prompt has room for 500 more tokens, inserting 2,000 tokens of search hits would overflow it. Page through smaller results and keep the relevant excerpt before continuing."
@@ -182,6 +182,6 @@
   ],
   "check": [
     "The archive contains an accurate tea preference, but the assistant only reads its current context. Can it answer reliably from memory?",
-    "It has no access to the archived fact until a tool returns it or a saved summary inserts it into the prompt. Storing and retrieving information are separate steps."
+    "It has no access to the archived fact until a tool returns it or a saved summary inserts it into the prompt. Storing and retrieving information are separate steps.\nIf the model retrieves an older statement and a recent correction, their dates become useful evidence. The newest clear correction should guide the standing preference, while the older record helps explain how it changed."
   ]
 }

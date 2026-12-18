@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Find the competing page that drives a training update',page:6,ref:'§4.1 · Equation 2',
-      text:'For each training query, ColPali compares the correct page’s score with the strongest other page in the same batch. In this invented batch the correct budget page scores 2.0. One competing page stays at 0.7. Raise the other competitor from 0 to 4 and watch when it becomes the maximum. The loss reacts to the hardest current competitor.',
+      text:"For each training query, ColPali compares the correct page’s score with the strongest other page in the same batch. In this invented batch the correct budget page scores 2.0. One competing page stays at 0.7. Raise the other competitor from 0 to 4 and watch when it becomes the maximum. The loss reacts to the hardest current competitor.\nTrack which competing score sets the negative term. Below 0.7, the first competitor determines the loss. Once the second overtakes it, another small increase makes the correct page harder to distinguish in this example and therefore raises the learning signal.",
       figure:{
         label:'Competitor score × 10',min:0,max:40,step:5,value:20,h:258,
         alt:'The bar for one competing page changes length, and a dot marks whichever nonmatching page has the higher score.',
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading:'Add detail only after measuring index size',page:18,ref:'Appendix B.3 · Table 4',
-      text:'A late-interaction index stores hundreds of vectors for each page, while some baselines store only a few text chunk vectors. Table 4 gives ColPali at 257.5 KB per page for float16 embeddings and BGE-M3 at 8.60 KB in the reported comparison. If an invented deployment indexed one million pages with the same per-page costs, the bare vector representation alone could require about 257.5 GB versus 8.6 GB using decimal units.',
+      text:"A late-interaction index stores hundreds of vectors for each page, while some baselines store only a few text chunk vectors. Table 4 gives ColPali at 257.5 KB per page for float16 embeddings and BGE-M3 at 8.60 KB in the reported comparison. If an invented deployment indexed one million pages with the same per-page costs, the bare vector representation alone could require about 257.5 GB versus 8.6 GB using decimal units.\nPer-page vector storage scales with the number of pages before any extra indexing overhead. A large average difference per page becomes hard to ignore across a million pages. Compression can change the practical requirement and has to be assessed alongside ranking quality.",
       figure:{
         label:'Storage figures',kind:'bars',names:['BGE-M3','BM25 dense','ColPali'],
         frames:[[8.6,0,0],[8.6,3,0],[8.6,3,257.5]],
@@ -43,7 +43,7 @@ export default {
     },
     {
       heading:'Time indexing separately from searching',page:19,ref:'Appendix B.4 · Table 5',
-      text:'A traditional rich retrieval pipeline may run layout detection, OCR, captioning, and encoding before documents can be searched. The reported per-page total is 7.22 seconds for the Unstructured pipeline in Table 5, compared with 0.39 seconds for ColPali. That gain concerns building the index under the reported hardware and settings. Per-query latency later depends on searching the stored vectors and increases with the volume of candidates.',
+      text:"A traditional rich retrieval pipeline may run layout detection, OCR, captioning, and encoding before documents can be searched. The reported per-page total is 7.22 seconds for the Unstructured pipeline in Table 5, compared with 0.39 seconds for ColPali. That gain concerns building the index under the reported hardware and settings. Per-query latency later depends on searching the stored vectors and increases with the volume of candidates.\nThe first bar set contains separate preprocessing costs. The other systems avoid those stages in the reported configuration. A faster time to build the index says nothing by itself about the later search time over a million stored page representations.",
       figure:{
         label:'Index pipeline timing',kind:'bars',names:['Layout','OCR','Captioning','Encoding'],
         frames:[[.81,2.67,3.71,.03],[0,0,0,.12],[0,0,0,.39]],
@@ -53,7 +53,7 @@ export default {
     },
     {
       heading:'See how ranking position affects the metric',page:4,ref:'§3.1 · ViDoRe benchmark',
-      text:'The paper uses nDCG@5, a ranking measure that gives relevant pages more credit when they appear earlier. With one relevant page, normalized gain is 1 at rank one, about 0.631 at rank two, and about 0.387 at rank five. A relevant page at rank six earns zero in this cutoff. Finding a page and placing it before several distractions are both part of what the metric rewards.',
+      text:"The paper uses nDCG@5, a ranking measure that gives relevant pages more credit when they appear earlier. With one relevant page, normalized gain is 1 at rank one, about 0.631 at rank two, and about 0.387 at rank five. A relevant page at rank six earns zero in this cutoff. Finding a page and placing it before several distractions are both part of what the metric rewards.\nFor one correct page, rank one is the ideal result used for normalization. Moving that page downward reduces its contribution while the same relevant page remains present. Once it falls beyond the cutoff, it gives no credit.",
       figure:{
         label:'Relevant page rank',kind:'trace',names:['1','2','3','4','5','6'],
         frames:[[1,.631,null,null,null,null],[1,.631,.5,.431,.387,null],[1,.631,.5,.431,.387,0]],
@@ -63,7 +63,7 @@ export default {
     },
     {
       heading:'Use a heatmap to inspect a plausible false match',page:9,ref:'§5.3 · Figure 3',
-      text:'A MaxSim heatmap can show which page patch scored highest for each query term. In a toy “hourly output” search, hourly matches a chart axis, while output matches a note about legal requirements below it. Both matched regions may help the page rise in the ranking. Opening that page can still reveal that neither the plotted quantities nor their units answer the intended question.',
+      text:"A MaxSim heatmap can show which page patch scored highest for each query term. In a toy “hourly output” search, hourly matches a chart axis, while output matches a note about legal requirements below it. Both matched regions may help the page rise in the ranking. Opening that page can still reveal that neither the plotted quantities nor their units answer the intended question.\nThe colors show local similarity. The search term beside the strongest patch can explain part of the page score, but terms matching different areas can still describe unrelated facts. Trace the chart legend or table structure to see whether the proposed answer follows.",
       figure:{
         label:'Patch score view',kind:'grid',rows:['Hourly','Output'],names:['Axis','Plot','Footnote'],
         frames:[[[.9,.3,.2],[null,null,null]],[[.9,.3,.2],[.1,.5,.8]],[[.9,.3,.2],[.1,.5,.95]]],

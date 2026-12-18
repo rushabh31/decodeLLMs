@@ -1,6 +1,6 @@
 export default {
   heading:'Try giving a distant match room to win',
-  text:'In this toy ALiBi head, a nearby key has raw score 2 and bias zero. An older key has raw score 4 and loses 0.5 for each step back. Increase the distance and compare their two-way softmax weights.',
+  text:"In this toy ALiBi head, a nearby key has raw score 2 and bias zero. An older key has raw score 4 and loses 0.5 for each step back. Increase the distance and compare their two-way softmax weights.\nAt each position, read the new score for the older key before looking at the percentage bars. The near key stays fixed at two. When the two scores are equal, the two-way attention split is even.",
   figure:{
     label:'Distance in tokens',min:1,max:8,step:1,value:4,h:235,
     alt:'Two attention weight bars trade length as the older key receives a larger distance penalty.',
@@ -20,5 +20,5 @@ export default {
       return 'At distance '+v+', the older key has biased score '+score.toFixed(1)+' and '+w.toFixed(1)+'% attention. '+(score===2?'Both keys get equal weight.':score>2?'The older key still leads.':'The near key now leads.');
     }
   },
-  after:'At distance four, the two scores tie. Greater distance tilts the comparison toward the near key, while the stronger raw match can win at shorter distances.'
+  after:"At distance four, the two scores tie. Greater distance tilts the comparison toward the near key, while the stronger raw match can win at shorter distances.\nMoving past the tie at four steps lowers the older score again and gives more weight to the near key. In a longer passage, weights are computed across every visible key, so the values would also depend on the other contenders."
 };

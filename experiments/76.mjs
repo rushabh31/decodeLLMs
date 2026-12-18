@@ -1,6 +1,6 @@
 export default {
   heading:'Try finding a media clue inside a long prompt',
-  text:'Move the page window in an invented Gemini-style prompt. A physics question uses an earlier picture to define right as positive. Five pages mix images and text, and the final question only makes sense when its diagram is available.',
+  text:"Move the page window in an invented Gemini-style prompt. A physics question uses an earlier picture to define right as positive. Five pages mix images and text, and the final question only makes sense when its diagram is available.\nSlide from one kept page to four. Identify the first point where the image defining a positive direction is actually present. Before that step, the final question is visible but one of the facts it relies on has been discarded by the toy rule.",
   figure:{
     label:'Pages retained',min:1,max:5,step:1,value:3,h:238,
     alt:'A frame around the retained end of the prompt expands to include the reference diagram and then the opening setup.',
@@ -22,5 +22,5 @@ export default {
       return 'Retaining '+v+' of five pages. '+(v<4?'The earlier diagram is outside the model input.':v===4?'The diagram with the positive direction is now visible.':'Both the opening setup and the reference diagram are visible.');
     }
   },
-  after:'A larger input window can make a needed visual clue available. Gemini’s evaluation separates context capacity from the model’s success in recovering and applying a clue.'
+  after:"A larger input window can make a needed visual clue available. Gemini’s evaluation separates context capacity from the model’s success in recovering and applying a clue.\nAt five pages the written setup is visible too. A good answer can combine it with the diagram. If the reply still states the wrong sign, insufficient access is no longer the only explanation you would investigate."
 };

@@ -5,11 +5,11 @@
   "authors": "Woosuk Kwon et al.",
   "concept": "Paged key-value cache",
   "headline": "Where do growing chat histories fit?",
-  "intro": "Several users type at once, and nobody knows how long their replies will be. How can the server store each conversation without reserving a huge empty stretch?",
+  "intro": "Several users type at once, and nobody knows how long their replies will be. How can the server store each conversation without reserving a huge empty stretch?\nImagine a support desk where short questions and long conversations arrive together. The compute needed to answer them depends partly on what must stay nearby in memory. vLLM’s PagedAttention gives each conversation a way to keep its past in use without setting aside a full-length private address range in advance.",
   "sections": [
     [
       "Keep what future tokens will need",
-      "When a language model emits a new word fragment, later fragments use information computed from it. A key-value cache stores attention keys and values for each prior token, so the server need not recompute their projections at every step. Many active conversations therefore create many growing caches. Reserving space for the longest possible answer in every chat can leave substantial memory empty while short replies finish.",
+      "When a language model emits a new word fragment, later fragments use information computed from it. A key-value cache stores attention keys and values for each prior token, so the server need not recompute their projections at every step. Many active conversations therefore create many growing caches. Reserving space for the longest possible answer in every chat can leave substantial memory empty while short replies finish.\nAttention compares a representation of the current token with keys associated with earlier tokens. It then uses their values to gather relevant information. You can think of the key as an index used to score a match and the value as the information read after that match. These are arrays of learned numbers, not copies of the text.\nThe key-value cache, shortened to KV cache, stores those earlier arrays so the model can reuse them. Every newly generated token usually adds another record for each attention layer. With several requests active together, a server needs enough capacity to keep many caches available at once.",
       "Less free memory means fewer live requests can be batched together.",
       "route",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Divide the growing record into blocks",
-      "Imagine four cache positions per block. After five tokens a chat owns two blocks. The second has one used position and three available slots. It needs no reserved space for future blocks yet. PagedAttention adds blocks as the sequence grows. The new block can sit anywhere in physical memory, because a table records how the chat’s logical sequence positions map to actual storage.",
+      "Imagine four cache positions per block. After five tokens a chat owns two blocks. The second has one used position and three available slots. It needs no reserved space for future blocks yet. PagedAttention adds blocks as the sequence grows. The new block can sit anywhere in physical memory, because a table records how the chat’s logical sequence positions map to actual storage.\nUse four slots as a toy physical page size. Fill the first four with tokens one through four. Token five needs a new page, which can initially hold it and leave three vacant slots. Token six can fill the next spot without allocating a third page. The page table records where each of these groups lives.\nLogical order is the sequence order the model reads, and physical order is where the server found free GPU storage. An analogy is a shelf catalog that puts chapter two on a different shelf from chapter one. The table makes the logical order recoverable even when the stored pages are far apart.",
       "Only the last allocated block can have unused slots within that sequence.",
       "stack",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Let related answers share their beginning",
-      "Suppose a user requests two possible continuations from the same prompt. Both have identical prompt cache entries, so the table can point to the same physical blocks. When a branch must write to a shared block, it first makes a private copy. The two continuations can then add different tokens without corrupting the shared prompt. This mechanism is known as copy-on-write.",
+      "Suppose a user requests two possible continuations from the same prompt. Both have identical prompt cache entries, so the table can point to the same physical blocks. When a branch must write to a shared block, it first makes a private copy. The two continuations can then add different tokens without corrupting the shared prompt. This mechanism is known as copy-on-write.\nPicture two answers that both start from “How do I repair a bicycle chain?” Attention keys and values for the shared prompt can be computed once. If the prompt fills a physical page, the continuations both reference it and write new data elsewhere. If the final prompt page is only partly full, their next tokens might need the same available slot.\nA reference count says how many readers own a page. When branch A wants to write while B still owns it, the server copies the partial page, then writes into A’s copy. B can safely continue using the old page because its prefix remains the original one.",
       "Independently written continuation blocks still use separate memory.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Translate a logical token position before attention",
-      "A block table maps a sequence’s logical block to a physical GPU block, while the offset within it identifies the particular token record. With blocks of four, zero-indexed token 5 is in logical block 1 at offset 1. If the table maps block 1 to physical block 7, the attention kernel fetches that slot in block 7, then combines it with the other required keys and values.",
+      "A block table maps a sequence’s logical block to a physical GPU block, while the offset within it identifies the particular token record. With blocks of four, zero-indexed token 5 is in logical block 1 at offset 1. If the table maps block 1 to physical block 7, the attention kernel fetches that slot in block 7, then combines it with the other required keys and values.\nWalk through token five with zero-based counting. The first four positions are 0, 1, 2 and 3. Dividing 5 by 4 gives quotient 1 and remainder 1, pointing to logical block 1 at the second slot. Look up block 1 in the table and suppose its physical address is 7. The attention computation now loads that record without needing token 4’s cache to be adjacent in memory. The map is per sequence, so another chat’s logical block 1 can point somewhere else entirely.",
       "Logical adjacency no longer requires neighboring addresses in GPU memory.",
       "search",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Schedule a live batch without guessing reply lengths",
-      "Serving systems can add or remove requests at the granularity of decoding iterations. The vLLM scheduler chooses requests and allocates physical cache blocks for their current needs. Under memory pressure it can evict request state, with experiments comparing recomputation and swapping. Small blocks waste less at the tail, but require more table entries and can increase kernel overhead. The scheduler balances available memory with work already in progress.",
+      "Serving systems can add or remove requests at the granularity of decoding iterations. The vLLM scheduler chooses requests and allocates physical cache blocks for their current needs. Under memory pressure it can evict request state, with experiments comparing recomputation and swapping. Small blocks waste less at the tail, but require more table entries and can increase kernel overhead. The scheduler balances available memory with work already in progress.\nA scheduler decides which requests advance in one iteration. A batch is a group the GPU can process together. If a request finishes, its pages can be returned for other requests to use while the rest continue. If the server runs out of GPU pages, it can pause a request and transfer its cache, or keep the text and recreate the cache later. The first spends transfer bandwidth, the second spends device computation. Which is faster depends on how long the preserved history is and what resources are available on that machine.",
       "Throughput depends on the request distribution and cache policy together.",
       "loop",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the gains at a latency target",
-      "The paper reports roughly two to four times the request throughput of the tested baselines at comparable latency across its serving experiments. Its baseline memory analysis finds only about 20.4 to 38.2% of cache allocation occupied by actual token states in those systems. In beam search experiments, sharing can save up to 55% of cache memory under the tested conditions. These measurements represent model and workload combinations, not a guaranteed speed multiplier.",
+      "The paper reports roughly two to four times the request throughput of the tested baselines at comparable latency across its serving experiments. Its baseline memory analysis finds only about 20.4 to 38.2% of cache allocation occupied by actual token states in those systems. In beam search experiments, sharing can save up to 55% of cache memory under the tested conditions. These measurements represent model and workload combinations, not a guaranteed speed multiplier.\nThroughput counts completed requests or tokens per unit time. Latency tells an individual user how long they wait. A large batch can raise throughput and make the first person in line wait longer, so it helps to compare systems at a similar latency target. The measured baseline utilization values describe the share of cache allocation occupied by actual token state. They help explain why freeing capacity can let the GPU work on a larger live batch. They do not mean the original language model ran the attention computation two to four times faster for every token.",
       "A wider batch can raise throughput while a single user still experiences similar latency.",
       "merge",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Predict where paging helps least",
-      "Consider one tiny prompt whose reply ends before a block fills and no other work is waiting. There is little memory pressure to relieve, and address translation still has a cost. Long uneven requests and common prompts benefit more from flexible placement or sharing. Evaluate the arrival rate, block size, latency targets and extent of reuse, rather than reading a device’s peak compute number as a measure of serving capacity.",
+      "Consider one tiny prompt whose reply ends before a block fills and no other work is waiting. There is little memory pressure to relieve, and address translation still has a cost. Long uneven requests and common prompts benefit more from flexible placement or sharing. Evaluate the arrival rate, block size, latency targets and extent of reuse, rather than reading a device’s peak compute number as a measure of serving capacity.\nShort requests make any allocation overhead more visible. Long and very uneven requests can benefit when the same machine no longer reserves maximum-size regions for everyone. A system serving four alternative answers from one long prompt may also save by sharing prefix pages; independent prompts offer less such reuse. Record queue lengths, prompt and output lengths, memory utilization, and latency together. Then decide whether a buffer or scheduling change addresses the actual bottleneck. Spare compute does not by itself help when all usable cache slots are occupied.",
       "The algorithm rearranges cache storage, leaving the attention values and intended model behavior intact.",
       "fork",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "A block holds four token states and a sequence has nine tokens. How many blocks does it use and how many allocated slots remain empty?",
-    "It uses three blocks. The first two are full, and the third contains one entry, leaving three of its slots empty."
+    "It uses three blocks. The first two are full, and the third contains one entry, leaving three of its slots empty.\nDivide nine by four and round up to three blocks. Those blocks allocate twelve slots, nine used and three empty. The empty slots all lie in the last logical block, regardless of the block’s physical address. A tenth token can occupy one of them without requesting more cache space."
   ]
 }

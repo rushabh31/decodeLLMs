@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Can two heads consult the same keys and choose different words?",
-      "text": "An editor at a library desk looks for either a day or a place. Two query heads read the same two keys and values. Let the keys point along [1,0] and [0,1] with values 2 and 8. Focus on a head with query [ln 3,0], then a head with [0,ln 3]. The first head gives the first key three quarters of the weight, while the second gives it one quarter. Sharing K/V does not merge those two attention distributions.",
+      "text": "An editor at a library desk looks for either a day or a place. Two query heads read the same two keys and values. Let the keys point along [1,0] and [0,1] with values 2 and 8. The number ln 3 is the score whose exponential equals 3.\n\nFocus on a head with query [ln 3,0], then a head with [0,ln 3]. The first head gives the first key three quarters of the weight, while the second gives it one quarter. Sharing K/V does not merge those two attention distributions.\n\nA dot product against the first key returns the query’s first coordinate. For the day query, exponentiating ln 3 and zero gives 3 and 1. Dividing by 4 gives the probabilities shown in the diagram.",
       "page": 2,
       "ref": "§2.2 · Figure 2",
       "figure": {
@@ -34,7 +34,7 @@ export default {
     },
     {
       "heading": "Turn a projection average into a concrete key",
-      "text": "To convert an existing checkpoint, pool corresponding weights within each group. In a one-output toy group, give head A projection weights [2,0] and head B [0,4]. For input [1,1] their keys would be 2 and 4. Averaging the weights gives [1,2], producing a shared key of 3. Mean pooling preserves a mixture of the old projections. It does not guarantee that the pooled head gives the old attention outputs.",
+      "text": "To convert an existing checkpoint, pool corresponding weights within each group. In a one-output toy group, give head A projection weights [2,0] and head B [0,4]. For input [1,1] their keys would be 2 and 4. Averaging the weights gives [1,2], producing a shared key of 3. Mean pooling preserves a mixture of the old projections. It does not guarantee that the pooled head gives the old attention outputs.\n\nThe shared key of 3 is midway between 2 and 4 for this input. If the two old queries score those keys differently, the subsequent softmax is applied to a new score list. A weight average need not preserve those output mixtures.",
       "page": 4,
       "ref": "§3.3 · Figure 4",
       "figure": {
@@ -73,7 +73,7 @@ export default {
     },
     {
       "heading": "Separate cache savings from pair comparisons",
-      "text": "Take an eight-query-head decoder layer with 100 stored positions and width 64 per head. It always makes 800 query–key comparisons for the next time step. With eight key/value groups the cache holds 102,400 numbers across keys and values. With two groups it holds 25,600, and with one it holds 12,800. The ratio is exact for these tensor dimensions.",
+      "text": "Take an eight-query-head decoder layer with 100 stored positions and width 64 per head. It always makes 800 query–key comparisons for the next time step. With eight key/value groups the cache holds 102,400 numbers across keys and values. With two groups it holds 25,600, and with one it holds 12,800. The ratio is exact for these tensor dimensions.\n\nThe factor of two in the cache calculation counts both arrays, keys and values. The shape changes from eight to two groups. The count of 800 comparisons stays because a shared key can participate in a different comparison for each query.",
       "page": 2,
       "ref": "§2.2 · Decoder cache",
       "figure": {
@@ -108,7 +108,7 @@ export default {
     },
     {
       "heading": "Look beyond the mean across downstream tasks",
-      "text": "T5-XXL’s average score changes modestly across multi-head, grouped-query and multi-query configurations. Individual tasks move differently. On MediaSum, GQA-8 scores 47.7, above multi-head at 47.5 and multi-query at 46.9. On TriviaQA, GQA-8 sits between them at 81.6, against 81.9 and 81.3. A design point that works well on average still deserves evaluation on the task the application serves.",
+      "text": "T5-XXL’s average score changes modestly across multi-head, grouped-query and multi-query configurations. Individual tasks move differently. On MediaSum, GQA-8 scores 47.7, above multi-head at 47.5 and multi-query at 46.9. On TriviaQA, GQA-8 sits between them at 81.6, against 81.9 and 81.3. A design point that works well on average still deserves evaluation on the task the application serves.\n\nMediaSum overlap and TriviaQA answer overlap are statistics for different tasks. A small gap conditioned on one task can be practically irrelevant for an application that mostly serves another.",
       "page": 3,
       "ref": "§3.2 · Table 1",
       "figure": {
@@ -147,7 +147,7 @@ export default {
     },
     {
       "heading": "Decide whether to spend another adaptation run",
-      "text": "Figure 5 compares the converted T5-XXL checkpoints with uptraining proportions zero, 5% and 10% of the original pretraining steps. GQA-8 works reasonably well even after immediate conversion. MQA is worse at that point because all query heads have lost their distinct K/V projections. Both improve after the first 5% of uptraining, and the next 5% brings smaller gains in the reported experiment.",
+      "text": "Figure 5 compares the converted T5-XXL checkpoints with uptraining proportions zero, 5% and 10% of the original pretraining steps. GQA-8 works reasonably well even after immediate conversion. MQA is worse at that point because all query heads have lost their distinct K/V projections. Both improve after the first 5% of uptraining, and the next 5% brings smaller gains in the reported experiment.\n\nRead the zero-percent setting as an architectural conversion with no extra practice. Extra training is what gives the old network a chance to find useful representations after the shared pair replaces its original channels.",
       "page": 4,
       "ref": "§3.3 · Figure 5",
       "figure": {

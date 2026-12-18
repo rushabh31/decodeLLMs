@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Turn a written intention into a place on the map',page:12,ref:'§5.1 · Environment tree; Figure 2 on sheet 5',
-      text:'The model produces an intention in language, but the world engine needs a concrete location. An agent represents known areas as a containment tree. It chooses a branch, then a subarea, and repeats the choice down to a leaf. In this invented version, a plan to make tea moves from house to kitchen to kettle before ordinary game pathfinding supplies the movement.',
+      text:"The model produces an intention in language, but the world engine needs a concrete location. An agent represents known areas as a containment tree. It chooses a branch, then a subarea, and repeats the choice down to a leaf. In this invented version, a plan to make tea moves from house to kitchen to kettle before ordinary game pathfinding supplies the movement.\nAt each depth the scene narrows the question. “Where should I go?” becomes “which place in the house?” Once the kettle is selected, the game can move the character along a route without asking the model to name every intermediate square.",
       figure:{
         label:'Location depth',min:1,max:4,step:1,value:2,h:259,
         alt:'The highlighted route descends from town to house to kitchen and kettle while alternatives stay visible.',
@@ -32,7 +32,7 @@ export default {
     },
     {
       heading:'Decide whether enough salient events have accumulated',page:10,ref:'§4.2 · Reflection',
-      text:'The authors trigger reflection when the sum of importance scores for the latest experiences exceeds 150. In this toy fragment, the accumulated total begins at 139. Hearing about a bake sale is rated 5, bringing it to 144. Meeting its organizer is rated 8, bringing it to 152. Both scores are invented; the threshold is reported. The newer event crosses the threshold together with the earlier history.',
+      text:"The authors trigger reflection when the sum of importance scores for the latest experiences exceeds 150. In this toy fragment, the accumulated total begins at 139. Hearing about a bake sale is rated 5, bringing it to 144. Meeting its organizer is rated 8, bringing it to 152. Both scores are invented; the threshold is reported. The newer event crosses the threshold together with the earlier history.\nMark the moment the example goes above 150 and distinguish it from the rating of one event. The organizer event contributes eight points, and it can trigger a reflection now because the earlier accumulated entries have already supplied 144.",
       figure:{
         label:'Importance accumulated',kind:'trace',names:['Before','Sale','Meet'],
         frames:[[139,null,null],[139,144,null],[139,144,152]],
@@ -42,7 +42,7 @@ export default {
     },
     {
       heading:'Keep sources for a higher-level reflection',page:10,ref:'§4.2 · Figure 7',
-      text:'A reflection is stored like a memory, with pointers to the records the model cited. Imagine a resident brings a spare kettle on Monday and collects tea orders on Tuesday. A model infers that the resident helps prepare gatherings. The next reflection may use this inference plus a new observation. If the early claim was mistaken, tracing its backing records can help a reader see where the mistake entered.',
+      text:"A reflection is stored like a memory, with pointers to the records the model cited. Imagine a resident brings a spare kettle on Monday and collects tea orders on Tuesday. A model infers that the resident helps prepare gatherings. The next reflection may use this inference plus a new observation. If the early claim was mistaken, tracing its backing records can help a reader see where the mistake entered.\nThe later act is a new observation. It can be combined with the earlier reflection to form an even broader claim. Follow the references backward if you want to distinguish something the resident saw from something the model inferred.",
       figure:{
         label:'Evidence trail',kind:'tokens',names:['Kettle','Orders','Helps','Later act'],
         frames:[[2,2,0,0],[2,2,4,0],[1,1,2,4]],
@@ -52,7 +52,7 @@ export default {
     },
     {
       heading:'Revise the day from a local interruption',page:11,ref:'§4.3 · Planning and Reacting',
-      text:'A broad daily plan is recursively expanded into hourly and roughly five-to-fifteen-minute actions. Suppose the resident plans an afternoon music practice, with the first interval devoted to setting up. A visitor arrives just before practice begins. The agent can react and revise the remaining schedule while leaving the morning history in place. This gives an interruption consequences beyond a single improvised reply.',
+      text:"A broad daily plan is recursively expanded into hourly and roughly five-to-fifteen-minute actions. Suppose the resident plans an afternoon music practice, with the first interval devoted to setting up. A visitor arrives just before practice begins. The agent can react and revise the remaining schedule while leaving the morning history in place. This gives an interruption consequences beyond a single improvised reply.\nThe interruption changes a part of the schedule that has not happened yet. The morning remains available as history. If the visitor is irrelevant to the music activity, the character could instead keep the planned setup and avoid a needless schedule change.",
       figure:{
         label:'Schedule state',kind:'tokens',names:['Morning','Music','Set up','Visitor','Replan'],
         frames:[[2,1,0,0,0],[2,2,1,4,0],[2,2,3,2,4]],
@@ -62,7 +62,7 @@ export default {
     },
     {
       heading:'Interpret ranked believability judgments',page:14,ref:'§6.5.1 · Figure 8',
-      text:'The paper compares architecture variants by asking evaluators to rank answers from agents with access to different memory and planning capabilities. An invented panel puts a full agent above a memory-only variant when it recalls a party invitation and chooses a feasible plan. Another panel could favor the variant with the clearer short answer. Rankings provide relative preference evidence for the selected questions, and each interview samples only part of the unfolding simulation.',
+      text:"The paper compares architecture variants by asking evaluators to rank answers from agents with access to different memory and planning capabilities. An invented panel puts a full agent above a memory-only variant when it recalls a party invitation and chooses a feasible plan. Another panel could favor the variant with the clearer short answer. Rankings provide relative preference evidence for the selected questions, and each interview samples only part of the unfolding simulation.\nA ranking tells you which answer a group preferred on that comparison. It does not supply the size of the difference in everyday terms. A judge can like a well-supported plan in one case and prefer a plainly stated fact in the next.",
       figure:{
         label:'Panel cards read',kind:'tiles',names:['Full agent','Memory only','Other'],
         frames:[[1,0,0],[2,0,0],[2,1,0]],

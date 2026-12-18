@@ -10,7 +10,13 @@ Use the [YaRN lesson](../collection/81.json), [clock experiment](../experiments/
 
 ## Teach one idea per illustration
 
-Give the introduction a specific question. Write three short sections that follow the same concrete example. Add at least four deeper sections to explain the mechanism, a technical detail, the evidence and a limitation. Each row of `sections` contains these fields in order.
+Start with a question someone could ask before knowing the paper’s name. The first paragraph of `intro` doubles as the page description. If you add a second paragraph, use it to introduce the decision or constraint the reader will explore. Separate paragraphs with a newline.
+
+Develop the example across three sections. Start with a situation the reader can picture, explain how the method changes it and let the reader predict what happens when one condition changes. Name each technical idea after showing what job it does. For example, multiply the two matching pairs of numbers and add the products before asking someone to reason about a dot product. Explain why a step is useful as well as how to do it.
+
+Give each diagram enough surrounding prose that someone who pauses the animation can still follow the reasoning. Point out a specific label or quantity to watch. After the experiment, interpret the result and explain how a plausible alternative would differ. Use separate paragraphs for a new inference or a change of example. Check the guide on a narrow phone with formulas collapsed. A reader following only the main path should be able to explain the central idea in their own words.
+
+Add at least four deeper sections to explain the mechanism, a technical detail, the evidence and a limitation. Each row of `sections` contains these fields in order.
 
 | Field | What to supply |
 | --- | --- |
@@ -22,7 +28,7 @@ Give the introduction a specific question. Write three short sections that follo
 | Captions | Three distinct sentences. Each names the visible change and what it means |
 | PDF sheet and source location | Include both on each deeper row. For a web essay, cite the original section heading and use sheet 1 internally |
 
-Add the `evidence` table to support the penultimate deeper section. Label the metric, direction, data and comparison conditions. Keep the numbers in the table and the drawing consistent. Explain any discrepancy between reported values and your arithmetic. In `aside`, walk through one calculation. End with a takeaway, an everyday example, and a question that changes an assumption.
+Add the `evidence` table to support the penultimate deeper section. Label the metric, direction, data and comparison conditions. Keep the numbers in the table and the drawing consistent. Explain any discrepancy between reported values and your arithmetic. In `aside`, walk through one calculation. For each number, tell readers what it counts, where it came from and whether a larger value helps. Distinguish the small teaching example from the paper’s measurements. End with a takeaway, an everyday example and a question that changes an assumption. In the answer, walk through the changed case and explain why a tempting shortcut would fail.
 
 Match each source figure you discuss to its caption and sheet. The selected figures appear in [the figure map](FIGURE-MAP.md). A shared teaching diagram can explain more than one numbered panel. Cite the primary paper even if a related tutorial helped with the explanation.
 

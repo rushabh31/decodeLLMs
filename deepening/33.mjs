@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Build a search score from the best match for each query token",
-      "text": "Suppose the query is “stuck valve” and two short manuals provide token representations. A ColBERT-style retriever compares each query token against every document token, selects the maximum similarity in that row and then adds the selected maxima. In manual A, “stuck” matches “jammed” at 0.90 and “valve” matches “pipe” at 0.35. In manual B, the best scores are 0.55 and 0.85. Predict which manual wins before adding.",
+      "text": "Suppose the query is “stuck valve” and two short manuals provide token representations. A ColBERT-style retriever compares each query token against every document token, selects the maximum similarity in that row and then adds the selected maxima. In manual A, “stuck” matches “jammed” at 0.90 and “valve” matches “pipe” at 0.35. In manual B, the best scores are 0.55 and 0.85. Predict which manual wins before adding.\n\nThe higher match for “stuck” in manual A cannot settle the ranking by itself. The query also asks about a valve. Manual B’s much stronger match for the valve makes its two-term sum come out ahead.",
       "page": 5,
       "ref": "§3.1.2 · Multi-vector retrieval and MaxSim",
       "figure": {
@@ -39,7 +39,7 @@ export default {
     },
     {
       "heading": "Keep three documents separate after removing padding",
-      "text": "A batch with three manuals of lengths two, three and four would have twelve slots if padded to the longest. An unpadded batch packs nine real tokens and retains boundaries at offsets 0, 2, 5 and 9. Variable-length attention uses those offsets so the last token of the first manual cannot read the first token of the next, despite sharing a contiguous buffer.",
+      "text": "A batch with three manuals of lengths two, three and four would have twelve slots if padded to the longest. An unpadded batch packs nine real tokens and retains boundaries at offsets 0, 2, 5 and 9. Variable-length attention uses those offsets so the last token of the first manual cannot read the first token of the next, despite sharing a contiguous buffer.\n\nAn offset records how many real pieces come before a boundary. The second manual starts at offset two and ends just before offset five. Those three places are the only keys its queries are allowed in this packed example.",
       "page": 3,
       "ref": "§2.1.2 · Unpadding and variable-length attention",
       "figure": {
@@ -78,7 +78,7 @@ export default {
     },
     {
       "heading": "Count pretraining time spent on long sequences",
-      "text": "The report says ModernBERT trains on 1.7 trillion tokens with a 1,024-token sequence length before extending its context. The next 250 billion tokens use 8,192-token sequences at a lower learning rate. A final 50 billion tokens use a decay schedule and a higher-quality mixture. This is sustained training at the long length, following much more earlier training at shorter length.",
+      "text": "The report says ModernBERT trains on 1.7 trillion tokens with a 1,024-token sequence length before extending its context. The next 250 billion tokens use 8,192-token sequences at a lower learning rate. A final 50 billion tokens use a decay schedule and a higher-quality mixture. This is sustained training at the long length, following much more earlier training at shorter length.\n\nThe learning rate controls the size of an update to the current weights. Lowering that rate during context extension lets new longer examples adjust the encoder without having to train a new one from scratch.",
       "page": 4,
       "ref": "§2.2.3 · Context Length Extension",
       "figure": {
@@ -117,7 +117,7 @@ export default {
     },
     {
       "heading": "Compare retrieval scores without changing the question",
-      "text": "On MLDR, ModernBERT-base scores 27.4 with single-vector retrieval after short-context training, 44.0 after tuning on the long retrieval task, and 80.2 in the separate multi-vector setup. GTE-en-MLM-base scores 34.3, 44.4 and 69.3 in the same three rows. Interpret each frame as an experiment with the same retrieval representation for both models rather than treating changes between tasks as a single tuning gain.",
+      "text": "On the Multilingual Long-Document Retrieval benchmark, or MLDR, ModernBERT-base scores 27.4 with single-vector retrieval after short-context training, 44.0 after tuning on the long retrieval task, and 80.2 in the separate multi-vector setup. GTE-en-MLM-base scores 34.3, 44.4 and 69.3 in the same three rows. Interpret each frame as an experiment with the same retrieval representation for both models rather than treating changes between tasks as a single tuning gain.\n\nNDCG@10 gives more credit when relevant documents appear near the top of the first ten results. The table can therefore favor a system that retrieves a similar set but places the truly relevant manuals higher on the list.",
       "page": 6,
       "ref": "§3.1.3 · Table 1",
       "figure": {
@@ -152,7 +152,7 @@ export default {
     },
     {
       "heading": "Explain why a variable-length batch is a different benchmark",
-      "text": "Table 2 measures fixed and variable input lengths on one RTX 4090. In the short fixed-length condition, original BERT-base reaches 180.4 thousand tokens per second against ModernBERT-base’s 148.1. In the short variable-length set, BERT gives 90.2 vs ModernBERT’s 147.3. Removing padding helps the latter retain much of its throughput when the batch includes many shorter documents.",
+      "text": "Table 2 measures fixed and variable input lengths on one RTX 4090. In the short fixed-length condition, original BERT-base reaches 180.4 thousand tokens per second against ModernBERT-base’s 148.1. In the short variable-length set, BERT gives 90.2 vs ModernBERT’s 147.3. Removing padding helps the latter retain much of its throughput when the batch includes many shorter documents.\n\nThe short variable-length benchmark is where unused rows can consume a larger fraction of the input work. The difference does not tell us exactly how much unpadding alone contributes because the models also have different layouts and kernels.",
       "page": 7,
       "ref": "§4.2 · Table 2",
       "figure": {

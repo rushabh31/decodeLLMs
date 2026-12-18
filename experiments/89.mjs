@@ -1,6 +1,6 @@
 export default {
   heading: "Test a problem against the difficulty filter",
-  text: "The LIMO authors retained problems that their reference model solved in one to three of 32 attempts for one candidate pool. Move the number of successes in this invented sample of runs.",
+  text: "The LIMO authors retained problems that their reference model solved in one to three of 32 attempts for one candidate pool. Move the number of successes in this invented sample of runs.\nMove the slider to zero successes and look at the selection gate. A hard question alone is not enough to put it in this pool. Advance to one, two, and three and read how much of the row is filled. Now compare four successes with three. Only one tile changes, yet crossing the threshold changes whether the prompt survives.",
   figure: {
     label: "Verified attempts",
     alt: "Successful tiles turn purple and the selection gate changes when the count leaves the band.",
@@ -21,5 +21,5 @@ const decision = v === 0 ? 'no verified success' : v <= 3 ? 'retained in the dif
       return `${v} / 32 solved (${(100 * v / 32).toFixed(1)}%). Decision: ${decision}.`
     }
   },
-  after: "The task can move out of the selected band when the reference model changes. The filter measures difficulty relative to this sampler and also requires at least one verified solution."
+  after: "The task can move out of the selected band when the reference model changes. The filter measures difficulty relative to this sampler and also requires at least one verified solution.\nFor three successes, the rate is roughly 9.4%. At four it is 12.5%, so four is beyond the band even though the problem remains difficult. Changing the stronger model or how it samples solutions could shift the same problem several tiles without editing the question itself."
 }

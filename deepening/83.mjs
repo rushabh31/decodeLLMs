@@ -29,7 +29,7 @@ export default {
     },
     note:'The paper retrieves five chunks by default. We compare just two and pretend only one will fit, so a rank change determines what the reader sees.'
    },
-   after:'A passage can rank first while omitting the reason the chair changed her mind. Similarity answers a different question from whether the selected evidence is sufficient.'
+   after:'A passage can rank first while omitting the reason the chair changed her mind. Similarity answers a different question from whether the selected evidence is sufficient.\nTry the middle setting. A tie gives the search engine no preference between the topics. Taking both would cover more of the question, but a decisive sentence could still be missing from both passages.'
   },
   {
    heading:'Where does the routing decision live?',
@@ -41,7 +41,7 @@ export default {
     captions:['All four questions start with short passages. Each needs a decision about whether those passages suffice.','Two answers are supported. The reason gets a confident guess. Only the open issues trigger a full reading.','Assume the full pass recovers the issues. The unsupported reason survives because the router never requested help.'],
     note:'A check marks a correct answer in this example. The cross marks a wrong one. The gold dot marks the single request for more context.'
    },
-   after:'A cautious reader can make the opposite mistake by requesting a long pass for a simple date. That costs tokens even if the final answer stays correct. Measure unnecessary escalations and missed escalations separately.'
+   after:'A cautious reader can make the opposite mistake by requesting a long pass for a simple date. That costs tokens even if the final answer stays correct. Measure unnecessary escalations and missed escalations separately.\nFor each wrong short answer, ask a full reader the same question. If the full reader also fails, changing only the routing decision would not have rescued the case.'
   },
   {
    heading:'At what point does a wider search cost more?',
@@ -53,7 +53,7 @@ export default {
     captions:['One chunk costs little on its own. Including fallback brings the total to 39.64 per 100.','Five chunks raise the first bill but lower the combined bill to 38.63.','At fifty chunks the first pass alone costs 95.29. Fallback pushes the total above a full reading.'],
     note:'From five to fifty chunks, Self-Route’s reported performance rises from 43.33 to 45.19 while its token ratio rises by 64.34 percentage points.'
    },
-   after:'Would ten chunks be a useful compromise? The omitted row gives 44.38 at 53.66% of the tokens. Under a 60% input budget it fits. The fifty-chunk setting does not.'
+   after:'Would ten chunks be a useful compromise? The omitted row gives 44.38 at 53.66% of the tokens. Under a 60% input budget it fits. The fifty-chunk setting does not.\nThis is a limit on average input use. One difficult question can still exceed the cost of a single full read because the first request is already paid for when the fallback begins.'
   },
   {
    heading:'Can switching retrievers improve every task?',
@@ -65,7 +65,7 @@ export default {
     captions:['Dragon gains 0.40 points on the average of all nine tasks.','On HotpotQA the gain is larger, at 1.40 points.','On Qasper the change goes the other way. Dragon loses 1.41 points.'],
     note:'The two displayed tasks are examples from the nine. Their arithmetic mean cannot reconstruct the overall row.'
    },
-   after:'The first pass can change both its answer and its decision to escalate. To distinguish those effects, record which passages changed and which questions switched routes.'
+   after:'The first pass can change both its answer and its decision to escalate. To distinguish those effects, record which passages changed and which questions switched routes.\nTake one case where the two retrievers disagree. Did either recover the fact the other missed? Inspecting that pair tells you more about how to improve retrieval than a small difference in the overall score.'
   },
   {
    heading:'Could the model have known the answer already?',
@@ -77,7 +77,7 @@ export default {
     captions:['On all 200 questions, routing is 0.44 points above full reading.','On the remaining 133, routing is 0.44 below full reading. The small gap has reversed.','Retrieval alone falls from 26.56 to 15.51. The filtered questions are particularly difficult for the short pass.'],
     note:'The columns are scores on each subset. Subtracting them does not tell us how many individual answers changed.'
    },
-   after:'Answering without a document might reflect general knowledge, memorization or luck. This check cannot identify the cause. It tests how strongly a reported comparison depends on questions the model could already solve.'
+   after:'Answering without a document might reflect general knowledge, memorization or luck. This check cannot identify the cause. It tests how strongly a reported comparison depends on questions the model could already solve.\nFor a further check, invent a fresh meeting with a different time, delivery date and vote. An answer that follows all three changes is more convincing than a correct guess about the original event.'
   }
  ]
 }

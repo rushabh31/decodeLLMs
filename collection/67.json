@@ -8,7 +8,7 @@
   "sections": [
     [
       "Try the smallest useful system first",
-      "The authors start with an ordinary language model call. A return with a clear policy may need only one answer grounded in a policy document. If that is accurate and fast enough, extra decisions can add cost without helping. Define the task and a success measure before moving to a more complicated pattern. Add retrieval or tools only when the job needs them.",
+      "The authors start with an ordinary language model call. A return with a clear policy may need only one answer grounded in a policy document. If that is accurate and fast enough, extra decisions can add cost without helping. Define the task and a success measure before moving to a more complicated pattern. Add retrieval or tools only when the job needs them.\nStart with an example that can be judged. If a customer asks when store credit expires, put the relevant written policy in the prompt and see whether the model quotes the right expiration rule. This tests whether the language model can already handle the task once it has the needed text.\nRetrieval means finding useful information from a larger source and putting it in the model’s input. It matters when the answer changes across policies or products. A tool is an operation the application can run for the model, such as a live inventory lookup. Add that capability when written material alone cannot tell the customer whether the book is still on the shelf.",
       "The article offers practitioner guidance based on experience. It is not a controlled ranking of system architectures.",
       "route",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Make fixed procedures explicit",
-      "A workflow arranges model and tool calls through paths decided by the program. A router might send a refund request to the return policy and a book reservation to an inventory process. Another workflow can chain familiar steps, such as extracting an order number and then looking up its status. The call sequence is predictable even though an individual response is generated.",
+      "A workflow arranges model and tool calls through paths decided by the program. A router might send a refund request to the return policy and a book reservation to an inventory process. Another workflow can chain familiar steps, such as extracting an order number and then looking up its status. The call sequence is predictable even though an individual response is generated.\nIn a workflow, code specifies the allowed route between steps. A model can still classify a message, but the rest of the program decides what branch that label triggers. For instance, “refund” could open a policy lookup while “stock” opens a live search. Each branch can have a smaller prompt and access to the data it needs.\nFixed sequencing has another benefit. If an order number is missing after extraction, the program can ask for it before calling the order database. You can test that rule with empty, malformed, and valid numbers without relying on the model to invent its own sequence of recovery steps.",
       "Use separate paths when the categories have clear boundaries and different instructions.",
       "tree",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Allow the model to choose the next action",
-      "For a special order, the right next step may depend on what a supplier reports. The model might query availability, inspect alternatives, or ask the customer about a substitute. The article calls this an agent when the model chooses the sequence of actions itself. Each action should return evidence, and a stopping condition should prevent the loop from continuing without a reason.",
+      "For a special order, the right next step may depend on what a supplier reports. The model might query availability, inspect alternatives, or ask the customer about a substitute. The article calls this an agent when the model chooses the sequence of actions itself. Each action should return evidence, and a stopping condition should prevent the loop from continuing without a reason.\nAn agent can decide which tool to call after seeing the last result. If the inventory returns zero copies, it might look at a nearby branch, check for another edition, or ask whether a different author is acceptable. Those choices depend on the specific shortage and the customer’s request.\nA useful decision loop starts with a goal, calls an operation, reads its result, and decides whether enough evidence has been collected. Reading the result is essential. The model’s guess that the second branch has a copy is only a guess until the lookup returns the quantity for that branch.",
       "The wider decision space can solve open-ended tasks but can also compound earlier errors.",
       "loop",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Choose between fixed chaining and feedback loops",
-      "Prompt chaining works when a job decomposes into a predictable succession of stages. A program can check a note between stages before passing it onward. Evaluator-optimizer uses a second model call to review an answer and return feedback for another attempt. It is useful when reasonable evaluation criteria are available and feedback actually improves results across iterations.",
+      "Prompt chaining works when a job decomposes into a predictable succession of stages. A program can check a note between stages before passing it onward. Evaluator-optimizer uses a second model call to review an answer and return feedback for another attempt. It is useful when reasonable evaluation criteria are available and feedback actually improves results across iterations.\nIn a chain, each stage can have a check before the next call. A shipping notice might require a verified arrival day before a writer turns it into customer-facing prose. Once that input is checked, the wording stage can be tested independently.\nAn evaluator loop spends extra calls revising output against feedback. The delivery exercise works because word count and an explicit day are observable. A vague check such as “make this more helpful” can produce several different rewrites without clear progress. A bounded attempt count limits the work when the evaluator cannot give a reliable direction.",
       "If a simple format check can rule out bad outputs, a full judge loop may not be worth its latency.",
       "fork",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Decide who splits the work",
-      "Parallelization runs independent pieces together, or asks several models to vote on the same decision. In an orchestrator-workers workflow, a top-level model instead decides which subtasks are needed after seeing the input, assigns them, and combines the results. A catalog expansion could have fixed independent sections, while investigating an unfamiliar ordering issue may call for a new decomposition.",
+      "Parallelization runs independent pieces together, or asks several models to vote on the same decision. In an orchestrator-workers workflow, a top-level model instead decides which subtasks are needed after seeing the input, assigns them, and combines the results. A catalog expansion could have fixed independent sections, while investigating an unfamiliar ordering issue may call for a new decomposition.\nSectioning divides an answer into independent work. A report about three known stores can use a fixed check for each store, then collect their results. Voting gives the same case to multiple reviewers, which can help when one judgment is noisy and the others differ.\nAn orchestrator has an additional decision to make. It reads the problem, invents subtasks appropriate to that particular case, and sends them to workers. A missing international preorder might require one worker to check the publisher and another to inspect shipping restrictions. A domestic stock request might need neither.",
       "Choose the pattern by asking whether the work map is known in advance or has to be discovered from the task.",
       "fork",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Compare designs with observable checks",
-      "The article describes customer support and software engineering as domains where a system can act and get useful feedback. For example, tests can tell a coding assistant whether a proposed change works, while an inventory result can confirm availability. The case examples motivate measuring how well a simple workflow and an agent do on the same valid requests.",
+      "The article describes customer support and software engineering as domains where a system can act and get useful feedback. For example, tests can tell a coding assistant whether a proposed change works, while an inventory result can confirm availability. The case examples motivate measuring how well a simple workflow and an agent do on the same valid requests.\nCompare systems on specific outcomes. Did the reply give the correct price? Did it offer an available replacement after a shortage? Did it handle an ambiguous title without placing the wrong order? Record how many calls or seconds each system needs, because a quality gain and a cost increase can occur together.\nThe post uses design patterns and applications to explain these choices. It does not supply a universal ranking in which an agent always beats a workflow. The useful evidence is whether the extra freedom improves the failure cases you actually see.",
       "The examples are qualitative design experience. The authors do not provide a common numerical experiment comparing all patterns.",
       "filter",
       [
@@ -110,7 +110,7 @@
     ],
     [
       "Treat tools and stopping as part of the design",
-      "An agent needs to know what each tool does, when its input format is valid, and what its output means. The article recommends treating documentation and examples as seriously as the main prompt. In a bookstore, a reservation tool might require a catalog ID. Clear fields and a validation error help the assistant recover before submitting a second order.",
+      "An agent needs to know what each tool does, when its input format is valid, and what its output means. The article recommends treating documentation and examples as seriously as the main prompt. In a bookstore, a reservation tool might require a catalog ID. Clear fields and a validation error help the assistant recover before submitting a second order.\nThe tool description should tell the model how to find the catalog ID, whether it can reserve multiple copies, and how errors are identified. An ambiguous field such as “book” could be interpreted as a title by the model and as an internal ID by the database.\nStopping deserves the same care. A successful confirmation can end a reservation loop. An out-of-stock response may justify a second branch search. A request that leaves the acceptable edition unspecified may be better served by asking the customer than by making more tool calls with guessed inputs.",
       "For tasks with costly or irreversible effects, deliberate stopping rules and human checkpoints can limit repeated mistakes.",
       "loop",
       [
@@ -149,7 +149,7 @@
       "Experience from support and coding"
     ]
   ],
-  "intro": "A small bookstore wants an assistant for returns and tricky special orders. Should every request use the same procedure, or should the assistant decide how to proceed?",
+  "intro": "A small bookstore wants an assistant for returns and tricky special orders. Should every request use the same procedure, or should the assistant decide how to proceed?\nAn expired return can often be answered by looking up the purchase and checking the return window. A special order might need a substitute edition or approval for a higher price. The next useful action depends on what the inventory lookup reveals.",
   "aside": [
     "A simple routing check",
     "Suppose 18 of 20 ordinary return requests already get a correct answer from one grounded call. Before adding an autonomous purchasing process, inspect the two failures and test whether a policy lookup handles them."
@@ -175,6 +175,6 @@
   ],
   "check": [
     "A shop always checks a receipt and then a stock count, in that order. Both checks are already reliable. What would adding an agent buy?",
-    "There is little reason to add model-controlled sequencing if the sequence never changes. A fixed workflow is easier to test for this case and avoids unnecessary decisions."
+    "There is little reason to add model-controlled sequencing if the sequence never changes. A fixed workflow is easier to test for this case and avoids unnecessary decisions.\nIf an exception emerges, such as a receipt naming a preorder with no stock record, the program can start with one explicit exception branch. More general sequencing is useful when the exceptions need too many unpredictable actions to specify ahead of time."
   ]
 }

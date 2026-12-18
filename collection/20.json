@@ -5,11 +5,11 @@
   "authors": "Albert Q. Jiang et al.",
   "concept": "Efficient attention and caching",
   "headline": "How can a small cache carry context?",
-  "intro": "A model reads a lengthy train bulletin one piece at a time. Storing a separate record for every past token grows expensive. Could the model keep a rolling record and still relay clues from farther back?",
+  "intro": "A model reads a lengthy train bulletin one piece at a time. Storing a separate record for every past token grows expensive. Could the model keep a rolling record and still relay clues from farther back?\n\nThe bulletin can grow much longer than the part of it that a single layer consults on each step. Mistral 7B’s design limits that direct work and then uses the stack of layers to carry useful clues through the text.",
   "sections": [
     [
       "Give every position a nearby window",
-      "A token near the end of a bulletin might only compare directly with the most recent few pieces at one attention layer. That is sliding-window attention. The small window moves whenever the model advances, so the next token uses a slightly different set of neighbors. A layer handles useful local clues without comparing against every earlier token.",
+      "A token near the end of a bulletin might only compare directly with the most recent few pieces at one attention layer. That is sliding-window attention. The small window moves whenever the model advances, so the next token uses a slightly different set of neighbors. A layer handles useful local clues without comparing against every earlier token.\n\nA token is a piece of the text, such as a word or part of one. Attention is a way to compare the current position with earlier positions and gather information from them.\n\nIn the bulletin, the token in “it now stops at” can use a preceding train name to identify what “it” refers to. A full causal attention layer can check all the earlier positions. A sliding window limits that check to the nearby ones.\n\nAs the reader moves from “at” to the next token, the window advances by one slot. This drops the oldest direct connection and gives the newest position a place in the window. The per-token list of places to check stops growing once the window is full.",
       "The reported model’s window is 4,096 tokens. A window of a few words makes the same idea easier to draw.",
       "grid",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Pass an earlier clue through another layer",
-      "Suppose layer one adds evidence from each token’s nearby neighbors to its representation. Layer two takes those representations, which already carry some information from farther back, and mixes them again. In a toy setup an early platform number can influence later tokens by passing through intermediate tokens across layers. The original position can lie beyond the final layer’s direct window.",
+      "Suppose layer one adds evidence from each token’s nearby neighbors to its representation. Layer two takes those representations, which already carry some information from farther back, and mixes them again. In a toy setup an early platform number can influence later tokens by passing through intermediate tokens across layers. The original position can lie beyond the final layer’s direct window.\n\nImagine the line “the northbound service was delayed. It will now depart from platform five.” At a low layer the representation of “It” can pick up a clue that the passage is about the northbound service.\n\nA layer is one round of calculations over the current token representations. Farther along, “platform five” can pick up that earlier clue from the updated representation of “It,” without reaching all the way back through one attention operation.\n\nThis relay uses successive layers on the same sequence. The information must survive intermediate transformations, so being reachable along a chain does not mean a particular clue always survives, especially when other text competes for attention.",
       "The direct window and the theoretical reach across stacked layers are separate quantities. Distant clues can still fade or be missed.",
       "route",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Overwrite records that a layer will never reread",
-      "During generation, a cache stores the keys and values a layer will use to read past tokens. If only four entries are needed, make a four-slot circular buffer. Token four can reuse token zero’s slot once zero is outside the active window. The cache stops growing after all slots are filled.",
+      "During generation, a cache stores the keys and values a layer will use to read past tokens. If only four entries are needed, make a four-slot circular buffer. Token four can reuse token zero’s slot once zero is outside the active window. The cache stops growing after all slots are filled.\n\nA key is a record the current token can compare against when deciding where to look. A value is the information it can gather from that position. A cache stores those records so the model does not have to recalculate them for every new word.\n\nThe rolling cache keeps four slots in the toy figure. When the fifth token arrives, it replaces the record in the first slot. The tray still has four slots.\n\nThink of the slots like a fixed tray. The label on a slot stays the same, but its current contents change on each trip around the tray. The model keeps track of each token’s true position separately from its storage slot.",
       "Each layer retains the local information it needs. A previous clue may already have changed representations that remain inside the window.",
       "loop",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Make prefill work on chunks of a long prompt",
-      "Before the first generated word, prefill computes the prompt’s internal states and fills the cache. The assistant might ingest a long bulletin over multiple chunks. Positions in the current chunk see allowed earlier positions in that chunk and still-recent positions from the old cache. Older positions beyond the window are ignored by the current attention mask.",
+      "Before the first generated word, prefill computes the prompt’s internal states and fills the cache. The assistant might ingest a long bulletin over multiple chunks. Positions in the current chunk see allowed earlier positions in that chunk and still-recent positions from the old cache. Older positions beyond the window are ignored by the current attention mask.\n\nPrompt processing, called prefill, computes records for the user’s question and any supplied bulletin before the assistant starts generating. For a long document, filling these records in chunks can reduce the size of the temporary buffer.\n\nA new chunk must still be processed in order according to the causal mask, the rule that hides future positions. The window also prevents it from reaching into old chunks past the cutoff. Batching the work changes its schedule without changing those permitted connections.",
       "Chunking manages temporary memory during prefill. The moving window rules still determine which direct connections are allowed.",
       "grid",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Share stored keys and values between query heads",
-      "Mistral 7B uses 32 query heads and eight key-value heads. A head is one set of learned projections for doing attention comparisons. In grouped-query attention, four query heads share each pair of stored key and value streams. The queries can still differ while storing fewer vectors from the growing sequence.",
+      "Mistral 7B uses 32 query heads and eight key-value heads. A head is one set of learned projections for doing attention comparisons. In grouped-query attention, four query heads share each pair of stored key and value streams. The queries can still differ while storing fewer vectors from the growing sequence.\n\nA query represents what the current token is looking for. Different attention heads can learn different queries, such as one that favors a train name and one that favors a place. Sharing a key and value stream gives both queries the same data to inspect while preserving their own scores and resulting selections.\n\nIn the paper’s architecture, 32 queries share eight such streams, four queries per group. This keeps one quarter as many streams per old position as giving each query its own pair. The window length is a separate factor.",
       "This reduces cache entries per token, while the rolling window reduces the number of token positions kept. The two mechanisms reduce different factors.",
       "merge",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Check advantages one benchmark at a time",
-      "The base Mistral 7B reports 60.1 percent on MMLU, versus 55.6 percent for Llama 2 13B. On GSM8K, it has 52.2 percent versus 34.3 percent. The same table includes NaturalQuestions at 28.8 and 29.0, respectively. The authors reran comparisons with their pipeline, so use the displayed task-level values rather than assuming the ranking is identical everywhere.",
+      "The base Mistral 7B reports 60.1 percent on MMLU, versus 55.6 percent for Llama 2 13B. On GSM8K, it has 52.2 percent versus 34.3 percent. The same table includes NaturalQuestions at 28.8 and 29.0, respectively. The authors reran comparisons with their pipeline, so use the displayed task-level values rather than assuming the ranking is identical everywhere.\n\nThe three benchmark rows ask different things. MMLU collects multiple-choice questions across many academic and professional subjects. GSM8K contains grade-school math word problems. NaturalQuestions draws on questions people ask about factual topics. One model can be good at manipulating numbers and score lower on recalling a specific fact.\n\nThe authors rerun a common protocol so the comparisons are easier to read. They do not vary only the attention cache, so the final task scores cannot tell how many points that cache design contributed.",
       "These comparisons put a small model in context. They do not isolate the contribution of sliding attention from data or training differences.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Separate theoretical reach from demonstrated performance",
-      "The paper estimates a theoretical reach around 131,000 tokens from 32 layers and a window of 4,096. It separately lists 8,192 as the model context setting in its architecture table. The first number counts possible paths through stacked layers. The second is a model configuration. Neither by itself measures retrieval accuracy at the maximum possible distance.",
+      "The paper estimates a theoretical reach around 131,000 tokens from 32 layers and a window of 4,096. It separately lists 8,192 as the model context setting in its architecture table. The first number counts possible paths through stacked layers. The second is a model configuration. Neither by itself measures retrieval accuracy at the maximum possible distance.\n\nThe nominal reach across layers is a count of the longest possible route in the attention graph. A token at the end of a long paragraph can in principle receive a clue passed from position to position across several layers.\n\nThe configured context is how many input tokens the tested model can handle under its stated settings. If a clue must travel far, the quality of the relay also matters. Check a retrieval or comprehension benchmark to evaluate that third issue, since neither of the first two numbers measures whether the final answer preserves the clue.",
       "The study reports a kernel speed improvement in a specified 16K experiment, which is distinct from a long-distance comprehension test.",
       "flow",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Why can an early token still affect a late answer when its own slot was overwritten?",
-    "It may already have changed intermediate representations within the remaining windows. These can pass its influence to later positions."
+    "It may already have changed intermediate representations within the remaining windows. These can pass its influence to later positions.\n\nTrace a nearby token that saw the early clue before it left the window. The next layer can read that updated record and carry some of its contents forward. An early detail that was never collected by any useful intermediate position can still be lost."
   ]
 }

@@ -28,10 +28,10 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     t.goto(url)
     t.evaluate('document.fonts.ready')
     assert not errors,errors
-    def query(): return parse_qs(urlparse(t.url).query)
+    def query(): return parse_qs(urlparse(t.evaluate('location.href')).query)
     def visible(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>el.dataset.id)")
     def years(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>+el.dataset.year)")
-    original=visible()
+    original=t.locator('#cards article').evaluate_all("els=>els.map(el=>el.dataset.id)")
     guides=json.loads(Path('coverage.json').read_text())['articles']
     tiles=t.locator('#cards article').evaluate_all("""cards=>cards.map(card=>[
         card.dataset.id,card.querySelector('h2').innerText,card.querySelector('a').title,
@@ -59,6 +59,92 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     motion.wait_for(state='hidden')
     assert states()==[]
     print('Paper titles, hover text, concept badges, fox playback, persistence and reduced motion passed.')
+    # Every guide is reachable once per traversal. The range and links agree.
+    def check_page(number,size):
+        start=(number-1)*size
+        stop=min(len(original),start+size)
+        assert visible()==original[start:stop],(t.url,visible())
+        assert t.input_value('#page-size')==str(size)
+        assert t.input_value('#jump-page')==str(number)
+        assert t.inner_text('#pagination [aria-current=page]')==str(number)
+        assert t.text_content('#range')==f'{start+1}–{stop} of '
+        assert t.inner_text('#count')==f'{len(original)} guides'
+        assert t.locator('#prev-page[href]').count()==(number>1)
+        assert t.locator('#next-page[href]').count()==(stop<len(original))
+    check_page(1,10)
+    assert t.get_attribute('#next-page','href')==url+'?page=2#library'
+    t.press('#next-page','Enter')
+    check_page(2,10)
+    assert t.evaluate("document.activeElement.id==='results' && document.querySelector('#library').getBoundingClientRect().top>=document.querySelector('header').offsetHeight-1")
+    t.click('#page-numbers [data-page="4"]')
+    check_page(4,10)
+    t.go_back()
+    check_page(2,10)
+    t.go_forward()
+    t.reload()
+    check_page(4,10)
+    t.locator('article:visible a').first.click()
+    t.wait_for_url('**/papers/'+original[30]+'.html',wait_until='load')
+    t.click('#back')
+    t.wait_for_url('**/?page=4#library',wait_until='load')
+    check_page(4,10)
+    t.select_option('#page-size','20')
+    check_page(2,20)
+    t.go_back()
+    check_page(4,10)
+    t.go_forward()
+    check_page(2,20)
+    t.click('#prev-page')
+    check_page(1,20)
+    t.focus('#jump-page')
+    for number in [2,3]:
+        t.keyboard.press('ArrowDown')
+        check_page(number,20)
+        assert t.evaluate("document.activeElement.id==='jump-page'")
+    for size in [10,20,50]:
+        t.select_option('#page-size',str(size))
+        pages=(len(original)+size-1)//size
+        assert t.locator('#jump-page option').count()==pages
+        for number in range(1,pages+1):
+            t.select_option('#jump-page',str(number))
+            check_page(number,size)
+        t.select_option('#jump-page','1')
+    t.goto(url+'?page=999&size=50')
+    check_page(pages,50)
+    assert query()['page']==[str(pages)]
+    t.goto(url+'?page=-2&size=0')
+    assert not query()
+    check_page(1,10)
+    t.goto(url+'?category=Language+Models&sort=az&page=2')
+    assert len(visible())==sum(g['category']=='Language Models' for g in guides)-10
+    assert parse_qs(urlparse(t.get_attribute('#prev-page','href')).query)=={'category':['Language Models'],'sort':['az']}
+    t.select_option('#year','2020')
+    assert years() and set(years())=={2020} and 'page' not in query()
+    t.click('#reset')
+    t.click('#next-page')
+    t.select_option('#sort','newest')
+    assert 'page' not in query() and years()==sorted((g['year'] for g in guides),reverse=True)[:10]
+    t.click('#next-page')
+    t.fill('#q','Vaswani')
+    assert 'page' not in query() and not t.is_visible('#pagination') and 'attention' in visible(),(t.url,visible(),errors)
+    t.evaluate("ids=>localStorage.setItem('decodeLLMs.saved',JSON.stringify(ids))",original[:11])
+    t.goto(url+'?saved=1&page=2')
+    assert visible()==original[10:11]
+    t.click('.bookmark:visible')
+    assert visible()==original[:10] and query()=={'saved':['1']}
+    assert t.evaluate("document.activeElement.closest('article').dataset.id")==original[9]
+    t.evaluate("localStorage.removeItem('decodeLLMs.saved')")
+    t.goto(url+'?page=12')
+    for width in [320,360,371,390,610,611,710,711,741,768,1024]:
+        t.set_viewport_size({'width':width,'height':800})
+        t.evaluate('document.fonts.ready')
+        assert t.evaluate("""[...document.querySelectorAll('#pagination, #page-numbers, #results')].every(e=>e.scrollWidth<=e.clientWidth+1)
+            && [...document.querySelectorAll('#pagination a')].every(e=>e.clientHeight>=44 && e.clientWidth>=40)"""),width
+    t.set_viewport_size({'width':1366,'height':884})
+    t.select_option('#page-size','all')
+    assert visible()==original and not t.is_visible('#jump-page') and not t.is_visible('#pagination')
+    assert query()=={'size':['all']}
+    print('All page ranges, links, keyboard, back/forward, return from paper, page sizes, filters and Saved passed.')
     entries=json.loads(Path('research/upstream.json').read_text())['entries']
     assert {e['id'] for e in entries} <= set(original)
     for entry in entries:
@@ -116,7 +202,7 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     t.fill('#q','qzqxz')
     assert t.is_visible('#nothing')
     t.click('#clear')
-    assert not query()
+    assert query()=={'size':['all']}
     t.select_option('#sort','newest')
     assert years()==sorted(years(),reverse=True)
     t.select_option('#sort','oldest')
@@ -126,6 +212,7 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     assert t.evaluate("xs=>xs.every((x,i)=>!i || xs[i-1].localeCompare(x,'en',{numeric:true,sensitivity:'base'})<=0)", titles)
     t.select_option('#sort','')
     assert original==visible()
+    t.select_option('#page-size','10')
     t.select_option('#category','Machine Learning')
     t.fill('#q','Forest')
     t.select_option('#year','2001')
@@ -143,7 +230,7 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     assert visible()==[] and t.is_visible('#noSaved')
     t.click('#noSaved a')
     t.wait_for_url('**/index.html',wait_until='load')
-    assert visible()==original
+    assert visible()==original[:10]
     t.click('article:first-child .bookmark')
     t.click('article:nth-child(2) .bookmark')
     t.click('#saved')
@@ -159,10 +246,10 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     # Retired category URLs canonicalize without discarding independent filters.
     old_labels={row['category'] for row in entries+links}
     for old in sorted(old_labels):
-        t.evaluate("u=>{history.replaceState(null,'',u);dispatchEvent(new PopStateEvent('popstate'))}",url+'?category='+quote(old)+'&sort=az#library')
+        t.evaluate("u=>{history.replaceState(null,'',u);dispatchEvent(new PopStateEvent('popstate'))}",url+'?category='+quote(old)+'&sort=az&size=all#library')
         chosen=t.input_value('#category')
         assert chosen in cats and set(visible())==expected[chosen],(old,chosen)
-        assert query()=={'category':[chosen],'sort':['az']} and t.url.endswith('#library')
+        assert query()=={'category':[chosen],'sort':['az'],'size':['all']} and t.url.endswith('#library')
     t.goto(url+'?category=LLM+Top+100&year=2001&q=forest#library')
     assert query()=={'year':['2001'],'q':['forest']} and visible()==['forest']
     t.goto(url+'?category=Large+Language+Models+and+Foundation+Models&q=gpt3&year=2020')
@@ -172,7 +259,8 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     t.wait_for_url('**/index.html?category=Fine-Tuning#library',wait_until='load')
     assert set(visible())==expected['Fine-Tuning'],(t.url,visible())
     t.goto(url+'?category=Unknown&year=XXXX&sort=no-such-sort')
-    assert visible()==original
+    assert visible()==original[:10]
+    t.select_option('#page-size','all')
     print('Search, clear, sorting, URL, bookmark, storage sync and direct Saved links passed.')
     for width in [320,360,370,371,375,390,400,420,430,480,510,580,600,610,611,678,740,741,768,828,870,871,900,960,1000,1001,1024,1200,1440,1920]:
         t.set_viewport_size({'width':width,'height':812})
@@ -232,5 +320,6 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     nojs.goto(url)
     assert nojs.locator('article:visible').count()==len(original)
     assert not nojs.locator('.filters').is_visible()
+    assert not nojs.is_visible('#page-size') and not nojs.is_visible('#pagination')
     assert not errors,errors
     print('Shuffle and JavaScript-disabled reading passed.')

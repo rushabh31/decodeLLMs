@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Watch two column workers write one query gradient",
-      "text": "FlashAttention-2 parallelizes backward work across key/value columns. Each worker owns its own keys and values, but both can contribute to the derivative of a shared query row. Suppose column A contributes +0.30 and column B contributes −0.10 to one component. The query gradient should receive both contributions regardless of which worker finishes first. An **atomic add** guarantees that concurrent writers update the same total without silently losing one of the adds.",
+      "text": "FlashAttention-2 parallelizes backward work across key/value columns. Each worker owns its own keys and values, but both can contribute to the derivative of a shared query row. Suppose column A contributes +0.30 and column B contributes −0.10 to one component. The query gradient should receive both contributions regardless of which worker finishes first. An **atomic add** guarantees that concurrent writers update the same total without silently losing one of the adds.\n\nWithout a safe addition, both workers could read an old value of zero, compute their updates and write back in a race, losing one result. An atomic add updates the shared value as one indivisible operation.",
       "page": 8,
       "ref": "§3.2 · Figure 2",
       "figure": {
@@ -35,7 +35,7 @@ export default {
     },
     {
       "heading": "Keep log-sum-exp as one number per row",
-      "text": "The first FlashAttention stores a row maximum and a scaled denominator. The second algorithm saves their compact combination, called **log-sum-exp**. For toy scores ln 2 and ln 3, the row maximum is ln 3 and the scaled sum is five thirds. Add ln 3 to ln(5/3) to get ln 5. Subtract ln 5 from each score before exponentiating and the probabilities are exactly 2/5 and 3/5.",
+      "text": "The first FlashAttention stores a row maximum and a scaled denominator. The second algorithm saves their compact combination, called **log-sum-exp**. Write ln 2 for the score whose exponential equals 2, and ln 3 for the score whose exponential equals 3. For these toy scores, the row maximum is ln 3 and the scaled sum is five thirds. Add ln 3 to ln(5/3) to get ln 5. Subtract ln 5 from each score before exponentiating and the probabilities are exactly 2/5 and 3/5.\n\nLogarithms turn multiplication into addition. Here the scaled sum five thirds has already been divided by the largest weight three, so adding its log to ln 3 recovers the log of the full denominator five.",
       "page": 7,
       "ref": "§3.1.2 · Algorithm 2",
       "figure": {
@@ -70,7 +70,7 @@ export default {
     },
     {
       "heading": "Expose parallel work when batch and head counts are small",
-      "text": "The first implementation schedules work separately for each batch example and attention head. A toy batch of one with eight heads gives just eight thread blocks. Now split the query sequence into two row tiles, then four. Each tile can finish the attention output for its own query rows independently, supplying 16 or 32 blocks without changing the model’s heads.",
+      "text": "The first implementation schedules work separately for each batch example and attention head. A toy batch of one with eight heads gives just eight thread blocks. Now split the query sequence into two row tiles, then four. Each tile can finish the attention output for its own query rows independently, supplying 16 or 32 blocks without changing the model’s heads.\n\nThis count shows how many tasks are available for execution. Whether the device can run them all simultaneously depends on the resources that each block requires. Very small tiles can also do more repeated reads.",
       "page": 8,
       "ref": "§3.2 · Forward parallelism",
       "figure": {
@@ -105,7 +105,7 @@ export default {
     },
     {
       "heading": "Skip the causal tile that cannot see any legal key",
-      "text": "For a six-token decoder, divide queries and keys into three blocks of two. The first query block can never read positions 3–6, so the two right-hand tiles are entirely forbidden. The first diagonal tile needs to remove only the upper-right entry because position 1 cannot read position 2. An earlier tile beneath the diagonal is completely allowed. A kernel can dispatch those situations differently.",
+      "text": "For a six-token decoder, divide queries and keys into three blocks of two. The first query block can never read positions 3–6, so the two right-hand tiles are entirely forbidden. The first diagonal tile needs to remove only the upper-right entry because position 1 cannot read position 2. An earlier tile beneath the diagonal is completely allowed. A kernel can dispatch those situations differently.\n\nFollow one query in the diagonal block. The earlier of its two positions has only one usable key in that block, and the later one has two. Thus a diagonal tile contributes three allowed comparisons.",
       "page": 6,
       "ref": "§3.1.1 · Causal masking",
       "figure": {
@@ -185,7 +185,7 @@ export default {
     },
     {
       "heading": "See why a faster kernel helps more at 8k",
-      "text": "Table 1 reports training throughput for 2.7B GPT-style models at two context lengths. At 2k, FlashAttention-2 raises 189 TFLOPs/s per GPU to 205, a gain of about 8%. At 8k, it raises 175 to 225, a gain of about 29%. Use the shared units to compare the attention-heavy long case against the shorter run.",
+      "text": "Table 1 reports training throughput for 2.7B GPT-style models at two context lengths. At 2k, FlashAttention-2 raises 189 TFLOPs/s per GPU to 205, a gain of about 8%. At 8k, it raises 175 to 225, a gain of about 29%. Use the shared units to compare the attention-heavy long case against the shorter run.\n\nThe reported ratios divide new throughput by the baseline for the same row. Comparing the 2k score directly with the 8k score would also change the amount of sequence work per sample.",
       "page": 12,
       "ref": "§4 · Table 1",
       "figure": {

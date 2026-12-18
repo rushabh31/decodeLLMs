@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Which instruction controls the next turn?",
-      "text": "With soft switching enabled, the assistant follows the last mode flag in the conversation. Suppose a library user initially asks for a worked rota with **/think**, then sends **/no_think** for a quick location question. A third message asking for a longer calculation can switch it back. In the paper’s chat template, non-thinking examples preserve an empty thinking wrapper before the reply. Inspect which flag is most recent at each turn.",
+      "text": "With soft switching enabled, the assistant follows the last mode flag in the conversation. Suppose a library user initially asks for a worked rota with **/think**, then sends **/no_think** for a quick location question. A third message asking for a longer calculation can switch it back. In the paper’s chat template, non-thinking examples preserve an empty thinking wrapper before the reply. Inspect which flag is most recent at each turn.\n\nThe turn with no new flag is a practical test of persistence. A chat template still includes earlier turns, and under the soft-switch rule the latest qualifying flag can therefore come from a previous user message.",
       "page": 11,
       "ref": "§4.3 · Table 9 and chat template",
       "figure": {
@@ -37,7 +37,7 @@ export default {
     },
     {
       "heading": "Check whether mode fusion costs instruction following",
-      "text": "Table 22 compares the same Qwen3-32B at three training stages. On IFEval strict prompt following, the reasoning checkpoint scores 73.0. After fusion, its thinking and non-thinking settings both score 78.4. General reinforcement learning raises them to 85.0 and 83.2, respectively. This check separates the ability to honor a response mode from the ability to follow the instructions inside the prompt.",
+      "text": "Table 22 compares the same Qwen3-32B at three training stages. On the strict prompt-following measure of Instruction-Following Evaluation, or IFEval, the reasoning checkpoint scores 73.0. After fusion, its thinking and non-thinking settings both score 78.4. General reinforcement learning raises them to 85.0 and 83.2, respectively. This check separates the ability to honor a response mode from the ability to follow the instructions inside the prompt.\n\nA strict instruction-following score can drop because the response misses exactly one required constraint. This makes it useful for checking whether training improved format fidelity even when the model already knows the subject matter.",
       "page": 21,
       "ref": "§4.7 · Table 22",
       "figure": {
@@ -76,7 +76,7 @@ export default {
     },
     {
       "heading": "Measure how many attempts find an answer vs how often one does",
-      "text": "Qwen3’s distillation comparison reports both pass@1 and pass@64 on AIME 2024. Pass@1 measures the chance that one sampled answer is correct. Pass@64 measures whether the 64-answer set contains a correct answer. Starting from the same off-policy student, additional reinforcement learning raised pass@1 from 55.0 to 67.6 without changing the reported 90.0 pass@64. On-policy distillation raised both to 74.4 and 93.3.",
+      "text": "Qwen3’s distillation comparison reports both pass@1 and pass@64 on AIME 2024. Pass@1 measures the chance that one sampled answer is correct. Pass@64 measures whether the 64-answer set contains a correct answer. Starting from the same off-policy student, additional reinforcement learning raised pass@1 from 55.0 to 67.6 without changing the reported 90.0 pass@64. On-policy distillation raised both to 74.4 and 93.3.\n\nIf a model gets one of 64 attempts correct, the set contains a valid answer even when 63 attempts are wrong. A high coverage number therefore motivates looking for a good selection rule in addition to sampling more.",
       "page": 21,
       "ref": "§4.7 · Table 21",
       "figure": {
@@ -111,7 +111,7 @@ export default {
     },
     {
       "heading": "Separate a larger reading window from more reasoning tokens",
-      "text": "The thinking budget limits generated work. Context length measures how much input can be read. The RULER study varies input lengths and records scores for both mode settings. For Qwen3-32B at 4K, non-thinking scores 98.4 and thinking scores 94.7. At 64K, the two score 91.8 and 90.0, respectively. Those conditions add reading length while the scores are still separated by mode.",
+      "text": "The thinking budget limits generated work. Context length measures how much input can be read. The RULER benchmark tests long-context skills such as retrieving and aggregating information from supplied text. The authors vary input lengths and record scores for both mode settings. For Qwen3-32B at 4K, non-thinking scores 98.4 and thinking scores 94.7. At 64K, the two score 91.8 and 90.0, respectively. Those conditions add reading length while the scores are still separated by mode.\n\nA long input can consume many words of the available context before the model writes the first scratch token. The budget test elsewhere changes how much reasoning is generated. RULER here changes how far back the useful clue may lie.",
       "page": 23,
       "ref": "Appendix A.1.1 · Table 23",
       "figure": {
@@ -146,7 +146,7 @@ export default {
     },
     {
       "heading": "Teach a student after it takes its own wrong turn",
-      "text": "Off-policy distillation gives a student a teacher-written solution from the beginning. On-policy distillation lets the student write a prefix first, then asks the teacher to score the possible continuations at that prefix. If the student’s rota begins by tentatively assigning someone who is unavailable, the teacher can make “check availability” more probable at that point. The student can learn responses to situations it actually enters during generation.",
+      "text": "Off-policy distillation gives a student a teacher-written solution from the beginning. On-policy distillation lets the student write a prefix first, then asks the teacher to score the possible continuations at that prefix. If the student’s rota begins by tentatively assigning someone who is unavailable, the teacher can make “check availability” more probable at that point. The student can learn responses to situations it actually enters during generation.\n\nThe probability bars describe a next step after a particular student mistake. They illustrate that supervision follows the student’s route. They do not assert that “check availability” is a whole token in the production model.",
       "page": 12,
       "ref": "§4.5 · Strong-to-Weak Distillation",
       "figure": {

@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Follow the latent list through harmless edits",
-      "text": "Start with a list containing 4 and 7. The invented transcript first appends 3, reverses twice, then removes 7. Move through it and predict the final list. A pair of reversals changes the intermediate arrangement but contributes no net change to the final query.",
+      "text": "Start with a list containing 4 and 7. The invented transcript first appends 3, reverses twice, then removes 7. Move through it and predict the final list. A pair of reversals changes the intermediate arrangement but contributes no net change to the final query.\nUse a counter to separate the two kinds of change. Appending and removing change which values are present at the end. Reversing twice changes positions during the transcript, then restores their previous order. Predict the sum as well as the last displayed list. You should get 4 + 3 = 7.",
       "page": 5,
       "ref": "§2.1 · Latent List example",
       "figure": {
@@ -39,7 +39,7 @@ export default {
     },
     {
       "heading": "Separate input length from the number of updates",
-      "text": "A longer context can contain more relevant operations, more distractors, or both. Take a toy 20-operation transcript with five relevant updates. First insert 20 canceling operations. Then keep total length at 40 and make 15 operations relevant. The first change tests reading farther for the same computation. The second asks the solver to do more state tracking within the same size of input.",
+      "text": "A longer context can contain more relevant operations, more distractors, or both. Take a toy 20-operation transcript with five relevant updates. First insert 20 canceling operations. Then keep total length at 40 and make 15 operations relevant. The first change tests reading farther for the same computation. The second asks the solver to do more state tracking within the same size of input.\nWhen comparing the first two settings, both readers must carry five meaningful updates forward. The larger transcript only increases the amount of unrelated text to scan. The third setting asks for more updates at the same length. Holding one factor steady makes it easier to tell whether search or state tracking is failing.",
       "page": 4,
       "ref": "§2.1 · Relevant operations and distractors",
       "figure": {
@@ -74,7 +74,7 @@ export default {
     },
     {
       "heading": "A missing answer calls for a complete search",
-      "text": "A reading-room transcript names Monday and Wednesday repair slots. The question asks for a Friday slot, and the room’s schedule in this transcript contains no Friday entry. Matching two out of three day names offers no evidence for Friday. In an answerable variant, adding one explicit Friday slot changes the valid response entirely.",
+      "text": "A reading-room transcript names Monday and Wednesday repair slots. The question asks for a Friday slot, and the room’s schedule in this transcript contains no Friday entry. Matching two out of three day names offers no evidence for Friday. In an answerable variant, adding one explicit Friday slot changes the valid response entirely.\nA useful check is to ask what evidence would change your response. Finding a Friday entry would let you quote it. Finding another Monday entry adds no direct evidence. In the absent case the model must resist inventing a plausible time simply because a question presupposes one.",
       "page": 10,
       "ref": "§3.1.3 · IDK as a missing key",
       "figure": {
@@ -117,7 +117,7 @@ export default {
     },
     {
       "heading": "Read a numeric near miss differently from a printed list",
-      "text": "Under the paper’s Latent List scoring, a printed list must match exactly. For integer queries, the score instead drops as absolute error grows relative to the true answer, and bottoms out at zero. If a toy list sums to 20, answers 20, 19, and 0 receive approximately 1, 0.95, and 0. The same closeness notion is absent when the requested result is a literal list.",
+      "text": "Under the paper’s Latent List scoring, a printed list must match exactly. For integer queries, the score instead drops as absolute error grows relative to the true answer, and bottoms out at zero. If a toy list sums to 20, answers 20, 19, and 0 receive approximately 1, 0.95, and 0. The same closeness notion is absent when the requested result is a literal list.\nThe printed-list rule is sensitive to exact reproduction even when the reader recognizes the intended values. The sum rule instead treats a small numerical miss as evidence of partial success. A score of 0.95 does not identify where an earlier update went wrong. It identifies how close the reported result came to this particular target.",
       "page": 5,
       "ref": "§2.1 · Latent List scoring function",
       "figure": {
@@ -156,7 +156,7 @@ export default {
     },
     {
       "heading": "Explain how two matching keys can still be ambiguous",
-      "text": "Imagine an earlier transcript contains a rain poem, a snow poem, a rain recipe, and finally another rain poem. The request asks for the second rain poem. Topic alone leaves three candidates. Adding format leaves two, and rank identifies the later poem. A solver that finds one good-looking match may have skipped the exact condition under test.",
+      "text": "Imagine an earlier transcript contains a rain poem, a snow poem, a rain recipe, and finally another rain poem. The request asks for the second rain poem. Topic alone leaves three candidates. Adding format leaves two, and rank identifies the later poem. A solver that finds one good-looking match may have skipped the exact condition under test.\nTrace the order of the ruled-out items. The snow poem fails the first key, while the rain recipe passes that key and fails the next one. If you changed the recipe to a rain poem, it would enter the ordered list and potentially shift which candidate receives the rank second.",
       "page": 10,
       "ref": "§3.1.2 · MRCR nested dictionary",
       "figure": {

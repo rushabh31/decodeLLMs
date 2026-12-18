@@ -9,7 +9,7 @@
   "sections": [
     [
       "Give each crew its own query rows",
-      "The original kernel puts one attention head in a thread block, a group of GPU threads scheduled together. One long notice in one head can leave few blocks available. In a toy comparison grid with four query rows, assign the first pair to one block and the last pair to another. Each block streams across the keys it needs.",
+      "The original kernel puts one attention head in a thread block, a group of GPU threads scheduled together. One long notice in one head can leave few blocks available. In a toy comparison grid with four query rows, assign the first pair to one block and the last pair to another. Each block streams across the keys it needs.\n\nIn the attention grid for the toy notice, a **query row** represents one position asking what the other words contribute to it. Each column holds a potential match with another position’s key. Once all the matches for one row are processed, its output can be calculated without seeing how strong the matches in another row were. This gives the newer implementation a place to divide the work.\n\nA graphics processing unit, or **GPU**, has several execution units that can do work at the same time. If one attention head produces only one thread block, processing four long rows still gives the scheduler just that one block. Split the four rows between two blocks and both groups can be busy at once. The inputs and final scores for each row still correspond to the same words.",
       "Rows have separate softmax denominators, so the blocks can finish those two sets independently. The GPU has more blocks ready to schedule.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Let each smaller crew finish its output",
-      "A warp is a group of threads that runs instructions together. In the original forward implementation, warps inside a block split the keys. Each warp produces a contribution to the same query’s output. The warps must exchange those pieces through shared memory. FlashAttention-2 splits the queries instead, with the same keys and values available to the warps.",
+      "A warp is a group of threads that runs instructions together. In the original forward implementation, warps inside a block split the keys. Each warp produces a contribution to the same query’s output. The warps must exchange those pieces through shared memory. FlashAttention-2 splits the queries instead, with the same keys and values available to the warps.\n\nThink of the earlier split with one warp reading the first half of the keys and another reading the second half. Both warps have contributed to the output for “opens,” but neither has all of the information needed to finish it. They must put their intermediate pieces somewhere both can reach, then wait for the pieces to be combined. On a GPU that meeting point is shared memory.\n\nNow give the first warp “library” and “opens” as its own query positions, and the second warp “at” and “noon.” Both warps read the keys and values. Each warp can complete the scores, weight totals and final outputs for the rows it owns. It still has to read its input data, but avoids an extra exchange of partial outputs with the other warp.",
       "A warp can now finish its own slice of output. Sharing source data costs less here than repeatedly sharing partial results.",
       "grid",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Save normalizing until the last tile",
-      "Suppose a query has processed tiles with weighted sum 8 and weight total 2. Add another tile with sum 10 and weight total 1, assuming the same maximum. The running values become 18 and 3. Keep the numerator unnormalized as the tiles arrive, and divide the finished row once to get 6.",
+      "Suppose a query has processed tiles with weighted sum 8 and weight total 2. Add another tile with sum 10 and weight total 1, assuming the same maximum. The running values become 18 and 3. Keep the numerator unnormalized as the tiles arrive, and divide the finished row once to get 6.\n\nA weight tells how much of a value goes into a query’s output. The final weighted average needs a shared **denominator**, the sum of all the weights for that query. In the picture the first tile’s numerator is 8 and its denominator is 2. If you divide immediately, you get 4, but that still needs to be combined with the next tile.\n\nKeep the weighted sum in numerator form so the second tile can simply contribute another 10. The new denominator of 3 tells you when and how to divide. The two methods give the same average. The revised schedule saves some separate scalar arithmetic, which matters because the GPU can perform the big matrix multiplications on specialized hardware much more quickly than ordinary operations.",
       "When a larger maximum arrives, older sums still need rescaling. Deferring the division cuts operations handled outside the fast matrix multiplication units.",
       "flow",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Rotate the work partition in backward",
-      "A backward pass computes how changes to the loss should flow to the inputs. Query-row workers would each generate partial gradients for some of the same keys and values. Algorithm 2 uses workers for columns instead. Each owns the gradients of its keys and values. Multiple column workers can still update the gradient of one query block.",
+      "A backward pass computes how changes to the loss should flow to the inputs. Query-row workers would each generate partial gradients for some of the same keys and values. Algorithm 2 uses workers for columns instead. Each owns the gradients of its keys and values. Multiple column workers can still update the gradient of one query block.\n\nA **gradient** tells us how changing part of the calculation would change the training loss. In forward computation, one query reads many keys, so query rows make convenient independent output slices. In backward computation, a key receives information from the queries that used it. With column ownership, one worker can gather all the contributions for that key and its corresponding value, but the query gradients are shared. Think of every query as getting back a collection of corrections, one from each worker that processed its keys.",
       "An atomic add makes each accumulation count even when updates happen concurrently. Figure 2 compares the separate schedules for forward and backward.",
       "grid",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Leave future tiles unread where possible",
-      "In a causal decoder, a word may attend only to its place and earlier places. A tile above the diagonal can contain only forbidden future keys, so the algorithm can skip it. A tile crossing the diagonal needs masking for its upper part. Other tiles can be used without inspecting each position for that rule.",
+      "In a causal decoder, a word may attend only to its place and earlier places. A tile above the diagonal can contain only forbidden future keys, so the algorithm can skip it. A tile crossing the diagonal needs masking for its upper part. Other tiles can be used without inspecting each position for that rule.\n\nRead the causal mask as the schedule of what a decoder may know at each word. “Library” can see itself, but “noon” is still in the future relative to it. A tile with “library” on the query side and only later words on the key side has no legal work. In a diagonal tile, some rows may have legal keys where other rows cannot look. This is why the implementation still needs a finer check for tiles on the boundary.",
       "This speedup comes from the attention pattern already required by the model. No permitted pair is approximated.",
       "filter",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Measure improvement during model training",
-      "On eight A100 GPUs, Table 1 compares end-to-end throughput for GPT-style models. For a 2.7 billion parameter run with an 8,192-token context, the reported speeds were 80 trillion operations per second per GPU without FlashAttention, 175 with the first version and 225 with the second. At 2,048 tokens the corresponding values were closer.",
+      "On eight A100 GPUs, Table 1 compares end-to-end throughput for GPT-style models. For a 2.7 billion parameter run with an 8,192-token context, the reported speeds were 80 trillion operations per second per GPU without FlashAttention, 175 with the first version and 225 with the second. At 2,048 tokens the corresponding values were closer.\n\nThe paper expresses these rates in **TFLOPs/s per GPU**, or trillions of floating-point operations per second assigned to one GPU. Throughput is how much work gets done in a given time. At longer contexts, there are more pairs for attention to compare, so attention often occupies more of each training step. Improving that phase can therefore have a larger effect even though the model still spends time in its other layers. The table tests that particular hardware and training setup.",
       "The gain depends on how attention competes with all the other model layers. Table 1 measures model throughput, while Figures 4–6 isolate the attention kernel.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Tune tiles to the actual hardware",
-      "A larger tile can reuse more loaded data, but it also needs more space for scores and temporary values. If a GPU runs short of registers, some of those values spill to slower memory and the expected gain can disappear. The authors typically tune row and column sizes using choices of 64 or 128.",
+      "A larger tile can reuse more loaded data, but it also needs more space for scores and temporary values. If a GPU runs short of registers, some of those values spill to slower memory and the expected gain can disappear. The authors typically tune row and column sizes using choices of 64 or 128.\n\nA **register** is tiny working storage close to the arithmetic units. More query rows and key columns can help a worker reuse data, but each additional cell can require temporary state. If a block gets too large, either it spills values out or there is space for fewer simultaneous workers. Choose the parameters together. The size that works for short value vectors may use too much storage when the model uses wider vectors at each position.",
       "A good tile balances reuse, local memory capacity and the number of workers that fit at once. The paper tests different head widths and GPUs rather than claiming one universal size.",
       "stack",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "Two forward workers each handle a different query row with the same list of keys. Must they exchange their softmax sums?",
-    "No. Each probability distribution belongs to one query row. They can read the same keys and normalize independently."
+    "No. Each probability distribution belongs to one query row. They can read the same keys and normalize independently.\n\nSuppose one row reads three keys with unnormalized weights of 1, 2 and 1, while the other gets 2, 1 and 3. The two workers divide by 4 and 6 respectively. Exchanging denominators would mix up two different query distributions even though they read the same keys."
   ]
 }

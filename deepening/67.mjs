@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Use parallel workers for latency or for agreement',page:1,ref:'Workflow: Parallelization',
-      text:'The article distinguishes sectioning from voting. For a room reservation request, independent reviewers might check date, headcount, and accessibility simultaneously. For a disputed date, several reviewers might instead work on the same question and vote. Move through an invented three-worker trace to compare the division of work, the slowest currently completed worker, and the differing results of two routing choices.',
+      text:"The article distinguishes sectioning from voting. For a room reservation request, independent reviewers might check date, headcount, and accessibility simultaneously. For a disputed date, several reviewers might instead work on the same question and vote. Move through an invented three-worker trace to compare the division of work, the slowest currently completed worker, and the differing results of two routing choices.\nIn the first stages the bars represent different checks, and each check must finish before combining the result. In the final state they represent several judgments about one value. Read the labels before comparing the two kinds of parallel work.",
       figure:{
         label:'Worker snapshot',min:1,max:4,step:1,value:2,h:255,
         alt:'Bars fill as independent workers finish. In the last view three result chips group under their voted date.',
@@ -41,7 +41,7 @@ export default {
     },
     {
       heading:'Find when a cheap routing decision pays off',page:1,ref:'Workflow: Routing',
-      text:'Routing sends cases to specialized follow-up instructions, tools, or models. Suppose a toy batch contains ten requests. A large path costs five credits per request and a small path costs one. Routing itself costs one credit per request. If six requests can safely take the small path, the combined cost is 36 credits, compared with 50 for the all-large path. The savings disappear if routing sends answers to unsuitable branches.',
+      text:"Routing sends cases to specialized follow-up instructions, tools, or models. Suppose a toy batch contains ten requests. A large path costs five credits per request and a small path costs one. Routing itself costs one credit per request. If six requests can safely take the small path, the combined cost is 36 credits, compared with 50 for the all-large path. The savings disappear if routing sends answers to unsuitable branches.\nThe routing charge is incurred for every request in the example. Sending only two requests to the cheap path saves eight credits on model choice and adds ten in classification, so it costs two credits more overall.",
       figure:{
         label:'Routing mix',kind:'bars',names:['Router','Small','Large'],
         frames:[[0,0,50],[10,2,40],[10,6,20]],
@@ -51,7 +51,7 @@ export default {
     },
     {
       heading:'Decide when a failed check should stop a chain',page:1,ref:'Workflow: Prompt chaining',
-      text:'Prompt chaining gives one model call’s output to the next. A program-controlled gate can reject an invalid intermediate result before any downstream action uses it. A toy receipt workflow must extract the amount, check that a currency is present, and write a record. If the extraction says only 30, recording the result could corrupt a report that combines amounts across currencies.',
+      text:"Prompt chaining gives one model call’s output to the next. A program-controlled gate can reject an invalid intermediate result before any downstream action uses it. A toy receipt workflow must extract the amount, check that a currency is present, and write a record. If the extraction says only 30, recording the result could corrupt a report that combines amounts across currencies.\nThe missing field is a reason to stop rather than guess a currency. If the receipt has both USD and EUR amounts, even an extracted currency symbol needs to be tied to the amount recorded in the next step.",
       figure:{
         label:'Validation state',kind:'tokens',names:['Extract','Currency','Store'],
         frames:[[2,1,0],[2,3,0],[2,2,4]],
@@ -61,7 +61,7 @@ export default {
     },
     {
       heading:'Choose a tool interface that prevents ambiguity',page:1,ref:'Appendix 2 · Prompt engineering your tools',
-      text:'A tool needs input fields the model can supply reliably as its context changes. Anthropic describes a file-operations example where using absolute paths reduced errors after moving across directories. Here, an invented editing session begins in the project root and then switches to a reports folder. The same relative path refers to two different targets after the switch, while a root-qualified path still names the intended report.',
+      text:"A tool needs input fields the model can supply reliably as its context changes. Anthropic describes a file-operations example where using absolute paths reduced errors after moving across directories. Here, an invented editing session begins in the project root and then switches to a reports folder. The same relative path refers to two different targets after the switch, while a root-qualified path still names the intended report.\nThe environment’s working directory can change between calls, while a path written earlier in the conversation stays the same string. One reason to specify full locations is that the model may otherwise act on a path whose meaning quietly changed.",
       figure:{
         label:'Path resolution',kind:'tokens',names:['Root','Change dir','Relative','Absolute'],
         frames:[[2,0,1,0],[2,2,3,0],[2,2,3,4]],
@@ -71,7 +71,7 @@ export default {
     },
     {
       heading:'Budget for a route that may need human input',page:1,ref:'Agents · Working with human input and stopping conditions',
-      text:'An agent can choose its own steps while a program limits the time or actions. In an invented event-booking task it can inspect three venue listings, but its final choice depends on whether the guest needs step-free entry. The agent can gather comparable facts and pause when the missing preference would change the booking. A working limit bounds the cost of any later search.',
+      text:"An agent can choose its own steps while a program limits the time or actions. In an invented event-booking task it can inspect three venue listings, but its final choice depends on whether the guest needs step-free entry. The agent can gather comparable facts and pause when the missing preference would change the booking. A working limit bounds the cost of any later search.\nCompare the inventory of information with the action gate. It is possible to have every public fact about the venues and still lack the private constraint that decides between them. Asking for that constraint is part of finishing the task correctly.",
       figure:{
         label:'Decision readiness',kind:'tiles',names:['Listings','Needs known','Book action'],
         frames:[[1,0,0],[3,0,0],[3,1,1]],

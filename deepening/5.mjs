@@ -10,7 +10,7 @@ export default {
       "text": "A model sees the ferry notice “the ferry leaves from the north pier.” Assume the sampler has selected “north” for prediction. Now keep the correct target fixed and switch how it appears in the input. In the BERT recipe examined by RoBERTa, 80 percent of selected positions get the mask symbol, 10 percent get a randomly sampled vocabulary token and 10 percent stay unchanged.",
       "page": 2,
       "ref": "§2 · Masked Language Model",
-      "after": "All three versions contribute a prediction loss on the original “north”. Across the full corpus about 15 percent of positions are selected at all, so the 80 percent figure applies only to that subset.",
+      "after": "All three versions contribute a prediction loss on the original “north”. Across the full corpus about 15 percent of positions are selected at all, so the 80 percent figure applies only to that subset.\n\nAt the unchanged setting the original word is visible, yet it still receives a loss because the sampler chose that position. This is why looking for the printed mask symbols cannot tell you every position on which the original method trains. Position selection and input replacement are two decisions.",
       "figure": {
         "label": "Visible northern clue",
         "min": 1,
@@ -41,7 +41,7 @@ export default {
       "text": "RoBERTa’s reimplementation compares dynamic and static masking under controlled conditions. The median SQuAD 2.0 F1 increases from 78.3 to 78.7 with dynamic masks. Matched MultiNLI accuracy drops from 84.3 to 84.0, and SST-2 rises from 92.5 to 92.9. A tenth of a point here is a reported difference between medians, without enough context to treat it as a decisive win.",
       "page": 4,
       "ref": "§4.1 · Table 1",
-      "after": "The authors choose dynamic masks for their practicality and comparable results. One overall winner would conceal the variation across tasks.",
+      "after": "The authors choose dynamic masks for their practicality and comparable results. One overall winner would conceal the variation across tasks.\n\nLook at the matched MultiNLI frame after SQuAD. The bars reverse their order even though the training intervention is identical. It is better to describe dynamic masking as comparable on these tests than to use the highest difference alone as evidence that it always improves accuracy.",
       "figure": {
         "label": "Dynamic versus static masks",
         "kind": "bars",
@@ -76,7 +76,7 @@ export default {
       "text": "The original method sometimes joins document segments from different documents to make negative next-sentence examples. RoBERTa compares that to using full contiguous sentences per input and dropping the auxiliary classifier. In a toy notice, preserve the order of “ferry leaves” and “pier opens” as inside one document. When the first notice ends, a full-sentences pack can continue with a new document marked off explicitly.",
       "page": 5,
       "ref": "§4.2 · Table 2",
-      "after": "The choice of which examples fit in the input can change what context the mask sees. Isolating an objective change takes a comparison that holds input formatting steady.",
+      "after": "The choice of which examples fit in the input can change what context the mask sees. Isolating an objective change takes a comparison that holds input formatting steady.\n\nMark the winter notice as a new document, even if it begins with the same word as the ferry notice. A source boundary distinguishes “another sentence nearby” from “another sentence in this notice.” That is the reason the two packing rules can give a masked position different kinds of context.",
       "figure": {
         "label": "Packing two notices",
         "kind": "tokens",
@@ -127,7 +127,7 @@ export default {
       "text": "A million steps at 256 sequences process about 256 million sequences. The paper compares that with 125,000 steps at roughly two thousand sequences and 31,000 at roughly eight thousand, so all three budgets are in the same neighborhood. Learning rates are tuned for each batch size. The table therefore reports a combination of grouping and optimizer choices under a roughly fixed processing budget.",
       "page": 6,
       "ref": "§4.3 · Table 3",
-      "after": "The middle setting gives the lowest held-out perplexity in this table. The largest batch is a practical choice for later experiments without dominating every small-scale result.",
+      "after": "The middle setting gives the lowest held-out perplexity in this table. The largest batch is a practical choice for later experiments without dominating every small-scale result.\n\nThe largest batch makes many fewer adjustments for the same rough number of sequences. It also uses a different learning rate. This makes the reported comparison a choice among working schedules. It does not show what would happen if the batch changed and each other optimizer setting were frozen.",
       "figure": {
         "label": "Matched-budget batch study",
         "kind": "bars",
@@ -166,7 +166,7 @@ export default {
       "text": "Imagine a ferry stop named “Café”. In UTF-8, the final accented letter uses two bytes. A byte-level tokenizer can represent each byte even if its vocabulary contains no whole “Café” piece. When training observes frequent byte sequences, it merges some into reusable subwords. At decoding, concatenating the original bytes before converting to text can recover the accent.",
       "page": 6,
       "ref": "§4.4 · Text encoding",
-      "after": "The exact splits depend on the learned vocabulary. The sketch shows the raw bytes and an illustrative merge rather than claiming RoBERTa uses these exact pieces.",
+      "after": "The exact splits depend on the learned vocabulary. The sketch shows the raw bytes and an illustrative merge rather than claiming RoBERTa uses these exact pieces.\n\nA frequent byte pattern may become one vocabulary piece, while an unfamiliar pattern is represented by several pieces. You can verify the fallback by joining all five raw bytes in the diagram. The accent survives this round trip even if it has never been assigned a dedicated word-level token.",
       "figure": {
         "label": "How an accent survives",
         "kind": "tokens",

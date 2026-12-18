@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"One extreme weight can shift all the decoded values",
       page:4,ref:"§3 · 4-bit NormalFloat Quantization",
-      text:"Take a weight of 0.30 in a frozen block and let one other value determine its maximum magnitude. To show the scaling effect, use a tiny invented codebook with nonnegative levels 0, 0.25, 0.5, 0.75 and 1, with symmetric negative levels. Divide 0.30 by the maximum, choose the nearest code and multiply back. The small weight is fixed while the rest of the block changes its effective precision.",
+      text:"Take a weight of 0.30 in a frozen block and let one other value determine its maximum magnitude. To show the scaling effect, use a tiny invented codebook with nonnegative levels 0, 0.25, 0.5, 0.75 and 1, with symmetric negative levels. Divide 0.30 by the maximum, choose the nearest code and multiply back. The small weight is fixed while the rest of the block changes its effective precision.\nAt a maximum of two, 0.30 first becomes 0.15 and rounds up to 0.25, then decodes as 0.50. At a maximum of three, it becomes 0.10 and rounds to zero in this toy codebook. Only the other weight changed.",
       figure:{
  label:'Block maximum',min:1,max:5,step:1,value:2,h:259,
  alt:'A fixed weight is compared with shifting decoded grid levels and a marked nearest code.',
@@ -21,7 +21,7 @@ export default {
     },
     {heading:"How to read double quantization in reverse",
       page:5,ref:"§3 · Double Quantization and QLoRA",
-      text:"During storage, encode each group of weights and record its first-level scale. Before encoding those scales with 8-bit floats, subtract their mean because they are positive constants. During inference or training, first decode and recenter the scale, then use it to decode the actual weight. For a toy centered value of 0.2 and a mean of 1.8, the reconstructed scale is 2.0. A weight representative of 0.25 then yields 0.50.",
+      text:"During storage, encode each group of weights and record its first-level scale. Before encoding those scales with 8-bit floats, subtract their mean because they are positive constants. During inference or training, first decode and recenter the scale, then use it to decode the actual weight. For a toy centered value of 0.2 and a mean of 1.8, the reconstructed scale is 2.0. A weight representative of 0.25 then yields 0.50.\nThink of a code decoding twice in two different units. The first decoding gives part of the scale description. Only after putting the mean back do you have the number needed to convert the normalized weight code to a weight in the original block’s units.",
       figure:{
   "kind": "tokens",
   "label": "Decode in reverse",
@@ -66,7 +66,7 @@ export default {
     },
     {heading:"Why tiny adapters do not make tiny activations",
       page:4,ref:"§2–3 · Memory Requirement of PEFT and QLoRA Finetuning",
-      text:"A trainable adapter can be small even when the input to it is large. To learn the adapter’s matrix factors you still need information about its incoming activations and the gradient of the layer’s output. The paper gives an example on LLaMA 7B with approximately 26 MB of LoRA parameters and 567 MB of LoRA input gradients. With checkpointing the latter averages 18 MB per sequence.",
+      text:"A trainable adapter can be small even when the input to it is large. To learn the adapter’s matrix factors you still need information about its incoming activations and the gradient of the layer’s output. The paper gives an example on LLaMA 7B with approximately 26 MB of LoRA parameters and 567 MB of LoRA input gradients. With checkpointing the latter averages 18 MB per sequence.\nThe 26 MB and 567 MB figures measure different things. The first records the learned values that can be saved with the adapter. The second represents working information used during training. Reducing one does not imply a comparable reduction in the other.",
       figure:{
   "kind": "bars",
   "label": "Selected memory terms",
@@ -99,7 +99,7 @@ export default {
     },
     {heading:"What is actually paged during a memory spike?",
       page:5,ref:"§3 · Paged Optimizers",
-      text:"Imagine a GPU with room for a frozen model, its current activation buffers and two chunks of optimizer state. Loading a longer example briefly consumes the room for one state chunk. Unified memory can move pages from GPU RAM to CPU RAM during that spike and bring them back when the optimizer needs them. The model still needs enough room for the active layer computation itself.",
+      text:"Imagine a GPU with room for a frozen model, its current activation buffers and two chunks of optimizer state. Loading a longer example briefly consumes the room for one state chunk. Unified memory can move pages from GPU RAM to CPU RAM during that spike and bring them back when the optimizer needs them. The model still needs enough room for the active layer computation itself.\nA useful way to inspect the picture is to follow the same state page across time. It starts in GPU memory, gets displaced when working tensors need space, and is needed again before a later parameter update. Moving it postpones its residency rather than deleting the information.",
       figure:{
   "kind": "tiles",
   "label": "Optimizer residency",
@@ -132,7 +132,7 @@ export default {
     },
     {heading:"Look past the average five-shot score",
       page:8,ref:"§4–5 · Table 4",
-      text:"Table 4 reports a mean MMLU of 53.0 for bfloat16 LoRA and 53.1 for NF4 with double quantization across eight model-size and training-data settings. Individual comparisons move in either direction. For LLaMA 7B trained on FLAN v2, bfloat16 gives 45.6 and NF4 gives 44.5. For 65B trained on FLAN v2, the corresponding scores are 62.5 and 63.9.",
+      text:"Table 4 reports a mean MMLU of 53.0 for bfloat16 LoRA and 53.1 for NF4 with double quantization across eight model-size and training-data settings. Individual comparisons move in either direction. For LLaMA 7B trained on FLAN v2, bfloat16 gives 45.6 and NF4 gives 44.5. For 65B trained on FLAN v2, the corresponding scores are 62.5 and 63.9.\nA model’s base size and instruction data determine which comparison cell to read before checking the mean. Averages describe the selected mixture of settings. A group of small gains can balance losses in configurations that matter more for one team.",
       figure:{
   "kind": "bars",
   "label": "Compare within setup",

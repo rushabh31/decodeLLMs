@@ -44,6 +44,10 @@ for (const c of selected) {
     assert.equal(new URL(p.source).protocol, 'https:')
     assert([p.title,p.intro,p.authors,p.takeaway,p.check?.question,p.check?.answer].every(nonempty), c.id + ' missing metadata, takeaway or transfer question')
     const html = addOutline(article(p,depth))
+    const opening=html.slice(html.indexOf('</h1>'),html.indexOf('id="contents"'))
+    assert.equal(opening.match(/<p class="intro">/g)?.length,p.intro.trim().split(/\n+/).length,c.id+' introduction before outline')
+    assert(!html.includes('<p></p>'),c.id+' empty paragraph')
+    assert(!/<meta name="description" content="[^"]*\n/.test(html),c.id+' use the opening paragraph as the page description')
     assert.equal(html.match(/href="#step-/g)?.length, p.sections.filter(s => s.heading).length, c.id + ' outline')
     sections=p.sections
     for(const s of sections)if(s.heading)assert(s.figure?.label,c.id+' missing interactive concept diagram in '+s.heading)

@@ -1,6 +1,6 @@
 export default {
   heading:'Try scoring a theater answer two ways',
-  text:'This invented problem has six rows of eight seats. Inspect four sampled responses. Give one point for a correct count and one for putting the reasoning in the required section.',
+  text:"This invented problem has six rows of eight seats. Inspect four sampled responses. Give one point for a correct count and one for putting the reasoning in the required section.\n\nStart at the response with the requested format. The bars separate **what answer it gave** from **how it presented the answer**. Before moving on, predict what happens if the count stays correct but the format changes. Then compare it with a reply that uses the right format and gives 42. The toy points make it easy to see how either condition can change the total by one.",
   figure:{
     label:'Inspect a response',alt:'Two displayed rewards add to the total for the selected answer.',note:'The real R1-Zero report combines accuracy and format rewards. The binary scale here is for the exercise.',
     min:1,max:4,step:1,value:2,h:235,
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return ['Correct count without the requested format earns 1.','Correct count in the requested format earns 2.','Incorrect count in the requested format earns 1.','Incorrect count without the requested format earns 0.'][v-1];}
   },
-  after:'The first and third responses tie for different reasons. The reward formula determines what the training group can distinguish.'
+  after:"The first and third responses tie for different reasons. The reward formula determines what the training group can distinguish.\n\nIf you changed the format term to half a point, those two replies would stop tying. The checker could now deliver a clearer preference for the correct answer. The paper’s weighting is part of its training design, and different weights could teach a different balance."
 };

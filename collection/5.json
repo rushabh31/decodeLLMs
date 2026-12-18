@@ -5,11 +5,11 @@
   "authors": "Yinhan Liu et al.",
   "concept": "Encoder pretraining",
   "headline": "How much can a better practice schedule change?",
-  "intro": "A reader fills blanks in the same article several times. If every copy hides the same words, the reader practices the same clues repeatedly. What changes if the hidden words move and the reading pile grows?",
+  "intro": "A reader fills blanks in the same article several times. If every copy hides the same words, the reader practices the same clues repeatedly. What changes if the hidden words move and the reading pile grows?\n\nRoBERTa keeps the general idea of BERT, a reader that fills in missing parts of text. The paper asks whether the way that reader practices has been holding it back.",
   "sections": [
     [
       "Change the blank on the next visit",
-      "The sentence “the ferry leaves from the north pier” can hide “ferry” on one visit and “north” on the next. The model predicts each missing token using the surrounding visible pieces. In dynamic masking, the blank is sampled when the example is served, so revisiting identical text can produce a different training question.",
+      "The sentence “the ferry leaves from the north pier” can hide “ferry” on one visit and “north” on the next. The model predicts each missing token using the surrounding visible pieces. In dynamic masking, the blank is sampled when the example is served, so revisiting identical text can produce a different training question.\n\nThe model works with tokens, the word pieces used as its basic units. Treat “ferry” and “north” as single tokens for this example. When “ferry” is hidden, “leaves” and “pier” can help identify what kind of thing leaves. When “north” is hidden, words before and after the gap help identify what sort of modifier fits. The same written sentence can create quite different learning problems.\n\nDuring training, take the original spelling as the answer key for each position chosen. The model compares all its guesses with that answer and adjusts its learned settings, called weights. With a fixed mask, revisiting a given copy repeats its question. With dynamic masking, the choice of position can change on each visit.",
       "The setup initially compares static mask variants with dynamic masking. The paper adopts dynamic masking after finding comparable or slightly better downstream scores.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Let full stretches of text share space",
-      "BERT included a classification task asking if one segment follows another. RoBERTa tests training formats that drop this task. A full-sentences input can pack multiple consecutive sentences, keeping text order within a document and optionally crossing a document boundary to fill the length limit. Its learning target is still the masked words.",
+      "BERT included a classification task asking if one segment follows another. RoBERTa tests training formats that drop this task. A full-sentences input can pack multiple consecutive sentences, keeping text order within a document and optionally crossing a document boundary to fill the length limit. Its learning target is still the masked words.\n\nThe older BERT method pairs two pieces of text and supplies another label that says whether one followed the other. For example, a model might see a sentence about the ferry next to either the rest of the notice or an unrelated description. That label gives it one more practice problem on top of filling in words.\n\nRoBERTa tests what changes when the practice focuses on missing words in packed stretches of real text. Reading “the north pier” after “the ferry has moved” gives a masked word nearby clues about subject and place. The distinction matters because an experiment can change the auxiliary labeling task and also make the remaining input richer. A score change by itself cannot separate those effects.",
       "The study changes input format as well as the auxiliary target in some comparisons. Those comparisons must be read together.",
       "stack",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Broaden the material and train for longer",
-      "The reader starts on books and Wikipedia. The final runs add news, stories and web text. A larger and more varied pool gives the model more contexts in which “pier” might appear. The authors also look at the batch size, which is the number of sequences used to estimate one training update.",
+      "The reader starts on books and Wikipedia. The final runs add news, stories and web text. A larger and more varied pool gives the model more contexts in which “pier” might appear. The authors also look at the batch size, which is the number of sequences used to estimate one training update.\n\nA batch is a group of examples used to calculate one update. Suppose two notices both contain “pier” in unrelated contexts. A batch combines the learning signals from both notices before changing the weights, instead of changing them immediately after the first. The size of that group affects how noisy each update is, as well as how many updates fit into a fixed amount of data.\n\nThe paper also uses a larger text collection, known as a corpus. More books and web pages can give the reader more distinct practice questions. Keeping a record of the amount of text, the number of sequences per batch and the number of updates helps explain which changes produced a different training schedule.",
       "Training data, batch size and total schedule all affect the final model. The paper compares these choices before combining them.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Compare input formats before making a conclusion",
-      "Table 2 compares BERT’s segment pairs, sentence pairs, full sentences and document-contained sentences. Single sentence pairs were weaker on several development tasks. The longer full-sentence and document formats without next-sentence prediction matched or improved several scores. This makes sequence construction part of the explanation for why the auxiliary training target could be removed.",
+      "Table 2 compares BERT’s segment pairs, sentence pairs, full sentences and document-contained sentences. Single sentence pairs were weaker on several development tasks. The longer full-sentence and document formats without next-sentence prediction matched or improved several scores. This makes sequence construction part of the explanation for why the auxiliary training target could be removed.\n\nThe key control keeps the sentence-pair format while removing the next-sentence prediction objective. That comparison asks what the extra prediction task contributes when the amount and arrangement of context stay similar. Full sentences and document-contained sentences address another question.\n\nThey change what the model can see around a gap, especially when both clues are in the same notice. A document boundary prevents a phrase from one unrelated source from acting as though it explained a gap in another when the single-document format is used.",
       "The results concern the variants tested at base model scale. Removal and packing are independent knobs in principle.",
       "fork",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Relate update count to examples actually seen",
-      "With a larger batch the model sees more sequences per update. RoBERTa compares batches of 256, 2,000 and 8,000 with adjusted learning rates and steps so the number of sequences consumed is comparable. It checks held-out language-modeling perplexity and downstream development scores. The results support using large batches under their tuned settings.",
+      "With a larger batch the model sees more sequences per update. RoBERTa compares batches of 256, 2,000 and 8,000 with adjusted learning rates and steps so the number of sequences consumed is comparable. It checks held-out language-modeling perplexity and downstream development scores. The results support using large batches under their tuned settings.\n\nPerplexity is a way to express uncertainty on held-out text, material that was set aside instead of used to adjust the model. Lower perplexity means the model assigns higher probability to the target tokens on average.\n\nCheck it alongside downstream task scores, since predicting missing words and assigning sentiment labels are related but separate jobs. The comparison also tunes the learning rate, which is the size of each adjustment. A larger batch is useful only with the rest of the training schedule taken into account.",
       "The useful comparison is total data processed and training configuration. Matching the number of optimizer updates alone would change the total examples.",
       "grid",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the benchmark with the training recipe in view",
-      "The best submitted RoBERTa configuration reports an 88.5 GLUE score. The individual ablations are development-set comparisons and have different uses from the leaderboard result. For example, adding data and training longer improves several tasks in Table 4. Table 5 compares strong systems but also describes when ensembles or extra task data are used.",
+      "The best submitted RoBERTa configuration reports an 88.5 GLUE score. The individual ablations are development-set comparisons and have different uses from the leaderboard result. For example, adding data and training longer improves several tasks in Table 4. Table 5 compares strong systems but also describes when ensembles or extra task data are used.\n\nA leaderboard combines artifacts from several experiments. A final submission may use extra labeled task data or an ensemble, a group of models whose predictions are combined. A development score from one smaller run can instead help diagnose a training change with fewer moving parts.\n\nFor example, when comparing the effect of a longer schedule, first use scores for the same task and evaluation set. Then ask whether the same improvement survives across tasks. The public aggregate reflects the entire submitted system.",
       "A leaderboard result supplies evidence about the configured system. The controlled experiments are better evidence about its individual choices.",
       "flow",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Explain why byte encoding matters for the same sentence",
-      "RoBERTa replaces the original tokenizer with a byte-level subword vocabulary. A tokenizer splits text into pieces the model can index. Starting from bytes makes it possible to encode unusual characters with sequences of known pieces. That prevents a novel ferry name from requiring a special unknown token in the byte-level representation.",
+      "RoBERTa replaces the original tokenizer with a byte-level subword vocabulary. A tokenizer splits text into pieces the model can index. Starting from bytes makes it possible to encode unusual characters with sequences of known pieces. That prevents a novel ferry name from requiring a special unknown token in the byte-level representation.\n\nA byte is a small unit into which ordinary computer text can be encoded. A byte-based tokenizer first has a way to describe any spelling at the byte level. Its learned merges then shorten common sequences into convenient pieces.\n\nChanging this design affects how many token positions a notice occupies. If an unusual stop name takes more pieces than a common name, the visible sequence changes length, but it can still retain the original spelling. The model’s ability to understand the unusual name remains a separate question.",
       "Vocabulary changes affect sequence length and embedding size. The paper reports small mixed effects in its initial comparison before choosing the scheme.",
       "flow",
       [
@@ -170,6 +170,6 @@
   ],
   "check": [
     "Why would ten copies with one fixed mask each differ from resampling a mask indefinitely?",
-    "The fixed copies can vary the questions, but after their set is made they repeat it. Resampling can create new questions on later visits."
+    "The fixed copies can vary the questions, but after their set is made they repeat it. Resampling can create new questions on later visits.\n\nA set of fixed copies can be perfectly adequate if it already covers the questions you need. The benefit of resampling is that it can keep exploring other combinations without storing a large, permanent collection of masked copies."
   ]
 }

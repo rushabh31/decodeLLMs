@@ -8,7 +8,7 @@
   "sections": [
     [
       "Read the whole contest statement",
-      "A contest problem describes inputs, outputs, and limits on their size. Suppose it asks for the first repeated word in a list. A valid program needs to parse the input, preserve the requested order, and handle a long list within the time limit. AlphaCode gives the statement to a trained code model and samples possible programs from it.",
+      "A contest problem describes inputs, outputs, and limits on their size. Suppose it asks for the first repeated word in a list. A valid program needs to parse the input, preserve the requested order, and handle a long list within the time limit. AlphaCode gives the statement to a trained code model and samples possible programs from it.\nA problem statement is an agreement about what the program should do. It gives the shape of the input, the meaning of the requested output, and limits large enough to rule out some slow solutions. In the repeated-word example, “first” could mean the earliest word whose second occurrence has appeared while reading.\nAn input such as red, blue, red, blue supports returning red. Longer lists add a practical concern. Rechecking every earlier word for every new word can become much slower than remembering already-seen words in a set. A model candidate must therefore satisfy both the meaning of the task and its limits.",
       "Several programs can solve a problem with different algorithms. The example outputs only give preliminary evidence.",
       "flow",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Reject drafts that fail public tests",
-      "The model can sample many different programs for the same statement. Some produce nonsense or use a wrong assumption. Running the public example tests removes candidates that already fail the cases everyone can see. Survivors deserve further consideration, yet different candidates can pass the same examples while disagreeing about an unseen input.",
+      "The model can sample many different programs for the same statement. Some produce nonsense or use a wrong assumption. Running the public example tests removes candidates that already fail the cases everyone can see. Survivors deserve further consideration, yet different candidates can pass the same examples while disagreeing about an unseen input.\nA public example gives an input and its expected output in the contest statement. AlphaCode runs sampled programs on those examples before selecting final submissions. If a program answers blue to the simple red example, it already has evidence of a mismatch and can be removed.\nPassing the few visible cases proves less. Suppose two drafts agree that red repeats first in one list. On red, blue, blue, red, one might choose red as the earliest word that repeats anywhere, while the other chooses blue as the first observed recurrence. A hidden test can show that only one implements the intended definition.",
       "The filter improves use of the submission budget. It cannot prove that all remaining solutions are correct.",
       "filter",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Spend submissions on different behavior",
-      "Sending near-identical survivors wastes chances when their common strategy is wrong. AlphaCode groups remaining programs by their outputs on additional inputs. A representative from one group may use a different interpretation from a representative in another group. Choosing distinct groups therefore covers more plausible behaviors within the fixed number of allowed submissions.",
+      "Sending near-identical survivors wastes chances when their common strategy is wrong. AlphaCode groups remaining programs by their outputs on additional inputs. A representative from one group may use a different interpretation from a representative in another group. Choosing distinct groups therefore covers more plausible behaviors within the fixed number of allowed submissions.\nClustering groups programs by a pattern of outputs on a shared set of inputs. It looks at behavior rather than comparing code text. Two differently written drafts can produce the same pattern, while a small change in condition can create a different pattern across several cases.\nPicking one program per cluster helps risk management when the hidden tests are unknown. If the chosen outputs in one cluster are wrong for the real task, sending more members of that group can repeat the mistake. Distinct groups cover more interpretations, even though none is guaranteed to be correct.",
       "Two programs with very different spelling can produce the same outputs and land together.",
       "fork",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Pretrain on code and specialize for contests",
-      "The system uses encoder-decoder Transformers. It pretrains on public source code and then fine-tunes on competitive programming problems paired with submitted solutions. The CodeContests collection includes natural-language statements, public and private tests, and correct and wrong programs where available. The contest examples make the later sampling distribution more relevant to difficult algorithmic puzzles.",
+      "The system uses encoder-decoder Transformers. It pretrains on public source code and then fine-tunes on competitive programming problems paired with submitted solutions. The CodeContests collection includes natural-language statements, public and private tests, and correct and wrong programs where available. The contest examples make the later sampling distribution more relevant to difficult algorithmic puzzles.\nPretraining exposes the model to general code structure before this competition task. Fine-tuning continues training on a more specific collection. An encoder represents the problem statement for a decoder, which then generates the program from that context.\nContest examples provide practice turning size constraints and formal input-output descriptions into algorithms. They also contain wrong programs, which are useful only when the training setup recognizes their labels or purpose. The data describe actual program attempts, and the evaluation still has to confirm which generated ones work on a given problem.",
       "Metadata conditioning and tailored sampling are additional choices. They help shape the candidates drawn from the model.",
       "stack",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Distinguish samples from allowed submissions",
-      "AlphaCode first filters using example tests. It groups surviving candidates by their behavior on generated inputs and tries to avoid spending the budget on many programs from one group. The 10@k metric means draw up to k candidates and submit up to ten selected programs to the hidden tests. It tests both search quality and the system's selection rule.",
+      "AlphaCode first filters using example tests. It groups surviving candidates by their behavior on generated inputs and tries to avoid spending the budget on many programs from one group. The 10@k metric means draw up to k candidates and submit up to ten selected programs to the hidden tests. It tests both search quality and the system's selection rule.\nIn 10@k, k counts candidates generated for consideration. The ten counts choices that can reach the hidden checker. Increasing k can add promising candidates to the pool while preserving the final cap. If a correct candidate enters the pool but is dropped by the filter or selector, the problem remains unsolved.\nA program is selected using evidence the system can compute before the final evaluation. Its membership in a cluster and its public-test results help decide, but they do not provide access to the hidden correct outputs. The metric therefore combines finding good drafts with prioritizing them under limited information.",
       "By contrast, pass at k credits any correct candidate among all draws. That gives extra information unavailable when real submissions are scarce.",
       "filter",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Compare contest rank and held-out solve rate",
-      "The authors simulate ten Codeforces competitions and submit chosen programs to the platform. Under their estimated time and submission penalties, AlphaCode averages a top 54.3% placement. Table 5 separately reports a 29.6% held-out CodeContests solve rate for the 41B model with clustering, using up to 100,000 candidate samples and ten selected submissions per problem.",
+      "The authors simulate ten Codeforces competitions and submit chosen programs to the platform. Under their estimated time and submission penalties, AlphaCode averages a top 54.3% placement. Table 5 separately reports a 29.6% held-out CodeContests solve rate for the 41B model with clustering, using up to 100,000 candidate samples and ten selected submissions per problem.\nA contest rank depends on what other competitors solved and on the scoring rules, including timing and submission penalties. A held-out solve rate instead asks how many tasks in a specified dataset were resolved under a defined candidate and submission budget. Read top 54.3% as a placement among competitors, not as the percentage of problems solved.\nThe 29.6% result belongs to the given held-out configuration. It answers how that model and selection method did on those tasks. Changing the number of generated programs or the definition of a passing test changes what the rate measures.",
       "A contest rank reflects difficulty, opponent performance, and penalty assumptions. A solve rate answers a different question.",
       "route",
       [
@@ -110,7 +110,7 @@
     ],
     [
       "Understand the scale and limits of search",
-      "More samples make it more likely that a good solution appears, but require significant generation and execution. Figure 6 plots solve rate as the sample budget changes. The selection pipeline helps the system benefit from more draws while keeping the number of final submissions small. Results depend on the model, the tests, and whether generated inputs separate behaviors.",
+      "More samples make it more likely that a good solution appears, but require significant generation and execution. Figure 6 plots solve rate as the sample budget changes. The selection pipeline helps the system benefit from more draws while keeping the number of final submissions small. Results depend on the model, the tests, and whether generated inputs separate behaviors.\nSampling is drawing a possible program from the model’s probability distribution. More draws can uncover a rarely proposed solution. They can also use substantial compute to produce versions of the same wrong approach. Test execution and clustering add their own work after generation.\nGenerated inputs provide leverage when they separate drafts that look equivalent on the public cases. If all new cases repeat the easy example’s structure, they may collapse truly different behavior into one cluster. A large sample count is valuable only if the system can uncover instructive differences or otherwise choose useful candidates.",
       "An inefficient algorithm can pass easy examples and still fail the judge on large inputs. Behavioral diversity cannot replace coverage.",
       "stack",
       [
@@ -149,7 +149,7 @@
       "34.2%"
     ]
   ],
-  "intro": "You have time to try thousands of solutions to a programming puzzle but the contest allows only a few submissions. How do you decide which candidates deserve a chance?",
+  "intro": "You have time to try thousands of solutions to a programming puzzle but the contest allows only a few submissions. How do you decide which candidates deserve a chance?\nTwo contestants might agree on every example in the statement and disagree on the first hidden case about a tie. Choosing ten rewrites of one algorithm spends ten slots on the same risk. AlphaCode tests more inputs before deciding which programs to send.",
   "aside": [
     "Rank is better when smaller",
     "The 54.3% ranking is the fraction of contestants ahead in the estimated setup, so a smaller percentage would place the system higher. It is not the fraction of test problems solved."
@@ -175,6 +175,6 @@
   ],
   "check": [
     "All surviving candidates print the same outputs on every generated input. Will submitting ten of their variants offer much diversity?",
-    "The observed behaviors are identical, so those tests give no evidence that the variants hedge different mistakes. A richer set of test inputs or a different behavior group would make the submissions less redundant."
+    "The observed behaviors are identical, so those tests give no evidence that the variants hedge different mistakes. A richer set of test inputs or a different behavior group would make the submissions less redundant.\nTry adding a boundary case, a tie, or an input that exposes a difference in complexity. If output patterns still agree, you may need another way to tell candidates apart, such as checking which ones finish within the allowed time."
   ]
 }

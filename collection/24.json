@@ -9,7 +9,7 @@
   "sections": [
     [
       "Try several solutions to one question",
-      "A policy is a model’s rule for assigning probabilities to possible replies. During reinforcement learning, the policy samples several versions of its answer. In a toy theater with six rows of eight seats, two replies might finish with 48 and one might say 42. An automatic answer checker assigns a reward of one to each correct reply and zero to the other.",
+      "A policy is a model’s rule for assigning probabilities to possible replies. During reinforcement learning, the policy samples several versions of its answer. In a toy theater with six rows of eight seats, two replies might finish with 48 and one might say 42. An automatic answer checker assigns a reward of one to each correct reply and zero to the other.\n\nTo see what gets repeated, write the same question above each of three empty answer boxes. Each time, the model begins with the question and predicts a small piece of text, called a **token**. It adds that piece to what it has written and predicts the next one from the longer prefix. Sampling means drawing choices from the model’s probabilities, so the routes can diverge even when their starting text is identical.\n\nNow give the three completed replies to the checker. One might have reached 42 by counting only seven places in each row. The checker sees that 42 disagrees with 48. It gives that reply a lower score without working out which row was miscounted.",
       "DeepSeek-R1-Zero starts from the pretrained DeepSeek-V3 base. The format of its response is specified, but solution steps are learned through practice.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Compare each answer with its peers",
-      "The average reward for the toy group [1, 1, 0] is two thirds. A correct reply is one third above that average, while the wrong reply is two thirds below. Group Relative Policy Optimization, or GRPO, also divides by the spread in scores and constrains the update. It uses those relative differences to shape probabilities of replies from the same prompt.",
+      "The average reward for the toy group [1, 1, 0] is two thirds. A correct reply is one third above that average, while the wrong reply is two thirds below. Group Relative Policy Optimization, or GRPO, also divides by the spread in scores and constrains the update. It uses those relative differences to shape probabilities of replies from the same prompt.\n\nImagine you can choose which whole attempts to show the model when it practices this problem again. The two replies that reached 48 are evidence in favor of their sampled choices, and the reply that reached 42 gives evidence in the other direction. GRPO makes this decision by using the group average as a **baseline**, a local point of comparison. Dividing by the spread puts the difference in units that account for how varied this group’s scores were.\n\nDuring training, the changes affect the stored numbers inside the model, called its weights. When someone later asks a fresh question, the deployed model uses its learned probabilities to write an answer. That ordinary writing step does not require a training group or an answer key.",
       "If every reply gets the same score, the rewards cannot distinguish them within that group. A prompt supplies useful relative feedback when attempts differ.",
       "merge",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Reward an answer without dictating its route",
-      "Imagine one response multiplies six by eight in one line. A slower response adds eight six times, then checks the count by multiplication. If both finish at 48 in the required format, the rule-based reward need not distinguish their methods. Over many harder problems, longer responses can help the model explore alternatives or check an intermediate result before it commits.",
+      "Imagine one response multiplies six by eight in one line. A slower response adds eight six times, then checks the count by multiplication. If both finish at 48 in the required format, the rule-based reward need not distinguish their methods. Over many harder problems, longer responses can help the model explore alternatives or check an intermediate result before it commits.\n\nStart with a question that requires one operation and imagine choosing between two equally short answers. The automatic reward sees little difference between a correct count obtained by multiplication and the same count obtained by repeated addition. Now change the theater so two seats in each row are broken. A reply may work out 48 first and then realize that it must subtract twelve, leaving 36. Reusing an intermediate count can help even though the reward still arrives at the end.\n\nThe training report measures how long sampled replies get and gives examples of revisions in the written work. Those observations describe the output people can read. A visible sentence about checking a calculation is useful evidence only when we can also inspect what the model checked.",
       "The report observes longer responses and visible revisions during training. A correct ending alone cannot validate every earlier claim in the generated explanation.",
       "loop",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Add examples for readable work",
-      "The final R1 system uses several stages, shown in Figure 2. It introduces thousands of curated cold-start examples to make reasoning outputs more readable before its first reasoning reinforcement run. Later it samples from the resulting model, filters the results for quality and mixes accepted reasoning samples with regular writing and conversation examples for another round of supervised training.",
+      "The final R1 system uses several stages, shown in Figure 2. It introduces thousands of curated cold-start examples to make reasoning outputs more readable before its first reasoning reinforcement run. Later it samples from the resulting model, filters the results for quality and mixes accepted reasoning samples with regular writing and conversation examples for another round of supervised training.\n\nThe cold-start demonstrations teach the model what a usable explanation looks like before it explores on its own. For the theater example, one might name the row count, multiply by the number per row, and say which seats are excluded. After reinforcement learning, the successful sampled replies supply a much larger source of examples. Filtering turns those generated attempts into targets the model can imitate. Including general examples at this stage also teaches it what to do when the user simply wants directions to the theater.",
       "Supervised fine-tuning asks the model to predict the tokens of a chosen example directly. Reward-based training scores samples that the policy produced itself.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Match the reward to the task",
-      "There is a straightforward rule for checking the theater count. A useful reply to a request for writing advice requires a different assessment. In the final training stage, the paper combines verifiable tasks with general prompts using learned reward models. Helpfulness is judged on the final response, whereas the safety assessment considers the entire generated response including its visible reasoning.",
+      "There is a straightforward rule for checking the theater count. A useful reply to a request for writing advice requires a different assessment. In the final training stage, the paper combines verifiable tasks with general prompts using learned reward models. Helpfulness is judged on the final response, whereas the safety assessment considers the entire generated response including its visible reasoning.\n\nSuppose two advice replies are both grammatically sound. One answers the request and the other changes the subject. A good training signal must notice that difference even though neither ends in a number we can compare. A **reward model** learns to score such responses from examples of judgments. It can make mistakes when a polished answer appears more useful than it really is. Keeping verifiable tasks in the training mix lets the authors use direct checks wherever those are available.",
       "The first reasoning stage uses language consistency as an additional signal. It improved readability in the authors’ setting with a small performance trade-off in an ablation.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read what changed across stages",
-      "Table 3 shows AIME 2024 single-attempt results of 77.9% for R1-Zero, 59.0% for the first R1 intermediate and 79.8% for final R1. The first intermediate comes after cold-start training, so the stage-by-stage values show a temporary accuracy trade-off rather than an uninterrupted rise. Over the same comparison, general instruction-following and preference results also improve.",
+      "Table 3 reports one-attempt results on the 2024 American Invitational Mathematics Examination, or AIME. R1-Zero scored 77.9%, the first R1 intermediate scored 59.0%, and the final R1 scored 79.8%. The first intermediate comes after cold-start training, so the stage-by-stage values show a temporary accuracy trade-off rather than an uninterrupted rise. Over the same comparison, general instruction-following and preference results also improve.\n\nA stage score combines everything that has changed by that point. The first intermediate checkpoint follows a style-oriented supervised phase, while later stages add reinforcement and another supervised mix. A model can give clearer replies with fewer arithmetic successes at one stage. To interpret the table, compare checkpoints on the same test and then separately inspect instruction following. Neither score reveals whether a particular improvement came from better arithmetic or a better way of finding the final answer.",
       "AIME answers are competition-math integers, while the preference benchmarks use different evaluation signals. A gain in either measure supplies a specific kind of evidence.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Teach a smaller model with selected solutions",
-      "Distillation uses a larger model’s behavior as supervision for a smaller one. Here the study fine-tunes smaller Qwen and Llama base models on the curated R1-stage dataset. They learn to imitate successful text, including its reasoning style, rather than running the full reinforcement procedure again from each small checkpoint. A small model’s gains test how much useful behavior the teacher’s data can carry.",
+      "Distillation uses a larger model’s behavior as supervision for a smaller one. Here the study fine-tunes smaller Qwen and Llama base models on the curated R1-stage dataset. They learn to imitate successful text, including its reasoning style, rather than running the full reinforcement procedure again from each small checkpoint. A small model’s gains test how much useful behavior the teacher’s data can carry.\n\nFor a small student, the examples function like a stack of solved practice questions. At one prediction position, it reads “six rows of” and is asked to continue with the reference text. Later positions let it practice checking the subtotal and stating the final count. This does not transfer the teacher’s weights. It uses the teacher’s selected outputs as training evidence, so the student can only learn practices that its capacity and the chosen examples support.",
       "The paper also compares a smaller model’s direct reinforcement learning to distillation. The data and teacher are important ingredients, so the result does not isolate a universal rule for small models.",
       "flow",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A reply says 48, but the line before it claims that six times eight is 42. Will a final-answer checker catch that?",
-    "It can reward the final number without catching the earlier arithmetic error. A separate step check would be needed to verify the explanation."
+    "It can reward the final number without catching the earlier arithmetic error. A separate step check would be needed to verify the explanation.\n\nApply the toy rubric one feature at a time. Check that 48 is the final answer, then check whether the reply uses the required section. Both conditions can pass even when the supporting arithmetic is wrong. To catch that mismatch, the training system would need an additional label for the faulty line."
   ]
 }

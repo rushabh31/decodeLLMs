@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Track three source blocks through the ring",
-      "text": "Our toy book is split into three chunks, A, B and C, with a device for each chunk’s queries. All devices start by drawing on their local keys and values. Rotate those blocks one seat forward, A to B, B to C and C to A. At the next round the query for chunk A sees keys from C. The query never changes device, and its running attention totals stay local even when the whole book is eventually consulted.",
+      "text": "Our toy book is split into three chunks, A, B and C, with a device for each chunk’s queries. All devices start by drawing on their local keys and values. Rotate those blocks one seat forward, A to B, B to C and C to A. At the next round the query for chunk A sees keys from C. The query never changes device, and its running attention totals stay local even when the whole book is eventually consulted.\n\nEvery color visits A once by the last frame. Be careful to count the first round using its local source, which is a real attention calculation, rather than starting the count after the first transfer.",
       "page": 4,
       "ref": "§3 · Figure 2",
       "figure": {
@@ -35,7 +35,7 @@ export default {
     },
     {
       "heading": "Merge weighted evidence after a block arrives out of order",
-      "text": "Suppose blocks A and C give equal-sized key sets for the local query but different log scores. In this invented one-query example, A contributes value 4 with unnormalized mass 2 and C contributes value 10 with mass 1. After receiving both, keep the weighted sum 2 × 4 + 1 × 10 = 18 and the total mass 3. This yields an output of 6 regardless of which block arrived first.",
+      "text": "Suppose blocks A and C give equal-sized key sets for the local query but different log scores. In this invented one-query example, A contributes value 4 with unnormalized mass 2 and C contributes value 10 with mass 1. After receiving both, keep the weighted sum 2 × 4 + 1 × 10 = 18 and the total mass 3. This yields an output of 6 regardless of which block arrived first.\n\nIf you normalize C alone, its output is 10. After A arrives, C contributes only one third of the total mass. That is why averaging 10 and 4 equally would overstate C’s influence.",
       "page": 6,
       "ref": "§3 · Algorithm 1",
       "figure": {
@@ -74,7 +74,7 @@ export default {
     },
     {
       "heading": "Estimate how a link affects the minimum block size",
-      "text": "For the paper’s simple overlap model, divide device arithmetic rate by one-way link bandwidth to get a token threshold. Suppose instead of a real accelerator we have a toy sustained rate of 240 billion operations a second. If the link carries 2 billion bytes a second, the threshold is about 120 tokens. At 1 billion bytes a second it is about 240 tokens. Doubling the block size may hide the transfer but consumes more memory.",
+      "text": "For the paper’s simple overlap model, divide device arithmetic rate by one-way link bandwidth to get a token threshold. Suppose instead of a real accelerator we have a toy sustained rate of 240 billion operations a second. If the link carries 2 billion bytes a second, the threshold is about 120 tokens. At 1 billion bytes a second it is about 240 tokens. Doubling the block size may hide the transfer but consumes more memory.\n\nA threshold of 120 is an approximate minimum in this model, not a special legal sequence length. Smaller blocks may run on the system and simply expose more communication time.",
       "page": 5,
       "ref": "§3 · Table 2 and overlap bound",
       "figure": {
@@ -113,7 +113,7 @@ export default {
     },
     {
       "heading": "Distinguish activation savings from parameter sharing",
-      "text": "The ring shards token positions. If one host can retain activations for 64,000 positions at a particular model size, eight hosts can cover 512,000 in the schematic case because each keeps its own 64,000. They still need access to model weights and communicate blocks. The paper combines its position sharding with other techniques that separately spread weights, optimizer memory or compute across devices.",
+      "text": "The ring shards token positions. If one host can retain activations for 64,000 positions at a particular model size, eight hosts can cover 512,000 in the schematic case because each keeps its own 64,000. They still need access to model weights and communicate blocks. The paper combines its position sharding with other techniques that separately spread weights, optimizer memory or compute across devices.\n\nThe example of eight shards gives each chip a piece with the same length as the isolated 64,000-token allocation. It does not duplicate the full 512,000-token sequence eight times.",
       "page": 7,
       "ref": "§5.1 · Table 3",
       "figure": {
@@ -148,7 +148,7 @@ export default {
     },
     {
       "heading": "Ask what the long-context retrieval result proves",
-      "text": "The authors fine-tune a LLaMA-13B model on 32 A100 GPUs with training context capped at 512,000 tokens by their budget. Their line-retrieval task inserts a number into a long input and checks whether the model can return it. This stresses finding one distant fact. It puts less pressure on combining evidence across multiple chapters or resolving contradictory details. A longer model context makes such tasks possible to test, but each task needs its own evidence.",
+      "text": "The authors fine-tune a LLaMA-13B model on 32 A100 GPUs with training context capped at 512,000 tokens by their budget. Their line-retrieval task inserts a number into a long input and checks whether the model can return it. This stresses finding one distant fact. It puts less pressure on combining evidence across multiple chapters or resolving contradictory details. A longer model context makes such tasks possible to test, but each task needs its own evidence.\n\nAn exact retrieval check can tell whether the inserted line remained accessible. To test synthesis, ask a separate question whose answer needs two separated facts and score whether both appear in the reasoning.",
       "page": 9,
       "ref": "§5.4 · Figure 3",
       "figure": {

@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"How many accepted explanations can be guesses?",
       page:7,ref:"§4.4 · Natural language reasoning and Table 1",
-      text:"Imagine 100 multiple-choice attempts. Thirty have reliable reasoning and all thirty reach the correct answer. The other seventy guess uniformly across five options, so about fourteen reach that same finish by chance. Vary the guessers’ correctness probability to represent an easier or harder way to eliminate options. STaR’s answer-key filter accepts successful guesses alongside sound traces.",
+      text:"Imagine 100 multiple-choice attempts. Thirty have reliable reasoning and all thirty reach the correct answer. The other seventy guess uniformly across five options, so about fourteen reach that same finish by chance. Vary the guessers’ correctness probability to represent an easier or harder way to eliminate options. STaR’s answer-key filter accepts successful guesses alongside sound traces.\nAt 20 percent guess accuracy, fourteen of the seventy guessing attempts pass. Add thirty sound solutions and the accepted pile contains forty-four examples. Thirty of those forty-four, about 68 percent, are sound under the example’s assumptions. Filtering improves the pool without making it clean.",
       figure:{
  label:'Guess accuracy (%)',min:0,max:40,step:5,value:20,h:250,
  alt:'A fixed column of accepted sound traces and a growing column of lucky correct guesses feed an answer filter.',
@@ -21,7 +21,7 @@ export default {
     },
     {heading:"Discover which example families enter the next round",
       page:4,ref:"§3.3 · Algorithm 1",
-      text:"Suppose a training batch has seven simple addition problems and three with a carry across two columns. The latest model gets six simple problems right and misses every hard one. Without hints, its training pool contains examples only of the easy type. If rationalization repairs two of the three hard cases, both join the final pool in the same input format as the other six.",
+      text:"Suppose a training batch has seven simple addition problems and three with a carry across two columns. The latest model gets six simple problems right and misses every hard one. Without hints, its training pool contains examples only of the easy type. If rationalization repairs two of the three hard cases, both join the final pool in the same input format as the other six.\nThe right-hand bar tracks the difficult group. It can remain empty for the first unhinted pass even though questions of that type exist in the original dataset. A repair changes what the model practices, not merely how many rows of a familiar exercise it sees.",
       figure:{
   "kind": "bars",
   "label": "Accepted examples",
@@ -54,7 +54,7 @@ export default {
     },
     {heading:"Which model generates examples and which gets trained?",
       page:3,ref:"§3.1 · Rationale Generation Bootstrapping",
-      text:"Start from M₀. It generates the first selected set, which you use to fine-tune a copy of M₀ into M₁. Next M₁ generates a new selected dataset. Fine-tune another copy of M₀ to produce M₂. The carried information is the new demonstrations created by the latest model. The fine-tuning weights themselves always start from the base checkpoint in this algorithm.",
+      text:"Start from M₀. It generates the first selected set, which you use to fine-tune a copy of M₀ into M₁. Next M₁ generates a new selected dataset. Fine-tune another copy of M₀ to produce M₂. The carried information is the new demonstrations created by the latest model. The fine-tuning weights themselves always start from the base checkpoint in this algorithm.\nM₁ serves as a teacher for the next round and M₀ supplies the weights that get copied before its next student trains. Following these roles separately helps explain how the training loop can improve without accumulating each round of optimizer updates on the same checkpoint.",
       figure:{
   "kind": "tokens",
   "label": "Follow both paths",
@@ -99,7 +99,7 @@ export default {
     },
     {heading:"When one extra digit blocks the curriculum",
       page:6,ref:"§4.3 · Figure 4",
-      text:"Add 99 + 47. After 9 + 7 = 16, the next column must handle 9 + 4 + 1 = 14, producing another carry. A model that reliably handles the first column but fails the second can get every long example wrong. The unhinted dataset would omit that class. A hint of 146 can help it reconstruct both carries and produce a candidate to check.",
+      text:"Add 99 + 47. After 9 + 7 = 16, the next column must handle 9 + 4 + 1 = 14, producing another carry. A model that reliably handles the first column but fails the second can get every long example wrong. The unhinted dataset would omit that class. A hint of 146 can help it reconstruct both carries and produce a candidate to check.\nThe first carry marks a ten added to the next column. Calculating 9 + 4 alone gives 13, which would write the wrong tens digit. The observed answer 146 supplies a clue that the missing extra one should have affected that column.",
       figure:{
   "kind": "tokens",
   "label": "Follow the carries",
@@ -144,7 +144,7 @@ export default {
     },
     {heading:"The test measures accuracy and data coverage separately",
       page:7,ref:"§4.4 · Table 1",
-      text:"On CommonsenseQA the version without rationalization reaches 68.8 percent development accuracy, with rationales covering 69.7 percent of the training dataset. The final variant with rationalization reaches 72.5 percent, with 86.7 percent total coverage. Its 86.7 consists of 78.2 percent unhinted accepted examples and another 8.5 percent rationalized examples. These proportions describe different trained variants and their resulting datasets.",
+      text:"On CommonsenseQA the version without rationalization reaches 68.8 percent development accuracy, with rationales covering 69.7 percent of the training dataset. The final variant with rationalization reaches 72.5 percent, with 86.7 percent total coverage. Its 86.7 consists of 78.2 percent unhinted accepted examples and another 8.5 percent rationalized examples. These proportions describe different trained variants and their resulting datasets.\nRead the rows horizontally. Direct training used the correct final answers available for all examples. A STaR row uses only the problems with surviving explanations, which can be fewer in number. Its gain says that those chosen traces changed the useful training supervision.",
       figure:{
   "kind": "bars",
   "label": "Development and coverage",

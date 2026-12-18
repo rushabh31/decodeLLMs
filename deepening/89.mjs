@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Reconstruct the score used to rank candidate traces",
-      "text": "The authors weighted four proxies for reasoning trace quality. In this invented comparison, one solution uses frequent validation words, another has more connective phrases, and a third scores evenly across dimensions. Move between traces to track how the weighted components produce different totals. Scores for the four inputs are simplified values from zero to one.",
+      "text": "The authors weighted four proxies for reasoning trace quality. In this invented comparison, one solution uses frequent validation words, another has more connective phrases, and a third scores evenly across dimensions. Move between traces to track how the weighted components produce different totals. Scores for the four inputs are simplified values from zero to one.\nCalculate one trace’s weighted score by multiplying each subscore by its weight and adding contributions. Two candidates can have the same total even when one emphasizes explanatory links and the other distributes its strengths evenly. A tie leaves room to inspect which has the clearer mathematical justification.",
       "page": 5,
       "ref": "§3.1.2 · Reasoning chain construction",
       "figure": {
@@ -43,7 +43,7 @@ export default {
     },
     {
       "heading": "Separate a problem’s difficulty from a trace’s quality",
-      "text": "A toy problem asks for the sum of the first ten odd numbers. A shallow model tries four times and fails each time. A stronger reference model succeeds in two of 32 draws, so the problem meets the paper’s two-pass rule for one pool. A candidate trace still needs a sound argument, such as showing how each odd number enlarges a perfect square.",
+      "text": "A toy problem asks for the sum of the first ten odd numbers. A shallow model tries four times and fails each time. A stronger reference model succeeds in two of 32 draws, so the problem meets the paper’s two-pass rule for one pool. A candidate trace still needs a sound argument, such as showing how each odd number enlarges a perfect square.\nThe two stages answer different questions. The first removes prompts a smaller model solves quickly. The second looks for a few successful advanced attempts that could supply useful demonstrations. Reaching the review stage means a question qualifies for closer inspection. It says nothing yet about the correctness of any particular generated proof.",
       "page": 4,
       "ref": "§3.1.1 · Two difficulty filters",
       "figure": {
@@ -86,7 +86,7 @@ export default {
     },
     {
       "heading": "Vary the backbone with the same fine-tuning data",
-      "text": "In Figure 6 the paper trains different sizes of the Qwen2.5-Instruct family on the same 800 examples. Reported AIME24 accuracy rises from 2.5% at 3B to 63.3% at 32B and 68.3% at 72B. For MATH500 the reported 32B and 72B values are 95.6% and 94.8%.",
+      "text": "In Figure 6 the paper trains different sizes of the Qwen2.5-Instruct family on the same 800 examples. Reported AIME24 accuracy rises from 2.5% at 3B to 63.3% at 32B and 68.3% at 72B. For MATH500 the reported 32B and 72B values are 95.6% and 94.8%.\nChanging the backbone means changing the model to which the same fine-tuning examples are applied. The AIME curve shows a broad improvement across the displayed sizes. MATH500 can have a different shape once values approach the top of its scale. Read the two tests as different measures of the resulting skill.",
       "page": 9,
       "ref": "§6.3.4 · Figure 6",
       "figure": {
@@ -125,7 +125,7 @@ export default {
     },
     {
       "heading": "Read a curation ablation under controlled size",
-      "text": "The authors compare 500-example sets at differing difficulty levels and generate solutions with DeepSeek-R1 for each. Their Advanced-500 run reaches 51.5% on AIME2024 and 91.2% on MATH500. If an imagined larger archive mixes easy answers with difficult examples, its raw size alone does not predict whether it supplies the useful reasoning patterns.",
+      "text": "The authors compare 500-example sets at differing difficulty levels and generate solutions with DeepSeek-R1 for each. Their Advanced-500 run reaches 51.5% on AIME2024 and 91.2% on MATH500. If an imagined larger archive mixes easy answers with difficult examples, its raw size alone does not predict whether it supplies the useful reasoning patterns.\nKeeping all three training sets at 500 examples prevents the largest batch from automatically having the most data. The advanced-set result suggests the kind of mathematics exercised also matters. There can still be differences in topic mix or the teacher traces, so this comparison is informative without being a perfect single-variable experiment.",
       "page": 8,
       "ref": "§6.3.2 · Figure 4",
       "figure": {
@@ -160,7 +160,7 @@ export default {
     },
     {
       "heading": "Spot an overlap a text filter could miss",
-      "text": "The paper removes benchmark overlaps using n-gram matching, where an n-gram is a short sequence of adjacent words. An invented benchmark item asks for the product of two integers listed in a certain order. A verbatim copy can have strong overlap. A paraphrase with reversed order can ask the same mathematical question despite sharing fewer word sequences.",
+      "text": "The paper removes benchmark overlaps using n-gram matching, where an n-gram is a short sequence of adjacent words. An invented benchmark item asks for the product of two integers listed in a certain order. A verbatim copy can have strong overlap. A paraphrase with reversed order can ask the same mathematical question despite sharing fewer word sequences.\nAn n-gram is a run of adjacent words or tokens. Reordering the same problem can break many matches even when its underlying equation is unchanged. For checking independence in a research evaluation, use textual deduplication and also ask whether benchmark questions can be reconstructed from very similar sources.",
       "page": 4,
       "ref": "§3.1.1 · Deduplication against evaluation benchmarks",
       "figure": {

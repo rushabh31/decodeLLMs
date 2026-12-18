@@ -5,11 +5,11 @@
   "authors": "Shih-Yang Liu et al.",
   "concept": "Weight decomposition",
   "headline": "Can an adapter tune length and direction separately?",
-  "intro": "Imagine adapting a model feature as if you were adjusting an arrow. It can point at a new target, grow longer, or both. DoRA gives those two changes separate routes.",
+  "intro": "Imagine adapting a model feature as if you were adjusting an arrow. It can point at a new target, grow longer, or both. DoRA gives those two changes separate routes.\nWe will follow a two-number weight column so you can see which part of a model update changes its strength and which part changes what it responds to.",
   "sections": [
     [
       "Read a weight column as an arrow",
-      "A weight matrix applies many learned projections. Take one column containing the toy entries 3 and 4. Its length is 5, and its unit direction is [0.6, 0.8], which has length one. Together they recover the column by multiplying the direction by 5. DoRA applies this decomposition column by column to the pretrained weight matrix.",
+      "A weight matrix applies many learned projections. Take one column containing the toy entries 3 and 4. Its length is 5, and its unit direction is [0.6, 0.8], which has length one. Together they recover the column by multiplying the direction by 5. DoRA applies this decomposition column by column to the pretrained weight matrix.\nA weight is a learned number that helps turn earlier signals into later ones. A matrix arranges many such numbers in rows and columns. For a toy layer receiving two features, a column [3, 4] weights the first feature by 3 and the second by 4 when forming one output. Draw the column as an arrow that goes three units right and four units up. The Pythagorean theorem gives its length as the square root of 9 + 16, which is 5.\nDividing each coordinate by 5 reduces the arrow to length one. That is its unit direction. You can recover both coordinates by multiplying that arrow by its length again.",
       "A column’s direction sets the proportions between its entries. Its magnitude controls their joint scale.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Try two independent changes",
-      "Raise the magnitude from 5 to 10 while holding the direction fixed and the weights become 6 and 8. Rotate the unit direction to [0.8, 0.6] while holding the original length and the weights become 4 and 3. Both movements can be useful, so DoRA learns the magnitude directly and learns a low-rank update for the directional part.",
+      "Raise the magnitude from 5 to 10 while holding the direction fixed and the weights become 6 and 8. Rotate the unit direction to [0.8, 0.6] while holding the original length and the weights become 4 and 3. Both movements can be useful, so DoRA learns the magnitude directly and learns a low-rank update for the directional part.\nThe two adjustments answer different questions. Suppose a pair of features is already combined in a useful ratio, but the layer needs a stronger response. Use the same direction [0.6, 0.8] and grow the length. For an input signal [1, 1], doubling the column from [3, 4] to [6, 8] doubles the combined output from 7 to 14.\nRotating the column to [4, 3] instead keeps the response to [1, 1] at 7. It changes the response to [1, 0] from 3 to 4. Making the features count in different proportions is the work of direction.",
       "The new direction must be normalized before multiplying by the magnitude. Otherwise increasing its raw length would change the final scale twice.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Reassemble before using the layer",
-      "A low-rank adapter expresses a correction as the product of two smaller matrices. DoRA adds this correction to the original direction’s unnormalized matrix, normalizes each updated column, then applies its learned magnitude. The finished object is an ordinary weight matrix again. This lets a deployment that can store the merged weights run the original style of layer calculation.",
+      "A low-rank adapter expresses a correction as the product of two smaller matrices. DoRA adds this correction to the original direction’s unnormalized matrix, normalizes each updated column, then applies its learned magnitude. The finished object is an ordinary weight matrix again. This lets a deployment that can store the merged weights run the original style of layer calculation.\nFollow the original [3, 4] column through the adaptation. If the low-rank correction supplies [1, 0], the new raw direction is [4, 4]. Divide it by its own length so it points diagonally with length one. Now multiply by the learned magnitude, which might still be 5. That gives about [3.54, 3.54].\nAn adapter is the small trainable part added to adapt a larger model. Here it changes the direction’s starting numbers, while the magnitude is stored separately. Once training is done, assembling the effective column produces a pair of weight values that an ordinary layer can use directly.",
       "The trainable factors are small, but normalization and magnitude scaling affect the effective weight. The final difference from the base need not itself have the chosen low rank.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "What the geometry probe measured",
-      "The authors compare relative changes in column magnitudes with changes in direction across layers of full fine-tuning and LoRA. They quantify direction change with cosine similarity, which compares vector bearings. Figure 2 plots the two changes for attention query weights. LoRA often raises both changes together, while full adaptation can show more varied trade-offs. DoRA’s decomposition is designed to broaden those choices.",
+      "The authors compare relative changes in column magnitudes with changes in direction across layers of full fine-tuning and LoRA. They quantify direction change with cosine similarity, which compares vector bearings. Figure 2 plots the two changes for attention query weights. LoRA often raises both changes together, while full adaptation can show more varied trade-offs. DoRA’s decomposition is designed to broaden those choices.\nCosine similarity is one if two nonzero arrows point exactly in the same direction, even when one is twice as long. A right angle gives zero. This lets the authors track a directional change on its own axis and separately ask how much each column’s length moved. The plotted points sample layers and moments during training, so an observed relationship reflects the particular models and recipes tested. It motivates the split into separate controls without requiring every layer to change in the same pattern.",
       "The scatter shows associations in selected checkpoints and modules. It motivates a parameterization without proving that one geometric pattern causes higher accuracy.",
       "grid",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "How the direction is made trainable",
-      "Initializing the low-rank correction at zero and the new magnitudes at the original column norms reproduces the pretrained weights at the start. If a raw updated column is [4, 3], its norm is again 5. A learned magnitude of 7 therefore gives [5.6, 4.2]. The paper’s §4.3 memory-saving approximation treats the norm as a constant during backpropagation to reduce memory overhead.",
+      "Initializing the low-rank correction at zero and the new magnitudes at the original column norms reproduces the pretrained weights at the start. If a raw updated column is [4, 3], its norm is again 5. A learned magnitude of 7 therefore gives [5.6, 4.2]. The paper’s §4.3 memory-saving approximation treats the norm as a constant during backpropagation to reduce memory overhead.\nTo initialize a converted layer safely, begin with no directional correction and each magnitude set to the length of the original column. That makes normalization and rescaling undo each other at the first forward pass. Later, backpropagation computes which changes could reduce the training loss. The paper tests a memory-saving calculation that uses the current norm in the forward direction but does not propagate a derivative through how that norm changes. This can alter the gradient even though the resulting forward weight still has its intended length.",
       "The forward pass still evaluates the updated norm. The approximation changes which dependencies contribute to the training gradient.",
       "flow",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare accuracy at similar parameter budgets",
-      "Table 1 averages eight commonsense task accuracies for LLaMA-7B. LoRA scores 74.7% with 0.83% trainable parameters. DoRA scores 78.4% with 0.84%, while half-rank DoRA scores 77.5% with 0.43%. The direction factors and extra column magnitudes jointly determine how many parameters are trained. The baseline figures for these earlier LLaMA models are taken from another study.",
+      "Table 1 averages eight commonsense task accuracies for LLaMA-7B. LoRA scores 74.7% with 0.83% trainable parameters. DoRA scores 78.4% with 0.84%, while half-rank DoRA scores 77.5% with 0.43%. The direction factors and extra column magnitudes jointly determine how many parameters are trained. The baseline figures for these earlier LLaMA models are taken from another study.\nThe trainable percentage uses the whole original model as a common denominator. A comparison of 0.83 and 0.84 percent is therefore a much closer match on number of fitted values than a comparison with all weights updated. The 3.7 percentage-point accuracy difference between 74.7 and 78.4 is an average across the tested reasoning tasks. Look at the selected base models, training data and task mix before treating this aggregate as the performance of every fitted variant.",
       "Scores are benchmark averages for specified task mixtures and models. They do not measure hardware cost or guarantee gains on new training settings.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "When might a smaller rank still work?",
-      "The rank controls the flexibility of the direction’s correction. At very low rank, many possible directional changes cannot be expressed through the factors. Independent magnitudes still let the method adjust column scales. Figure 5 compares LoRA and DoRA over several rank settings and shows a wider gap at low ranks in that study. The paper also tries tuning magnitude for more projections than direction.",
+      "The rank controls the flexibility of the direction’s correction. At very low rank, many possible directional changes cannot be expressed through the factors. Independent magnitudes still let the method adjust column scales. Figure 5 compares LoRA and DoRA over several rank settings and shows a wider gap at low ranks in that study. The paper also tries tuning magnitude for more projections than direction.\nA rank-one correction is built from a single shared input direction and a single output direction. Every affected output column can get a different amount of that same input-direction change. Additional rank gives the adapter more independent ways to reshape the full matrix. DoRA’s per-column magnitudes can still vary separately when the directional update is kept small. A comparison at low rank therefore tests whether those extra scales provide useful capacity where a compact matrix correction is constrained.",
       "Changing which modules receive updates can shift the trade-off between quality, runtime and storage even at the same nominal rank.",
       "filter",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A weight column has the correct direction but its length is too small. What can DoRA change on its own?",
-    "It can increase only the learned column magnitude. The normalized direction remains the same, so every coordinate grows by the same factor."
+    "It can increase only the learned column magnitude. The normalized direction remains the same, so every coordinate grows by the same factor.\nFor the example unit direction [0.6, 0.8], moving the magnitude from 5 to 7 gives [4.2, 5.6]. Both entries grow by the same factor. If the desired change were [3, 6], keeping the direction fixed could not produce it because the two entries would need different relative changes."
   ]
 }

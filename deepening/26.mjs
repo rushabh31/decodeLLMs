@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Can a distant holiday notice reach a local layer?",
-      "text": "Take six toy token positions. The word “holiday” sits at position 1 and “open” at position 6. A causal local window of three positions lets position 6 read positions 4, 5 and 6 directly. On a global layer, position 5 can read position 1 because that key sits earlier. The next local layer can read the resulting state at position 5, which can carry the distant clue. Follow that path without ever allowing a position to read a future token.",
+      "text": "Take six toy token positions. The word “holiday” sits at position 1 and “open” at position 6. A causal local window of three positions lets position 6 read positions 4, 5 and 6 directly. On a global layer, position 5 can read position 1 because that key sits earlier. The next local layer can read the resulting state at position 5, which can carry the distant clue. Follow that path without ever allowing a position to read a future token.\n\nThe selector changes the path an earlier fact can take, not the word order of the announcement. If position five never learned the holiday clue during the global step, later local attention has nothing about the holiday to inherit from it.",
       "page": 2,
       "ref": "§2 · Local sliding window and global attention",
       "figure": {
@@ -37,7 +37,7 @@ export default {
     },
     {
       "heading": "Estimate the effect of shrinking only the local window",
-      "text": "The architecture alternates local and global attention. In a large full prefix, reducing the width of the local window can reduce the number of local key positions per query. Global layers still use the original span. Table 10 changes the local span at inference in the 9B model and reports validation perplexities of 1.63, 1.63 and 1.64 for widths 4,096, 2,048 and 1,024.",
+      "text": "The architecture alternates local and global attention. In a large full prefix, reducing the width of the local window can reduce the number of local key positions per query. Global layers still use the original span. Table 10 changes the local span at inference in the 9B model and reports validation perplexities of 1.63, 1.63 and 1.64 for widths 4,096, 2,048 and 1,024.\n\nThe bars measure how many positions can fit inside each layer’s field of view. Perplexity is measured on held-out data. Seeing a large change in key count beside a small score change is the point of the comparison.",
       "page": 5,
       "ref": "§5 · Table 10",
       "figure": {
@@ -72,7 +72,7 @@ export default {
     },
     {
       "heading": "Distinguish a stable test score from a high one",
-      "text": "The team compares MMLU scores under twelve combinations of prompt formatting and evaluation. Standard deviation measures the typical spread in scores across those settings. Gemma 2 2B reports 2.1 points of spread, Gemma 2 9B reports 0.9 and Gemma 2 27B reports 1.0. If two configurations both average 70 but one varies from 68 to 72 while the other stays near 70, deployment readers learn something important from the spread.",
+      "text": "The team compares scores on Massive Multitask Language Understanding, or MMLU, under twelve combinations of prompt formatting and evaluation. Standard deviation measures the typical spread in scores across those settings. Gemma 2 2B reports 2.1 points of spread, Gemma 2 9B reports 0.9 and Gemma 2 27B reports 1.0. If two configurations both average 70 but one varies from 68 to 72 while the other stays near 70, deployment readers learn something important from the spread.\n\nPrompt formatting can vary without changing the underlying question. A score spread across tested formats helps assess whether a headline score depends on using one particularly favorable layout. This is different from changing which examples make up MMLU.",
       "page": 5,
       "ref": "§5 · Table 11",
       "figure": {
@@ -111,7 +111,7 @@ export default {
     },
     {
       "heading": "See how soft-capping changes the relative odds of two answers",
-      "text": "A logit difference turns into an odds ratio after softmax. Suppose Gemma’s raw logits for two next tokens are 40 and 30. Their odds ratio before capping is exp(10). With the final layer’s cap of 30, tanh maps the scores to about 26.10 and 22.85. Their order stays the same, but the difference is only about 3.25 and the resulting odds are about 26 to one.",
+      "text": "A logit difference turns into an odds ratio after softmax. Suppose Gemma’s raw logits for two next tokens are 40 and 30. Their odds ratio before capping is exp(10). With the final layer’s cap of 30, tanh maps the scores to about 26.10 and 22.85. Their order stays the same, but the difference is only about 3.25 and the resulting odds are about 26 to one.\n\nWith the cap of 50 used for attention, the same invented pair retains a larger gap than with the cap of 30 used for final predictions. Apply each cap independently to the raw scores before comparing them.",
       "page": 2,
       "ref": "§2 · Logit soft-capping",
       "figure": {
@@ -146,7 +146,7 @@ export default {
     },
     {
       "heading": "Audit whether a chat tune also helps the base task",
-      "text": "On the report’s few-shot MMLU comparison, the 2B model moves from 52.2 during pretraining-only evaluation to 56.1 after instruction fine-tuning. The 9B model moves from 71.3 to 72.3, and the 27B model from 75.2 to 76.2. Table 17 also reports larger gains on MBPP. The authors suggest that an instruction-tuned model may interpret the formatted questions more readily.",
+      "text": "On the report’s few-shot MMLU comparison, the 2B model moves from 52.2 during pretraining-only evaluation to 56.1 after instruction fine-tuning. The 9B model moves from 71.3 to 72.3, and the 27B model from 75.2 to 76.2. Table 17 also reports larger gains on Mostly Basic Python Problems, a programming benchmark abbreviated MBPP. The authors suggest that an instruction-tuned model may interpret the formatted questions more readily.\n\nThink of a multiple-choice format as part of the skill being tested. A pretrained model may recognize the subject but continue the supplied text in the wrong form. A tuned model that follows the answer format can score better on that very question.",
       "page": 8,
       "ref": "§6.2 · Table 17",
       "figure": {

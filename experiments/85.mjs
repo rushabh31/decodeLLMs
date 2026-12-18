@@ -1,6 +1,6 @@
 export default {
   heading: "Spend extra attempts on one problem",
-  text: "A toy generator independently solves a particular problem on one quarter of its attempts. Change the number of attempts to see the chance that at least one succeeds.",
+  text: "A toy generator independently solves a particular problem on one quarter of its attempts. Change the number of attempts to see the chance that at least one succeeds.\nImagine each attempt verifies the same receipt in a different way. At the first setting there is one independent chance. Increase to two and think about the chance both attempts fail. Each fails three quarters of the time, so multiplying gives nine sixteenths jointly. The control draws the complementary event, at least one success. Predict the bar before moving to three attempts. Watch it grow without simply adding another 25 percentage points.",
   figure: {
     label: "Independent attempts",
     alt: "More attempts fill the display and raise the cumulative success bar.",
@@ -23,5 +23,5 @@ const success = 1 - 0.75 ** v
 return `${v} attempts give ${(100 * (1 - 0.75 ** v)).toFixed(1)}% chance of any correct answer.`
     }
   },
-  after: "The biggest marginal gain comes early. A verifier must still identify the successful candidate for search to turn that opportunity into a delivered answer."
+  after: "The biggest marginal gain comes early. A verifier must still identify the successful candidate for search to turn that opportunity into a delivered answer.\nWith three attempts the failure probability is 0.75 × 0.75 × 0.75, about 42.2%, so success is about 57.8%. Independence means the outcome of one attempt tells you nothing about the next. Near-identical attempts can repeat the same error, in which case this toy curve overstates the attainable benefit."
 }

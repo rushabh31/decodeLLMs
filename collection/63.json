@@ -8,7 +8,7 @@
   "sections": [
     [
       "Choose a goal from the inventory",
-      "Voyager explores Minecraft, a game where tools unlock new materials. It sees a report of its inventory and surroundings. A language model proposes a task that fits the current situation and promotes exploration. If the explorer has wood and no pickaxe, a useful next task is to craft a wooden pickaxe before trying to mine stone.",
+      "Voyager explores Minecraft, a game where tools unlock new materials. It sees a report of its inventory and surroundings. A language model proposes a task that fits the current situation and promotes exploration. If the explorer has wood and no pickaxe, a useful next task is to craft a wooden pickaxe before trying to mine stone.\nThe inventory is the list of objects the player currently carries. The curriculum is the system that chooses what to try next. Here it asks a language model for a goal that uses what the player can already reach while opening a new possibility. With wood in the inventory, crafting a table counts as progress because the table enables more recipes.\nTry the same choice after the table exists. A goal that asks for a second table is attainable, but it may add little to exploration. A goal that assumes the player already has advanced tools can fail for the opposite reason. The list of completed and failed goals helps the model choose between those cases.",
       "This goal is chosen while playing. A human does not have to supply every next task.",
       "route",
       [
@@ -24,7 +24,7 @@
     ],
     [
       "Let a failed attempt change the plan",
-      "The model writes a short program for the next task using commands the game interface already provides. The game returns observations and reports errors. Suppose a crafting attempt fails because the player has too few planks. The next model call can see the shortfall and rewrite the program to get more wood before trying the recipe again.",
+      "The model writes a short program for the next task using commands the game interface already provides. The game returns observations and reports errors. Suppose a crafting attempt fails because the player has too few planks. The next model call can see the shortfall and rewrite the program to get more wood before trying the recipe again.\nThe model writes instructions in executable code. The game controller runs them and returns observations, including what changed in the inventory, and can report an execution error if a command failed. This creates two useful traces. One says what the program attempted, and the other says what the simulated world did.\nFor the crafting example, a feedback message about lacking planks tells the next attempt what needs to change. A later, error-free attempt still needs an inventory check. An agent that walked to a crafting table and returned safely has executed its program, but it has not yet shown that it crafted the target item.",
       "The feedback can expose a missing ingredient, an unavailable resource, or a mistake in the generated program.",
       "loop",
       [
@@ -40,7 +40,7 @@
     ],
     [
       "Save the steps only after success",
-      "A second prompt checks whether the attempt achieved its goal using the reported game state. When it verifies a useful action, Voyager saves its program and a short description in a skill library. Later, a task about stone can retrieve a relevant pickaxe skill. Now the explorer can reuse several actions together rather than regenerate every individual command.",
+      "A second prompt checks whether the attempt achieved its goal using the reported game state. When it verifies a useful action, Voyager saves its program and a short description in a skill library. Later, a task about stone can retrieve a relevant pickaxe skill. Now the explorer can reuse several actions together rather than regenerate every individual command.\nA skill is a callable program that performs some useful behavior. A stored skill for gathering wood might include looking for a nearby tree and moving close enough to collect a block. A second program can call that routine and work on the next part of a recipe rather than spelling out the trip itself.\nThe library also keeps a short description for each program. Searching those descriptions can find useful code even when a new goal uses different words. A request to build a table can bring up a plank-making skill because the objects are related in the recipe, even if the new goal never mentions that skill by name.",
       "A program in the library is an external record. The language model's weights stay fixed.",
       "search",
       [
@@ -56,7 +56,7 @@
     ],
     [
       "Separate open-ended task choice from execution",
-      "The automatic curriculum combines the observed world state with the record of completed and failed tasks. Its prompt seeks a task that is feasible now and increases exploration. The program generator handles how to achieve that goal. A separate verification prompt evaluates the result. This division makes goal selection, execution, and judgment visible as different steps.",
+      "The automatic curriculum combines the observed world state with the record of completed and failed tasks. Its prompt seeks a task that is feasible now and increases exploration. The program generator handles how to achieve that goal. A separate verification prompt evaluates the result. This division makes goal selection, execution, and judgment visible as different steps.\nThe curriculum and the executor thus answer different questions. The curriculum picks a goal such as making a wooden tool. The executor decides which commands to run to reach it, reads the game’s response, and reacts to problems. The same goal can survive several failed implementations before the goal chooser moves on.\nThis division also lets a failed goal become useful later. Failure is evidence that the present combination of tools and location may be insufficient. It can lead to a smaller prerequisite task without requiring the system to declare the original goal impossible forever.",
       "A new material in the inventory is useful evidence for a mining goal. A vague observation may be less reliable.",
       "fork",
       [
@@ -74,7 +74,7 @@
     ],
     [
       "Retrieve code through its description",
-      "Voyager represents a successful skill as executable code plus a textual description. It embeds the description as a numerical vector for retrieval. For a current goal, it retrieves skills described as relevant and exposes their code while generating a new program. A higher-level mining skill can call a lower-level crafting skill, so the library can support increasingly elaborate plans.",
+      "Voyager represents a successful skill as executable code plus a textual description. It embeds the description as a numerical vector for retrieval. For a current goal, it retrieves skills described as relevant and exposes their code while generating a new program. A higher-level mining skill can call a lower-level crafting skill, so the library can support increasingly elaborate plans.\nAn embedding is a list of numbers used to compare the meaning of pieces of text. Voyager embeds a description of each saved program and compares it with a query derived from the current task and feedback. A close match gives the next model call an executable starting point.\nRetrieval is a shortlist, and trying a skill is a separate action. A description might match “make sticks” while its program assumes the player has planks already. The input check belongs in the caller or environment. A high retrieval similarity cannot replace checking the inventory and what happened when the code ran.",
       "Description similarity helps select code, but the returned skill can still fail if the new situation lacks its prerequisites.",
       "merge",
       [
@@ -92,7 +92,7 @@
     ],
     [
       "Compare exploration on a fixed trial budget",
-      "Table 1 follows three runs per method with at most 160 prompting iterations. Voyager reaches the wooden tool milestone in an average of six prompts and the iron tool milestone in 21. It reaches diamond in one of three runs. Figure 7 separately analyzes map traversal, and the authors report 2.3 times the travel distance of comparison agents.",
+      "Table 1 follows three runs per method with at most 160 prompting iterations. Voyager reaches the wooden tool milestone in an average of six prompts and the iron tool milestone in 21. It reaches diamond in one of three runs. Figure 7 separately analyzes map traversal, and the authors report 2.3 times the travel distance of comparison agents.\nRead the query budget as a limit on calls to the language model. The comparison asks how far different systems can progress with the allotted calls, while discovery counts and unlocked milestones describe different outcomes. An agent can collect several nominally new items in a small place, and another can move across more land.\nA multiplier for a milestone belongs to that milestone and reported baseline. It does not imply the same advantage for every recipe, environment seed, or new goal. The separate measures matter because finding new items, moving far, and assembling a prerequisite chain can put different demands on the player.",
       "A prompting iteration measures a model decision cycle. It does not directly measure elapsed play time.",
       [
         "bars",
@@ -117,7 +117,7 @@
     ],
     [
       "Take skills into an unfamiliar world",
-      "To test transfer, the authors put the agent in a new world and assign tasks it did not receive during the original exploration. A library learned earlier gives the model routines it can use in the new terrain. The report distinguishes this reuse from training a new model on the target task. Existing routines still need to match available resources.",
+      "To test transfer, the authors put the agent in a new world and assign tasks it did not receive during the original exploration. A library learned earlier gives the model routines it can use in the new terrain. The report distinguishes this reuse from training a new model on the target task. Existing routines still need to match available resources.\nFor the transfer test, think of the library as baggage carried into a fresh game. It contains code for gathering or crafting, but the new inventory and map still have to be observed. The same routine can be useful if it searches for whichever tree is nearby. A routine that assumes the old tree is at a remembered location may fail.\nThat contrast explains what the study tests. Reusing the library can help complete unfamiliar tasks without starting from an empty behavior repertoire, while the method still depends on game feedback and compatible environment actions.",
       "The experiment uses a high-level game interface and structured observations. It leaves pixel perception and manual control largely outside the test.",
       "route",
       [
@@ -156,7 +156,7 @@
       "Voyager 1 of 3 runs"
     ]
   ],
-  "intro": "An explorer has a few wooden planks and no stone tools. How can it choose a reachable goal, learn the steps, and carry those steps into a new world?",
+  "intro": "An explorer has a few wooden planks and no stone tools. How can it choose a reachable goal, learn the steps, and carry those steps into a new world?\nIf the explorer turns those planks into a crafting table, it can tackle recipes that were unavailable a moment before. A useful next goal depends on that change, and a reusable crafting routine can help with other recipes.",
   "aside": [
     "What the speed ratio compares",
     "For wooden tools, AutoGPT took 92 prompting iterations on average and Voyager took six. Dividing 92 by six gives about 15.3. That compares the recorded decision cycles to the same milestone."
@@ -182,6 +182,6 @@
   ],
   "check": [
     "A stored skill carves wood, but the new world has no wood nearby. Why might the library still help, and what must change?",
-    "The library can retain the carving routine for later. The curriculum must first choose a task that makes wood available, or find another way to reach the goal. Retrieval does not remove environmental prerequisites."
+    "The library can retain the carving routine for later. The curriculum must first choose a task that makes wood available, or find another way to reach the goal. Retrieval does not remove environmental prerequisites.\nThe part that transfers is the procedure. Its inputs and any assumptions about the world must still hold. A wood-gathering routine that searches for a new tree gives a stronger starting point than one that walks to old coordinates."
   ]
 }

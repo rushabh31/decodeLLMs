@@ -1,6 +1,6 @@
 export default {
   heading:'Try checking a synthetic solution against executed tests',
-  text:'An invented training pair defines discount(price) as a 10% reduction for every nonnegative price. The candidate returns price minus 10, with the output clamped at zero. Increase the test price and compare its actual and expected outputs.',
+  text:"An invented training pair defines discount(price) as a 10% reduction for every nonnegative price. The candidate returns price minus 10, with the output clamped at zero. Increase the test price and compare its actual and expected outputs.\nRaise the price and compare the two output bars at the same input. At 100 the numerical answers coincide. Try an input on either side and decide what the extra tests show about how the code calculated its result.",
   figure:{
     label:'Test price',min:10,max:120,step:10,value:60,h:234,
     alt:'Expected and actual output bars lengthen at different rates and coincide at one test price.',
@@ -21,5 +21,5 @@ export default {
       return 'Price '+v+' gives expected output '+want+' and executed output '+got+'. '+(want===got?'The candidate passes this test.':'This test exposes the incorrect fixed reduction.');
     }
   },
-  after:'The training candidate passes at price 100 by coincidence. Testing several inputs gives the verifier evidence it could not get from one example alone.'
+  after:"The training candidate passes at price 100 by coincidence. Testing several inputs gives the verifier evidence it could not get from one example alone.\nThe candidate uses the same reduction at every price, while a percentage scales with the input. Checking several prices exposes that difference. Passing one sample can justify keeping a draft for further checks without establishing that it follows the instruction."
 };

@@ -5,11 +5,11 @@
   "authors": "Fengli Xu et al.",
   "concept": "Reinforced reasoning",
   "headline": "When should a model reconsider its answer?",
-  "intro": "A model finds one plausible route through a logic puzzle. Should it finish, check the latest step, or try another route entirely?",
+  "intro": "A model finds one plausible route through a logic puzzle. Should it finish, check the latest step, or try another route entirely?\nPicture a learner estimating the cost of six items and getting two plausible totals. More work could mean checking one calculation, trying another method, or asking someone else which answer looks right. This survey organizes those different ways to use feedback across training and inference, the period when an already trained model answers a question.",
   "sections": [
     [
       "Make room for a second attempt",
-      "A scheduling puzzle asks you to find a meeting slot when everyone is free. One candidate is Tuesday morning, but that choice rules out someone whose availability appears later in the question. A model can try the first answer quickly or spend more time constructing and checking alternatives. The survey uses reasoning reinforcement broadly to organize work on improving the model’s choices during training and during inference.",
+      "A scheduling puzzle asks you to find a meeting slot when everyone is free. One candidate is Tuesday morning, but that choice rules out someone whose availability appears later in the question. A model can try the first answer quickly or spend more time constructing and checking alternatives. The survey uses reasoning reinforcement broadly to organize work on improving the model’s choices during training and during inference.\nStart with a receipt that lists three apples at two dollars each and two pears at three dollars each. One attempt writes 3 + 2 and reports five dollars. Another multiplies by the prices and reports twelve. The first attempt counted items, which is a useful fact with the wrong unit. Showing the model a second attempt gives it an opportunity for a different operation. A separate check decides whether that opportunity produces a usable answer.\nTraining changes the model’s parameters over many such examples. Inference-time revision spends additional work on the current receipt. The shared theme is reinforcement through feedback, while the location and timing of the change matter.",
       "The two interventions spend computation at different times.",
       "fork",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Decide what to reward",
-      "One checker looks only at the final proposed slot. Another checks whether each reasoning step obeys the constraints. For a mistaken final answer, the second checker can identify the first bad step and preserve useful earlier work. It needs trustworthy intermediate judgments. A cheap final checker can be enough for tasks with exact answers, but gives less information about where to revise a failed attempt.",
+      "One checker looks only at the final proposed slot. Another checks whether each reasoning step obeys the constraints. For a mistaken final answer, the second checker can identify the first bad step and preserve useful earlier work. It needs trustworthy intermediate judgments. A cheap final checker can be enough for tasks with exact answers, but gives less information about where to revise a failed attempt.\nA reward is a number that indicates how well an attempt meets some condition. An outcome reward might give one point to a twelve-dollar answer and zero to a five-dollar one. A process reward looks at steps. It might credit correct item counts, then flag the point at which the solver should include prices. That can provide a more informative training signal than waiting for the last line.\nAsk which signal you can actually measure. If the item prices are known, a small program can often check the total. Checking whether an explanation correctly interprets a vague discount may call for an expert or an imperfect learned judge. The reward reflects whatever that checker can observe.",
       "Outcome and process supervision trade annotation cost against feedback detail.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Use the budget on paths worth exploring",
-      "If Tuesday fails and Wednesday looks promising, you might refine Wednesday or compare it with Thursday. Repeating full attempts independently is simple and can be parallelized. A search procedure can instead keep a promising partial route and branch from there. This can save duplicated work, but only if its scores reliably distinguish useful partial solutions from those that merely look confident.",
+      "If Tuesday fails and Wednesday looks promising, you might refine Wednesday or compare it with Thursday. Repeating full attempts independently is simple and can be parallelized. A search procedure can instead keep a promising partial route and branch from there. This can save duplicated work, but only if its scores reliably distinguish useful partial solutions from those that merely look confident.\nImagine a small decision tree. The first branch totals each product separately. A second branch counts items first. Both might become valid, since the second can still return to the prices. A fixed work budget could let you finish both paths, discard one, or ask for a quick estimate of which is closer to a correct solution.\nA path is a sequence of decisions leading to an answer. Search means generating some paths and choosing which ones to develop. A useful early estimate can save work. A misleading estimate can prune the path that would have reached twelve dollars, so path selection and final verification serve different purposes.",
       "The survey compares several ways to allocate extra attempts.",
       "tree",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Look at how demonstrations get assembled",
-      "The survey separates routes to reasoning data, including human-written annotations and traces synthesized or filtered using other models. To build a meeting-planning demonstration, one could keep only final-valid schedules, annotate why intermediate branches fail, or ask a teacher for a full solution. These methods leave different footprints in the data. Agreement with an answer key does not certify every sentence in a generated trace.",
+      "The survey separates routes to reasoning data, including human-written annotations and traces synthesized or filtered using other models. To build a meeting-planning demonstration, one could keep only final-valid schedules, annotate why intermediate branches fail, or ask a teacher for a full solution. These methods leave different footprints in the data. Agreement with an answer key does not certify every sentence in a generated trace.\nA demonstration can teach an approach before a checker ever assigns a reward. Start with a question and a complete worked receipt. A person might write a correct trace from scratch, or a model might generate alternatives that a person or checker reviews. Collecting solutions from a model is convenient but can replicate that model’s shortcuts. If every accepted example has the discount in the same position, a learner might imitate the order even when new receipts express it differently. Read the survey’s data categories as choices about coverage as well as cost.",
       "Data construction changes both the task mix and the reasoning patterns available to learn.",
       "filter",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Separate a reward from an action policy",
-      "An action policy proposes what to write or which move to try. A reward provides a signal about how well a sampled answer did. The survey distinguishes rule-based verification, learned outcome evaluators and process evaluators. If the policy keeps proposing Tuesday because the prose sounds convincing, a verifier that checks the calendar can supply a different signal from a reward model trained to prefer convincing explanations.",
+      "An action policy proposes what to write or which move to try. A reward provides a signal about how well a sampled answer did. The survey distinguishes rule-based verification, learned outcome evaluators and process evaluators. If the policy keeps proposing Tuesday because the prose sounds convincing, a verifier that checks the calendar can supply a different signal from a reward model trained to prefer convincing explanations.\nA policy specifies how the model distributes probability over its possible next moves. A verifier reads a candidate and gives feedback, such as a passing or failing total. A value estimate tries to predict how promising a partial state is before the complete answer exists. At “five items,” a good value model might recognize a useful partial fact, even though a final reward of one still requires computing the prices. A policy can use that estimate to decide whether to expand a branch, and the training signal can teach a better policy later.",
       "A reward is a proxy for the desired behavior.",
       "loop",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare the evidence each design can supply",
-      "Table 2 groups open reasoning efforts by their contributions rather than providing a single leaderboard. Figure 3 compares strategies such as independent sampling, tree search and other policies for expanding candidates. Figure 5 groups benchmarks by the skills they test. Together these comparisons explain why results from a math benchmark with exact checking cannot settle which strategy works for an open-ended planning problem.",
+      "Table 2 groups open reasoning efforts by their contributions rather than providing a single leaderboard. Figure 3 compares strategies such as independent sampling, tree search and other policies for expanding candidates. Figure 5 groups benchmarks by the skills they test. Together these comparisons explain why results from a math benchmark with exact checking cannot settle which strategy works for an open-ended planning problem.\nIn a practical comparison, keep the question set fixed. Give one method an answer key and another a step checker, then report whether the models had the same budget to generate or revise the answers. A measured gain from a different study could also reflect a larger starting model, additional practice examples, or starting with easier questions. As a survey, the paper maps how the studies obtained and tested feedback. Its overview is useful for choosing an experiment whose assumptions match the task you care about.",
       "The survey synthesizes work evaluated under different models, tasks and budgets.",
       "grid",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Use a small test before scaling a search",
-      "For an unfamiliar reasoning task, start by checking whether the answer has a reliable test. If it does, compare repeated independent attempts under a fixed token budget with a method that revisits earlier work. If answers are hard to score, collect examples where the evaluator can disagree with itself or favor fluent mistakes. This turns the taxonomy into a set of questions about the task.",
+      "For an unfamiliar reasoning task, start by checking whether the answer has a reliable test. If it does, compare repeated independent attempts under a fixed token budget with a method that revisits earlier work. If answers are hard to score, collect examples where the evaluator can disagree with itself or favor fluent mistakes. This turns the taxonomy into a set of questions about the task.\nTry two paired questions that have the same final total but use different item counts or prices. Check whether repeated attempts make the same arithmetic error. If all wrong paths share the same false premise, increasing the sample count produces little diversity. On the other hand, when only one of several plans handles the discount, a checker can rescue that minority result. Collect both coverage, the presence of a correct candidate, and selected-answer accuracy. Their gap indicates room for improvement in selection even when the generator stays fixed.",
       "Evaluation should measure quality as well as the resources consumed.",
       "route",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "Would a detailed check always require a learned reward model?",
-    "No. A calendar or answer key can verify a result directly in tasks with precise constraints. Learned evaluation is one option when the desired quality is harder to formalize."
+    "No. A calendar or answer key can verify a result directly in tasks with precise constraints. Learned evaluation is one option when the desired quality is harder to formalize.\nA maze simulator can check that a move went through an open square, and a calculator can check a numerical intermediate result. In those settings a rule is often enough. A learned model is more useful when the signal is difficult to specify in code, such as comparing the clarity of two explanations. Its judgments still need validation."
   ]
 }

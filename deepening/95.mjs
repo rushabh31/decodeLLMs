@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Let uncertainty move the typical-acceptance threshold",
-      "text": "An invented candidate has target probability 0.07. Choose a local uncertainty level, expressed as entropy H in nats. With hard threshold 0.10 and entropy factor 0.40, the comparison uses the smaller of 0.10 and 0.40 × exp(−H). At H equal to 1 the candidate fails. At H equal to 2 the threshold is about 0.054 and it passes.",
+      "text": "An invented candidate has target probability 0.07. Choose a local uncertainty level, expressed as entropy H in nats. With hard threshold 0.10 and entropy factor 0.40, the comparison uses the smaller of 0.10 and 0.40 × exp(−H). At H equal to 1 the candidate fails. At H equal to 2 the threshold is about 0.054 and it passes.\nEntropy measures how uncertain or spread out the target probabilities are. A high entropy lowers the example threshold and can let a .07 word pass. This affects only subsequent positions for the typical acceptance rule. The first greedy token follows a separate decision to ensure progress.",
       "page": 5,
       "ref": "§2.3.1 · Typical acceptance rule",
       "figure": {
@@ -38,7 +38,7 @@ export default {
     },
     {
       "heading": "Choose where a sparse tree spends its nodes",
-      "text": "Assume a toy first head’s top two guesses are right 70% and 20% of the time. The best second head guess is right 60%. Under an independence assumption, growing that second choice under the best first candidate yields an estimated 42% joint accuracy. Growing under the second gives 12%. Calibration can rank where another tree node is likely to help.",
+      "text": "Assume a toy first head’s top two guesses are right 70% and 20% of the time. The best second head guess is right 60%. Under an independence assumption, growing that second choice under the best first candidate yields an estimated 42% joint accuracy. Growing under the second gives 12%. Calibration can rank where another tree node is likely to help.\nMultiply the suggested .70 first-head hit chance by .60 at the next offset for .42 under the toy independence assumption. The weaker parent gives .12. In real text, guesses at consecutive positions often depend on each other, so calibration-derived ranks are heuristics for which nodes are worth buying.",
       "page": 6,
       "ref": "§2.3.3 · Optimized tree construction",
       "figure": {
@@ -73,7 +73,7 @@ export default {
     },
     {
       "heading": "See why the greedy first token protects liveness",
-      "text": "Imagine three candidate paths whose first token is shared and whose second tokens all fail the chosen acceptance check. A decoder that waited for a full path could stall. Medusa’s typical rule commits a greedy first token, then extends only as far as checks pass. In this toy case it emits one token and begins a fresh verification step.",
+      "text": "Imagine three candidate paths whose first token is shared and whose second tokens all fail the chosen acceptance check. A decoder that waited for a full path could stall. Medusa’s typical rule commits a greedy first token, then extends only as far as checks pass. In this toy case it emits one token and begins a fresh verification step.\nLiveness means the decoding loop always advances. Read the first outlined token as the one held even when both tentative second tokens fail. That new prefix then becomes the input to the next pass. Without that guarantee an all-failing extension set could keep the response stuck.",
       "page": 5,
       "ref": "§2.3.1 · First-token guarantee",
       "figure": {
@@ -116,7 +116,7 @@ export default {
     },
     {
       "heading": "Separate direct joint training from staged adaptation",
-      "text": "Table 2 reports MT-Bench quality 6.17 for baseline Vicuna-7B, 5.925 for direct fine-tuning, 6.23 for Medusa-1, and 6.18 for Medusa-2. The latter’s joint recipe uses two stages. It starts with head training and later adapts the backbone with a combined loss and training controls. These rows help distinguish one implementation of joint training from another.",
+      "text": "Table 2 reports MT-Bench quality 6.17 for baseline Vicuna-7B, 5.925 for direct fine-tuning, 6.23 for Medusa-1, and 6.18 for Medusa-2. The latter’s joint recipe uses two stages. It starts with head training and later adapts the backbone with a combined loss and training controls. These rows help distinguish one implementation of joint training from another.\nThe MT-Bench score is assigned by a judging model used in the study. Similar values show that the tested model and acceptance choices can reach comparable rated responses on that benchmark. They leave open exact distributional differences and how performance changes under another judge or prompt mix.",
       "page": 9,
       "ref": "§3.3.3 · Table 2, MT-Bench",
       "figure": {
@@ -159,7 +159,7 @@ export default {
     },
     {
       "heading": "Budget candidate verification as well as acceptance",
-      "text": "Suppose a toy tree verifies in one time unit and emits two tokens. A bigger tree raises expected accepted length to three tokens and verification to 1.7 time units. Its throughput falls from 2 to about 1.76 tokens per unit. A sparse tree with the same three accepted tokens in 1.2 units would finish faster than either.",
+      "text": "Suppose a toy tree verifies in one time unit and emits two tokens. A bigger tree raises expected accepted length to three tokens and verification to 1.7 time units. Its throughput falls from 2 to about 1.76 tokens per unit. A sparse tree with the same three accepted tokens in 1.2 units would finish faster than either.\nDivide accepted tokens by units of verification time. Moving from two to three accepted tokens improves throughput only if verification costs less than one and a half times as much. A sparse tree can make the same accepted length preferable by removing unlikely calculations.",
       "page": 8,
       "ref": "§3.3.1 · Figure 4a–b",
       "figure": {

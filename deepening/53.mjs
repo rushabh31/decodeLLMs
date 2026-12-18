@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"A frozen middle layer still carries gradients",
       page:7,ref:"§4 · Table 1",
-      text:"Consider three invented layers in order. Each multiplies its input by 2, 3 and 4 respectively. Train only the scalar multiplier in one layer, leaving the other multipliers fixed. Move the trainable choice along the chain. The first layer receives the gradient signal through multipliers 4 and 3. The last receives it directly at the output. During the forward pass all three multiplications are performed in every variant.",
+      text:"Consider three invented layers in order. Each multiplies its input by 2, 3 and 4 respectively. Train only the scalar multiplier in one layer, leaving the other multipliers fixed. Move the trainable choice along the chain. The first layer receives the gradient signal through multipliers 4 and 3. The last receives it directly at the output. During the forward pass all three multiplications are performed in every variant.\nThe reverse signal multiplies by four then three to reach the earliest trainable weight. Those frozen layers still affect the gradient even though their own stored multipliers do not change. Starting with the last layer shortens the reverse route while leaving the prediction path intact.",
       figure:{
  label:'Trainable layer',min:1,max:3,step:1,value:2,h:261,
  alt:'The trainable card moves from layer one to three and the highlighted backward route to it shortens.',
@@ -23,7 +23,7 @@ export default {
     },
     {heading:"How an adapter changes activations instead of weights",
       page:8,ref:"§5.1 · Adapters",
-      text:"A bottleneck adapter can project a one-hundred-coordinate activation to four coordinates, apply a nonlinear operation and expand back to one hundred. It adds the correction to the original activation. If an invented activation starts [1, 0, …] and the adapter supplies [0.1, −0.2, …], the combined result starts [1.1, −0.2, …]. The dense base layer remains in place.",
+      text:"A bottleneck adapter can project a one-hundred-coordinate activation to four coordinates, apply a nonlinear operation and expand back to one hundred. It adds the correction to the original activation. If an invented activation starts [1, 0, …] and the adapter supplies [0.1, −0.2, …], the combined result starts [1.1, −0.2, …]. The dense base layer remains in place.\nThe narrow middle is the bottleneck. It lets a small learned representation carry a useful correction and then maps it back into the original feature space. The base signal is still available through the addition even when the correction omits some detail.",
       figure:{
   "kind": "tokens",
   "label": "Read an adapter branch",
@@ -68,7 +68,7 @@ export default {
     },
     {heading:"Why choosing parameters differs from choosing a rank",
       page:14,ref:"§8.1–8.2 · BitFit and DiffPruning",
-      text:"Suppose a two-by-two projection should add 0.5 to every output entry for a task’s usual inputs. A trainable bias can supply a fixed offset independently of input. A rank-one weight update instead changes the transformation of the incoming features. Training a mask over existing weights makes yet another choice. The same two changed values in storage can express very different functions.",
+      text:"Suppose a two-by-two projection should add 0.5 to every output entry for a task’s usual inputs. A trainable bias can supply a fixed offset independently of input. A rank-one weight update instead changes the transformation of the incoming features. Training a mask over existing weights makes yet another choice. The same two changed values in storage can express very different functions.\nTry the two input values at the bottom of the example. An offset adds 0.5 for both. Changing a weight by 0.5 adds nothing for zero input and one for input two. Count parameters and also ask which function can represent the intended behavior.",
       figure:{
   "kind": "grid",
   "label": "Two forms of change",
@@ -123,7 +123,7 @@ export default {
     },
     {heading:"Why side tuning can save backward work",
       page:12,ref:"§7.1 · Ladder-Side Tuning",
-      text:"A side network can read intermediate features from a fixed backbone and perform task-specific computation in a separate stream. The trainable side can use features from each of three layers while treating those features as fixed inputs. In a toy branch from each layer, forward backbone computation still happens, but gradients to train the side network need not travel backward through all three backbone transformations.",
+      text:"A side network can read intermediate features from a fixed backbone and perform task-specific computation in a separate stream. The trainable side can use features from each of three layers while treating those features as fixed inputs. In a toy branch from each layer, forward backbone computation still happens, but gradients to train the side network need not travel backward through all three backbone transformations.\nA ladder connection carries a backbone feature sideways into a trainable branch. The side branch needs to learn from its own computation, but sees the frozen feature as given. This differs from inserting trainable work between two backbone layers and passing gradients back across the later one.",
       figure:{
   "kind": "tokens",
   "label": "Follow the side stream",
@@ -168,7 +168,7 @@ export default {
     },
     {heading:"Read benchmark speed and quality together",
       page:31,ref:"§12.1 · Efficiency comparison",
-      text:"In the measured T5-Large setup, full tuning uses 20.7 GB and Houlsby adapters use 12.1 GB. Its training throughput is 101.7 percent of the full-tuning baseline, while inference throughput is 70.1 percent. In the same table, Pfeiffer adapters use 14.0 GB, with normalized training and inference values of 108.6 and 76.8. Less peak memory can coexist with lower deployed throughput.",
+      text:"In the measured T5-Large setup, full tuning uses 20.7 GB and Houlsby adapters use 12.1 GB. Its training throughput is 101.7 percent of the full-tuning baseline, while inference throughput is 70.1 percent. In the same table, Pfeiffer adapters use 14.0 GB, with normalized training and inference values of 108.6 and 76.8. Less peak memory can coexist with lower deployed throughput.\nThroughput measures how much work finishes per unit of time. These percentages describe relative throughput within each setup. A larger training rate and a smaller inference rate can coexist because mechanisms that save gradient bookkeeping during training do not necessarily remove extra operations at deployment.",
       figure:{
   "kind": "bars",
   "label": "Percent of full-tuning baseline",

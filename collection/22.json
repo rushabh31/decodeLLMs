@@ -5,11 +5,11 @@
   "authors": "DeepSeek-AI",
   "concept": "Latent attention and sparse experts",
   "headline": "Can a model keep a shorter memory?",
-  "intro": "A model reviewing a long contract needs old information when it writes each new word. Can it store a compact version of that history and still run a large collection of feed-forward transformations selectively?",
+  "intro": "A model reviewing a long contract needs old information when it writes each new word. Can it store a compact version of that history and still run a large collection of feed-forward transformations selectively?\n\nThe contract example puts pressure on two resources. There are many old token records to keep nearby, and only some of the model’s available transformations need to run on each new token. DeepSeek-V2 changes the machinery for both.",
   "sections": [
     [
       "Keep one learned summary for several attention heads",
-      "A key is a vector a new token compares with to decide where to look. A value is information retrieved from a past token. Traditional attention stores many key and value vectors for each old token. Multi-head Latent Attention, or MLA, learns a smaller shared vector from which the head-specific content keys and values can be reconstructed.",
+      "A key is a vector a new token compares with to decide where to look. A value is information retrieved from a past token. Traditional attention stores many key and value vectors for each old token. Multi-head Latent Attention, or MLA, learns a smaller shared vector from which the head-specific content keys and values can be reconstructed.\n\nA token is one piece of the text, such as a word or part of one. When the model is writing a new token, an attention head compares its query with keys from older positions. Values contain the information that it can gather from useful positions. The key-value cache holds those older records ready for the next generation step.\n\nA latent is a learned compact record. One way to imagine it is a short list of numbers from which each head can derive the features it needs. If one head wants contract dates and another looks for references to parties, they can use different learned projections of the same stored list. The training process determines which information the short list preserves.",
       "Each saved vector is a learned representation rather than a compressed copy of the original text. Its dimensions are trained for the attention task.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Keep positional clues on a separate track",
-      "A word near the start of the contract and the same word near the end can serve different roles. The attention score needs position as well as content. V2 keeps a small separate positional key built with rotary position encoding, while the cached latent holds the compressed content part. Together they let the model compare both signals.",
+      "A word near the start of the contract and the same word near the end can serve different roles. The attention score needs position as well as content. V2 keeps a small separate positional key built with rotary position encoding, while the cached latent holds the compressed content part. Together they let the model compare both signals.\n\nSuppose the word “except” appears in two clauses. Its spelling is identical, but whether it sits near the current question or far back in the contract can affect what a comparison should mean. The model therefore needs a way to represent both the content it reads and the position that content occupies. Rotary position encoding places relative location into attention by rotating coordinates before comparisons.\n\nV2 preserves a small position-dependent key next to each saved content latent. The diagram deliberately draws two inputs, because the position signal remains available even while a larger collection of content keys is kept compressed. When a query checks an earlier clause, those two pieces contribute to the score that decides what to read.",
       "Rotary position encoding incorporates a position-dependent operation. Moving it onto a separate part keeps the main content cache compact.",
       "merge",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Keep general transforms and choose specialist ones",
-      "A feed-forward block transforms the representation after attention. In V2, some of its small networks run for every token and some run only when a router selects them. A contract term may use shared transformations plus a selected set of six routes. The model can maintain a larger inventory of transformations while every token only runs a subset.",
+      "A feed-forward block transforms the representation after attention. In V2, some of its small networks run for every token and some run only when a router selects them. A contract term may use shared transformations plus a selected set of six routes. The model can maintain a larger inventory of transformations while every token only runs a subset.\n\nAfter reading relevant context, a layer changes the token’s numeric representation again using a feed-forward network. A routed expert is one available set of parameters, or learned numbers, for that computation. An always-used shared expert receives every token and can learn transforms that are broadly useful. Routed experts get subsets of the tokens based on scores from a learned router.\n\nWatch the two arrows combine in the diagram. If the routed paths supply clues helpful for the phrase “termination date,” their outputs are weighted and added alongside the shared path. The single resulting representation continues to the next operation. Stored experts are available to future tokens even when they did no work on this one.",
       "The network learns these groups by training. “Expert” names the feed-forward module rather than a declared subject specialization.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Move the reconstruction into the comparison",
-      "Imagine a content key created by multiplying a cached vector by a matrix. A query’s dot product with that key can instead use a transformed query and the cached vector directly. Because linear maps can be regrouped, MLA can fold the key expansion into the query projection and the value expansion into the output projection during inference.",
+      "Imagine a content key created by multiplying a cached vector by a matrix. A query’s dot product with that key can instead use a transformed query and the cached vector directly. Because linear maps can be regrouped, MLA can fold the key expansion into the query projection and the value expansion into the output projection during inference.\n\nA dot product multiplies corresponding coordinates and sums them. When the expansion of a key is a linear operation, the grouping of those multiplications can be rearranged. One route expands each stored latent and then compares it to the query.\n\nAnother rearranges the same operation so the query is transformed once against the smaller record. This is useful because many old tokens can use the same transformed query. The paper explains an analogous rearrangement on the value side. The independently position-encoded key still needs its own comparison.",
       "The rotary position portion still has its own cached key. This is why reducing cache size is more than just lowering the number of heads.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Limit which devices a token visits",
-      "The experts may live on separate devices. If a token chooses six experts scattered across distant devices, sending its data and collecting the outputs can take substantial time. V2 first limits routing to a smaller set of devices based on their expert scores, then selects experts within that set. The design also monitors balance across experts and devices.",
+      "The experts may live on separate devices. If a token chooses six experts scattered across distant devices, sending its data and collecting the outputs can take substantial time. V2 first limits routing to a smaller set of devices based on their expert scores, then selects experts within that set. The design also monitors balance across experts and devices.\n\nSending a token to several experts can involve copying its representation to multiple processors, waiting for them to run, and then bringing the results together. Those messages have a cost even if the extra arithmetic for each expert is small.\n\nThe device-limited router first narrows the set of processors and then takes the best expert scores inside that set. Any device with several promising experts may do more local work with fewer cross-device trips. It also means an excellent candidate can be unavailable because its device fell outside the chosen group.",
       "Communication work depends on where experts reside as well as how many execute. A routed model must manage both budgets.",
       "route",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Separate reported savings from general promises",
-      "The report compares V2 with the earlier DeepSeek 67B implementation and reports 93.3 percent lower key-value cache use, 42.5 percent lower training cost and a 5.76-fold increase in maximum generation throughput. V2 Base also reports MMLU of 78.5 percent in the paper’s five-shot setup. Hardware, batch size and system implementation matter for reproducing the serving numbers.",
+      "The report compares V2 with the earlier DeepSeek 67B implementation and reports 93.3 percent lower key-value cache use, 42.5 percent lower training cost and a 5.76-fold increase in maximum generation throughput. V2 Base also reports MMLU of 78.5 percent in the paper’s five-shot setup. Hardware, batch size and system implementation matter for reproducing the serving numbers.\n\nThroughput means how many tokens the whole system generates in a given time. The key-value cache measures stored records, and training cost counts the resources to learn the weights. A compact cache can create room for more simultaneous requests, which can raise throughput.\n\nWhether that happens depends on the implementation and what else is slowing the machine. Read the reported comparison against the earlier DeepSeek 67B system, then keep the MMLU subject-question score separate. It tests the model’s answers, while the system comparison measures the work and storage used to get them.",
       "These are reported system comparisons, so each number has a specific baseline and unit. Cache savings alone need not produce the same throughput difference elsewhere.",
       "fork",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Extend the context and test one kind of retrieval",
-      "The authors extend the initial 4K context to 128K with YaRN, a method that modifies the positional behavior for longer contexts. Their needle test places a target passage at different depths and asks for its content. Success in that controlled test shows access to a known type of clue, while more complicated legal comparisons still require their own validation.",
+      "The authors extend the initial 4K context to 128K with YaRN, a method that modifies the positional behavior for longer contexts. Their needle test places a target passage at different depths and asks for its content. Success in that controlled test shows access to a known type of clue, while more complicated legal comparisons still require their own validation.\n\nYaRN adapts the way rotary positional information is used so a model trained on a shorter text range can work with longer sequences. After the adaptation, the model can accept much larger passages. A needle-in-a-haystack test inserts a known fact at a particular position and asks for it later.\n\nWhether the assistant returns that detail is easy to score. Real contract review may ask which amendment supersedes an old rule, requiring two or more discoveries and a comparison. A retrieval pass supplies evidence about available access, while that comparison deserves its own test.",
       "The window size gives the amount of text the model can receive. A clean retrieval probe remains narrower than analysis of a whole contract.",
       "search",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "Would a compact cache help if the main bottleneck were dispatching experts between devices?",
-    "It would reduce attention memory, while expert dispatch could still dominate. Routing limits and better communication address a different part of the system."
+    "It would reduce attention memory, while expert dispatch could still dominate. Routing limits and better communication address a different part of the system.\n\nCache reduction matters most when retaining old token records is the pressure point. If sending activations to an expert is the part that makes the user wait, measure that routing work and the involved hardware separately."
   ]
 }

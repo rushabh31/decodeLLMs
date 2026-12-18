@@ -7,7 +7,7 @@ export default {
   "sections": [
     {
       "heading": "Copy only the shared page that is about to change",
-      "text": "Two completions share a six-token prompt. With four slots per page, both reference a full first page and a second page holding two tokens. Advance from the shared state to the first generated token of A, then the first of B. A gets a copied tail page because the old tail has two owners. B can update the original after A leaves it.",
+      "text": "Two completions share a six-token prompt. With four slots per page, both reference a full first page and a second page holding two tokens. Advance from the shared state to the first generated token of A, then the first of B. A gets a copied tail page because the old tail has two owners. B can update the original after A leaves it.\nAt the first write, branch A leaves the shared tail, so its old reference count drops. B can then write into the remaining original page without making another copy. This explains why the new page count is three in the pictured case and why copying the whole prompt would be wasteful.",
       "page": 7,
       "ref": "§4.4 · Figure 8, parallel sampling",
       "figure": {
@@ -40,7 +40,7 @@ export default {
     },
     {
       "heading": "Recover an evicted sequence with a different resource",
-      "text": "In an invented memory shortage a request has stored keys and values for eight tokens and needs to pause. One approach transfers its pages to CPU memory and copies them back when it resumes. Another discards the tensors and recomputes them by passing the preserved token sequence as a prompt. The source describes both recovery routes.",
+      "text": "In an invented memory shortage a request has stored keys and values for eight tokens and needs to pause. One approach transfers its pages to CPU memory and copies them back when it resumes. Another discards the tensors and recomputes them by passing the preserved token sequence as a prompt. The source describes both recovery routes.\nStarting with eight occupied slots, a swap out moves eight token-equivalent records. Bringing them back moves eight again. The token sequence has not changed. Recomputing from that text instead avoids transferring the cache, but it repeats computations on the GPU when the request resumes.",
       "page": 8,
       "ref": "§4.5 · Swapping and recomputation",
       "figure": {
@@ -79,7 +79,7 @@ export default {
     },
     {
       "heading": "Try the smallest page that covers a request",
-      "text": "For a six-token request, four slots per page require two pages and leave two vacant slots. Eight slots also leave two vacant slots in one page. With sixteen slots the same request leaves ten empty. The paper’s block-size ablation shows why granular packing is only one part of the speed decision.",
+      "text": "For a six-token request, four slots per page require two pages and leave two vacant slots. Eight slots also leave two vacant slots in one page. With sixteen slots the same request leaves ten empty. The paper’s block-size ablation shows why granular packing is only one part of the speed decision.\nSix useful slots fit in two pages of size four and one page of size eight, both leaving two vacancies. The larger page changes the number of address translations. A page of size sixteen gives fewer pages with much more unused space under this request length.",
       "page": 12,
       "ref": "§7.2 · Figure 18b, block size",
       "figure": {
@@ -118,7 +118,7 @@ export default {
     },
     {
       "heading": "Share prompts across parallel samples before counting capacity",
-      "text": "A toy request uses a ten-token prompt and returns three alternatives, each adding one token. With four slots per page, storing each independently requires nine pages. Sharing the two full prompt pages and copying the third once per branch requires five, including the original tail one branch keeps.",
+      "text": "A toy request uses a ten-token prompt and returns three alternatives, each adding one token. With four slots per page, storing each independently requires nine pages. Sharing the two full prompt pages and copying the third once per branch requires five, including the original tail one branch keeps.\nCompare the independent case by counting six full pages plus three tails. Sharing leaves two immutable full pages, which all three branches read. The separate tails remain because each continuation must write its own records. If a prompt ends precisely at a page boundary, the new tail pages can start empty.",
       "page": 7,
       "ref": "§4.4 · Figure 8",
       "figure": {
@@ -153,7 +153,7 @@ export default {
     },
     {
       "heading": "Compare kernel time with end-to-end service",
-      "text": "The paper reports attention-kernel latency 20–26% above FasterTransformer in its microbenchmark. Suppose a toy request spends one quarter of its time on attention and the rest elsewhere. A 24% slower attention kernel increases total work on that request from 100 to 106 time units. Paging can still win system-wide if it enables bigger efficient batches.",
+      "text": "The paper reports attention-kernel latency 20–26% above FasterTransformer in its microbenchmark. Suppose a toy request spends one quarter of its time on attention and the rest elsewhere. A 24% slower attention kernel increases total work on that request from 100 to 106 time units. Paging can still win system-wide if it enables bigger efficient batches.\nThe toy attention example adds six units to a hundred-unit request when only attention slows by 24%. Flexible allocation can still improve service throughput if more active requests fit on the GPU. That is why a faster service and a locally slower kernel can coexist.",
       "page": 12,
       "ref": "§7.1 · Figure 18a, kernel microbenchmark",
       "figure": {

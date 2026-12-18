@@ -50,14 +50,15 @@ export function article(p,depth=[],example='') {
  const c=catalog.find(x=>x.id===p.id)
  if(!c)throw Error('Bad id '+p.id)
  const {figure,scripts}=illustrations(p)
+ const opening=p.intro.trim().split(/\n+/)
  const section=(s,i)=>`<section id="step-${i+1}">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}</section>`
  let words=c.headline.split(' '),at=words.findIndex(w=>w.length>=5)
  if(at<0)at=0
  const heading=words.map((s,i)=>i===at&&s.length<=15?'<span>'+esc(s)+'</span>':esc(s)).join(' ')
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.name)} illustrated · decodeLLMs</title><meta name="description" content="${esc(p.intro)}"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"></head>
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.name)} illustrated · decodeLLMs</title><meta name="description" content="${esc(opening[0].replaceAll('**',''))}"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"></head>
  <body class="guide" data-paper="${c.id}">${header(c,p)}
  <main><article>${crumb(c,p)}
- <h1>${heading}</h1><p class="intro">${inline(p.intro)}</p>
+ <h1>${heading}</h1>${opening.map(line=>'<p class="intro">'+inline(line)+'</p>').join('')}
  ${p.sections.map(section).join('\n')}
  ${p.takeaway?`<p class="takeaway"><b>In short</b> ${inline(p.takeaway)}</p>`:''}
  ${deepDive(p,depth,figure)}
@@ -85,5 +86,5 @@ export function addOutline(html) {
  const example=html.includes('id="everyday"')?'<a href="#everyday">Everyday example ↓</a>':''
  const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a>'+example+'<a href="#check">Test yourself ↓</a>'
  const outline=`<div class="guide-nav" id="contents"><details class="outline"><summary>In this guide</summary><ol>${chapters}</ol></details>${jump}</div>`
- return html.replace('<html ', '<html id="top" ').replace('</head>',themeHead+'</head>').replace(/<p class="intro">.*?<\/p>/s, intro=>intro+outline)
+ return html.replace('<html ', '<html id="top" ').replace('</head>',themeHead+'</head>').replace(/(?:<p class="intro">.*?<\/p>)+/s, intro=>intro+outline)
 }

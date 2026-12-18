@@ -5,11 +5,11 @@
   "authors": "Niklas Muennighoff et al.",
   "concept": "Training on repeated data",
   "headline": "What happens when a model runs out of new text?",
-  "intro": "A college library can pay for more practice time but has only one shelf of books. Should a reader reread the shelf, look for nearby materials, or use the time to build a bigger memory?",
+  "intro": "A college library can pay for more practice time but has only one shelf of books. Should a reader reread the shelf, look for nearby materials, or use the time to build a bigger memory?\n\nA language model’s shelf is its training collection. Counting every visit to a passage gives the size of the training run. Counting every distinct passage once gives a different measure of how much material the model had to learn from.",
   "sections": [
     [
       "Count distinct text and visits separately",
-      "Suppose the shelf contains one hundred million distinct tokens. One pass uses one hundred million training tokens. Four passes process four hundred million tokens even though the model has never seen a second unique shelf. An epoch is one pass over the training collection. This distinction matters because the model can learn more on earlier rereads while gaining less from later ones.",
+      "Suppose the shelf contains one hundred million distinct tokens. One pass uses one hundred million training tokens. Four passes process four hundred million tokens even though the model has never seen a second unique shelf. An epoch is one pass over the training collection. This distinction matters because the model can learn more on earlier rereads while gaining less from later ones.\n\nA token is one piece of text, such as a word or part of one. Here “unique tokens” counts distinct positions in the collection, including separate occurrences of the same word. The word “and” can occur many times on the shelf. Every position counts in a first pass, and reading those same positions again increases the token visits without adding another shelf.\n\nDuring training, the model practices predicting the next piece of text at each position. It can improve on a second reading because the first did not fully teach every pattern. Later rereads repeat more of what it has already learned. The paper measures how much that repeated practice is worth.",
       "The paper compares repetition with new text at matching compute. Both consume resources, but they offer different amounts of new information.",
       "loop",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Spend a fixed budget two ways",
-      "Consider one budget for training. A smaller model can make several passes over the available shelf. A larger model costs more per token, so it may have time for fewer passes. The authors vary width in parameters and duration in token visits to see which combination gives better performance under the same compute allowance.",
+      "Consider one budget for training. A smaller model can make several passes over the available shelf. A larger model costs more per token, so it may have time for fewer passes. The authors vary width in parameters and duration in token visits to see which combination gives better performance under the same compute allowance.\n\nA parameter is one of the adjustable numbers in a model. More parameters can increase what the model can represent, and they also require more mathematical work for each token it processes. If a toy training budget allows us to double model size or double token visits, the two choices have very different consequences once there are no new books.\n\nThe first option might find a better way to remember or generalize from the shelf on its only pass. The second option keeps the model smaller and gives it several passes to refine what it already knows. An experiment can compare their final losses, which measure how well the finished readers predict text set aside for evaluation.",
       "Training compute is approximately proportional to model parameters times training tokens in this study’s setup.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Try new kinds of material as another option",
-      "If the shelf has too little natural-language prose, add some code from a separate collection. The authors compare that option with repeatedly sampling prose and with filtering the original data more aggressively. The extra code can expose structured relationships even if the target tests mainly use everyday language. Too much changes the mixture substantially.",
+      "If the shelf has too little natural-language prose, add some code from a separate collection. The authors compare that option with repeatedly sampling prose and with filtering the original data more aggressively. The extra code can expose structured relationships even if the target tests mainly use everyday language. Too much changes the mixture substantially.\n\nAdding code changes the training examples themselves. A short Python function offers patterns about lists, loops and how values change with earlier operations. A prose passage may instead emphasize narrative or sentence structure. Mixing them changes what the model has to predict on each visit, even if the total number of visits stays fixed.\n\nThe researchers also compare filtering. Filtering removes samples judged less useful under a rule, leaving a smaller shelf that can be revisited more times in the same budget. Removing obviously broken pages may help. Removing every unusual example can instead narrow what the reader learns. The downstream tests ask how those choices affect usable skills.",
       "For different mixtures, ordinary held-out loss can reflect which text is in the validation set. The study therefore also evaluates on downstream tasks.",
       "merge",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Discount repeated words in the scaling formula",
-      "The authors split training tokens into unique tokens and a count of repetitions. A modified scaling law gives repeated data diminishing marginal value. Each added pass counts for less in the fitted effective data amount, which models how much distinct text the repeated corpus behaves like. They also give excess parameters their own saturating term.",
+      "The authors split training tokens into unique tokens and a count of repetitions. A modified scaling law gives repeated data diminishing marginal value. Each added pass counts for less in the fitted effective data amount, which models how much distinct text the repeated corpus behaves like. They also give excess parameters their own saturating term.\n\n“Effective data” is the amount of fresh text that a fitted formula treats as equivalent to a particular mixture of unique text and repeats. It is not a count of what entered the model. Suppose a pass visits 100 million positions.\n\nAfter another pass, the processor has handled 200 million visits. The fitted value can still be below 200 million, marking a discount for the repeated material. At high repetition, this distinction explains why doubling the processed-token total does not imply twice the training value.",
       "A fitted scale law describes their runs. It cannot make a guarantee about extreme regimes with very different data or training dynamics.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Find where loss changes at the same quality level",
-      "The authors train 93 models on one hundred million unique tokens while varying model size and epochs, then draw curves through models with similar held-out loss. Under a data cap, increasing parameters alone eventually gives smaller returns. Several passes can be more useful than scaling width further. Results from larger unique-data caps help check whether that pattern travels.",
+      "The authors train 93 models on one hundred million unique tokens while varying model size and epochs, then draw curves through models with similar held-out loss. Under a data cap, increasing parameters alone eventually gives smaller returns. Several passes can be more useful than scaling width further. Results from larger unique-data caps help check whether that pattern travels.\n\nImagine a map with model size along the horizontal axis and epochs along the vertical axis. A point marks one full training run. Lines that join comparable losses play the role of contour lines on an elevation map.\n\nTwo runs on a contour can use the same distinct corpus and reach similar quality even though one uses more learned parameters and the other processes more repeated text. To choose between those runs, you still have to compare how much arithmetic their paths required.",
       "The comparison fixes distinct data only. Follow the labels to see compute and repetition move separately across the plotted runs.",
       "grid",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Read the cost of four passes in context",
-      "With about 8.7 billion parameters and a matched processing budget, a model trained on 44 billion unique tokens for roughly four epochs ends with 0.5 percent higher validation loss than a single-epoch model using 178 billion tokens. Much heavier repetition degrades the picture. In one regime, runs at 44 epochs see loss rise partway through training.",
+      "With about 8.7 billion parameters and a matched processing budget, a model trained on 44 billion unique tokens for roughly four epochs ends with 0.5 percent higher validation loss than a single-epoch model using 178 billion tokens. Much heavier repetition degrades the picture. In one regime, runs at 44 epochs see loss rise partway through training.\n\nIn the example with an 8.7-billion-parameter model, four draws over approximately 44 billion distinct token positions get close to the visits in the 178-billion-token single pass. That is what makes the matched comparison useful. The researchers divide the validation-loss difference by the single-pass loss to get about 0.5 percent.\n\nExam accuracy would be a separate measurement. Under much heavier repetition, the later part of a run may stop helping and even worsen its validation score. A moderate-repeat result should not be read as permission to extrapolate indefinitely.",
       "These results concern the studied data and budget. The 0.5 percent is relative loss, rather than a difference in downstream accuracy points.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Compare filtered and mixed shelves with downstream tests",
-      "The mixture experiments score 19 tasks under multiple prompting settings and normalize results before averaging. Replacing about half the data with Python code retains aggregate performance in this setup. Perplexity filtering could help in some settings, while their deduplication treatment did not improve the displayed summary. Different language domains and test tasks may make those comparisons move.",
+      "The mixture experiments score 19 tasks under multiple prompting settings and normalize results before averaging. Replacing about half the data with Python code retains aggregate performance in this setup. Perplexity filtering could help in some settings, while their deduplication treatment did not improve the displayed summary. Different language domains and test tasks may make those comparisons move.\n\nA downstream test checks a learned ability on a separate task after pretraining. To compare mixtures, the authors report aggregate results across tasks with different scales and chance rates. A fifty-percent result can be a meaningful gain on one task and chance on another.\n\nRescaling the components makes their combined number easier to interpret. It can still hide that one kind of data helps reasoning while another helps language understanding. Examine the individual tasks before adopting the aggregate as a forecast for your own application.",
       "Removing duplicate text can still help with memorization or governance goals. That is a separate target from the aggregate score studied here.",
       "fork",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "If two runs process the same total tokens, why might one end with higher validation loss?",
-    "One may revisit a smaller unique corpus more often. Repeated passages supply less new information than distinct examples, especially after many passes."
+    "One may revisit a smaller unique corpus more often. Repeated passages supply less new information than distinct examples, especially after many passes.\n\nYou can test this explanation by keeping the model and total visits fixed, then changing how many distinct passages are available. Check held-out loss and separate downstream tasks so that a gain in familiarity with repeated text does not stand for useful generalization."
   ]
 }

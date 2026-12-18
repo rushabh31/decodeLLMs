@@ -3,7 +3,7 @@ export default {
   sections:[
     {heading:"How candidate pruning can miss the highest sum",
       page:6,ref:"§3.6 · End-to-End Retrieval",
-      text:"For two invented query vectors, document A has MaxSim scores 0.95 and 0.10, B has 0.10 and 0.95, and C has 0.81 and 0.82. Full scoring ranks C first at 1.63. Suppose each vector’s global search gets only its best document token. It selects A and B, so C cannot be recovered later. Increase how many hits each vector contributes and watch the refinement stage gain access to C.",
+      text:"For two invented query vectors, document A has MaxSim scores 0.95 and 0.10, B has 0.10 and 0.95, and C has 0.81 and 0.82. Full scoring ranks C first at 1.63. Suppose each vector’s global search gets only its best document token. It selects A and B, so C cannot be recovered later. Increase how many hits each vector contributes and watch the refinement stage gain access to C.\nThe first search compares document tokens from the whole collection one query vector at a time. C never supplies the single best token in either row. Its advantage appears only when the two good matches are added together, which the second stage can do once C enters the candidate list.",
       figure:{
  label:'Hits per query vector',min:1,max:3,step:1,value:2,h:276,
  alt:'Bars for three document MaxSim totals become available as more nearest token hits enter the candidate pool.',
@@ -25,7 +25,7 @@ export default {
     },
     {heading:"Why cosine becomes an ordinary dot product",
       page:4,ref:"§3.2 · Query and Document Encoders",
-      text:"Take two invented token vectors [3, 4] and [0, 2]. Their dot product is 8, but their lengths are 5 and 2. Divide each vector by its own length and the dot product becomes 0.8, the cosine similarity. This makes differently scaled raw features comparable. If a document vector doubles in length without changing its direction, its normalized vector still has the same angle.",
+      text:"Take two invented token vectors [3, 4] and [0, 2]. Their dot product is 8, but their lengths are 5 and 2. Divide each vector by its own length and the dot product becomes 0.8, the cosine similarity. This makes differently scaled raw features comparable. If a document vector doubles in length without changing its direction, its normalized vector still has the same angle.\nThe dot product multiplies corresponding coordinates and adds the products. For [3, 4] and [0, 2] that is 3 × 0 + 4 × 2. Normalizing makes the second list [0, 1] and the first [0.6, 0.8], so the same rule returns 0.8.",
       figure:{
   "kind": "grid",
   "label": "Two ways to compare vectors",
@@ -80,7 +80,7 @@ export default {
     },
     {heading:"Why the query’s mask slots are useful",
       page:4,ref:"§3.2 · Query augmentation",
-      text:"The query encoder pads its input with masked positions to a fixed length. Those masked positions still receive contextual representations from the query. A model might learn a soft extra clue for “waterproof hiking boots,” for example something correlated with mud or rain. That vector can score against passage tokens without ever appearing as an explicit search word. The document encoder does not add these same slots.",
+      text:"The query encoder pads its input with masked positions to a fixed length. Those masked positions still receive contextual representations from the query. A model might learn a soft extra clue for “waterproof hiking boots,” for example something correlated with mud or rain. That vector can score against passage tokens without ever appearing as an explicit search word. The document encoder does not add these same slots.\nA mask slot is a reserved input position for which the model still emits a contextual vector. The diagram’s extra clues therefore enter the same matching procedure as typed query terms. A displayed tag such as “Mask one” does not assert which concept the learned vector actually represents.",
       figure:{
   "kind": "tokens",
   "label": "Contextual query slots",
@@ -129,7 +129,7 @@ export default {
     },
     {heading:"Why indexing cost grows with vectors and dimensions",
       page:9,ref:"§4.5 · Table 4 and Figure 6",
-      text:"For a toy document containing 100 included token positions, storing 128 float32 coordinates per token needs 51,200 bytes for raw vectors. Using 24 coordinates at 2 bytes needs 4,800 bytes. Extra metadata and index structures cost more. Table 4 compares reported footprints of 286 GiB and 27 GiB for corresponding cosine reranking settings, with MRR@10 changing from 34.9 to 33.9.",
+      text:"For a toy document containing 100 included token positions, storing 128 float32 coordinates per token needs 51,200 bytes for raw vectors. Using 24 coordinates at 2 bytes needs 4,800 bytes. Extra metadata and index structures cost more. Table 4 compares reported footprints of 286 GiB and 27 GiB for corresponding cosine reranking settings, with MRR@10 changing from 34.9 to 33.9.\nThe 2-byte representation saves storage for every coordinate, while the projection to 24 coordinates saves by storing fewer of them. Both can affect quality before the final ranking. The index comparison matters because the savings multiply across all included tokens in a large collection.",
       figure:{
   "kind": "bars",
   "label": "Percent of larger setting",
@@ -162,7 +162,7 @@ export default {
     },
     {heading:"The training pairs turn matching into a distinction",
       page:5,ref:"§3.3 · Training ColBERT",
-      text:"Train on a query, a relevant passage and a negative passage. In a toy pairing, the good passage totals 1.6 and the bad one totals 1.1. A two-way softmax gives the positive probability exp(1.6)/(exp(1.6)+exp(1.1)), about 0.62. If the good score rises to 2.1 while the other stays fixed, the probability rises to about 0.73. The loss favors that larger gap.",
+      text:"Train on a query, a relevant passage and a negative passage. In a toy pairing, the good passage totals 1.6 and the bad one totals 1.1. A two-way softmax gives the positive probability exp(1.6)/(exp(1.6)+exp(1.1)), about 0.62. If the good score rises to 2.1 while the other stays fixed, the probability rises to about 0.73. The loss favors that larger gap.\nA relevant training passage might describe hiking boots in rain, while the negative candidate only describes ordinary walking shoes. The loss compares their full match scores. Raising a useful token similarity can lower the loss if it raises the relevant passage relative to the distractor.",
       figure:{
   "kind": "bars",
   "label": "Positive vs negative",

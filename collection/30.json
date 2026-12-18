@@ -9,7 +9,7 @@
   "sections": [
     [
       "Represent the word’s features as an arrow",
-      "An attention head makes query and key vectors from the words it compares. A vector is a list of numbers. To see how rotary position embedding works, take just two entries and draw them as an arrow. An arrow at [1, 0] points right. Rotating it by 90 degrees gives [0, 1], a different direction with the same length.",
+      "An attention head makes query and key vectors from the words it compares. A vector is a list of numbers. To see how rotary position embedding works, take just two entries and draw them as an arrow. An arrow at [1, 0] points right. Rotating it by 90 degrees gives [0, 1], a different direction with the same length.\n\nIn “returns close Friday,” imagine the position “returns” is trying to find a closing date. Its **query** is a list of features for looking for relevant information. “Friday” supplies a **key**, the list it offers for matching. Attention scores the match by multiplying corresponding entries and adding the products. That sum is the **dot product**. A language model learns what these numbers should capture from practice with text.\n\nStart with a pair of coordinates on graph paper. The first tells you how far to move horizontally and the second how far to move vertically. An arrow from the origin points to that location. A rotation gives the same arrow a new direction, and reading its endpoint gives the new coordinates the model uses for matching.",
       "RoPE applies this idea to many pairs of entries. No position label needs to be stored as an extra number inside the arrow.",
       "route",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Move two words without changing the gap",
-      "Use a toy head that turns each arrow by 30 degrees per position. Put “returns” at position one and “Friday” at position three. Two identical right-pointing arrows now point at 30 and 90 degrees, so their gap is 60. Move both words four positions later. Their angles become 150 and 210, with exactly the same gap.",
+      "Use a toy head that turns each arrow by 30 degrees per position. Put “returns” at position one and “Friday” at position three. Two identical right-pointing arrows now point at 30 and 90 degrees, so their gap is 60. Move both words four positions later. Their angles become 150 and 210, with exactly the same gap.\n\nAt position one, the rule gives the query a single turn of 30 degrees. At position three, it gives the key three turns, for a total of 90. Read those directions relative to each other. The query is already turned by 30, so the key is 60 degrees ahead. If the words start four positions later, each gains another 120 degrees. The extra turn shows up on both arrows and cancels when we measure the gap.\n\nThe model sees each word’s position as an ordinary number in the sequence. RoPE uses that number to rotate each query or key independently. When attention compares them, it can distinguish “near each other” from “far apart” without storing a separate vector for every possible pair of positions.",
       "Moving the pair adds the same rotation to both vectors. Their dot product, which depends on the angle between them, remains the same.",
       "tokens",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Change the gap and compare again",
-      "In the simplified example, the arrow lengths are both one. The attention score before scaling equals the cosine of their separation. At a gap of two steps the score is cos 60 degrees, which is 0.5. Bring “Friday” one step closer and the angle becomes 30 degrees, so the score rises to roughly 0.87.",
+      "In the simplified example, the arrow lengths are both one. The attention score before scaling equals the cosine of their separation. At a gap of two steps the score is cos 60 degrees, which is 0.5. Bring “Friday” one step closer and the angle becomes 30 degrees, so the score rises to roughly 0.87.\n\nFor two unit arrows, **cosine** measures how much one points along the other. At zero degrees they point in the same direction and the score is one. At 90 degrees one points sideways relative to the other and the score is zero. Beyond a right angle the dot product becomes negative. Our toy starts both arrows in the same direction before rotating them, so distance is the only source of the gap.\n\nActual content vectors already point in different directions. Picture a query and key starting with a 60-degree gap, then turning them so their positions close that gap. A more distant word can get a better match in that case. The model uses position together with content when deciding which values to mix in.",
       "Real word features start at different angles on many planes. The example shows access to distance without implying that every nearby word always wins.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Use a bank of different rotation rates",
-      "A full RoPE head rotates pairs of entries at different rates. The paper assigns the angular frequency of pair i from a geometric series based on 10,000 and the head width. Fast pairs distinguish small movements but wrap sooner. Slow pairs turn less with each token and help the model tell apart positions that look similar to a fast pair.",
+      "A full RoPE head rotates pairs of entries at different rates. The paper assigns the angular frequency of pair i from a geometric series based on 10,000 and the head width. Fast pairs distinguish small movements but wrap sooner. Slow pairs turn less with each token and help the model tell apart positions that look similar to a fast pair.\n\nThe **frequency** tells a plane how much to turn for each step along the text. A plane that turns 90 degrees at every step is back at its start after four positions. A second plane that turns only 30 degrees still points 120 degrees away at that gap. The combined representation therefore carries more than one clue about distance. The paper uses a sequence of fixed frequencies spaced multiplicatively, giving many such rates across the paired coordinates.",
       "The paper shows how to compute the rotation using paired sine and cosine terms rather than building a dense matrix. Value vectors do not receive the same rotary transform.",
       "stack",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "See exactly where the offset enters",
-      "Let a query have content vector q at position m and a key have content vector k at position n. Their rotated dot product equals q dotted with k rotated by the difference n minus m. Transposing the query’s rotation reverses it. That cancellation happens separately in every two-entry plane, so the attention score depends on the offset and on content.",
+      "Let a query have content vector q at position m and a key have content vector k at position n. Their rotated dot product equals q dotted with k rotated by the difference n minus m. Transposing the query’s rotation reverses it. That cancellation happens separately in every two-entry plane, so the attention score depends on the offset and on content.\n\nThere is a useful way to picture the transposed rotation. Move your whole diagram around the origin until the rotated query returns to its starting direction. That move rotates both arrows by the negative of the query’s position angle. The key keeps only the extra turn associated with the difference in positions. The dot product survives this change of viewpoint because the lengths and the angle between the two arrows are preserved.",
       "For a toy relative displacement of two with 30 degrees per step, the combined rotation applied to k is 60 degrees.",
       "merge",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare two lengths on a legal task",
-      "CAIL2019-SCM asks a model to match similar legal cases. Table 5 reports test accuracy of 67.77% for BERT truncated at 512, 68.29% for RoFormer at 512 and 69.79% for RoFormer at 1,024. A longer cutoff can keep evidence that a short input loses. In translation, the WMT English-to-German gain was much smaller.",
+      "CAIL2019-SCM asks a model to match similar legal cases. Table 5 reports test accuracy of 67.77% for BERT truncated at 512, 68.29% for RoFormer at 512 and 69.79% for RoFormer at 1,024. A longer cutoff can keep evidence that a short input loses. In translation, the WMT English-to-German gain was much smaller.\n\nThe **cutoff** is how many tokens an input can retain before it is shortened for this experiment. A case report may name the dispute near the beginning but describe the relevant ruling much later. If the cutoff drops that ruling, the system has fewer clues for choosing between similar cases. The 512-versus-1,024 comparison shows what happens when RoFormer uses more of the text. It cannot tell you how well it would classify an arbitrarily long report.",
       "The cutoff experiment changes available text and model choice across rows. It supports long-text use in that setup without guaranteeing performance on unseen context lengths.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Read the long-distance argument in aggregate",
-      "The paper uses a sum of rotations at different frequencies to reason about distance. Repeated cycles can partly cancel across frequency pairs, giving the aggregate a tendency to decay with distance under the authors’ analysis. A single cosine, however, returns to one whenever it completes a turn. Learned query and key contents also affect the sum.",
+      "The paper uses a sum of rotations at different frequencies to reason about distance. Repeated cycles can partly cancel across frequency pairs, giving the aggregate a tendency to decay with distance under the authors’ analysis. A single cosine, however, returns to one whenever it completes a turn. Learned query and key contents also affect the sum.\n\nImagine adding the contributions from many planes at a very wide gap. Some pairs can align strongly, some point almost perpendicular and others point against their query partners. Positive and negative terms can pull the total in opposite directions. Figure 2 summarizes the size of an analytical bound over the frequency set, not an actual attention value for Friday. Interpret it as a property of the encoding scheme rather than an instruction forbidding the model to look at distant words.",
       "A distant token can still receive a large score if its features align. Figure 2 illustrates an aggregate trend, and the paper leaves a full explanation of the long-text results open.",
       "loop",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "The same key content appears at positions 7 and 12. Can a query at position 9 score them differently under RoPE?",
-    "Yes. The positions give offsets of minus two and plus three, which rotate the same key content by different angles relative to the query."
+    "Yes. The positions give offsets of minus two and plus three, which rotate the same key content by different angles relative to the query.\n\nUsing a toy rate of 30 degrees per place, the two keys receive extra turns of −60 and +90 degrees relative to the query. Even equal content vectors can then give different dot products. In this unit-arrow example the scores are 0.5 and zero. Actual learned vectors and other frequency planes can change the result."
   ]
 }

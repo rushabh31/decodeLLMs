@@ -5,11 +5,11 @@
   "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans and Ilya Sutskever",
   "concept": "Generative pretraining",
   "headline": "Can a reader learn from unlabeled novels?",
-  "intro": "A passage says a train left before noon. A second sentence says it departed in the morning. How could a model learn to compare those statements when most books contain no labels about logical relationships?",
+  "intro": "A passage says a train left before noon. A second sentence says it departed in the morning. How could a model learn to compare those statements when most books contain no labels about logical relationships?\n\nThe book gives the model thousands of chances to guess what comes next. A labeled example can then give that same model a more specific job, such as deciding whether one sentence follows from another.",
   "sections": [
     [
       "Turn ordinary prose into an answer key",
-      "Take the opening of a story about the train. From “the train left before”, the model tries to predict “noon”. On its next step, the observed “noon” joins the input and the next piece of text becomes the target. Because every position supplies its own answer, an ordinary book can provide many training examples without anyone tagging them.",
+      "Take the opening of a story about the train. From “the train left before”, the model tries to predict “noon”. On its next step, the observed “noon” joins the input and the next piece of text becomes the target. Because every position supplies its own answer, an ordinary book can provide many training examples without anyone tagging them.\n\nA token is one piece of the text, sometimes a whole word and sometimes part of one. For the diagram, treat each word as one token.\n\nAt the first highlighted position, the model sees “the train.” At the next, the available text has grown to “the train left.” Predicting after each prefix trains the reader to track more than the last word. “The train” suggests a verb might follow, while “left before” suggests a time.\n\nThe model produces a list of possible next tokens with probabilities. An answer such as “dawn” can be plausible even when “noon” is the observed word. The training score rewards raising the probability of the word the author actually wrote.",
       "This first stage is language modeling. It adjusts a network to assign high probability to the actual next piece of text.",
       "tokens",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Give the same reader a different job",
-      "Next the authors take the trained reader and fine-tune it, meaning they continue training it on examples with task labels. For inference, the example contains a premise and a hypothesis. The model sees both sentences and learns to put more score on the label “entails” when the second sentence follows from the first.",
+      "Next the authors take the trained reader and fine-tune it, meaning they continue training it on examples with task labels. For inference, the example contains a premise and a hypothesis. The model sees both sentences and learns to put more score on the label “entails” when the second sentence follows from the first.\n\nA premise is the sentence we take as given. The hypothesis is the sentence we test against it. Assume the two notices refer to the same train departure on the same calendar day. “The train departed after noon” contradicts the premise, while “the train had six cars” is neutral because the time supplies no information about its length. A labeled set contains examples of these different relationships.\n\nFine-tuning preserves the decoder’s learned numbers as the starting point and changes them further on the new examples. The added classifier gives a score to each relationship, and the labeled answer tells it which score to raise.",
       "The language model supplies most of the starting weights. A new classifier converts its final representation into task scores.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Run each possible answer through one reader",
-      "Suppose a question asks when the train left and offers “morning” and “evening”. Each choice forms a separate input with the same passage and question. The model gives each formatted candidate a score, and training encourages the right candidate to outrank the others. The same reader can process candidate sequences even when the task changes.",
+      "Suppose a question asks when the train left and offers “morning” and “evening”. Each choice forms a separate input with the same passage and question. The model gives each formatted candidate a score, and training encourages the right candidate to outrank the others. The same reader can process candidate sequences even when the task changes.\n\nFollow the two arrows with the same passage in mind. The first input ends in a candidate that agrees with “before noon.” The second ends in a candidate that points to the wrong part of the day. A separator marks where the common question ends and each candidate begins. A final marker supplies a place from which to score the complete input.\n\nSuppose the morning sequence gets a score of 2 and the evening sequence gets 0 in a toy example. Turning those two scores into probabilities gives morning roughly 88 percent. Raising both scores by the same amount leaves that preference unchanged. The difference between the scores drives the decision.",
       "The system repackages structured inputs as text sequences with separators. The decision layer handles the task’s particular outputs.",
       "fork",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Preserve order and prevent looking ahead",
-      "GPT-1 uses a stack of twelve decoder blocks. The attention mask prevents a token position from viewing any token to its right, so a prediction of “noon” cannot depend on seeing “noon”. Learned position embeddings give each position its own added vector. Fine-tuning uses the last position to read the whole formatted example because that position can attend to every earlier token.",
+      "GPT-1 uses a stack of twelve decoder blocks. The attention mask prevents a token position from viewing any token to its right, so a prediction of “noon” cannot depend on seeing “noon”. Learned position embeddings give each position its own added vector. Fine-tuning uses the last position to read the whole formatted example because that position can attend to every earlier token.\n\nThink of attention as a way for the current position to pull information from other positions. The mask specifies which links are allowed before their scores are computed. The position after “before” has access to “train” and “left,” but its prediction target “noon” is unavailable to that position during training.\n\nWhen a new word is appended, the next position can also use it. At the end marker of an entailment example, both sentences lie earlier in the sequence, so one masked reader can summarize the whole pair.",
       "Figure 1 ties that final position to the classifier. Its input layouts show how tasks share the language model.",
       "flow",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Keep practicing prediction during the new task",
-      "The authors also keep a weighted next-token objective during most task fine-tuning. Consider a toy objective where a correct label has probability 0.8 and one observed next token has probability 0.5. The two signals are computed separately. A coefficient of 0.5 gives the language-modeling term half its original weight when the objectives are combined.",
+      "The authors also keep a weighted next-token objective during most task fine-tuning. Consider a toy objective where a correct label has probability 0.8 and one observed next token has probability 0.5. The two signals are computed separately. A coefficient of 0.5 gives the language-modeling term half its original weight when the objectives are combined.\n\nAn objective is the quantity training tries to improve. We can write the two objectives as losses, which training tries to lower. The label loss tells the decoder whether it understood the relationship in a labeled pair.\n\nThe text loss also supplies feedback at ordinary word positions within that pair. Both signals can change the same decoder weights. Because each has a coefficient, a model can be pushed strongly toward the label while still receiving some feedback about how text fits together.",
       "The paper uses that coefficient for its usual fine-tuning setup. Its ablation compares runs with and without the extra objective.",
       "merge",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Check which tasks benefited",
-      "Table 2 compares results across several kinds of inference. The model scores 82.1 percent on matched MultiNLI and 88.1 percent on QNLI. The simpler story of universal improvement breaks on RTE, where its 56.0 percent falls below another reported result of 61.7 percent. These experiments compare task-tuned systems rather than the raw ability of the pretrained model.",
+      "Table 2 compares results across several kinds of inference. The model scores 82.1 percent on matched MultiNLI and 88.1 percent on QNLI. The simpler story of universal improvement breaks on RTE, where its 56.0 percent falls below another reported result of 61.7 percent. These experiments compare task-tuned systems rather than the raw ability of the pretrained model.\n\nMultiNLI asks for a relationship between two sentences drawn from several kinds of writing. Its matched split uses genres also represented in training. QNLI asks whether a sentence contains information that answers a question.\n\nRecognizing Textual Entailment, or RTE, uses a smaller set of sentence pairs in the comparison. Accuracy means the share of examples assigned the correct label in each case. Compare systems within one dataset before comparing numbers between datasets, since their examples, labels and difficulty can differ.",
       "The authors report stronger results than earlier systems on nine of twelve tasks overall. The size of the gain varies by dataset.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Separate the role of training from the model design",
-      "If the test scores came just from having a Transformer, training the same Transformer from scratch on the task should work about as well. The authors try that comparison and report lower performance on the tasks in their ablation. Figure 2 also transfers increasing numbers of pretrained layers on two tasks. Performance generally improves as the system transfers more layers.",
+      "If the test scores came just from having a Transformer, training the same Transformer from scratch on the task should work about as well. The authors try that comparison and report lower performance on the tasks in their ablation. Figure 2 also transfers increasing numbers of pretrained layers on two tasks. Performance generally improves as the system transfers more layers.\n\nAn ablation changes one part of a system so its effect can be studied. The no-pretraining run still uses a Transformer to read the labeled input, but it starts without the patterns learned from books. Transferring more layers asks a finer question about where the reusable patterns lie.\n\nIf only the lowest layers helped, improvements should level off as higher layers were transferred. Figure 2 tests that idea on two tasks. Its results support the training setup without showing that every task makes use of the same layers.",
       "The ablation supports reusing the book-trained representation under these conditions. It does not measure how an arbitrary corpus or larger network would behave.",
       "stack",
       [
@@ -182,6 +182,6 @@
   ],
   "check": [
     "If you remove the separator from a passage plus question while keeping the words, what useful cue disappears?",
-    "The model loses an explicit boundary between the passage and the question. It may still infer their roles from text and position, but the separator marked the change unambiguously."
+    "The model loses an explicit boundary between the passage and the question. It may still infer their roles from text and position, but the separator marked the change unambiguously.\n\nFor a short prompt this ambiguity may matter little. In a longer prompt containing several assertions and questions, the marker gives the classifier the same reliable boundary even when punctuation or wording changes."
   ]
 }

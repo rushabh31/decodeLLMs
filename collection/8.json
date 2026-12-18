@@ -5,11 +5,11 @@
   "authors": "Mark Chen et al.",
   "concept": "Code generation evaluation",
   "headline": "What counts as solving a programming task?",
-  "intro": "A prompt asks for a function that adds the units from a list of receipts. Two programs look very different. How can an evaluation give both credit when their behavior agrees?",
+  "intro": "A prompt asks for a function that adds the units from a list of receipts. Two programs look very different. How can an evaluation give both credit when their behavior agrees?\n\nThe important difference is between writing plausible source code and producing the behavior the caller asked for. This study measures the second by running the proposed functions.",
   "sections": [
     [
       "Turn a function description into code",
-      "A task supplies a function signature and a short description of its behavior. Codex continues that text into Python. For a receipt-total function one completion might loop through amounts, while another calls a built-in aggregation. Either can solve the task if, when called on the supplied examples and edge cases, it returns the intended totals.",
+      "A task supplies a function signature and a short description of its behavior. Codex continues that text into Python. For a receipt-total function one completion might loop through amounts, while another calls a built-in aggregation. Either can solve the task if, when called on the supplied examples and edge cases, it returns the intended totals.\n\nA function is a reusable operation with named inputs. Its signature tells you what to call it and what inputs to supply. The accompanying description is often written in a docstring, a short piece of text stored with the function. For this task the model gets same starting text a programmer might get. It must fill in the Python statements that do the work.\n\nA token is a piece of code or prose, and Codex assigns probabilities to possible next tokens. Once it writes one, that piece becomes part of the context for the next prediction. Training on source code helps it learn patterns like how a loop is indented and how a total is returned. The generated text still has to run.",
       "The model proposes source text. Executing tests is a separate step in the evaluation.",
       "flow",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Let a second attempt try a different idea",
-      "Sampling means drawing a completion from the model’s predicted probabilities, so repeated attempts can differ. Imagine the first receipt solution mishandles an empty list. A later one may use a different algorithm and return zero correctly. For pass at two, the task counts as solved when either of two sampled candidates passes every supplied test.",
+      "Sampling means drawing a completion from the model’s predicted probabilities, so repeated attempts can differ. Imagine the first receipt solution mishandles an empty list. A later one may use a different algorithm and return zero correctly. For pass at two, the task counts as solved when either of two sampled candidates passes every supplied test.\n\nPicture a first program that begins with the first receipt’s amount and adds the rest. It gets the right answer for a nonempty list but has nothing to start with when the list is empty. A different sample begins with zero and can return zero even if the loop never runs. Both came from the same prompt because sampling can make different choices early in the generation.\n\nThe term candidate means one complete proposed solution. When tests can identify the valid candidate, trying two increases the opportunities to find one. Sending the first candidate without looking at the rest gives the user a single attempt even if the machine made additional attempts.",
       "This measure gives credit for producing a correct option somewhere in the set. A user still needs tests or another reliable way to pick it.",
       "fork",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Check behavior before rewarding resemblance",
-      "Suppose one receipt solution reads amounts with a loop while the reference uses a sum. Their words differ even if both pass every test. Conversely, a model might resemble the reference but skip a boundary case. HumanEval uses executable unit tests so the score tracks more of the intended behavior than textual overlap alone.",
+      "Suppose one receipt solution reads amounts with a loop while the reference uses a sum. Their words differ even if both pass every test. Conversely, a model might resemble the reference but skip a boundary case. HumanEval uses executable unit tests so the score tracks more of the intended behavior than textual overlap alone.\n\nA unit test runs a small piece of code on an input with a known expected answer. For the toy receipt task, use an empty list, a list with one amount and a list with several amounts. If signed adjustments are allowed, include a negative amount to check whether it is subtracted correctly. Run the same cases for each generated program.\n\nCompare a function that totals all amounts with one that silently ignores refunds. They may have identical results on the positive examples. A carefully chosen input reveals the difference. That is why the quality and scope of the tests affect what passing tells you about the proposed solution.",
       "A passing test suite still samples only some behaviors. It cannot prove correctness on every possible input.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Estimate pass at k from a larger batch",
-      "Suppose four of ten sampled completions pass. The study’s estimator asks how often a uniformly chosen subset of k from those ten contains at least one passing completion. For k equal to two, both choices fail in 15 of the 45 possible pairs. The resulting estimate is 30 out of 45, or roughly 67 percent.",
+      "Suppose four of ten sampled completions pass. The study’s estimator asks how often a uniformly chosen subset of k from those ten contains at least one passing completion. For k equal to two, both choices fail in 15 of the 45 possible pairs. The resulting estimate is 30 out of 45, or roughly 67 percent.\n\nA combination counts a set of distinct candidates without caring about their order. There are ten ways to choose the first item and nine ways to choose the second, but that counts each pair twice.\n\nDivide by two to get 45 pairs. The same reasoning gives six times five divided by two, or 15 all-failing pairs. This approach uses the whole group of sampled solutions. A single randomly chosen pair would give only one pass-or-fail observation.",
       "Figure 3 gives a stable evaluation of that combinatorial expression. Averaging over tasks produces the benchmark score.",
       "filter",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Adjust how varied the sampled programs are",
-      "Temperature changes how strongly the sampler favors high-probability tokens. Lower temperature concentrates on familiar-looking code. Raising it can produce more varied programs, including unusual correct options and plenty of bad ones. The paper finds that a temperature near 0.2 works well for pass at one and around 0.8 works better for pass at one hundred.",
+      "Temperature changes how strongly the sampler favors high-probability tokens. Lower temperature concentrates on familiar-looking code. Raising it can produce more varied programs, including unusual correct options and plenty of bad ones. The paper finds that a temperature near 0.2 works well for pass at one and around 0.8 works better for pass at one hundred.\n\nSuppose the first token could begin a common loop or a less common call to a Python helper. A low temperature makes the most probable continuation more likely to be drawn. A higher one spreads probability to alternatives.\n\nThat can be wasteful for a single attempt, but with many attempts it gives the test suite more varied programs to evaluate. On one problem the alternatives might all repeat the same flawed assumption. A sampling change helps when it adds genuinely different potential solutions.",
       "These are observed choices in the reported HumanEval setup. Different budgets or models can call for different temperatures.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Keep the model variant and sample count visible",
-      "Table 1 puts Codex-12B at 28.81 percent pass at one and 72.31 percent pass at one hundred. A separate model trained further on standalone functions, Codex-S, gives stronger pass-at-one results. The test set contains 164 handwritten Python problems. It measures synthesis of small functions under unit tests, so broader software work is outside the benchmark’s direct scope.",
+      "Table 1 puts Codex-12B at 28.81 percent pass at one and 72.31 percent pass at one hundred. A separate model trained further on standalone functions, Codex-S, gives stronger pass-at-one results. The test set contains 164 handwritten Python problems. It measures synthesis of small functions under unit tests, so broader software work is outside the benchmark’s direct scope.\n\n“12B” identifies the model with about twelve billion learned parameters. Pass at one estimates the chance that a lone completion solves a test problem. Pass at one hundred estimates the chance that at least one member of a hundred-member set solves it.\n\nThe difference between those two numbers includes the benefit of having more chances and recognizing a successful one. Compare models under the same sampling, temperature and testing setup before attributing the gap to a better understanding of Python.",
       "The abstract’s around 70 percent statement and Table 1’s exact value should be read in their reported contexts.",
       [
         "bars",
@@ -118,7 +118,7 @@
     ],
     [
       "Inspect which specifications are hard for the model",
-      "The researchers add increasing numbers of natural-language instructions to prompts. Figure 11 shows that performance worsens as a prompt chains more operations together. For a receipt task, the added operations might be filtering returns, grouping by currency, and combining results. A reasonable local step can still be misplaced when several steps depend on each other.",
+      "The researchers add increasing numbers of natural-language instructions to prompts. Figure 11 shows that performance worsens as a prompt chains more operations together. For a receipt task, the added operations might be filtering returns, grouping by currency, and combining results. A reasonable local step can still be misplaced when several steps depend on each other.\n\nOrder the receipt operations explicitly. Removing a return before grouping can differ from grouping first and subtracting the return in each group. A code generator may know how to group and how to subtract while still choosing the wrong order.\n\nThis is why a passing test for each component is weaker than a passing test for their composition. Keep separate tests for individual rules and include examples where the operations interact, since that is where a misread dependency becomes visible.",
       "The evaluation isolates generated toy compositions. A reviewer can reuse the idea by testing individual operations and then their combinations.",
       "stack",
       [
@@ -177,6 +177,6 @@
   ],
   "check": [
     "If more samples raise pass at one hundred but you ship the first sample, which score describes your procedure?",
-    "Pass at one. The larger score assumes there is a way to inspect a set of candidates and find any passing one."
+    "Pass at one. The larger score assumes there is a way to inspect a set of candidates and find any passing one.\n\nIf you want the larger sampling budget to benefit a caller, the process must actually inspect the other samples and select one. A trusted test suite is one way to do that. A plausibility score is only a proxy for a passing test."
   ]
 }

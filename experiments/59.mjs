@@ -1,6 +1,6 @@
 export default {
   heading:'Try adding clutter to a useful retrieved note',
-  text:'The note “Ramp opens at nine” stays in the retrieved context. Add up to four unrelated notes. Assume only the opening time is useful and the answer repeats it exactly. Which quality score moves?',
+  text:'The note “Ramp opens at nine” stays in the retrieved context. Add up to four unrelated notes. Assume only the opening time is useful and the answer repeats it exactly. Which quality score moves?\nStart with zero unrelated notes. The hours sentence alone is useful and supports the answer. Add two unrelated notes and count one useful sentence out of three. The ratio changes even though the assistant still gives the same supported time.',
   figure:{
     label:'Unrelated notes',min:0,max:4,step:1,value:2,h:252,
     alt:'A single useful note stays fixed while additional irrelevant notes lower the context relevance fraction.',
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){return 'One useful note of '+(v+1)+' retrieved gives context relevance '+(1/(v+1)).toFixed(2)+'. The answer’s faithfulness stays 1.00.';}
   },
-  after:'A relevant and faithful answer can coexist with an unfocused retriever. The separate scores tell you which part of this toy pipeline moved.'
+  after:'A relevant and faithful answer can coexist with an unfocused retriever. The separate scores tell you which part of this toy pipeline moved.\nRemoving junk is helpful when it makes the context smaller and easier to read. A high focus score does not tell you whether the search found every piece of information a complicated question needs. If the user also asks which entrance has the ramp, you still have to retrieve the entrance detail.'
 };

@@ -5,11 +5,11 @@
   "authors": "Maciej Besta et al.",
   "concept": "Reasoning system design",
   "headline": "How do reasoning systems fit together?",
-  "intro": "Two puzzle solvers use the same language model. One steadily revises a single plan. The other keeps a tray of alternative plans. What makes the systems different?",
+  "intro": "Two puzzle solvers use the same language model. One steadily revises a single plan. The other keeps a tray of alternative plans. What makes the systems different?\nImagine working out how to deliver a package when one street might be closed. You can sketch two paths, read a restriction, and either turn back or finish your plan. The blueprint describes the pieces a model-based system needs to do those things and how those pieces can be assembled differently.",
   "sections": [
     [
       "Draw the active plan",
-      "A restaurant needs to seat two groups at the same time. An assistant writes a partial seating plan and then places an additional table. A chain is a sequence of such revisions. If the assistant keeps two alternatives so it can return to either, the retained plans form branches. The choice of how to store the working plans is one part of the paper’s reasoning scheme.",
+      "A restaurant needs to seat two groups at the same time. An assistant writes a partial seating plan and then places an additional table. A chain is a sequence of such revisions. If the assistant keeps two alternatives so it can return to either, the retained plans form branches. The choice of how to store the working plans is one part of the paper’s reasoning scheme.\nWrite “deliver the package” at the top of a sheet. A direct route is one line of reasoning. Drawing a second line for the longer route creates a branch. Each point on a line records what has been decided so far, such as reaching the station or checking a crossing. The resulting arrangement is the reasoning structure.\nThe smallest useful unit can vary by task. A single digit or word can be a step for a token-level system. A full proposal such as “walk to the bridge and check whether it is open” can be one step in a route planner. Changing the size of a step changes both what the scorer sees and how many expansion decisions you need.",
       "The shape of the workspace affects what can be revisited.",
       "tree",
       [
@@ -25,7 +25,7 @@
     ],
     [
       "Give the workspace a move",
-      "To improve one branch, the assistant can extend it by placing a second group, refine a placement after seeing a conflict, or evaluate whether the plan already works. The blueprint calls such a move an operator. An operator describes the intended change. The mechanism that carries it out could be a model call, an external tool, or a simple algorithm that checks a constraint.",
+      "To improve one branch, the assistant can extend it by placing a second group, refine a placement after seeing a conflict, or evaluate whether the plan already works. The blueprint calls such a move an operator. An operator describes the intended change. The mechanism that carries it out could be a model call, an external tool, or a simple algorithm that checks a constraint.\nTake the shortcut until it reaches a closed door. The system may generate a new step from the current position, delete the shortcut candidate, or go back to the fork and explore the longer walk. These actions have different effects on the workspace. Adding a step changes the graph. Backtracking changes where you are looking. Updating a score changes what the planner knows about an existing branch.\nAn operator is the name for one such action in the blueprint. If a system can only append, repeating the same next move is easy and revisiting an earlier choice is awkward. Making the action explicit lets a designer decide where revision and recovery actually occur.",
       "Extending a branch and judging it can use separate components.",
       "flow",
       [
@@ -41,7 +41,7 @@
     ],
     [
       "Choose what to spend the next call on",
-      "One strategy keeps only the three best-looking plans at every depth. Another spends its budget simulating what might happen if it extends particular branches and comparing their future returns. A strategy specifies when and where to apply the available moves. It can choose among the same plans very differently depending on the accuracy of the scores and the amount of time available.",
+      "One strategy keeps only the three best-looking plans at every depth. Another spends its budget simulating what might happen if it extends particular branches and comparing their future returns. A strategy specifies when and where to apply the available moves. It can choose among the same plans very differently depending on the accuracy of the scores and the amount of time available.\nSuppose the shortcut was initially scored 0.9 and the long route 0.7. Those numbers describe partial information. A single follow-up might be best spent on the high-scoring shortcut, yet nearby trails could matter if the shortcut is blocked. Allocating all work to the current favorite is exploitation. Spending some effort on less certain alternatives is exploration.\nThe selection strategy says which candidates get the next model calls. It can operate on the same tree and use the same scorer as a different strategy. This distinction explains why increasing the width of a search can improve the answer with no retraining at all, while also using more time or tokens.",
       "Plan representation, operators and strategy are independent design choices.",
       "filter",
       [
@@ -57,7 +57,7 @@
     ],
     [
       "Name all four parts of the blueprint",
-      "Figure 5 separates the reasoning scheme, operators, models and pipelines. The scheme pairs a structure with a strategy. Operators specify possible transformations. Models supply capabilities such as proposing and scoring moves. A pipeline organizes these parts for a purpose, such as answering new questions, generating examples or training a policy. This distinction lets different systems share one component while varying the rest.",
+      "Figure 5 separates the reasoning scheme, operators, models and pipelines. The scheme pairs a structure with a strategy. Operators specify possible transformations. Models supply capabilities such as proposing and scoring moves. A pipeline organizes these parts for a purpose, such as answering new questions, generating examples or training a policy. This distinction lets different systems share one component while varying the rest.\nA scheme specifies the shape and movement of reasoning, such as a tree visited by a search strategy. Operators carry out individual actions in that scheme. A model can implement an operator, for instance a language model that writes a possible next instruction. A pipeline specifies when each component runs during inference, training, or data construction. In the package example, a pipeline might propose two paths, score both, then expand the stronger one. Separating the four parts matters when you compare two system diagrams that display similar-looking arrows.",
       "Two systems using the same model can still implement different reasoning algorithms.",
       "merge",
       [
@@ -75,7 +75,7 @@
     ],
     [
       "Distinguish proposal, value and reward",
-      "The seating policy proposes a move. A value model estimates how promising the present partial plan is. A reward assesses a result according to the chosen objective, such as serving every group within accessibility constraints. When future quality is uncertain, a value estimate can guide search before a final reward is available. A final validator can override an optimistic estimate when a hard conflict remains.",
+      "The seating policy proposes a move. A value model estimates how promising the present partial plan is. A reward assesses a result according to the chosen objective, such as serving every group within accessibility constraints. When future quality is uncertain, a value estimate can guide search before a final reward is available. A final validator can override an optimistic estimate when a hard conflict remains.\nThe policy proposes a possible move according to its learned probabilities. A value model estimates what might happen if the system continues from the current state. A reward measures how well an observed result met a goal, often using a verifier once a route finishes. If a route includes a risky street, its expected usefulness could be 0.7, but the completed walk either delivers the package or fails. A value model can learn from past rewards and still make inaccurate predictions for new situations. In a comparison, ask which numbers were estimated and which were observed.",
       "Scoring components support different decisions even when they share a language backbone.",
       "fork",
       [
@@ -93,7 +93,7 @@
     ],
     [
       "Compare real designs through one vocabulary",
-      "Table 1 compares reasoning systems by which structures, strategies and components they use. The x1 prototype then exposes interfaces for combining and testing components. Figure 6 presents a two-phase training setup for initializing models and then applying training. These are evidence that the framework can describe and instantiate multiple approaches. They do not set a universal ordering of the best search strategies.",
+      "Table 1 compares reasoning systems by which structures, strategies and components they use. The x1 prototype then exposes interfaces for combining and testing components. Figure 6 presents a two-phase training setup for initializing models and then applying training. These are evidence that the framework can describe and instantiate multiple approaches. They do not set a universal ordering of the best search strategies.\nThe paper’s comparative table can be read as a checklist about reasoning implementations. Start with the structure, then ask which action proposes steps, how answers are evaluated, and where the models get their training labels. Two systems can produce comparable benchmark scores through different combinations of those parts. For a fairer test, freeze the policy and change just the search strategy, or hold search fixed while replacing the value model. The framework makes it easier to name the one change whose effect you want to measure.",
       "The paper’s main evidence is structural comparison and modular experimentation.",
       "stack",
       [
@@ -111,7 +111,7 @@
     ],
     [
       "Use the blueprint to diagnose a failed run",
-      "Suppose every seating plan generated by the assistant breaks the same constraint. First check whether the policy ever proposes a valid alternative. If it does, inspect whether search prunes that alternative too early or the evaluator rewards the wrong proxy. Changing the representation can also expose a missing constraint. The toolbox is useful because it turns one failure into separate, testable hypotheses.",
+      "Suppose every seating plan generated by the assistant breaks the same constraint. First check whether the policy ever proposes a valid alternative. If it does, inspect whether search prunes that alternative too early or the evaluator rewards the wrong proxy. Changing the representation can also expose a missing constraint. The toolbox is useful because it turns one failure into separate, testable hypotheses.\nA failed route can often be traced to the earliest missing action. If no candidate goes around the closed door, look at generation. If the detour exists but was rejected early, look at evaluation and the rule that prunes candidates. If the detour received a high score but the system never returned to explore it, look at traversal and the compute limit. This sequence narrows debugging from “the reasoning is bad” to a component that can be replaced and tested without rebuilding the whole system.",
       "Publish the model, strategy, verifier and budget when reporting an improvement.",
       "route",
       [
@@ -175,6 +175,6 @@
   ],
   "check": [
     "Two systems use the same scorer but one retains ten alternatives and the other retains two. Which component changed?",
-    "The search strategy and its budget changed. The systems may share the scorer and plan representation while keeping different numbers of candidates."
+    "The search strategy and its budget changed. The systems may share the scorer and plan representation while keeping different numbers of candidates.\nThe selection strategy admits more alternatives with the same scoring rule. In the toy beam, the wider search exposes the .95 finish that the narrow search never checks. If both runs generated different candidate moves before they scored anything, verify whether their proposal models or sampling settings also differed."
   ]
 }
