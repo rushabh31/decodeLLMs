@@ -1,0 +1,62 @@
+"""Check the outline, magnification, accessibility labels and saved motion preference."""
+from pathlib import Path
+from functools import partial
+from shutil import which
+from threading import Thread
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+import json,sys
+class Server(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if len(sys.argv)>1 else 'dist')) as server, sync_playwright() as p:
+ Thread(target=server.serve_forever,daemon=True).start()
+ root=f'http://127.0.0.1:{server.server_port}/papers/'
+ b=p.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox'])
+ t=b.new_page(viewport={'width':320,'height':740},reduced_motion='reduce')
+ errors=[]
+ t.on('pageerror',lambda e: errors.append(str(e)))
+ t.set_default_timeout(4000)
+ for guide in json.loads(Path('coverage.json').read_text())['articles']:
+  slug=guide['id']
+  t.goto(root+slug+'.html')
+  t.evaluate('document.fonts.ready')
+  assert t.locator('#motion').get_attribute('aria-pressed')=='true',slug
+  assert t.locator('.outline a').count()==t.locator('article section h2').count(),slug
+  assert t.locator('.outline a').count()>=5
+  t.locator('.outline summary').press('Enter')
+  assert t.evaluate("Array.from(document.querySelectorAll('.outline a')).every(a=>document.querySelector(a.hash)?.querySelector('h2')?.textContent===a.textContent)"),slug
+  t.locator('.outline a').last.click()
+  assert t.url.endswith('#check'),slug
+  t.locator('#check summary').press('Enter')
+  assert t.locator('#check details p').first.is_visible()
+  assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),slug
+  if slug=='diffusion':continue
+  fig=t.locator('figure[data-widget]').first
+  assert t.locator('.takeaway').count()==1
+  slider=fig.locator('input')
+  initial=slider.input_value()
+  fig.locator('.enlarge').click()
+  assert fig.locator('.art-scroll').evaluate('(e)=>e.scrollWidth>e.clientWidth')
+  assert slider.input_value()==initial
+  slider.press('End')
+  assert slider.get_attribute('aria-valuetext')
+  state=slider.input_value()
+  fig.locator('.enlarge').click()
+  assert slider.input_value()==state
+  assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),slug
+ t.goto(root+'attention.html')
+ mix=t.locator('#step-6')
+ assert '[1.24, 0.43]' in mix.locator('svg').text_content()
+ mix.locator('input').fill('0')
+ assert '[0.47, 0.85]' in mix.locator('svg').text_content()
+ assert '25.9%' in mix.locator('.result').inner_text()
+ t.locator('#motion').click()
+ t.goto(root+'diffusion.html')
+ assert t.locator('#motion').get_attribute('aria-pressed')=='false'
+ t.locator('#motion').click()
+ t.goto(root+'vae.html')
+ assert t.locator('#motion').get_attribute('aria-pressed')=='true'
+ assert not errors,errors
+ print('Passed outlines, transfer answers and mobile layout for every guide, SVG magnification tests and cross-guide motion settings.')
+ b.close()
+ server.shutdown()

@@ -1,0 +1,39 @@
+# Illustrated paper brief
+
+Use this worksheet with [the design system](DESIGN-SYSTEM.md). Complete the reasoning before designing the figures. Adapt the sequence to fit the kind of paper.
+
+## Reader and topic
+
+- **Paper and version** — Title, date, authors, source URL and the original table or figure that matters most.
+- **Question** — What can the reader already picture? What specific outcome still seems surprising?
+- **Minimum background** — Which words or symbols need a first-use explanation?
+- **One example** — Choose an object, sentence, decision or dataset. Record the starting values and the final outcome.
+- **Learning goal** — Complete the sentence “After reading, I can explain why …”
+
+## Storyboard
+
+| Moment | What the reader sees | What changes or stays fixed | What the reader should infer |
+| --- | --- | --- | --- |
+| The whole task | | | |
+| One difficult operation | | | |
+| One worked calculation or decision | | | |
+| A prediction before the reveal | | | |
+| The result in the original task | | | |
+| Primary evidence and its limit | | | |
+
+## Check the example
+
+1. Write down the toy inputs, units and assumptions. Recompute the result without using the figure code. Record any rounding.
+2. Change one input. Predict the result at the default, endpoints and one interesting intermediate state, such as a tie or a zero.
+3. Record the paper’s exact dataset, measurement, comparator, source location and scope. Which conclusions would go beyond the evidence?
+4. Write the explanation a reader gets with motion paused. Supply meaningful alternate text and a readout for each changing value.
+5. Write one closing sentence that answers the opening question. Ask a new question that changes the situation. Give a reason with the answer.
+
+## Review record
+
+- **Catalog ID and files**
+- **Worked example verified by**
+- **Paper evidence verified by**
+- **Reader feedback** — Where did the reader pause? What did they predict? What changed after review?
+- **Browser checks** — Keyboard, phone, zoom, reduced motion, closed and expanded notes, alternate text.
+- **Outstanding questions**

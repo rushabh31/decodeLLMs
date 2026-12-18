@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'A message takes a trip',
-      text: 'The station picks a report. An encoder turns it into bits, which are digits that can be 0 or 1. A radio sends them to town, where a decoder reconstructs the report. Shannon’s Figure 1 maps out that journey and gives noise its own entrance. This lets us ask how the same report would fare on a clear radio link or a noisy one.',
+      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report. Shannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably?',
       figure: {
         alt: 'A weather report becomes a stream of bits. Radio noise flips the middle bit on the way to town.',
         h: 230,
@@ -40,7 +40,7 @@ export default {
     },
     {
       heading: 'Give everyday reports shorter codes',
-      text: 'Suppose the toy station draws each report independently. It gets clear half the time, cloudy a quarter, and rain or snow an eighth each. A fixed code costs two bits per report. Give clear the code 0, cloudy 10, rain 110 and snow 111. The receiver can spot the end of each code because no code begins with another whole code. A long stream now averages 1.75 bits per report. For these probabilities, that hits the source’s **entropy**, the average uncertainty per report.',
+      text: 'Suppose the toy station draws each report independently. It gets clear half the time, cloudy a quarter, and rain or snow an eighth each. A fixed code costs two bits per report because it needs four different patterns. If a report is common, a shorter code saves a bit many times over. Give clear the code 0, cloudy 10, rain 110 and snow 111. The receiver can spot the end of each code because no code begins with another whole code. A long stream now averages 1.75 bits per report. For these probabilities, that hits the source’s **entropy**, the average uncertainty per report.',
       figure: {
         alt: 'A fixed weather code shows probabilities as colored bars and the bit strings 0, 10, 110 and 111.',
         label: 'Chance of clear skies', min: 25, max: 75, step: 5, value: 50,
@@ -73,9 +73,44 @@ export default {
       aside: {
         title: 'What does a rare report contribute?',
         formula: 'H = −Σ p log₂ p',
-        body: 'For each report, take its probability p and multiply by −log₂ p, its information in bits. Add these contributions. A clear report at probability 1/2 contributes one bit when it occurs. At probability 1/8, snow contributes three. For independent reports, H is the average per report.',
+        body: 'For each report, take its probability p and multiply by −log₂ p, its information in bits. Add these contributions. A clear report at probability 1/2 contributes one bit when it occurs. At probability 1/8, snow contributes three. A probability of one gives zero bits of uncertainty. If you know in advance every forecast will be clear, the station has nothing new to tell you.',
         ref: 'Section 6'
       }
+    },
+    {
+      heading: 'Decode a stream without spaces',
+      text: 'Suppose three reports arrive as 011010. Read the first bit, 0. That is a whole code for clear, so start again at the next bit. The next 1 could start several codes. After 11 there is still a choice. The third bit gives 110, which means rain. The final 10 means cloudy. The receiver never needs to guess where a code ends.',
+      figure: {
+        alt: 'The bitstream 011010 is decoded in order as clear, rain, and cloudy as more bits are read.',
+        label: 'Bits read', min: 0, max: 6, step: 1, value: 4,
+        h: 225,
+        draw: (v, g) => {
+          const {text, rect, line} = g
+          const bits = '011010'
+          const fills = ['#e6ddff', '#dceaff', '#c8f2e6']
+          const inks = ['#6746ce', '#285db5', '#00796e']
+          const groups = [[0, 1, 'Clear'], [1, 4, 'Rain'], [4, 6, 'Cloudy']]
+          return text(320, 36, 'Received stream', 23)
+            + groups.map(([start, end, name], k) => {
+              let result = ''
+              for (let j = start; j < end; j++) {
+                const x = 103 + j * 75
+                result += rect(x, 60, 59, 52, j < v ? fills[k] : '#f2f0f7', 8)
+                  + text(x + 29, 95, bits[j], 27, j < v ? inks[k] : '#777589')
+              }
+              if (end <= v) {
+                const x0 = 106 + start * 75, x1 = 159 + (end - 1) * 75
+                result += line(x0, 134, x1, 134, inks[k], 3)
+                  + text((x0 + x1) / 2, 168, name, 22, inks[k])
+              }
+              return result
+            }).join('')
+            + text(320, 207, 'A report appears when its code is complete', 21)
+        },
+        readout: v => ['Waiting for the first bit', 'Clear', 'Clear · reading 1', 'Clear · reading 11', 'Clear, rain', 'Clear, rain · reading 1', 'Clear, rain, cloudy'][v],
+        note: 'An invented stream using the four-symbol code from Section 10. The slider lets the decoder see each bit in order.'
+      },
+      after: 'This is why the station can send reports back to back. It is also why a flip is dangerous. If rain’s 110 arrives as 100, the receiver sees 10 and 0, two valid codes for cloudy and clear. A code that saves space needs help on a noisy channel.'
     },
     {
       heading: 'Spend some bits on protection',
@@ -102,13 +137,14 @@ export default {
             + text(548, 140, vote, 38, vote ? '#00796e' : '#b52e62')
             + text(548, 201, vote ? 'Recovered' : 'Wrong bit', 22, vote ? '#00796e' : '#b52e62')
         },
+        readout: v => 'The receiver sees ' + ['111', '101', '001', '000'][v] + ' and votes ' + (v < 2 ? '1, recovering the bit.' : '0, getting the bit wrong.'),
         note: 'An illustrative repetition code. Try two flips and watch the majority switch.'
       }
     },
     {
       heading: 'Find the radio’s speed limit',
-      text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second and flips each bit independently with probability 1%. The missing information is about 81 bits per second. The receiver has to account for **where** the flips were. The channel’s capacity is about 919 bits per second.',
-      after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. The proof gives a limit that any code faces. A short weather packet still has a chance of arriving wrong, and threefold repetition gives up far more capacity than the theorem requires.',
+      text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second and flips each bit independently with probability 1%. The missing information is about 81 bits per second. Knowing that about ten bits flipped tells the receiver far less than knowing their positions. There are many ways to scatter ten flips through a second’s worth of bits, and the decoder needs information to tell those patterns apart. The channel’s capacity is about 919 bits per second.',
+      after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. To see why a long code helps, imagine putting legal messages far apart among all possible bit strings. A few flips then tend to land a received string close to the intended legal message. The theorem gives an achievable rate in the limit of long codes. A short weather packet can still arrive wrong, and sending every bit three times spends two thirds of the radio’s transmissions on copies.',
       figure: {
         alt: 'A capacity curve falls from 1000 bits per second with no flips to zero when bits flip half the time.',
         label: 'Chance a bit flips (%)', min: 0, max: 50, step: 1, value: 1,
@@ -144,6 +180,7 @@ export default {
       }
     }
   ],
+  takeaway: 'A source’s entropy sets the compression limit, and a noisy channel’s capacity sets the reliable transmission limit.',
   check: {
     question: 'The station starts reporting snow much more often. Why might its current code use more bits than necessary?',
     answer: 'Snow still takes three bits each time. The best code lengths depend on the new probabilities, so a shorter snow code may lower the average.'

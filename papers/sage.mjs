@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'A new post arrives',
-      text:'A post titled “Hills after rain” could be about trail running or gardening. Suppose someone who replied to it also commented in two running threads. Put each post at a point in a graph and draw a link when two posts share a commenter. GraphSAGE learns a recipe that combines a post’s own clues with clues from nearby posts.',
+      text:'A post titled “Hills after rain” could belong in trail running or gardening. The forum can read the title and see that some commenters also replied to older threads. Draw a point for each post and connect two posts when they share a commenter. Now the new post has two running neighbors and one gardening neighbor.\n\nThe phrase “Hills after rain” arrived after training. GraphSAGE learns a shared procedure that can build a feature list for a new post from its text and connections. That feature list can then help predict the community.',
       figure:{
         alt:'A new forum post links to three older posts through shared commenters.',
         h:235,
@@ -31,7 +31,7 @@ export default {
     },
     {
       heading:'Sample neighbors in each round',
-      text:'Some popular posts have hundreds of links. GraphSAGE samples a set number of neighbors to limit how many threads it reads. It expands that sample one round at a time. With two rounds, it gathers links from the new post and then links from the selected posts. A sample size of three can already reach nine posts in the second round.',
+      text:'Some popular posts link to hundreds of threads. Looking up all their neighbors and all of those neighbors’ neighbors soon gets expensive. GraphSAGE picks a limited number of neighbors at random for each layer. The new post needs only those sampled branches for the calculation.\n\nIf we pick three neighbors for the new post and three for each selected neighbor, we use up to nine second-hop slots. Two slots can lead to the same actual post when neighborhoods overlap. The slider keeps the selection order fixed so you can see exactly which branches are added.',
       figure:{
         alt:'Two rounds of neighbor sampling form a tree. The sample size controls how many edges light up in each round.',
         label:'Sampled neighbors per round',min:1,max:3,step:1,value:2,h:264,
@@ -58,7 +58,7 @@ export default {
     },
     {
       heading:'Turn those clues into a feature list',
-      text:'After sampling outward, the model computes inward. One option is the **mean aggregator**, which averages each feature across the sampled neighbors. Say the three neighboring posts have running cues of 1, 0 and 1. Their average is 0.67 when all three are sampled. GraphSAGE places this summary alongside the target post’s own features and applies a learned transformation to the combined list.',
+      text:'The sampling step discovers what to look up. To compute a representation, start at the outermost posts and work back in. A selected neighbor in the first hop can already carry a summary of its own neighbors before it contributes to the new post.\n\nFor a one-layer calculation, give a nearby post 1 when it contains an explicit running cue and 0 otherwise. The sampled running clues [1, 0] have a mean of 0.50. If Hill repeats joins them, [1, 0, 1] has a mean of 0.67. This is the **mean aggregator**, which averages each feature separately.',
       figure:{
         alt:'Three possible running cues contribute to an average, which is combined with the new post’s own features.',
         label:'Neighbors included in the mean',min:1,max:3,step:1,value:2,h:218,
@@ -87,9 +87,31 @@ export default {
       }
     },
     {
+      heading:'Keep the post’s own clue beside the average',
+      text:'Suppose the new post has a “hills” feature of 1 from its title. Put that feature beside the sampled running average of 0.50 to make [1, 0.50]. This placement is called **concatenation**. It leaves the new post’s own clue available for the learned transformation to use separately from its neighbors’ clues.',
+      figure:{
+        alt:'A local word feature of one and a neighbor average of one half combine into a two-number input, then learned weights turn that input into a running clue of 0.70.',
+        h:232,
+        draw:(v,g)=>{
+          const {rect,text,flow,line}=g;
+          let svg=text(119,34,'Own clue',23,'#4935a0',700)+text(324,34,'Neighbor mean',23,'#00796e',700)+text(531,34,'Combined',23,'#202238',700);
+          svg+=rect(40,53,158,45,'#e6ddff',6)+text(119,83,'1.00',25,'#4935a0',700);
+          svg+=rect(245,53,158,45,'#c8f2e6',6)+text(324,83,'0.50',25,'#00796e',700);
+          svg+=g.path('M198 73 H208 Q215 73 215 62 V53 Q215 45 223 45 H460 Q467 45 467 53','#6746ce',2.5);
+          svg+=flow(408,75,444,75,'#00796e',2.5)+rect(451,53,160,45,'#edeafa',6)+text(531,83,'[1.00, 0.50]',23,'#202238',700);
+          svg+=line(119,99,119,124,'#6746ce',2)+line(324,99,324,124,'#00796e',2);
+          svg+=text(119,150,'0.4 × 1.00',23,'#4935a0',700)+text(324,150,'0.6 × 0.50',23,'#00796e',700)+text(222,150,'+',24,'#202238',700);
+          svg+=text(428,150,'=',24,'#202238',700)+rect(451,122,160,43,'#ffe1bd',7)+text(531,151,'0.70',27,'#c34e0e',700);
+          return svg+text(320,211,'One component of the new representation',23,'#202238',700);
+        },
+        note:'Toy transformation. The real model learns weights for all the components, applies a nonlinearity and rescales the result to length one.'
+      },
+      after:'The example weights 0.4 and 0.6 turn those two inputs into a 0.70 feature. If the only sampled thread were Wet roots, its running cue of 0 would reduce that feature to 0.40. A downstream classifier uses all the new features together. Changing the sample can change the prediction even though the title stayed the same.'
+    },
+    {
       heading:'Test the recipe on later posts',
-      text:'This is **inductive learning**. The network learns shared operations it can apply to a new node with features and a usable neighborhood. In the paper’s Reddit test, the model trained on posts from the first 20 days of September 2014. Evaluation used later posts from the same set of 50 large communities.',
-      after:'Table 1 reports a micro-F1 of 0.950 for supervised GraphSAGE-mean, compared with 0.585 using raw features alone. Micro-F1 combines precision and recall after pooling decisions across classes. The result depends on the features and links available in this particular graph. Figure 2B also found that increasing the sample size helped on the paper’s citation experiment, with diminishing gains.',
+      text:'Using the same learned operations on posts that were absent during training is **inductive learning**. The paper tested this by training on the first 20 days of September 2014 and evaluating on later Reddit posts from the same selection of 50 communities. Links came from shared commenters, and post features included clues from titles and comments.',
+      after:'Table 1 reports a micro-F1 of 0.950 for GraphSAGE-mean trained with labels, compared with 0.585 using the post features alone. Micro-F1 pools decisions across the communities before combining precision, the share of predictions that were right, and recall, the share of actual labels found. Figure 2B shows how larger samples improved results in the citation experiment while adding computation. A newly posted message may still have no comments or useful links. In that situation the method cannot bring in the same neighboring clues that were available in this evaluation.',
       figure:{
         alt:'Reddit results from Table 1 show 0.585 micro-F1 using raw features and 0.950 using supervised GraphSAGE-mean.',
         h:205,
@@ -107,8 +129,9 @@ export default {
       }
     }
   ],
+  takeaway:'GraphSAGE reuses a learned neighborhood recipe on new posts, with a sample size that trades computing cost for more clues.',
   check:{
-    question:'A new post shares a commenter with twenty other posts. What might change if you sample only one of them?',
-    answer:'A single draw could miss relevant clues or pick an unusual thread. A larger sample costs more to compute and can give a more stable view of the neighborhood.'
+    question:'The toy post has two running neighbors and one gardening neighbor. What running average could a one-neighbor sample give, and what would you expect from taking all three?',
+    answer:'One sampled neighbor can give 1 or 0 depending on which post is drawn. All three give (1 + 0 + 1) / 3, or about 0.67. The larger sample makes the result less sensitive to any one thread.'
   }
 };

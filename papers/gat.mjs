@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'The graph decides who can talk',
-      text:'Imagine a rail map where each station sends delay information down its connections. A graph attention network (GAT) lets Central use information from its directly connected stations and from Central itself. The graph supplies this list of possible inputs, called a **mask**. A shared, learned attention rule decides how much weight to give each permitted input.',
+      text:'Central has no reported delay yet. The stations directly connected to it, North and West, report eight and two minutes. East’s trains run on a separate branch. A graph attention network (GAT) builds Central a new set of clues using what Central, North and West report. Including Central’s own report keeps its local information in the update.\n\nThis list of allowed senders is the **mask**. East contributes nothing to Central in this layer. Among the allowed senders, the model can give one connection more influence than another.',
       figure:{
         alt:'Central receives delay information from two nearby stations and itself. East has no direct link to Central.',
         h:255,
@@ -29,8 +29,28 @@ export default {
       }
     },
     {
+      heading:'Score each message to Central',
+      text:'At each station, the same learned transformation turns measurements, called **features**, into a list of useful numbers. For this toy calculation, follow two transformed features, delay in minutes and a disruption clue based on a local signal. The attention rule looks at both the receiving and sending stations’ lists to produce one raw score for the message.\n\nSuppose the learned rule in this example uses only the sender’s disruption clue. North has clue 2, so its score is 2. West and Central have clue 1, so their scores are 1. The delay stays available as a separate feature to pass along.',
+      figure:{
+        alt:'North, West and Central each have a delay feature and a disruption clue. The toy scoring rule copies the disruption clue into the raw score.',
+        h:222,
+        draw:(v,g)=>{
+          const {text,rect,flow}=g;
+          let svg=text(241,28,'Delay',23,'#285db5',700)+text(369,28,'Disruption',23,'#00796e',700)+text(549,28,'Raw score',23,'#4935a0',700);
+          for(const [i,[name,delay,clue]] of [['North',8,2],['West',2,1],['Central',0,1]].entries()){
+            const y=52+i*51;
+            svg+=text(153,y+26,name,23,'#202238',700,'end')+rect(188,y,106,38,'#dceaff',7)+text(241,y+27,delay+' min',22,'#285db5',650);
+            svg+=rect(316,y,106,38,'#c8f2e6',7)+text(369,y+27,clue,23,'#00796e',700)+flow(437,y+19,481,y+19,'#6746ce',2.5);
+            svg+=rect(495,y,108,38,'#e6ddff',7)+text(549,y+27,clue,23,'#4935a0',700);
+          }
+          return svg;
+        },
+        note:'Toy pair-scoring rule. The paper combines both feature lists, then scales down negative scores with a rule called LeakyReLU.'
+      }
+    },
+    {
       heading:'Turn raw scores into shares',
-      text:'Central first transforms each station’s features with the same learned operation. The attention rule then scores each permitted station for its message to Central. **Softmax** turns those scores into positive shares that sum to one. Raise North’s raw score and its share grows, leaving West and Central less weight even though their raw scores stay fixed.',
+      text:'The raw scores 2, 1 and 1 are on an arbitrary scale. We want shares that sum to one so they can make a weighted mixture. **Softmax** first raises the same constant e to each score. Here e² is about 7.39 and e¹ is about 2.72. Sum those three values, then divide each by the sum. North gets about 57.6% of the weight. West and Central each get about 21.2%.\n\nSet North’s score to 1. Now all three get one third. Raise its score and both other shares fall, even with their raw scores fixed. The weights describe each source’s contribution relative to this particular group of senders.',
       figure:{
         alt:'Raw attention scores for North, West and Central become normalized attention shares. Only North’s raw score changes.',
         label:'Raw attention score for North',min:0,max:5,step:.5,value:2,h:237,
@@ -58,8 +78,34 @@ export default {
       }
     },
     {
+      heading:'Use the shares to add the messages',
+      text:'Follow just the delay feature inside each message. At North’s original score of 2, multiply its 8-minute report by its 0.576 share. West contributes its 2-minute report times 0.212. Central contributes its 0-minute report times 0.212. The weighted sum is about 5.03 minutes. Treat that number as a clue inside the new feature list. A later prediction can also use the other features.',
+      figure:{
+        alt:'North contributes 4.61 minutes, West contributes 0.42 minutes and Central contributes zero, totaling a weighted clue of 5.03 minutes.',
+        h:229,
+        draw:(v,g)=>{
+          const {text,rect,line}=g;
+          let svg=text(373,25,'Delay × share',23,'#202238',700)+text(552,25,'Contribution',23,'#202238',700);
+          for(const [i,[name,math,contribution,color,fill]] of [
+            ['North','8 × 0.576','4.61','#00796e','#c8f2e6'],
+            ['West','2 × 0.212','0.42','#285db5','#dceaff'],
+            ['Central','0 × 0.212','0.00','#4935a0','#e6ddff']
+          ].entries()){
+            const y=45+i*42;
+            svg+=text(120,y+24,name,23,color,700,'end')+rect(137,y+9,145,13,'#f2eff8',5);
+            if(Number(contribution))svg+=rect(137,y+9,29*Number(contribution),13,color,5);
+            svg+=text(373,y+25,math,23,color,650)+rect(492,y,120,33,fill,6)+text(552,y+24,contribution,23,color,700);
+          }
+          svg+=line(492,173,612,173,'#686982',2);
+          return svg+text(475,209,'Sum',23,'#202238',700,'end')+text(552,210,'5.03 min',26,'#202238',700);
+        },
+        note:'Toy weighted sum for one feature, with rounded values. The paper’s layer also applies an activation function.'
+      },
+      after:'With three equal shares, the same reports give (8 + 2 + 0) / 3, about 3.33 minutes. The messages themselves stayed fixed. Paying more attention to North shifts the mixture toward its larger delay.'
+    },
+    {
       heading:'Let separate heads gather separate clues',
-      text:'A **head** is one feature transformation and attention rule. Several heads can read the same neighborhood independently, producing a different combination each time. The paper puts their feature lists side by side in hidden layers. When using multiple heads in the final prediction layer, it averages before the final activation instead.',
+      text:'A single mixture can compress away an important clue. A **head** has its own learned feature transformation and attention rule. One could focus on delays on feeder lines while another uses local measurements more heavily. Both read the same allowed senders and produce their own feature lists. The hidden layers put the lists side by side so the next layer can use both. The paper averages head outputs when using several heads in the final prediction layer.',
       figure:{
         alt:'Each attention head weighs the same three stations differently and places its result beside the previous head’s result.',
         label:'Attention heads shown',min:1,max:3,step:1,value:2,h:174,
@@ -87,8 +133,8 @@ export default {
     },
     {
       heading:'Compare learned and equal shares',
-      text:'The authors tested on citation networks and protein interaction graphs. On the protein task, each node represented a protein and the model predicted multiple possible labels. Two whole test graphs were held out during training. Table 3 compares GAT to the same architecture with equal attention shares for each neighbor.',
-      after:'GAT achieved 0.973 micro-F1 against 0.934 with equal shares. Micro-F1 combines precision and recall after pooling decisions across labels. The gain depended on the benchmark. In Table 2, Cora accuracy rose from the earlier GCN’s 81.5% to GAT’s 83.0%, while both scored 79.0% on Pubmed.',
+      text:'Would learned shares help on a real graph? The authors tested on protein interaction graphs, where each node represents a protein and each protein can have several labels. Two complete graphs were held out for testing. The authors also tested the same architecture with equal weight for every permitted neighbor. Table 3 shows what changed when the only difference in that comparison was the ability to learn the shares.',
+      after:'GAT scored 0.973 micro-F1 against 0.934 with equal shares. Micro-F1 pools decisions across labels, rewarding both a high share of predicted labels being right and a high share of correct labels being found. The gain depends on the task. In Table 2 the earlier GCN scored 81.5% accuracy on Cora versus 83.0% for GAT, and both scored 79.0% on Pubmed. The shares show how this layer mixed its inputs. They alone do not identify what caused a real delay or a biological outcome.',
       figure:{
         alt:'Protein interaction benchmarks from Table 3 compare GraphSAGE variant, constant-attention GAT and learned-attention GAT.',
         h:214,
@@ -106,8 +152,9 @@ export default {
       }
     }
   ],
+  takeaway:'Graph attention lets each node mix allowed neighbors’ features in different proportions that it learns from data.',
   check:{
-    question:'East has a severe delay and a physical connection to West, but none to Central. When can the delay influence Central?',
-    answer:'A single layer can pass East’s clue to West. A second layer lets West pass its updated features to Central, provided those graph links are present.'
+    question:'Suppose East is newly connected to West and reports a ten-minute delay. In the next layer, does East enter Central’s softmax denominator? How could it affect Central later?',
+    answer:'Central normalizes across its own direct neighbors and itself, so East is absent from that denominator. In one layer East can influence West. The following layer lets Central use West’s updated features.'
   }
 };

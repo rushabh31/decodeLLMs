@@ -31,7 +31,7 @@ export function article(p) {
   ${dynamic?`<div class="control"><label for="knob${id}">${esc(f.label)}</label><input id="knob${id}" type="range" step="${f.step??1}" min="${f.min}" max="${f.max}" value="${f.value}"><output for="knob${id}">${f.value}</output></div>${f.readout?`<div class="result">${esc(f.readout(f.value))}</div>`:''}`:''}
   ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}</figure>`
  }
- const section=s=>`<section>${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}</section>`
+ const section=(s,i)=>`<section id="step-${i+1}">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${para(s.text)}${figure(s.figure)}${para(s.after)}${s.aside?`<details><summary>${esc(s.aside.title)}${s.aside.ref?`<em>${esc(s.aside.ref)}</em>`:''}</summary>${s.aside.formula?`<div class="formula">${esc(s.aside.formula)}</div>`:''}${para(s.aside.body)}</details>`:''}</section>`
  let words=c.headline.split(' '),at=words.findIndex(w=>w.length>=5)
  if(at<0)at=0
  const heading=words.map((s,i)=>i===at&&s.length<=15?'<span>'+esc(s)+'</span>':esc(s)).join(' ')
@@ -40,6 +40,15 @@ export function article(p) {
  <main><article>${crumb(c)}
  <h1>${heading}</h1><p class="intro">${inline(p.intro)}</p>
  ${p.sections.map(section).join('\n')}
- <section class="check"><h2>Try it yourself</h2>${para(p.check.question)}<details><summary>Check your thinking</summary>${para(p.check.answer)}</details></section>
+ ${p.takeaway?`<p class="takeaway"><b>In short</b> ${inline(p.takeaway)}</p>`:''}
+ <section class="check" id="check"><h2>Try it yourself</h2>${para(p.check.question)}<details><summary>Check your thinking</summary>${para(p.check.answer)}</details></section>
  </article>${end(c,p)}</main><script src="../assets/graphics.js"></script><script>window.widgets=[${functions.join(',\n')}]</script><script src="../assets/reader.js"></script></body></html>`
+}
+
+// Build these links from the rendered sections, including the custom diffusion guide.
+export function addOutline(html) {
+ const sections = [...html.matchAll(/<section[^>]* id="([^"]+)"[^>]*>\s*<h2>([^<]+)<\/h2>/g)]
+ const links = sections.map(([,id,title])=>`<li><a href="#${id}">${title}</a></li>`)
+ const outline = `<details class="outline"><summary>In this guide</summary><ol>${links.join('')}</ol></details>`
+ return html.replace(/<p class="intro">.*?<\/p>/s, intro=>intro+outline)
 }

@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Practice with a skeptical reader',
-      text:'Imagine a stack of cards marked 1 or 7. The **generator** turns a random list of numbers, called a seed, into a picture. The **discriminator** gets pictures from both the real stack and the generator. It scores how likely each picture is to be real. One network improves at spotting generated drawings while the other improves at making convincing samples.',
+      text:'Imagine a stack of cards marked 1 or 7. The **generator** turns a random list of numbers, called a seed, into a picture. The **discriminator** gets pictures from both the real stack and the generator. It scores how likely each picture is to have come from the real stack.\n\nHere, “real” only means that a person wrote the card. The generator has no digit label attached to its seed, so it has to learn both how the marks look and how often each digit appears.',
       figure:{
         alt:'A real handwritten card and a card drawn from a random seed feed the same discriminator.',
         h:265,
@@ -34,8 +34,55 @@ export default {
       }
     },
     {
-      heading:'Learn from the score',
-      text:'Start with a generator that makes shaky 7s. The discriminator sees each source label and learns to score real cards high and generated cards low. For the generator’s turn, we hold the discriminator fixed and trace how a small change to the drawing would change its score. That feedback gives the generator a direction to adjust the marks on the card. After training, drawing a new card only needs the generator and a fresh seed.',
+      heading:'Take turns changing the two networks',
+      text:'In the **discriminator’s turn**, mix cards from the real stack with cards drawn by the generator. Their sources are known, so the training signal pushes the discriminator’s score up for a real card and down for a generated card. Freeze the generator while making this adjustment.\n\nIn the **generator’s turn**, draw a new card. Freeze the discriminator and use its response to adjust the generator. The gradient tells us which adjustments to the generator’s weights would raise the card’s score. This feedback passes through the discriminator and reaches the generator’s drawing rules.',
+      figure:{
+        alt:'The same generator and discriminator alternate between updating and holding their weights fixed.',
+        label:'Training turn',min:1,max:2,step:1,value:1,h:245,
+        draw:(v,g)=>{
+          const {text,rect,path,arrow,circle}=g;
+          const d=v===1;
+          const ink=d?'#00796e':'#6746ce';
+          let art=text(119,37,'Real stack',23,'#00796e')+text(119,167,'Generator',24,'#6746ce')+text(485,117,'Discriminator',25,'#00796e');
+          art+=rect(55,52,126,55,d?'#c8f2e6':'#eeedf4',11)+path('M98 69 Q117 63 137 67 L113 93',d?'#00796e':'#8b869d',4);
+          art+=rect(23,121,193,112,'none',13,d?'#b7acc8':'#6746ce',d?2:4);
+          art+=rect(378,72,210,112,'none',13,d?'#00796e':'#b7acc8',d?4:2);
+          art+=text(119,210,d?'Hold fixed':'Update weights',22,d?'#6d6880':ink)+text(485,156,d?'Update weights':'Hold fixed',22,d?ink:'#6d6880');
+          art+=arrow(220,147,369,147,'#6746ce')+text(295,122,'Fake card',21,'#6746ce');
+          if(d){
+            art+=path('M186 79 H292 Q312 79 312 91 V97 H370','#00796e',2.5)+arrow(340,97,370,97,'#00796e',2.5);
+          }else{
+            art+=arrow(363,194,227,194,'#6746ce')+text(294,222,'Feedback',21,'#6746ce');
+          }
+          return art;
+        },
+        readout:v=>v===1?'Learn which cards came from the real stack.':'Adjust the generator so its cards score higher.',
+        note:'The original algorithm alternates discriminator updates with one generator update. Only the active network changes on each turn.'
+      }
+    },
+    {
+      heading:'Follow one correction to a handwritten 7',
+      text:'Hold the seed fixed and imagine the generator currently draws a straight slash. In one direction suggested by the gradient, the top stroke grows and the fixed discriminator’s score rises from 0.18 to 0.62. A generator can make a small move in that direction to make its 7 more convincing.',
+      figure:{
+        alt:'A generated mark gradually gains a top stroke and its illustrative real-card score rises.',
+        label:'Toy generator correction',min:0,max:4,step:1,value:2,h:227,
+        draw:(v,g)=>{
+          const {text,rect,path,flow,line}=g;
+          const score=[.18,.25,.36,.50,.62][v];
+          let art=text(129,32,'Before',23)+text(324,32,'After',24,'#6746ce')+text(521,32,'Real-card score',23,'#00796e');
+          art+=rect(78,62,105,117,'#f2edff',12)+path('M151 82 L115 153','#6746ce',8);
+          art+=flow(189,120,258,120)+rect(271,62,105,117,'#f2edff',12)+path('M'+(343-12*v)+' '+(83+v)+' Q'+(343-4*v)+' 75 343 82 L303 153','#6746ce',8);
+          art+=rect(432,104,173,21,'#e1f2ed',9)+rect(432,104,173*score,21,'#00796e',9)+text(523,158,score.toFixed(2),32,'#00796e');
+          return art+text(319,215,'Same seed, updated generator',23);
+        },
+        readout:v=>'Illustrative score '+[.18,.25,.36,.50,.62][v].toFixed(2),
+        note:'These marks and scores are chosen for the illustration. In training an update changes internal weights that can affect many cards.'
+      },
+      after:'The person training the GAN never tells the generator to add a top stroke. The feedback comes from patterns the discriminator has already learned to recognize.'
+    },
+    {
+      heading:'Draw a fresh card after training',
+      text:'After training, draw a fresh seed and run just the generator. It uses everything it learned from the practice rounds to draw a card in one pass. The same seed with the same fixed weights produces the same card again. A new seed can produce a different digit, slant or stroke.',
       figure:{
         alt:'A toy generator maps the selected seed to a handwritten seven with a different slant.',
         label:'Seed index',min:1,max:7,step:1,value:4,h:241,
@@ -60,6 +107,10 @@ export default {
             path(`M493 104 Q522 88 ${571+slant/3} 103 Q${557+slant/2} 120 ${526+slant} 168`,'#00796e',8)+
             text(319,231,'One pass makes one sample',23);
           return out;
+        },
+        readout:v=>{
+          const angle=v<4?'leans farther left':v>4?'stands more upright':'has a middle slant';
+          return 'Seed '+v+' produces a 7 that '+angle+'.';
         },
         note:'An illustrative seed-to-drawing rule. These cards are rendered with curves and illustrate how different seeds can change the generated output.'
       },
@@ -116,8 +167,9 @@ export default {
       }
     }
   ],
+  takeaway:'A GAN learns to sample by making a generator practice against a discriminator that learns alongside it.',
   check:{
-    question:'A generator makes beautiful 7s, but none of its samples show a 1. Has it matched the stack of training cards?',
-    answer:'No. It has learned a convincing version of one digit, but the real stack includes both. Matching the distribution also means producing 1s at the right frequency.'
+    question:'Half the real cards show a 1, but the generator only makes 7s. If the two sources are sampled equally, how could the discriminator use the digit alone?',
+    answer:'Any 1 must have come from the real stack. Among the 7s, only one in three is real, because generated cards supply twice as many 7s as real cards do.'
   }
 }

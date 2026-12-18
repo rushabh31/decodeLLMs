@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Collect experience with one policy',
-      text: 'Our cart sees a falling parcel and chooses whether to nudge left, nudge right or wait. A **policy** gives the chances of those moves at the current position. The cart samples actions, records the consequences and estimates an **advantage** for each move it tried. An advantage measures how much better or worse the outcome was than the cart expected from that situation. A nudge that led to a catch might get a positive advantage.',
+      text: 'The cart sees its position and a falling parcel. It can nudge left, nudge right or wait. A **policy** gives a probability to each possible move. Under its current policy, the cart nudges right 40% of the time in the pictured situation. At a different position these numbers could change. With this policy the cart tries a batch of catches, recording what it saw, what move it chose and the reward that followed.',
       figure: {
         alt: 'A cart under a falling parcel has three possible moves. In this example the old policy nudges right 40 percent of the time.',
         h: 235,
@@ -26,8 +26,30 @@ export default {
       }
     },
     {
+      heading: 'Compare a move with what usually happens',
+      text: 'A catch says that the whole attempt went well. To judge a particular nudge, PPO compares the reward that followed with a **value estimate** for that situation. A value estimate predicts how much reward an attempt can still earn from here under the current policy. In this toy example the estimate is 3. An outcome worth 5 produces advantage +2. An outcome worth 1 produces advantage −2.',
+      figure: {
+        alt: 'Two trips begin with the same expected score of 3. The first actually earns 5 for advantage plus 2, and the second earns 1 for advantage minus 2.',
+        h: 232,
+        draw: (_,g)=>{
+          const {text,line,circle,arrow,rect}=g;
+          const x=n=>132+73*n;
+          let svg=text(349,33,'Reward still to come',23)+line(x(3),67,x(3),190,'#6746ce',2);
+          [[99,5,'#00796e','Catch','+2'],[165,1,'#b52e62','Miss','−2']].forEach(([y,n,ink,label,adv])=>{
+            svg+=text(110,y+8,label,22,'#202238',600,'end')+rect(125,y-17,392,34,'#f3eff9',8)
+              +circle(x(3),y,7,'#6746ce')+arrow(x(3)+(n>3?10:-10),y,x(n),y,ink,3)+circle(x(n),y,8,ink)
+              +text(576,y+8,adv,25,ink);
+          });
+          return svg+text(x(3),225,'Expected reward: 3',21,'#6746ce')
+            +text(x(1),129,'1',21,'#b52e62')+text(x(5),129,'5',21,'#00796e');
+        },
+        note: 'Toy outcomes. PPO can use rewards from several steps and predictions about later rewards when estimating advantage.'
+      },
+      after: 'A positive advantage gives the optimizer a reason to increase the move’s chance. A negative advantage gives it a reason to decrease that chance. A single catch can be lucky, so the optimizer considers many recorded moves together.'
+    },
+    {
       heading: 'Compare old and proposed probabilities',
-      text: 'Suppose the old policy nudged right 40% of the time in this situation. A proposed policy might choose that action 44% of the time. Divide the proposed probability by the old one to get a **ratio** of 1.10, a 10% relative increase. PPO keeps the old probabilities as a reference while it makes several training passes over the batch. It then uses the updated policy to collect another batch.',
+      text: 'The cart has already collected its data. PPO asks how much a proposed policy would favor the same action in the same situation. Going from a 40% chance of nudging right to 44% gives a **probability ratio** of 44 ÷ 40 = 1.10. A ratio of 1 means no change. A ratio of 1.10 means the new policy chooses the action 10% more often relative to the old one, even though the two percentages are four points apart.',
       figure: {
         alt: 'A fixed old probability of 40 percent is compared to the proposed probability, which sets the PPO ratio.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 44, h: 211,
@@ -47,7 +69,7 @@ export default {
     },
     {
       heading: 'Stop rewarding oversized changes',
-      text: 'With a clipping setting of 0.20, a good nudge stops earning extra credit once its proposed chance reaches 48%, or 1.20 times the old 40%. For a bad nudge, the corresponding floor for earning more credit is 32%. Changes in the wrong direction still lower the score. **Clipping changes the training objective.** The final odds can still cross those boundaries because each update combines many examples and the network shares weights across decisions.',
+      text: 'If a few successful right nudges could earn unlimited extra training credit, an update could make them nearly automatic. That would make some catches harder and the old batch less representative of what the cart now does. PPO changes which proposals earn credit. The **clipping** setting below is 0.20. The training score for a good nudge grows until the new chance reaches 48%, or 1.20 times the old 40%. After that it levels off.\nA bad nudge gives the mirror case. The score improves as the nudge gets rarer, until its chance reaches 32%, or 0.80 times the old chance. Beyond there, reducing it further earns no extra credit. Changes in the harmful direction still lower the score. These are plateaus in the score for one sample. Other samples and shared model weights can still move the probability past those boundaries.',
       figure: {
         alt: 'The contribution of a good move flattens above ratio 1.2. The contribution of a bad move flattens below 0.8.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 52, h: 276,
@@ -70,12 +92,33 @@ export default {
         readout: v => 'At ratio ' + (v/40).toFixed(2) + ', good move credit is ' + Math.min(v/40,1.2).toFixed(2) + ' and bad move credit is −' + Math.max(v/40,.8).toFixed(2) + '.',
         note: 'Original illustration of Figure 1 with toy advantages +1 and −1. The two panels use separate vertical scales.'
       },
+      after: 'For the catch worth +2 in advantage, a proposed chance of 56% gives a ratio of 1.40. The unclipped score would be 1.40 × 2 = 2.80. PPO uses the smaller score of 1.20 × 2 = 2.40. For the miss worth −2, a proposed chance of 28% gives a ratio of 0.70. The unclipped score is −1.40. PPO uses the smaller clipped score of −1.60.',
       aside: {
         title: 'Which score does PPO choose?',
         formula: 'min(r × A, clip(r, 1 − ε, 1 + ε) × A)',
         body: 'For one sampled move, r is the new-to-old probability ratio and A is its estimated advantage. PPO averages the smaller score over sampled moves and tries to raise the average. The parameter ε sets the width of the clipping interval.',
         ref: 'Equation 7'
       }
+    },
+    {
+      heading: 'Update for a while, then go catch again',
+      text: 'PPO freezes a snapshot of the policy that collected the batch. It uses that snapshot as the denominator while it makes several passes through the recorded moves. The policy itself changes during those passes. Its value estimator trains alongside it. After the passes, the new policy collects fresh practice and becomes the next reference.',
+      figure: {
+        alt: 'A loop shows the cart collecting outcomes, several updates against a fixed reference, and another collection with the updated policy.',
+        h: 220,
+        draw: (_,g)=>{
+          const {text,rect,circle,path,flow}=g;
+          const stack=(x,y,ink)=>rect(x,y,63,49,'#fff',6,ink,2)+path('M'+(x+10)+' '+(y+15)+'h43 m-43 10h38m-38 10h26',ink,2);
+          return stack(66,51,'#285db5')+text(97,138,'Collect moves',23,'#285db5')
+            +flow(145,77,231,77)+stack(250,44,'#6746ce')+stack(264,50,'#6746ce')+stack(278,56,'#6746ce')
+            +text(295,138,'Train on batch',23,'#6746ce')+flow(355,77,445,77)
+            +rect(473,63,71,40,'#c8f2e6',10,'#00796e',2)+circle(488,108,8,'#00796e')+circle(529,108,8,'#00796e')
+            +text(510,138,'Use new policy',23,'#00796e')+path('M509 153v39H98v-39','#a497c5',2)
+            +text(307,213,'Refresh the reference',21,'#4935a0');
+        },
+        note: 'Toy workflow based on Algorithm 1. Data collection, policy training, and the reference are distinct steps.'
+      },
+      after: 'A deployed cart only needs the learned policy to choose a move. It can act without a training batch, advantage estimates, or clipping at decision time.'
     },
     {
       heading: 'Measure what clipping changed',
@@ -98,8 +141,9 @@ export default {
       }
     }
   ],
+  takeaway: 'PPO uses recent experience to improve a policy while limiting the extra credit from large changes to action probabilities.',
   check: {
-    question: 'An above-average nudge goes from 40% to 56%. Under the toy setting, would going from 56% to 60% earn more credit for that sample?',
-    answer: 'Both proposals are already above 48%. With positive advantage, the contribution of this sample is flat once its probability ratio reaches 1.20.'
+    question: 'A below-average nudge had probability 40%. Two proposed policies drop it to 28% and 24%. With clipping at 0.20, which earns more credit for that sample?',
+    answer: 'They earn the same credit. Both proposals are already below 32%, so the score has flattened at the ratio of 0.80.'
   }
 };

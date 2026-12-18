@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Write down the job the model was tested for',
-      text:'Imagine a warehouse camera that scores visible dents. A high score sends the parcel to a worker for a closer look. A **model card** is a short report that travels with a trained model. It identifies the version, intended users and uses, the conditions it was tested under, and foreseeable uses that fall outside the tests.',
+      text:'At a warehouse, a camera gives each parcel a score from 0 to 1. The larger the score, the more strongly the model flags a visible dent. The warehouse wants to send likely dents to a worker, who can inspect and decide what to do. The model’s job is to prioritize that queue.\n\nA **model card** gives the team the information it needs to make that choice. It names the model version, explains the job it was built for, gives test results and says where those results apply. Here the card needs to help the warehouse pick a score at which a parcel goes to review.',
       figure:{
         alt:'A parcel enters a camera station. A score sends it toward a worker’s review or the shipping belt.',
         h:230,
@@ -35,7 +35,7 @@ export default {
     },
     {
       heading:'Move the line between two decisions',
-      text:'A **decision threshold** is the score at which the model flags a parcel. A lower threshold can send more intact parcels to the reviewer. A higher threshold can let more damaged parcels pass. A card needs the threshold and a description of which mistake matters for the intended use.',
+      text:'A **decision threshold** is the score at or above which the model flags a parcel. At 50%, the fictional model flags the 0.78 example and ships a parcel scored 0.45 without review. A score may rank parcels well without being a reliable probability of a dent.\n\nAn inspector checked ten parcels for the test. The upper row shows the five genuinely dented parcels. The lower row shows the five intact parcels. Drag the threshold from 50% up to 60%. How many dents now go straight to shipping, and how many intact parcels enter the review queue?',
       figure:{
         alt:'Two rows of parcel scores and a movable threshold. Changing the threshold changes the number of false flags and missed dents.',
         label:'Flag at this score or higher (%)',min:10,max:90,step:5,value:50,h:219,
@@ -62,8 +62,35 @@ export default {
       }
     },
     {
+      heading:'Count both mistakes at the chosen threshold',
+      text:'At 50%, four of five dented parcels go to review, and one goes straight to shipping. That is one missed dent out of five, or a 20% **false negative rate**. Two of five intact parcels also go to review, a 40% **false positive rate**. These rates start from the inspector’s finding. Each denominator counts the parcels of that actual kind.',
+      figure:{
+        alt:'A table shows parcel routing counts at the 50 percent threshold: four dents and two intact parcels to review, one dent and three intact parcels to ship.',
+        h:239,
+        draw:(v,g)=>{
+          const {rect,text,line}=g;
+          let svg=text(294,34,'Review',24,'#4935a0',700)+text(511,34,'Ship',24,'#285db5',700);
+          for(const [i,name] of ['Dented','Intact'].entries()){
+            const y=55+i*76;
+            svg+=text(114,y+39,name,24,'#202238',700,'end');
+            for(let j=0;j<2;j++){
+              const x=165+j*217,count=[[4,1],[2,3]][i][j],miss=i!==j,ink=miss?'#b52e62':'#00796e';
+              svg+=rect(x,y,207,63,miss?'#ffdeeb':'#c8f2e6',7);
+              for(let k=0;k<count;k++){
+                svg+=rect(x+13+k*27,y+21,22,19,'#fff',3,ink,2)+line(x+24+k*27,y+21,x+24+k*27,y+30,ink,2);
+              }
+              svg+=text(x+186,y+41,count,26,ink,700,'end');
+            }
+          }
+          return svg+text(318,221,'50% threshold · all ten test parcels',22,'#686982',600);
+        },
+        note:'Fictional confusion matrix. Every parcel lands in one cell, and each row contains five parcels.'
+      },
+      after:'At 60%, two dents are missed and one intact parcel goes to review. Raising the threshold saved one unnecessary inspection, at the cost of shipping one more dent. A team that can tolerate two unnecessary inspections but only one missed dent would pick 50% on this toy test. Ten parcels would be too few to set a production threshold.'
+    },
+    {
       heading:'Report where the misses happen',
-      text:'A **factor** is a condition that could affect performance, such as lighting or camera angle. At a 60% threshold, the parcel demo misses two of five dents. Both misses come from the dim-light photos. Reporting the count and the number tested in each group lets someone judge whether their warehouse resembles the evaluation. Small groups also make the estimated error more uncertain.',
+      text:'Now inspect the same two misses at 60%. In bright light the model missed zero of three dents. In dim light it missed both. Lighting is a **factor** because it could change the model’s performance. Camera angle or the kind of box might matter too. If the warehouse mostly operates in dim light, the pooled result would conceal the part of the test it most needs to inspect.\n\nThe group sizes matter. A result of zero misses out of three gives much less evidence than zero misses out of 300. The paper asks for estimates of uncertainty and how those estimates were computed.',
       figure:{
         alt:'Missed dents broken down by bright and dim lighting, with the number of dented test parcels in each group.',
         label:'Flag at this score or higher (%)',min:25,max:90,step:5,value:60,h:220,
@@ -99,7 +126,7 @@ export default {
     },
     {
       heading:'Refresh the report for each version',
-      text:'The paper’s Figure 3 compares versions 1 and 5 of Perspective API’s toxicity model. The authors swapped identity terms into templated comments and measured how well each model separated toxic from non-toxic comments for each identity term, against a background of comments with other terms. Several terms that performed poorly in version 1 scored better in version 5. This evaluation used a small set of synthetic comment patterns, so the card described its coverage limits.',
+      text:'If the warehouse puts a new model version behind its camera, its scores may change even on the same parcels. Retest the chosen threshold, including the dim-light examples, before carrying over the old routing rule. The card should identify the new version and record the evidence for the new choice.\n\nFigure 3 of the paper compares versions 1 and 5 of Perspective API’s toxicity model. The authors put different identity terms into the same scripted comments and compared how well each version ranked toxic and non-toxic comments using each term against a background of comments with other terms. Several terms with poorer results in version 1 had better results in version 5. That controlled test illuminates particular errors, while the card explains that the comment templates cover a limited set of patterns.',
       after:'The card lists assisting human moderators as an intended use. It lists fully automated moderation as out of scope.',
       figure:{
         alt:'A set of comment templates is applied to both toxicity model versions and reported on the same card.',
@@ -125,8 +152,9 @@ export default {
       }
     }
   ],
+  takeaway:'Use the card to choose a model version and threshold by checking who or what was tested, under which conditions, and how each kind of mistake was counted.',
   check:{
     question:'A warehouse wants to use the parcel model to detect water damage with a new infrared camera. What evidence should it look for?',
-    answer:'Look for tests that cover water damage and the infrared camera, plus results at the planned decision threshold. The visible-dent test with the old camera cannot answer how that setup will perform.'
+    answer:'Ask for results from infrared photos of water-damaged and intact parcels. Count missed damage and unnecessary reviews at the proposed threshold. The visible-dent results would support keeping that original workflow while testing the new one.'
   }
 };

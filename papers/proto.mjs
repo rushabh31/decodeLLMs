@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Turn each shell into a point',
-      text: 'A museum volunteer has a few labeled fan shells and a few labeled spiral shells. These are the **support examples**. A trained neural network turns each image into an **embedding**, a list of numbers that acts like coordinates. Nearby embeddings should represent shells the model can recognize as similar. For each label, average its coordinates to get one representative point. The paper calls that point a **prototype**.',
+      text: 'The museum volunteer has a few labeled fan shells and spiral shells. To label an unfamiliar shell, she might compare it with the typical fan and the typical spiral. A **prototypical network** turns that idea into a calculation. It embeds every example in a map and uses the average position of each labeled group as its prototype.\nAn **embedding** is a list of coordinates predicted by a trained neural network. Those coordinates can place similar shells close together even when the raw photographs differ in brightness or orientation. The labeled examples that build these centers are called the **support set**.',
       figure: {
         alt: 'Labeled fan and spiral shells are mapped to two groups, each with a diamond marking its prototype.',
         h: 249,
@@ -34,7 +34,7 @@ export default {
     },
     {
       heading: 'Find the average position',
-      text: 'Imagine the first fan shells land at horizontal positions 0, 2 and 4 on a toy map. Their prototype lands at 2. Add another fan shell at 6 and the center shifts to 3. The prototype has one coordinate for each feature. Averaging every coordinate gives a point that minimizes the total squared distance to its examples. With a single support example, the prototype sits exactly at that example.',
+      text: 'Shrink the map to one number for now. Three fan shells land at 0, 2 and 4, so the fan center is (0 + 2 + 4) ÷ 3 = 2. If you add a fan shell at 6, the center moves to 3. The average can fall where there is no actual shell. If the map has more coordinates, average each coordinate separately. If you have only one labeled shell of a class, its own position becomes the prototype.',
       figure: {
         alt: 'Adding support examples at positions zero, two, four and six shifts their mean from zero to three.',
         label: 'Fan support examples', min: 1, max: 4, step: 1, value: 3, h: 249,
@@ -62,7 +62,7 @@ export default {
     },
     {
       heading: 'Give the query a label by distance',
-      text: 'Now embed the unmarked shell, called the **query**, with the same network. Compare its squared straight-line distance to each prototype. The nearer label gets the higher score. Training practices this process in episodes. It chooses a few classes, builds prototypes from some examples, and checks predictions on different examples from those classes. Errors change the encoder so future prototypes work better with new labeled sets.',
+      text: 'Use the same network to embed the unmarked shell, called the **query**. Suppose its coordinate is 4, the fan prototype is at 2 and the spiral prototype is at 5. The query is 2 units from fan and 1 from spiral. That makes their squared straight-line distances 4 and 1. The smallest distance belongs to spiral, so spiral gets the stronger match.\nTry moving the query to 3.5. It is now 1.5 units from both prototypes. The query did not change either center. It only changed how far it was from them.',
       figure: {
         alt: 'A movable query is compared to prototypes at positions two and five. The nearest prototype determines the predicted label.',
         label: 'Query coordinate', min: 0, max: 7, step: .25, value: 4, h: 233,
@@ -85,6 +85,49 @@ export default {
       }
     },
     {
+      heading: 'Turn distances into confidence scores',
+      text: 'Leave the query at 4. Its squared distances are 4 to the fan center at 2 and 1 to the spiral center at 5. Prototypical Networks put a minus sign in front of each distance so closer centers get larger scores. Then they use **softmax**. Exponentiate −4 and −1, and divide each result by their sum. This gives the fan class about 5% and the spiral class about 95%. Move the query halfway between the centers and the two scores tie.',
+      figure: {
+        alt: 'Two bars display class probabilities from a softmax over negative squared distances as the query slides across the embedding map.',
+        label: 'Query position for scoring', min: 2, max: 5, step: .25, value: 4, h: 217,
+        draw: (v,g)=>{
+          const {text,rect}=g;
+          const d=[(v-2)**2,(v-5)**2], a=Math.exp(-d[0]), b=Math.exp(-d[1]);
+          let svg=text(320,33,'The closer center gets a larger share',23);
+          [['Fan',a/(a+b),'#6746ce','#e6ddff'],['Spiral',b/(a+b),'#00796e','#c8f2e6']].forEach(([name,p,c,bg],i)=>{
+            const y=61+i*61;
+            svg+=text(119,y+25,name,23,c,650,'end')+rect(143,y,346,33,bg,6)
+              +rect(143,y,346*p,33,c,6)+text(510,y+25,(p*100).toFixed(1)+'%',23,c,650,'start');
+          });
+          return svg+text(320,205,'Query coordinate: '+v,22);
+        },
+        readout: v => 'Fan distance squared ' + ((v-2)**2).toFixed(2) + ' · Spiral distance squared ' + ((v-5)**2).toFixed(2),
+        note: 'Toy probabilities from Equation 2. At the default position, exp(−4) is about 0.018 and exp(−1) is about 0.368.'
+      },
+      after: 'The classifier does one comparison per class. It averages the support coordinates ahead of time, so extra shells of a class change its center instead of adding separate votes.'
+    },
+    {
+      heading: 'Teach the encoder with hidden answers',
+      text: 'Where does the embedding map come from? Training picks a few known categories. It uses some labeled photos to make prototypes and saves other labeled photos as practice queries. If a fan query gets only 5% for the fan label, the training error is large. Adjusting the shared encoder can change where both the query and the support examples land. Repeating these small puzzles teaches a map in which support means help predict the labels of fresh examples.',
+      figure: {
+        alt: 'A known fan query initially falls nearer spirals. A toy improved embedding puts it closer to fan examples.',
+        h: 227,
+        draw: (_,g)=>{
+          const {text,circle,rect,path,flow}=g;
+          const diamond=(x,y,c)=>path('M'+x+' '+(y-9)+'l9 9-9 9-9-9Z',c,2,c);
+          const panel=(x,queryX)=>rect(x,52,264,113,'#f5f3fb',12)
+            +circle(x+40,98,6,'#6746ce')+circle(x+91,122,6,'#6746ce')+diamond(x+66,110,'#6746ce')
+            +circle(x+163,99,6,'#00796e')+circle(x+222,121,6,'#00796e')+diamond(x+192,110,'#00796e')
+            +circle(x+queryX,132,10,'#202238','#fff',2);
+          return text(151,31,'Wrong neighbor',23)+panel(19,176)+flow(292,111,345,111)
+            +text(489,31,'Better embedding',23)+panel(357,85)
+            +circle(219,198,8,'#202238')+text(235,205,'Known fan query',23,'#202238',600,'start');
+        },
+        note: 'Toy sketch of a training effect. Both support and query embeddings are recalculated by the updated encoder.'
+      },
+      after: 'For a new shell collection, keep the trained encoder fixed and compute fresh centers from that collection’s labeled photos. The volunteer can introduce an unseen class by providing examples of it. No permanent classifier weight is needed for that class.'
+    },
+    {
       heading: 'Compare accuracy when examples are scarce',
       text: 'In Table 2, the authors tested 600 miniImageNet episodes with five possible labels and five support photos per label. Prototypical Networks reached 68.20% accuracy, compared with 55.31% for Matching Networks with full-context embeddings. With one support photo per label the prototype method reached 49.42%. The authors also varied both the distance rule and the number of training classes. A single mean is most natural for a class whose examples form one compact group in the learned space.',
       figure: {
@@ -104,8 +147,9 @@ export default {
       }
     }
   ],
+  takeaway: 'A prototypical network learns a map where the nearest class center gives a useful guess for an unfamiliar example.',
   check: {
-    question: 'If a newly labeled fan shell lands far from the other fan shells, what happens to their prototype?',
-    answer: 'The mean moves toward the new point. That changes the distance from every query to the fan prototype and can shift which label wins.'
+    question: 'The query sits at 4 and the spiral center is at 5. Fan supports sit at 0, 2 and 4. If a fourth fan support lands at 8, does the predicted class change?',
+    answer: 'Yes. The new fan center is (0 + 2 + 4 + 8) ÷ 4 = 3.5. That is half a unit away from the query. The spiral center is still one unit away, so fan wins.'
   }
 };

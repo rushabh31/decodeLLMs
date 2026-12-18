@@ -27,6 +27,40 @@
       back.onclick=e=>{if(history.length>1&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back()}}
     }
   }
+  // Keep the slider in place and the original SVG live when zooming on small screens.
+  const narrow=matchMedia('(max-width:670px)')
+  document.querySelectorAll('.lesson-figure').forEach((box,index)=>{
+    const svg=box.querySelector(':scope > svg')
+    if(!svg)return
+    const frame=document.createElement('div'),zoom=document.createElement('button')
+    frame.className='art-scroll'
+    frame.id='illustration-'+(index+1)
+    svg.before(frame)
+    frame.append(svg)
+    zoom.className='enlarge'
+    zoom.type='button'
+    zoom.setAttribute('aria-controls',frame.id)
+    function show(large){
+      frame.classList.toggle('expanded',large)
+      frame.tabIndex=large?0:-1
+      zoom.setAttribute('aria-expanded',String(large))
+      zoom.textContent=large?'Fit diagram to screen':'Enlarge diagram'
+      if(large){
+        frame.setAttribute('role','region')
+        frame.setAttribute('aria-label','Enlarged diagram. Scroll to explore.')
+        frame.focus({preventScroll:true})
+        if(frame.getBoundingClientRect().top<72)frame.scrollIntoView({block:'center'})
+      }else{
+        frame.removeAttribute('role')
+        frame.removeAttribute('aria-label')
+      }
+    }
+    show(false)
+    zoom.onclick=()=>show(!frame.classList.contains('expanded'))
+    frame.onkeydown=e=>{if(e.key==='Escape'){show(false);zoom.focus()}}
+    narrow.addEventListener('change',()=>show(false))
+    box.append(zoom)
+  })
   if(!window.widgets)return
   let paused=read('motion',matchMedia('(prefers-reduced-motion: reduce)').matches)
   function sync(){
@@ -44,8 +78,13 @@
      const v=+slider.value
      box.querySelector('output').textContent=slider.value
      svg.innerHTML=draw(v,PI)
-     if(readout)box.querySelector('.result').textContent=readout(v)
+     if(readout){
+       const explanation=readout(v)
+       box.querySelector('.result').textContent=explanation
+       slider.setAttribute('aria-valuetext',slider.value+'. '+explanation)
+     }
    }
+   if(readout)slider.setAttribute('aria-valuetext',slider.value+'. '+readout(+slider.value))
    for(const name of ['pointerdown','focus','keydown'])slider.addEventListener(name,touched)
    slider.oninput=()=>{touched();update()}
    const start=+slider.value,lo=+slider.min,hi=+slider.max

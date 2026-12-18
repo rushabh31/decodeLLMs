@@ -11,7 +11,7 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 folder=sys.argv[1] if len(sys.argv)>1 else 'dist'
 docs=json.loads(Path('coverage.json').read_text())['articles']
-assert len({a['source'] for a in docs})==len(docs)==34
+assert len({a['source'] for a in docs})==len(docs) and len(docs)>=34
 assert len(Counter(a['category'] for a in docs))==11
 assert min(Counter(a['category'] for a in docs).values())>=3
 root=Path(folder)
@@ -62,7 +62,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
  t.on('console',lambda m:errors.append([t.url,m.location,m.text[:200]]) if m.type=='error' else None)
  t.goto(url)
  t.evaluate('Promise.all([...document.images].map(el=>{el.loading="eager";return el.decode()}))')
- assert t.locator('#cards article').count()==34
+ assert t.locator('#cards article').count()==len(docs)
  for c in docs:
   slug=c['id']
   t.set_viewport_size({'width':1280,'height':870})
@@ -98,14 +98,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
   for href in t.eval_on_selector_all('a[href]','els=>els.map(e=>e.href)'):
    if href.startswith(url): assert (root/href.split(url)[1].split('?')[0].split('#')[0]).exists(),href
  t.goto(url+'?saved=1')
- assert t.locator('article:visible').count()==34
+ assert t.locator('article:visible').count()==len(docs)
  t.click('article[data-id=diffusion] a')
  t.wait_for_selector('#loupe canvas')
  t.click('#mark')
  t.click('#back')
  t.wait_for_selector('article:visible')
- assert t.locator('article:visible').count()==33
- print('Guides',len(docs),'Figures',sum(d['figures'] for d in docs),'Slider settings checked for 33 new guides',states)
+ assert t.locator('article:visible').count()==len(docs)-1
+ print('Guides',len(docs),'Figures',sum(d['figures'] for d in docs),'Slider settings checked for SVG guides',states)
  print('Issues',issues,'Errors',errors[:10])
  assert not errors and not issues
  server.shutdown()

@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Let the model open a book',
-      text: '**Retrieval-augmented generation**, or RAG, splits the work in two. A retriever searches a collection of passages for useful clues. A generator uses the question and the retrieved material to write text. One passage might mention Titan’s methane lakes. Another might explain that Titan is a moon of Saturn. Together they contain the pieces of a reply.',
+      text: 'We want the answer “Titan orbits Saturn.” A **retriever** searches for passages related to the question. One passage mentions Titan’s methane lakes. Another describes Titan as a moon of Saturn. A **generator** reads the question with each passage in turn and scores possible answer text. The system combines those scores to decide what to write.\nThat is **retrieval-augmented generation**, or RAG. The paper used an index of short Wikipedia passages, a pretrained retriever called DPR, and a pretrained generator called BART. The index supplies text the trained model can consult while it is answering.',
       figure: {
         alt: 'Two retrieved passages answer which world has methane lakes and what it orbits. One names Titan and the other identifies Saturn.',
         h: 306,
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading: 'Give each passage a relevance score',
-      text: 'The paper’s retriever represents the question and each Wikipedia passage as a vector, a list of numbers. Multiplying matching entries and adding them gives a similarity score. The retriever keeps the highest-scoring passages, called the **top k**. A function called softmax turns scores into weights, giving higher scores more weight. A relevant passage still has to rank high enough to make the cut.',
+      text: 'Before anyone asks a question, one encoder turns each passage into a vector, a list of numbers, and stores it for search. A separate encoder converts the new question into the same kind of list. To score a match, multiply matching entries and add them. With question [2, 1] and lakes passage [3, 2], the score is 2 × 3 + 1 × 2 = 8.\nThe **top k** is the shortlist of the k highest scores. Within it, **softmax** turns scores into weights by exponentiating and dividing by the sum. For toy scores of 8.0 and 7.6, the two weights are about 0.60 and 0.40. With k set to one, the second passage disappears before the generator reads it.',
       figure: {
         alt: 'Four toy results are ordered from highest to lowest score. Raising the retrieval limit includes additional passages.',
         label: 'Passages retrieved', min: 1, max: 4, step: 1, value: 2,
@@ -55,8 +55,8 @@ export default {
       }
     },
     {
-      heading: 'Mix evidence while writing',
-      text: 'The original paper tries two ways to combine clues. **RAG-Sequence** scores a whole answer separately with each passage, then mixes those scores. **RAG-Token** mixes the passages’ predictions for each next token, a piece of text such as a word or part of one. The shortlist stays the same, but a different passage can strongly support each part of the answer.',
+      heading: 'Mix the scores for the next piece of text',
+      text: 'Keep two passages. Give BART the question plus the lakes passage and ask for the probability of starting the answer with “Titan.” Imagine it gives 0.90. Repeat with the moon passage and imagine it gives 0.20. Multiply each by its retrieval weight, then add the products. That gives 0.60 × 0.90 + 0.40 × 0.20 = 0.62.\n**RAG-Token** repeats the mixture at every token, a word or word piece. Once the answer prefix is “Titan orbits,” suppose the same passages give “Saturn” probabilities of 0.20 and 0.90. Now the mixture is 0.48. The shortlist and weights stay fixed even as the generator’s predictions change with the growing answer.',
       figure: {
         alt: 'Two passage-conditioned models supply next-word probabilities. The larger contribution changes from the lakes passage for Titan to the Saturn passage for Saturn.',
         label: 'Answer position', min: 1, max: 2, step: 1, value: 1,
@@ -87,6 +87,30 @@ export default {
       }
     },
     {
+      heading: 'Choose when to mix the scores',
+      text: '**RAG-Sequence** waits until after the generator scores a whole candidate answer with each passage. For a simplified exercise, give the model the connector “orbits” and score only the “Titan” and “Saturn” positions. The lakes passage scores them at 0.90 × 0.20 = 0.18. The moon passage scores them at 0.20 × 0.90 = 0.18. The weighted average across passages stays 0.18.\nRAG-Token mixes earlier. Its score for those choices is 0.62 × 0.48, or about 0.30. A different passage can provide most of the support at each position. When decoding real answers, both methods account for all tokens, including “orbits.”',
+      figure: {
+        alt: 'RAG-Sequence multiplies positions within a passage and then mixes passages. RAG-Token mixes passages for each position and then multiplies positions.',
+        h: 253,
+        note: 'Same toy weights and predictions as above. Scores cover the two selected positions with “orbits” supplied in the exercise.',
+        draw: (v, g) => {
+          const {text, rect, line} = g;
+          let svg = '';
+          for (const [x, name, first, second, score, ink, fill] of [[18, 'RAG-Sequence', 'Multiply positions', 'then mix passages', '0.18', '#285db5', '#dceaff'], [330, 'RAG-Token', 'Mix passages', 'then multiply positions', '≈ 0.30', '#6746ce', '#e6ddff']]) {
+            svg += rect(x, 20, 292, 205, fill, 13);
+            svg += text(x + 146, 60, name, 25, ink, 750) + line(x + 21, 77, x + 271, 77, ink, 1.5);
+            svg += text(x + 146, 114, first, 23, ink) + text(x + 146, 147, second, 22, ink);
+            svg += text(x + 146, 198, score, 34, ink, 750);
+          }
+          return svg;
+        }
+      },
+    },
+    {
+      heading: 'Train on known answers, then retrieve for a new question',
+      text: 'In the paper, a fine-tuning example contains a question and its known answer. The generator trains to assign that answer a high combined probability. The same signal updates the question encoder so it can favor useful passages. The authors keep the passage encoder and index fixed, which avoids rebuilding the stored vectors after every update.\nFor a new question, the learned scoring rules retrieve passages and generate an answer before anyone supplies a reference. If a helpful clue is missing from the index, search cannot recover it. If the clue is present, the generator can still favor a bad completion.',
+    },
+    {
       heading: 'How much did retrieval help?',
       text: 'On the Natural Questions test, the model had to produce short answers to real search questions. Table 1 counts an answer when it matches a reference after simple text normalization. RAG-Sequence scored 44.5%, compared with 36.6% for T5+SSM, a text generator working from its trained weights alone. The paper also compared against DPR, a system that searched passages and extracted an answer.',
       after: 'DPR scored 41.5%. Even the best reported Natural Questions result missed more than half the answers. A helpful passage can be absent, and a generator can still write a claim that its passages fail to support.',
@@ -107,7 +131,8 @@ export default {
     }
   ],
   check: {
-    question: 'If the first result mentions Titan but omits Saturn, which part of the system can bring in a passage about its orbit?',
-    answer: 'The retriever can add a passage about Saturn to the shortlist, provided it ranks high enough. The generator then uses the evidence it receives to score possible answers.'
-  }
+    question: 'The first result tells you Titan has methane lakes, and the second says what Titan orbits. What changes when k goes from one to two, and where can RAG-Token benefit?',
+    answer: 'Both passages can now influence every next-token prediction. When the answer reaches “Titan orbits,” the second passage can contribute more support for “Saturn” even if it received a lower retrieval weight.'
+  },
+  takeaway: 'RAG searches for passages first and uses passage-conditioned predictions to score what to write.'
 };

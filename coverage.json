@@ -1,5 +1,5 @@
 {
-  "version": "2b9ccded1e0b",
+  "version": "2759b0e83553",
   "articles": [
     {
       "id": "attention",
@@ -10,8 +10,8 @@
       "title": "Attention Is All You Need",
       "authors": "Ashish Vaswani et al.",
       "source": "https://arxiv.org/abs/1706.03762",
-      "figures": 4,
-      "controls": 2
+      "figures": 12,
+      "controls": 6
     },
     {
       "id": "diffusion",
@@ -34,8 +34,8 @@
       "title": "Random Forests",
       "authors": "Leo Breiman",
       "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "rag",
@@ -46,7 +46,7 @@
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "authors": "Patrick Lewis et al.",
       "source": "https://arxiv.org/abs/2005.11401",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -58,7 +58,7 @@
       "title": "You Only Look Once: Unified, Real-Time Object Detection",
       "authors": "Joseph Redmon et al.",
       "source": "https://arxiv.org/abs/1506.02640",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -70,7 +70,7 @@
       "title": "Proximal Policy Optimization Algorithms",
       "authors": "John Schulman et al.",
       "source": "https://arxiv.org/abs/1707.06347",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     },
     {
@@ -82,8 +82,8 @@
       "title": "A Mathematical Theory of Communication",
       "authors": "Claude E. Shannon",
       "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
-      "figures": 4,
-      "controls": 3
+      "figures": 5,
+      "controls": 4
     },
     {
       "id": "backprop",
@@ -94,8 +94,8 @@
       "title": "Learning Representations by Back-Propagating Errors",
       "authors": "David E. Rumelhart, Geoffrey E. Hinton & Ronald J. Williams",
       "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "svm",
@@ -106,8 +106,8 @@
       "title": "Support-Vector Networks",
       "authors": "Corinna Cortes & Vladimir Vapnik",
       "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "xgboost",
@@ -118,8 +118,8 @@
       "title": "XGBoost: A Scalable Tree Boosting System",
       "authors": "Tianqi Chen & Carlos Guestrin",
       "source": "https://arxiv.org/abs/1603.02754",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "resnet",
@@ -130,8 +130,8 @@
       "title": "Deep Residual Learning for Image Recognition",
       "authors": "Kaiming He et al.",
       "source": "https://arxiv.org/abs/1512.03385",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "gan",
@@ -142,8 +142,8 @@
       "title": "Generative Adversarial Nets",
       "authors": "Ian Goodfellow et al.",
       "source": "https://arxiv.org/abs/1406.2661",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "bert",
@@ -154,8 +154,8 @@
       "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
       "authors": "Jacob Devlin et al.",
       "source": "https://arxiv.org/abs/1810.04805",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "word2vec",
@@ -166,8 +166,8 @@
       "title": "Efficient Estimation of Word Representations in Vector Space",
       "authors": "Tomas Mikolov et al.",
       "source": "https://arxiv.org/abs/1301.3781",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "glove",
@@ -178,7 +178,7 @@
       "title": "GloVe: Global Vectors for Word Representation",
       "authors": "Jeffrey Pennington et al.",
       "source": "https://aclanthology.org/D14-1162/",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -190,8 +190,8 @@
       "title": "Deep Contextualized Word Representations",
       "authors": "Matthew E. Peters et al.",
       "source": "https://arxiv.org/abs/1802.05365",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "lora",
@@ -202,8 +202,8 @@
       "title": "LoRA: Low-Rank Adaptation of Large Language Models",
       "authors": "Edward J. Hu et al.",
       "source": "https://arxiv.org/abs/2106.09685",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "gpt3",
@@ -214,8 +214,8 @@
       "title": "Language Models are Few-Shot Learners",
       "authors": "Tom B. Brown et al.",
       "source": "https://arxiv.org/abs/2005.14165",
-      "figures": 4,
-      "controls": 2
+      "figures": 5,
+      "controls": 3
     },
     {
       "id": "nerf",
@@ -226,8 +226,8 @@
       "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
       "authors": "Ben Mildenhall et al.",
       "source": "https://arxiv.org/abs/2003.08934",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "vit",
@@ -238,7 +238,7 @@
       "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
       "authors": "Alexey Dosovitskiy et al.",
       "source": "https://arxiv.org/abs/2010.11929",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     },
     {
@@ -250,8 +250,8 @@
       "title": "Auto-Encoding Variational Bayes",
       "authors": "Diederik P. Kingma and Max Welling",
       "source": "https://arxiv.org/abs/1312.6114",
-      "figures": 4,
-      "controls": 3
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "clip",
@@ -262,8 +262,8 @@
       "title": "Learning Transferable Visual Models From Natural Language Supervision",
       "authors": "Alec Radford et al.",
       "source": "https://arxiv.org/abs/2103.00020",
-      "figures": 4,
-      "controls": 3
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "latent",
@@ -274,8 +274,8 @@
       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
       "authors": "Robin Rombach et al.",
       "source": "https://arxiv.org/abs/2112.10752",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 4
     },
     {
       "id": "dqn",
@@ -286,8 +286,8 @@
       "title": "Playing Atari with Deep Reinforcement Learning",
       "authors": "Volodymyr Mnih et al.",
       "source": "https://arxiv.org/abs/1312.5602",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "dreamer",
@@ -298,7 +298,7 @@
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
       "authors": "Danijar Hafner et al.",
       "source": "https://arxiv.org/abs/1912.01603",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     },
     {
@@ -310,7 +310,7 @@
       "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
       "authors": "Joy Buolamwini and Timnit Gebru",
       "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -322,7 +322,7 @@
       "title": "Datasheets for Datasets",
       "authors": "Timnit Gebru et al.",
       "source": "https://arxiv.org/abs/1803.09010",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -334,7 +334,7 @@
       "title": "Model Cards for Model Reporting",
       "authors": "Margaret Mitchell et al.",
       "source": "https://arxiv.org/abs/1810.03993",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -346,7 +346,7 @@
       "title": "Matching Networks for One Shot Learning",
       "authors": "Oriol Vinyals et al.",
       "source": "https://arxiv.org/abs/1606.04080",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     },
     {
@@ -358,7 +358,7 @@
       "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
       "authors": "Chelsea Finn et al.",
       "source": "https://arxiv.org/abs/1703.03400",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     },
     {
@@ -370,8 +370,8 @@
       "title": "Prototypical Networks for Few-shot Learning",
       "authors": "Jake Snell et al.",
       "source": "https://arxiv.org/abs/1703.05175",
-      "figures": 4,
-      "controls": 2
+      "figures": 6,
+      "controls": 3
     },
     {
       "id": "gcn",
@@ -382,7 +382,7 @@
       "title": "Semi-Supervised Classification with Graph Convolutional Networks",
       "authors": "Thomas N. Kipf and Max Welling",
       "source": "https://arxiv.org/abs/1609.02907",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -394,7 +394,7 @@
       "title": "Inductive Representation Learning on Large Graphs",
       "authors": "William L. Hamilton et al.",
       "source": "https://arxiv.org/abs/1706.02216",
-      "figures": 4,
+      "figures": 5,
       "controls": 2
     },
     {
@@ -406,7 +406,7 @@
       "title": "Graph Attention Networks",
       "authors": "Petar Veličković et al.",
       "source": "https://arxiv.org/abs/1710.10903",
-      "figures": 4,
+      "figures": 6,
       "controls": 2
     }
   ]

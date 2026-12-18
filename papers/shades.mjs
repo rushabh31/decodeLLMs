@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'The average depends on what you test',
-      text:'Imagine testing a library kiosk on book stickers. It misreads 5% of most stickers and 40% of glossy stickers with narrow stripes. If that troublesome combination is rare in your test, its errors barely move the average. Change the mix while holding both error rates fixed.',
+      text:'A library tests a checkout scanner on 100 stickers. Most are easy to scan. The scanner misreads 5% of those stickers and 40% of the glossy ones with narrow stripes. If only 10 of the 100 stickers are glossy and narrow, we expect 4 misses among those 10 and about 4.5 among the other 90. Together that is an expected 8.5 misses per 100.\n\nTry doubling the share of glossy narrow stickers. The overall error goes up because the test spends more time on difficult cases. Both error rates stay fixed.',
       figure:{
         alt:'Example book stickers feed into a scanner. Their proportions determine the overall error rate.',
         label:'Glossy narrow stickers in the test (%)',min:5,max:50,step:5,value:10,h:224,
@@ -37,8 +37,34 @@ export default {
       }
     },
     {
+      heading:'Count each combination',
+      text:'For the next test, the library sets out 100 stickers of each kind. Each test either reads the right code or fails. The four groups produce 55 misses out of 400 scans, so overall error is 13.75%. Here is where those 55 misses came from.',
+      figure:{
+        alt:'A grid of four sticker groups shows five misses for each of three combinations and forty misses for glossy narrow stickers.',
+        h:237,
+        draw:(v,g)=>{
+          const {rect,text,line,path}=g;
+          let svg=text(297,35,'Wide stripes',23,'#285db5',700)+text(510,35,'Narrow stripes',23,'#285db5',700);
+          for(const [row,finish] of ['Matte','Glossy'].entries()){
+            const y=59+row*77;
+            svg+=text(124,y+32,finish,24,'#202238',650,'end');
+            for(let col=0;col<2;col++){
+              const x=162+216*col,high=row===1&&col===1,ink=high?'#b52e62':'#285db5';
+              svg+=rect(x,y,201,64,high?'#ffdeeb':'#dceaff',7)+rect(x+10,y+11,47,42,'#fff',5);
+              for(let k=0;k<7;k++)svg+=line(x+15+k*6,y+17,x+15+k*6,y+47,'#202238',col?1.5:3);
+              if(row)svg+=path('M'+(x+49)+' '+(y+6)+' l3 6 l6 3 l-6 3 l-3 6 l-3-6 l-6-3 l6-3 Z','#b52e62',1.2,'#fff');
+              svg+=text(x+127,y+39,high?'40 / 100':'5 / 100',25,ink,700);
+            }
+          }
+          return svg+text(317,226,'Misses / stickers scanned',22,'#686982',600);
+        },
+        note:'Fictional scan counts. Forty of the 55 misses come from just one of the four groups.'
+      },
+      after:'For 100 glossy narrow stickers there are 40 misses. For 100 glossy wide stickers there are five. If the library tested only glossy stickers and skipped the width breakdown, the count would be 45 misses out of 200, or 22.5%.'
+    },
+    {
       heading:'Look where conditions overlap',
-      text:'Now test 100 stickers of each kind. Sorting by finish gives glossy stickers a 22.5% error rate. Sorting by stripe width gives narrow stickers the same rate. Pairing finish and width isolates the 40% group. An **intersectional audit** likewise measures errors where characteristics overlap.',
+      text:'The same calculation gives narrow stickers a 22.5% error rate when you pool both finishes. Slide between views to see what each report lets you conclude. The wide-glossy and narrow-matte results suggest that neither feature on its own is enough to explain where failures concentrate. An **intersectional audit** applies this idea to groups defined by more than one characteristic at a time.',
       figure:{
         alt:'The same toy sticker test shown pooled, separated by finish, separated by stripe width, or separated by both.',
         label:'Reporting view',min:1,max:4,step:1,value:4,h:256,
@@ -60,7 +86,7 @@ export default {
     },
     {
       heading:'Build a test with room for each group',
-      text:'Buolamwini and Gebru compared the skin-type mix of existing face datasets and built the **Pilot Parliaments Benchmark** (PPB). It contained official profile photos of 1,270 parliamentarians from six countries. The authors grouped Fitzpatrick skin types I–III as lighter and IV–VI as darker. They used binary female and male labels reflecting perceived gender, the categories available in the tested systems.',
+      text:'A test set needs enough examples in each group to measure its error rate. Buolamwini and Gebru examined two existing face datasets. Lighter skin types made up nearly four-fifths of one and more than four-fifths of the other. The researchers assembled the **Pilot Parliaments Benchmark** (PPB) using official photos of 1,270 parliamentarians from six countries.\n\nThe audit grouped Fitzpatrick skin types I–III as lighter and IV–VI as darker, with dermatologist-confirmed labels for PPB. Its binary female and male labels reflected perceived gender, matching the two categories offered by the systems at the time. Pairing the two dimensions gave four groups for the error comparisons.',
       figure:{
         alt:'Lighter and darker skin type shares on three face datasets, from Table 3.',
         h:208,
@@ -79,8 +105,8 @@ export default {
     },
     {
       heading:'The gap that the average hid',
-      text:'On PPB, IBM’s overall error was 12.1%. Its error was 34.7% for participants labeled darker-skinned female and 0.3% for those labeled lighter-skinned male, a gap of 34.4 percentage points. The three services all had their highest error in the darker-skinned female group, which made up 21.3% of the benchmark.',
-      after:'The study tested specific systems in April and May 2017 on mostly posed, official photographs. Its categories cannot capture the full range of gender identities, and its results describe performance against the benchmark labels in that setting.',
+      text:'The researchers sent the benchmark photographs to Microsoft, Face++ and IBM. They compared each returned label with the study label. On PPB, IBM’s overall error was 12.1%. Its error was 34.7% for participants labeled darker-skinned female and 0.3% for those labeled lighter-skinned male. Subtract those rates to get a gap of 34.4 percentage points.\n\nThe darker-skinned female group made up 21.3% of the benchmark and had the highest error on all three services. That finding concerns errors within a group, with the size of that group as the denominator.',
+      after:'Table 5 repeats the analysis for the South African photos, which had more comparable image conditions. The same group had the highest error there too. The study lacked access to the vendors’ training data, so it could measure the gap without identifying what produced it. The findings cover the systems tested in April and May 2017, official photographs and the paper’s limited labels. A photograph and these categories cannot establish a person’s gender identity.',
       figure:{
         alt:'Table 4 error rates for the darker-skinned female and lighter-skinned male groups across three services.',
         h:254,
@@ -102,8 +128,9 @@ export default {
       }
     }
   ],
+  takeaway:'Choose a test that gives each group enough coverage, then report the error rates at the intersections that matter.',
   check:{
     question:'Your kiosk’s overall error fell after you removed most glossy narrow stickers. What would you check before claiming it improved?',
-    answer:'Compare the error rates for each combination of finish and stripe width under the same test conditions. Changing the test mix alone can lower the overall rate.'
+    answer:'Retest the same four sticker groups and divide misses by scans within each group. If those rates stayed fixed, the reported improvement can come entirely from testing fewer stickers in the hardest group.'
   }
 };

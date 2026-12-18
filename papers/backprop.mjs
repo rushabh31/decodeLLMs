@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'The answer key gives one bit',
-      text: 'The lights read 101 on the left and 101 on the right. Compare the two outer lights, then work toward the middle. All three pairs match, so the correct label is 1. Change an outer light and the label becomes 0. The training data gives the network the six inputs and that one label. Its **hidden units**, the units between the lights and the answer, have to find their own way to help.',
+      text: 'The lights read 101 on the left and 101 on the right. Compare the two outer lights, then work toward the middle. All three pairs match, so the correct label is 1. Change an outer light and the label becomes 0. The training data gives the network the six inputs and that one label. The network sees many cases like this. Its **hidden units**, the units between the lights and the answer, receive no separate labels. Their weights have to change in ways that make the final answer more accurate.',
       figure: {
         alt: 'Six lights are paired across a mirror line. A slider can break the outermost match.',
         label: 'Rightmost light', min: 0, max: 1, step: 1, value: 1,
@@ -31,12 +31,13 @@ export default {
             + rect(221, 185, 198, 44, v ? '#c8f2e6' : '#ffdeeb', 10)
             + text(320, 214, v ? 'Symmetric · 1' : 'Asymmetric · 0', 24, v ? '#00796e' : '#b52e62')
         },
+        readout: v => v ? '101101 is symmetric. The answer key is 1.' : '101100 is asymmetric. The answer key is 0.',
         note: 'Toy inputs for the same six-light task as Figure 1. A lit bulb is 1 and an unlit bulb is 0.'
       }
     },
     {
       heading: 'Run the network forward',
-      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit, keeping the other inputs fixed at zero in this toy calculation. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap.',
+      text: 'Each unit scales its incoming numbers by adjustable **weights**, adds them, then bends the result through an S-shaped function. That function gives a smooth output between 0 and 1. Let’s trace one adjustable connection from a lit input to a hidden unit. In this toy calculation, we set the other incoming weights to zero and leave them alone. We also fix the hidden-to-output weight at 2 and the output’s starting offset at −1. For a symmetric pattern, a guess of 0.50 leaves a gap of 0.50. The paper’s **loss**, a score for how wrong the guess is, is half the squared gap. Here that is ½ × 0.50², or 0.125. A good change to the adjustable weight should make this loss smaller.',
       figure: {
         alt: 'A single adjustable weight on the path from a lit input changes the hidden activation, the guess, and the resulting loss.',
         label: 'Weight into hidden unit', min: -4, max: 4, step: 0.5, value: 0,
@@ -73,7 +74,7 @@ export default {
     },
     {
       heading: 'Trace the loss back to a weight',
-      text: 'Should the hidden weight go up or down? **Backpropagation** starts at the loss and computes a gradient, a number that says how a tiny change to the weight would change the loss. The chain rule multiplies the effects along the path. Here a larger weight raises the hidden activation and the guess, which lowers the loss. The gradient is negative, so subtracting a small multiple of it increases the weight.',
+      text: 'Should the hidden weight go up or down? **Backpropagation** starts at the loss and computes a gradient, a number that says how a tiny change to the weight would change the loss. The chain rule multiplies the effects along the path. Here a larger weight raises the hidden activation and the guess, which lowers the loss. At weight 0, the loss slope at the guess is −0.5. The guess changes at 0.25 per unit of its input, its incoming weight is 2, and the hidden unit also has local slope 0.25. Multiply them to get −0.0625. The negative sign means a small increase in this weight should help.',
       figure: {
         alt: 'The loss sensitivity travels backward through the output, the hidden unit and the adjustable weight.',
         h: 220,
@@ -106,9 +107,53 @@ export default {
       }
     },
     {
+      heading: 'Make the update and run forward again',
+      text: 'Backpropagation tells us the slope. **Gradient descent** uses it to make a change. Subtract a multiple of the slope from the old weight. With multiplier 1, our first step takes the weight from 0 to 0.0625. Run the same pattern forward again. The guess rises to about 0.508 and the loss falls from 0.125 to about 0.121.',
+      figure: {
+        alt: 'A point moves downhill on a toy loss curve as successive gradient steps increase the adjustable weight.',
+        label: 'Gradient updates on this example', min: 0, max: 8, step: 1, value: 1,
+        h: 277,
+        draw: (v, g) => {
+          const {text, circle, path, line} = g
+          const sigmoid = w => 1 / (1 + Math.exp(-w))
+          const predict = w => sigmoid(2 * sigmoid(w) - 1)
+          const loss = w => (1 - predict(w)) ** 2 / 2
+          let w = 0
+          for (let step = 0; step < v; step++) {
+            const h = sigmoid(w), y = predict(w)
+            w -= (y - 1) * y * (1 - y) * 2 * h * (1 - h)
+          }
+          const x = w => 90 + 898 * w
+          const y = w => 61 + (0.125 - loss(w)) * 4350
+          const curve = Array.from({length: 24}, (_, i) => {
+            const weight = i / 46
+            return (i ? 'L' : 'M') + x(weight) + ' ' + y(weight)
+          }).join(' ')
+          return text(90, 34, 'Loss', 23)
+            + line(90, 57, 90, 214) + line(90, 214, 574, 214)
+            + path(curve, '#6746ce', 4)
+            + circle(x(w), y(w), 9, '#00796e', '#fff', 2)
+            + text(Math.min(532, x(w) + 58), y(w) - 15, loss(w).toFixed(3), 23, '#00796e')
+            + text(90, 246, '0', 22) + text(539, 246, '0.50', 22)
+            + text(320, 269, 'Hidden weight', 23)
+        },
+        readout: v => {
+          const sigmoid = w => 1 / (1 + Math.exp(-w))
+          let w = 0
+          for (let step = 0; step < v; step++) {
+            const h = sigmoid(w), y = sigmoid(2 * h - 1)
+            w -= (y - 1) * y * (1 - y) * 2 * h * (1 - h)
+          }
+          return 'Weight ' + w.toFixed(4) + ' · Guess ' + sigmoid(2 * sigmoid(w) - 1).toFixed(3)
+        },
+        note: 'Toy gradient descent with one adjustable weight. The curve shows the loss for this one pattern.'
+      },
+      after: 'A real network repeats this calculation for many weights and patterns. The authors added up the effects from all 64 mirror patterns before each update. What helps one pattern can hurt another, so the combined error guides the change.'
+    },
+    {
       heading: 'What did the hidden units learn?',
       text: 'In Figure 1, the authors trained on all 64 possible six-light patterns. After 1,425 passes through them, the two hidden units used opposite weights. Within each unit, lights at mirrored positions also had opposite weights, so matching pairs canceled. The learned weights had roughly a 1:2:4 ratio on each side, giving every three-light pattern a distinct sum. If the sums differed, one hidden unit became active and suppressed the symmetry answer.',
-      after: 'This is evidence that a hidden layer can learn an internal representation from output errors. The mirror experiment measures behavior on the examples used for training. In a separate family-tree task, Figure 4 describes correct answers for four withheld relationships.',
+      after: 'Their hidden layer had found a compact rule for testing three matches. They had supplied the final labels, and the gradients gave the hidden units a way to discover a useful representation. The mirror experiment measures behavior on the examples used for training. In a separate family-tree task, Figure 4 describes correct answers for four withheld relationships.',
       figure: {
         alt: 'An original schematic shows matching lights canceling under opposite signed weights in two learned hidden units.',
         h: 256,
@@ -137,6 +182,7 @@ export default {
       }
     }
   ],
+  takeaway: 'Backpropagation traces a prediction error through the network so even hidden weights can learn from the answer.',
   check: {
     question: 'If a hidden unit feeds two downstream units that respond in opposing ways, how does backpropagation combine their effects?',
     answer: 'It adds both gradient contributions. They can partially cancel, so changing the hidden unit might have a smaller effect on total loss than either path suggests on its own.'

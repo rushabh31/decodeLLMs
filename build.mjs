@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import {home,mark} from './src/home.mjs'
-import {header,crumb,end,article} from './src/article.mjs'
+import {header,crumb,end,article,addOutline} from './src/article.mjs'
 import catalog from './catalog.mjs'
 import './covers.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
@@ -40,7 +40,7 @@ for(const c of catalog){
  if(p.year!==c.year||p.id!==c.id||!p.source.startsWith('https:')||!files.has(c.id+'.svg'))throw Error(c.id)
  const f=pilot?[]:p.sections.filter(s=>s.figure).map(s=>s.figure)
  if(!pilot&&(f.length<3||f.filter(f=>f.label).length<2||!p.check?.answer||!p.sections.find(s=>s.aside)))throw Error('Incomplete guide '+p.id)
- const html=(pilot?diffusion(c):article(p)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ const html=addOutline(pilot?diffusion(c):article(p)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
  coverage.push({id:p.id,figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})

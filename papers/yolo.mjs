@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'One look across the street',
-      text:'A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it. A bicycle can cross several boundaries and still belong to one cell. That cell’s prediction can use information from across the image.',
+      text:'A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it. A bicycle can cross several boundaries and still belong to one cell. The grid assigns responsibility for each object. The network still takes in the whole image at once, so the cell near the bicycle frame can use evidence from both wheels.',
       figure:{
         alt:'A bicycle moves across a seven by seven grid. Its center determines which cell is highlighted.',
         label:'Bicycle center column',min:2,max:6,step:1,value:4,h:287,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Score a box by how well it fits',
-      text:'Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center, size and confidence, while the cell supplies a shared set of class probabilities. During training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0.',
+      text:'Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center and size. The center is measured relative to its cell, so a center of (0.5, 0.5) lies right in the middle. Width and height are measured relative to the whole image, which allows the box to extend beyond the cell. Each box also gets a confidence score, while the cell supplies one shared set of class probabilities. During training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0. Slide the prediction 35 units to the right. The overlap is 105 units wide and the union is 175 units wide. The height cancels because both rectangles have the same height, giving 105 ÷ 175 = 0.60.',
       figure:{
         alt:'Sliding a predicted box across a fixed reference rectangle changes the striped intersection and overlap score.',
         label:'Distance between boxes',min:0,max:140,step:5,value:35,h:250,
@@ -71,8 +71,30 @@ export default {
       }
     },
     {
+      heading:'Turn the bicycle cell’s outputs into scores',
+      text:'Our bicycle cell proposes two boxes. Suppose their box confidences are 0.80 and 0.60, and the cell gives “bicycle” a probability of 0.90 if an object is present. For a bicycle detection, multiply each box’s confidence by that 0.90. The two rectangles now have comparable bicycle scores of 0.72 and 0.54. On the full grid, the network proposes 49 × 2 = 98 boxes before filtering.',
+      figure:{
+        alt:'One cell’s bicycle probability of 0.90 multiplies the individual box confidences to give bicycle scores of 0.72 and 0.54.',
+        h:266,
+        draw:(v,g)=>{
+          const {text,rect,arrow,path}=g;
+          let art=text(107,32,'Predicted boxes',24)+text(316,32,'Bicycle class',24)+text(532,32,'Bicycle scores',24);
+          art+=rect(30,54,153,155,'#f1f5fe',14)+rect(52,79,97,79,'none',5,'#00796e',4)+rect(68,102,100,82,'none',5,'#6746ce',4);
+          art+=text(70,107,'A',23,'#00796e')+text(151,175,'B',23,'#6746ce');
+          art+=rect(247,68,136,35,'#ffe1bd',7)+text(315,93,'Shared 0.90',23,'#a84912');
+          [[142,'A · 0.80','0.72','#00796e','#c8f2e6'],[198,'B · 0.60','0.54','#6746ce','#e6ddff']].forEach(([y,label,score,ink,fill])=>{
+            art+=rect(218,y-21,197,37,fill,8)+text(315,y+5,label+' × 0.90',22,ink);
+            art+=arrow(425,y-3,469,y-3)+rect(480,y-21,105,37,fill,8)+text(533,y+6,score,24,ink);
+          });
+          return art+text(314,250,'Each box gets its own class score',23);
+        },
+        note:'Teaching numbers. The multiplier is shared by the two candidates from the same cell.'
+      },
+      after:'During training, the labeled bicycle supplies a real box and class. For that object the model assigns responsibility to the candidate that currently has the higher overlap. A cell with no labeled object is trained toward zero box confidence. For a photo at test time, YOLO estimates confidences from the image and has no labeled rectangle to calculate overlap against.'
+    },
+    {
       heading:'Keep the strongest box for each bicycle',
-      text:'Several predictions might cover the same bicycle. YOLO can discard a lower-scoring box when it overlaps too much with a higher-scoring one for that class. This cleanup is called **non-maximum suppression**. Crowds pose a different problem. A cell has only two box slots and one shared class distribution, so several small objects packed into the same cell are difficult to handle.',
+      text:'Our two boxes may both cover the same bicycle. **Non-maximum suppression** ranks candidates by their scores for each class. Keep the highest-scoring box, then drop lower-scoring boxes that overlap it more than a chosen cutoff. Repeat with the remaining boxes.\n\nSay the two boxes from our cell overlap by 0.70 IoU and the cutoff is 0.50. A’s score of 0.72 ranks first, so B is suppressed. A box on a second bicycle across the street could have an IoU of 0.10 with A. It stays because the boxes cover separate parts of the image.',
       figure:{
         alt:'Three candidate bicycle boxes become one after the highest-scoring box is kept and overlapping alternatives are suppressed.',
         h:212,
@@ -88,8 +110,9 @@ export default {
             flow(255,116,386,116)+rect(428,83,108,76,'none',4,'#00796e',4)+
             text(159,200,'Same object',22)+text(481,200,'One detection',22,'#00796e');
         },
-        note:'Toy candidates for one class. Suppression compares the predicted boxes with one another.'
-      }
+        note:'Toy candidates for one class. Suppression compares predicted boxes with one another, while training overlap is measured against a labeled rectangle.'
+      },
+      after:'Crowds pose a different problem. A cell has two box slots and one shared class distribution, so several small objects whose centers gather in the same cell are difficult to detect.'
     },
     {
       heading:'How much speed did that buy?',
@@ -116,8 +139,9 @@ export default {
       }
     }
   ],
+  takeaway:'Original YOLO turns a whole photo into scored object boxes in one network pass, then removes duplicates.',
   check:{
-    question:'A bicycle’s wheels cross three grid cells, but its center lies in only one. Which cell is responsible?',
-    answer:'The cell containing the center is responsible. The box it predicts can extend into other cells to cover the wheels.'
+    question:'A street photo shows two bicycles. The detector’s strong box scores 0.72 and a second box scores 0.54. Should YOLO drop the second box when their IoU is 0.10 and the cutoff is 0.50?',
+    answer:'No. The overlap is below the cutoff, so non-maximum suppression keeps both. The score controls which candidate is considered first, while overlap decides whether another candidate is a duplicate.'
   }
 }

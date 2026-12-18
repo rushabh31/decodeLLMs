@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Ask several trees about one apple',
-      text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.',
+      text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote. A tree’s decision depends on which questions it was trained to ask and what examples reached its leaves. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.',
       figure: {
         alt: 'Three decision trees route the same apple to keep, reject and keep. The keep majority wins.',
         h: 262,
@@ -64,6 +64,7 @@ export default {
         readout: v => 'Out of bag · ' + ['D', 'A and E', 'B', 'D'][v - 1],
         note: 'Toy bootstrap samples. Change the tree to see which of the five apples it missed.'
       },
+      after: 'Tree 1 never saw apple D, so we can ask it to classify D and compare its vote with D’s known label. Tree 2 did see D, so its vote does not count for that check. Repeating this rule over the whole forest gives each training apple a small test committee.',
       aside: {
         title: 'Why do trees miss about a third?',
         formula: 'P(out of bag) = (1 − 1/n)ⁿ ≈ 0.368',
@@ -72,8 +73,41 @@ export default {
       }
     },
     {
+      heading: 'Follow one bootstrap sample into a real split calculation',
+      text: 'Follow tree 1’s five draws, A, A, C, B and E. A and C are firm, and both have keep labels. B and E are soft, with reject labels. Firmness divides the sample into two groups with no mixed labels. Speckles divide it differently. A is clean, so the clean group has two keep votes. C, B and E have speckles, giving that group one keep and two reject votes.',
+      figure: {
+        alt: 'The same five training draws are sorted by firmness or speckles. Each leaf’s practice labels determine its vote for the new apple.',
+        label: 'Split to try', min: 1, max: 2, step: 1, value: 1,
+        h: 264,
+        draw: (v, g) => {
+          const {text, path, tag, circle, arrow} = g
+          const groups = v === 1 ? [['Firm', ['A', 'A', 'C']], ['Soft', ['B', 'E']]] : [['Clean', ['A', 'A']], ['Speckled', ['C', 'B', 'E']]]
+          const chosen = v === 1 ? 0 : 1
+          return tag(320, 37, v === 1 ? 'Split by firmness' : 'Split by speckles', '#e6ddff', '#4935a0', 257, 45, 23)
+            + groups.map(([name, apples], i) => {
+              const x = i ? 473 : 167
+              const ink = i === chosen ? '#6746ce' : '#8c879e'
+              return path('M320 60V75Q320 83 ' + x + ' 97', ink, i === chosen ? 4 : 2)
+                + text(x, 120, name, 24, ink)
+                + apples.map((name, j) => {
+                  const a = x + (j - (apples.length - 1) / 2) * 58
+                  const keep = name === 'A' || name === 'C'
+                  return circle(a, 151, 23, keep ? '#c8f2e6' : '#ffdeeb')
+                    + text(a, 159, name, 22, keep ? '#00796e' : '#b52e62')
+                }).join('')
+                + text(x, 203, i ? 'Leaf votes reject' : 'Leaf votes keep', 22, i ? '#b52e62' : '#00796e')
+            }).join('')
+            + arrow(320, 213, 320, 230, '#6746ce', 2)
+            + text(320, 255, v === 1 ? 'Firm, speckled apple → keep' : 'Firm, speckled apple → reject', 23, '#6746ce')
+        },
+        readout: v => v === 1 ? 'By firmness, the firm leaf has three keep labels.' : 'By speckles, the speckled leaf has one keep and two reject labels.',
+        note: 'A toy one-question tree. Green circles are known keep labels and pink circles are reject labels. Bold marks the new apple’s route.'
+      },
+      after: 'If both options are available, the cleaner split is firmness. If only speckles is offered, that split can win instead. Our firm, speckled apple therefore gets different votes. In a deeper tree, a leaf can keep splitting while useful choices remain.'
+    },
+    {
       heading: 'A majority helps when errors differ',
-      text: 'If every tree mistakes speckles for bruising, a larger forest will repeat the mistake. Trees trained with different data and split options can make different errors. Breiman links test error to both the strength of the trees and **correlation**, how similarly they vote. His sonar experiment in Figure 1 shows strength leveling off while correlation keeps rising as more measurements are allowed at each split.',
+      text: 'If every tree mistakes speckles for bruising, a larger forest will repeat the mistake. Trees trained with different data and split options can make different errors. An ensemble improves most when individual trees are reasonably good and their errors do not line up. Breiman links test error to both the strength of the trees and **correlation**, a measure of how their votes tend to move together. His sonar experiment in Figure 1 shows strength leveling off while correlation keeps rising as more measurements are allowed at each split.',
       figure: {
         alt: 'As votes are added for a toy apple, the keep and reject totals change and the majority can switch.',
         label: 'Number of trees voting', min: 1, max: 7, step: 2, value: 3,
@@ -99,12 +133,16 @@ export default {
             + rect(239, 150, 162, 51, keeps > v / 2 ? '#c8f2e6' : '#ffdeeb', 12)
             + text(320, 183, keeps > v / 2 ? 'Keep wins' : 'Reject wins', 23, keeps > v / 2 ? '#00796e' : '#b52e62')
         },
+        readout: v => {
+          const keep = [1, 0, 1, 0, 0, 1, 1].slice(0, v).reduce((total, vote) => total + vote, 0)
+          return keep + ' keep and ' + (v - keep) + ' reject. ' + (keep > v / 2 ? 'Keep wins.' : 'Reject wins.')
+        },
         note: 'Illustrative votes for one apple. The winner can switch as you add trees.'
       }
     },
     {
       heading: 'How did the forest do on real data?',
-      text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar. Breiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task.',
+      text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar. Breiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task. The forest compared two shortlist sizes and used its out-of-bag measurements to choose between them, leaving the held-out test sets for evaluation.',
       figure: {
         alt: 'A dot plot compares lower-is-better test errors for forests and AdaBoost on vowels and sonar.',
         h: 252,
@@ -129,6 +167,7 @@ export default {
       }
     }
   ],
+  takeaway: 'A random forest makes one prediction from trees that see different examples and try different questions.',
   check: {
     question: 'Which trees can make a prediction for apple D without having trained on it?',
     answer: 'Use only the trees that missed D in their bootstrap draws. Their majority vote gives its out-of-bag prediction.'

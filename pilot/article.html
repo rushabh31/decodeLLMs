@@ -16,7 +16,7 @@
 <div id="chain"></div>
 <div class="under pen"><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M7 6Q41 37 164 30M7 6l7 17m-7-17 19 2 M436 30Q559 35 592 6M592 6l-6 17m6-17-19 2"/></svg><span>1,000 tiny steps</span></div>
 </figure>
-<p>Here’s the trick. Instead of asking a computer to draw a whole fox in one go, we teach it to answer a smaller question. <strong>“How much noise is there at each spot?”</strong></p>
+<p>Here’s the trick. Instead of asking a computer to draw a whole fox in one go, we teach it to answer a smaller question. <strong>“Which way did the noise push each color, and by how much?”</strong></p>
 <p>A <strong>diffusion model</strong> is a program that learns from examples. It uses the answer to make one small change, then asks again. We’ll follow <a href="https://arxiv.org/abs/2006.11239v2">Ho, Jain and Abbeel’s paper</a> with a tiny example that knows just eight fox drawings.</p>
 <section id="mix">
 <h2>First, mess up a picture</h2>
@@ -124,7 +124,9 @@
 <div class="drag"><label for="iteration">Steps</label><input type="range" min="0" max="975" step="25" value="725" id="iteration"><output id="done" for="iteration"></output></div>
 <div id="sampleLine"><span>Showing every 25th step</span><button id="again">Try different noise ↻</button></div>
 </figure>
+<p>At each step the picture is a little less noisy. We change the step number too, so the model knows how strongly to correct it. At the very last step we skip the extra randomness.</p>
 <p>After 1,000 steps we have a drawing. No one put a fox in those starting dots. The preference for foxes comes from the examples the model knows.</p>
+<p>Our fox example has a shortcut. It knows eight possible drawings and can calculate how well each one fits the current dots. The authors’ model learns to estimate noise from many pictures. It can create a picture it has never seen.</p>
 <details><summary>How does the sampler update a picture? <em>Algorithm 2</em></summary>
 <div class="formula">x<sub>t−1</sub> = (x<sub>t</sub> − β<sub>t</sub> <span class="purple">ε<sub>θ</sub></span> / √(1−ᾱ<sub>t</sub>)) / √α<sub>t</sub> + σ<sub>t</sub> z</div>
 <p>Here α<sub>t</sub> = 1 − β<sub>t</sub>. Subtract a scaled noise prediction, rescale the picture and add a fresh Gaussian draw z with strength σ<sub>t</sub>. Skip that last sprinkle when t = 1.</p>
@@ -167,6 +169,9 @@
 <p>During practice, we know the answer because we added the noise ourselves. During generation, the model uses what it learned to make a thousand small guesses. The starting dots can change every time.</p>
 <figure id="closing"><img id="dotsEnd" alt="Different starting noise"><div class="arr"></div><div id="endNet" class="net"></div><div class="arr"></div><img id="foxEnd" alt="Another possible fox"></figure>
 </section>
+<section id="check" class="check"><h2>Try it yourself</h2>
+<p>Imagine we train on photos of birds and then start with a fresh square of noise. Where would we get the correct bird picture to compare with each guess?</p>
+<details><summary>Check your thinking</summary><p>There is no target bird during generation. During training we started with a real bird and saved the noise we added. Now the model applies that learned rule to new dots, one step at a time. A second run can produce a different bird.</p></details></section>
 <footer>
 <h3>Paper &amp; further reading</h3>
 <p>Jonathan Ho, Ajay Jain &amp; Pieter Abbeel. <a href="https://arxiv.org/abs/2006.11239v2">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020. Airplane, frog and bird sequences excerpted from Figure 6. Fox illustrations and simulations created for this guide.</p>

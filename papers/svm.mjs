@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Leave room on both sides',
-      text: 'Plot each grain at its measured weight and color. In this first tray, the two classes sit apart and several straight lines can separate them. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples. This gap is the **margin**, measured at right angles to the line. The nearest grains that hold the widest gap open are the **support vectors**.',
+      text: 'Plot each grain at its measured weight and color. Weight goes across the page and color goes up. In this first tray, healthy grains and damaged grains sit apart, so several vertical lines sort them correctly. A **support-vector machine**, or SVM, looks for the line with the largest gap to the nearest examples. This gap is the **margin**, measured at right angles to the line. Leave one edge of the empty band on each side of the line. If the line slides closer to a grain, the band must narrow. At the widest spot, the two marked grains touch the band’s edges. Those examples are the **support vectors**. Shifting a farther point a little need not change the answer at all.',
       figure: {
         alt: 'A vertical decision line slides between two groups of grains. Its symmetric margin band reaches nearest points from both classes at the midpoint.',
         label: 'Boundary position', min: 4, max: 6, step: 0.1, value: 5,
@@ -38,8 +38,34 @@ export default {
       }
     },
     {
+      heading: 'Read the boundary as a score rule',
+      text: 'For this vertical boundary, the rule can be as simple as weight minus 5. A grain at weight 4.3 gets −0.7, placing it on the healthy side. At weight 5.7, it gets +0.7 and the sorter predicts damaged. With a slanted line, the score would multiply both weight and color by adjustable numbers before adding them. The line is wherever that score equals zero.',
+      figure: {
+        alt: 'A grain moves along the weight axis. Its signed score crosses zero at the decision boundary and the predicted label switches sides.',
+        label: 'Weight of the new grain', min: 3, max: 7, value: 4.3, step: 0.1,
+        h: 234,
+        draw: (v, g) => {
+          const {text, rect, circle, line} = g
+          const x = 75 + (v - 3) * 122.5
+          const ink = v < 5 ? '#00796e' : v > 5 ? '#b52e62' : '#6746ce'
+          return rect(75, 57, 245, 87, '#c8f2e6', 0)
+            + rect(320, 57, 245, 87, '#ffdeeb', 0)
+            + text(181, 42, 'Healthy side', 23, '#00796e')
+            + text(457, 42, 'Damaged side', 23, '#b52e62')
+            + line(320, 51, 320, 155, '#6746ce', 4)
+            + line(75, 110, 565, 110)
+            + circle(x, 110, 13, ink, '#fff', 3)
+            + [3, 4, 5, 6, 7].map(n => text(75 + (n - 3) * 122.5, 178, n, 22)).join('')
+            + text(320, 218, 'Score = ' + v.toFixed(1) + ' − 5 = ' + (v - 5).toFixed(1), 23, ink)
+        },
+        readout: v => 'Score ' + (v - 5).toFixed(1) + '. ' + (v < 5 ? 'Predict healthy.' : v > 5 ? 'Predict damaged.' : 'The grain is on the boundary.'),
+        note: 'A toy score for the first tray’s vertical boundary. The sign gives the side and zero lies on the line.'
+      },
+      after: 'On this scale, the absolute score equals the horizontal distance to the line. With a general score that also uses color, the score must be divided by the length of the weight vector to get geometric distance.'
+    },
+    {
       heading: 'Let a few points cross the margin',
-      text: 'Now add a damaged grain that looks a lot like healthy ones. Forcing the boundary to classify every sample perfectly can produce a tiny margin or no straight-line solution. The paper’s **soft margin** gives each point a penalty for going inside the gap or crossing to the wrong side. A tuning number C sets the cost of those violations. A larger C makes violations on the training data more expensive.',
+      text: 'Now add a damaged grain that looks a lot like healthy ones. Forcing the boundary to classify every sample perfectly can produce a tiny margin or no straight-line solution. The paper’s **soft margin** gives each point a penalty for going inside the gap or crossing to the wrong side. A damaged grain near the boundary can be classified correctly and still be inside the band. That earns a small penalty. The damaged grain on the healthy side in the diagram falls even farther short. A tuning number C sets how expensive it is to accept such violations. A higher C leans toward fitting the training points.',
       figure: {
         alt: 'A damaged grain on the healthy side is marked as crossing a soft margin while the other samples remain separated.',
         h: 216,
@@ -67,7 +93,7 @@ export default {
     },
     {
       heading: 'Make a curved rule from a straight one',
-      text: 'Suppose healthy grains tend to cluster near a typical weight and color, with damaged grains scattered all around. Add a new feature that measures squared distance from that center. A single cutoff in the new feature draws a circle on the original plot. A **kernel** does something related for richer sets of features. It computes the similarity you would get in a transformed feature space without building every coordinate there.',
+      text: 'Suppose healthy grains tend to cluster near a typical weight and color, with damaged grains scattered all around. Add a new feature that measures squared distance from that center. A single cutoff in the new feature draws a circle on the original plot. For example, a grain two units heavier and one unit darker than the center has squared distance 2² + 1² = 5. A cutoff at squared distance 9 places it inside a circle of radius 3. A **kernel** lets the SVM use a richer version of this idea. It computes the dot product between two points as if they had extra features, without filling out all those coordinates.',
       figure: {
         alt: 'A circular boundary on the original plot matches a cutoff along a new squared-distance feature.',
         label: 'Radius of the cutoff', min: 30, max: 75, step: 1, value: 48,
@@ -103,7 +129,7 @@ export default {
     },
     {
       heading: 'Try it on handwritten digits',
-      text: 'The authors trained ten classifiers, one per digit, and chose the digit with the largest output. On 2,000 US Postal Service test images, Table 2 reports 12.0% error with a linear boundary and 4.7% with a second-degree polynomial kernel. The inputs were 16-by-16 digit images preprocessed by centering, de-slanting and smoothing. Degree six reached 4.2%, a much smaller gain over degree two.',
+      text: 'The authors trained ten classifiers, one per digit, and chose the digit with the largest output. On 2,000 US Postal Service test images, Table 2 reports 12.0% error with a linear boundary and 4.7% with a second-degree polynomial kernel. The inputs were 16-by-16 digit images preprocessed by centering, de-slanting and smoothing. With the second-degree kernel, about 94 of the 2,000 images were wrong, compared with about 240 for the linear case. Degree six reached 4.2%, a much smaller gain over degree two. The change in boundary family mattered in this test, and increasing the degree had diminishing returns.',
       figure: {
         alt: 'US Postal Service test error is 12 percent at polynomial degree one, 4.7 at degree two and 4.2 at degree six.',
         h: 231,
@@ -123,6 +149,7 @@ export default {
       }
     }
   ],
+  takeaway: 'A support-vector machine looks for a wide separating margin and can use a kernel to draw that boundary in a richer space.',
   check: {
     question: 'If two straight boundaries classify the first tray correctly, how does the SVM choose between them?',
     answer: 'It compares their distances to the nearest grain. The boundary that keeps the closest grain farther away has a wider margin.'

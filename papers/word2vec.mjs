@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'A small exercise hidden in a sentence',
-      text: 'Take any sentence and choose a word in it. In “the dogs chase red balls,” choose “chase.” Now practice guessing nearby words from that one word. The correct guesses come straight from the sentence, so a pile of ordinary text gives you millions of exercises without anyone writing an answer key.',
+      text: 'Take the sentence “the dogs chase red balls.” Put a small **context window** around “chase” and use the words inside it as an answer key. At one step on either side, the model sees “chase” and practices two guesses, “dogs” and “red.” The target on the right is as valid as the one on the left.\nNow slide the window one word over. “Dogs” becomes the input, and “the” and “chase” become the answers. Ordinary text supplies the input and the answer on every pass. At the start, the model only knows which word is which. Training gives it reasons to represent similar words in similar ways.',
       figure: {
         alt: 'Five words from a sentence with chase in the center. A wider window adds the outer two words as prediction targets.',
         label: 'Words on each side', min: 1, max: 2, step: 1, value: 1,
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading: 'Try the exercise in both directions',
-      text: 'With **skip-gram**, “chase” is the input. Each nearby word supplies a separate correct answer. With **CBOW** (continuous bag of words), the model averages its number lists for the neighboring words and guesses “chase” from that average. It ignores the order of those neighbors. Both exercises adjust the model when it gives the observed words low scores.',
+      text: 'With **skip-gram**, “chase” is the input to two exercises. In one, the observed answer is “dogs.” In the other, it is “red.” The input is identical for both, so the goal is to give good scores to words that often share a window with “chase.”\nWith **CBOW**, short for continuous bag of words, the input is “dogs” plus “red.” Look up each word’s list of numbers and average matching entries. For example, [2, 0] and [0, 2] average to [1, 1]. Use that average to score possible center words. Swapping the two inputs leaves the average unchanged.',
       figure: {
         alt: 'The same pair of training targets can either be predicted individually from chase or averaged to predict chase.',
         label: 'Prediction direction', min: 0, max: 1, step: 1, value: 0,
@@ -57,8 +57,31 @@ export default {
       }
     },
     {
-      heading: 'Keep the numbers the model learned',
-      text: 'Repeat the exercise across many sentences. “Dogs” and “cats” often need to make similar predictions, for example when either appears beside “chase.” The training can give them similar **vectors**, lists of learned numbers. Each word still has a single input vector shared across its uses. You can compare the lists by treating them as arrows and measuring the angle between them.',
+      heading: 'Watch one guess move a word vector',
+      text: 'Move the center to “dogs.” Look up its input **vector**, a trainable list of numbers, and score candidate neighbors. Each candidate also has a list in a separate output table. To score a candidate, multiply matching entries from the two lists and add the products. This is a **dot product**. A larger score makes that candidate more probable under the same input.\nIn the toy example below, “chase” and “sleep” both start with score 0.40. The observed neighbor is “chase.” If the second entry of “dogs” rises from 0 to 0.4, its contribution to “chase” becomes +0.20 and its contribution to “sleep” becomes −0.20. The correct neighbor now leads.',
+      figure: {
+        alt: 'A toy skip-gram example shows dog input vector [1, 0] or [1, 0.4] against two output vectors. Chase rises from 0.40 to 0.60 and sleep falls from 0.40 to 0.20.',
+        label: 'Second entry for “dogs”', min: 0, max: 4, step: 1, value: 0,
+        h: 302,
+        note: 'A simplified direct scoring example. The slider changes the input entry by tenths and holds both output vectors fixed.',
+        readout: v => `dogs = [1, ${(v / 10).toFixed(1)}]`,
+        draw: (v, g) => {
+          const {text, tag, rect, arrow} = g;
+          const n = v / 10;
+          let svg = tag(320, 34, `dogs  [1, ${n.toFixed(1)}]`, '#e6ddff', '#6746ce', 242, 48, 25);
+          svg += arrow(320, 64, 174, 93, '#00796e') + arrow(320, 64, 466, 93, '#285db5');
+          for (const [x, word, vector, score, ink, fill] of [[174, 'chase', '[0.4, 0.5]', 0.4 + n * 0.5, '#00796e', '#c8f2e6'], [466, 'sleep', '[0.4, −0.5]', 0.4 - n * 0.5, '#285db5', '#dceaff']]) {
+            svg += rect(x - 119, 101, 238, 151, fill);
+            svg += text(x, 136, word, 26, ink, 750) + text(x, 174, vector, 24, ink) + text(x, 224, score.toFixed(2), 35, ink, 750);
+          }
+          return svg + text(320, 282, 'Dot-product scores', 22, '#686982');
+        }
+      },
+      after: 'That slider illustrates one useful change with the other numbers held still. Real training updates the input and output weights across many sentences. Section 2.1 of the paper describes a shortcut for a large vocabulary. It predicts a series of left-or-right decisions in a tree that ends at the observed word, so each exercise needs only the scores on that path.',
+    },
+    {
+      heading: 'Keep the numbers and compare new words',
+      text: 'Suppose the next sentence says “cats chase mice.” Here “cats” needs some of the same high-scoring neighbors as “dogs.” If this happens over and over, their input vectors can end up pointing in similar directions. After training, keep the word vectors as a lookup table. To compare “dogs” with “cats,” look up both rows and measure the angle between them. The rest of the sentence is unnecessary for this lookup.\nEach spelling gets one input row, so “bat” uses the same vector in a baseball report and in a cave guide. The geometry captures patterns that recur in the training text, including its skewed associations.',
       figure: {
         alt: 'Toy arrows for dogs and cats point in similar directions. An arrow for Tuesday points away from both.',
         h: 224,
@@ -80,9 +103,28 @@ export default {
       }
     },
     {
-      heading: 'Did the vectors capture relationships?',
-      text: 'The authors tested whether an arrow between two words could be reused. Start at “France,” move by the vector for “Rome” minus “Italy,” and look for the nearest answer. A good result lands near “Paris.” Their test included questions about meanings and facts, plus grammatical patterns such as singulars and plurals.',
-      after: 'In Table 3, with the same training data and 640 numbers per vector, skip-gram answered 55% of the meaning questions, compared with 24% for CBOW. CBOW led on grammatical questions, 64% to 59%. The test required the expected answer exactly, so even a synonym was counted wrong.',
+      heading: 'Reuse the move from “dog” to “dogs”',
+      text: 'If “dog” sits at [1, 1] and “dogs” at [1, 3], their difference is [0, 2]. Add that same change to “cat” at [4, 1] and you get [4, 3]. If the learned “cats” vector points close to this result, the analogy succeeds. The paper uses this kind of arithmetic for grammar and for relationships such as country and capital.',
+      figure: {
+        alt: 'On a toy grid, dog moves two units up to dogs. The same upward move goes from cat to the predicted cats position.',
+        h: 246,
+        note: 'Invented coordinates show the operation. The paper finds the candidate that points in the closest direction to the result.',
+        draw: (v, g) => {
+          const {text, arrow, circle, line} = g;
+          let svg = '';
+          for (const y of [55, 95, 135, 175, 215]) svg += line(88, y, 550, y, '#e8e4f1', 1.5);
+          for (const [x, singular, plural] of [[156, 'dog  [1, 1]', 'dogs  [1, 3]'], [471, 'cat  [4, 1]', 'cats  [4, 3]']]) {
+            svg += circle(x, 175, 7, '#285db5') + circle(x, 95, 7, '#6746ce') + arrow(x, 163, x, 107, '#6746ce', 4);
+            svg += text(x, 205, singular, 24, '#285db5') + text(x, 70, plural, 24, '#6746ce');
+          }
+          return svg + text(320, 145, 'same move', 24, '#6746ce');
+        }
+      }
+    },
+    {
+      heading: 'Two exercises learned different strengths',
+      text: 'Table 3 compares skip-gram and CBOW on the same training text with 640 entries per vector. In this comparison, skip-gram found the expected word for 55% of the meaning questions. CBOW found it for 24%. On grammar questions, CBOW led by five percentage points. Matching training data and vector length helps isolate the change in the exercise each model practiced.',
+      after: 'The benchmark accepted only the expected word and used single-word answers. A synonym was counted wrong, and the percentages say little about how well two senses of “bat” are handled.',
       figure: {
         alt: 'Table 3 shows CBOW at 24 percent on semantic questions and 64 on syntactic questions. Skip-gram scored 55 and 59 percent respectively.',
         h: 273,
@@ -100,7 +142,8 @@ export default {
     }
   ],
   check: {
-    question: 'If “puppies” often appears in the same kinds of phrases as “kittens,” what could make their skip-gram vectors similar?',
-    answer: 'Both words need to predict many of the same neighbors. Repeatedly practicing against those neighbors can give the two words vectors that point in similar directions.'
-  }
+    question: 'A skip-gram model reads “a kitten chased yarn” with “kitten” in the center and a window of one. What are its two training answers? Why might “puppy” later have a similar vector?',
+    answer: 'The observed neighbors are “a” and “chased.” If “puppy” regularly shares these and other neighbors with “kitten,” training rewards similar output scores and can bring their input vectors into similar directions.'
+  },
+  takeaway: 'Predicting nearby words teaches Word2Vec a reusable lookup table of word vectors.'
 };

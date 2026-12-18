@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Let the examples supply the labels',
-      text: 'A museum has one tile marked “Studio Reed” and another marked “Studio Cove.” Together these examples are the **support set**. The unmarked tile is the **query**. A Matching Network uses a trained image encoder to turn each tile into a list of numbers called an **embedding**. At test time those lists let the model compare the query with the supplied examples and make a prediction for these two labels without changing its weights.',
+      text: 'A museum label says one tile came from Studio Reed and another from Studio Cove. It wants to file an unmarked tile under one of those studios. One example per possible label is **one-shot classification**. The labeled references make up the **support set**. The unmarked tile is the **query**.\nThe supplied labels tell a Matching Network what answers it can give. It uses a learned **encoder** to turn every tile photo into a numerical description, called an embedding. Useful embeddings may respond to shapes such as curls or ridges even when two tiles were photographed under different lights.',
       figure: {
         alt: 'Two labeled workshop tiles flank an unlabeled tile whose carved pattern resembles Studio Reed.',
         h: 226,
@@ -29,7 +29,7 @@ export default {
     },
     {
       heading: 'Give each example a weighted vote',
-      text: 'Think of each embedding as an arrow from the same origin. The model measures how closely the query arrow lines up with each example arrow. A **softmax** turns those similarities into voting weights that add to one. The strongest match gets the largest vote. If there are several labeled examples per studio, the model adds the votes from all examples with the same label. Every tile in the support set has its own vote.',
+      text: 'Picture each description as an arrow that starts at the same point. **Cosine similarity** measures how nearly two arrows point in the same direction. The query in the diagram starts 25 degrees from Reed and 65 degrees from Cove. Its similarity to Reed is about 0.91, while Cove gets about 0.42.\nA function called **softmax** gives each support example a vote. It turns the two scores into positive numbers, then divides by their total so the votes make up 100%. Here Reed gets about 62% and Cove gets 38%. When the query points midway between the two, they split the vote evenly.',
       figure: {
         alt: 'A query arrow pivots between two example arrows and shifts their voting weights.',
         label: 'Query angle in degrees', min: 0, max: 90, step: 5, value: 25, h: 253,
@@ -62,8 +62,29 @@ export default {
       }
     },
     {
+      heading: 'Add votes that carry the same label',
+      text: 'Add a second Reed tile. Now suppose the similarities to the query are 0.60 and 0.40 for Reed and 0.90 for Cove. Softmax takes the exponential of each score and divides it by the sum of all three. Rounded, the three voting shares are 32%, 26% and 43%. Cove has the closest individual match. The Reed votes together are worth about 57%, so Reed wins.',
+      figure: {
+        alt: 'The best individual support match is Cove at about 43 percent. Reed has two votes, about 32 and 26 percent, which sum to about 57 percent before rounding.',
+        h: 222,
+        draw: (_,g)=>{
+          const {text,rect,flow}=g;
+          let svg=text(120,29,'Each tile votes',23)+text(491,29,'Votes by studio',23);
+          [['Reed 1','31.6%','#e6ddff','#6746ce'],['Reed 2','25.8%','#e6ddff','#6746ce'],['Cove','42.6%','#c8f2e6','#00796e']].forEach(([name,v,bg,ink],i)=>{
+            const y=46+i*52;
+            svg+=rect(25,y,213,43,bg,7)+text(45,y+28,name,22,ink,600,'start')+text(222,y+28,v,22,ink,650,'end');
+          });
+          return svg+flow(256,103,370,103)+rect(389,52,211,64,'#e6ddff',9)
+            +text(494,91,'Reed 57.4%',24,'#6746ce')+rect(389,133,211,64,'#c8f2e6',9)
+            +text(494,173,'Cove 42.6%',24,'#00796e');
+        },
+        note: 'Toy probabilities rounded separately. Calculate a label’s share from the unrounded votes.'
+      },
+      after: 'All three tiles still matter. A rule that picked only the closest tile would choose Cove here. The choice changes because the Matching Network lets several similar examples support the same label.'
+    },
+    {
       heading: 'Train on small classification puzzles',
-      text: 'Where does the encoder learn its comparisons? During training, each **episode** supplies a few labeled examples from selected classes, then asks the network to label new items from those same classes. Training changes the encoder so correct labels receive more weight. Test episodes introduce different classes. The paper also tries **full-context embeddings**, where the encoder can use the whole support set when shaping an individual embedding. In the museum, nearby tile styles might make certain carving details more informative.',
+      text: 'The encoder learns by solving many small puzzles called **episodes**. In one puzzle, show an earlier studio’s labeled tiles and hold back other tiles from the same studio as practice queries. Suppose the network gives an actual Reed query only 35% of the vote. Training changes its encoder to increase the share for the correct label. The next practice episode can use a different set of studios and examples.\nThe paper also tests **full-context embeddings**. Here the encoder takes the other reference tiles into account when it describes one tile. A feature such as a tight spiral may become more useful when other tiles in this particular reference set already share the same glaze.',
       figure: {
         alt: 'Two rows each show support cards from one studio and a fresh query. The slider changes the support count.',
         label: 'Labeled examples per studio', min: 1, max: 3, step: 1, value: 1, h: 263,
@@ -91,6 +112,24 @@ export default {
       }
     },
     {
+      heading: 'Replace the reference tiles at test time',
+      text: 'Imagine an exhibition with two additional studios. A new support set contains one labeled tile from each. Feed those tiles and a query to the trained network. The labels available now come from the new support tiles. The learned comparison works the same way, even though training used different studios. In the basic version, nothing needs to be fitted to the new references before making a prediction.',
+      figure: {
+        alt: 'Two separate shows provide different sets of studio labels. The same trained comparison uses whichever set is supplied.',
+        h: 210,
+        draw: (_,g)=>{
+          const {text,rect,tag,flow}=g;
+          return text(106,30,'Earlier studios',23)+text(529,30,'New studios',23)
+            +tag(106,74,'Reed','#e6ddff','#6746ce',150,40,22)+tag(106,128,'Cove','#c8f2e6','#00796e',150,40,22)
+            +tag(527,74,'Elm','#dceaff','#285db5',150,40,22)+tag(527,128,'Bay','#ffe1bd','#9a370a',150,40,22)
+            +flow(184,99,234,99)+flow(450,99,401,99)
+            +rect(239,63,158,73,'#f1ebff',10)+text(319,93,'Same trained',21,'#6746ce')
+            +text(319,121,'comparison',21,'#6746ce')+text(320,187,'The support set supplies the label names',22);
+        },
+        note: 'Toy label swap. The model has learned which tile features to compare during prior training.'
+      }
+    },
+    {
       heading: 'Recognize a new handwritten character',
       text: 'In Table 1, the no-fine-tuning Matching Network reached 93.8% on Omniglot when it had one labeled example for each of 20 possible characters. The Siamese network without fine-tuning scored 88.0%. Both beat the 5% chance rate. The authors also tried one-shot recognition of dog breeds in Table 3. There, their model scored 58.8% and the Inception feature baseline scored 59.8% on the harder dogs-only candidate set.',
       figure: {
@@ -110,8 +149,9 @@ export default {
       }
     }
   ],
+  takeaway: 'A Matching Network compares a new item with each supplied example and adds the votes that share a label.',
   check: {
-    question: 'One Cove tile gets the strongest individual vote. Could Reed still win if it has two examples?',
-    answer: 'Yes. Matching Networks sum the votes within a label. Two Reed votes can add up to more than the single Cove vote.'
+    question: 'A query gives 48% of the vote to one Cove tile and 30% and 22% to two Reed tiles. Which studio does the Matching Network choose, and which would a closest-tile rule choose?',
+    answer: 'The Matching Network chooses Reed with 52% in total. A closest-tile rule picks Cove because its one tile has the highest individual score.'
   }
 };

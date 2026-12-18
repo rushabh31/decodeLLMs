@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Follow a photo into the dataset',
-      text:'Imagine a park making a bird field guide. Its cameras take pictures at a particular place and time. Someone sorts those pictures, labels species and publishes a folder. Each decision changes what another team can learn from the photos. A **datasheet** records those decisions and travels with the dataset.',
+      text:'A park installs cameras along its main trail to make a field guide. A photograph is one **example** in the dataset. A name such as “wren,” added by a reviewer, is its **label**. The released folder contains selected photos and their labels. A **datasheet** gives the folder a record of why, where and how it was made.\n\nMonths later, someone asks whether birds visit the trail more often at dusk. The photos look relevant. To see whether they can answer that question, follow one capture through to the release.',
       figure:{
         alt:'A bird photo travels from a trail camera through human labeling to a published photo collection.',
         h:220,
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading:'Document the photos that never made it in',
-      text:'A dataset can only represent what its collection process could see. Suppose the park photographed six sunny scenes and four dim ones. A brightness filter can make the folder easier to browse while leaving out much of the evening activity. Dates, locations and filtering rules help future users tell a gap in the data from a pattern in the world.',
+      text:'Suppose that on one trial the cameras captured six sunny images and four dim ones. The park removes two dim images too blurry to identify the bird confidently. The release now has eight photos, with just two dim scenes. The field guide gains clearer pictures. Someone counting photos of birds at dusk would see half the recorded dim scenes.\n\nThe slider simulates tightening the brightness rule. Count the retained photos and then ask what the folder cannot tell you about the ones that were dropped.',
       figure:{
         alt:'Ten bird-photo thumbnails, with dim photos removed as the brightness requirement grows.',
         label:'Dim photos removed',min:0,max:4,step:1,value:2,h:197,
@@ -54,8 +54,28 @@ export default {
       }
     },
     {
+      heading:'Keep the trail from capture to label',
+      text:'One dim frame makes it through the filter. A ranger supports a “wren” label by looking at the bird’s shape. The other dim frames are too faint for an identification. The park leaves out the unidentifiable frames and records that reason. It also records the reviewers’ instructions, who applied the labels and where someone can request a correction. Those details let later users decide whether a label fits their task.',
+      figure:{
+        alt:'A dim trail camera image becomes a labeled wren record, with capture time and who identified the bird.',
+        h:216,
+        draw:(v,g)=>{
+          const {rect,text,path,circle,line,flow}=g;
+          let svg=rect(24,30,182,126,'#dceaff',10)+circle(161,58,12,'#285db5');
+          svg+=path('M44 135 Q57 96 91 105 Q99 75 122 84 L141 97 L126 107 Q111 136 44 135 Z','#202238',2,'#202238');
+          svg+=line(40,140,187,140,'#285db5',3)+text(115,187,'Original frame',23,'#285db5',700);
+          svg+=flow(222,95,312,95)+text(267,72,'Review',21,'#4935a0',700)+rect(332,29,282,140,'#f6f2ff',10,'#6746ce',2);
+          svg+=text(351,63,'20:18 · Main trail',23,'#4935a0',700,'start')+line(352,77,589,77,'#e6ddff',2);
+          svg+=text(352,108,'Species: wren',23,'#202238',650,'start')+text(352,138,'Checked by ranger',22,'#00796e',650,'start');
+          return svg+text(473,198,'Released record',23,'#4935a0',700);
+        },
+        note:'Fictional record. The label, its source and basic collection context travel with this example.'
+      },
+      after:'The time tells us when this picture was taken. To compare activity by time of day, we would also need camera operating hours and the number of unusable frames in each time window. No amount of detail on a single kept photo can restore those counts.'
+    },
+    {
       heading:'Make the file useful at each stage',
-      text:'Section 3 groups the questions into seven parts, from **motivation** and **composition** through collection, preparation, uses, distribution and maintenance. The park records why it collected the images, which scenes are represented, how staff assigned species labels, who can access files and who handles corrections. Thinking through these questions can change the collection itself. The park might schedule more evening captures before release.',
+      text:'The park opens the datasheet with its motivation, making a field guide, and describes the composition, the photos and labels it contains. The collection and preparation sections document where and when the cameras ran and how staff filtered and labeled the images. The uses, distribution and maintenance sections cover suitable projects, how to get a copy and how changes will be handled. These are the seven groups of questions in Section 3.\n\nThe park could fill the datasheet out as it works. If it expects a future dusk survey, it can keep camera-hours and rejection counts before they are lost.',
       aside:{
         title:'Write down the source of each label',
         body:'Section 3.4 asks about preprocessing, cleaning and labeling, access to raw data, and availability of the software used. A species name checked by a ranger and one copied from an automated tag need different descriptions. A future reader can then judge whether to reuse the labels or check them again.',
@@ -71,7 +91,7 @@ export default {
           svg+=line(109,100,522,100,'#c5afea',2);
           svg+=text(111,82,'Trail-camera photos',25,'#4935a0',700,'start');
           svg+=circle(110,127,5,'#00796e')+text(128,134,['Collection','Uses','Maintenance'][v-1],23,'#00796e',700,'start');
-          const body=[['Cameras face the main trail.','A filter removes very dark photos.'],['Practice identifying trail birds.','Surveying night activity needs more data.'],['Park staff review label corrections.','Each release has a version number.']][v-1];
+          const body=[['Main trail cameras only.','Two of four dim photos were removed.'],['Practice identifying trail birds.','No test for dusk activity.'],['Park staff review label corrections.','Cite the version used in your study.']][v-1];
           svg+=text(110,165,body[0],22,'#202238',600,'start')+text(110,193,body[1],22,'#202238',600,'start');
           return svg;
         },
@@ -81,8 +101,8 @@ export default {
     },
     {
       heading:'A record of real selection choices',
-      text:'In the paper’s appendix, the authors document Pang and Lee’s movie-review dataset. Reviews needed a recognizable star rating. For reviews scored out of five, at least four stars meant positive, two or fewer meant negative, and middle ratings were dropped. The rating text was then removed from the input. A balanced set of positive and negative reviews still leaves the middle out.',
-      after:'The appendix marks several details, such as the collection timeframe, as unknown to its authors. Recording a gap gives future users a concrete question to investigate.',
+      text:'In Appendix Figure 3, the authors document Pang and Lee’s movie-review dataset. A review needed a recognizable star rating. For reviews scored out of five, four or more stars became positive and two or fewer became negative. Middle ratings were dropped, and explicit rating text was removed from the reviews used as inputs. A program then had to infer sentiment from the remaining words.\n\nThe rule matters for reuse. If you need a model to distinguish mixed opinions from strongly positive and negative ones, these labels leave out the very examples needed to practice that decision.',
+      after:'The datasheet authors could recover the labeling rule from existing documentation. They marked the collection timeframe as unknown to them. These are distinct kinds of evidence. The rule explains a known selection effect, while the unknown timeframe leaves open whether the reviews represent the period your project covers.',
       figure:{
         alt:'Five-star review scores split into two labeled groups and an omitted middle, following the appendix.',
         h:188,
@@ -103,8 +123,9 @@ export default {
       }
     }
   ],
+  takeaway:'A dataset is fit for a new job only if its documented collection and preparation support the claims you want to make.',
   check:{
     question:'A researcher wants to compare how often birds appear during the day and at night. What should they check in the park’s datasheet?',
-    answer:'Check where and when cameras ran and which images were filtered out. Dark photos may be missing even when birds were active, so counts in the released folder could misrepresent night activity.'
+    answer:'Check which cameras ran during each period, how long they ran and how many images were removed. If that information is missing, keep using the photos to teach identification and collect additional data to compare activity.'
   }
 };

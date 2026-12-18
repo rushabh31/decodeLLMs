@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Read past the gap',
-      text:'“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it. It uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers.',
+      text:'“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it. It uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers. These layers make up the **Transformer encoder**, which returns an updated list of numbers for every token position.',
       figure:{
         alt:'A hidden word receives clues from words on the left and a progressively revealed phrase on the right.',
         label:'Words visible after the gap',min:0,max:4,step:1,value:3,h:213,
@@ -30,12 +30,13 @@ export default {
           });
           return out+text(320,193,v>=3?'“River” points toward bank':'What might fill the gap?',23);
         },
+        readout:v=>['Only “Mira passed the” is visible.','“As” appears after the gap.','“As the” appears after the gap.','“River” appears and points toward “bank.”','The full clue is “as the river rose.”'][v],
         note:'A teaching example of right context. The arrows show possible clues, with no measured attention weights.'
       }
     },
     {
       heading:'Make the gap a practice problem',
-      text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target. In our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first.',
+      text:'Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target. In our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first, using the first position, marked [CLS], to score the pair.',
       figure:{
         alt:'Of 100 token positions, 15 are selected. Twelve display a mask, one and a half are replaced at random on average, and one and a half stay unchanged on average.',
         h:249,
@@ -62,8 +63,31 @@ export default {
       }
     },
     {
+      heading:'Keep the word, change what it carries',
+      text:'Now leave “bank” visible in “Mira passed the bank as the river rose.” Before attention, the word “bank” has a learned token vector. Add a separate vector for its position and another to mark which input sentence it is in. The result goes into the first encoder layer.\n\nIn that layer, attention can give nearby “river” a strong weight. This helps the output at the “bank” position carry a clue about water. In “Mira passed the bank to deposit cash,” the same token starts with the same token vector and can end up carrying clues about money instead.',
+      figure:{
+        alt:'The same bank token takes on different contextual clues when its nearby words are about water or cash.',
+        label:'Context sentence',min:1,max:2,step:1,value:1,h:234,
+        draw:(v,g)=>{
+          const {text,rect,flow,circle,arrow}=g;
+          const river=v===1, word=river?'river':'cash', other=river?'rose':'deposit', result=river?'Water clue':'Money clue';
+          const color=river?'#00796e':'#b52e62', soft=river?'#c8f2e6':'#ffdeeb';
+          let art=text(141,34,'Input tokens',24)+text(492,34,'Contextual token',24);
+          art+=rect(55,104,166,48,'#e6ddff',9)+text(138,136,'bank',24,'#6746ce');
+          art+=rect(55,54,166,40,soft,8)+text(138,82,word,22,color)+rect(55,163,166,40,soft,8)+text(138,191,other,22,color);
+          art+=g.path('M223 74 Q330 74 355 116',color,6)+g.path('M223 183 Q329 184 355 137',color,2.5);
+          art+=flow(227,128,352,128,'#6746ce',3)+rect(369,87,232,86,soft,11)+text(485,120,'bank',26,color)+text(485,156,result,22,color);
+          art+=text(322,225,'Same starting word, different neighbors',23);
+          return art;
+        },
+        readout:v=>v===1?'“Mira passed the bank as the river rose.”':'“Mira passed the bank to deposit cash.”',
+        note:'The thicker route illustrates greater attention to one clue. The routes and labels are designed examples.'
+      },
+      after:'When the word is masked, BERT can use the contextual vector at that position to guess the missing token. When the word is visible, the same encoder can supply contextual vectors to another task.'
+    },
+    {
       heading:'Find the answer inside the passage',
-      text:'A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together. For “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.”',
+      text:'A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together. For “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.” The token vectors for “river” and “bank” can already take account of the question because the question and the passage were provided together.',
       figure:{
         alt:'A highlight in the passage marks a candidate answer span from the fixed starting word to a selectable end word.',
         label:'Words in the answer span',min:1,max:3,step:1,value:2,h:190,
@@ -81,6 +105,25 @@ export default {
         },
         note:'The starting token stays fixed in this demonstration. The real system scores many possible starts and ends.',
         readout:v=>['“the” leaves out the place','“the river” names the water','“the river bank” identifies the place'][v-1]
+      }
+    },
+    {
+      heading:'Give a complete span a score',
+      text:'Suppose the start score for “the” is 1.7. With an end score of 0.8 for “river,” the span “the river” gets 2.5. With an end score of 2.0 for “bank,” “the river bank” gets 3.7 and wins between those two options.\n\nIn fine-tuning, the labeled start and end positions provide feedback. For a new question, the model scores the tokens with fixed weights and chooses the best span whose end is at or after its start.',
+      figure:{
+        alt:'Two candidate answer spans share a start score of 1.7. End scores of 0.8 and 2.0 give totals of 2.5 and 3.7.',
+        h:237,
+        draw:(v,g)=>{
+          const {text,rect,arrow}=g;
+          let art=text(94,32,'Start score',23)+text(289,32,'End score',23)+text(523,32,'Span total',23);
+          [[76,'river','0.8','2.5',false],[154,'bank','2.0','3.7',true]].forEach(([y,word,end,total,win])=>{
+            art+=rect(28,y-18,132,52,'#e6ddff',9)+text(94,y+15,'the · 1.7',24,'#6746ce');
+            art+=text(189,y+14,'+',26)+rect(211,y-18,157,52,win?'#c8f2e6':'#f1edf8',9)+text(289,y+15,word+' · '+end,24,win?'#00796e':'#6746ce');
+            art+=arrow(382,y+8,435,y+8)+rect(450,y-18,146,52,win?'#c8f2e6':'#f1edf8',9)+text(523,y+15,total,26,win?'#00796e':'#6746ce');
+          });
+          return art+text(321,217,'Toy scores for two valid spans',23);
+        },
+        note:'Section 4.2 adds the start and end scores for each valid span. The example fixes the starting token.'
       }
     },
     {
@@ -105,8 +148,9 @@ export default {
       }
     }
   ],
+  takeaway:'BERT learns to fill gaps using both sides of the text, then reuses those contextual word vectors to solve tasks such as finding an answer span.',
   check:{
-    question:'Why can BERT use “river” to guess a hidden word that occurs earlier in the sentence?',
-    answer:'A masked position can attend to visible tokens on either side. Its representation can include information from “river” before the model predicts what belongs in the gap.'
+    question:'For “Where did Mira wait?”, “the river” and “the river bank” start at the same token. What would make the longer span win?',
+    answer:'The model must give “bank” a higher end score than “river.” Both spans share the same start score, so that part cancels when we compare them.'
   }
 }
