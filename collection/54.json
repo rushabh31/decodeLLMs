@@ -1,0 +1,187 @@
+{
+  "id": "llamafactory",
+  "name": "LLaMA-Factory",
+  "title": "LLaMAFACTORY: Unified Efficient Fine-Tuning of 100+ Language Models",
+  "authors": "Yaowei Zheng et al.",
+  "concept": "Training frameworks",
+  "headline": "What makes fine-tuning recipes fairly comparable?",
+  "intro": "A team wants to test the same help-desk conversations on several language models. Their preferred model formats and memory needs differ. A shared training framework can hold the data and evaluation fixed while the team changes one part of the recipe.",
+  "sections": [
+    [
+      "Turn a conversation into training tokens",
+      "A raw ticket might contain the user’s question and a proposed assistant reply. The data adapter maps those roles into a common conversation form. A model-specific template then inserts the role markers the selected model expects. The tokenizer converts the resulting text and markers into numerical IDs. Keeping those steps distinct means changing the model need not require hand-editing every ticket.",
+      "Templates affect the exact input. A model can react differently when familiar role separators go missing.",
+      "flow",
+      [
+        "Ticket log",
+        "Template",
+        "Token IDs"
+      ],
+      [
+        "Read user and assistant messages from the source data representation.",
+        "Render those roles with the particular model’s expected conversation format.",
+        "Tokenize the resulting sequence and prepare target positions for the trainer."
+      ]
+    ],
+    [
+      "Give matching recipes comparable inputs",
+      "Full fine-tuning updates the model’s weights. LoRA trains compact factors while freezing most weights. QLoRA uses compressed storage for the frozen base. The framework exposes these as choices alongside model, objective and data. To test memory use, keep the ticket corpus and training target fixed while selecting a different adaptation option. Training choices can still need their own tuned settings.",
+      "A common interface removes some engineering differences. It also makes settings visible for peers who want to repeat the comparison.",
+      "tree",
+      [
+        "Shared run",
+        "Full tune",
+        "Adapter"
+      ],
+      [
+        "Start from the same data, base model and task for each comparison.",
+        "Let the optimizer adjust all model weights when memory permits the run.",
+        "Freeze the base and train a compact correction in the adapter variant."
+      ]
+    ],
+    [
+      "Evaluate with the deployment format",
+      "A help-desk model trained on a user role and an assistant role should see those roles again when someone asks a real question. The framework connects training, metric-based evaluation and interactive testing. Hold out some tickets to compare the generated answers under the same template. An automatic overlap metric can help quantify a change, while reading replies exposes problems such as incorrect routing.",
+      "A tool that can launch a model and score it does not make a metric adequate for every deployment goal.",
+      "route",
+      [
+        "Train",
+        "Score",
+        "Chat test"
+      ],
+      [
+        "Train the chosen adaptation on examples with their expected formatted responses.",
+        "Generate on held-out cases and calculate the selected numerical text or task score.",
+        "Interact with the fine-tuned model to inspect behavior that aggregate scores can hide."
+      ]
+    ],
+    [
+      "Separate model, data and method",
+      "Figure 1 shows three cooperating components. A model loader handles the pretrained checkpoint and preparation for selected techniques. A data worker transforms different data structures into tokens. A training component selects the objective and runs optimization. A user interface and configuration options expose these choices. A recipe therefore specifies a pipeline with several dependencies, even when the UI presents one action.",
+      "Compatibility still depends on architecture, training objective and precision mode. Table 2 indicates which backend options can be combined in the tested framework.",
+      "merge",
+      [
+        "Model load",
+        "Data worker",
+        "Trainer"
+      ],
+      [
+        "Load compatible model weights and the tooling for the adaptation method.",
+        "Normalize dataset records and tokenize each example with a model-specific template.",
+        "Run the objective and optimizer on inputs meeting the selected method’s requirements."
+      ],
+      3,
+      "§3, Figure 1"
+    ],
+    [
+      "Why preference data is different",
+      "Plain supervised training can use one target reply per prompt. Preference tuning needs comparable alternatives, for example a helpful answer and a less useful one for the same ticket. The framework handles multiple data structures so the training routine can find the chosen and rejected text. In a multi-turn example, speaker roles and conversation order still matter.",
+      "A shared data loader cannot infer missing preferences or correct inconsistent labels. Match the data format to the learning objective.",
+      "fork",
+      [
+        "One prompt",
+        "Chosen",
+        "Rejected"
+      ],
+      [
+        "Use exactly the same user question when comparing two candidate responses.",
+        "Store the response that human or synthetic judgment rates more helpful.",
+        "Store the less preferred response so the trainer can learn from the comparison."
+      ],
+      4,
+      "§3, Table 3"
+    ],
+    [
+      "Where did memory savings trade against speed?",
+      "Table 4 reports that in the 7B column, LoRA used 16.32 GB and processed 1,954.07 tokens per second, while QLoRA used 7.52 GB and processed 1,579.16 tokens per second. GaLore used 15.43 GB in the same column. Memory savings and throughput move differently because compressed weights also need handling during computation. The framework records both.",
+      "Measurements depend on the model, device, batch and software. Keep these settings in view when interpreting head-to-head figures.",
+      [
+        "bars",
+        [
+          16.32,
+          7.52,
+          15.43
+        ]
+      ],
+      [
+        "LoRA",
+        "QLoRA",
+        "GaLore"
+      ],
+      [
+        "The reported LoRA run used sixteen point three two gigabytes of GPU memory.",
+        "The QLoRA run used seven point five two gigabytes in the same column.",
+        "The GaLore comparison used fifteen point four three gigabytes in that setup."
+      ],
+      6,
+      "§4, Table 4"
+    ],
+    [
+      "Check quality as well as fit",
+      "Table 5 reports ROUGE comparisons on specific tasks across training methods. The choice of technique changes both memory use and learned behavior. A fast configuration may generate a shorter help-desk reply, which changes text overlap even if the crucial information is present. Keep the end task visible when picking a metric and when choosing sample replies to inspect.",
+      "Support for many model families speaks to integration coverage. Benchmarks on a subset of those families give the narrower empirical comparison.",
+      "filter",
+      [
+        "Fits GPU",
+        "Task score",
+        "Inspect"
+      ],
+      [
+        "Screen training configurations for memory and hardware feasibility before running them.",
+        "Check task scores using the same held-out data and scoring implementation.",
+        "Read individual outputs to learn what the automatic score is actually rewarding."
+      ],
+      7,
+      "§4, Table 5"
+    ]
+  ],
+  "aside": [
+    "How much memory did QLoRA save in the 7B column?",
+    "Subtract 7.52 GB from the LoRA result of 16.32 GB to get 8.80 GB saved in that comparison. The reported rate also drops from about 1,954 to 1,579 tokens per second."
+  ],
+  "takeaway": "LLaMA-Factory makes model loading, data formatting and efficient adaptation configurable parts of a shared training workflow.",
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Peak memory",
+      "7B LoRA comparison",
+      "16.32 GB"
+    ],
+    [
+      "Peak memory",
+      "7B QLoRA comparison",
+      "7.52 GB"
+    ],
+    [
+      "Throughput",
+      "7B LoRA versus QLoRA",
+      "1,954.07 versus 1,579.16 tokens/s"
+    ]
+  ],
+  "everyday": [
+    "Why do two kitchens weigh ingredients first?",
+    "They can test two ovens with identical measured dough and compare time and texture. Each oven still needs the right tray.",
+    "Shared preparation resembles common data handling. The tray corresponds to the model-specific template."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Raw dough",
+      "Oven tray",
+      "Compare"
+    ],
+    [
+      "Prepare the same ingredients",
+      "Use the oven’s matching tray",
+      "Compare time and texture"
+    ]
+  ],
+  "check": [
+    "Team A changes both the prompt template and adaptation method. Accuracy rises. What experiment would help explain it?",
+    "Compare each method with the same template, then compare templates for one fixed method. That separates two changes that the original result combined."
+  ]
+}

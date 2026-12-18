@@ -1,0 +1,180 @@
+{
+  "id": "vllm",
+  "name": "vLLM",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "authors": "Woosuk Kwon et al.",
+  "concept": "Paged key-value cache",
+  "headline": "Where do growing chat histories fit?",
+  "intro": "Several users type at once, and nobody knows how long their replies will be. How can the server store each conversation without reserving a huge empty stretch?",
+  "sections": [
+    [
+      "Keep what future tokens will need",
+      "When a language model emits a new word fragment, later fragments use information computed from it. A key-value cache stores attention keys and values for each prior token, so the server need not recompute their projections at every step. Many active conversations therefore create many growing caches. Reserving space for the longest possible answer in every chat can leave substantial memory empty while short replies finish.",
+      "Less free memory means fewer live requests can be batched together.",
+      "route",
+      [
+        "Prompt",
+        "Next token",
+        "Growing KV"
+      ],
+      [
+        "Store attention information for the prompt before the first output.",
+        "Append attention keys and values for the newly generated token.",
+        "Keep the saved information available for the next decoding step."
+      ]
+    ],
+    [
+      "Divide the growing record into blocks",
+      "Imagine four cache positions per block. After five tokens a chat owns two blocks. The second has one used position and three available slots. It needs no reserved space for future blocks yet. PagedAttention adds blocks as the sequence grows. The new block can sit anywhere in physical memory, because a table records how the chat’s logical sequence positions map to actual storage.",
+      "Only the last allocated block can have unused slots within that sequence.",
+      "stack",
+      [
+        "Tokens 1–4",
+        "Token 5",
+        "Later block"
+      ],
+      [
+        "Fill all slots in the first logical block for the chat.",
+        "Place the fifth token into the first available position of block two.",
+        "Allocate a later block only once the existing blocks are full."
+      ]
+    ],
+    [
+      "Let related answers share their beginning",
+      "Suppose a user requests two possible continuations from the same prompt. Both have identical prompt cache entries, so the table can point to the same physical blocks. When a branch must write to a shared block, it first makes a private copy. The two continuations can then add different tokens without corrupting the shared prompt. This mechanism is known as copy-on-write.",
+      "Independently written continuation blocks still use separate memory.",
+      "fork",
+      [
+        "Shared KV",
+        "Answer A",
+        "Answer B"
+      ],
+      [
+        "Reference the prompt’s physical blocks from both candidate answers.",
+        "Create a private copy when the first candidate must change a shared block.",
+        "Keep the other candidate’s cached prefix intact for its own continuation."
+      ]
+    ],
+    [
+      "Translate a logical token position before attention",
+      "A block table maps a sequence’s logical block to a physical GPU block, while the offset within it identifies the particular token record. With blocks of four, zero-indexed token 5 is in logical block 1 at offset 1. If the table maps block 1 to physical block 7, the attention kernel fetches that slot in block 7, then combines it with the other required keys and values.",
+      "Logical adjacency no longer requires neighboring addresses in GPU memory.",
+      "search",
+      [
+        "Token index",
+        "Block table",
+        "GPU slot"
+      ],
+      [
+        "Divide by block size to find the logical block and offset.",
+        "Look up the physical address stored for that logical block.",
+        "Read the key and value at that physical block’s offset."
+      ],
+      6,
+      "Figure 6"
+    ],
+    [
+      "Schedule a live batch without guessing reply lengths",
+      "Serving systems can add or remove requests at the granularity of decoding iterations. The vLLM scheduler chooses requests and allocates physical cache blocks for their current needs. Under memory pressure it can evict request state, with experiments comparing recomputation and swapping. Small blocks waste less at the tail, but require more table entries and can increase kernel overhead. The scheduler balances available memory with work already in progress.",
+      "Throughput depends on the request distribution and cache policy together.",
+      "loop",
+      [
+        "Batch",
+        "Allocate",
+        "Pressure"
+      ],
+      [
+        "Group ready sequences into a decoding iteration on the accelerator.",
+        "Allocate the block needed by any sequence that crossed its boundary.",
+        "Under memory pressure defer work or recover evicted state later."
+      ],
+      8,
+      "§4.3"
+    ],
+    [
+      "Read the gains at a latency target",
+      "The paper reports roughly two to four times the request throughput of the tested baselines at comparable latency across its serving experiments. Its baseline memory analysis finds only about 20.4 to 38.2% of cache allocation occupied by actual token states in those systems. In beam search experiments, sharing can save up to 55% of cache memory under the tested conditions. These measurements represent model and workload combinations, not a guaranteed speed multiplier.",
+      "A wider batch can raise throughput while a single user still experiences similar latency.",
+      "merge",
+      [
+        "Less waste",
+        "Larger batch",
+        "Throughput"
+      ],
+      [
+        "Avoid reserving unused cache space for speculative future tokens.",
+        "Use the freed capacity to run more active requests together.",
+        "Compare request throughput at the same average latency budget."
+      ],
+      10,
+      "Figure 12, Figure 13"
+    ],
+    [
+      "Predict where paging helps least",
+      "Consider one tiny prompt whose reply ends before a block fills and no other work is waiting. There is little memory pressure to relieve, and address translation still has a cost. Long uneven requests and common prompts benefit more from flexible placement or sharing. Evaluate the arrival rate, block size, latency targets and extent of reuse, rather than reading a device’s peak compute number as a measure of serving capacity.",
+      "The algorithm rearranges cache storage, leaving the attention values and intended model behavior intact.",
+      "fork",
+      [
+        "Workload",
+        "Few requests",
+        "Busy batch"
+      ],
+      [
+        "Identify whether memory limits how many user requests can run.",
+        "With little pressure, freed cache slots may have no practical effect.",
+        "Larger concurrent batches can turn reduced memory waste into more throughput."
+      ],
+      13,
+      "Figure 19, §6.5"
+    ]
+  ],
+  "aside": [
+    "Logical position to physical slot",
+    "For block size B, logical block equals the integer quotient of the zero-based position divided by B. The remainder is the offset. For B = 4, position 5 maps to block 1, offset 1."
+  ],
+  "takeaway": "PagedAttention lets vLLM allocate and share cache blocks as requests grow, reducing the memory wasted by fixed contiguous reservations.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Request throughput",
+      "vLLM versus tested serving systems at similar latency",
+      "Roughly 2–4×"
+    ],
+    [
+      "Actual token memory",
+      "Utilization of baseline cache allocations",
+      "20.4–38.2%"
+    ],
+    [
+      "Beam-search cache saving",
+      "Sharing experiment",
+      "Up to 55%"
+    ]
+  ],
+  "everyday": [
+    "How would you store growing notebooks?",
+    "Put each notebook into numbered trays spread across the shelves. A little index tells you which tray holds its next pages.",
+    "When a notebook grows, use any free tray. Two copies can reference the same first trays until one needs to write."
+  ],
+  "tile": [
+    "search",
+    [
+      "Page",
+      "Index",
+      "Tray"
+    ],
+    [
+      "Find the logical page number",
+      "Look up its tray number",
+      "Open the selected shelf tray"
+    ]
+  ],
+  "check": [
+    "A block holds four token states and a sequence has nine tokens. How many blocks does it use and how many allocated slots remain empty?",
+    "It uses three blocks. The first two are full, and the third contains one entry, leaving three of its slots empty."
+  ]
+}

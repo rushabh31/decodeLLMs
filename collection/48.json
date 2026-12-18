@@ -1,0 +1,192 @@
+{
+  "id": "star",
+  "name": "STaR",
+  "title": "STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning",
+  "authors": "Eric Zelikman et al.",
+  "concept": "Bootstrapped rationales",
+  "headline": "Can a model learn from its explanations?",
+  "intro": "An answer key tells a student which sum is right but gives no worked steps. STaR asks a model to write steps, checks the final answer, and uses the surviving attempts as practice.",
+  "sections": [
+    [
+      "Write a rationale before the answer",
+      "A rationale is a written explanation of the route to an answer. For 27 + 36, the model might add 7 and 6, write 3 and carry 1, then add the tens and the carry. That route ends at 63. STaR starts from a few worked examples to cue that format, then uses the model to propose rationales for many training questions with known answers.",
+      "The method can use an answer key already present in a training set, plus a small seed of manually supplied rationales.",
+      "flow",
+      [
+        "27 + 36",
+        "Carry one",
+        "63"
+      ],
+      [
+        "Supply the problem after examples showing what a worked solution looks like.",
+        "Write the intermediate ones and tens operations as an explicit rationale.",
+        "Generate a final answer the procedure can compare with its answer key."
+      ]
+    ],
+    [
+      "Keep examples with the correct ending",
+      "Suppose the model offers 53 because it forgot the carry. The answer-key check rejects that training attempt. If the answer is 63, the rationale and ending survive together as a potential training target. Each iteration makes many such judgments and fits a new model on the successful pairs. Later iterations can generate valid examples for additional problems as the model improves.",
+      "The filter tests the answer. It can accidentally accept a faulty rationale ending in the right answer, especially with multiple choice.",
+      "filter",
+      [
+        "Drafts",
+        "Answer key",
+        "Keep 63"
+      ],
+      [
+        "Generate a reasoning trace and final answer for each attempted training example.",
+        "Compare the returned final value with the training question’s provided correct answer.",
+        "Retain the full trace only when its concluding answer passes the check."
+      ]
+    ],
+    [
+      "Use the answer as a temporary hint",
+      "A model that always fails with carries would never produce passing examples of that kind. STaR can show the correct answer, 63, as a hint and ask the model to explain how to arrive at it. If a returned rationale passes the answer check, it can join the training set. During training on that rationale the input again contains the question without the answer hint.",
+      "This variant is called rationalization. It turns some incorrect attempts into supervised practice using known answers from training. Test prompts are given without that help.",
+      "flow",
+      [
+        "Failed sum",
+        "Hint 63",
+        "Train trace"
+      ],
+      [
+        "Identify a training problem whose initial generated answer failed the filter.",
+        "Reveal the target only while asking the model to generate a repair.",
+        "Train from the new rationale paired with the original unhinted question."
+      ]
+    ],
+    [
+      "Refresh the data every round",
+      "Figure 1 shows two routes feeding examples into the next round. First come rationales found without hints. Then rationalization produces some for the remaining failures. In Algorithm 1, the latest model supplies proposals, while supervised fine-tuning for each round starts again from the original pretrained weights. The current examples therefore teach the next model without accumulating the effects of successive fine-tuning runs.",
+      "The recipe alternates inference to create supervision with training to change weights. It relies on enough useful initial reasoning to start bootstrapping.",
+      "loop",
+      [
+        "Generate",
+        "Filter",
+        "Fine-tune"
+      ],
+      [
+        "Use a small pool of demonstrations plus the latest model to generate traces.",
+        "Check answers and optionally repair failed problems using the known target answer.",
+        "Fine-tune a fresh copy of the pretrained model on this round’s examples."
+      ],
+      4,
+      "§3.2–3.3, Algorithm 1"
+    ],
+    [
+      "Why a solved problem can still be noisy",
+      "With five possible answers, an uninformed guess is right about one time in five. A plausible explanation could therefore survive by luck. Adding a hint makes it easier to find useful explanations but can also encourage post-hoc justifications. The arithmetic experiments can examine explicit calculation steps, whereas commonsense explanations are harder to verify automatically from their conclusion.",
+      "STaR’s selection signal can improve end answers while leaving explanation fidelity uncertain. The authors separately consider how people judge the rationales.",
+      "fork",
+      [
+        "Correct key",
+        "Sound trace",
+        "Lucky trace"
+      ],
+      [
+        "An answer key accepts one value or chosen option as correct.",
+        "A reliable derivation is one way to produce that accepted conclusion.",
+        "A guess with a polished explanation can pass the same final check."
+      ],
+      7,
+      "§4.4"
+    ],
+    [
+      "Compare the GPT-J training variants",
+      "On the CommonsenseQA development set, directly fine-tuned GPT-J reached 60.0% accuracy. STaR without rationalization reached 68.8%, and with rationalization reached 72.5%. The final model using rationalization trained on examples covering 86.7% of the training set. The result compares complete training procedures that can differ in both example composition and supervision type.",
+      "The benchmark checks answer choice. Its scores cannot establish that all generated rationales correctly describe their corresponding reasoning.",
+      [
+        "bars",
+        [
+          60.0,
+          68.8,
+          72.5
+        ]
+      ],
+      [
+        "Direct",
+        "STaR",
+        "With hints"
+      ],
+      [
+        "Directly fine-tuned GPT-J scored sixty percent on the development set.",
+        "STaR without the extra repair step scored sixty-eight point eight percent.",
+        "STaR including rationalization scored seventy-two point five percent on the same split."
+      ],
+      7,
+      "§4.4, Table 1"
+    ],
+    [
+      "Can practice reach harder sums?",
+      "On n-digit addition the paper tracks accuracy by difficulty across rounds. Easy sums can enter the training data first, while longer sums remain absent when no attempt reaches the right answer. Hinted repairs can supply examples at a difficulty the unhinted model would rarely solve. The training signal can then include carries spanning more positions.",
+      "A checked answer key and tractable target-conditioned explanations help this process. Tasks with ambiguous answers need another filtering criterion.",
+      "grid",
+      [
+        "Small sums",
+        "Longer sums",
+        "Retry"
+      ],
+      [
+        "Start with sums that a model can already solve often enough to learn from.",
+        "Use correct-answer hints to propose additional worked examples at higher difficulty.",
+        "Return to unhinted generation to see whether training improves independent performance."
+      ],
+      6,
+      "§4.3, Figure 4"
+    ]
+  ],
+  "aside": [
+    "What does the filter save?",
+    "An example that verifies 27 + 36 = 63 supplies input 27 + 36 and a target containing both the rationale and 63. The check selects the whole sample using only its final answer."
+  ],
+  "takeaway": "STaR turns answer-checked model rationales into training examples and uses hints on failed training problems to broaden the practice set.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "CommonsenseQA development accuracy",
+      "Directly fine-tuned GPT-J",
+      "60.0%"
+    ],
+    [
+      "CommonsenseQA development accuracy",
+      "STaR without rationalization",
+      "68.8%"
+    ],
+    [
+      "CommonsenseQA development accuracy",
+      "STaR with rationalization",
+      "72.5%"
+    ],
+    [
+      "Training set coverage",
+      "Final rationale and rationalization examples",
+      "86.7%"
+    ]
+  ],
+  "everyday": [
+    "Can an answer key help build a study sheet?",
+    "A pupil writes a worked answer, checks the ending and adds the passing example to a study sheet. When stuck, they use the key to reconstruct one route.",
+    "The next practice run uses the worked solutions to learn how to solve new problems without any hints."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Attempt",
+      "Check",
+      "Practice"
+    ],
+    [
+      "Write a worked solution",
+      "Check its final answer",
+      "Study the surviving attempts"
+    ]
+  ],
+  "check": [
+    "A model explains a correct multiple-choice option using an incorrect fact. Would the basic STaR filter catch it?",
+    "It would accept the sample if the final option matches the key. Checking intermediate claims would require another source of supervision or verification."
+  ]
+}

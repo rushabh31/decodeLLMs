@@ -1,0 +1,187 @@
+{
+  "id": "deepseek-v3",
+  "name": "DeepSeek-V3",
+  "title": "DeepSeek-V3 Technical Report",
+  "authors": "DeepSeek-AI",
+  "concept": "Expert balancing and efficient training",
+  "headline": "What keeps a huge routed model moving?",
+  "intro": "A set of specialists can be fast until most incoming work is routed to two already crowded desks. How does a language model route its own internal work, train efficiently and still learn to anticipate later words?",
+  "sections": [
+    [
+      "Let one crowded expert receive fewer requests",
+      "A router decides which experts handle a token. Imagine two experts have similar affinity scores for an invoice phrase, but one already has a queue. During V3 training, an extra score offset nudges future selections toward less loaded experts. The selected outputs are still weighted using the original affinity scores, so the load adjustment affects selection separately.",
+      "Keeping those two operations distinct lets the model train the routing balance without directly blending the offset into the selected output weights.",
+      "fork",
+      [
+        "token",
+        "hot expert",
+        "open expert"
+      ],
+      [
+        "Start with each expert’s learned score for the current token.",
+        "Lower a crowded expert’s routing bias after measuring batch load.",
+        "Raise an underused expert’s bias so it can win future routes."
+      ]
+    ],
+    [
+      "Give a representation another prediction task",
+      "For the sequence “the red train arrives”, a representation after “the red” predicts “train” in the main objective. The extra module combines that representation with the observed “train” during training and predicts “arrives”. It therefore gives the shared model another learning signal about near-future context while preserving the order of the causal chain.",
+      "V3 uses one additional prediction depth. The ordinary model can generate without keeping the extra training module active.",
+      "tokens",
+      [
+        "the red",
+        "train",
+        "arrives"
+      ],
+      [
+        "The main model tries to predict the next observed token.",
+        "Use the observed next token to condition the extra module.",
+        "The auxiliary target is the following token in the sequence."
+      ]
+    ],
+    [
+      "Split full capacity from work per token",
+      "V3 keeps one shared expert in each expert layer and can choose eight of 256 routed ones. A single token uses a fraction of the available model, plus shared components. The report counts 671 billion total parameters and 37 billion active per token. The stored roster and the work available per token thus have different scales.",
+      "DeepSeek-V3 retains compressed MLA attention from V2. Smaller attention memory does not change how many experts are stored.",
+      "merge",
+      [
+        "shared path",
+        "8 routes",
+        "token update"
+      ],
+      [
+        "Every token entering an expert layer visits the shared expert.",
+        "The router selects eight of the possible expert branches for it.",
+        "Combine the shared and weighted routed outputs into the next representation."
+      ]
+    ],
+    [
+      "Check how balancing changes selection and weights",
+      "The router computes affinities with a sigmoid. During selection it adds a dynamic bias per expert, decreased for overload and increased for underuse. Once winners are chosen, the selected original affinities are normalized for output mixing. The report also uses a complementary sequence-level balancing loss to prevent extreme imbalance inside a single sequence.",
+      "The name auxiliary-loss-free describes the primary bias-based balancing strategy. The small sequence-level loss is explicitly part of the actual recipe.",
+      "filter",
+      [
+        "affinities",
+        "biased top k",
+        "mix weights"
+      ],
+      [
+        "Compute the original affinity from the token and expert vectors.",
+        "Add the current bias when selecting the experts that run.",
+        "Normalize their original affinities to weight their resulting features."
+      ],
+      9,
+      "§2.1.2, Equations 16–19"
+    ],
+    [
+      "Overlap communication and use numerical formats selectively",
+      "Expert dispatch moves token states across devices. DualPipe schedules portions of the forward and backward passes so useful arithmetic can overlap some waiting for messages. Mixed precision also puts many matrix multiplications in FP8 while retaining higher precision for selected operations and accumulations. Fine-grained scaling helps groups of values fit in a compact number format.",
+      "These are hardware and software co-design choices. Benefits depend on the actual network links, arithmetic kernels and balance among tasks.",
+      "merge",
+      [
+        "computation",
+        "network send",
+        "overlap"
+      ],
+      [
+        "Schedule forward and backward chunks across the participating pipeline ranks.",
+        "Send routed token states between devices during selected computation windows.",
+        "Use reduced precision where appropriate to lower work and movement."
+      ],
+      13,
+      "§3.2.1, Figure 5 and §3.3, Figure 6 on p. 15"
+    ],
+    [
+      "Read benchmark quality and compute with their labels",
+      "The released chat model reports 88.5 on MMLU and 75.9 on MMLU-Pro. The report separately accounts for 2.788 million H800 GPU hours across official pretraining, context extension and post-training. It estimates 5.576 million dollars at two dollars an hour, excluding preceding research and ablation runs. These figures answer different questions from one another.",
+      "The dollar figure uses an assumed rental rate and cost boundary. A benchmark score has its own evaluation protocol and baselines.",
+      [
+        "bars",
+        [
+          2664.0,
+          119.0,
+          5.0
+        ]
+      ],
+      [
+        "pretrain",
+        "context",
+        "post-train"
+      ],
+      [
+        "Official pretraining accounts for 2,664 thousand H800 GPU hours.",
+        "Context extension adds 119 thousand H800 GPU hours afterward.",
+        "The reported post-training phase uses five thousand H800 GPU hours."
+      ],
+      5,
+      "Table 1, with chat benchmark results in Table 6 on p. 31"
+    ],
+    [
+      "Isolate the extra prediction objective with smaller runs",
+      "To see whether another target helps, the authors train model variants with and without the extra prediction module at smaller scales. Table 4 shows improvements on several tests, with much larger changes on some than others. The result supports the training choice while leaving the larger system’s gains distributed among several changes. The extra module can also be used for speculative drafting at inference.",
+      "Training improvement and generation speed are measured separately. Keeping a speculative proposer is an optional use of the module.",
+      "fork",
+      [
+        "same recipe",
+        "one target",
+        "extra target"
+      ],
+      [
+        "Match the comparison models while changing the extra prediction objective.",
+        "The control learns from the usual next-token prediction target.",
+        "The experimental system trains against one additional future token as well."
+      ],
+      26,
+      "§4.5, Table 4"
+    ]
+  ],
+  "aside": [
+    "Add training stages before estimating cost",
+    "2.664 million plus 0.119 million plus 0.005 million GPU hours gives 2.788 million. At the stated two dollars per hour this is 5.576 million dollars."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Official H800 compute",
+      "Pretraining, context extension and post-training",
+      "2.788M GPU hours"
+    ],
+    [
+      "MMLU",
+      "DeepSeek-V3 chat",
+      "88.5"
+    ],
+    [
+      "MMLU-Pro",
+      "DeepSeek-V3 chat",
+      "75.9"
+    ]
+  ],
+  "takeaway": "DeepSeek-V3 improves routed-model training with load-adjusted expert selection, an extra causal prediction target and communication-aware execution.",
+  "everyday": [
+    "How could a warehouse prevent two stations from clogging?",
+    "A dispatcher monitors station queues and favors an open station when two can handle a parcel.",
+    "Each station still does its own processing, while queue-aware dispatch spreads the workload."
+  ],
+  "tile": [
+    "fork",
+    [
+      "parcel",
+      "busy desk",
+      "open desk"
+    ],
+    [
+      "Score stations for the parcel",
+      "Notice the growing backlog",
+      "Route to an eligible open desk"
+    ]
+  ],
+  "check": [
+    "If a routing bias changes which expert wins, must it also change the weights used to combine the selected results?",
+    "No. V3 uses the bias for choosing the winners. It determines the mixing weights from the original affinities of the selected experts."
+  ]
+}

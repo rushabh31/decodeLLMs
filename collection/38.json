@@ -1,0 +1,187 @@
+{
+  "id": "spin",
+  "name": "SPIN",
+  "title": "Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models",
+  "authors": "Zixiang Chen et al.",
+  "concept": "Self-play fine-tuning",
+  "headline": "Can yesterday’s model supply useful practice examples?",
+  "intro": "A writing tutor has a good answer to “How do I borrow an ebook?” and an older draft from the student. The tutor can train the student to prefer the good answer, then ask for a fresh draft from the newly trained student for the next round.",
+  "sections": [
+    [
+      "Start with a prompt and its saved demonstration",
+      "A supervised fine-tuning dataset contains a prompt and a target response. Imagine a library’s ebook question paired with a clear answer describing the library card and loan steps. SPIN starts with that existing demonstration and a model already trained on this kind of data. The demonstration is reused each round as an example of the behavior to imitate.",
+      "The method uses the source of the response to build its pairs. It does not ask a person to compare a newly generated answer with the demonstration.",
+      "tokens",
+      [
+        "Ebook prompt",
+        "Saved guide",
+        "SFT model"
+      ],
+      [
+        "Read an ordinary instruction that already has a target response in the dataset.",
+        "Keep the existing demonstration as the positive example for this prompt.",
+        "Start from a model that has already learned supervised instruction following."
+      ]
+    ],
+    [
+      "Ask the old model to make a rival reply",
+      "For the same prompt, sample a completion from the current checkpoint and freeze it as the opponent for the round. Its answer may be vague or may resemble the demonstration. The training pair is the stored target and the sampled reply. Comparing the new model’s scores relative to the old model encourages it to shift weight toward the target.",
+      "These are source labels rather than a guarantee that every sampled reply is worse. A good sampled response can still be used as the negative example.",
+      "fork",
+      [
+        "Same prompt",
+        "Saved reply",
+        "Model reply"
+      ],
+      [
+        "Use the same library question for the dataset answer and sampled answer.",
+        "The existing demonstration supplies the positive member of this pair.",
+        "The previous model checkpoint supplies a fresh completion as the paired rival."
+      ]
+    ],
+    [
+      "Train a new model and repeat the game",
+      "After one round of fine-tuning, save the updated model. It becomes the source of new rival responses for the next round, so the negative examples change even though the demonstration set stays in place. If it now explains library cards correctly, its new sampled answer might be missing only the part about loan expiration, giving the next round a subtler comparison.",
+      "The opponents are successive versions of one language model. They do not need to exchange messages or debate the answer.",
+      "loop",
+      [
+        "Old model",
+        "Fresh rivals",
+        "New model"
+      ],
+      [
+        "Generate another set of answers from the checkpoint frozen for this round.",
+        "Train the updated checkpoint to assign the demonstrations higher relative scores.",
+        "Replace the frozen opponent next round and generate fresh rival responses again."
+      ]
+    ],
+    [
+      "Track how each reply’s likelihood changed",
+      "For each reply, SPIN scores a scaled log ratio between the new model’s sequence probability and the frozen old probability. In a toy pair the demonstration moves from 0.10 to 0.20, so its ratio is two. A rival that remains at 0.10 has ratio one. The difference in log ratios favors the demonstration even after accounting for the starting probabilities.",
+      "The logistic loss rewards a larger margin. The old checkpoint also regulates the size of distribution changes implied by the construction.",
+      "merge",
+      [
+        "Target ratio",
+        "Rival ratio",
+        "Log margin"
+      ],
+      [
+        "Score how the probability of the demonstration changed relative to the previous model.",
+        "Repeat the likelihood comparison for the completion sampled from that checkpoint.",
+        "Subtract the two log ratios to get the margin used by the loss."
+      ],
+      5,
+      "§4.1, Equations 4.3–4.8"
+    ],
+    [
+      "Read the fixed-point argument with its assumptions",
+      "The theoretical setup asks what happens when the model exactly reproduces the conditional response distribution of the demonstrations. In that ideal case new samples and target answers come from the same distribution, so their source no longer offers a learning signal on average. The proof relies on the assumed loss and ability of the model family to represent the required distributions.",
+      "Matching a distribution is different from proving correctness on unseen prompts. A demonstration set can contain errors or overrepresent particular response styles.",
+      "merge",
+      [
+        "Data target",
+        "Model sample",
+        "Same law"
+      ],
+      [
+        "Think of the examples as draws from a conditional distribution of responses.",
+        "Compare that distribution with the one produced by the current opponent checkpoint.",
+        "When they match, provenance cannot systematically distinguish the two sample types."
+      ],
+      7,
+      "§5, Theorem 5.2"
+    ],
+    [
+      "Compare averages and individual tasks",
+      "Table 4 starts from Zephyr-7B-SFT and reports a six-task average of 58.14. Iteration zero gives 60.80, iteration one 62.12 and iteration three 63.16. Gains become smaller across rounds. Individual results differ. GSM8K goes from 26.76 to 38.97, while MMLU goes from 60.92 to 59.99 in the last reported checkpoint.",
+      "An average bundles different benchmark tasks and can conceal regressions. The result describes the particular starting model and the named evaluation suite.",
+      [
+        "bars",
+        [
+          58.14,
+          60.8,
+          63.16
+        ]
+      ],
+      [
+        "Zephyr SFT",
+        "Round 0",
+        "Round 3"
+      ],
+      [
+        "The supervised Zephyr starting model recorded a six-task average of 58.14.",
+        "The first pass of the self-play procedure raised the average to 60.80.",
+        "After several rounds the reported average reaches 63.16, with slowing gains."
+      ],
+      17,
+      "Appendix B, Table 4"
+    ],
+    [
+      "Compare against simply repeating demonstrations",
+      "The paper evaluates another epoch of supervised fine-tuning on the same general instruction data. Without generated rivals, that comparison asks whether more ordinary practice alone produces the observed gains. The authors also test generation costs and show examples from different rounds. Running SPIN repeatedly means paying for new samples and the corresponding additional optimization passes.",
+      "Where suitable demonstrations already exist, fresh rival answers are a way to use them differently. The method still needs a starting checkpoint and a trustworthy target dataset.",
+      "fork",
+      [
+        "Same data",
+        "More SFT",
+        "Fresh rivals"
+      ],
+      [
+        "Keep the source dataset fixed when testing the value of a different objective.",
+        "Ordinary continued supervised training only imitates the original target responses.",
+        "Self-play also penalizes relative preference for newly sampled rival completions."
+      ],
+      17,
+      "Appendix B, Tables 4–5"
+    ]
+  ],
+  "aside": [
+    "Work the toy margin",
+    "With ratios two and one, the log-ratio difference is ln 2, about 0.69. With unit scaling, the logistic loss on that pair is about 0.41. A tied margin gives a loss of about 0.69."
+  ],
+  "takeaway": "SPIN turns a demonstration dataset into evolving comparison pairs by sampling rival answers from the previous model checkpoint.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Six-task average",
+      "Zephyr-7B-SFT → SPIN iteration 3",
+      "58.14 → 63.16"
+    ],
+    [
+      "GSM8K",
+      "Zephyr-7B-SFT → SPIN iteration 3",
+      "26.76 → 38.97"
+    ],
+    [
+      "MMLU",
+      "Zephyr-7B-SFT → SPIN iteration 3",
+      "60.92 → 59.99"
+    ]
+  ],
+  "everyday": [
+    "How can a tutor reuse one model answer?",
+    "Compare the official ebook instructions with a student draft. After revision, ask the improved student to produce a new draft for comparison.",
+    "The demonstration stays fixed while its rivals move closer. SPIN refreshes those rivals each round."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Old draft",
+      "Compare",
+      "New draft"
+    ],
+    [
+      "Collect the previous draft",
+      "Compare with the example",
+      "Try again with a better writer"
+    ]
+  ],
+  "check": [
+    "Why generate new rival answers after training a round?",
+    "The old rivals reflect weaknesses of an earlier model. A fresh sample can reveal the new model’s remaining differences from the demonstrations and keep the comparison relevant."
+  ]
+}

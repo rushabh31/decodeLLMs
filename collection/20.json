@@ -1,0 +1,187 @@
+{
+  "id": "mistral7b",
+  "name": "Mistral 7B",
+  "title": "Mistral 7B",
+  "authors": "Albert Q. Jiang et al.",
+  "concept": "Efficient attention and caching",
+  "headline": "How can a small cache carry context?",
+  "intro": "A model reads a lengthy train bulletin one piece at a time. Storing a separate record for every past token grows expensive. Could the model keep a rolling record and still relay clues from farther back?",
+  "sections": [
+    [
+      "Give every position a nearby window",
+      "A token near the end of a bulletin might only compare directly with the most recent few pieces at one attention layer. That is sliding-window attention. The small window moves whenever the model advances, so the next token uses a slightly different set of neighbors. A layer handles useful local clues without comparing against every earlier token.",
+      "The reported model’s window is 4,096 tokens. A window of a few words makes the same idea easier to draw.",
+      "grid",
+      [
+        "old phrase",
+        "window",
+        "new word"
+      ],
+      [
+        "Place the latest token at the edge of a short window.",
+        "Compare against earlier positions that still fall within this window.",
+        "Advance by one token and shift the set of direct neighbors."
+      ]
+    ],
+    [
+      "Pass an earlier clue through another layer",
+      "Suppose layer one adds evidence from each token’s nearby neighbors to its representation. Layer two takes those representations, which already carry some information from farther back, and mixes them again. In a toy setup an early platform number can influence later tokens by passing through intermediate tokens across layers. The original position can lie beyond the final layer’s direct window.",
+      "The direct window and the theoretical reach across stacked layers are separate quantities. Distant clues can still fade or be missed.",
+      "route",
+      [
+        "early clue",
+        "middle token",
+        "later token"
+      ],
+      [
+        "A token near the clue reads it within its own window.",
+        "At the next layer an intermediate representation carries the information forward.",
+        "A later position can receive the relayed information across layers."
+      ]
+    ],
+    [
+      "Overwrite records that a layer will never reread",
+      "During generation, a cache stores the keys and values a layer will use to read past tokens. If only four entries are needed, make a four-slot circular buffer. Token four can reuse token zero’s slot once zero is outside the active window. The cache stops growing after all slots are filled.",
+      "Each layer retains the local information it needs. A previous clue may already have changed representations that remain inside the window.",
+      "loop",
+      [
+        "save token",
+        "advance",
+        "reuse slot"
+      ],
+      [
+        "Store a recent token’s key and value at its slot.",
+        "Advance the time index and keep the permitted window aligned.",
+        "Overwrite the oldest eligible slot with the new token’s records."
+      ]
+    ],
+    [
+      "Make prefill work on chunks of a long prompt",
+      "Before the first generated word, prefill computes the prompt’s internal states and fills the cache. The assistant might ingest a long bulletin over multiple chunks. Positions in the current chunk see allowed earlier positions in that chunk and still-recent positions from the old cache. Older positions beyond the window are ignored by the current attention mask.",
+      "Chunking manages temporary memory during prefill. The moving window rules still determine which direct connections are allowed.",
+      "grid",
+      [
+        "old cache",
+        "new chunk",
+        "active links"
+      ],
+      [
+        "Keep historical keys and values from the active portion of the prompt.",
+        "Process the current chunk without reading future positions in it.",
+        "Use only cached positions close enough to the current token."
+      ],
+      3,
+      "§2, Figure 3"
+    ],
+    [
+      "Share stored keys and values between query heads",
+      "Mistral 7B uses 32 query heads and eight key-value heads. A head is one set of learned projections for doing attention comparisons. In grouped-query attention, four query heads share each pair of stored key and value streams. The queries can still differ while storing fewer vectors from the growing sequence.",
+      "This reduces cache entries per token, while the rolling window reduces the number of token positions kept. The two mechanisms reduce different factors.",
+      "merge",
+      [
+        "32 queries",
+        "8 KV heads",
+        "shared cache"
+      ],
+      [
+        "Give each of the thirty-two query heads its own learned projection.",
+        "Four queries share one set of keys and values.",
+        "Store eight sets of key and value vectors per position."
+      ],
+      2,
+      "§2, Table 1 and Figure 1"
+    ],
+    [
+      "Check advantages one benchmark at a time",
+      "The base Mistral 7B reports 60.1 percent on MMLU, versus 55.6 percent for Llama 2 13B. On GSM8K, it has 52.2 percent versus 34.3 percent. The same table includes NaturalQuestions at 28.8 and 29.0, respectively. The authors reran comparisons with their pipeline, so use the displayed task-level values rather than assuming the ranking is identical everywhere.",
+      "These comparisons put a small model in context. They do not isolate the contribution of sliding attention from data or training differences.",
+      [
+        "bars",
+        [
+          44.4,
+          55.6,
+          60.1
+        ]
+      ],
+      [
+        "Llama 2 7B",
+        "Llama 2 13B",
+        "Mistral 7B"
+      ],
+      [
+        "Llama 2 7B scores 44.4 percent in this MMLU comparison.",
+        "Llama 2 13B reaches 55.6 percent within the same pipeline.",
+        "Mistral 7B scores 60.1 percent on the reported MMLU test."
+      ],
+      4,
+      "§3, Table 2"
+    ],
+    [
+      "Separate theoretical reach from demonstrated performance",
+      "The paper estimates a theoretical reach around 131,000 tokens from 32 layers and a window of 4,096. It separately lists 8,192 as the model context setting in its architecture table. The first number counts possible paths through stacked layers. The second is a model configuration. Neither by itself measures retrieval accuracy at the maximum possible distance.",
+      "The study reports a kernel speed improvement in a specified 16K experiment, which is distinct from a long-distance comprehension test.",
+      "flow",
+      [
+        "local links",
+        "layer paths",
+        "test recall"
+      ],
+      [
+        "Treat each layer’s allowed attention window as one local step.",
+        "Stacking layers multiplies the maximum number of positions a clue can traverse.",
+        "Test actual recall separately with a known clue and distant query."
+      ],
+      2,
+      "§2, Figure 1 and Table 1"
+    ]
+  ],
+  "aside": [
+    "Find the slot for token eleven",
+    "In a four-slot buffer, divide eleven by four and keep the remainder, three. Token seven occupied slot three before it, so eleven overwrites that record."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MMLU",
+      "Mistral 7B versus Llama 2 13B",
+      "60.1% versus 55.6%"
+    ],
+    [
+      "GSM8K",
+      "Mistral 7B versus Llama 2 13B",
+      "52.2% versus 34.3%"
+    ],
+    [
+      "NaturalQuestions",
+      "Mistral 7B versus Llama 2 13B",
+      "28.8% versus 29.0%"
+    ]
+  ],
+  "takeaway": "Mistral 7B combines local attention, layered context relay and grouped cache sharing to reduce the work of generation.",
+  "everyday": [
+    "Could a dispatcher handle a logbook with four slots?",
+    "The dispatcher puts each new note into the slot vacated by the oldest note, while recent notes may summarize older ones.",
+    "The desk stays small. Later decisions rely on the available notes and any information relayed into them."
+  ],
+  "tile": [
+    "loop",
+    [
+      "note",
+      "slide",
+      "reuse"
+    ],
+    [
+      "Read a fresh dispatch note",
+      "Move the active window",
+      "Reuse the oldest slot"
+    ]
+  ],
+  "check": [
+    "Why can an early token still affect a late answer when its own slot was overwritten?",
+    "It may already have changed intermediate representations within the remaining windows. These can pass its influence to later positions."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "qwen25-coder",
+  "name": "Qwen2.5-Coder",
+  "title": "Qwen2.5-Coder Technical Report",
+  "authors": "Binyuan Hui et al.",
+  "concept": "Code training stages",
+  "headline": "Why Train on Files and Full Projects?",
+  "sections": [
+    [
+      "Begin with complete files",
+      "Qwen2.5-Coder starts with a general Qwen2.5 model and continues pretraining on data emphasizing code. A complete file teaches ordinary continuation, such as following a function signature with a body. Code-related text and mathematics can provide different sorts of reasoning practice. The authors compare mixtures rather than assuming that adding only source code is always better.",
+      "Training on a file gives realistic syntax and local structure. Larger project sequences later add dependencies that span files.",
+      "flow",
+      [
+        "Source file",
+        "Learn text",
+        "Continue"
+      ],
+      [
+        "Read a real file with declarations, comments, and implementation together.",
+        "Continue pretraining on source code and other relevant text examples.",
+        "Practice predicting readable code before introducing longer project sequences."
+      ]
+    ],
+    [
+      "Show the code on both sides of a blank",
+      "A completion assistant often fills a gap between lines already written. The training format can place the prefix and suffix before a marker that asks for the missing code. This keeps the language model's next-token objective while letting it read the text that will come later in the reconstructed file. A return statement can thereby constrain the missing assignment.",
+      "The file format uses special marker tokens so the model knows which part it is meant to generate.",
+      "tokens",
+      [
+        "Prefix",
+        "Suffix",
+        "Missing"
+      ],
+      [
+        "Mark the source text that appears before the requested insertion.",
+        "Supply the known text that will follow the missing span.",
+        "Ask the model to generate the hidden code after the markers."
+      ]
+    ],
+    [
+      "Learn where long project clues come from",
+      "The authors later train on repository-level examples. A model can receive multiple related files and the boundaries or paths that distinguish them. A call to a discount function can be completed after reading its declaration elsewhere in the project. Extending the context gives room for those clues, while file structure helps the model decide where information belongs.",
+      "This makes cross-file relationships available during training. In a real completion task, the needed files still have to reach the model.",
+      "stack",
+      [
+        "Helper",
+        "Caller",
+        "Project"
+      ],
+      [
+        "Read the helper signature in one part of the project.",
+        "Read the caller and its missing lines in another file.",
+        "Use the repository structure to connect the clues across both files."
+      ]
+    ],
+    [
+      "Change the training unit over time",
+      "Figure 2 separates continued pretraining into a file-level phase followed by a repository-level phase before post-training. The sequence first builds a broad code distribution, then emphasizes project context. Figure 3 marks the pieces of a file-level infill. Figure 4 extends the same idea to an example with several files and information about where each belongs.",
+      "The stages change both what text is seen and how it is ordered. This is more specific than merely increasing the maximum input length.",
+      "route",
+      [
+        "General base",
+        "File stage",
+        "Repo stage"
+      ],
+      [
+        "Start from a model already trained on general language and code.",
+        "Continue with file examples covering ordinary prediction and infilling.",
+        "Introduce longer repository examples that expose dependencies and file identities."
+      ],
+      6,
+      "§3.2, Figures 2–3"
+    ],
+    [
+      "Construct and verify instruction examples",
+      "Post-training teaches the model to respond to requests rather than simply continue a file. The report describes creating instruction data and checking candidate answers through a mixture of execution and model-based validation where appropriate. A task with runnable tests can use its observed output as evidence. Requests that cannot be checked that way need other quality controls.",
+      "Filtering can improve the data while introducing its own selection effects. A good verifier is specific to the requested behavior.",
+      "filter",
+      [
+        "Prompt",
+        "Candidate",
+        "Check"
+      ],
+      [
+        "Collect or synthesize code requests for the instruction-following stage.",
+        "Generate candidate answers that address each request's required behavior.",
+        "Use executable checks or other stated validation methods to screen answers."
+      ],
+      7,
+      "§4.1, Instruction data recipe"
+    ],
+    [
+      "Compare exact matches when another file matters",
+      "Table 8 reports averages for cross-file code completion across Python, Java, TypeScript, and C sharp. Qwen2.5-Coder-7B reaches 49.3% average exact match, compared with 45.6% for DeepSeek-Coder-6.7B-Base. The 32B Qwen variant reaches 57.1% in the same table. The input is capped at 8,192 tokens, with up to 2,048 reserved for retrieved cross-file context.",
+      "Different model sizes and training recipes can contribute to the difference. Exact match also rejects behavioral equivalents with different text.",
+      [
+        "bars",
+        [
+          45.6,
+          49.3,
+          57.1
+        ]
+      ],
+      [
+        "DS 6.7B",
+        "Qwen 7B",
+        "Qwen 32B"
+      ],
+      [
+        "DeepSeek-Coder-6.7B-Base reaches 45.6% average exact match in this comparison.",
+        "Qwen2.5-Coder-7B scores 49.3% across the four reported languages.",
+        "Qwen2.5-Coder-32B raises that average exact-match result to 57.1%."
+      ],
+      14,
+      "§6.2, Table 8"
+    ],
+    [
+      "Tell history retrieval from long reasoning",
+      "Needle in the Code places a recoverable fact inside a long sequence and asks the model to find it. The report uses this to inspect whether long inputs remain usable. That task differs from choosing a correct multi-file implementation, which may require joining several statements and predicting program behavior. The interpretation depends on what the benchmark asks the model to do with the found text.",
+      "A correct retrieval answer demonstrates access to a clue, while successful engineering can require checking decisions across the whole system.",
+      "search",
+      [
+        "Long code",
+        "Locate fact",
+        "Use fact"
+      ],
+      [
+        "Hide a target item at a chosen location within a long code sequence.",
+        "Ask the model to surface that item from the visible context.",
+        "Use separate tasks to test whether retrieved facts support code reasoning."
+      ],
+      17,
+      "§6.6, Figure 6"
+    ]
+  ],
+  "evidence": [
+    [
+      "Model",
+      "CrossCodeEval exact match",
+      "Edit similarity"
+    ],
+    [
+      "DeepSeek-Coder-6.7B-Base",
+      "45.6%",
+      "82.1%"
+    ],
+    [
+      "Qwen2.5-Coder-7B",
+      "49.3%",
+      "83.1%"
+    ],
+    [
+      "Qwen2.5-Coder-32B",
+      "57.1%",
+      "86.8%"
+    ]
+  ],
+  "intro": "You need to fill a missing call in a library file. The explanation sits in a comment, and the helper is defined in another file. How can training prepare a model for those different clues?",
+  "aside": [
+    "Separate input and retrieval budgets",
+    "With an 8,192-token input and up to 2,048 tokens of retrieved code, at least 6,144 tokens remain for the rest of the prompt when the retrieval allotment is full."
+  ],
+  "takeaway": "Qwen2.5-Coder stages training from individual files to repositories and then instruction following to practice different code tasks.",
+  "everyday": [
+    "How do you finish an instruction in a binder?",
+    "The note in front of you leaves a step blank, and another tab lists the tools your team uses.",
+    "Read both sides of the gap and consult the other tab, like completing a file with neighboring project context."
+  ],
+  "tile": [
+    "stack",
+    [
+      "Tools",
+      "Note",
+      "Fill"
+    ],
+    [
+      "Find the shared tool list",
+      "Read the instructions around the gap",
+      "Finish with the right named tool"
+    ]
+  ],
+  "check": [
+    "Does finding a name near the beginning of a very long input prove the model can correctly refactor that repository?",
+    "No. It shows the model can recover a planted fact. A refactor also requires understanding multiple dependencies and preserving behavior, which needs another evaluation."
+  ]
+}

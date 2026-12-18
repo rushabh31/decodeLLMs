@@ -1,0 +1,187 @@
+{
+  "id": "llama3",
+  "name": "Llama 3",
+  "title": "The Llama 3 Herd of Models",
+  "authors": "Llama Team at AI, Meta",
+  "concept": "Dense scaling and long context",
+  "headline": "How do you train a reader for whole archives?",
+  "intro": "Imagine asking a model to compare two decisions recorded hundreds of pages apart. It must carry a long context, and the engineers must afford both its large training run and future answering costs.",
+  "sections": [
+    [
+      "Choose the model with its eventual job in mind",
+      "The report describes models with 8 billion, 70 billion and 405 billion parameters. A large model supplies the strongest reference for some tasks. The smaller models cost less to serve, so the team deliberately trains them on more tokens than a compute-optimal allocation for their size would suggest. The best choice depends on the budget that matters.",
+      "Training once and answering repeatedly favor different allocations. The report uses the flagship model to help improve smaller models during post-training.",
+      "fork",
+      [
+        "family",
+        "small model",
+        "flagship"
+      ],
+      [
+        "Keep several model sizes available within the same architecture family.",
+        "Train smaller models extensively to improve returns at their inference cost.",
+        "Use the larger model where capability justifies the serving cost."
+      ]
+    ],
+    [
+      "Teach longer reading late in the process",
+      "The team starts with shorter sequences before expanding context in the later phases of training. If most early requests lie in a short excerpt, holding an entire archive open wastes attention work. Late long-context training exposes the model to clues much farther apart, helping it use the window of up to 128 thousand tokens.",
+      "A window length is how much input can be processed together. Successful use of relevant evidence across it still needs direct testing.",
+      "stack",
+      [
+        "short text",
+        "long text",
+        "128K window"
+      ],
+      [
+        "Begin much of pretraining with sequences that are cheaper to process.",
+        "Increase the context during later training stages to practice long dependencies.",
+        "Evaluate whether distant clues can be recovered in the larger window."
+      ]
+    ],
+    [
+      "Show the assistant which response to prefer",
+      "The team generates several candidate answers, selects useful ones and fine-tunes on examples. Direct preference optimization then uses pairs with a preferred answer to adjust the model relative to a reference. For an archive question, a preferable reply could cite the relevant two decisions and acknowledge an unresolved conflict. Iterating collects newer mistakes as the model changes.",
+      "This post-training procedure combines demonstrations, rejection sampling and preference pairs. The base model’s raw next-token task does not suggest all desired assistant behaviors.",
+      "loop",
+      [
+        "draft reply",
+        "choose",
+        "adjust model"
+      ],
+      [
+        "Draw several possible responses to the same request for comparison.",
+        "Select examples that meet the desired behavior for further training.",
+        "Train with preferences and repeat the process using the updated model."
+      ]
+    ],
+    [
+      "Use smaller runs to pick a flagship size",
+      "For each training compute budget the authors vary model size and amount of text, then find the combinations with low validation loss. The minima trace a scaling relation for the best data allocation. Extrapolating to about 3.8 times ten to the twenty-fifth floating-point operations suggests a roughly 402B model, close to the trained 405B flagship.",
+      "This is an extrapolation from a model family with particular data and settings. A different training ecosystem can produce a different balance.",
+      "flow",
+      [
+        "small runs",
+        "loss minima",
+        "size target"
+      ],
+      [
+        "Train smaller models across different compute budgets and size settings.",
+        "Pick out the combinations with minimal loss at each budget.",
+        "Use the fitted relation to plan the large model size."
+      ],
+      8,
+      "§3.2, Figures 2–3"
+    ],
+    [
+      "Split training work along four dimensions",
+      "One GPU cannot hold the flagship computation. Tensor parallelism splits operations inside layers. Pipeline parallelism puts consecutive sets of layers on different devices. Context parallelism distributes the positions of a long sequence, and data parallelism works on different examples in parallel. This distributes memory and work while introducing communication at each boundary.",
+      "Balancing the four dimensions depends on which parts of the hardware network can communicate fastest.",
+      "grid",
+      [
+        "layer pieces",
+        "token chunks",
+        "data copies"
+      ],
+      [
+        "Divide large layer operations and place successive layers across devices.",
+        "Split very long sequences into context chunks when memory requires it.",
+        "Process different examples in model replicas and combine their updates."
+      ],
+      11,
+      "§3.3, Figure 5"
+    ],
+    [
+      "Compare instruction models under the same format",
+      "The five-shot MMLU table reports 69.4 for Llama 3.1 8B Instruct, 83.6 for 70B and 87.3 for 405B. Larger variants improve steadily in that reported test. The zero-shot chain-of-thought column uses a different prompt format and gives different scores, so readers should compare models within the same column and protocol.",
+      "The report evaluates models on many other tasks, including multilingual use and tools. MMLU summarizes subject questions, not that full range.",
+      [
+        "bars",
+        [
+          69.4,
+          83.6,
+          87.3
+        ]
+      ],
+      [
+        "8B Instruct",
+        "70B Instruct",
+        "405B Chat"
+      ],
+      [
+        "The 8B instruction model scores 69.4 on five-shot MMLU.",
+        "The 70B instruction model scores 83.6 in the same setting.",
+        "The 405B instruction model scores 87.3 with five examples."
+      ],
+      3,
+      "Table 2"
+    ],
+    [
+      "Keep the language release distinct from adapters",
+      "The report tests image, video and speech extensions by connecting additional modules to a language model. A visual component can supply representations of the archive’s photographs, with a learned adapter aligning them to language. The initial multimodal experiments are described separately from the headline text release. Their performance cannot be inferred from the text model’s window or benchmark table.",
+      "The paper presents the multimodal results as work in development. Check which model variant and input types an evaluation actually uses.",
+      "merge",
+      [
+        "image tokens",
+        "text tokens",
+        "reply"
+      ],
+      [
+        "An image encoder turns visual input into usable feature representations.",
+        "An adapter aligns the visual representations with the language model’s input.",
+        "The language model combines available information to generate a textual answer."
+      ],
+      4,
+      "§2 and Figure 1"
+    ]
+  ],
+  "aside": [
+    "Why long context changes memory needs",
+    "With full attention, doubling tokens from four to eight produces four times as many pair positions before masking. The exact cost also depends on how attention is implemented."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 3.1 8B Instruct",
+      "69.4"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 3.1 70B Instruct",
+      "83.6"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 3.1 405B Instruct",
+      "87.3"
+    ]
+  ],
+  "takeaway": "Llama 3 combined large-scale dense pretraining, staged long-context work and preference tuning in a family designed for different serving budgets.",
+  "everyday": [
+    "How do archivists learn to compare distant records?",
+    "They start by practicing on short folders, then receive entire boxed collections with related pages far apart.",
+    "The later practice teaches how to use the longer material, and extra staff can divide the work."
+  ],
+  "tile": [
+    "stack",
+    [
+      "folders",
+      "boxes",
+      "compare"
+    ],
+    [
+      "Read short folders first",
+      "Open the longer collection",
+      "Connect two distant records"
+    ]
+  ],
+  "check": [
+    "If a longer window lets a model receive every page but it misses a distant clause, which ability is missing?",
+    "The model can accept the pages but failed to retrieve or use the clause. Context capacity and effective evidence use need separate tests."
+  ]
+}

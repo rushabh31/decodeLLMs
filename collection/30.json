@@ -1,0 +1,187 @@
+{
+  "id": "rope",
+  "name": "Rotary Position Embedding",
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "authors": "Jianlin Su et al.",
+  "concept": "Relative positions",
+  "headline": "Can a rotation tell words how far apart?",
+  "intro": "The phrase “returns close Friday” has the same word spacing in a headline and in a long notice. RoFormer gives attention a way to read that spacing through the angle between vectors.",
+  "sections": [
+    [
+      "Represent the word’s features as an arrow",
+      "An attention head makes query and key vectors from the words it compares. A vector is a list of numbers. To see how rotary position embedding works, take just two entries and draw them as an arrow. An arrow at [1, 0] points right. Rotating it by 90 degrees gives [0, 1], a different direction with the same length.",
+      "RoPE applies this idea to many pairs of entries. No position label needs to be stored as an extra number inside the arrow.",
+      "route",
+      [
+        "[1, 0]",
+        "Turn 90°",
+        "[0, 1]"
+      ],
+      [
+        "The two entries place the tip of an arrow on a plane.",
+        "Rotate that arrow by an angle assigned to its token position.",
+        "Read its new coordinates without changing the length of the vector."
+      ]
+    ],
+    [
+      "Move two words without changing the gap",
+      "Use a toy head that turns each arrow by 30 degrees per position. Put “returns” at position one and “Friday” at position three. Two identical right-pointing arrows now point at 30 and 90 degrees, so their gap is 60. Move both words four positions later. Their angles become 150 and 210, with exactly the same gap.",
+      "Moving the pair adds the same rotation to both vectors. Their dot product, which depends on the angle between them, remains the same.",
+      "tokens",
+      [
+        "Returns",
+        "Close",
+        "Friday"
+      ],
+      [
+        "The query arrow at “returns” receives the rotation of its position.",
+        "The middle word leaves a gap of two between the two endpoints.",
+        "The key arrow at “Friday” turns further because it is two positions later."
+      ]
+    ],
+    [
+      "Change the gap and compare again",
+      "In the simplified example, the arrow lengths are both one. The attention score before scaling equals the cosine of their separation. At a gap of two steps the score is cos 60 degrees, which is 0.5. Bring “Friday” one step closer and the angle becomes 30 degrees, so the score rises to roughly 0.87.",
+      "Real word features start at different angles on many planes. The example shows access to distance without implying that every nearby word always wins.",
+      "fork",
+      [
+        "Same words",
+        "Gap 2",
+        "Gap 1"
+      ],
+      [
+        "Start with the same query and key contents and change only position.",
+        "At 60 degrees the two unit arrows have dot product 0.5.",
+        "At 30 degrees the dot product becomes roughly 0.87 before scaling."
+      ]
+    ],
+    [
+      "Use a bank of different rotation rates",
+      "A full RoPE head rotates pairs of entries at different rates. The paper assigns the angular frequency of pair i from a geometric series based on 10,000 and the head width. Fast pairs distinguish small movements but wrap sooner. Slow pairs turn less with each token and help the model tell apart positions that look similar to a fast pair.",
+      "The paper shows how to compute the rotation using paired sine and cosine terms rather than building a dense matrix. Value vectors do not receive the same rotary transform.",
+      "stack",
+      [
+        "Fast pair",
+        "Slow pair",
+        "All pairs"
+      ],
+      [
+        "The first pair turns relatively quickly for each position change.",
+        "A lower frequency gives another pair a longer period before repeating.",
+        "Combine the resulting query and key entries in the usual dot product."
+      ],
+      5,
+      "§3.2.2, Equation 15 and Figure 1"
+    ],
+    [
+      "See exactly where the offset enters",
+      "Let a query have content vector q at position m and a key have content vector k at position n. Their rotated dot product equals q dotted with k rotated by the difference n minus m. Transposing the query’s rotation reverses it. That cancellation happens separately in every two-entry plane, so the attention score depends on the offset and on content.",
+      "For a toy relative displacement of two with 30 degrees per step, the combined rotation applied to k is 60 degrees.",
+      "merge",
+      [
+        "Rotate q",
+        "Rotate k",
+        "Relative gap"
+      ],
+      [
+        "Apply the position rotation to the query’s content vector before scoring.",
+        "Apply the key’s own position rotation independently to its content vector.",
+        "In their dot product the two positions appear only through their difference."
+      ],
+      5,
+      "§3.2.2, Equations 15–16"
+    ],
+    [
+      "Compare two lengths on a legal task",
+      "CAIL2019-SCM asks a model to match similar legal cases. Table 5 reports test accuracy of 67.77% for BERT truncated at 512, 68.29% for RoFormer at 512 and 69.79% for RoFormer at 1,024. A longer cutoff can keep evidence that a short input loses. In translation, the WMT English-to-German gain was much smaller.",
+      "The cutoff experiment changes available text and model choice across rows. It supports long-text use in that setup without guaranteeing performance on unseen context lengths.",
+      [
+        "bars",
+        [
+          67.77,
+          68.29,
+          69.79
+        ]
+      ],
+      [
+        "BERT 512",
+        "RoForm 512",
+        "RoForm 1024"
+      ],
+      [
+        "With a 512 cutoff, BERT scored 67.77 percent on the test.",
+        "At the same cutoff, RoFormer scored 68.29 percent test accuracy.",
+        "RoFormer with the 1,024 cutoff scored 69.79 percent on the test."
+      ],
+      12,
+      "§4.5.4, Table 5"
+    ],
+    [
+      "Read the long-distance argument in aggregate",
+      "The paper uses a sum of rotations at different frequencies to reason about distance. Repeated cycles can partly cancel across frequency pairs, giving the aggregate a tendency to decay with distance under the authors’ analysis. A single cosine, however, returns to one whenever it completes a turn. Learned query and key contents also affect the sum.",
+      "A distant token can still receive a large score if its features align. Figure 2 illustrates an aggregate trend, and the paper leaves a full explanation of the long-text results open.",
+      "loop",
+      [
+        "Shift angle",
+        "Wrap phase",
+        "Mix scales"
+      ],
+      [
+        "The fast angular coordinate changes substantially when the positions move farther apart.",
+        "One pair’s phase can wrap so a distant gap looks locally familiar.",
+        "Many rates contribute, allowing cancellation and a broader distance signal."
+      ],
+      8,
+      "§3.3, Figure 2"
+    ]
+  ],
+  "aside": [
+    "Why does the shift cancel?",
+    "Apply an extra 30-degree rotation to both arrows in a dot product. The angle between their directions stays fixed, so the score stays fixed. Applying the extra turn to only one arrow generally changes it."
+  ],
+  "takeaway": "RoPE rotates query and key features by their positions so their comparisons carry information about relative distance.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "BLEU",
+      "WMT14 English to German, Transformer and RoFormer",
+      "27.3 and 27.5"
+    ],
+    [
+      "Test accuracy",
+      "CAIL, BERT and RoFormer at 512",
+      "67.77% and 68.29%"
+    ],
+    [
+      "Test accuracy",
+      "CAIL, RoFormer at 1,024",
+      "69.79%"
+    ]
+  ],
+  "everyday": [
+    "Can two clocks keep the same difference?",
+    "Set one clock hand to one o’clock and a second to three. Advance both clocks four hours.",
+    "The hands point to different absolute places, yet remain two hours apart. RoPE compares vectors with the same cancellation."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Clock A",
+      "Clock B",
+      "Hand gap"
+    ],
+    [
+      "Advance the first clock",
+      "Advance the second as well",
+      "Their angle gap stays fixed"
+    ]
+  ],
+  "check": [
+    "The same key content appears at positions 7 and 12. Can a query at position 9 score them differently under RoPE?",
+    "Yes. The positions give offsets of minus two and plus three, which rotate the same key content by different angles relative to the query."
+  ]
+}

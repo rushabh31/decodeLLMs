@@ -1,0 +1,180 @@
+{
+  "id": "alphacode",
+  "name": "AlphaCode",
+  "title": "Competition-Level Code Generation with AlphaCode",
+  "authors": "Yujia Li et al.",
+  "concept": "Search over programs",
+  "headline": "How Do Many Drafts Become Few Submissions?",
+  "sections": [
+    [
+      "Read the whole contest statement",
+      "A contest problem describes inputs, outputs, and limits on their size. Suppose it asks for the first repeated word in a list. A valid program needs to parse the input, preserve the requested order, and handle a long list within the time limit. AlphaCode gives the statement to a trained code model and samples possible programs from it.",
+      "Several programs can solve a problem with different algorithms. The example outputs only give preliminary evidence.",
+      "flow",
+      [
+        "Statement",
+        "Examples",
+        "Candidate"
+      ],
+      [
+        "Read exactly what inputs, outputs, and constraints are stated.",
+        "Use the provided examples to check the required conventions.",
+        "Produce candidate programs that might implement the required behavior."
+      ]
+    ],
+    [
+      "Reject drafts that fail public tests",
+      "The model can sample many different programs for the same statement. Some produce nonsense or use a wrong assumption. Running the public example tests removes candidates that already fail the cases everyone can see. Survivors deserve further consideration, yet different candidates can pass the same examples while disagreeing about an unseen input.",
+      "The filter improves use of the submission budget. It cannot prove that all remaining solutions are correct.",
+      "filter",
+      [
+        "Drafts",
+        "Run tests",
+        "Survivors"
+      ],
+      [
+        "Draw many candidate programs using the trained model's output distribution.",
+        "Execute each candidate on the examples supplied with the problem.",
+        "Keep programs that behave correctly on those published cases."
+      ]
+    ],
+    [
+      "Spend submissions on different behavior",
+      "Sending near-identical survivors wastes chances when their common strategy is wrong. AlphaCode groups remaining programs by their outputs on additional inputs. A representative from one group may use a different interpretation from a representative in another group. Choosing distinct groups therefore covers more plausible behaviors within the fixed number of allowed submissions.",
+      "Two programs with very different spelling can produce the same outputs and land together.",
+      "fork",
+      [
+        "Survivors",
+        "Cluster A",
+        "Cluster B"
+      ],
+      [
+        "Run survivors on extra inputs to expose differences in behavior.",
+        "Group programs that produce the same kinds of outputs.",
+        "Choose representatives so several different behaviors reach the final judge."
+      ]
+    ],
+    [
+      "Pretrain on code and specialize for contests",
+      "The system uses encoder-decoder Transformers. It pretrains on public source code and then fine-tunes on competitive programming problems paired with submitted solutions. The CodeContests collection includes natural-language statements, public and private tests, and correct and wrong programs where available. The contest examples make the later sampling distribution more relevant to difficult algorithmic puzzles.",
+      "Metadata conditioning and tailored sampling are additional choices. They help shape the candidates drawn from the model.",
+      "stack",
+      [
+        "Public code",
+        "Contest data",
+        "Samples"
+      ],
+      [
+        "Learn broad programming patterns from a large source-code corpus.",
+        "Adapt the model to contest statements and their submitted programs.",
+        "Sample many candidate solutions for a problem from the trained model."
+      ],
+      9,
+      "§4, Figure 4"
+    ],
+    [
+      "Distinguish samples from allowed submissions",
+      "AlphaCode first filters using example tests. It groups surviving candidates by their behavior on generated inputs and tries to avoid spending the budget on many programs from one group. The 10@k metric means draw up to k candidates and submit up to ten selected programs to the hidden tests. It tests both search quality and the system's selection rule.",
+      "By contrast, pass at k credits any correct candidate among all draws. That gives extra information unavailable when real submissions are scarce.",
+      "filter",
+      [
+        "Draw many",
+        "Group drafts",
+        "Ten entries"
+      ],
+      [
+        "Use public cases to discard a large set of already failing candidates.",
+        "Group the surviving behaviors to avoid redundant guesses in the final set.",
+        "Submit representatives and let unseen tests determine which actually solve the task."
+      ],
+      13,
+      "§§4.5–4.6, Filtering and clustering"
+    ],
+    [
+      "Compare contest rank and held-out solve rate",
+      "The authors simulate ten Codeforces competitions and submit chosen programs to the platform. Under their estimated time and submission penalties, AlphaCode averages a top 54.3% placement. Table 5 separately reports a 29.6% held-out CodeContests solve rate for the 41B model with clustering, using up to 100,000 candidate samples and ten selected submissions per problem.",
+      "A contest rank reflects difficulty, opponent performance, and penalty assumptions. A solve rate answers a different question.",
+      "route",
+      [
+        "Ten contests",
+        "Judge",
+        "Percentile"
+      ],
+      [
+        "Simulate ten contests against the participating human competitors.",
+        "Use the platform's hidden tests to judge selected program submissions.",
+        "Report top 54.3% under the estimated contest scoring protocol."
+      ],
+      14,
+      "§5.1, Table 4"
+    ],
+    [
+      "Understand the scale and limits of search",
+      "More samples make it more likely that a good solution appears, but require significant generation and execution. Figure 6 plots solve rate as the sample budget changes. The selection pipeline helps the system benefit from more draws while keeping the number of final submissions small. Results depend on the model, the tests, and whether generated inputs separate behaviors.",
+      "An inefficient algorithm can pass easy examples and still fail the judge on large inputs. Behavioral diversity cannot replace coverage.",
+      "stack",
+      [
+        "More draws",
+        "More tests",
+        "Costs"
+      ],
+      [
+        "Larger sample budgets produce more possible answers to consider.",
+        "Filtering and clustering make that wider search manageable within ten submissions.",
+        "Compute still grows as the system generates and evaluates more programs."
+      ],
+      16,
+      "§5.3, Figure 6"
+    ]
+  ],
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Reported result"
+    ],
+    [
+      "Contest placement",
+      "10 simulated Codeforces contests",
+      "Top 54.3%"
+    ],
+    [
+      "Held-out solve rate",
+      "41B with clustering, 10 of 100,000 candidates",
+      "29.6%"
+    ],
+    [
+      "Validation solve rate",
+      "41B with clustering, 10 of 1,000,000 candidates",
+      "34.2%"
+    ]
+  ],
+  "intro": "You have time to try thousands of solutions to a programming puzzle but the contest allows only a few submissions. How do you decide which candidates deserve a chance?",
+  "aside": [
+    "Rank is better when smaller",
+    "The 54.3% ranking is the fraction of contestants ahead in the estimated setup, so a smaller percentage would place the system higher. It is not the fraction of test problems solved."
+  ],
+  "takeaway": "AlphaCode finds contest solutions by sampling many programs, filtering observable failures, and submitting representatives of different behaviors.",
+  "everyday": [
+    "Which recipes should enter the bake-off?",
+    "A bakery can test many drafts at home but is allowed only two entries in the contest.",
+    "Throw out the burnt cakes and choose two genuinely different recipes, just as AlphaCode filters and groups candidate programs."
+  ],
+  "tile": [
+    "filter",
+    [
+      "Recipes",
+      "Taste",
+      "Enter"
+    ],
+    [
+      "Bake several practice recipes",
+      "Reject obvious failures",
+      "Enter distinct survivors"
+    ]
+  ],
+  "check": [
+    "All surviving candidates print the same outputs on every generated input. Will submitting ten of their variants offer much diversity?",
+    "The observed behaviors are identical, so those tests give no evidence that the variants hedge different mistakes. A richer set of test inputs or a different behavior group would make the submissions less redundant."
+  ]
+}

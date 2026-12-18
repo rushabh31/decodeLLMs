@@ -1,0 +1,187 @@
+{
+  "id": "voyager",
+  "name": "Voyager",
+  "title": "VOYAGER: An Open-Ended Embodied Agent with Large Language Models",
+  "authors": "Guanzhi Wang et al.",
+  "concept": "Reusable skills",
+  "headline": "How Does a Game Agent Keep Learning?",
+  "sections": [
+    [
+      "Choose a goal from the inventory",
+      "Voyager explores Minecraft, a game where tools unlock new materials. It sees a report of its inventory and surroundings. A language model proposes a task that fits the current situation and promotes exploration. If the explorer has wood and no pickaxe, a useful next task is to craft a wooden pickaxe before trying to mine stone.",
+      "This goal is chosen while playing. A human does not have to supply every next task.",
+      "route",
+      [
+        "Planks",
+        "Pickaxe",
+        "Stone"
+      ],
+      [
+        "Read the available planks and the missing tools.",
+        "Choose a small goal that opens another part of the world.",
+        "Use the result to decide what the explorer can attempt next."
+      ]
+    ],
+    [
+      "Let a failed attempt change the plan",
+      "The model writes a short program for the next task using commands the game interface already provides. The game returns observations and reports errors. Suppose a crafting attempt fails because the player has too few planks. The next model call can see the shortfall and rewrite the program to get more wood before trying the recipe again.",
+      "The feedback can expose a missing ingredient, an unavailable resource, or a mistake in the generated program.",
+      "loop",
+      [
+        "Try code",
+        "Read failure",
+        "Repair"
+      ],
+      [
+        "Generate a candidate program that tries to make the chosen tool.",
+        "Read the inventory and errors produced when the program runs.",
+        "Revise the candidate using the observed reason for the failure."
+      ]
+    ],
+    [
+      "Save the steps only after success",
+      "A second prompt checks whether the attempt achieved its goal using the reported game state. When it verifies a useful action, Voyager saves its program and a short description in a skill library. Later, a task about stone can retrieve a relevant pickaxe skill. Now the explorer can reuse several actions together rather than regenerate every individual command.",
+      "A program in the library is an external record. The language model's weights stay fixed.",
+      "search",
+      [
+        "New goal",
+        "Find skill",
+        "Reuse"
+      ],
+      [
+        "Ask which stored abilities could help with the current goal.",
+        "Search the written skill descriptions for a matching ability.",
+        "Supply the saved program so the explorer can combine it with new actions."
+      ]
+    ],
+    [
+      "Separate open-ended task choice from execution",
+      "The automatic curriculum combines the observed world state with the record of completed and failed tasks. Its prompt seeks a task that is feasible now and increases exploration. The program generator handles how to achieve that goal. A separate verification prompt evaluates the result. This division makes goal selection, execution, and judgment visible as different steps.",
+      "A new material in the inventory is useful evidence for a mining goal. A vague observation may be less reliable.",
+      "fork",
+      [
+        "World state",
+        "Novel goal",
+        "Verifier"
+      ],
+      [
+        "Read inventory, nearby objects, and the completed task history.",
+        "Propose a reachable task that could teach a new skill.",
+        "Check the resulting state against the actual proposed task."
+      ],
+      3,
+      "§2.1, Figure 3"
+    ],
+    [
+      "Retrieve code through its description",
+      "Voyager represents a successful skill as executable code plus a textual description. It embeds the description as a numerical vector for retrieval. For a current goal, it retrieves skills described as relevant and exposes their code while generating a new program. A higher-level mining skill can call a lower-level crafting skill, so the library can support increasingly elaborate plans.",
+      "Description similarity helps select code, but the returned skill can still fail if the new situation lacks its prerequisites.",
+      "merge",
+      [
+        "Goal text",
+        "Skill notes",
+        "Programs"
+      ],
+      [
+        "Convert the current task and prior descriptions into searchable vectors.",
+        "Retrieve stored skills whose descriptions fit the current goal.",
+        "Include their executable routines when composing a new action."
+      ],
+      4,
+      "§2.2, Figure 4"
+    ],
+    [
+      "Compare exploration on a fixed trial budget",
+      "Table 1 follows three runs per method with at most 160 prompting iterations. Voyager reaches the wooden tool milestone in an average of six prompts and the iron tool milestone in 21. It reaches diamond in one of three runs. Figure 7 separately analyzes map traversal, and the authors report 2.3 times the travel distance of comparison agents.",
+      "A prompting iteration measures a model decision cycle. It does not directly measure elapsed play time.",
+      [
+        "bars",
+        [
+          92.0,
+          7.0,
+          6.0
+        ]
+      ],
+      [
+        "AutoGPT",
+        "No library",
+        "Voyager"
+      ],
+      [
+        "AutoGPT averaged 92 prompts to reach the wooden tool milestone.",
+        "Voyager without its skill library averaged seven prompts for wood.",
+        "Full Voyager averaged six prompts for wood across three runs."
+      ],
+      7,
+      "§3.3, Table 1 and Figure 7"
+    ],
+    [
+      "Take skills into an unfamiliar world",
+      "To test transfer, the authors put the agent in a new world and assign tasks it did not receive during the original exploration. A library learned earlier gives the model routines it can use in the new terrain. The report distinguishes this reuse from training a new model on the target task. Existing routines still need to match available resources.",
+      "The experiment uses a high-level game interface and structured observations. It leaves pixel perception and manual control largely outside the test.",
+      "route",
+      [
+        "Old world",
+        "New task",
+        "New world"
+      ],
+      [
+        "Carry the library from exploration into a freshly generated world.",
+        "Assign a task that was not previously given to the explorer.",
+        "Check if reusable routines still help in the changed surroundings."
+      ],
+      8,
+      "§3.3, Table 2 and Figure 8"
+    ]
+  ],
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Reported result"
+    ],
+    [
+      "Wooden tools",
+      "Mean across three runs",
+      "Voyager 6 prompts, AutoGPT 92"
+    ],
+    [
+      "Iron tools",
+      "Mean across three runs",
+      "Voyager 21 prompts, AutoGPT 135"
+    ],
+    [
+      "Diamond tools",
+      "160 prompts maximum per run",
+      "Voyager 1 of 3 runs"
+    ]
+  ],
+  "intro": "An explorer has a few wooden planks and no stone tools. How can it choose a reachable goal, learn the steps, and carry those steps into a new world?",
+  "aside": [
+    "What the speed ratio compares",
+    "For wooden tools, AutoGPT took 92 prompting iterations on average and Voyager took six. Dividing 92 by six gives about 15.3. That compares the recorded decision cycles to the same milestone."
+  ],
+  "takeaway": "Voyager builds reusable programs by proposing reachable goals, revising actions from feedback, and saving verified successes.",
+  "everyday": [
+    "What can you carry into a new kitchen?",
+    "You write down a breakfast routine only after it works in your first kitchen.",
+    "At a different stove, your saved routine helps you start, but you still need the right ingredients and cookware."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Cook",
+      "Check",
+      "Save"
+    ],
+    [
+      "Try a breakfast recipe",
+      "Taste the finished dish",
+      "Keep the routine if it works"
+    ]
+  ],
+  "check": [
+    "A stored skill carves wood, but the new world has no wood nearby. Why might the library still help, and what must change?",
+    "The library can retain the carving routine for later. The curriculum must first choose a task that makes wood available, or find another way to reach the goal. Retrieval does not remove environmental prerequisites."
+  ]
+}

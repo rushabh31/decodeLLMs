@@ -1,0 +1,187 @@
+{
+  "id": "mamba",
+  "name": "Mamba",
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "authors": "Albert Gu and Tri Dao",
+  "concept": "Selective state spaces",
+  "headline": "Which words should a running memory keep?",
+  "intro": "Imagine reading “Gate B7” in a long station announcement, then hearing weather and timetable details. When someone asks which gate, you need B7 and very little of the intervening speech. Mamba makes the current input help decide what survives in a running memory.",
+  "sections": [
+    [
+      "Replace the growing history with a state",
+      "A state is a set of numbers that carries useful information forward. A simple toy reader stores the gate code as one scalar, with 7 standing for B7. Each new word gets an opportunity to update the number. The model can read from that state to predict the next token without carrying an individually addressable key and value for every earlier token.",
+      "A real state holds many learned features, and a fixed-size representation can lose details. The exercise isolates its running update.",
+      "loop",
+      [
+        "Gate B7",
+        "State 7",
+        "Next word"
+      ],
+      [
+        "Encode a useful part of the announcement in the running state.",
+        "Carry that state forward as the next piece of input arrives.",
+        "Use the current state to produce features for the next prediction."
+      ]
+    ],
+    [
+      "Choose when a new word can write",
+      "In a toy update, suppose the stored state contributes with weight 0.9 and the current input with weight 0.1. An intervening word with input zero leaves 6.3 of a stored 7. Repeating that rule through a long list would erode the gate clue. A selective update can recognize likely filler and use a weight close to one on the state instead.",
+      "A new gate assignment could do the opposite and rewrite the state quickly. Mamba learns those input-dependent choices from its training objective.",
+      "fork",
+      [
+        "State 7",
+        "Filler word",
+        "New gate"
+      ],
+      [
+        "Start from the gate code saved by the previous meaningful input.",
+        "Keep nearly all of the state when the next word adds little.",
+        "Replace old features more quickly when the announcement clearly gives a new gate."
+      ]
+    ],
+    [
+      "Let the next word choose what to read",
+      "The same state could contain information about the gate and the departure time. Reading out the gate should emphasize a different group of entries than reading out the time. A state-space layer uses an output projection to mix entries into features. Mamba allows that projection to change with the current input, so a gate-related token can pull a different mix.",
+      "The model does not expose a named gate register. Gate and time are examples of information the features can learn to represent.",
+      "merge",
+      [
+        "State",
+        "Read weights",
+        "Output"
+      ],
+      [
+        "The compact state holds several learned features from the previous inputs.",
+        "The current input helps choose how strongly to read each feature.",
+        "The resulting mixture becomes this layer’s output for the current token."
+      ]
+    ],
+    [
+      "Compute selective coefficients from the input",
+      "Mamba uses a learned transition matrix A with input-dependent quantities named B, C and delta. B controls what the current input writes and C controls the readout. Delta sets an effective step size. Before applying the recurrence, discretization turns the continuous transition into a discrete one. In a scalar negative-A example, exp(delta times A) is near one when delta is small.",
+      "A larger delta reduces retention for that negative scalar transition. Algorithm 2 spells out which coefficients depend on the input, and the gate analogy is formalized in the paper’s scalar special case.",
+      "flow",
+      [
+        "Input token",
+        "B, C, delta",
+        "New state"
+      ],
+      [
+        "Learned projections derive input, readout and step-size coefficients from the current token.",
+        "Discretization converts the continuous dynamics into a transition for this particular step.",
+        "Apply that transition to the carried state, then read the resulting state."
+      ],
+      6,
+      "§3.2, Algorithm 2 and Figure 2"
+    ],
+    [
+      "Combine neighboring updates for parallel training",
+      "A transition of the form state out equals a times state in plus b can be combined with the next transition. If the first maps h to 0.5h + 2 and the second maps it to 0.25h + 1, together they map it to 0.125h + 1.5. A parallel scan combines these summaries in a tree to recover the state at every prefix.",
+      "Mamba fuses the scan and related operations to avoid writing the expanded state for every token to large GPU memory. During generation it updates the state one token at a time.",
+      "tree",
+      [
+        "All prefixes",
+        "First pair",
+        "Second pair"
+      ],
+      [
+        "Represent each recurrence step as a small composable affine transformation.",
+        "Combine neighboring transformations while preserving their order in the sequence.",
+        "Reuse those summaries to compute the states needed at all training positions."
+      ],
+      7,
+      "§3.3.2, hardware-aware state expansion"
+    ],
+    [
+      "Remove selection and try the same copying test",
+      "Selective Copying hides useful symbols at irregular positions among fillers. The test checks whether a model reproduces the meaningful symbols. In Table 1 the Mamba block with S6, its selective state-space layer, reaches 99.8% accuracy. In the same block, replacing that layer with a time-invariant S4 gives 56.4%, and replacing it with Hyena gives 28.4%.",
+      "This controlled toy task probes the selection mechanism. It does not measure general question answering or open-ended writing.",
+      [
+        "bars",
+        [
+          99.8,
+          56.4,
+          28.4
+        ]
+      ],
+      [
+        "Mamba S6",
+        "Mamba S4",
+        "Mamba Hyena"
+      ],
+      [
+        "The Mamba architecture with selection reaches 99.8 percent copying accuracy.",
+        "Putting S4 inside the same architecture yields 56.4 percent copying accuracy.",
+        "Putting Hyena inside the architecture yields 28.4 percent on this task."
+      ],
+      11,
+      "§4.1, Table 1"
+    ],
+    [
+      "Account for work as the sequence grows",
+      "At each inference step Mamba updates a fixed-size state per layer. Doubling a sequence from 1,000 tokens to 2,000 requires about twice as many updates of that same kind. With dense attention, moving across the whole sequence introduces many more token pairs. Mamba’s hardware-aware scan is designed to keep its linear operation count useful in practice.",
+      "Figure 8 measures training kernels and generation throughput in specific setups. Linear work is a scaling statement about sequence length and does not guarantee accuracy on arbitrary long documents.",
+      "stack",
+      [
+        "One step",
+        "Same state",
+        "More tokens"
+      ],
+      [
+        "Carry only the state the recurrence requires for the next token.",
+        "Keep the same state size as more tokens pass through the model.",
+        "Run more updates as the sequence grows without opening a square grid."
+      ],
+      15,
+      "§4.5, Figure 8"
+    ]
+  ],
+  "aside": [
+    "Check the composed update",
+    "Start at h = 8. Applying 0.5h + 2 gives 6, then 0.25h + 1 gives 2.5. The combined update 0.125h + 1.5 also gives 2.5."
+  ],
+  "takeaway": "Mamba uses input-dependent state updates and a hardware-aware scan to process long sequences with work that grows linearly in sequence length.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Selective Copying accuracy",
+      "Mamba block with S6",
+      "99.8%"
+    ],
+    [
+      "Selective Copying accuracy",
+      "Mamba block with S4",
+      "56.4%"
+    ],
+    [
+      "Selective Copying accuracy",
+      "Mamba block with Hyena",
+      "28.4%"
+    ]
+  ],
+  "everyday": [
+    "What should you write down during a station announcement?",
+    "Write the gate and departure time, ignore the weather, then revise the gate only when the announcer changes it.",
+    "The note is like the running state. Each new input can tell Mamba what to retain, change or read."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Gate B7",
+      "Weather",
+      "Gate C2"
+    ],
+    [
+      "Write the first gate",
+      "Carry the gate past filler",
+      "Update only on a gate change"
+    ]
+  ],
+  "check": [
+    "What happens if every meaningless token forces the same rapid overwrite as a gate change?",
+    "The gate clue can be erased before the answer is needed. Selective transitions let the model distinguish an update-worthy cue from filler."
+  ]
+}

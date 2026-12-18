@@ -1,0 +1,194 @@
+{
+  "id": "mmlu",
+  "name": "MMLU",
+  "title": "Measuring Massive Multitask Language Understanding",
+  "authors": "Dan Hendrycks et al.",
+  "concept": "Broad subject knowledge",
+  "headline": "What does one exam score hide?",
+  "intro": "Imagine a student who can identify the flaw in a history argument but guesses on a basic equation. A single score can hide both traits. MMLU gives a language model many short multiple-choice exams and reports how well it selects answers across different subject areas.",
+  "sections": [
+    [
+      "Turn knowledge into a choice",
+      "Consider a toy physics question asking which object accelerates when its net force is nonzero. Four answer statements make the grading exact. A model sees the question and choices, then picks a letter. Repeating that arrangement with economics, history, and many other subjects provides a common scoring method across very different kinds of knowledge.",
+      "A correct letter can reflect recall, reasoning, or a guess. The benchmark observes the choice.",
+      "tokens",
+      [
+        "Question",
+        "Four choices",
+        "One letter"
+      ],
+      [
+        "A physics problem gives the setting and asks what follows.",
+        "Four options place plausible alternatives next to the correct choice.",
+        "The predicted letter is compared against the dataset answer key."
+      ]
+    ],
+    [
+      "Give examples with a defined role",
+      "A few-shot prompt can start with solved questions from the same subject. Begin with several examples of physics questions plus their correct letters, then present a new physics question with its answer left blank. The examples establish how to reply and demonstrate the kind of problem. The new answer still has to be predicted.",
+      "In-context examples appear in the prompt and do not change the evaluated model’s weights.",
+      "stack",
+      [
+        "Solved items",
+        "New question",
+        "Answer slot"
+      ],
+      [
+        "Worked items display the multiple-choice format with their answer letters.",
+        "An unseen question appears below those examples within the same subject.",
+        "The language model predicts the letter that fills the empty slot."
+      ]
+    ],
+    [
+      "Keep the subject visible",
+      "If a toy score combines 80 correct out of 100 history items and 40 out of 100 physics items, the total is 60%. That number summarizes both exams but hides the 40-point gap. MMLU reports both broad discipline and individual task results so readers can discover what contributes to the aggregate.",
+      "The overall statistic can move because performance changes in already strong subjects.",
+      [
+        "bars",
+        [
+          80,
+          40,
+          60
+        ]
+      ],
+      [
+        "History",
+        "Physics",
+        "Combined"
+      ],
+      [
+        "The toy history exam reaches eighty correct answers per hundred.",
+        "The toy physics exam reaches forty correct answers per hundred.",
+        "The example combined score is sixty percent with equal test sizes."
+      ]
+    ],
+    [
+      "Understand the benchmark splits",
+      "The paper compiled 57 subjects from publicly available exams and other practice sources. Each subject provides five few-shot development questions, and the total validation and test sets contain 1,540 and 14,079 items respectively. Validation can guide configuration, while using the test answers for that purpose would compromise the test as a held-out check.",
+      "The benchmark spans different levels within some subjects, as well as different subject domains.",
+      "stack",
+      [
+        "Five demos",
+        "Validation",
+        "Test set"
+      ],
+      [
+        "Five worked items per subject can appear above a test question.",
+        "The validation set is available for tuning an evaluation procedure.",
+        "Held-out test answers supply the final grade for that procedure."
+      ],
+      3,
+      "§3, A Multitask Test"
+    ],
+    [
+      "Read the distribution behind the mean",
+      "For GPT-3 X-Large in the paper’s few-shot setup, the broad scores range from 36.7% in STEM to 50.4% in social science. Figure 6 zooms into tasks to show still larger variation. Procedure-heavy problems can require executing several steps, so a model that recalls related facts can still select the wrong answer.",
+      "Uneven performance suggests which capabilities to inspect. Item-level causes need more evidence than the chart supplies.",
+      "fork",
+      [
+        "One model",
+        "STEM",
+        "Social sci"
+      ],
+      [
+        "The same few-shot model attempts exams across all the subjects.",
+        "STEM combines disciplines with many procedural and calculation-heavy benchmark tasks.",
+        "Social science is a separate broad category with a higher score here."
+      ],
+      6,
+      "§4.2, Figure 6"
+    ],
+    [
+      "Read the historical scores in context",
+      "The reported few-shot GPT-3 X-Large score is 43.9% across the full test, compared with the 25% expectation from uniform guessing over four choices. The paper estimates expert-level accuracy of 89.8% using high-percentile exam statistics where available and educated guesses elsewhere. This is a proxy assembled across source exams and should be interpreted as such.",
+      "Large models improved markedly in this evaluation. The table alone cannot separate prior exposure, factual knowledge, and reasoning.",
+      [
+        "bars",
+        [
+          25,
+          43.9,
+          89.8
+        ]
+      ],
+      [
+        "Chance",
+        "GPT-3 XL",
+        "Expert est."
+      ],
+      [
+        "Uniform random answers yield an expected twenty five percent score.",
+        "Few-shot GPT-3 X-Large achieved forty three point nine percent overall.",
+        "The estimated expert proxy is eighty nine point eight percent."
+      ],
+      5,
+      "§4.1, Table 1, expert estimate in §3"
+    ],
+    [
+      "Compare predicted confidence with accuracy",
+      "The authors compare GPT-3’s average confidence in its chosen answer with its actual performance by subject. A topic with high predicted answer probabilities and low correctness produces a large mismatch. Figure 8 shows that the order of topics by confidence can differ substantially from their order by accuracy, even though the questions share a multiple-choice format.",
+      "Calibration is a separate property from choosing the most likely answer.",
+      "merge",
+      [
+        "Letter score",
+        "Correctness",
+        "Calibration"
+      ],
+      [
+        "Record the probability the model assigns to its chosen letter.",
+        "Compare the chosen letter to the answer key across questions.",
+        "Matching average confidence to realized accuracy tests calibration by subject."
+      ],
+      7,
+      "§4.2, Figure 8"
+    ]
+  ],
+  "aside": [
+    "What does a weighted average count?",
+    "In a toy test with 100 history questions at 80% and 300 physics questions at 40%, 200 out of 400 are correct. The overall score is 50%, while the unweighted subject mean is 60%."
+  ],
+  "takeaway": "MMLU uses standardized multiple-choice questions across 57 subjects to reveal both broad model performance and subject-level gaps.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Average weighted accuracy",
+      "GPT-3 X-Large, few-shot",
+      "43.9%"
+    ],
+    [
+      "Average weighted accuracy",
+      "UnifiedQA under distribution shift",
+      "48.9%"
+    ],
+    [
+      "Expert accuracy estimate",
+      "From source exam evidence and estimates",
+      "89.8%"
+    ]
+  ],
+  "everyday": [
+    "What should a school report from its exams?",
+    "A school gives several exams with the same multiple-choice format, from history to algebra.",
+    "Keep the consistent overall grade and the separate subjects so students can see what needs practice."
+  ],
+  "tile": [
+    "stack",
+    [
+      "Exams",
+      "Grade",
+      "Subjects"
+    ],
+    [
+      "Give different subject exams",
+      "Count total correct answers",
+      "Inspect the individual grades"
+    ]
+  ],
+  "check": [
+    "What if two models both score 60% overall?",
+    "Compare the subject scores, test-set item counts, and confidence. They may reach the same overall score while succeeding on very different questions."
+  ]
+}

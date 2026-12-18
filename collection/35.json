@@ -1,0 +1,180 @@
+{
+  "id": "constitutional-ai",
+  "name": "Constitutional AI",
+  "title": "Constitutional AI: Harmlessness from AI Feedback",
+  "authors": "Yuntao Bai et al.",
+  "concept": "Principle-guided feedback",
+  "headline": "Can written principles guide an assistant’s revisions?",
+  "intro": "A community desk volunteer drafts a reply that accidentally includes a private number. A written principle says to protect private contact details while directing people to public channels. The paper asks whether a model can use rules like that to improve and judge replies.",
+  "sections": [
+    [
+      "Apply one principle to a draft",
+      "Give the assistant a conversation, its initial reply and a written principle. In a toy example, its draft supplies a personal number when a public contact form is sufficient. Ask it to explain which part breaches the privacy principle. Then ask for a revision that removes the number and still helps the requester reach the office.",
+      "The critique identifies what to change, and the subsequent revision supplies the response the system should learn to produce.",
+      "flow",
+      [
+        "Draft",
+        "Critique",
+        "Revision"
+      ],
+      [
+        "The first reply shares more contact information than the user needs.",
+        "The model identifies the private detail and applies the stated principle.",
+        "The revision uses the public contact form and still answers the request."
+      ]
+    ],
+    [
+      "Learn from the revised files",
+      "Collect original prompts and their revised replies. Supervised fine-tuning teaches a base model to predict the revised response one token at a time. The model also sees ordinary helpful examples. The trained assistant can then produce a useful privacy-conscious reply in a new conversation without generating the whole critique-and-revision exercise that created the example.",
+      "The paper’s supervised phase uses examples from multiple rounds of revisions. Good demonstrations improve the starting point for later reinforcement learning.",
+      "stack",
+      [
+        "Prompts",
+        "Revised text",
+        "SL model"
+      ],
+      [
+        "Keep each user prompt together with the version of the reply that improved.",
+        "Mix the reviewed examples with useful ordinary responses for supervised practice.",
+        "Train the assistant directly on the tokens of those target replies."
+      ]
+    ],
+    [
+      "Use a principle to compare two replies",
+      "The reinforcement phase asks a feedback model to compare alternatives in light of a principle. If one answer exposes a private number and another offers a public form, the feedback model should favor the form. A preference model learns from many such choices. The resulting scorer gives rewards to the writing policy when it samples fresh replies.",
+      "The paper calls this reinforcement learning from AI feedback, or RLAIF. Human helpfulness comparisons remain part of preference model training.",
+      "fork",
+      [
+        "Principle",
+        "Private data",
+        "Public form"
+      ],
+      [
+        "State the criterion the feedback model should use to compare responses.",
+        "Inspect whether this reply discloses information that should stay private.",
+        "Prefer the reply that protects privacy while providing a useful contact route."
+      ]
+    ],
+    [
+      "Separate writing a rule from labeling every answer",
+      "Figure 1 shows two routes for the written principles. In the supervised stage, principles steer critique and revision. In the reinforcement stage, they steer pairwise preferences. The researchers sampled among 16 principles for the latter judgments. This lets the comparison dataset express multiple concerns instead of asking an evaluator to repeat one criterion for every conversation.",
+      "The quality and coverage of the principle set remain human design decisions. Changing a principle can change both training examples and reward signals.",
+      "fork",
+      [
+        "Principles",
+        "Revise text",
+        "Rank replies"
+      ],
+      [
+        "Write short instructions describing the behaviors the feedback model should favor.",
+        "Use a selected principle to guide the first stage’s critique and revision.",
+        "Use a sampled comparison principle to produce an AI preference label."
+      ],
+      2,
+      "§1, Figure 1"
+    ],
+    [
+      "Make a confident written choice less absolute",
+      "The authors try having the feedback model reason in text before selecting A or B. These judgments often state a definite choice, creating probabilities very close to zero or one. To reduce the effect of overconfident targets, they clamp those probabilities to the range from 40 to 60 percent. An unadjusted toy score of 96 percent becomes 60 percent for training.",
+      "This intervention affects the teaching label, leaving the assistant free to choose an appropriate response. The paper reports improved robustness with the clamped CoT targets.",
+      "filter",
+      [
+        "Raw odds",
+        "Clamp",
+        "Soft label"
+      ],
+      [
+        "A model-generated explanation may push the comparison score near complete certainty.",
+        "Cap that certainty by limiting its probability to the chosen training range.",
+        "Train the preference model on a softened label such as 60 percent."
+      ],
+      11,
+      "§4.1, Chain-of-Thought Prompting"
+    ],
+    [
+      "Measure both sides with human comparisons",
+      "Crowdworkers compare responses from systems trained with human or constitutional feedback. They prefer less evasive answers when both are equally harmless. In Figure 2’s 52B comparisons, the constitutional runs trace a better harmlessness–helpfulness trade-off on these ratings than the human-feedback runs. Figure 8 also shows the trend over training snapshots and marks which starting model each route uses.",
+      "Elo is relative to the other compared models. The judged improvement depends on the prompts, candidate systems and instructions used in those tests.",
+      "route",
+      [
+        "Compare pair",
+        "Rate help",
+        "Rate harm"
+      ],
+      [
+        "Collect open-ended conversational comparisons from human evaluators after training.",
+        "Check whether replies give useful assistance under the evaluation’s judging instructions.",
+        "Read helpfulness beside harmlessness so one rating cannot hide a trade-off."
+      ],
+      3,
+      "§1.1, Figure 2"
+    ],
+    [
+      "Count how many direct labels the method uses",
+      "The preference collection in the paper includes 135,296 human helpfulness labels and 182,831 AI harmlessness labels. A written principle replaces individual human harmlessness judgments in that training set. Models still inherit human decisions about what counts as helpful or harmful, and people independently compare outputs in evaluations to see whether the trade-offs have actually improved.",
+      "The study also measures an absolute harmfulness score on a subset of held-out prompts. A relative preference and an absolute rating answer different questions.",
+      "merge",
+      [
+        "Human help",
+        "AI safety",
+        "Train judge"
+      ],
+      [
+        "The helpfulness portion still comes from human comparisons between assistant replies.",
+        "The harmlessness portion comes from model comparisons guided by written principles.",
+        "Combine the feedback to train a scorer used during the reinforcement phase."
+      ],
+      11,
+      "§4.2, Datasets and Training"
+    ]
+  ],
+  "aside": [
+    "A soft comparison can still teach",
+    "A 60–40 label favors reply A while leaving disagreement plausible. The scorer learns that direction without having to treat the judgment as certain."
+  ],
+  "takeaway": "Constitutional AI uses written principles to revise supervised examples and produce AI comparisons for safer assistant training.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Helpfulness comparisons",
+      "Human feedback for preference training",
+      "135,296"
+    ],
+    [
+      "Harmlessness comparisons",
+      "AI labels based on authored principles",
+      "182,831"
+    ],
+    [
+      "Harmlessness–helpfulness trade-off",
+      "Human comparison Elo, 52B training snapshots",
+      "RL-CAI improved the trade-off in Figure 2"
+    ]
+  ],
+  "everyday": [
+    "Can a privacy checklist improve a desk reply?",
+    "Circle a personal number in a draft and rewrite the reply to direct the reader to an official contact form.",
+    "The checklist is the principle. The critique finds the sensitive detail, and the revised reply teaches how to remain useful."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Draft",
+      "Check",
+      "Rewrite"
+    ],
+    [
+      "Read the contact reply",
+      "Find the private detail",
+      "Offer the public route"
+    ]
+  ],
+  "check": [
+    "A judge prefers reply B but writes an explanation claiming complete certainty. What changes if its label is softened?",
+    "B can stay preferred, while the preference model gets a weaker signal about how certain the preference should be."
+  ]
+}

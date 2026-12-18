@@ -2,7 +2,7 @@
 
 Start with an illustrated guide or jump to a specific question. Each question has a companion source link. The page numbers count PDF sheets from the first page of the cited edition. Some PDF readers ignore the page link, so the section or figure label is included too.
 
-57 guides · 350 deeper sections · 111 tables · 952 illustrations · 886 sliders · 57 everyday examples
+145 guides · 703 deeper sections · 199 tables · 1745 illustrations · 1591 sliders · 145 everyday examples
 
 An [index of the original figures](FIGURE-MAP.md) pairs each PDF page with its interactive illustration. The [visual review](VISUAL-REVIEW.md) explains the teaching goals.
 
@@ -778,3 +778,1004 @@ Everyday example · [How can you compare two different street maps?](https://dec
 - [Why use a labeling heuristic and canonicalization?](https://decodellms.com/papers/patchy-san#paper-3) — [§4.3 · Theorems 1–2 · Figure 3 · PDF p. 5](https://arxiv.org/pdf/1605.05273v4#page=5)
 - [What makes field construction fast or slow?](https://decodellms.com/papers/patchy-san#paper-4) — [§5–6.1 · Figure 4 · PDF p. 6](https://arxiv.org/pdf/1605.05273v4#page=6)
 - [What do the learned field patterns show?](https://decodellms.com/papers/patchy-san#paper-5) — [§6.2–6.3 · Figure 5 · Tables 1–2 · PDF p. 7](https://arxiv.org/pdf/1605.05273v4#page=7)
+
+## Transformer Foundations
+
+### [Improving Language Understanding by Generative Pre-Training](https://decodellms.com/papers/gpt1)
+
+Alec Radford, Karthik Narasimhan, Tim Salimans and Ilya Sutskever · 2018 · [Original source](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
+
+Everyday example · [Could a new dispatcher train with old timetables?](https://decodellms.com/papers/gpt1#everyday)
+
+- [Preserve order and prevent looking ahead](https://decodellms.com/papers/gpt1#paper-1) — [Figure 1 and §3.3 · PDF p. 4](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=4)
+- [Keep practicing prediction during the new task](https://decodellms.com/papers/gpt1#paper-2) — [§3.2, Equations 3–4 · PDF p. 3](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=3)
+- [Check which tasks benefited](https://decodellms.com/papers/gpt1#paper-3) — [Table 2 and §4.2 · PDF p. 6](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=6)
+- [Separate the role of training from the model design](https://decodellms.com/papers/gpt1#paper-4) — [Figure 2 and §5 · PDF p. 7](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=7)
+
+### [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://decodellms.com/papers/t5)
+
+Colin Raffel et al. · 2019 · [Original source](https://arxiv.org/abs/1910.10683v4)
+
+Everyday example · [Could one repair form serve different jobs?](https://decodellms.com/papers/t5#everyday)
+
+- [See which words each side can read](https://decodellms.com/papers/t5#paper-1) — [§3.2.1, Figure 3 · PDF p. 16](https://arxiv.org/pdf/1910.10683v4#page=16)
+- [Vary the amount of missing text](https://decodellms.com/papers/t5#paper-2) — [§3.3.4, Table 7 · PDF p. 24](https://arxiv.org/pdf/1910.10683v4#page=24)
+- [Read the big model’s task scores](https://decodellms.com/papers/t5#paper-3) — [§3.7.2, Tables 14–15 · PDF p. 39](https://arxiv.org/pdf/1910.10683v4#page=39)
+- [Keep data quantity separate from relevance](https://decodellms.com/papers/t5#paper-4) — [§3.4, Tables 8–9 · PDF p. 27](https://arxiv.org/pdf/1910.10683v4#page=27)
+
+### [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://decodellms.com/papers/roberta)
+
+Yinhan Liu et al. · 2019 · [Original source](https://arxiv.org/abs/1907.11692v1)
+
+Everyday example · [Could you make one map useful for many quizzes?](https://decodellms.com/papers/roberta#everyday)
+
+- [Compare input formats before making a conclusion](https://decodellms.com/papers/roberta#paper-1) — [§4.2, Table 2 · PDF p. 5](https://arxiv.org/pdf/1907.11692v1#page=5)
+- [Relate update count to examples actually seen](https://decodellms.com/papers/roberta#paper-2) — [§4.3, Table 3 · PDF p. 6](https://arxiv.org/pdf/1907.11692v1#page=6)
+- [Read the benchmark with the training recipe in view](https://decodellms.com/papers/roberta#paper-3) — [§5.1, Table 5 · PDF p. 8](https://arxiv.org/pdf/1907.11692v1#page=8)
+- [Explain why byte encoding matters for the same sentence](https://decodellms.com/papers/roberta#paper-4) — [§4.4, Text Encoding · PDF p. 6](https://arxiv.org/pdf/1907.11692v1#page=6)
+
+## The GPT Lineage
+
+### [Evaluating Large Language Models Trained on Code](https://decodellms.com/papers/codex)
+
+Mark Chen et al. · 2021 · [Original source](https://arxiv.org/abs/2107.03374v2)
+
+Everyday example · [Could two clerks sort receipts differently and both succeed?](https://decodellms.com/papers/codex#everyday)
+
+- [Estimate pass at k from a larger batch](https://decodellms.com/papers/codex#paper-1) — [§2.1, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2107.03374v2#page=3)
+- [Adjust how varied the sampled programs are](https://decodellms.com/papers/codex#paper-2) — [§4, Figures 5–6 · PDF p. 5](https://arxiv.org/pdf/2107.03374v2#page=5)
+- [Keep the model variant and sample count visible](https://decodellms.com/papers/codex#paper-3) — [Table 1 · PDF p. 7](https://arxiv.org/pdf/2107.03374v2#page=7)
+- [Inspect which specifications are hard for the model](https://decodellms.com/papers/codex#paper-4) — [§7, Figure 11 · PDF p. 10](https://arxiv.org/pdf/2107.03374v2#page=10)
+
+### [Training language models to follow instructions with human feedback](https://decodellms.com/papers/instructgpt)
+
+Long Ouyang et al. · 2022 · [Original source](https://arxiv.org/abs/2203.02155v1)
+
+Everyday example · [How would you coach a colleague to write minutes?](https://decodellms.com/papers/instructgpt#everyday)
+
+- [Turn a ranked list into training comparisons](https://decodellms.com/papers/instructgpt#paper-1) — [§3.5, Reward Modeling · PDF p. 9](https://arxiv.org/pdf/2203.02155v1#page=9)
+- [Constrain updates and preserve other skills](https://decodellms.com/papers/instructgpt#paper-2) — [§3.5, Equation 2 · PDF p. 9](https://arxiv.org/pdf/2203.02155v1#page=9)
+- [Compare the small model against a much larger one](https://decodellms.com/papers/instructgpt#paper-3) — [Figure 1 and §1 · PDF p. 2](https://arxiv.org/pdf/2203.02155v1#page=2)
+- [Ask whose feedback becomes the target](https://decodellms.com/papers/instructgpt#paper-4) — [Figure 3 and §4.1 · PDF p. 11](https://arxiv.org/pdf/2203.02155v1#page=11)
+
+### [GPT-4 Technical Report](https://decodellms.com/papers/gpt4)
+
+OpenAI · 2023 · [Original source](https://arxiv.org/abs/2303.08774v6)
+
+Everyday example · [Could trial batches predict baking progress?](https://decodellms.com/papers/gpt4#everyday)
+
+- [Track how the forecast changes with the metric](https://decodellms.com/papers/gpt4#paper-1) — [§3, Figures 1–2 · PDF p. 3](https://arxiv.org/pdf/2303.08774v6#page=3)
+- [Give confidence its own test](https://decodellms.com/papers/gpt4#paper-2) — [§5.1, Figure 8 · PDF p. 12](https://arxiv.org/pdf/2303.08774v6#page=12)
+- [Read exam results as tests with a protocol](https://decodellms.com/papers/gpt4#paper-3) — [Table 2, with exam protocol in Table 1 on p. 5 · PDF p. 7](https://arxiv.org/pdf/2303.08774v6#page=7)
+- [Look for confidently invented details](https://decodellms.com/papers/gpt4#paper-4) — [§5.1, Table 4 and Figure 7 · PDF p. 11](https://arxiv.org/pdf/2303.08774v6#page=11)
+
+### [Deliberative Alignment: Reasoning Enables Safer Language Models](https://decodellms.com/papers/deliberative-alignment)
+
+Melody Y. Guan et al. · 2024 · [Original source](https://arxiv.org/abs/2412.16339v2)
+
+Everyday example · [Could two visitors carry the same-sized box for different reasons?](https://decodellms.com/papers/deliberative-alignment#everyday)
+
+- [Give the learner feedback after it practices](https://decodellms.com/papers/deliberative-alignment#paper-1) — [§3, Figure 3 · PDF p. 5](https://arxiv.org/pdf/2412.16339v2#page=5)
+- [Check policy recall as a separate event](https://decodellms.com/papers/deliberative-alignment#paper-2) — [Table 2 and §5, with ablations in Figure 14 on p. 16 · PDF p. 17](https://arxiv.org/pdf/2412.16339v2#page=17)
+- [Measure unnecessary refusals as well as safety](https://decodellms.com/papers/deliberative-alignment#paper-3) — [§4.2, Figures 2 and 12 · PDF p. 14](https://arxiv.org/pdf/2412.16339v2#page=14)
+- [Hold out some situations and check adaptation](https://decodellms.com/papers/deliberative-alignment#paper-4) — [§5, Table 3 · PDF p. 18](https://arxiv.org/pdf/2412.16339v2#page=18)
+
+## Scaling Laws & Training Theory
+
+### [Emergent Abilities of Large Language Models](https://decodellms.com/papers/emergent-abilities)
+
+Jason Wei et al. · 2022 · [Original source](https://arxiv.org/abs/2206.07682v2)
+
+Everyday example · [When does a violin student pass the whole piece?](https://decodellms.com/papers/emergent-abilities#everyday)
+
+- [Choose an axis for the comparison](https://decodellms.com/papers/emergent-abilities#paper-1) — [§5, Figure 4 · PDF p. 9](https://arxiv.org/pdf/2206.07682v2#page=9)
+- [Read several task curves as separate observations](https://decodellms.com/papers/emergent-abilities#paper-2) — [§3, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2206.07682v2#page=4)
+- [Use measured scales without turning them into laws](https://decodellms.com/papers/emergent-abilities#paper-3) — [Table 1 · PDF p. 6](https://arxiv.org/pdf/2206.07682v2#page=6)
+- [Check what exact answers hide](https://decodellms.com/papers/emergent-abilities#paper-4) — [Appendix A, Figure 5 · PDF p. 20](https://arxiv.org/pdf/2206.07682v2#page=20)
+
+### [Are Emergent Abilities of Large Language Models a Mirage?](https://decodellms.com/papers/emergence-mirage)
+
+Rylan Schaeffer, Brando Miranda and Sanmi Koyejo · 2023 · [Original source](https://arxiv.org/abs/2304.15004v2)
+
+Everyday example · [Does one wrong seat number spoil an usher’s quiz?](https://decodellms.com/papers/emergence-mirage#everyday)
+
+- [Compare scores on the same generated numbers](https://decodellms.com/papers/emergence-mirage#paper-1) — [§3, Figures 3–4 · PDF p. 5](https://arxiv.org/pdf/2304.15004v2#page=5)
+- [Check the effect beyond large language models](https://decodellms.com/papers/emergence-mirage#paper-2) — [§5, Figures 7–8 · PDF p. 8](https://arxiv.org/pdf/2304.15004v2#page=8)
+- [Read the frequency counts with their denominator](https://decodellms.com/papers/emergence-mirage#paper-3) — [§4, Figures 5–6 · PDF p. 7](https://arxiv.org/pdf/2304.15004v2#page=7)
+- [Keep both views when the decision needs both](https://decodellms.com/papers/emergence-mirage#paper-4) — [§6, Discussion · PDF p. 9](https://arxiv.org/pdf/2304.15004v2#page=9)
+
+### [Scaling Data-Constrained Language Models](https://decodellms.com/papers/data-constrained-scaling)
+
+Niklas Muennighoff et al. · 2023 · [Original source](https://arxiv.org/abs/2305.16264v5)
+
+Everyday example · [Should a language student reread the same shelf?](https://decodellms.com/papers/data-constrained-scaling#everyday)
+
+- [Discount repeated words in the scaling formula](https://decodellms.com/papers/data-constrained-scaling#paper-1) — [§3.1, Equation 5 · PDF p. 4](https://arxiv.org/pdf/2305.16264v5#page=4)
+- [Find where loss changes at the same quality level](https://decodellms.com/papers/data-constrained-scaling#paper-2) — [§5, Figure 3 · PDF p. 5](https://arxiv.org/pdf/2305.16264v5#page=5)
+- [Read the cost of four passes in context](https://decodellms.com/papers/data-constrained-scaling#paper-3) — [§6, Figure 5 · PDF p. 7](https://arxiv.org/pdf/2305.16264v5#page=7)
+- [Compare filtered and mixed shelves with downstream tests](https://decodellms.com/papers/data-constrained-scaling#paper-4) — [§7, Figure 6 · PDF p. 8](https://arxiv.org/pdf/2305.16264v5#page=8)
+
+## Open-Source LLM Milestones
+
+### [LLaMA: Open and Efficient Foundation Language Models](https://decodellms.com/papers/llama)
+
+Hugo Touvron et al. · 2023 · [Original source](https://arxiv.org/abs/2302.13971v1)
+
+Everyday example · [Should a library rehearse a smaller reference desk?](https://decodellms.com/papers/llama#everyday)
+
+- [Follow a token through the chosen decoder](https://decodellms.com/papers/llama#paper-1) — [§2.2 and Table 2 · PDF p. 3](https://arxiv.org/pdf/2302.13971v1#page=3)
+- [Watch training loss fall with more visits](https://decodellms.com/papers/llama#paper-2) — [§2 and Figure 1 · PDF p. 3](https://arxiv.org/pdf/2302.13971v1#page=3)
+- [Check natural questions at several model sizes](https://decodellms.com/papers/llama#paper-3) — [§3.2, Table 4 · PDF p. 4](https://arxiv.org/pdf/2302.13971v1#page=4)
+- [Look beyond the task list to risk measurements](https://decodellms.com/papers/llama#paper-4) — [§4, Tables 13–14 · PDF p. 10](https://arxiv.org/pdf/2302.13971v1#page=10)
+
+### [Llama 2: Open Foundation and Fine-Tuned Chat Models](https://decodellms.com/papers/llama2)
+
+Hugo Touvron et al. · 2023 · [Original source](https://arxiv.org/abs/2307.09288v2)
+
+Everyday example · [Can a receptionist remember a rule through a call?](https://decodellms.com/papers/llama2#everyday)
+
+- [Pack more context without duplicating every memory](https://decodellms.com/papers/llama2#paper-1) — [§2.2, Table 1 and Appendix A.2.1 · PDF p. 6](https://arxiv.org/pdf/2307.09288v2#page=6)
+- [Teach an early instruction to matter on later turns](https://decodellms.com/papers/llama2#paper-2) — [§3.3, Figure 9 · PDF p. 16](https://arxiv.org/pdf/2307.09288v2#page=16)
+- [Read the base benchmark before the chat ranking](https://decodellms.com/papers/llama2#paper-3) — [§2.3, Table 3 · PDF p. 8](https://arxiv.org/pdf/2307.09288v2#page=8)
+- [Follow what changed after a new round of feedback](https://decodellms.com/papers/llama2#paper-4) — [§3.4, Figure 11 · PDF p. 18](https://arxiv.org/pdf/2307.09288v2#page=18)
+
+### [The Llama 3 Herd of Models](https://decodellms.com/papers/llama3)
+
+Llama Team at AI, Meta · 2024 · [Original source](https://arxiv.org/abs/2407.21783v3)
+
+Everyday example · [How do archivists learn to compare distant records?](https://decodellms.com/papers/llama3#everyday)
+
+- [Use smaller runs to pick a flagship size](https://decodellms.com/papers/llama3#paper-1) — [§3.2, Figures 2–3 · PDF p. 8](https://arxiv.org/pdf/2407.21783v3#page=8)
+- [Split training work along four dimensions](https://decodellms.com/papers/llama3#paper-2) — [§3.3, Figure 5 · PDF p. 11](https://arxiv.org/pdf/2407.21783v3#page=11)
+- [Compare instruction models under the same format](https://decodellms.com/papers/llama3#paper-3) — [Table 2 · PDF p. 3](https://arxiv.org/pdf/2407.21783v3#page=3)
+- [Keep the language release distinct from adapters](https://decodellms.com/papers/llama3#paper-4) — [§2 and Figure 1 · PDF p. 4](https://arxiv.org/pdf/2407.21783v3#page=4)
+
+### [Mistral 7B](https://decodellms.com/papers/mistral7b)
+
+Albert Q. Jiang et al. · 2023 · [Original source](https://arxiv.org/abs/2310.06825v1)
+
+Everyday example · [Could a dispatcher handle a logbook with four slots?](https://decodellms.com/papers/mistral7b#everyday)
+
+- [Make prefill work on chunks of a long prompt](https://decodellms.com/papers/mistral7b#paper-1) — [§2, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2310.06825v1#page=3)
+- [Share stored keys and values between query heads](https://decodellms.com/papers/mistral7b#paper-2) — [§2, Table 1 and Figure 1 · PDF p. 2](https://arxiv.org/pdf/2310.06825v1#page=2)
+- [Check advantages one benchmark at a time](https://decodellms.com/papers/mistral7b#paper-3) — [§3, Table 2 · PDF p. 4](https://arxiv.org/pdf/2310.06825v1#page=4)
+- [Separate theoretical reach from demonstrated performance](https://decodellms.com/papers/mistral7b#paper-4) — [§2, Figure 1 and Table 1 · PDF p. 2](https://arxiv.org/pdf/2310.06825v1#page=2)
+
+### [Mixtral of Experts](https://decodellms.com/papers/mixtral)
+
+Albert Q. Jiang et al. · 2024 · [Original source](https://arxiv.org/abs/2401.04088v1)
+
+Everyday example · [Must every technician inspect each repair ticket?](https://decodellms.com/papers/mixtral#everyday)
+
+- [Read where the softmax goes in the router](https://decodellms.com/papers/mixtral#paper-1) — [§2.1, Figure 1 and Equations 1–3 · PDF p. 2](https://arxiv.org/pdf/2401.04088v1#page=2)
+- [Track a route across nearby tokens](https://decodellms.com/papers/mixtral#paper-2) — [§5, Figure 8 and Table 5 · PDF p. 8](https://arxiv.org/pdf/2401.04088v1#page=8)
+- [Compare MMLU and practical code tests separately](https://decodellms.com/papers/mixtral#paper-3) — [§3, Table 2 · PDF p. 4](https://arxiv.org/pdf/2401.04088v1#page=4)
+- [Check memory reach with a deliberately simple test](https://decodellms.com/papers/mixtral#paper-4) — [§3.2, Figure 4 · PDF p. 5](https://arxiv.org/pdf/2401.04088v1#page=5)
+
+### [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://decodellms.com/papers/deepseek-v2)
+
+DeepSeek-AI · 2024 · [Original source](https://arxiv.org/abs/2405.04434v5)
+
+Everyday example · [Can a law office file one digest per page?](https://decodellms.com/papers/deepseek-v2#everyday)
+
+- [Move the reconstruction into the comparison](https://decodellms.com/papers/deepseek-v2#paper-1) — [§2.1.2–2.1.3, Figure 3 · PDF p. 7](https://arxiv.org/pdf/2405.04434v5#page=7)
+- [Limit which devices a token visits](https://decodellms.com/papers/deepseek-v2#paper-2) — [§2.2.2–2.2.3 · PDF p. 10](https://arxiv.org/pdf/2405.04434v5#page=10)
+- [Separate reported savings from general promises](https://decodellms.com/papers/deepseek-v2#paper-3) — [§3.3, Table 2 and §3.4 inference comparison on p. 16 · PDF p. 15](https://arxiv.org/pdf/2405.04434v5#page=15)
+- [Extend the context and test one kind of retrieval](https://decodellms.com/papers/deepseek-v2#paper-4) — [§3.2.3, Figure 4 · PDF p. 13](https://arxiv.org/pdf/2405.04434v5#page=13)
+
+### [DeepSeek-V3 Technical Report](https://decodellms.com/papers/deepseek-v3)
+
+DeepSeek-AI · 2024 · [Original source](https://arxiv.org/abs/2412.19437v2)
+
+Everyday example · [How could a warehouse prevent two stations from clogging?](https://decodellms.com/papers/deepseek-v3#everyday)
+
+- [Check how balancing changes selection and weights](https://decodellms.com/papers/deepseek-v3#paper-1) — [§2.1.2, Equations 16–19 · PDF p. 9](https://arxiv.org/pdf/2412.19437v2#page=9)
+- [Overlap communication and use numerical formats selectively](https://decodellms.com/papers/deepseek-v3#paper-2) — [§3.2.1, Figure 5 and §3.3, Figure 6 on p. 15 · PDF p. 13](https://arxiv.org/pdf/2412.19437v2#page=13)
+- [Read benchmark quality and compute with their labels](https://decodellms.com/papers/deepseek-v3#paper-3) — [Table 1, with chat benchmark results in Table 6 on p. 31 · PDF p. 5](https://arxiv.org/pdf/2412.19437v2#page=5)
+- [Isolate the extra prediction objective with smaller runs](https://decodellms.com/papers/deepseek-v3#paper-4) — [§4.5, Table 4 · PDF p. 26](https://arxiv.org/pdf/2412.19437v2#page=26)
+
+### [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://decodellms.com/papers/deepseekr1)
+
+DeepSeek-AI · 2025 · [Original source](https://arxiv.org/abs/2501.12948v2)
+
+Everyday example · [Can a theater volunteer learn by checking counts?](https://decodellms.com/papers/deepseekr1#everyday)
+
+- [Add examples for readable work](https://decodellms.com/papers/deepseekr1#paper-1) — [§3, Figure 2 · PDF p. 6](https://arxiv.org/pdf/2501.12948v2#page=6)
+- [Match the reward to the task](https://decodellms.com/papers/deepseekr1#paper-2) — [§§3.1–3.2, Equations 5–7 · PDF p. 7](https://arxiv.org/pdf/2501.12948v2#page=7)
+- [Read what changed across stages](https://decodellms.com/papers/deepseekr1#paper-3) — [§3, Table 3 · PDF p. 9](https://arxiv.org/pdf/2501.12948v2#page=9)
+- [Teach a smaller model with selected solutions](https://decodellms.com/papers/deepseekr1#paper-4) — [Supplement D, performance of distilled models · PDF p. 61](https://arxiv.org/pdf/2501.12948v2#page=61)
+
+### [Qwen3 Technical Report](https://decodellms.com/papers/qwen3)
+
+Qwen Team · 2025 · [Original source](https://arxiv.org/abs/2505.09388v1)
+
+Everyday example · [Do all library requests need scratch paper?](https://decodellms.com/papers/qwen3#everyday)
+
+- [Build the two behaviors in stages](https://decodellms.com/papers/qwen3#paper-1) — [§4, Figure 1 · PDF p. 9](https://arxiv.org/pdf/2505.09388v1#page=9)
+- [Let the student create the practice prefixes](https://decodellms.com/papers/qwen3#paper-2) — [§4.5, Strong-to-Weak Distillation · PDF p. 12](https://arxiv.org/pdf/2505.09388v1#page=12)
+- [Compare follow-up training from the same checkpoint](https://decodellms.com/papers/qwen3#paper-3) — [§4.7, Table 21 · PDF p. 21](https://arxiv.org/pdf/2505.09388v1#page=21)
+- [Inspect a budget curve, not one anecdote](https://decodellms.com/papers/qwen3#paper-4) — [§4.7, Figure 2 · PDF p. 20](https://arxiv.org/pdf/2505.09388v1#page=20)
+
+### [Gemma 2: Improving Open Language Models at a Practical Size](https://decodellms.com/papers/gemma2)
+
+Gemma Team, Google DeepMind · 2024 · [Original source](https://arxiv.org/abs/2408.00118v3)
+
+Everyday example · [How can a tutor grade a fill-in-the-blank?](https://decodellms.com/papers/gemma2#everyday)
+
+- [Limit extreme scores smoothly](https://decodellms.com/papers/gemma2#paper-1) — [§2, Table 1 and logit soft-capping · PDF p. 2](https://arxiv.org/pdf/2408.00118v3#page=2)
+- [Train the published sizes from different amounts of text](https://decodellms.com/papers/gemma2#paper-2) — [§§3.1–3.2, Table 3 · PDF p. 3](https://arxiv.org/pdf/2408.00118v3#page=3)
+- [Compare a student trained with and without a teacher](https://decodellms.com/papers/gemma2#paper-3) — [§5, Tables 6–7 · PDF p. 5](https://arxiv.org/pdf/2408.00118v3#page=5)
+- [Turn a base predictor into a chat model](https://decodellms.com/papers/gemma2#paper-4) — [§4, Table 5 · PDF p. 4](https://arxiv.org/pdf/2408.00118v3#page=4)
+
+## Efficient Attention & Architecture Innovations
+
+### [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://decodellms.com/papers/flashattention)
+
+Tri Dao et al. · 2022 · [Original source](https://arxiv.org/abs/2205.14135v2)
+
+Everyday example · [Can a cashier total a long receipt without keeping every line?](https://decodellms.com/papers/flashattention#everyday)
+
+- [Change the scale when a larger score arrives](https://decodellms.com/papers/flashattention#paper-1) — [§3.1, Algorithm 1 · PDF p. 5](https://arxiv.org/pdf/2205.14135v2#page=5)
+- [Rebuild the temporary probabilities during training](https://decodellms.com/papers/flashattention#paper-2) — [Appendix B, Algorithm 4 · PDF p. 21](https://arxiv.org/pdf/2205.14135v2#page=21)
+- [Time both implementations at the same task](https://decodellms.com/papers/flashattention#paper-3) — [§4.1, Table 2 · PDF p. 8](https://arxiv.org/pdf/2205.14135v2#page=8)
+- [Separate exact tiling from leaving pairs out](https://decodellms.com/papers/flashattention#paper-4) — [§3.3, Figure 2 · PDF p. 6](https://arxiv.org/pdf/2205.14135v2#page=6)
+
+### [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://decodellms.com/papers/flashattention2)
+
+Tri Dao · 2023 · [Original source](https://arxiv.org/abs/2307.08691v1)
+
+Everyday example · [Which crew should total the stockroom?](https://decodellms.com/papers/flashattention2#everyday)
+
+- [Rotate the work partition in backward](https://decodellms.com/papers/flashattention2#paper-1) — [§3.2, Figure 2 · PDF p. 8](https://arxiv.org/pdf/2307.08691v1#page=8)
+- [Leave future tiles unread where possible](https://decodellms.com/papers/flashattention2#paper-2) — [§3.1.1, Algorithm 1 and causal masking · PDF p. 6](https://arxiv.org/pdf/2307.08691v1#page=6)
+- [Measure improvement during model training](https://decodellms.com/papers/flashattention2#paper-3) — [§4, Table 1 · PDF p. 12](https://arxiv.org/pdf/2307.08691v1#page=12)
+- [Tune tiles to the actual hardware](https://decodellms.com/papers/flashattention2#paper-4) — [§3.3, Figure 3 · PDF p. 9](https://arxiv.org/pdf/2307.08691v1#page=9)
+
+### [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://decodellms.com/papers/gqa)
+
+Joshua Ainslie et al. · 2023 · [Original source](https://arxiv.org/abs/2305.13245v3)
+
+Everyday example · [Can editors share copies of the same archive?](https://decodellms.com/papers/gqa#everyday)
+
+- [Place grouped attention between its two endpoints](https://decodellms.com/papers/gqa#paper-1) — [§2.2, Figure 2 · PDF p. 2](https://arxiv.org/pdf/2305.13245v3#page=2)
+- [Adapt the structure with a short extra run](https://decodellms.com/papers/gqa#paper-2) — [§§2.1, 3.3, Figures 4–5 · PDF p. 4](https://arxiv.org/pdf/2305.13245v3#page=4)
+- [Compare measured time with answer quality](https://decodellms.com/papers/gqa#paper-3) — [§3.2, Table 1 and Figure 3 · PDF p. 3](https://arxiv.org/pdf/2305.13245v3#page=3)
+- [Count replicated memory across devices too](https://decodellms.com/papers/gqa#paper-4) — [§2.2, hardware trade-offs · PDF p. 2](https://arxiv.org/pdf/2305.13245v3#page=2)
+
+### [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://decodellms.com/papers/rope)
+
+Jianlin Su et al. · 2021 · [Original source](https://arxiv.org/abs/2104.09864v5)
+
+Everyday example · [Can two clocks keep the same difference?](https://decodellms.com/papers/rope#everyday)
+
+- [Use a bank of different rotation rates](https://decodellms.com/papers/rope#paper-1) — [§3.2.2, Equation 15 and Figure 1 · PDF p. 5](https://arxiv.org/pdf/2104.09864v5#page=5)
+- [See exactly where the offset enters](https://decodellms.com/papers/rope#paper-2) — [§3.2.2, Equations 15–16 · PDF p. 5](https://arxiv.org/pdf/2104.09864v5#page=5)
+- [Compare two lengths on a legal task](https://decodellms.com/papers/rope#paper-3) — [§4.5.4, Table 5 · PDF p. 12](https://arxiv.org/pdf/2104.09864v5#page=12)
+- [Read the long-distance argument in aggregate](https://decodellms.com/papers/rope#paper-4) — [§3.3, Figure 2 · PDF p. 8](https://arxiv.org/pdf/2104.09864v5#page=8)
+
+### [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://decodellms.com/papers/mamba)
+
+Albert Gu and Tri Dao · 2023 · [Original source](https://arxiv.org/abs/2312.00752v2)
+
+Everyday example · [What should you write down during a station announcement?](https://decodellms.com/papers/mamba#everyday)
+
+- [Compute selective coefficients from the input](https://decodellms.com/papers/mamba#paper-1) — [§3.2, Algorithm 2 and Figure 2 · PDF p. 6](https://arxiv.org/pdf/2312.00752v2#page=6)
+- [Combine neighboring updates for parallel training](https://decodellms.com/papers/mamba#paper-2) — [§3.3.2, hardware-aware state expansion · PDF p. 7](https://arxiv.org/pdf/2312.00752v2#page=7)
+- [Remove selection and try the same copying test](https://decodellms.com/papers/mamba#paper-3) — [§4.1, Table 1 · PDF p. 11](https://arxiv.org/pdf/2312.00752v2#page=11)
+- [Account for work as the sequence grows](https://decodellms.com/papers/mamba#paper-4) — [§4.5, Figure 8 · PDF p. 15](https://arxiv.org/pdf/2312.00752v2#page=15)
+
+### [Ring Attention with Blockwise Transformers for Near-Infinite Context](https://decodellms.com/papers/ringattention)
+
+Hao Liu, Matei Zaharia and Pieter Abbeel · 2023 · [Original source](https://arxiv.org/abs/2310.01889v4)
+
+Everyday example · [Can three proofreaders share one book?](https://decodellms.com/papers/ringattention#everyday)
+
+- [Keep one softmax across the whole ring](https://decodellms.com/papers/ringattention#paper-1) — [§3, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2310.01889v4#page=4)
+- [Estimate when the communication can hide](https://decodellms.com/papers/ringattention#paper-2) — [§3, arithmetic intensity analysis · PDF p. 4](https://arxiv.org/pdf/2310.01889v4#page=4)
+- [Ask how much prompt fits on one setup](https://decodellms.com/papers/ringattention#paper-3) — [§4.1, Table 3 · PDF p. 7](https://arxiv.org/pdf/2310.01889v4#page=7)
+- [Separate storing the sequence from scoring it](https://decodellms.com/papers/ringattention#paper-4) — [§3, Algorithm 1 · PDF p. 6](https://arxiv.org/pdf/2310.01889v4#page=6)
+
+### [Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference](https://decodellms.com/papers/modernbert)
+
+Benjamin Warner et al. · 2024 · [Original source](https://arxiv.org/abs/2412.13663v2)
+
+Everyday example · [How do you scan a long troubleshooting booklet?](https://decodellms.com/papers/modernbert#everyday)
+
+- [Tell global and local layers apart by scale](https://decodellms.com/papers/modernbert#paper-1) — [§§2.1.1–2.1.2, alternating attention · PDF p. 2](https://arxiv.org/pdf/2412.13663v2#page=2)
+- [Extend context late in pretraining](https://decodellms.com/papers/modernbert#paper-2) — [§2.2.3, context extension and decay · PDF p. 4](https://arxiv.org/pdf/2412.13663v2#page=4)
+- [Measure the long-document throughput](https://decodellms.com/papers/modernbert#paper-3) — [§4.2, Table 2 discussion · PDF p. 8](https://arxiv.org/pdf/2412.13663v2#page=8)
+- [Choose a retrieval representation to match the task](https://decodellms.com/papers/modernbert#paper-4) — [§3.1.3 and Table 1 · PDF p. 6](https://arxiv.org/pdf/2412.13663v2#page=6)
+
+## Alignment & Safety
+
+### [Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback](https://decodellms.com/papers/hh-rlhf)
+
+Yuntao Bai et al. · 2022 · [Original source](https://arxiv.org/abs/2204.05862v1)
+
+Everyday example · [How would you train a community information desk?](https://decodellms.com/papers/hh-rlhf#everyday)
+
+- [Give the two judgments different contexts](https://decodellms.com/papers/hh-rlhf#paper-1) — [§5.1, competing objectives · PDF p. 24](https://arxiv.org/pdf/2204.05862v1#page=24)
+- [Check the reward with a second model](https://decodellms.com/papers/hh-rlhf#paper-2) — [§4.2, Figure 4 · PDF p. 7](https://arxiv.org/pdf/2204.05862v1#page=7)
+- [Return to people as the replies improve](https://decodellms.com/papers/hh-rlhf#paper-3) — [§4.5, Figure 15 and discussion · PDF p. 21](https://arxiv.org/pdf/2204.05862v1#page=21)
+- [Compare behavior and general capabilities separately](https://decodellms.com/papers/hh-rlhf#paper-4) — [§1.1, Figure 3 · PDF p. 6](https://arxiv.org/pdf/2204.05862v1#page=6)
+
+### [Constitutional AI: Harmlessness from AI Feedback](https://decodellms.com/papers/constitutional-ai)
+
+Yuntao Bai et al. · 2022 · [Original source](https://arxiv.org/abs/2212.08073v1)
+
+Everyday example · [Can a privacy checklist improve a desk reply?](https://decodellms.com/papers/constitutional-ai#everyday)
+
+- [Separate writing a rule from labeling every answer](https://decodellms.com/papers/constitutional-ai#paper-1) — [§1, Figure 1 · PDF p. 2](https://arxiv.org/pdf/2212.08073v1#page=2)
+- [Make a confident written choice less absolute](https://decodellms.com/papers/constitutional-ai#paper-2) — [§4.1, Chain-of-Thought Prompting · PDF p. 11](https://arxiv.org/pdf/2212.08073v1#page=11)
+- [Measure both sides with human comparisons](https://decodellms.com/papers/constitutional-ai#paper-3) — [§1.1, Figure 2 · PDF p. 3](https://arxiv.org/pdf/2212.08073v1#page=3)
+- [Count how many direct labels the method uses](https://decodellms.com/papers/constitutional-ai#paper-4) — [§4.2, Datasets and Training · PDF p. 11](https://arxiv.org/pdf/2212.08073v1#page=11)
+
+### [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://decodellms.com/papers/grpo)
+
+Zhihong Shao et al. · 2024 · [Original source](https://arxiv.org/abs/2402.03300v3)
+
+Everyday example · [Can a coach grade drills relative to each other?](https://decodellms.com/papers/grpo#everyday)
+
+- [Remove one large learned baseline](https://decodellms.com/papers/grpo#paper-1) — [§4.1.1, Figure 4 and Equation 3 · PDF p. 13](https://arxiv.org/pdf/2402.03300v3#page=13)
+- [Place reward at steps as well as endings](https://decodellms.com/papers/grpo#paper-2) — [§§4.1.2–4.1.3, outcome and process supervision · PDF p. 14](https://arxiv.org/pdf/2402.03300v3#page=14)
+- [Check the change on held-out math problems](https://decodellms.com/papers/grpo#paper-3) — [§4.2, Table 5 discussion · PDF p. 15](https://arxiv.org/pdf/2402.03300v3#page=15)
+- [Keep the scorer useful as the policy changes](https://decodellms.com/papers/grpo#paper-4) — [§4.1.4, Algorithm 1 · PDF p. 14](https://arxiv.org/pdf/2402.03300v3#page=14)
+
+### [Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models](https://decodellms.com/papers/spin)
+
+Zixiang Chen et al. · 2024 · [Original source](https://arxiv.org/abs/2401.01335v3)
+
+Everyday example · [How can a tutor reuse one model answer?](https://decodellms.com/papers/spin#everyday)
+
+- [Track how each reply’s likelihood changed](https://decodellms.com/papers/spin#paper-1) — [§4.1, Equations 4.3–4.8 · PDF p. 5](https://arxiv.org/pdf/2401.01335v3#page=5)
+- [Read the fixed-point argument with its assumptions](https://decodellms.com/papers/spin#paper-2) — [§5, Theorem 5.2 · PDF p. 7](https://arxiv.org/pdf/2401.01335v3#page=7)
+- [Compare averages and individual tasks](https://decodellms.com/papers/spin#paper-3) — [Appendix B, Table 4 · PDF p. 17](https://arxiv.org/pdf/2401.01335v3#page=17)
+- [Compare against simply repeating demonstrations](https://decodellms.com/papers/spin#paper-4) — [Appendix B, Tables 4–5 · PDF p. 17](https://arxiv.org/pdf/2401.01335v3#page=17)
+
+### [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://decodellms.com/papers/dapo)
+
+ByteDance Seed, Tsinghua AIR, The University of Hong Kong and SIA-Lab · 2025 · [Original source](https://arxiv.org/abs/2503.14476v2)
+
+Everyday example · [Which practice drills give a useful comparison?](https://decodellms.com/papers/dapo#everyday)
+
+- [Average over tokens rather than whole answers](https://decodellms.com/papers/dapo#paper-1) — [§3.3, Equation 12 and Figure 4 · PDF p. 6](https://arxiv.org/pdf/2503.14476v2#page=6)
+- [Match the reward implementation to the math data](https://decodellms.com/papers/dapo#paper-2) — [§§3.5, 4.1, training details · PDF p. 8](https://arxiv.org/pdf/2503.14476v2#page=8)
+- [Follow the successive changes on AIME](https://decodellms.com/papers/dapo#paper-3) — [§4.2, Table 1 · PDF p. 9](https://arxiv.org/pdf/2503.14476v2#page=9)
+- [Check exploration with training traces](https://decodellms.com/papers/dapo#paper-4) — [§§3.1–3.2, Figure 3 · PDF p. 5](https://arxiv.org/pdf/2503.14476v2#page=5)
+
+### [Let’s Verify Step by Step](https://decodellms.com/papers/verify-step-by-step)
+
+Hunter Lightman et al. · 2023 · [Original source](https://arxiv.org/abs/2305.20050v1)
+
+Everyday example · [Would you audit a receipt by looking only at the total?](https://decodellms.com/papers/verify-step-by-step#everyday)
+
+- [Train the model to stop and score at boundaries](https://decodellms.com/papers/verify-step-by-step#paper-1) — [§2.5, Figure 2 and PRM scoring · PDF p. 6](https://arxiv.org/pdf/2305.20050v1#page=6)
+- [Spend annotation time on plausible mistakes](https://decodellms.com/papers/verify-step-by-step#paper-2) — [§2.4, active learning · PDF p. 5](https://arxiv.org/pdf/2305.20050v1#page=5)
+- [Compare graders at a fixed generation budget](https://decodellms.com/papers/verify-step-by-step#paper-3) — [§3, Figure 3 · PDF p. 7](https://arxiv.org/pdf/2305.20050v1#page=7)
+- [Separate label quality from label granularity](https://decodellms.com/papers/verify-step-by-step#paper-4) — [§4.2, controlled supervision comparisons · PDF p. 9](https://arxiv.org/pdf/2305.20050v1#page=9)
+
+## Prompting & Reasoning Strategies
+
+### [Large Language Models are Zero-Shot Reasoners](https://decodellms.com/papers/zero-shot-cot)
+
+Takeshi Kojima et al. · 2022 · [Original source](https://arxiv.org/abs/2205.11916v4)
+
+Everyday example · [Can a librarian ask for scratch work without giving an example?](https://decodellms.com/papers/zero-shot-cot#everyday)
+
+- [Distinguish a demonstration from an instruction](https://decodellms.com/papers/zero-shot-cot#paper-1) — [§3, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2205.11916v4#page=4)
+- [Separate reasoning gains from extraction choices](https://decodellms.com/papers/zero-shot-cot#paper-2) — [§4, Table 1 · PDF p. 6](https://arxiv.org/pdf/2205.11916v4#page=6)
+- [Check where the cue helped or hurt](https://decodellms.com/papers/zero-shot-cot#paper-3) — [§4, Tables 1–2 · PDF p. 6](https://arxiv.org/pdf/2205.11916v4#page=6)
+- [Vary the wording and inspect wrong answers](https://decodellms.com/papers/zero-shot-cot#paper-4) — [§5, Table 4 · PDF p. 8](https://arxiv.org/pdf/2205.11916v4#page=8)
+
+### [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://decodellms.com/papers/tree-of-thoughts)
+
+Shunyu Yao et al. · 2023 · [Original source](https://arxiv.org/abs/2305.10601v2)
+
+Everyday example · [How would you plan a rainy picnic?](https://decodellms.com/papers/tree-of-thoughts#everyday)
+
+- [A state includes the earlier choices](https://decodellms.com/papers/tree-of-thoughts#paper-1) — [§3, with Figure 1 on p. 2 · PDF p. 3](https://arxiv.org/pdf/2305.10601v2#page=3)
+- [Keep several candidates alive](https://decodellms.com/papers/tree-of-thoughts#paper-2) — [§4.1, Figure 2 · PDF p. 5](https://arxiv.org/pdf/2305.10601v2#page=5)
+- [Compare search width on the same puzzles](https://decodellms.com/papers/tree-of-thoughts#paper-3) — [§4.1, Table 2 and Figure 3 · PDF p. 6](https://arxiv.org/pdf/2305.10601v2#page=6)
+- [What should count as a thought?](https://decodellms.com/papers/tree-of-thoughts#paper-4) — [§4.3, Figure 6 · PDF p. 8](https://arxiv.org/pdf/2305.10601v2#page=8)
+
+### [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://decodellms.com/papers/self-consistency)
+
+Xuezhi Wang et al. · 2022 · [Original source](https://arxiv.org/abs/2203.11171v4)
+
+Everyday example · [Can two grocery counts confirm the total?](https://decodellms.com/papers/self-consistency#everyday)
+
+- [Why count answers instead of explanations?](https://decodellms.com/papers/self-consistency#paper-1) — [§2, Table 1 · PDF p. 3](https://arxiv.org/pdf/2203.11171v4#page=3)
+- [Separate sampling from ranking](https://decodellms.com/papers/self-consistency#paper-2) — [§3.4, Figure 3 and Table 6 · PDF p. 7](https://arxiv.org/pdf/2203.11171v4#page=7)
+- [How large were the measured gains?](https://decodellms.com/papers/self-consistency#paper-3) — [§3.2, Table 2 · PDF p. 5](https://arxiv.org/pdf/2203.11171v4#page=5)
+- [What does confidence from agreement tell you?](https://decodellms.com/papers/self-consistency#paper-4) — [§3.5, Figure 5 · PDF p. 8](https://arxiv.org/pdf/2203.11171v4#page=8)
+
+### [The Prompt Report: A Systematic Survey of Prompt Engineering Techniques](https://decodellms.com/papers/prompt-report)
+
+Sander Schulhoff et al. · 2024 · [Original source](https://arxiv.org/abs/2406.06608v6)
+
+Everyday example · [How do two clerks use the same script?](https://decodellms.com/papers/prompt-report#everyday)
+
+- [How the taxonomy separates design choices](https://decodellms.com/papers/prompt-report#paper-1) — [§2.2, Figure 2.2 · PDF p. 9](https://arxiv.org/pdf/2406.06608v6#page=9)
+- [Why answer engineering has its own name](https://decodellms.com/papers/prompt-report#paper-2) — [§2.5, Figure 2.13 · PDF p. 18](https://arxiv.org/pdf/2406.06608v6#page=18)
+- [What the systematic review measures](https://decodellms.com/papers/prompt-report#paper-3) — [§2.1, Figure 2.1 · PDF p. 8](https://arxiv.org/pdf/2406.06608v6#page=8)
+- [Tune on one set and measure on another](https://decodellms.com/papers/prompt-report#paper-4) — [§1.3, Figure 1.4 · PDF p. 7](https://arxiv.org/pdf/2406.06608v6#page=7)
+
+### [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://decodellms.com/papers/test-time-compute)
+
+Charlie Snell et al. · 2024 · [Original source](https://arxiv.org/abs/2408.03314v1)
+
+Everyday example · [Would you ask for a rewrite or a new sketch?](https://decodellms.com/papers/test-time-compute#everyday)
+
+- [How difficulty changes the recipe](https://decodellms.com/papers/test-time-compute#paper-1) — [§3.1–3.2 · PDF p. 6](https://arxiv.org/pdf/2408.03314v1#page=6)
+- [When search spends its budget unwisely](https://decodellms.com/papers/test-time-compute#paper-2) — [§5, Figure 2 · PDF p. 8](https://arxiv.org/pdf/2408.03314v1#page=8)
+- [How much compute did allocation save?](https://decodellms.com/papers/test-time-compute#paper-3) — [Figure 1 · PDF p. 2](https://arxiv.org/pdf/2408.03314v1#page=2)
+- [When is a bigger model the better purchase?](https://decodellms.com/papers/test-time-compute#paper-4) — [§7, Tying Training and Test-Time Compute · PDF p. 14](https://arxiv.org/pdf/2408.03314v1#page=14)
+
+### [STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning](https://decodellms.com/papers/star)
+
+Eric Zelikman et al. · 2022 · [Original source](https://arxiv.org/abs/2203.14465v2)
+
+Everyday example · [Can an answer key help build a study sheet?](https://decodellms.com/papers/star#everyday)
+
+- [Refresh the data every round](https://decodellms.com/papers/star#paper-1) — [§3.2–3.3, Algorithm 1 · PDF p. 4](https://arxiv.org/pdf/2203.14465v2#page=4)
+- [Why a solved problem can still be noisy](https://decodellms.com/papers/star#paper-2) — [§4.4 · PDF p. 7](https://arxiv.org/pdf/2203.14465v2#page=7)
+- [Compare the GPT-J training variants](https://decodellms.com/papers/star#paper-3) — [§4.4, Table 1 · PDF p. 7](https://arxiv.org/pdf/2203.14465v2#page=7)
+- [Can practice reach harder sums?](https://decodellms.com/papers/star#paper-4) — [§4.3, Figure 4 · PDF p. 6](https://arxiv.org/pdf/2203.14465v2#page=6)
+
+## Parameter-Efficient Fine-Tuning
+
+### [QLoRA: Efficient Finetuning of Quantized LLMs](https://decodellms.com/papers/qlora)
+
+Tim Dettmers et al. · 2023 · [Original source](https://arxiv.org/abs/2305.14314v1)
+
+Everyday example · [Can you carry a heavy manual to every repair?](https://decodellms.com/papers/qlora#everyday)
+
+- [Why the codes crowd around zero](https://decodellms.com/papers/qlora#paper-1) — [§3, NormalFloat Quantization · PDF p. 4](https://arxiv.org/pdf/2305.14314v1#page=4)
+- [Why scale values are compressed too](https://decodellms.com/papers/qlora#paper-2) — [§3, Double Quantization and Paged Optimizers · PDF p. 5](https://arxiv.org/pdf/2305.14314v1#page=5)
+- [What did the held-out tests show?](https://decodellms.com/papers/qlora#paper-3) — [§4, Tables 2–3 · PDF p. 7](https://arxiv.org/pdf/2305.14314v1#page=7)
+- [Where does training still need memory](https://decodellms.com/papers/qlora#paper-4) — [Figure 1 · PDF p. 3](https://arxiv.org/pdf/2305.14314v1#page=3)
+
+### [DoRA: Weight-Decomposed Low-Rank Adaptation](https://decodellms.com/papers/dora)
+
+Shih-Yang Liu et al. · 2024 · [Original source](https://arxiv.org/abs/2402.09353v6)
+
+Everyday example · [Can you change a flashlight’s reach without turning it?](https://decodellms.com/papers/dora#everyday)
+
+- [What the geometry probe measured](https://decodellms.com/papers/dora#paper-1) — [§4.1, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2402.09353v6#page=4)
+- [How the direction is made trainable](https://decodellms.com/papers/dora#paper-2) — [§4.2, Equations 4–6 · PDF p. 5](https://arxiv.org/pdf/2402.09353v6#page=5)
+- [Compare accuracy at similar parameter budgets](https://decodellms.com/papers/dora#paper-3) — [§5.1, Table 1 · PDF p. 6](https://arxiv.org/pdf/2402.09353v6#page=6)
+- [When might a smaller rank still work?](https://decodellms.com/papers/dora#paper-4) — [§5.5, Figure 5 · PDF p. 8](https://arxiv.org/pdf/2402.09353v6#page=8)
+
+### [Prefix-Tuning: Optimizing Continuous Prompts for Generation](https://decodellms.com/papers/prefix-tuning)
+
+Xiang Lisa Li and Percy Liang · 2021 · [Original source](https://arxiv.org/abs/2101.00190v1)
+
+Everyday example · [Can an editor switch house styles without relearning grammar?](https://decodellms.com/papers/prefix-tuning#everyday)
+
+- [Why every layer gets context](https://decodellms.com/papers/prefix-tuning#paper-1) — [§4, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2101.00190v1#page=4)
+- [How training stabilizes those vectors](https://decodellms.com/papers/prefix-tuning#paper-2) — [§4.3 · PDF p. 5](https://arxiv.org/pdf/2101.00190v1#page=5)
+- [When did the small prefix compare well?](https://decodellms.com/papers/prefix-tuning#paper-3) — [§6, Tables 1–2 · PDF p. 7](https://arxiv.org/pdf/2101.00190v1#page=7)
+- [What does extrapolation add to the test?](https://decodellms.com/papers/prefix-tuning#paper-4) — [§6.3, Table 3 · PDF p. 7](https://arxiv.org/pdf/2101.00190v1#page=7)
+
+### [Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning](https://decodellms.com/papers/peft-guide)
+
+Vladislav Lialin et al. · 2022 · [Original source](https://arxiv.org/abs/2303.15647v2)
+
+Everyday example · [How would you tailor a shared form for different desks?](https://decodellms.com/papers/peft-guide#everyday)
+
+- [Three families and a hybrid](https://decodellms.com/papers/peft-guide#paper-1) — [§3, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2303.15647v2#page=4)
+- [Count an actual rank budget](https://decodellms.com/papers/peft-guide#paper-2) — [§9.2, LoRA · PDF p. 16](https://arxiv.org/pdf/2303.15647v2#page=16)
+- [What did the survey's own comparison find?](https://decodellms.com/papers/peft-guide#paper-3) — [§11, Tables 3–4 · PDF p. 29](https://arxiv.org/pdf/2303.15647v2#page=29)
+- [Why combining components changes the budget](https://decodellms.com/papers/peft-guide#paper-4) — [§4, Table 1 · PDF p. 7](https://arxiv.org/pdf/2303.15647v2#page=7)
+
+### [LLaMAFACTORY: Unified Efficient Fine-Tuning of 100+ Language Models](https://decodellms.com/papers/llamafactory)
+
+Yaowei Zheng et al. · 2024 · [Original source](https://arxiv.org/abs/2403.13372v4)
+
+Everyday example · [Why do two kitchens weigh ingredients first?](https://decodellms.com/papers/llamafactory#everyday)
+
+- [Separate model, data and method](https://decodellms.com/papers/llamafactory#paper-1) — [§3, Figure 1 · PDF p. 3](https://arxiv.org/pdf/2403.13372v4#page=3)
+- [Why preference data is different](https://decodellms.com/papers/llamafactory#paper-2) — [§3, Table 3 · PDF p. 4](https://arxiv.org/pdf/2403.13372v4#page=4)
+- [Where did memory savings trade against speed?](https://decodellms.com/papers/llamafactory#paper-3) — [§4, Table 4 · PDF p. 6](https://arxiv.org/pdf/2403.13372v4#page=6)
+- [Check quality as well as fit](https://decodellms.com/papers/llamafactory#paper-4) — [§4, Table 5 · PDF p. 7](https://arxiv.org/pdf/2403.13372v4#page=7)
+
+## Retrieval-Augmented Generation
+
+### [MTEB: Massive Text Embedding Benchmark](https://decodellms.com/papers/mteb)
+
+Niklas Muennighoff et al. · 2022 · [Original source](https://arxiv.org/abs/2210.07316v3)
+
+Everyday example · [Should one ruler measure every job in the archive?](https://decodellms.com/papers/mteb#everyday)
+
+- [Cover different shapes of text](https://decodellms.com/papers/mteb#paper-1) — [§3, Figure 1 · PDF p. 3](https://arxiv.org/pdf/2210.07316v3#page=3)
+- [Match procedures before comparing models](https://decodellms.com/papers/mteb#paper-2) — [§3.2 · PDF p. 4](https://arxiv.org/pdf/2210.07316v3#page=4)
+- [How one strong metric can hide another](https://decodellms.com/papers/mteb#paper-3) — [Table 1 · PDF p. 5](https://arxiv.org/pdf/2210.07316v3#page=5)
+- [Check inference and storage too](https://decodellms.com/papers/mteb#paper-4) — [§4.3, Figure 4 · PDF p. 7](https://arxiv.org/pdf/2210.07316v3#page=7)
+
+### [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://decodellms.com/papers/colbert)
+
+Omar Khatab and Matei Zaharia · 2020 · [Original source](https://arxiv.org/abs/2004.12832v2)
+
+Everyday example · [Can a repair-shop assistant track three clues?](https://decodellms.com/papers/colbert#everyday)
+
+- [How a query vector reaches the index](https://decodellms.com/papers/colbert#paper-1) — [§3.2, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2004.12832v2#page=3)
+- [Why nearest neighbors can supply candidates](https://decodellms.com/papers/colbert#paper-2) — [§3.5, End-to-End Retrieval · PDF p. 6](https://arxiv.org/pdf/2004.12832v2#page=6)
+- [How much work did re-ranking save?](https://decodellms.com/papers/colbert#paper-3) — [§4.2, Tables 1–2 · PDF p. 7](https://arxiv.org/pdf/2004.12832v2#page=7)
+- [What efficiency costs remain?](https://decodellms.com/papers/colbert#paper-4) — [§4.5, Table 4 · PDF p. 9](https://arxiv.org/pdf/2004.12832v2#page=9)
+
+### [From Local to Global: A GraphRAG Approach to Query-Focused Summarization](https://decodellms.com/papers/graphrag)
+
+Darren Edge et al. · 2024 · [Original source](https://arxiv.org/abs/2404.16130v2)
+
+Everyday example · [How do you brief a new neighborhood volunteer?](https://decodellms.com/papers/graphrag#everyday)
+
+- [Where the community graph comes from](https://decodellms.com/papers/graphrag#paper-1) — [§3.1, Figure 1 · PDF p. 4](https://arxiv.org/pdf/2404.16130v2#page=4)
+- [Pick the granularity for the question](https://decodellms.com/papers/graphrag#paper-2) — [§3.1, Community Summaries and Global Answer · PDF p. 6](https://arxiv.org/pdf/2404.16130v2#page=6)
+- [What did the head-to-head study find?](https://decodellms.com/papers/graphrag#paper-3) — [§4, Figure 2 and Table 2 · PDF p. 10](https://arxiv.org/pdf/2404.16130v2#page=10)
+- [What do the baselines separate?](https://decodellms.com/papers/graphrag#paper-4) — [§4.3, Results · PDF p. 9](https://arxiv.org/pdf/2404.16130v2#page=9)
+
+### [Ragas: Automated Evaluation of Retrieval Augmented Generation](https://decodellms.com/papers/ragas)
+
+Shahul Es et al. · 2023 · [Original source](https://arxiv.org/abs/2309.15217v2)
+
+Everyday example · [How would you check a bulletin-board answer?](https://decodellms.com/papers/ragas#everyday)
+
+- [What makes question reconstruction a proxy?](https://decodellms.com/papers/ragas#paper-1) — [§3, Answer relevance and Equation 1 · PDF p. 3](https://arxiv.org/pdf/2309.15217v2#page=3)
+- [Construct close errors on purpose](https://decodellms.com/papers/ragas#paper-2) — [§4, WikiEval · PDF p. 4](https://arxiv.org/pdf/2309.15217v2#page=4)
+- [How well did the metrics match humans?](https://decodellms.com/papers/ragas#paper-3) — [§5, Table 1 · PDF p. 5](https://arxiv.org/pdf/2309.15217v2#page=5)
+- [Which component should you inspect first?](https://decodellms.com/papers/ragas#paper-4) — [Appendix, Tables 2–4 · PDF p. 8](https://arxiv.org/pdf/2309.15217v2#page=8)
+
+### [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://decodellms.com/papers/self-rag)
+
+Akari Asai et al. · 2023 · [Original source](https://arxiv.org/abs/2310.11511v1)
+
+Everyday example · [Would a ferry clerk look up every sentence?](https://decodellms.com/papers/self-rag#everyday)
+
+- [How the generator learns to critique](https://decodellms.com/papers/self-rag#paper-1) — [§3.2, Figure 2 · PDF p. 5](https://arxiv.org/pdf/2310.11511v1#page=5)
+- [How scores change a beam search](https://decodellms.com/papers/self-rag#paper-2) — [§3.3, Equations 3–4 · PDF p. 6](https://arxiv.org/pdf/2310.11511v1#page=6)
+- [Where do citations and correctness improve?](https://decodellms.com/papers/self-rag#paper-3) — [§5.1, Table 2 · PDF p. 8](https://arxiv.org/pdf/2310.11511v1#page=8)
+- [What happens when search is compulsory?](https://decodellms.com/papers/self-rag#paper-4) — [§5.2, Figure 3 · PDF p. 9](https://arxiv.org/pdf/2310.11511v1#page=9)
+
+### [Extrinsic Hallucinations in LLMs](https://decodellms.com/papers/extrinsic-hallucinations)
+
+Lilian Weng · 2024 · [Original source](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+
+Everyday example · [How would you verify a plaque draft?](https://decodellms.com/papers/extrinsic-hallucinations#everyday)
+
+- [What retrieval offers a fact checker](https://decodellms.com/papers/extrinsic-hallucinations#paper-1) — [Retrieval-Augmented Evaluation](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+- [Why tuning can create more false claims](https://decodellms.com/papers/extrinsic-hallucinations#paper-2) — [Fine-tuning New Knowledge](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+- [How can a study test when to abstain?](https://decodellms.com/papers/extrinsic-hallucinations#paper-3) — [Calibration of Unknown Knowledge](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+- [Can a draft be repaired after generation?](https://decodellms.com/papers/extrinsic-hallucinations#paper-4) — [RAG → Edits and Attribution](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+
+## Agents & Tool Use
+
+### [Toolformer: Language Models Can Teach Themselves to Use Tools](https://decodellms.com/papers/toolformer)
+
+Timo Schick et al. · 2023 · [Original source](https://arxiv.org/abs/2302.04761v1)
+
+Everyday example · [Would you interrupt a stock count to use a calculator?](https://decodellms.com/papers/toolformer#everyday)
+
+- [What is the exact filtering test?](https://decodellms.com/papers/toolformer#paper-1) — [§2, Filtering API Calls · PDF p. 3](https://arxiv.org/pdf/2302.04761v1#page=3)
+- [How inference resumes after the result](https://decodellms.com/papers/toolformer#paper-2) — [§4.2, Downstream Tasks · PDF p. 6](https://arxiv.org/pdf/2302.04761v1#page=6)
+- [Where did tools help most clearly?](https://decodellms.com/papers/toolformer#paper-3) — [§4.2.2, Table 4 · PDF p. 6](https://arxiv.org/pdf/2302.04761v1#page=6)
+- [When does more capable tool use emerge?](https://decodellms.com/papers/toolformer#paper-4) — [§4.4, Figure 4 · PDF p. 9](https://arxiv.org/pdf/2302.04761v1#page=9)
+
+### [VOYAGER: An Open-Ended Embodied Agent with Large Language Models](https://decodellms.com/papers/voyager)
+
+Guanzhi Wang et al. · 2023 · [Original source](https://arxiv.org/abs/2305.16291v2)
+
+Everyday example · [What can you carry into a new kitchen?](https://decodellms.com/papers/voyager#everyday)
+
+- [Separate open-ended task choice from execution](https://decodellms.com/papers/voyager#paper-1) — [§2.1, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2305.16291v2#page=3)
+- [Retrieve code through its description](https://decodellms.com/papers/voyager#paper-2) — [§2.2, Figure 4 · PDF p. 4](https://arxiv.org/pdf/2305.16291v2#page=4)
+- [Compare exploration on a fixed trial budget](https://decodellms.com/papers/voyager#paper-3) — [§3.3, Table 1 and Figure 7 · PDF p. 7](https://arxiv.org/pdf/2305.16291v2#page=7)
+- [Take skills into an unfamiliar world](https://decodellms.com/papers/voyager#paper-4) — [§3.3, Table 2 and Figure 8 · PDF p. 8](https://arxiv.org/pdf/2305.16291v2#page=8)
+
+### [MemGPT: Towards LLMs as Operating Systems](https://decodellms.com/papers/memgpt)
+
+Charles Packer et al. · 2023 · [Original source](https://arxiv.org/abs/2310.08560v2)
+
+Everyday example · [How does a small desk handle a large project?](https://decodellms.com/papers/memgpt#everyday)
+
+- [Lay out the levels of memory](https://decodellms.com/papers/memgpt#paper-1) — [§2, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2310.08560v2#page=3)
+- [Handle a context warning and continue](https://decodellms.com/papers/memgpt#paper-2) — [§2, Figure 3 · PDF p. 3](https://arxiv.org/pdf/2310.08560v2#page=3)
+- [Measure whether an old detail comes back](https://decodellms.com/papers/memgpt#paper-3) — [§3.1.1, Table 2 · PDF p. 5](https://arxiv.org/pdf/2310.08560v2#page=5)
+- [Follow a chain of information across records](https://decodellms.com/papers/memgpt#paper-4) — [§3.2, Figures 7–8 · PDF p. 7](https://arxiv.org/pdf/2310.08560v2#page=7)
+
+### [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://decodellms.com/papers/swe-bench)
+
+Carlos E. Jimenez et al. · 2023 · [Original source](https://arxiv.org/abs/2310.06770v3)
+
+Everyday example · [How would you verify a repaired appliance?](https://decodellms.com/papers/swe-bench#everyday)
+
+- [Build tasks from issue-linked changes](https://decodellms.com/papers/swe-bench#paper-1) — [§2.1, Figure 2 · PDF p. 2](https://arxiv.org/pdf/2310.06770v3#page=2)
+- [Read the oracle comparison carefully](https://decodellms.com/papers/swe-bench#paper-2) — [§4.1, Tables 2–3 · PDF p. 5](https://arxiv.org/pdf/2310.06770v3#page=5)
+- [Explain why a clean patch is not enough](https://decodellms.com/papers/swe-bench#paper-3) — [§5, Table 5 · PDF p. 6](https://arxiv.org/pdf/2310.06770v3#page=6)
+- [Understand what the benchmark measures](https://decodellms.com/papers/swe-bench#paper-4) — [§7, Discussion · PDF p. 10](https://arxiv.org/pdf/2310.06770v3#page=10)
+
+### [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://decodellms.com/papers/swe-agent)
+
+John Yang et al. · 2024 · [Original source](https://arxiv.org/abs/2405.15793v3)
+
+Everyday example · [Would clearer directions help you fix a cabinet?](https://decodellms.com/papers/swe-agent#everyday)
+
+- [Build an interface around concise observations](https://decodellms.com/papers/swe-agent#paper-1) — [§3, Figure 3 · PDF p. 4](https://arxiv.org/pdf/2405.15793v3#page=4)
+- [Reduce one feature and test the effect](https://decodellms.com/papers/swe-agent#paper-2) — [§5.1, Figures 5–6 and Table 3 · PDF p. 7](https://arxiv.org/pdf/2405.15793v3#page=7)
+- [Separate better tools from larger budgets](https://decodellms.com/papers/swe-agent#paper-3) — [§5, Table 1 · PDF p. 6](https://arxiv.org/pdf/2405.15793v3#page=6)
+- [Recognize failures after localization](https://decodellms.com/papers/swe-agent#paper-4) — [§5.2, Figures 7–8 · PDF p. 8](https://arxiv.org/pdf/2405.15793v3#page=8)
+
+### [Building Effective Agents](https://decodellms.com/papers/effective-agents)
+
+Erik Schluntz and Barry Zhang · 2024 · [Original source](https://www.anthropic.com/research/building-effective-agents)
+
+Everyday example · [Who should handle a missing grocery item?](https://decodellms.com/papers/effective-agents#everyday)
+
+- [Choose between fixed chaining and feedback loops](https://decodellms.com/papers/effective-agents#paper-1) — [Workflow: Prompt chaining and Workflow: Evaluator-optimizer](https://www.anthropic.com/research/building-effective-agents)
+- [Decide who splits the work](https://decodellms.com/papers/effective-agents#paper-2) — [Workflow: Parallelization and Workflow: Orchestrator-workers](https://www.anthropic.com/research/building-effective-agents)
+- [Compare designs with observable checks](https://decodellms.com/papers/effective-agents#paper-3) — [Summary and Appendix 1: Agents in practice](https://www.anthropic.com/research/building-effective-agents)
+- [Treat tools and stopping as part of the design](https://decodellms.com/papers/effective-agents#paper-4) — [Agents and Appendix 2: Prompt engineering your tools](https://www.anthropic.com/research/building-effective-agents)
+
+### [Generative Agents: Interactive Simulacra of Human Behavior](https://decodellms.com/papers/generative-agents)
+
+Joon Sung Park et al. · 2023 · [Original source](https://arxiv.org/abs/2304.03442v2)
+
+Everyday example · [How do you remember a plan made last week?](https://decodellms.com/papers/generative-agents#everyday)
+
+- [Distill related memories into reflections](https://decodellms.com/papers/generative-agents#paper-1) — [§4.2, Figure 7 · PDF p. 10](https://arxiv.org/pdf/2304.03442v2#page=10)
+- [Use plans to connect intention and motion](https://decodellms.com/papers/generative-agents#paper-2) — [§4.3.1–4.3.2 · PDF p. 11](https://arxiv.org/pdf/2304.03442v2#page=11)
+- [Ask readers which behavior is more believable](https://decodellms.com/papers/generative-agents#paper-3) — [§6.4–6.5, Figure 8 · PDF p. 14](https://arxiv.org/pdf/2304.03442v2#page=14)
+- [Watch one invitation spread through town](https://decodellms.com/papers/generative-agents#paper-4) — [§7.1.2, Figure 9 · PDF p. 16](https://arxiv.org/pdf/2304.03442v2#page=16)
+
+## Code Generation
+
+### [StarCoder: may the source be with you!](https://decodellms.com/papers/starcoder)
+
+Raymond Li et al. · 2023 · [Original source](https://arxiv.org/abs/2305.06161v2)
+
+Everyday example · [Can you fill a recipe's missing instruction?](https://decodellms.com/papers/starcoder#everyday)
+
+- [Format an infilling example for causal prediction](https://decodellms.com/papers/starcoder#paper-1) — [§5.1, Table 10 · PDF p. 16](https://arxiv.org/pdf/2305.06161v2#page=16)
+- [Curate code and flag potential private information](https://decodellms.com/papers/starcoder#paper-2) — [§4, Figure 1 · PDF p. 11](https://arxiv.org/pdf/2305.06161v2#page=11)
+- [Measure Python completions with two test suites](https://decodellms.com/papers/starcoder#paper-3) — [§6.1.1, Table 12 · PDF p. 18](https://arxiv.org/pdf/2305.06161v2#page=18)
+- [Understand long inputs and costs](https://decodellms.com/papers/starcoder#paper-4) — [§5.4, Table 11 · PDF p. 17](https://arxiv.org/pdf/2305.06161v2#page=17)
+
+### [DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence](https://decodellms.com/papers/deepseek-coder)
+
+Daya Guo et al. · 2024 · [Original source](https://arxiv.org/abs/2401.14196v2)
+
+Everyday example · [Where would you find a shop's tax rules?](https://decodellms.com/papers/deepseek-coder#everyday)
+
+- [Order related files using imports](https://decodellms.com/papers/deepseek-coder#paper-1) — [§2.2, Algorithm 1 · PDF p. 5](https://arxiv.org/pdf/2401.14196v2#page=5)
+- [Balance fill-in-the-middle with normal prediction](https://decodellms.com/papers/deepseek-coder#paper-2) — [§3.1, Figure 3 · PDF p. 7](https://arxiv.org/pdf/2401.14196v2#page=7)
+- [Test the effect of repository context](https://decodellms.com/papers/deepseek-coder#paper-3) — [§4.3, Table 7 · PDF p. 14](https://arxiv.org/pdf/2401.14196v2#page=14)
+- [Separate generation, infilling, and repository evaluation](https://decodellms.com/papers/deepseek-coder#paper-4) — [§4.2–4.3, Tables 5–7 · PDF p. 13](https://arxiv.org/pdf/2401.14196v2#page=13)
+
+### [Competition-Level Code Generation with AlphaCode](https://decodellms.com/papers/alphacode)
+
+Yujia Li et al. · 2022 · [Original source](https://arxiv.org/abs/2203.07814v1)
+
+Everyday example · [Which recipes should enter the bake-off?](https://decodellms.com/papers/alphacode#everyday)
+
+- [Pretrain on code and specialize for contests](https://decodellms.com/papers/alphacode#paper-1) — [§4, Figure 4 · PDF p. 9](https://arxiv.org/pdf/2203.07814v1#page=9)
+- [Distinguish samples from allowed submissions](https://decodellms.com/papers/alphacode#paper-2) — [§§4.5–4.6, Filtering and clustering · PDF p. 13](https://arxiv.org/pdf/2203.07814v1#page=13)
+- [Compare contest rank and held-out solve rate](https://decodellms.com/papers/alphacode#paper-3) — [§5.1, Table 4 · PDF p. 14](https://arxiv.org/pdf/2203.07814v1#page=14)
+- [Understand the scale and limits of search](https://decodellms.com/papers/alphacode#paper-4) — [§5.3, Figure 6 · PDF p. 16](https://arxiv.org/pdf/2203.07814v1#page=16)
+
+### [Qwen2.5-Coder Technical Report](https://decodellms.com/papers/qwen25-coder)
+
+Binyuan Hui et al. · 2024 · [Original source](https://arxiv.org/abs/2409.12186v3)
+
+Everyday example · [How do you finish an instruction in a binder?](https://decodellms.com/papers/qwen25-coder#everyday)
+
+- [Change the training unit over time](https://decodellms.com/papers/qwen25-coder#paper-1) — [§3.2, Figures 2–3 · PDF p. 6](https://arxiv.org/pdf/2409.12186v3#page=6)
+- [Construct and verify instruction examples](https://decodellms.com/papers/qwen25-coder#paper-2) — [§4.1, Instruction data recipe · PDF p. 7](https://arxiv.org/pdf/2409.12186v3#page=7)
+- [Compare exact matches when another file matters](https://decodellms.com/papers/qwen25-coder#paper-3) — [§6.2, Table 8 · PDF p. 14](https://arxiv.org/pdf/2409.12186v3#page=14)
+- [Tell history retrieval from long reasoning](https://decodellms.com/papers/qwen25-coder#paper-4) — [§6.6, Figure 6 · PDF p. 17](https://arxiv.org/pdf/2409.12186v3#page=17)
+
+### [Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering](https://decodellms.com/papers/alphacodium)
+
+Tal Ridnik et al. · 2024 · [Original source](https://arxiv.org/abs/2401.08500v1)
+
+Everyday example · [How do you adjust a new cake recipe?](https://decodellms.com/papers/alphacodium#everyday)
+
+- [Keep enough structure to use intermediate answers](https://decodellms.com/papers/alphacodium#paper-1) — [§4, Figure 3 · PDF p. 6](https://arxiv.org/pdf/2401.08500v1#page=6)
+- [Use test anchors to avoid circular repair](https://decodellms.com/papers/alphacodium#paper-2) — [§4, Iterate on AI-generated tests · PDF p. 6](https://arxiv.org/pdf/2401.08500v1#page=6)
+- [Compare a flow with direct prompting](https://decodellms.com/papers/alphacodium#paper-3) — [§5.1, Table 1 · PDF p. 7](https://arxiv.org/pdf/2401.08500v1#page=7)
+- [Compare methods only after checking the budget](https://decodellms.com/papers/alphacodium#paper-4) — [§5.2, Table 2 · PDF p. 7](https://arxiv.org/pdf/2401.08500v1#page=7)
+
+## Multimodal Models
+
+### [Visual Instruction Tuning](https://decodellms.com/papers/llava)
+
+Haotian Liu et al. · 2023 · [Original source](https://arxiv.org/abs/2304.08485v2)
+
+Everyday example · [How could a cycling instructor quiz a learner?](https://decodellms.com/papers/llava#everyday)
+
+- [Separate alignment from instruction tuning](https://decodellms.com/papers/llava#paper-1) — [§4.1–4.2, Figure 1 · PDF p. 4](https://arxiv.org/pdf/2304.08485v2#page=4)
+- [Train the model on the assistant side of a conversation](https://decodellms.com/papers/llava#paper-2) — [§4.2, Table 2 · PDF p. 5](https://arxiv.org/pdf/2304.08485v2#page=5)
+- [Read ScienceQA as a particular benchmark](https://decodellms.com/papers/llava#paper-3) — [§5.3, Table 7 · PDF p. 9](https://arxiv.org/pdf/2304.08485v2#page=9)
+- [Test whether the supplied scene supports an answer](https://decodellms.com/papers/llava#paper-4) — [§3, Table 1 · PDF p. 3](https://arxiv.org/pdf/2304.08485v2#page=3)
+
+### [Gemini: A Family of Highly Capable Multimodal Models](https://decodellms.com/papers/gemini)
+
+Gemini Team, Google · 2023 · [Original source](https://arxiv.org/abs/2312.11805v5)
+
+Everyday example · [How do you answer a workshop group chat?](https://decodellms.com/papers/gemini#everyday)
+
+- [Choose among the family sizes and purposes](https://decodellms.com/papers/gemini#paper-1) — [§2, Table 1, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2312.11805v5#page=4)
+- [Contrast a long-input loss with a retrieval test](https://decodellms.com/papers/gemini#paper-2) — [§5.1.5, Figure 4 · PDF p. 11](https://arxiv.org/pdf/2312.11805v5#page=11)
+- [Compare models under a shared chart protocol](https://decodellms.com/papers/gemini#paper-3) — [§5.2.1, Table 7 · PDF p. 13](https://arxiv.org/pdf/2312.11805v5#page=13)
+- [Interrogate an appealing qualitative example](https://decodellms.com/papers/gemini#paper-4) — [§1, Figure 1 · PDF p. 3](https://arxiv.org/pdf/2312.11805v5#page=3)
+
+### [ColPali: Efficient Document Retrieval with Vision Language Models](https://decodellms.com/papers/colpali)
+
+Manuel Faysse et al. · 2024 · [Original source](https://arxiv.org/abs/2407.01449v6)
+
+Everyday example · [How do you find a receipt in a crowded folder?](https://decodellms.com/papers/colpali#everyday)
+
+- [Compute a late interaction score by hand](https://decodellms.com/papers/colpali#paper-1) — [§4.1, scoring function · PDF p. 6](https://arxiv.org/pdf/2407.01449v6#page=6)
+- [Learn from matched pages and other pages in the batch](https://decodellms.com/papers/colpali#paper-2) — [§4.2, Training · PDF p. 6](https://arxiv.org/pdf/2407.01449v6#page=6)
+- [Measure performance across visual retrieval datasets](https://decodellms.com/papers/colpali#paper-3) — [§5.1, Table 2 · PDF p. 7](https://arxiv.org/pdf/2407.01449v6#page=7)
+- [Trade index size for fine-grained matches](https://decodellms.com/papers/colpali#paper-4) — [Figure 3 (left), token pooling · PDF p. 9](https://arxiv.org/pdf/2407.01449v6#page=9)
+
+### [Pixtral 12B](https://decodellms.com/papers/pixtral)
+
+Mistral AI Science team · 2024 · [Original source](https://arxiv.org/abs/2410.07073v2)
+
+Everyday example · [How would you compare two restaurant signs?](https://decodellms.com/papers/pixtral#everyday)
+
+- [Keep each image separate inside pooled batching](https://decodellms.com/papers/pixtral#paper-1) — [§2.2, Figure 2, Table 1 · PDF p. 3](https://arxiv.org/pdf/2410.07073v2#page=3)
+- [Evaluate a conversation that changes over turns](https://decodellms.com/papers/pixtral#paper-2) — [§3, Figure 4 · PDF p. 5](https://arxiv.org/pdf/2410.07073v2#page=5)
+- [Inspect which answers the scorer accepts](https://decodellms.com/papers/pixtral#paper-3) — [§4, Table 2 · PDF p. 6](https://arxiv.org/pdf/2410.07073v2#page=6)
+- [Specify the response format before measuring it](https://decodellms.com/papers/pixtral#paper-4) — [§4.2, Figure 5 · PDF p. 7](https://arxiv.org/pdf/2410.07073v2#page=7)
+
+### [Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models](https://decodellms.com/papers/molmo)
+
+Matt Deitke et al. · 2024 · [Original source](https://arxiv.org/abs/2409.17146v2)
+
+Everyday example · [How could you check a friend's grocery count?](https://decodellms.com/papers/molmo#everyday)
+
+- [Keep nearby content visible at crop boundaries](https://decodellms.com/papers/molmo#paper-1) — [§3, Figures 2–3 · PDF p. 3](https://arxiv.org/pdf/2409.17146v2#page=3)
+- [Build a human supervision mixture for grounding](https://decodellms.com/papers/molmo#paper-2) — [§2, Figure 1 · PDF p. 2](https://arxiv.org/pdf/2409.17146v2#page=2)
+- [Compare benchmark and human preference results](https://decodellms.com/papers/molmo#paper-3) — [§5, Table 1 · PDF p. 6](https://arxiv.org/pdf/2409.17146v2#page=6)
+- [Interpret points as a position protocol](https://decodellms.com/papers/molmo#paper-4) — [§4, PixMo-Points · PDF p. 5](https://arxiv.org/pdf/2409.17146v2#page=5)
+
+## Long Context
+
+### [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://decodellms.com/papers/alibi)
+
+Ofir Press et al. · 2021 · [Original source](https://arxiv.org/abs/2108.12409v2)
+
+Everyday example · [How do you find a useful message in a group chat?](https://decodellms.com/papers/alibi#everyday)
+
+- [Put the bias in the score matrix](https://decodellms.com/papers/alibi#paper-1) — [§3, Figure 3 · PDF p. 5](https://arxiv.org/pdf/2108.12409v2#page=5)
+- [Control which predictions receive extra history](https://decodellms.com/papers/alibi#paper-2) — [Appendix B.1, Figure 10 · PDF p. 23](https://arxiv.org/pdf/2108.12409v2#page=23)
+- [Compare shorter training with a longer baseline](https://decodellms.com/papers/alibi#paper-3) — [§4.2, Figure 5 · PDF p. 8](https://arxiv.org/pdf/2108.12409v2#page=8)
+- [Ask where additional length stops helping](https://decodellms.com/papers/alibi#paper-4) — [§4.2, Figure 6 · PDF p. 8](https://arxiv.org/pdf/2108.12409v2#page=8)
+
+### [YaRN: Efficient Context Window Extension of Large Language Models](https://decodellms.com/papers/yarn)
+
+Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole · 2023 · [Original source](https://arxiv.org/abs/2309.00071v3)
+
+Everyday example · [How would you fit a longer trip on one map?](https://decodellms.com/papers/yarn#everyday)
+
+- [Count turns before choosing a scale](https://decodellms.com/papers/yarn#paper-1) — [§3.2, Equations 11–13 · PDF p. 5](https://arxiv.org/pdf/2309.00071v3#page=5)
+- [Sharpen the competition for attention](https://decodellms.com/papers/yarn#paper-2) — [§3.3, Equations 14–15 · PDF p. 6](https://arxiv.org/pdf/2309.00071v3#page=6)
+- [Train in stages and measure surprise](https://decodellms.com/papers/yarn#paper-3) — [Table 1 and Figure 3 · PDF p. 8](https://arxiv.org/pdf/2309.00071v3#page=8)
+- [What would count as remembering the clue?](https://decodellms.com/papers/yarn#paper-4) — [Figure 3, passkey retrieval · PDF p. 8](https://arxiv.org/pdf/2309.00071v3#page=8)
+
+### [LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks](https://decodellms.com/papers/longbench-v2)
+
+Yushi Bai et al. · 2024 · [Original source](https://arxiv.org/abs/2412.15204v2)
+
+Everyday example · [Can the birthday cake be served to everyone?](https://decodellms.com/papers/longbench-v2#everyday)
+
+- [What goes into the benchmark?](https://decodellms.com/papers/longbench-v2#paper-1) — [Table 1, task statistics · PDF p. 4](https://arxiv.org/pdf/2412.15204v2#page=4)
+- [Follow a question through review](https://decodellms.com/papers/longbench-v2#paper-2) — [Figure 2, review process · PDF p. 5](https://arxiv.org/pdf/2412.15204v2#page=5)
+- [Read the scores with the time limit attached](https://decodellms.com/papers/longbench-v2#paper-3) — [Table 2, overall accuracy · PDF p. 7](https://arxiv.org/pdf/2412.15204v2#page=7)
+- [What happens if we retrieve a subset?](https://decodellms.com/papers/longbench-v2#paper-4) — [§4.2, Figure 4 · PDF p. 8](https://arxiv.org/pdf/2412.15204v2#page=8)
+
+### [Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach](https://decodellms.com/papers/self-route)
+
+Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei and Michael Bendersky · 2024 · [Original source](https://arxiv.org/abs/2407.16833v2)
+
+Everyday example · [Is a receipt enough to settle the refund?](https://decodellms.com/papers/self-route#everyday)
+
+- [How does a passage earn a place?](https://decodellms.com/papers/self-route#paper-1) — [§3.2, retrieval setup · PDF p. 3](https://arxiv.org/pdf/2407.16833v2#page=3)
+- [Agreement can hide a shared mistake](https://decodellms.com/papers/self-route#paper-2) — [Figure 2, prediction differences · PDF p. 3](https://arxiv.org/pdf/2407.16833v2#page=3)
+- [Put the score beside the token bill](https://decodellms.com/papers/self-route#paper-3) — [Table 1, Gemini 1.5 Pro, rows 1-1 through 1-5 · PDF p. 4](https://arxiv.org/pdf/2407.16833v2#page=4)
+- [Choose a retrieval budget experimentally](https://decodellms.com/papers/self-route#paper-4) — [Figure 3, varying the number of chunks · PDF p. 5](https://arxiv.org/pdf/2407.16833v2#page=5)
+- [Which questions deserve extra scrutiny?](https://decodellms.com/papers/self-route#paper-5) — [Figure 4, failure reasons · PDF p. 6](https://arxiv.org/pdf/2407.16833v2#page=6)
+
+### [Michelangelo: Long Context Evaluations Beyond Haystacks via Latent Structure Queries](https://decodellms.com/papers/michelangelo)
+
+Kiran Vodrahalli et al. · 2024 · [Original source](https://arxiv.org/abs/2409.12640v2)
+
+Everyday example · [Which receipt did you mean?](https://decodellms.com/papers/michelangelo#everyday)
+
+- [Hide an ordered collection in the conversation](https://decodellms.com/papers/michelangelo#paper-1) — [§3.1.2 · PDF p. 10](https://arxiv.org/pdf/2409.12640v2#page=10)
+- [Build a test across several context budgets](https://decodellms.com/papers/michelangelo#paper-2) — [§3.2–3.3 · PDF p. 11](https://arxiv.org/pdf/2409.12640v2#page=11)
+- [Read the length curve as cumulative evidence](https://decodellms.com/papers/michelangelo#paper-3) — [Figure 3, §4.1 · PDF p. 12](https://arxiv.org/pdf/2409.12640v2#page=12)
+- [Treat the scoring rule as part of the task](https://decodellms.com/papers/michelangelo#paper-4) — [Appendix B.1.1, Figure 15 · PDF p. 31](https://arxiv.org/pdf/2409.12640v2#page=31)
+
+## Reasoning Models
+
+### [Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models](https://decodellms.com/papers/reinforced-reasoning-survey)
+
+Fengli Xu et al. · 2025 · [Original source](https://arxiv.org/abs/2501.09686v3)
+
+Everyday example · [How should you plan a reunion?](https://decodellms.com/papers/reinforced-reasoning-survey#everyday)
+
+- [Look at how demonstrations get assembled](https://decodellms.com/papers/reinforced-reasoning-survey#paper-1) — [§2, Figure 1 · PDF p. 5](https://arxiv.org/pdf/2501.09686v3#page=5)
+- [Separate a reward from an action policy](https://decodellms.com/papers/reinforced-reasoning-survey#paper-2) — [Figure 2 · PDF p. 9](https://arxiv.org/pdf/2501.09686v3#page=9)
+- [Compare the evidence each design can supply](https://decodellms.com/papers/reinforced-reasoning-survey#paper-3) — [Table 2 · PDF p. 15](https://arxiv.org/pdf/2501.09686v3#page=15)
+- [Use a small test before scaling a search](https://decodellms.com/papers/reinforced-reasoning-survey#paper-4) — [Figure 5 · PDF p. 22](https://arxiv.org/pdf/2501.09686v3#page=22)
+
+### [Reasoning Language Models: A Blueprint](https://decodellms.com/papers/reasoning-blueprint)
+
+Maciej Besta et al. · 2025 · [Original source](https://arxiv.org/abs/2501.11223v5)
+
+Everyday example · [How would you arrange a busy dining room?](https://decodellms.com/papers/reasoning-blueprint#everyday)
+
+- [Name all four parts of the blueprint](https://decodellms.com/papers/reasoning-blueprint#paper-1) — [§4.1, Figure 5 · PDF p. 8](https://arxiv.org/pdf/2501.11223v5#page=8)
+- [Distinguish proposal, value and reward](https://decodellms.com/papers/reasoning-blueprint#paper-2) — [§4.3 · PDF p. 10](https://arxiv.org/pdf/2501.11223v5#page=10)
+- [Compare real designs through one vocabulary](https://decodellms.com/papers/reasoning-blueprint#paper-3) — [Table 1 · PDF p. 12](https://arxiv.org/pdf/2501.11223v5#page=12)
+- [Use the blueprint to diagnose a failed run](https://decodellms.com/papers/reasoning-blueprint#paper-4) — [§9.1 · PDF p. 20](https://arxiv.org/pdf/2501.11223v5#page=20)
+
+### [s1: Simple test-time scaling](https://decodellms.com/papers/s1)
+
+Niklas Muennighoff et al. · 2025 · [Original source](https://arxiv.org/abs/2501.19393v3)
+
+Everyday example · [Do you submit a crossword now?](https://decodellms.com/papers/s1#everyday)
+
+- [Train with a carefully filtered thousand examples](https://decodellms.com/papers/s1#paper-1) — [§2, Figure 2 · PDF p. 3](https://arxiv.org/pdf/2501.19393v3#page=3)
+- [Distinguish continuing from voting](https://decodellms.com/papers/s1#paper-2) — [Figure 4 · PDF p. 5](https://arxiv.org/pdf/2501.19393v3#page=5)
+- [Read the comparison with and without forcing](https://decodellms.com/papers/s1#paper-3) — [Table 1 · PDF p. 5](https://arxiv.org/pdf/2501.19393v3#page=5)
+- [Test for a point of diminishing returns](https://decodellms.com/papers/s1#paper-4) — [Table 4, Figure 6 · PDF p. 8](https://arxiv.org/pdf/2501.19393v3#page=8)
+
+### [Kimi k1.5: Scaling Reinforcement Learning with LLMs](https://decodellms.com/papers/kimi-k15)
+
+Kimi Team · 2025 · [Original source](https://arxiv.org/abs/2501.12599v4)
+
+Everyday example · [Do you redo an entire jigsaw puzzle?](https://decodellms.com/papers/kimi-k15#everyday)
+
+- [Keep policy updates anchored](https://decodellms.com/papers/kimi-k15#paper-1) — [§2.3.2, Equation 2 · PDF p. 5](https://arxiv.org/pdf/2501.12599v4#page=5)
+- [Turn long traces into shorter useful ones](https://decodellms.com/papers/kimi-k15#paper-2) — [§3.4, with Figure 7 on p. 14 · PDF p. 13](https://arxiv.org/pdf/2501.12599v4#page=13)
+- [Compare reported reasoning at two lengths](https://decodellms.com/papers/kimi-k15#paper-3) — [Tables 2–3 · PDF p. 12](https://arxiv.org/pdf/2501.12599v4#page=12)
+- [Choose the budget for a new workload](https://decodellms.com/papers/kimi-k15#paper-4) — [Figures 6–7 · PDF p. 14](https://arxiv.org/pdf/2501.12599v4#page=14)
+
+### [LIMO: Less is More for Reasoning](https://decodellms.com/papers/limo)
+
+Yixin Ye et al. · 2025 · [Original source](https://arxiv.org/abs/2502.03387v3)
+
+Everyday example · [What belongs in a chess practice book?](https://decodellms.com/papers/limo#everyday)
+
+- [Calibrate challenge with actual attempts](https://decodellms.com/papers/limo#paper-1) — [§3.1.1, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2502.03387v3#page=4)
+- [Rank candidate traces before fine-tuning](https://decodellms.com/papers/limo#paper-2) — [§3.1.2 · PDF p. 5](https://arxiv.org/pdf/2502.03387v3#page=5)
+- [Compare the held-out math scores](https://decodellms.com/papers/limo#paper-3) — [Table 1 · PDF p. 7](https://arxiv.org/pdf/2502.03387v3#page=7)
+- [Look for the failure of a small-set slogan](https://decodellms.com/papers/limo#paper-4) — [§5, Figure 8 · PDF p. 10](https://arxiv.org/pdf/2502.03387v3#page=10)
+
+### [Demystifying Long Chain-of-Thought Reasoning in LLMs](https://decodellms.com/papers/long-cot)
+
+Edward Yeo et al. · 2025 · [Original source](https://arxiv.org/abs/2502.03373v1)
+
+Everyday example · [When should you recount the boxes?](https://decodellms.com/papers/long-cot#everyday)
+
+- [Read the two sides of the cosine reward](https://decodellms.com/papers/long-cot#paper-1) — [§4.2, Figure 3 · PDF p. 5](https://arxiv.org/pdf/2502.03373v1#page=5)
+- [Watch the training window and verifier](https://decodellms.com/papers/long-cot#paper-2) — [§6, Table 3 · PDF p. 8](https://arxiv.org/pdf/2502.03373v1#page=8)
+- [Compare initial traces under the same prompts](https://decodellms.com/papers/long-cot#paper-3) — [Table 1 · PDF p. 4](https://arxiv.org/pdf/2502.03373v1#page=4)
+- [Inspect behaviors before claiming general reasoning](https://decodellms.com/papers/long-cot#paper-4) — [Figures 7–8 · PDF p. 9](https://arxiv.org/pdf/2502.03373v1#page=9)
+
+## Quantization & Inference Optimization
+
+### [GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers](https://decodellms.com/papers/gptq)
+
+Elias Frantar et al. · 2022 · [Original source](https://arxiv.org/abs/2210.17323v2)
+
+Everyday example · [Can an estimate preserve the dinner bill?](https://decodellms.com/papers/gptq#everyday)
+
+- [Measure sensitivity from the input matrix](https://decodellms.com/papers/gptq#paper-1) — [Equation 2, Figure 2 · PDF p. 4](https://arxiv.org/pdf/2210.17323v2#page=4)
+- [Quantize a shared column order in blocks](https://decodellms.com/papers/gptq#paper-2) — [Algorithm 1 · PDF p. 5](https://arxiv.org/pdf/2210.17323v2#page=5)
+- [Read timing under its actual configuration](https://decodellms.com/papers/gptq#paper-3) — [Table 6 · PDF p. 8](https://arxiv.org/pdf/2210.17323v2#page=8)
+- [Calibrate before trusting an aggressive bit width](https://decodellms.com/papers/gptq#paper-4) — [Figure 3, Table 7 · PDF p. 9](https://arxiv.org/pdf/2210.17323v2#page=9)
+
+### [AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration](https://decodellms.com/papers/awq)
+
+Ji Lin et al. · 2023 · [Original source](https://arxiv.org/abs/2306.00978v6)
+
+Everyday example · [Which mark matters most on a recipe scale?](https://decodellms.com/papers/awq#everyday)
+
+- [Search the compromise on calibration data](https://decodellms.com/papers/awq#paper-1) — [§3.2–3.3 · PDF p. 5](https://arxiv.org/pdf/2306.00978v6#page=5)
+- [Read the salience experiment as a clue](https://decodellms.com/papers/awq#paper-2) — [Figure 2 · PDF p. 3](https://arxiv.org/pdf/2306.00978v6#page=3)
+- [Connect benchmark accuracy to device speed separately](https://decodellms.com/papers/awq#paper-3) — [Figure 10 · PDF p. 11](https://arxiv.org/pdf/2306.00978v6#page=11)
+- [Verify the assumption when the workload changes](https://decodellms.com/papers/awq#paper-4) — [Figures 8–9 · PDF p. 10](https://arxiv.org/pdf/2306.00978v6#page=10)
+
+### [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://decodellms.com/papers/vllm)
+
+Woosuk Kwon et al. · 2023 · [Original source](https://arxiv.org/abs/2309.06180v1)
+
+Everyday example · [How would you store growing notebooks?](https://decodellms.com/papers/vllm#everyday)
+
+- [Translate a logical token position before attention](https://decodellms.com/papers/vllm#paper-1) — [Figure 6 · PDF p. 6](https://arxiv.org/pdf/2309.06180v1#page=6)
+- [Schedule a live batch without guessing reply lengths](https://decodellms.com/papers/vllm#paper-2) — [§4.3 · PDF p. 8](https://arxiv.org/pdf/2309.06180v1#page=8)
+- [Read the gains at a latency target](https://decodellms.com/papers/vllm#paper-3) — [Figure 12, Figure 13 · PDF p. 10](https://arxiv.org/pdf/2309.06180v1#page=10)
+- [Predict where paging helps least](https://decodellms.com/papers/vllm#paper-4) — [Figure 19, §6.5 · PDF p. 13](https://arxiv.org/pdf/2309.06180v1#page=13)
+
+### [Fast Inference from Transformers via Speculative Decoding](https://decodellms.com/papers/speculative-decoding)
+
+Yaniv Leviathan, Matan Kalman, and Yossi Matias · 2022 · [Original source](https://arxiv.org/abs/2211.17192v2)
+
+Everyday example · [What can a junior editor prepare?](https://decodellms.com/papers/speculative-decoding#everyday)
+
+- [Correct exactly where drafts overpredict](https://decodellms.com/papers/speculative-decoding#paper-1) — [§2.3, Algorithm 1 · PDF p. 3](https://arxiv.org/pdf/2211.17192v2#page=3)
+- [Balance agreement and draft cost](https://decodellms.com/papers/speculative-decoding#paper-2) — [§3.1, Equation 1 and Figure 2, wall-time model on page 4 · PDF p. 3](https://arxiv.org/pdf/2211.17192v2#page=3)
+- [Compare wall time by task](https://decodellms.com/papers/speculative-decoding#paper-3) — [§4.1, Table 2 · PDF p. 6](https://arxiv.org/pdf/2211.17192v2#page=6)
+- [Trace the guarantee through a rejection](https://decodellms.com/papers/speculative-decoding#paper-4) — [§2.3, Algorithm 1 and Appendix A.1 · PDF p. 3](https://arxiv.org/pdf/2211.17192v2#page=3)
+
+### [MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://decodellms.com/papers/medusa)
+
+Tianle Cai et al. · 2024 · [Original source](https://arxiv.org/abs/2401.10774v3)
+
+Everyday example · [How can a crossword solver prepare alternatives?](https://decodellms.com/papers/medusa#everyday)
+
+- [Train a head for its own offset](https://decodellms.com/papers/medusa#paper-1) — [§2.2.1 and §2.2.2, Equations 1 and 2 · PDF p. 4](https://arxiv.org/pdf/2401.10774v3#page=4)
+- [Exchange exact sampling for a tolerance rule](https://decodellms.com/papers/medusa#paper-2) — [§2.3.1, Typical Acceptance · PDF p. 5](https://arxiv.org/pdf/2401.10774v3#page=5)
+- [Measure the extra heads against a baseline](https://decodellms.com/papers/medusa#paper-3) — [§3.1, Figure 3 · PDF p. 7](https://arxiv.org/pdf/2401.10774v3#page=7)
+- [Spend tree slots where candidates are useful](https://decodellms.com/papers/medusa#paper-4) — [§3.3.1, Figure 4 · PDF p. 8](https://arxiv.org/pdf/2401.10774v3#page=8)
+
+## Data Engineering & Evaluation
+
+### [The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale](https://decodellms.com/papers/fineweb)
+
+Guilherme Penedo et al. · 2024 · [Original source](https://arxiv.org/abs/2406.17557v2)
+
+Everyday example · [How would you archive a repair forum?](https://decodellms.com/papers/fineweb#everyday)
+
+- [Use downstream evaluation to choose filters](https://decodellms.com/papers/fineweb#paper-1) — [§3.4, Figures 3 and 4 · PDF p. 5](https://arxiv.org/pdf/2406.17557v2#page=5)
+- [Scale one costly educational judgment](https://decodellms.com/papers/fineweb#paper-2) — [§4, FineWeb-Edu filtering · PDF p. 8](https://arxiv.org/pdf/2406.17557v2#page=8)
+- [Compare equal training budgets](https://decodellms.com/papers/fineweb#paper-3) — [§4, Figure 11 · PDF p. 9](https://arxiv.org/pdf/2406.17557v2#page=9)
+- [Audit a failure that survives the recipe](https://decodellms.com/papers/fineweb#paper-4) — [§4, Domain fit · PDF p. 9](https://arxiv.org/pdf/2406.17557v2#page=9)
+
+### [Measuring Massive Multitask Language Understanding](https://decodellms.com/papers/mmlu)
+
+Dan Hendrycks et al. · 2020 · [Original source](https://arxiv.org/abs/2009.03300v3)
+
+Everyday example · [What should a school report from its exams?](https://decodellms.com/papers/mmlu#everyday)
+
+- [Understand the benchmark splits](https://decodellms.com/papers/mmlu#paper-1) — [§3, A Multitask Test · PDF p. 3](https://arxiv.org/pdf/2009.03300v3#page=3)
+- [Read the distribution behind the mean](https://decodellms.com/papers/mmlu#paper-2) — [§4.2, Figure 6 · PDF p. 6](https://arxiv.org/pdf/2009.03300v3#page=6)
+- [Read the historical scores in context](https://decodellms.com/papers/mmlu#paper-3) — [§4.1, Table 1, expert estimate in §3 · PDF p. 5](https://arxiv.org/pdf/2009.03300v3#page=5)
+- [Compare predicted confidence with accuracy](https://decodellms.com/papers/mmlu#paper-4) — [§4.2, Figure 8 · PDF p. 7](https://arxiv.org/pdf/2009.03300v3#page=7)
+
+### [GPQA: A Graduate-Level Google-Proof Q&A Benchmark](https://decodellms.com/papers/gpqa)
+
+David Rein et al. · 2023 · [Original source](https://arxiv.org/abs/2311.12022v1)
+
+Everyday example · [Can a quiz judge a mechanic’s expertise?](https://decodellms.com/papers/gpqa#everyday)
+
+- [Follow eligibility into the harder subsets](https://decodellms.com/papers/gpqa#paper-1) — [§3, Table 2 · PDF p. 6](https://arxiv.org/pdf/2311.12022v1#page=6)
+- [Distinguish disagreement from flaws](https://decodellms.com/papers/gpqa#paper-2) — [§3.1, Objectivity · PDF p. 7](https://arxiv.org/pdf/2311.12022v1#page=7)
+- [Compare models and humans on the same split](https://decodellms.com/papers/gpqa#paper-3) — [§4, Table 5 · PDF p. 10](https://arxiv.org/pdf/2311.12022v1#page=10)
+- [Use hard questions to study oversight](https://decodellms.com/papers/gpqa#paper-4) — [§5, Scalable Oversight · PDF p. 11](https://arxiv.org/pdf/2311.12022v1#page=11)
+
+### [Instruction-Following Evaluation for Large Language Models](https://decodellms.com/papers/ifeval)
+
+Jeffrey Zhou et al. · 2023 · [Original source](https://arxiv.org/abs/2311.07911v1)
+
+Everyday example · [Is a recipe card ready to print?](https://decodellms.com/papers/ifeval#everyday)
+
+- [Curate combinations before grading models](https://decodellms.com/papers/ifeval#paper-1) — [§2.1, Table 2 · PDF p. 4](https://arxiv.org/pdf/2311.07911v1#page=4)
+- [Let formatting repairs change the check](https://decodellms.com/papers/ifeval#paper-2) — [§2.2, Equations 1 and 2 · PDF p. 5](https://arxiv.org/pdf/2311.07911v1#page=5)
+- [Read all four reported percentages](https://decodellms.com/papers/ifeval#paper-3) — [§3, Table 3 and Figure 2 · PDF p. 5](https://arxiv.org/pdf/2311.07911v1#page=5)
+- [Find the boundary of automatic grading](https://decodellms.com/papers/ifeval#paper-4) — [§4, Discussion and Future Work · PDF p. 6](https://arxiv.org/pdf/2311.07911v1#page=6)
+
+### [On the Measure of Intelligence](https://decodellms.com/papers/arc)
+
+François Chollet · 2019 · [Original source](https://arxiv.org/abs/1911.01547v2)
+
+Everyday example · [Could you infer the pattern on a new quilt?](https://decodellms.com/papers/arc#everyday)
+
+- [Make prior knowledge explicit](https://decodellms.com/papers/arc#paper-1) — [§III.1.2, Figures 4 and 5 · PDF p. 48](https://arxiv.org/pdf/1911.01547v2#page=48)
+- [Evaluate generalization beyond the developer](https://decodellms.com/papers/arc#paper-2) — [§II.3.2, Ideal Intelligence Benchmark · PDF p. 45](https://arxiv.org/pdf/1911.01547v2#page=45)
+- [Read the corpus design as evidence](https://decodellms.com/papers/arc#paper-3) — [§III.1.1, corpus description continued on page 47 · PDF p. 46](https://arxiv.org/pdf/1911.01547v2#page=46)
+- [Check what a puzzle score can establish](https://decodellms.com/papers/arc#paper-4) — [§III.1.3, ARC evaluation discussion · PDF p. 51](https://arxiv.org/pdf/1911.01547v2#page=51)

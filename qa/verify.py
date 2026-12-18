@@ -11,8 +11,8 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 folder=sys.argv[1] if len(sys.argv)>1 else 'dist'
 docs=json.loads(Path('coverage.json').read_text())['articles']
-assert len({a['source'] for a in docs})==len(docs) and len(docs)>=34
-assert len(Counter(a['category'] for a in docs))==11
+assert len({a['source'] for a in docs})==len(docs) and len(docs)>=145
+assert len(Counter(a['category'] for a in docs))>=27
 assert min(Counter(a['category'] for a in docs).values())>=3
 root=Path(folder)
 checks='''(flag)=>{

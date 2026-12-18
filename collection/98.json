@@ -1,0 +1,187 @@
+{
+  "id": "gpqa",
+  "name": "GPQA",
+  "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+  "authors": "David Rein et al.",
+  "concept": "Expert-validated reasoning",
+  "headline": "Can research questions resist quick lookups?",
+  "intro": "Imagine being asked to explain a surprising telescope observation. A quick search finds the relevant terms, but several mechanisms fit part of the description. The GPQA authors asked specialists to write questions for which finding the vocabulary and finding the answer are very different accomplishments.",
+  "sections": [
+    [
+      "Ask for a decision with plausible distractors",
+      "A toy astronomy question could describe two observations and ask which interpretation fits both. An answer that accounts for only one observation is a distractor, a tempting incorrect option. GPQA uses four choices per question. Its authors recruited writers with advanced backgrounds in biology, physics, or chemistry so that the questions could demand judgment within those scientific fields.",
+      "This astronomy example is invented. GPQA’s actual items are much more specialized than a simple term-definition quiz.",
+      "filter",
+      [
+        "Observation",
+        "Four options",
+        "Best fit"
+      ],
+      [
+        "The question supplies a factual scenario that needs an interpretation.",
+        "The four choices contain alternatives that may each sound plausible.",
+        "One choice has to account for the whole scientific situation."
+      ]
+    ],
+    [
+      "Route the question through independent experts",
+      "An expert other than the writer first attempts the question and gives feedback. The writer revises where needed and a second same-domain expert then attempts the revised version. If they flag incompatible assumptions or find another defensible answer, the curators get evidence that the item may be ambiguous even if it appears difficult.",
+      "Independent agreement is a useful quality signal and still allows some disagreement in the dataset.",
+      "route",
+      [
+        "Writer",
+        "Review",
+        "Recheck"
+      ],
+      [
+        "A domain specialist writes a question with a keyed answer.",
+        "A first independent expert attempts the question and leaves feedback.",
+        "A second expert answers the revised item within the same field."
+      ]
+    ],
+    [
+      "Test access to information separately",
+      "Validators outside the item’s specialty could use the internet. Suppose they find clear definitions of both telescope measurements but cannot decide which physical explanation predicts the two together. That outcome supports the idea that lookup alone is insufficient for this item. Other questions may prove easy to solve by looking up a distinctive phrase, which makes them less useful for GPQA’s aim.",
+      "Google-proof describes measured difficulty for a validator group under a protocol. It does not guarantee that an answer can never be found online.",
+      "fork",
+      [
+        "Search",
+        "Find terms",
+        "Need theory"
+      ],
+      [
+        "Validators can freely look for useful background and matching information.",
+        "Search may establish the definitions behind several plausible candidate answers.",
+        "Selecting among candidates can still demand specialist reasoning about the evidence."
+      ]
+    ],
+    [
+      "Follow eligibility into the harder subsets",
+      "The extended set contains 546 items. The 448-question main set requires agreement by at least one of two experts and correct responses from at most two of three nonexperts. Diamond contains 198 items and tightens the rules to both experts and at most one of three nonexperts correct. The filters explicitly use human responses.",
+      "Higher expert scores on Diamond partly follow from how it is selected and cannot independently validate the same claim.",
+      "filter",
+      [
+        "Extended 546",
+        "Main 448",
+        "Diamond 198"
+      ],
+      [
+        "The extended pool holds the full set of written examples.",
+        "Main requires some expert agreement and limited nonexpert answer success.",
+        "Diamond requires agreement by both experts and fewer nonexpert successes."
+      ],
+      6,
+      "§3, Table 2"
+    ],
+    [
+      "Distinguish disagreement from flaws",
+      "A wrong answer can signal difficulty, a vague formulation, insufficient expert specialization, or a genuine key problem. The authors inspected explanations and assessed whether experts had adequate topic-specific expertise. They discuss an adjusted estimate around 74% for clear agreement once issues are accounted for. Such a judgment depends on the review criteria as well as the original answers.",
+      "Expert accuracy and objectivity estimates answer different questions. The raw answer rate is directly observed.",
+      "fork",
+      [
+        "Disagree",
+        "Hard problem",
+        "Wording flaw"
+      ],
+      [
+        "A validator response disagrees with the question writer’s selected answer.",
+        "An explanation can show genuine difficulty even on a sound question.",
+        "Other explanations flag ambiguity, insufficient specialization, or a possible key error."
+      ],
+      7,
+      "§3.1, Objectivity"
+    ],
+    [
+      "Compare models and humans on the same split",
+      "On GPQA Extended the model-result table reports 38.7% for GPT-4 with few-shot chain-of-thought prompting and 39.4% for a GPT-4 search setup that falls back to the former on abstention. Expert validators in that table reach 65.4% and nonexpert validators 33.9%. Four choices imply a 25% random baseline.",
+      "The search system and human validators used different workflows. The filtered sets also introduce response-based selection.",
+      [
+        "bars",
+        [
+          33.9,
+          38.7,
+          65.4
+        ]
+      ],
+      [
+        "Nonexpert",
+        "GPT-4 CoT",
+        "Expert"
+      ],
+      [
+        "Nonexpert validators reached thirty three point nine percent on Extended.",
+        "Few-shot GPT-4 reasoning reached thirty eight point seven percent there.",
+        "Expert validators reached sixty five point four percent in this table."
+      ],
+      10,
+      "§4, Table 5"
+    ],
+    [
+      "Use hard questions to study oversight",
+      "The benchmark motivates scalable oversight, in which a person may need to verify a solution they cannot produce unaided. A model that gives multiple answers or abstains is a different intervention from one that offers a single explanation. GPQA’s human and model baselines establish a difficult starting point for studying such interventions.",
+      "Success on four-way answer selection does not establish that a model can explain its work or help someone reliably verify it.",
+      "merge",
+      [
+        "Hard item",
+        "Model clue",
+        "Human check"
+      ],
+      [
+        "A difficult item exposes the limits of an unaided answerer.",
+        "A model may help by supplying claims a human can investigate.",
+        "The experiment still needs to measure whether that help improves verification."
+      ],
+      11,
+      "§5, Scalable Oversight"
+    ]
+  ],
+  "aside": [
+    "How selective is Diamond?",
+    "For a toy validator record, two correct experts and one correct nonexpert out of three pass Diamond. One correct expert and two correct nonexperts can pass main but fail Diamond."
+  ],
+  "takeaway": "GPQA builds specialist questions with independent expert validation and measures how hard they remain for internet-assisted nonexperts.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Question count",
+      "Extended / Main / Diamond",
+      "546 / 448 / 198"
+    ],
+    [
+      "GPT-4 few-shot CoT",
+      "Extended, Table 5",
+      "38.7%"
+    ],
+    [
+      "Human validators",
+      "Extended, Table 5",
+      "65.4% expert / 33.9% nonexpert"
+    ]
+  ],
+  "everyday": [
+    "Can a quiz judge a mechanic’s expertise?",
+    "A car makes a sound only under two particular conditions. The repair manual lists several noisy components.",
+    "A good question asks which explanation predicts both observations, and mechanics independently check the key."
+  ],
+  "tile": [
+    "route",
+    [
+      "Symptom",
+      "Options",
+      "Mechanic"
+    ],
+    [
+      "Describe two observations",
+      "Include plausible diagnoses",
+      "Independently verify the key"
+    ]
+  ],
+  "check": [
+    "Can a Diamond expert score prove the key is right for every item?",
+    "The same expert judgments helped select Diamond. Independent re-annotation can test agreement without using those observations again as validating evidence."
+  ]
+}

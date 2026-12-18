@@ -1,0 +1,202 @@
+{
+  "id": "gemini",
+  "name": "Gemini 1.0",
+  "title": "Gemini: A Family of Highly Capable Multimodal Models",
+  "authors": "Gemini Team, Google",
+  "concept": "Native multimodality",
+  "headline": "How Can One Model Read Mixed Media?",
+  "sections": [
+    [
+      "Follow the order of mixed evidence",
+      "A multimodal model receives more than one kind of signal. In a lesson about a rolling cart, the first message may name a force, an image may show its direction, and a final sentence may ask whether a sign is wrong. Keeping those pieces in order gives the model a chance to connect the final reference to the diagram between the two lines.",
+      "Putting several inputs in one prompt supplies context. The model can still link the words to the wrong arrow or overlook a mark.",
+      "tokens",
+      [
+        "Question",
+        "Diagram",
+        "Follow-up"
+      ],
+      [
+        "Read the prompt that identifies the force or quantity at issue.",
+        "Inspect the diagram attached immediately after that first question.",
+        "Use both pieces to respond to the student's final follow-up."
+      ]
+    ],
+    [
+      "Treat a modality as part of a sequence",
+      "A photograph and a sentence have different raw formats. A multimodal system represents each in a form its model can process, then places their representations in the same context. A physics prompt can link a label in writing to a visible arrow. In a video prompt, nearby frame representations can help tie a question about motion to the depicted segment.",
+      "The report describes an interleaved representation. It leaves several exact encoding and training details unspecified.",
+      "merge",
+      [
+        "Media",
+        "Text",
+        "Shared input"
+      ],
+      [
+        "Provide visual or audio information from the study material.",
+        "Wrap it with the related question and earlier conversation turns.",
+        "Use the ordered sequence as context for producing an answer."
+      ]
+    ],
+    [
+      "Separate available context from good reasoning",
+      "A long context window gives a model more room for inputs. Imagine the worksheet starts by defining rightward velocity as positive, with a question about signs several pages later. Retaining both passages makes the sign convention available. The model still has to retrieve it and apply it when reading the diagram. An evaluation can test those two abilities in different ways.",
+      "A supported maximum input size is a capacity claim. Shorter or particularly clear prompts can still yield more dependable results.",
+      "route",
+      [
+        "Earlier clue",
+        "Later query",
+        "Check answer"
+      ],
+      [
+        "Keep the earlier definition of positive motion inside the input window.",
+        "Introduce a later question that depends on this exact sign convention.",
+        "Check whether the reply both finds and correctly uses the convention."
+      ]
+    ],
+    [
+      "Choose among the family sizes and purposes",
+      "The report presents Ultra for its most demanding tasks, Pro for broad deployment, and Nano variants for devices with tighter resource budgets. Figure 2 explains the shared approach through an interleaving of text and other modalities. A smaller family member can fit a restricted deployment budget, while relative quality depends on the particular task and input configuration being compared.",
+      "These are labels for distinct variants. A result for Ultra cannot be substituted for one measured on Nano.",
+      "tree",
+      [
+        "Gemini",
+        "Ultra/Pro",
+        "Nano"
+      ],
+      [
+        "Identify the family concept shared by the three broad capability tiers.",
+        "Use the reported Ultra and Pro results for those separate model variants.",
+        "Read Nano results with the intended on-device resource constraints in mind."
+      ],
+      4,
+      "§2, Table 1, Figure 2"
+    ],
+    [
+      "Contrast a long-input loss with a retrieval test",
+      "The report plots per-token negative log likelihood as context length increases up to 32,768 tokens. This loss goes down when the model assigns more probability to the observed next tokens. Access to earlier writing can improve that score by helping with names or repeated subjects. A targeted retrieval task asks a different question, whether one specific fact can be recovered from a chosen place in the larger input.",
+      "A lower average prediction loss can coexist with misses on individual obscure clues. The two evaluations give complementary evidence.",
+      "route",
+      [
+        "More context",
+        "Next token",
+        "Recall clue"
+      ],
+      [
+        "Supply more previous tokens to help predict what follows in the sequence.",
+        "Measure prediction loss averaged over tokens from the test material.",
+        "Use a distinct challenge to see if one planted detail can be found."
+      ],
+      11,
+      "§5.1.5, Figure 4"
+    ],
+    [
+      "Compare models under a shared chart protocol",
+      "In the report's ChartQA test rows, Nano 2 scores 51.9%, Pro 74.1%, and Ultra 80.8%. The corresponding DocVQA test scores are 74.3%, 88.1%, and 90.9%. Both benchmarks involve answering questions from images, but they ask for different combinations of reading and interpretation. Charts often require comparing plotted values, while documents can require scanning a page to recover a small piece of text.",
+      "The reported Gemini rows use the paper's prompting setup. Some outside comparisons in the same table use different prompting methods.",
+      [
+        "bars",
+        [
+          51.9,
+          74.1,
+          80.8
+        ]
+      ],
+      [
+        "Nano 2",
+        "Pro",
+        "Ultra"
+      ],
+      [
+        "Nano 2 scores 51.9% on ChartQA test under the reported setup.",
+        "Pro scores 74.1% on the same chart question answering dataset.",
+        "Ultra scores 80.8% on the same reported ChartQA test set."
+      ],
+      13,
+      "§5.2.1, Table 7"
+    ],
+    [
+      "Interrogate an appealing qualitative example",
+      "Figure 1 illustrates a student submitting a handwritten or visually presented physics solution and asking for guidance. The model's response identifies apparent problems in the work and explains corrections. A practical check is to change the question while keeping the diagram, then independently work through the sign convention. This separates an answer that successfully reads the sketch from one that only sounds instructional.",
+      "A qualitative demonstration shows a possible exchange. Aggregate benchmark tables offer a different kind of evidence about typical performance.",
+      "search",
+      [
+        "Solution",
+        "Wrong sign",
+        "Verify"
+      ],
+      [
+        "Inspect the written steps and drawing as a combined student submission.",
+        "Ask about one claimed mistake and locate the relevant reasoning step.",
+        "Recalculate independently to check that the visual feedback applies to the diagram."
+      ],
+      3,
+      "§1, Figure 1"
+    ]
+  ],
+  "evidence": [
+    [
+      "Test set",
+      "Model",
+      "Reported accuracy"
+    ],
+    [
+      "ChartQA",
+      "Nano 2",
+      "51.9%"
+    ],
+    [
+      "ChartQA",
+      "Pro",
+      "74.1%"
+    ],
+    [
+      "ChartQA",
+      "Ultra",
+      "80.8%"
+    ],
+    [
+      "DocVQA",
+      "Nano 2",
+      "74.3%"
+    ],
+    [
+      "DocVQA",
+      "Pro",
+      "88.1%"
+    ],
+    [
+      "DocVQA",
+      "Ultra",
+      "90.9%"
+    ]
+  ],
+  "intro": "A student emails a mechanics solution with a question, a photo of a diagram, and a follow-up line about an odd result. The order matters. Gemini's report studies a model family designed to take these signals together.",
+  "aside": [
+    "Read an average token loss",
+    "In a toy example a model gives the observed next token probability 0.5, so its negative natural log is about 0.69. Raising that probability to 0.8 lowers the loss to about 0.22."
+  ],
+  "takeaway": "Gemini's report studies a family of models built to reason over ordered mixtures of media and text, with capability measured per variant and task.",
+  "everyday": [
+    "How do you answer a workshop group chat?",
+    "A colleague asks about a wobbly shelf, sends a photo of a bracket, then describes the sound it makes when loaded.",
+    "The pieces work together. Their order explains which bracket and which symptom the final question refers to."
+  ],
+  "tile": [
+    "tokens",
+    [
+      "Message",
+      "Photo",
+      "Sound"
+    ],
+    [
+      "Read the question about the shelf",
+      "Find the pictured bracket",
+      "Link the symptom to that bracket"
+    ]
+  ],
+  "check": [
+    "A model remembers a sign convention from page one but uses it backward on page ten. Which ability did it demonstrate?",
+    "It retrieved the earlier definition. Applying that fact to the depicted direction is another reasoning step, and the incorrect sign exposes the gap."
+  ]
+}

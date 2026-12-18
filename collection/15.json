@@ -1,0 +1,180 @@
+{
+  "id": "emergence-mirage",
+  "name": "Emergence Mirage",
+  "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+  "authors": "Rylan Schaeffer, Brando Miranda and Sanmi Koyejo",
+  "concept": "Metric sensitivity",
+  "headline": "Can a scoring rule create a sudden leap?",
+  "intro": "A student writes a five-digit answer with one wrong digit. Exact-match grading gives it the same zero as a completely wrong number. What would a scale curve look like if every review used only that rule?",
+  "sections": [
+    [
+      "Grade one answer in two different ways",
+      "Take the target “42618” and a prediction “42619”. The exact-match score is zero because the strings differ. The edit distance is one, since a single replacement fixes the prediction. Keep the output itself fixed and change only these two scoring rules. Now a learning improvement can be visible under one rule and hidden by the other.",
+      "The paper’s claim concerns how an output becomes a benchmark number. A different score can reveal an improvement without making the original answer correct.",
+      "fork",
+      [
+        "42619",
+        "exact match",
+        "edit count"
+      ],
+      [
+        "Save the prediction from the model before choosing a measurement.",
+        "Exact match assigns zero to a string with any difference.",
+        "Edit distance records that a single replacement repairs this prediction."
+      ]
+    ],
+    [
+      "Compound several small chances of being right",
+      "Imagine each of the five digits has a 50 percent chance of being right, independently. Exact success takes five simultaneous hits, giving only about three successful answers per hundred. If individual digits improve smoothly, the chance of an entirely correct result can remain close to zero for much of the curve and rise later.",
+      "Independence is a teaching assumption. Real generated tokens can have errors that depend on one another.",
+      "stack",
+      [
+        "one digit",
+        "three digits",
+        "five digits"
+      ],
+      [
+        "Start with the model’s chance of getting one position right.",
+        "Adding required matches multiplies the chance by the next position’s accuracy.",
+        "A five digit item counts only if all positions match."
+      ]
+    ],
+    [
+      "Look more closely where the score is low",
+      "A low probability of a complete answer can go undetected in a small test. At a true one percent score, a test with ten items will usually observe no successes. Increase the number of items and rare correct responses can appear. The paper calls this an issue with measurement resolution in addition to the scoring rule.",
+      "A measured zero still supplies information. Its uncertainty depends on the number of independent test cases and the sampling protocol.",
+      "flow",
+      [
+        "rare hits",
+        "small test",
+        "larger test"
+      ],
+      [
+        "Imagine a model whose fully correct answers happen only rarely.",
+        "A short test often draws no examples that it solves.",
+        "A longer test gives the low rate a chance to register."
+      ]
+    ],
+    [
+      "Compare scores on the same generated numbers",
+      "Figure 3 evaluates arithmetic outputs using exact accuracy and token edit distance. For four- and five-digit targets, the accuracy figure looks much sharper. With the output strings held fixed, token edit distance improves much more smoothly. Figure 4 expands evaluation data and detects above-chance performance for the smaller models in the tested GPT family.",
+      "A metric intervention is especially informative when it leaves generation untouched. The comparison then isolates what the scoring rule does to the curve.",
+      "fork",
+      [
+        "fixed output",
+        "exact score",
+        "token edits"
+      ],
+      [
+        "Use the same arithmetic outputs for both figures and models.",
+        "The accuracy score only credits completely correct generated answers.",
+        "Token edit distance records progress inside answers that are still imperfect."
+      ],
+      5,
+      "§3, Figures 3–4"
+    ],
+    [
+      "Check the effect beyond large language models",
+      "To show the measurement mechanism can travel, the authors build examples in other model families and tasks. One example studies reconstruction with nonlinear autoencoders, which compress and rebuild inputs. Converting a graded reconstruction error into a thresholded success score can create a sharp onset as model size changes. The underlying errors still reveal gradual improvement.",
+      "An induced jump in a controlled example establishes a possible explanation. Whether it explains a given task requires examining that task’s outputs.",
+      "filter",
+      [
+        "input image",
+        "rebuild",
+        "threshold"
+      ],
+      [
+        "A small network reconstructs data from a compressed internal representation.",
+        "Compare the reconstruction error while keeping the examples fixed.",
+        "Declare success only below a cutoff to induce sharper curves."
+      ],
+      8,
+      "§5, Figures 7–8"
+    ],
+    [
+      "Read the frequency counts with their denominator",
+      "The meta-analysis checks preferred BIG-Bench scoring rules. Of 39 preferred metrics, at most five show emergence under the computed score, and four show it in the authors’ hand-annotated source set. Over 92 percent of those hand-annotated cases fall under either Multiple Choice Grade or Exact String Match. These are counts under an emergence criterion and benchmark selection.",
+      "A concentration under these metrics is consistent with the proposed explanation. Some metric and task pairings are more common than others.",
+      "filter",
+      [
+        "39 metrics",
+        "4 observed",
+        "2 dominate"
+      ],
+      [
+        "The benchmark suite defines 39 preferred metrics in the comparison.",
+        "Four appear in the set of hand annotated emergent cases.",
+        "Two metrics account for over 92 percent of those annotated cases."
+      ],
+      7,
+      "§4, Figures 5–6"
+    ],
+    [
+      "Keep both views when the decision needs both",
+      "For arithmetic used in billing, a one-digit error may be costly, so the exact score answers a real question. A graded score can describe how training changes the outputs before that operational threshold. Reporting both views and running tests at close model scales helps readers tell a thresholded decision from a strong claim about the underlying model.",
+      "The paper puts the burden on explanations of specific jumps. It does not show that underlying discontinuities are impossible.",
+      "merge",
+      [
+        "exact score",
+        "graded score",
+        "both curves"
+      ],
+      [
+        "Use an all or nothing score when any wrong digit matters.",
+        "Use a graded score to trace improvements within wrong answers.",
+        "Pair both curves so measurement choices remain visible to readers."
+      ],
+      9,
+      "§6, Discussion"
+    ]
+  ],
+  "aside": [
+    "Calculate the five-digit effect",
+    "Under the toy independence assumption, 0.5 to the fifth is 0.03125. At 0.8 per digit, the exact success rate becomes 0.32768."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Preferred BIG-Bench metrics",
+      "Meta-analysis denominator",
+      "39"
+    ],
+    [
+      "Metrics appearing in hand-annotated emergence cases",
+      "BIG-Bench meta-analysis",
+      "4 of 39"
+    ],
+    [
+      "Share of annotated cases from two metrics",
+      "Multiple Choice Grade plus Exact String Match",
+      "Over 92%"
+    ]
+  ],
+  "takeaway": "The paper showed that changing a score or test resolution can remove the appearance of a sudden capability jump on selected tasks.",
+  "everyday": [
+    "Does one wrong seat number spoil an usher’s quiz?",
+    "An usher understands the correct aisle and row, while missing the seat by one.",
+    "Record both the exact match and how far away the seat was. Those measures answer different questions."
+  ],
+  "tile": [
+    "fork",
+    [
+      "seat",
+      "exact",
+      "distance"
+    ],
+    [
+      "Write a seat guess",
+      "Check for an exact match",
+      "Count seats away from the target"
+    ]
+  ],
+  "check": [
+    "If you double the test set and still see a jump under both exact and graded scores, does the paper’s explanation automatically settle it?",
+    "No. The jump would survive the two tests shown here. You would need finer scales, more output analysis, or a different explanation."
+  ]
+}

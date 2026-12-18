@@ -1,0 +1,1336 @@
+{
+  "commit": "387f2f4b42541af0c11d06c002f9daad61fc3491",
+  "entries": [
+    {
+      "n": 1,
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "year": 2017,
+      "category": "Transformer Foundations",
+      "topic": 1,
+      "existing": "attention"
+    },
+    {
+      "n": 2,
+      "url": "https://arxiv.org/abs/1810.04805",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "year": 2018,
+      "category": "Transformer Foundations",
+      "topic": 1,
+      "existing": "bert"
+    },
+    {
+      "n": 3,
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "title": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+      "year": 2018,
+      "category": "Transformer Foundations",
+      "topic": 1,
+      "pages": 12,
+      "figures": {
+        "1": 4,
+        "2": 7
+      }
+    },
+    {
+      "n": 4,
+      "url": "https://arxiv.org/abs/1910.10683",
+      "title": "T5: Exploring the Limits of Transfer Learning",
+      "year": 2019,
+      "category": "Transformer Foundations",
+      "topic": 1,
+      "pages": 67,
+      "paper": "https://arxiv.org/abs/1910.10683v4",
+      "figures": {
+        "3": 16
+      }
+    },
+    {
+      "n": 5,
+      "url": "https://arxiv.org/abs/1907.11692",
+      "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+      "year": 2019,
+      "category": "Transformer Foundations",
+      "topic": 1,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/1907.11692v1",
+      "figures": {}
+    },
+    {
+      "n": 6,
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "title": "GPT-2: Language Models are Unsupervised Multitask Learners",
+      "year": 2019,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "existing": "gpt2"
+    },
+    {
+      "n": 7,
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "GPT-3: Language Models are Few-Shot Learners",
+      "year": 2020,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "existing": "gpt3"
+    },
+    {
+      "n": 8,
+      "url": "https://arxiv.org/abs/2107.03374",
+      "title": "Codex: Evaluating LLMs Trained on Code",
+      "year": 2021,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "pages": 35,
+      "paper": "https://arxiv.org/abs/2107.03374v2",
+      "figures": {
+        "3": 3,
+        "5": 5,
+        "6": 5,
+        "11": 10
+      }
+    },
+    {
+      "n": 9,
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "InstructGPT: Training LMs to Follow Instructions with Human Feedback",
+      "year": 2022,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "pages": 68,
+      "paper": "https://arxiv.org/abs/2203.02155v1",
+      "figures": {
+        "1": 2,
+        "3": 11
+      }
+    },
+    {
+      "n": 10,
+      "url": "https://arxiv.org/abs/2303.08774",
+      "title": "GPT-4 Technical Report",
+      "year": 2023,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "pages": 100,
+      "paper": "https://arxiv.org/abs/2303.08774v6",
+      "figures": {
+        "1": 3,
+        "2": 3,
+        "8": 12,
+        "7": 11
+      }
+    },
+    {
+      "n": 11,
+      "url": "https://openai.com/index/deliberative-alignment/",
+      "title": "o1/o3: Deliberative Alignment",
+      "year": 2024,
+      "category": "The GPT Lineage",
+      "topic": 2,
+      "pages": 24,
+      "paper": "https://arxiv.org/abs/2412.16339v2",
+      "figures": {
+        "3": 5,
+        "14": 16,
+        "2": 3,
+        "12": 13
+      }
+    },
+    {
+      "n": 12,
+      "url": "https://arxiv.org/abs/2001.08361",
+      "title": "Scaling Laws for Neural Language Models (Kaplan)",
+      "year": 2020,
+      "category": "Scaling Laws & Training Theory",
+      "topic": 3,
+      "existing": "scaling"
+    },
+    {
+      "n": 13,
+      "url": "https://arxiv.org/abs/2203.15556",
+      "title": "Chinchilla: Training Compute-Optimal LLMs",
+      "year": 2022,
+      "category": "Scaling Laws & Training Theory",
+      "topic": 3,
+      "existing": "chinchilla"
+    },
+    {
+      "n": 14,
+      "url": "https://arxiv.org/abs/2206.07682",
+      "title": "Emergent Abilities of Large Language Models",
+      "year": 2022,
+      "category": "Scaling Laws & Training Theory",
+      "topic": 3,
+      "pages": 30,
+      "paper": "https://arxiv.org/abs/2206.07682v2",
+      "figures": {
+        "4": 9,
+        "2": 4,
+        "5": 20
+      }
+    },
+    {
+      "n": 15,
+      "url": "https://arxiv.org/abs/2304.15004",
+      "title": "Are Emergent Abilities a Mirage?",
+      "year": 2023,
+      "category": "Scaling Laws & Training Theory",
+      "topic": 3,
+      "pages": 14,
+      "paper": "https://arxiv.org/abs/2304.15004v2",
+      "figures": {
+        "3": 5,
+        "4": 5,
+        "7": 8,
+        "8": 8,
+        "5": 7,
+        "6": 7
+      }
+    },
+    {
+      "n": 16,
+      "url": "https://arxiv.org/abs/2305.16264",
+      "title": "Scaling Data-Constrained Language Models",
+      "year": 2023,
+      "category": "Scaling Laws & Training Theory",
+      "topic": 3,
+      "pages": 50,
+      "paper": "https://arxiv.org/abs/2305.16264v5",
+      "figures": {
+        "3": 5,
+        "5": 7,
+        "6": 8
+      }
+    },
+    {
+      "n": 17,
+      "url": "https://arxiv.org/abs/2302.13971",
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "year": 2023,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 27,
+      "paper": "https://arxiv.org/abs/2302.13971v1",
+      "figures": {
+        "1": 3
+      }
+    },
+    {
+      "n": 18,
+      "url": "https://arxiv.org/abs/2307.09288",
+      "title": "Llama 2",
+      "year": 2023,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 77,
+      "paper": "https://arxiv.org/abs/2307.09288v2",
+      "figures": {
+        "9": 16,
+        "11": 18
+      }
+    },
+    {
+      "n": 19,
+      "url": "https://arxiv.org/abs/2407.21783",
+      "title": "Llama 3",
+      "year": 2024,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 92,
+      "paper": "https://arxiv.org/abs/2407.21783v3",
+      "figures": {
+        "2": 8,
+        "3": 8,
+        "5": 11,
+        "1": 4
+      }
+    },
+    {
+      "n": 20,
+      "url": "https://arxiv.org/abs/2310.06825",
+      "title": "Mistral 7B",
+      "year": 2023,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 9,
+      "paper": "https://arxiv.org/abs/2310.06825v1",
+      "figures": {
+        "3": 3,
+        "1": 2
+      }
+    },
+    {
+      "n": 21,
+      "url": "https://arxiv.org/abs/2401.04088",
+      "title": "Mixtral of Experts",
+      "year": 2024,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/2401.04088v1",
+      "figures": {
+        "1": 2,
+        "8": 8,
+        "4": 5
+      }
+    },
+    {
+      "n": 22,
+      "url": "https://arxiv.org/abs/2405.04434",
+      "title": "DeepSeek-V2",
+      "year": 2024,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 52,
+      "paper": "https://arxiv.org/abs/2405.04434v5",
+      "figures": {
+        "3": 7,
+        "4": 13
+      }
+    },
+    {
+      "n": 23,
+      "url": "https://arxiv.org/abs/2412.19437",
+      "title": "DeepSeek-V3",
+      "year": 2024,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 53,
+      "paper": "https://arxiv.org/abs/2412.19437v2",
+      "figures": {
+        "5": 13,
+        "6": 15
+      }
+    },
+    {
+      "n": 24,
+      "url": "https://arxiv.org/abs/2501.12948",
+      "title": "DeepSeek-R1",
+      "year": 2025,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 86,
+      "paper": "https://arxiv.org/abs/2501.12948v2",
+      "figures": {
+        "2": 6
+      }
+    },
+    {
+      "n": 25,
+      "url": "https://arxiv.org/abs/2505.09388",
+      "title": "Qwen3 Technical Report",
+      "year": 2025,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 35,
+      "paper": "https://arxiv.org/abs/2505.09388v1",
+      "figures": {
+        "1": 9,
+        "2": 20
+      }
+    },
+    {
+      "n": 26,
+      "url": "https://arxiv.org/abs/2408.00118",
+      "title": "Gemma 2",
+      "year": 2024,
+      "category": "Open-Source LLM Milestones",
+      "topic": 4,
+      "pages": 21,
+      "paper": "https://arxiv.org/abs/2408.00118v3",
+      "figures": {}
+    },
+    {
+      "n": 27,
+      "url": "https://arxiv.org/abs/2205.14135",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention",
+      "year": 2022,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 34,
+      "paper": "https://arxiv.org/abs/2205.14135v2",
+      "figures": {
+        "2": 6
+      }
+    },
+    {
+      "n": 28,
+      "url": "https://arxiv.org/abs/2307.08691",
+      "title": "FlashAttention-2",
+      "year": 2023,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 14,
+      "paper": "https://arxiv.org/abs/2307.08691v1",
+      "figures": {
+        "2": 8,
+        "3": 9
+      }
+    },
+    {
+      "n": 29,
+      "url": "https://arxiv.org/abs/2305.13245",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models",
+      "year": 2023,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 7,
+      "paper": "https://arxiv.org/abs/2305.13245v3",
+      "figures": {
+        "2": 2,
+        "4": 4,
+        "5": 4,
+        "3": 3
+      }
+    },
+    {
+      "n": 30,
+      "url": "https://arxiv.org/abs/2104.09864",
+      "title": "RoPE: Rotary Position Embedding",
+      "year": 2021,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 14,
+      "paper": "https://arxiv.org/abs/2104.09864v5",
+      "figures": {
+        "1": 5,
+        "2": 8
+      }
+    },
+    {
+      "n": 31,
+      "url": "https://arxiv.org/abs/2312.00752",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "year": 2023,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 36,
+      "paper": "https://arxiv.org/abs/2312.00752v2",
+      "figures": {
+        "2": 6,
+        "8": 15
+      }
+    },
+    {
+      "n": 32,
+      "url": "https://arxiv.org/abs/2310.01889",
+      "title": "Ring Attention",
+      "year": 2023,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 16,
+      "paper": "https://arxiv.org/abs/2310.01889v4",
+      "figures": {
+        "2": 4
+      }
+    },
+    {
+      "n": 33,
+      "url": "https://arxiv.org/abs/2412.13663",
+      "title": "ModernBERT",
+      "year": 2024,
+      "category": "Efficient Attention & Architecture Innovations",
+      "topic": 5,
+      "pages": 20,
+      "paper": "https://arxiv.org/abs/2412.13663v2",
+      "figures": {}
+    },
+    {
+      "n": 34,
+      "url": "https://arxiv.org/abs/2204.05862",
+      "title": "Training a Helpful and Harmless Assistant (Anthropic)",
+      "year": 2022,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 74,
+      "paper": "https://arxiv.org/abs/2204.05862v1",
+      "figures": {
+        "4": 7,
+        "15": 21,
+        "3": 6
+      }
+    },
+    {
+      "n": 35,
+      "url": "https://arxiv.org/abs/2212.08073",
+      "title": "Constitutional AI (CAI)",
+      "year": 2022,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 34,
+      "paper": "https://arxiv.org/abs/2212.08073v1",
+      "figures": {
+        "1": 2,
+        "2": 3
+      }
+    },
+    {
+      "n": 36,
+      "url": "https://arxiv.org/abs/2305.18290",
+      "title": "DPO: Direct Preference Optimization",
+      "year": 2023,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "existing": "dpo"
+    },
+    {
+      "n": 37,
+      "url": "https://arxiv.org/abs/2402.03300",
+      "title": "GRPO: Group Relative Policy Optimization",
+      "year": 2024,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 30,
+      "paper": "https://arxiv.org/abs/2402.03300v3",
+      "figures": {
+        "4": 13
+      }
+    },
+    {
+      "n": 38,
+      "url": "https://arxiv.org/abs/2401.01335",
+      "title": "Self-Play Fine-Tuning (SPIN)",
+      "year": 2024,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 22,
+      "paper": "https://arxiv.org/abs/2401.01335v3",
+      "figures": {}
+    },
+    {
+      "n": 39,
+      "url": "https://arxiv.org/abs/2503.14476",
+      "title": "DAPO: Decoupled Clip and Dynamic Sampling PO",
+      "year": 2025,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 16,
+      "paper": "https://arxiv.org/abs/2503.14476v2",
+      "figures": {
+        "4": 6,
+        "3": 5
+      }
+    },
+    {
+      "n": 40,
+      "url": "https://arxiv.org/abs/2305.20050",
+      "title": "Let's Verify Step by Step",
+      "year": 2023,
+      "category": "Alignment & Safety",
+      "topic": 6,
+      "pages": 29,
+      "paper": "https://arxiv.org/abs/2305.20050v1",
+      "figures": {
+        "2": 6,
+        "3": 7
+      }
+    },
+    {
+      "n": 41,
+      "url": "https://arxiv.org/abs/2201.11903",
+      "title": "Chain-of-Thought Prompting",
+      "year": 2022,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "existing": "cot"
+    },
+    {
+      "n": 42,
+      "url": "https://arxiv.org/abs/2205.11916",
+      "title": "Zero-Shot CoT: Let's Think Step by Step",
+      "year": 2022,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 42,
+      "paper": "https://arxiv.org/abs/2205.11916v4",
+      "figures": {
+        "2": 4
+      }
+    },
+    {
+      "n": 43,
+      "url": "https://arxiv.org/abs/2305.10601",
+      "title": "Tree of Thoughts",
+      "year": 2023,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 14,
+      "paper": "https://arxiv.org/abs/2305.10601v2",
+      "figures": {
+        "1": 2,
+        "2": 5,
+        "3": 6,
+        "6": 8
+      }
+    },
+    {
+      "n": 44,
+      "url": "https://arxiv.org/abs/2203.11171",
+      "title": "Self-Consistency",
+      "year": 2022,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 24,
+      "paper": "https://arxiv.org/abs/2203.11171v4",
+      "figures": {
+        "3": 7,
+        "5": 8
+      }
+    },
+    {
+      "n": 45,
+      "url": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting",
+      "year": 2022,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "existing": "react"
+    },
+    {
+      "n": 46,
+      "url": "https://arxiv.org/abs/2406.06608",
+      "title": "The Prompt Report: A Systematic Survey",
+      "year": 2024,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 80,
+      "paper": "https://arxiv.org/abs/2406.06608v6",
+      "figures": {
+        "1.4": 7,
+        "2.1": 8,
+        "2.2": 9,
+        "2.13": 18
+      }
+    },
+    {
+      "n": 47,
+      "url": "https://arxiv.org/abs/2408.03314",
+      "title": "Scaling LLM Test-Time Compute",
+      "year": 2024,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 37,
+      "paper": "https://arxiv.org/abs/2408.03314v1",
+      "figures": {
+        "2": 8,
+        "1": 2
+      }
+    },
+    {
+      "n": 48,
+      "url": "https://arxiv.org/abs/2203.14465",
+      "title": "STaR: Self-Taught Reasoner",
+      "year": 2022,
+      "category": "Prompting & Reasoning Strategies",
+      "topic": 7,
+      "pages": 30,
+      "paper": "https://arxiv.org/abs/2203.14465v2",
+      "figures": {
+        "4": 6
+      }
+    },
+    {
+      "n": 49,
+      "url": "https://arxiv.org/abs/2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "year": 2021,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "existing": "lora"
+    },
+    {
+      "n": 50,
+      "url": "https://arxiv.org/abs/2305.14314",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "year": 2023,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "pages": 26,
+      "paper": "https://arxiv.org/abs/2305.14314v1",
+      "figures": {
+        "1": 3
+      }
+    },
+    {
+      "n": 51,
+      "url": "https://arxiv.org/abs/2402.09353",
+      "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+      "year": 2024,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "pages": 23,
+      "paper": "https://arxiv.org/abs/2402.09353v6",
+      "figures": {
+        "2": 4,
+        "5": 8
+      }
+    },
+    {
+      "n": 52,
+      "url": "https://arxiv.org/abs/2101.00190",
+      "title": "Prefix-Tuning",
+      "year": 2021,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "pages": 15,
+      "paper": "https://arxiv.org/abs/2101.00190v1",
+      "figures": {
+        "2": 4
+      }
+    },
+    {
+      "n": 53,
+      "url": "https://arxiv.org/abs/2303.15647",
+      "title": "Scaling Down to Scale Up: A Guide to PEFT",
+      "year": 2022,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "pages": 57,
+      "paper": "https://arxiv.org/abs/2303.15647v2",
+      "figures": {
+        "2": 4
+      }
+    },
+    {
+      "n": 54,
+      "url": "https://arxiv.org/abs/2403.13372",
+      "title": "LLaMA-Factory: Unified Efficient Fine-Tuning of 100+ LMs",
+      "year": 2024,
+      "category": "Parameter-Efficient Fine-Tuning",
+      "topic": 8,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/2403.13372v4",
+      "figures": {
+        "1": 3
+      }
+    },
+    {
+      "n": 55,
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "RAG: Retrieval-Augmented Generation",
+      "year": 2020,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "existing": "rag"
+    },
+    {
+      "n": 56,
+      "url": "https://arxiv.org/abs/2210.07316",
+      "title": "MTEB: Massive Text Embedding Benchmark",
+      "year": 2022,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 24,
+      "paper": "https://arxiv.org/abs/2210.07316v3",
+      "figures": {
+        "1": 3,
+        "4": 7
+      }
+    },
+    {
+      "n": 57,
+      "url": "https://arxiv.org/abs/2004.12832",
+      "title": "ColBERT: Efficient and Effective Passage Search",
+      "year": 2020,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 10,
+      "paper": "https://arxiv.org/abs/2004.12832v2",
+      "figures": {
+        "3": 3
+      }
+    },
+    {
+      "n": 58,
+      "url": "https://arxiv.org/abs/2404.16130",
+      "title": "GraphRAG",
+      "year": 2024,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 26,
+      "paper": "https://arxiv.org/abs/2404.16130v2",
+      "figures": {
+        "1": 4,
+        "2": 10
+      }
+    },
+    {
+      "n": 59,
+      "url": "https://arxiv.org/abs/2309.15217",
+      "title": "RAGAS: Automated Evaluation of RAG",
+      "year": 2023,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 8,
+      "paper": "https://arxiv.org/abs/2309.15217v2",
+      "figures": {}
+    },
+    {
+      "n": 60,
+      "url": "https://arxiv.org/abs/2310.11511",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique",
+      "year": 2023,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 30,
+      "paper": "https://arxiv.org/abs/2310.11511v1",
+      "figures": {
+        "2": 5,
+        "3": 9
+      }
+    },
+    {
+      "n": 61,
+      "url": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+      "title": "Extrinsic Hallucinations in LLMs (Lilian Weng survey)",
+      "year": 2024,
+      "category": "Retrieval-Augmented Generation",
+      "topic": 9,
+      "pages": 1
+    },
+    {
+      "n": 62,
+      "url": "https://arxiv.org/abs/2302.04761",
+      "title": "Toolformer: LMs Can Teach Themselves to Use Tools",
+      "year": 2023,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 17,
+      "paper": "https://arxiv.org/abs/2302.04761v1",
+      "figures": {
+        "4": 9
+      }
+    },
+    {
+      "n": 63,
+      "url": "https://arxiv.org/abs/2305.16291",
+      "title": "Voyager: An Open-Ended Embodied Agent with LLMs",
+      "year": 2023,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 42,
+      "paper": "https://arxiv.org/abs/2305.16291v2",
+      "figures": {
+        "3": 3,
+        "4": 4,
+        "7": 7,
+        "8": 8
+      }
+    },
+    {
+      "n": 64,
+      "url": "https://arxiv.org/abs/2310.08560",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "year": 2023,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/2310.08560v2",
+      "figures": {
+        "3": 3,
+        "7": 7,
+        "8": 7
+      }
+    },
+    {
+      "n": 65,
+      "url": "https://arxiv.org/abs/2310.06770",
+      "title": "SWE-Bench",
+      "year": 2023,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 52,
+      "paper": "https://arxiv.org/abs/2310.06770v3",
+      "figures": {
+        "2": 2
+      }
+    },
+    {
+      "n": 66,
+      "url": "https://arxiv.org/abs/2405.15793",
+      "title": "SWE-Agent",
+      "year": 2024,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 118,
+      "paper": "https://arxiv.org/abs/2405.15793v3",
+      "figures": {
+        "3": 4,
+        "5": 7,
+        "6": 7,
+        "7": 8,
+        "8": 8
+      }
+    },
+    {
+      "n": 67,
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "title": "Anthropic: Building Effective Agents",
+      "year": 2024,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 1
+    },
+    {
+      "n": 68,
+      "url": "https://arxiv.org/abs/2304.03442",
+      "title": "Generative Agents: Interactive Simulacra (Smallville)",
+      "year": 2023,
+      "category": "Agents & Tool Use",
+      "topic": 10,
+      "pages": 22,
+      "paper": "https://arxiv.org/abs/2304.03442v2",
+      "figures": {
+        "7": 10,
+        "8": 14,
+        "9": 16
+      }
+    },
+    {
+      "n": 69,
+      "url": "https://arxiv.org/abs/2305.06161",
+      "title": "StarCoder: A State-of-the-Art LLM for Code",
+      "year": 2023,
+      "category": "Code Generation",
+      "topic": 11,
+      "pages": 55,
+      "paper": "https://arxiv.org/abs/2305.06161v2",
+      "figures": {
+        "1": 11
+      }
+    },
+    {
+      "n": 70,
+      "url": "https://arxiv.org/abs/2401.14196",
+      "title": "DeepSeek-Coder",
+      "year": 2024,
+      "category": "Code Generation",
+      "topic": 11,
+      "pages": 23,
+      "paper": "https://arxiv.org/abs/2401.14196v2",
+      "figures": {
+        "3": 7
+      }
+    },
+    {
+      "n": 71,
+      "url": "https://arxiv.org/abs/2203.07814",
+      "title": "AlphaCode",
+      "year": 2022,
+      "category": "Code Generation",
+      "topic": 11,
+      "pages": 74,
+      "paper": "https://arxiv.org/abs/2203.07814v1",
+      "figures": {
+        "4": 9,
+        "6": 16
+      }
+    },
+    {
+      "n": 72,
+      "url": "https://arxiv.org/abs/2409.12186",
+      "title": "Qwen2.5-Coder",
+      "year": 2024,
+      "category": "Code Generation",
+      "topic": 11,
+      "pages": 32,
+      "paper": "https://arxiv.org/abs/2409.12186v3",
+      "figures": {
+        "2": 6,
+        "3": 6,
+        "6": 17
+      }
+    },
+    {
+      "n": 73,
+      "url": "https://arxiv.org/abs/2401.08500",
+      "title": "Flow Engineering (AlphaCodeium)",
+      "year": 2024,
+      "category": "Code Generation",
+      "topic": 11,
+      "pages": 10,
+      "paper": "https://arxiv.org/abs/2401.08500v1",
+      "figures": {
+        "3": 6
+      }
+    },
+    {
+      "n": 74,
+      "url": "https://arxiv.org/abs/2103.00020",
+      "title": "CLIP: Learning Transferable Visual Models from NL Supervision",
+      "year": 2021,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "existing": "clip"
+    },
+    {
+      "n": 75,
+      "url": "https://arxiv.org/abs/2304.08485",
+      "title": "LLaVA: Visual Instruction Tuning",
+      "year": 2023,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "pages": 25,
+      "paper": "https://arxiv.org/abs/2304.08485v2",
+      "figures": {
+        "1": 4
+      }
+    },
+    {
+      "n": 76,
+      "url": "https://arxiv.org/abs/2312.11805",
+      "title": "Gemini 1.0: A Family of Highly Capable Multimodal Models",
+      "year": 2023,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "pages": 90,
+      "paper": "https://arxiv.org/abs/2312.11805v5",
+      "figures": {
+        "2": 4,
+        "4": 11,
+        "1": 3
+      }
+    },
+    {
+      "n": 77,
+      "url": "https://arxiv.org/abs/2407.01449",
+      "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+      "year": 2024,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "pages": 26,
+      "paper": "https://arxiv.org/abs/2407.01449v6",
+      "figures": {
+        "3": 9
+      }
+    },
+    {
+      "n": 78,
+      "url": "https://arxiv.org/abs/2410.07073",
+      "title": "Pixtral",
+      "year": 2024,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "pages": 24,
+      "paper": "https://arxiv.org/abs/2410.07073v2",
+      "figures": {
+        "2": 3,
+        "4": 5,
+        "5": 7
+      }
+    },
+    {
+      "n": 79,
+      "url": "https://arxiv.org/abs/2409.17146",
+      "title": "Molmo",
+      "year": 2024,
+      "category": "Multimodal Models",
+      "topic": 12,
+      "pages": 30,
+      "paper": "https://arxiv.org/abs/2409.17146v2",
+      "figures": {
+        "2": 3,
+        "3": 3,
+        "1": 2
+      }
+    },
+    {
+      "n": 80,
+      "url": "https://arxiv.org/abs/2108.12409",
+      "title": "ALiBi: Attention with Linear Biases",
+      "year": 2021,
+      "category": "Long Context",
+      "topic": 13,
+      "pages": 25,
+      "paper": "https://arxiv.org/abs/2108.12409v2",
+      "figures": {
+        "3": 5,
+        "10": 23,
+        "5": 8,
+        "6": 8
+      }
+    },
+    {
+      "n": 81,
+      "url": "https://arxiv.org/abs/2309.00071",
+      "title": "YaRN: Efficient Context Window Extension",
+      "year": 2023,
+      "category": "Long Context",
+      "topic": 13,
+      "pages": 20,
+      "paper": "https://arxiv.org/abs/2309.00071v3",
+      "figures": {
+        "3": 8
+      }
+    },
+    {
+      "n": 82,
+      "url": "https://arxiv.org/abs/2412.15204",
+      "title": "LongBench v2",
+      "year": 2024,
+      "category": "Long Context",
+      "topic": 13,
+      "pages": 26,
+      "paper": "https://arxiv.org/abs/2412.15204v2",
+      "figures": {
+        "2": 5,
+        "4": 8
+      }
+    },
+    {
+      "n": 83,
+      "url": "https://arxiv.org/abs/2407.16833",
+      "title": "RAG vs Long Context",
+      "year": 2024,
+      "category": "Long Context",
+      "topic": 13,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/2407.16833v2",
+      "figures": {
+        "2": 3,
+        "3": 5,
+        "4": 6
+      }
+    },
+    {
+      "n": 84,
+      "url": "https://arxiv.org/abs/2409.12640",
+      "title": "MRCR: Multi-Round Context Retrieval",
+      "year": 2024,
+      "category": "Long Context",
+      "topic": 13,
+      "pages": 37,
+      "paper": "https://arxiv.org/abs/2409.12640v2",
+      "figures": {
+        "3": 12,
+        "15": 31
+      }
+    },
+    {
+      "n": 85,
+      "url": "https://arxiv.org/abs/2501.09686",
+      "title": "Towards Large Reasoning Models: A Survey",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 36,
+      "paper": "https://arxiv.org/abs/2501.09686v3",
+      "figures": {
+        "1": 5,
+        "2": 9,
+        "5": 22
+      }
+    },
+    {
+      "n": 86,
+      "url": "https://arxiv.org/abs/2501.11223",
+      "title": "Reasoning Language Models: A Blueprint",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 67,
+      "paper": "https://arxiv.org/abs/2501.11223v5",
+      "figures": {
+        "5": 8
+      }
+    },
+    {
+      "n": 87,
+      "url": "https://arxiv.org/abs/2501.19393",
+      "title": "s1: Simple Test-Time Scaling",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 46,
+      "paper": "https://arxiv.org/abs/2501.19393v3",
+      "figures": {
+        "2": 3,
+        "4": 5,
+        "6": 8
+      }
+    },
+    {
+      "n": 88,
+      "url": "https://arxiv.org/abs/2501.12599",
+      "title": "Kimi k1.5: Scaling RL with LLMs",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 25,
+      "paper": "https://arxiv.org/abs/2501.12599v4",
+      "figures": {
+        "7": 14,
+        "6": 14
+      }
+    },
+    {
+      "n": 89,
+      "url": "https://arxiv.org/abs/2502.03387",
+      "title": "LIMO: Less is More for Reasoning",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 16,
+      "paper": "https://arxiv.org/abs/2502.03387v3",
+      "figures": {
+        "2": 4,
+        "8": 10
+      }
+    },
+    {
+      "n": 90,
+      "url": "https://arxiv.org/abs/2502.03373",
+      "title": "Demystifying Long Chain-of-Thought Reasoning",
+      "year": 2025,
+      "category": "Reasoning Models",
+      "topic": 14,
+      "pages": 40,
+      "paper": "https://arxiv.org/abs/2502.03373v1",
+      "figures": {
+        "3": 5,
+        "7": 9,
+        "8": 9
+      }
+    },
+    {
+      "n": 91,
+      "url": "https://arxiv.org/abs/2210.17323",
+      "title": "GPTQ: Accurate Post-Training Quantization",
+      "year": 2022,
+      "category": "Quantization & Inference Optimization",
+      "topic": 15,
+      "pages": 16,
+      "paper": "https://arxiv.org/abs/2210.17323v2",
+      "figures": {
+        "2": 4,
+        "3": 9
+      }
+    },
+    {
+      "n": 92,
+      "url": "https://arxiv.org/abs/2306.00978",
+      "title": "AWQ: Activation-aware Weight Quantization",
+      "year": 2023,
+      "category": "Quantization & Inference Optimization",
+      "topic": 15,
+      "pages": 15,
+      "paper": "https://arxiv.org/abs/2306.00978v6",
+      "figures": {
+        "2": 3,
+        "10": 11,
+        "8": 10,
+        "9": 10
+      }
+    },
+    {
+      "n": 93,
+      "url": "https://arxiv.org/abs/2309.06180",
+      "title": "vLLM: PagedAttention for LLM Serving",
+      "year": 2023,
+      "category": "Quantization & Inference Optimization",
+      "topic": 15,
+      "pages": 16,
+      "paper": "https://arxiv.org/abs/2309.06180v1",
+      "figures": {
+        "6": 6,
+        "12": 10,
+        "13": 10,
+        "19": 13
+      }
+    },
+    {
+      "n": 94,
+      "url": "https://arxiv.org/abs/2211.17192",
+      "title": "Speculative Decoding",
+      "year": 2022,
+      "category": "Quantization & Inference Optimization",
+      "topic": 15,
+      "pages": 13,
+      "paper": "https://arxiv.org/abs/2211.17192v2",
+      "figures": {
+        "2": 3
+      }
+    },
+    {
+      "n": 95,
+      "url": "https://arxiv.org/abs/2401.10774",
+      "title": "Medusa: Simple LLM Inference Acceleration",
+      "year": 2024,
+      "category": "Quantization & Inference Optimization",
+      "topic": 15,
+      "pages": 27,
+      "paper": "https://arxiv.org/abs/2401.10774v3",
+      "figures": {
+        "3": 7,
+        "4": 8
+      }
+    },
+    {
+      "n": 96,
+      "url": "https://arxiv.org/abs/2406.17557",
+      "title": "FineWeb: Decanting the Web for the Finest Text Data at Scale",
+      "year": 2024,
+      "category": "Data Engineering & Evaluation",
+      "topic": 16,
+      "pages": 38,
+      "paper": "https://arxiv.org/abs/2406.17557v2",
+      "figures": {
+        "3": 5,
+        "4": 5,
+        "11": 9
+      }
+    },
+    {
+      "n": 97,
+      "url": "https://arxiv.org/abs/2009.03300",
+      "title": "MMLU: Measuring Massive Multitask Language Understanding",
+      "year": 2020,
+      "category": "Data Engineering & Evaluation",
+      "topic": 16,
+      "pages": 27,
+      "paper": "https://arxiv.org/abs/2009.03300v3",
+      "figures": {
+        "6": 6,
+        "8": 7
+      }
+    },
+    {
+      "n": 98,
+      "url": "https://arxiv.org/abs/2311.12022",
+      "title": "GPQA: A Graduate-Level Google-Proof QA Benchmark",
+      "year": 2023,
+      "category": "Data Engineering & Evaluation",
+      "topic": 16,
+      "pages": 28,
+      "paper": "https://arxiv.org/abs/2311.12022v1",
+      "figures": {}
+    },
+    {
+      "n": 99,
+      "url": "https://arxiv.org/abs/2311.07911",
+      "title": "IFEval: Instruction-Following Evaluation",
+      "year": 2023,
+      "category": "Data Engineering & Evaluation",
+      "topic": 16,
+      "pages": 43,
+      "paper": "https://arxiv.org/abs/2311.07911v1",
+      "figures": {
+        "2": 5
+      }
+    },
+    {
+      "n": 100,
+      "url": "https://arxiv.org/abs/1911.01547",
+      "title": "ARC-AGI Challenge",
+      "year": 2019,
+      "category": "Data Engineering & Evaluation",
+      "topic": 16,
+      "pages": 64,
+      "paper": "https://arxiv.org/abs/1911.01547v2",
+      "figures": {
+        "4": 48,
+        "5": 48
+      }
+    }
+  ]
+}

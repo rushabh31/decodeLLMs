@@ -1,0 +1,187 @@
+{
+  "id": "llama",
+  "name": "LLaMA",
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "authors": "Hugo Touvron et al.",
+  "concept": "Training and inference trade-offs",
+  "headline": "Can a smaller reader learn from more text?",
+  "intro": "A local archive wants a model to answer questions repeatedly without paying for the largest machine every time. Could extra training time make a smaller model useful enough to run on more modest hardware?",
+  "sections": [
+    [
+      "Separate the cost to learn from the cost to answer",
+      "Training a language model processes large quantities of text and adjusts the model’s weights. Once those weights are learned, every question still needs inference, a run through the model to produce an answer. The LLaMA team asks what happens if it invests more in training a model that is smaller at inference time.",
+      "An archive that answers many questions will pay inference costs repeatedly. The two budgets can favor different choices.",
+      "flow",
+      [
+        "train once",
+        "keep weights",
+        "answer many"
+      ],
+      [
+        "Train the model to predict tokens using a large text collection.",
+        "Store the resulting weights as the reusable model for future queries.",
+        "Run the smaller network each time the archive asks another question."
+      ]
+    ],
+    [
+      "Mix kinds of text before predicting",
+      "An archive model must recognize the style of a technical paper as well as ordinary prose. LLaMA draws its training examples from a mixture including filtered web pages, code, Wikipedia, books, arXiv papers and Stack Exchange. The network predicts the next token in streams from these sources, using only the preceding tokens as visible context.",
+      "The source proportions belong to the design. The word count alone cannot tell how often the model encounters a particular kind of writing.",
+      "merge",
+      [
+        "web prose",
+        "special text",
+        "token guess"
+      ],
+      [
+        "Filtered web sources provide much of the ordinary language text.",
+        "Selected repositories, books and technical collections add other kinds of records.",
+        "Every source turns into token prediction examples with the same objective."
+      ]
+    ],
+    [
+      "Use examples at question time without retraining",
+      "To ask where a river begins, put a few sample question and answer pairs before the new question. The model generates a continuation that follows the examples. In the few-shot setting these examples form part of the input, and the model’s weights remain fixed. The same reader can use different formats by changing those initial examples.",
+      "For a fair comparison, use the same benchmark setup and count of examples for each model.",
+      "tokens",
+      [
+        "example Q&A",
+        "example Q&A",
+        "new query"
+      ],
+      [
+        "A stored example demonstrates how to word the answer briefly.",
+        "A second example makes the expected response pattern clearer.",
+        "The language model continues the prompt with an answer to the new query."
+      ]
+    ],
+    [
+      "Follow a token through the chosen decoder",
+      "Each block mixes context using self-attention and then transforms each position through a feed-forward network. LLaMA uses RMSNorm before these sublayers to control the numerical scale of activations. It uses rotary position embeddings in attention, so relative position affects comparisons, and a gated feed-forward activation called SwiGLU. These choices are adaptations of the decoder design.",
+      "The paper does not isolate each change in a complete ablation. Treat the design as a package used in this set of runs.",
+      "stack",
+      [
+        "normalize",
+        "mix context",
+        "gated update"
+      ],
+      [
+        "Normalize the activation scale before the next sublayer processes it.",
+        "Use position-aware attention to connect the current token to context.",
+        "A gated feed-forward update transforms each position after attention."
+      ],
+      3,
+      "§2.2 and Table 2"
+    ],
+    [
+      "Watch training loss fall with more visits",
+      "Table 2 describes four sizes from 7B through 65B. The smaller pair sees one trillion training tokens, and the larger pair sees 1.4 trillion. Figure 1 plots training loss against tokens processed. The trajectories show improvement as each model sees more text. Figure 2 checks selected answer and reasoning tasks during training.",
+      "Better average prediction is a useful training signal, while an individual benchmark may improve unevenly or respond to different portions of the data.",
+      "flow",
+      [
+        "first tokens",
+        "later tokens",
+        "task checks"
+      ],
+      [
+        "Record the next-token loss as the model learns from text.",
+        "Follow the curve as the same run processes more tokens.",
+        "Check a separate benchmark to see whether prediction gains transfer."
+      ],
+      3,
+      "§2 and Figure 1"
+    ],
+    [
+      "Check natural questions at several model sizes",
+      "In the 64-shot NaturalQuestions evaluation, LLaMA-13B answers 31.9 percent exactly and LLaMA-65B reaches 39.9 percent. Table 4 shows PaLM-540B at 39.6 percent in the same reported column. The comparison demonstrates how competitive a smaller model can be under a particular test protocol, while other tasks have different model rankings.",
+      "Exact match also depends on the expected wording. Benchmark comparisons do not measure all the possible archive questions or available input context.",
+      [
+        "bars",
+        [
+          31.9,
+          39.9,
+          39.6
+        ]
+      ],
+      [
+        "LLaMA 13B",
+        "LLaMA 65B",
+        "PaLM 540B"
+      ],
+      [
+        "LLaMA 13B reports 31.9 percent exact match with 64 examples.",
+        "LLaMA 65B reaches 39.9 percent in the same benchmark column.",
+        "PaLM 540B reports 39.6 percent in the 64-shot comparison."
+      ],
+      4,
+      "§3.2, Table 4"
+    ],
+    [
+      "Look beyond the task list to risk measurements",
+      "The paper evaluates toxicity, social biases and truthfulness separately. TruthfulQA asks questions where a plausible common answer can be false. CrowS-Pairs and WinoGender probe specific kinds of bias through paired examples. These tasks each measure a narrow behavior under their chosen input and scoring rules. Generating a convincing answer is a different test from knowing it is true.",
+      "A foundation model is a starting point for further adaptation. The reported scores do not establish broad deployment reliability.",
+      "filter",
+      [
+        "plausible",
+        "fact check",
+        "bias probes"
+      ],
+      [
+        "Collect ordinary language answers generated by the pretrained model.",
+        "Test questions that distinguish popular claims from factual answers.",
+        "Use separate paired probes to measure particular kinds of bias."
+      ],
+      10,
+      "§4, Tables 13–14"
+    ]
+  ],
+  "aside": [
+    "Read input cost and model cost separately",
+    "A toy 10-billion-parameter model run over 200 tokens invokes about twice as many parameter-token products as the same model over 100 tokens. Doubling width in parameter count roughly doubles that term again."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "NaturalQuestions 64-shot exact match",
+      "LLaMA-13B",
+      "31.9%"
+    ],
+    [
+      "NaturalQuestions 64-shot exact match",
+      "LLaMA-65B",
+      "39.9%"
+    ],
+    [
+      "NaturalQuestions 64-shot exact match",
+      "PaLM-540B",
+      "39.6%"
+    ]
+  ],
+  "takeaway": "LLaMA showed that training compact foundation models on more text can pay off when performance is compared at inference time.",
+  "everyday": [
+    "Should a library rehearse a smaller reference desk?",
+    "The library can spend more time training a compact desk team before opening a busy branch.",
+    "Longer preparation costs once, while the smaller team answers many later questions."
+  ],
+  "tile": [
+    "flow",
+    [
+      "practice",
+      "open",
+      "serve"
+    ],
+    [
+      "Rehearse before opening",
+      "Set up a compact desk",
+      "Answer many reader questions"
+    ]
+  ],
+  "check": [
+    "Why might a model choice change if it only answers one question ever?",
+    "There is little repeated inference cost to amortize. The value of spending more training to make inferences cheaper is much smaller."
+  ]
+}

@@ -190,120 +190,329 @@
   const example=document.querySelector('#everyday figure')
   if(example)everydayPlayback(example)
   const readouts=[]
-  document.querySelectorAll('[data-widget]').forEach(box=>{
-   const {draw,readout}=window.widgets[+box.dataset.widget],slider=box.querySelector('input'),svg=box.querySelector('svg')
-   const button=document.createElement('button')
-   button.type='button'
-   button.className='play-figure'
-   const controls=document.createElement('div')
-   controls.className='frame-controls'
-   const name=box.querySelector('label').textContent
-   const start=+slider.value,lo=+slider.min,hi=+slider.max,steps=Math.round((hi-lo)/+slider.step)
-   // For short sequences let a reader inspect every transition, including
-   // positions below the author's starting value.
-   const ordered=!!box.closest('.study')||steps<=10
-   const result=box.querySelector('.result'),output=box.querySelector('output')
-   output.setAttribute('aria-live','off')
-   if(result){
-     const values=Array.from({length:steps+1},(_,i)=>readout(+(lo+i*Number(slider.step)).toFixed(8)))
-     readouts.push({result,values:new Set(values)})
-   }
-   function stepButton(forward){
-     const el=document.createElement('button')
-     el.type='button'
-     el.title=forward?'Next step':'Previous step'
-     el.setAttribute('aria-label',el.title+' · '+name)
-     el.setAttribute('aria-controls',slider.id)
-     el.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(forward?'M7 4l6 6-6 6':'M13 4l-6 6 6 6')+'"/></svg>'
-     el.onclick=()=>{
-       if(el.getAttribute('aria-disabled')==='true')return
-       touched()
-       if(result)result.setAttribute('aria-live','polite')
-       if(forward)slider.stepUp()
-       else slider.stepDown()
-       update()
-     }
-     return el
-   }
-   const prev=stepButton(false),next=stepButton(true)
-   controls.append(prev,button,next)
-   box.querySelector('.control').append(controls)
-   function bounds(){
-     prev.setAttribute('aria-disabled',+slider.value<=lo)
-     next.setAttribute('aria-disabled',+slider.value>=hi)
-   }
-   bounds()
-   const duration=ordered?Math.max(5800,Math.min(13600,1550*(steps+1))):6200
-   let live=false,frame,elapsed=0,last=0,playing=!paused,requested=false,done=false
-   function display(){
-     const action=playing?'Pause':elapsed&&!done?'Continue':'Replay'
-     button.title=action+' animation'
-     button.setAttribute('aria-label',button.title+' · '+name)
-     button.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">'+(playing?'<path d="M5 3H8V17H5ZM12 3H15V17H12Z"/>':action==='Replay'?'<path d="M4 8A7 7 0 1 1 4 13M4 3V8H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M5 3L17 10 5 17Z"/>')+'</svg>'
-   }
-   function touched(){requested=true;playing=false;done=true;cancelAnimationFrame(frame);display()}
-   const update=()=>{
-     const v=+slider.value
-     output.textContent=slider.value
-     bounds()
-     svg.innerHTML=draw(v,PI)
-     if(readout){
-       const explanation=readout(v)
-       result.textContent=explanation
-       slider.setAttribute('aria-valuetext',slider.value+'. '+explanation)
-     }
-   }
-   if(readout)slider.setAttribute('aria-valuetext',slider.value+'. '+readout(+slider.value))
-   for(const name of ['pointerdown','focus','keydown'])slider.addEventListener(name,touched)
-   slider.oninput=()=>{touched();update()}
-   const delta=(start-lo>hi-start?lo-start:hi-start)
-   function demo(now){
-     if(!playing||!live)return
-     if(last)elapsed+=Math.min(100,now-last)
-     last=now
-     const p=Math.min(1,Math.max(0,(elapsed-850)/duration))
-     if(p>0){
-       const previous=slider.value
-       if(ordered){
-         // A discrete sequence must visit the first and last stages, even if the
-         // author's initial still is in the middle. Let each short step linger.
-         const f=steps<12?Math.min(steps,Math.floor(p*(steps+1)))/steps:p
-         slider.value=lo+f*(hi-lo)
-       }else slider.value=p===1?start:start+delta*Math.sin(Math.PI*p)**2
-       if(previous!==slider.value)update()
-       if(p===1){playing=false;done=true;display();return}
-     }
-     frame=requestAnimationFrame(demo)
-   }
-   function schedule(){
-     cancelAnimationFrame(frame)
-     last=0
-     if(live&&playing)frame=requestAnimationFrame(demo)
-     display()
-   }
-   button.onclick=()=>{
-     result?.removeAttribute('aria-live')
-     requested=true
-     if(done){elapsed=0;done=false}
-     if(!playing&&elapsed===0){slider.value=ordered?lo:start;update()}
-     playing=!playing
-     schedule()
-   }
-   document.addEventListener('guide-motion',e=>{
-     if(e.detail)playing=false
-     else if(!requested&&!done)playing=true
-     schedule()
-   })
-   display()
-   if('IntersectionObserver' in window){
-    const obs=new IntersectionObserver(([e])=>{
-      live=e.isIntersecting&&e.intersectionRatio>=.18
+  // A checkpoint is a named observation, distinct from a range input's increment.
+  // The same clock drives vector diagrams, canvases and the custom fox sampler.
+  const icons={
+    pause:'<path d="M4 3h4v14H4zM12 3h4v14h-4z"/>',
+    play:'<path d="M5 3L17 10 5 17Z"/>',
+    done:'<path d="m3 10 4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    replay:'<path d="M3 3v5h5M3 8a7 7 0 1 1 .35 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  }
+  function icon(name){
+    return '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">'+(icons[name]||icons.play)+'</svg>'
+  }
+  const control=(cls,text,label)=>{
+    const b=document.createElement('button')
+    b.className=cls
+    b.type='button'
+    b.innerHTML=text
+    b.setAttribute('aria-label',label)
+    b.title=label
+    return b
+  }
+  // Register the same interface for the custom diffusion diagrams loaded after reader.js.
+  function player({box,scene,name,captions,paint,initial=0,slider,read,collect=captions,result,insert}){
+    const panel=document.createElement('div')
+    panel.className='scene-controls example-controls'
+    const toggle=control('play-figure','','Play animation · '+name)
+    const replay=control('replay-figure',icon('replay')+'<span>Replay</span>','Replay animation from the start · '+name)
+    const strip=document.createElement('div')
+    strip.className='scene-steps'
+    strip.setAttribute('role','group')
+    strip.setAttribute('aria-label','Illustration steps · '+name)
+    const choices=captions.map((text,i)=>{
+      const el=control('scene-step','<span>'+(i+1)+'</span>','Step '+(i+1)+'. '+text)
+      el.onclick=()=>select(i)
+      el.onkeydown=e=>{
+        const next={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+        if(next===undefined)return
+        e.preventDefault()
+        choices[next].focus({preventScroll:true})
+        select(next)
+      }
+      strip.append(el)
+      return el
+    })
+    panel.append(toggle,strip,replay)
+    if(!result){
+      result=document.createElement('div')
+      result.className='result'
+      if(insert)insert.before(result)
+      else box.append(result)
+    }
+    result.classList.add('scene-caption')
+    result.after(panel)
+    readouts.push({result,values:new Set([...collect,...captions])})
+    box.classList.add('has-scenes')
+    const duration=3600, total=duration*3
+    let elapsed=0,raf,last,manual=false,visible=false,inView=false,stopped=false,selected=-2
+    let blocked=paused||reduceMotion.matches,intermediate,settled=false
+    function describe(i,caption){
+      if(i!==selected){
+        selected=i
+        box.dataset.stage=String(i+1)
+        choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+      }
+      if(caption&&result.textContent!==caption)result.textContent=caption
+    }
+    function render(){
+      const i=Math.min(2,Math.floor(elapsed/duration))
+      const progress=i===0?1:Math.min(1,(elapsed-duration*i)/950)
+      if(settled&&progress===1&&i===selected)return
+      settled=progress===1
+      // Let the drawing travel toward the new checkpoint while its caption
+      // stays readable. Pausing mid-transition reveals the exact current value.
+      intermediate=paint(i,progress)
+      describe(i,captions[i])
+    }
+    function tick(now){
+      elapsed=Math.min(total,elapsed+Math.min(100,Math.max(0,now-last)))
+      last=now
+      render()
+      if(elapsed<total)raf=requestAnimationFrame(tick)
+      else schedule()
+    }
+    function schedule(){
+      cancelAnimationFrame(raf)
+      const done=elapsed>=total
+      // A magnified diagram can be taller than a landscape phone. An
+      // explicit play request may run as long as some of it is visible.
+      const running=!stopped&&!done&&!document.hidden&&(manual?inView:visible&&!blocked)
+      box.classList.toggle('scene-paused',!running)
+      const action=done?'done':running?'pause':elapsed?'resume':'play'
+      if(toggle.dataset.action!==action){
+        const label={done:'Done',pause:'Pause',resume:'Resume',play:'Play'}[action]
+        toggle.dataset.action=action
+        toggle.title=done?'Done. Illustration complete':label+' animation'
+        toggle.setAttribute('aria-label',toggle.title+' · '+name)
+        toggle.setAttribute('aria-disabled',String(done))
+        toggle.innerHTML=icon(action)+'<span>'+label+'</span>'
+      }
+      if(!running&&intermediate)describe(selected,intermediate)
+      if(running){
+        result.removeAttribute('aria-live')
+        render()
+        last=performance.now()
+        raf=requestAnimationFrame(tick)
+      }
+    }
+    function select(i){
+      stopped=true
+      elapsed=i===2?total:(i+1)*duration-800
+      result.setAttribute('aria-live','polite')
+      render()
       schedule()
-    },{threshold:[0,.18]})
-    obs.observe(box)
-   }else{live=true;playing=false;display()}
+    }
+    function begin(){
+      stopped=false
+      manual=true
+      if(!visible)scene.scrollIntoView({block:'center',behavior:reduceMotion.matches?'instant':'auto'})
+      schedule()
+    }
+    toggle.onclick=()=>{
+      if(toggle.dataset.action==='done')return
+      if(toggle.dataset.action==='pause'){stopped=true;schedule()}
+      else begin()
+    }
+    replay.onclick=()=>{elapsed=0;begin()}
+    function hold(){
+      if(intermediate)describe(selected,intermediate)
+      intermediate=null
+      settled=false
+      stopped=true
+      elapsed=0
+      schedule()
+    }
+    function syncRange(){
+      hold()
+      const [stage,text]=read()
+      describe(stage,text)
+    }
+    if(slider){
+      for(const event of ['pointerdown','keydown','focus'])slider.addEventListener(event,hold)
+      slider.addEventListener('input',syncRange)
+    }
+    document.addEventListener('guide-motion',e=>{
+      blocked=e.detail
+      manual=false
+      schedule()
+    })
+    reduceMotion.addEventListener('change',()=>{
+      blocked=paused||reduceMotion.matches
+      manual=false
+      schedule()
+    })
+    document.addEventListener('visibilitychange',schedule)
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(([entry])=>{
+        inView=entry.isIntersecting
+        visible=inView&&entry.intersectionRatio>=.42
+        schedule()
+      },{threshold:[0,.42],rootMargin:'-70px 0px 0px'})
+      observer.observe(scene)
+    }else{visible=inView=true;stopped=true}
+    if(slider)describe(...read())
+    else describe(initial,paint(initial,1)||captions[initial])
+    schedule()
+    return {hold,syncRange,select}
+  }
+  function spotlight(svg,regions){
+    const mark=document.createElementNS(svg.namespaceURI,'rect')
+    mark.setAttribute('class','scene-spot')
+    mark.setAttribute('rx','10')
+    mark.setAttribute('aria-hidden','true')
+    svg.append(mark)
+    return (i,progress)=>{
+      const start=regions[Math.max(0,i-1)]
+      const t=1-(1-progress)**3
+      regions[i].forEach((v,j)=>mark.setAttribute(['x','y','width','height'][j],start[j]+t*(v-start[j])))
+    }
+  }
+  // Highlight a meaningful unit at each stop without redrawing the underlying paper art.
+  const tours={
+    'attention-11':[
+      [[29,79,322,150],'“New” modifies “laws.” Read those two leaves together as one noun phrase.'],
+      [[352,79,211,150],'“Matter” supplies the verb phrase. Both phrases meet at the sentence node.'],
+      [[64,235,512,51],'The brackets preserve the tree. NP surrounds “New laws” and VP surrounds “matter.”']
+    ],
+    'rag-2':[
+      [[8,61,622,55],'For “Titan,” the lakes passage earns 87% of the credit. The moon passage earns 13%.'],
+      [[8,129,622,58],'For “Saturn,” the moon passage supplies 75% of the credit.'],
+      [[152,49,480,146],'Compare the bar lengths. The same two sources can deserve different credit for different answer tokens.']
+    ],
+    'backprop-2':[
+      [[375,11,243,75],'One path multiplies its slope of +0.20 by a weight of 2, contributing +0.40.'],
+      [[376,102,242,72],'The other path contributes −0.30 × 1. It partly cancels the first contribution.'],
+      [[19,54,266,85],'Add the two paths at the shared hidden unit. The total slope is +0.40 − 0.30 = +0.10.']
+    ],
+    'word2vec-2':[
+      [[68,13,206,97],'At the first fork, the branch containing “chase” receives 80% of the probability.'],
+      [[284,4,345,71],'Given that first choice, the next fork gives “chase” 75% of the remaining share.'],
+      [[135,178,370,46],'The path needs both choices. Multiply 0.80 by 0.75 to get 0.60 for “chase.”']
+    ],
+    'gcn-2':[
+      [[6,5,253,180],'All five papers supply graph features, including papers without a topic label.'],
+      [[271,5,187,196],'Message passing produces a prediction for Sensors even though its label is missing.'],
+      [[461,5,175,196],'Only Clay and Light contribute to the loss. The smaller correct-label probability incurs the larger penalty.']
+    ],
+    'sage-1':[
+      [[194,5,252,68],'Start at the new post. Its neighbors supply clues for the first update.'],
+      [[18,83,604,63],'The sample includes Trail shoes and Hill repeats. Each branch now asks for a second round of neighbors.'],
+      [[165,155,310,65],'Both branches reach the same post. A batch can reuse its features instead of loading them twice.']
+    ],
+    'gat-1':[
+      [[8,49,622,51],'With receiver offset −1.5, North scores 0.5. West’s negative score becomes −0.1.'],
+      [[8,104,622,54],'With offset +1, both scores are positive. North still ranks ahead, now 3 to 2.'],
+      [[240,3,390,158],'North wins both comparisons. The gap changes from 0.6 to 1, so the attention shares can still change.']
+    ]
+  }
+  document.querySelectorAll('.lesson-figure:not([data-widget])').forEach(box=>{
+    const section=box.closest('section')
+    const key=id+'-'+section?.id.replace('paper-','')
+    const svg=box.querySelector('.art-scroll svg')
+    let tour=tours[key]
+    if(!tour){
+      // New diagrams may opt into exact regions via data-tour. Otherwise walk
+      // their text labels in SVG reading order, retaining the full description.
+      if(box.dataset.tour)tour=JSON.parse(box.dataset.tour)
+      else{
+        const text=[...svg.querySelectorAll('text')]
+        const {width,height}=svg.viewBox.baseVal
+        tour=[0,1,2].map(i=>{
+          const span=text.slice(Math.floor(i*text.length/3),Math.floor((i+1)*text.length/3))
+          const label=span.map(x=>x.textContent.trim()).filter(Boolean).join(' · ')
+          const rects=span.map(x=>x.getBBox())
+          const x=Math.max(2,Math.min(...rects.map(r=>r.x))-9),y=Math.max(2,Math.min(...rects.map(r=>r.y))-9)
+          return label?[[x,y,Math.min(width-3,Math.max(...rects.map(r=>r.x+r.width))+9)-x,Math.min(height-3,Math.max(...rects.map(r=>r.y+r.height))+9)-y],label]:
+            [[4,height*i/3+3,width-8,height/3-6],['Top','Middle','Bottom'][i]+' · '+svg.getAttribute('aria-label')]
+        })
+      }
+    }
+    player({box,scene:svg.parentElement,name:section?.querySelector('h2')?.textContent||'Illustration',
+      captions:tour.map(t=>t[1]),paint:spotlight(svg,tour.map(t=>t[0])),insert:box.querySelector('figcaption,.enlarge')})
   })
-
+  document.querySelectorAll('[data-widget]').forEach(box=>{
+    const {draw,readout}=window.widgets[+box.dataset.widget]
+    const slider=box.querySelector('input[type=range]'),svg=box.querySelector('.art-scroll > svg')
+    const result=box.querySelector('.result'),output=box.querySelector('output')
+    const name=box.querySelector('label').textContent
+    const lo=+slider.min,hi=+slider.max,step=+slider.step
+    const count=Math.round((hi-lo)/step), index=()=>Math.round((+slider.value-lo)/step)
+    const value=n=>Number((lo+n*step).toFixed(8))
+    const alt=svg.getAttribute('aria-label')
+    const notes=Array.from({length:count+1},(_,n)=>readout?String(readout(value(n))):alt)
+    // A symmetrical curve can have the same height at both boundaries. Name
+    // the input explicitly when the prose alone would hide the difference.
+    const unique=new Set(notes)
+    const values=unique.size===notes.length?notes:notes.map((text,n)=>
+      notes.indexOf(text)!==notes.lastIndexOf(text)?name+' · '+value(n)+'. '+text:text)
+    const pair=count===1
+    const middle=index()>0&&index()<count?index():Math.round(count/2)
+    const stops=pair?[0,1,1]:[0,middle,count]
+    const captions=stops.map(n=>values[n])
+    if(pair)captions[2]='Compare both settings. '+alt
+    const controls=document.createElement('div')
+    controls.className='frame-controls'
+    output.setAttribute('aria-live','off')
+    function increment(forward){
+      const d=forward?'M7 4l6 6-6 6':'M13 4l-6 6 6 6'
+      const el=control('', '<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>',(forward?'Next step':'Previous step')+' · '+name)
+      el.setAttribute('aria-controls',slider.id)
+      el.onclick=()=>{
+        if(el.getAttribute('aria-disabled')==='true')return
+        if(result)result.setAttribute('aria-live','polite')
+        if(forward)slider.stepUp()
+        else slider.stepDown()
+        slider.dispatchEvent(new Event('input'))
+      }
+      return el
+    }
+    const prev=increment(false),next=increment(true)
+    controls.append(prev,next)
+    box.querySelector('.control').append(controls)
+    // With just two valid inputs, the last stop compares both actual
+    // drawings. The original range never acquires a fictitious third value.
+    function comparison(){
+      const h=svg.viewBox.baseVal.height
+      return [lo,hi].map((v,i)=>{
+        const prefix='pair-'+box.dataset.widget+'-'+i+'-'
+        const drawing=draw(v,PI).replace(/id="([^"]+)"/g,'id="'+prefix+'$1"')
+          .replace(/url\(#/g,'url(#'+prefix).replace(/href="#/g,'href="#'+prefix)
+        const x=160+320*i
+        return '<g transform="translate('+(x-155)+' '+(h*.26+12)+') scale(.484375)">'+drawing+'</g>'+
+          PI.rect(x-64,h*.25-33,128,36,'#eee8ff',12)+PI.text(x,h*.25-8,'Step '+(i+1),22,'#4935a0')
+      }).join('')
+    }
+    let shown=index(),ready=false
+    function update(n,both=false){
+      const desired=both?-1:n
+      if(ready&&shown===desired)return both?captions[2]:values[n]
+      ready=true
+      if(shown!==desired){
+        shown=desired
+        slider.value=value(n)
+        svg.innerHTML=both?comparison():draw(+slider.value,PI)
+        svg.setAttribute('aria-label',both?captions[2]:alt)
+        svg.parentElement.classList.toggle('compare-pair',both)
+      }
+      output.textContent=slider.value
+      slider.setAttribute('aria-valuetext',slider.value+'. '+notes[n])
+      prev.setAttribute('aria-disabled',String(n===0))
+      next.setAttribute('aria-disabled',String(n===count))
+      return both?captions[2]:values[n]
+    }
+    function read(){
+      const n=index()
+      return [stops.indexOf(n),update(n)]
+    }
+    function paint(i,p){
+      const from=stops[Math.max(0,i-1)],to=stops[i]
+      const n=to-from>1?Math.round(from+(to-from)*p):to
+      return update(n,pair&&i===2)
+    }
+    player({box,scene:svg.parentElement,slider,name,result,read,paint,captions,collect:values,insert:box.querySelector('figcaption,.enlarge')})
+  })
+  if(id==='diffusion')window.foxPlayer={player,spotlight,reserveReadouts}
   // The same animation can need two lines in one state and five in another.
   // Measure in context, in a single layout pass. Never resize while playing.
   function reserveReadouts(){

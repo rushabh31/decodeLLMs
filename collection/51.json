@@ -1,0 +1,187 @@
+{
+  "id": "dora",
+  "name": "DoRA",
+  "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+  "authors": "Shih-Yang Liu et al.",
+  "concept": "Weight decomposition",
+  "headline": "Can an adapter tune length and direction separately?",
+  "intro": "Imagine adapting a model feature as if you were adjusting an arrow. It can point at a new target, grow longer, or both. DoRA gives those two changes separate routes.",
+  "sections": [
+    [
+      "Read a weight column as an arrow",
+      "A weight matrix applies many learned projections. Take one column containing the toy entries 3 and 4. Its length is 5, and its unit direction is [0.6, 0.8], which has length one. Together they recover the column by multiplying the direction by 5. DoRA applies this decomposition column by column to the pretrained weight matrix.",
+      "A column’s direction sets the proportions between its entries. Its magnitude controls their joint scale.",
+      "fork",
+      [
+        "Column 3, 4",
+        "Length 5",
+        "Unit arrow"
+      ],
+      [
+        "Use the entries three and four as coordinates of one arrow.",
+        "Compute the arrow’s length as the square root of nine plus sixteen.",
+        "Divide both coordinates by five to get a direction with unit length."
+      ]
+    ],
+    [
+      "Try two independent changes",
+      "Raise the magnitude from 5 to 10 while holding the direction fixed and the weights become 6 and 8. Rotate the unit direction to [0.8, 0.6] while holding the original length and the weights become 4 and 3. Both movements can be useful, so DoRA learns the magnitude directly and learns a low-rank update for the directional part.",
+      "The new direction must be normalized before multiplying by the magnitude. Otherwise increasing its raw length would change the final scale twice.",
+      "fork",
+      [
+        "Start 3, 4",
+        "6, 8",
+        "4, 3"
+      ],
+      [
+        "Begin with a pretrained column whose length is five in this example.",
+        "Double the length along the same bearing to get six and eight.",
+        "Keep the original length while rotating to the new four-three bearing."
+      ]
+    ],
+    [
+      "Reassemble before using the layer",
+      "A low-rank adapter expresses a correction as the product of two smaller matrices. DoRA adds this correction to the original direction’s unnormalized matrix, normalizes each updated column, then applies its learned magnitude. The finished object is an ordinary weight matrix again. This lets a deployment that can store the merged weights run the original style of layer calculation.",
+      "The trainable factors are small, but normalization and magnitude scaling affect the effective weight. The final difference from the base need not itself have the chosen low rank.",
+      "merge",
+      [
+        "Unit columns",
+        "Magnitudes",
+        "New weights"
+      ],
+      [
+        "Add the low-rank correction and normalize each column of the resulting direction matrix.",
+        "Use one learned magnitude value per column to control its final size.",
+        "Multiply each unit column by its corresponding magnitude before applying the layer."
+      ]
+    ],
+    [
+      "What the geometry probe measured",
+      "The authors compare relative changes in column magnitudes with changes in direction across layers of full fine-tuning and LoRA. They quantify direction change with cosine similarity, which compares vector bearings. Figure 2 plots the two changes for attention query weights. LoRA often raises both changes together, while full adaptation can show more varied trade-offs. DoRA’s decomposition is designed to broaden those choices.",
+      "The scatter shows associations in selected checkpoints and modules. It motivates a parameterization without proving that one geometric pattern causes higher accuracy.",
+      "grid",
+      [
+        "Full tune",
+        "LoRA",
+        "DoRA"
+      ],
+      [
+        "Inspect magnitudes and bearings after full fine-tuning on the tested task.",
+        "Compare the corresponding settings from the low-rank additive adaptation baseline.",
+        "Observe how separate magnitude and directional changes affect the adapted weight geometry."
+      ],
+      4,
+      "§4.1, Figure 2"
+    ],
+    [
+      "How the direction is made trainable",
+      "Initializing the low-rank correction at zero and the new magnitudes at the original column norms reproduces the pretrained weights at the start. If a raw updated column is [4, 3], its norm is again 5. A learned magnitude of 7 therefore gives [5.6, 4.2]. The paper uses an implementation modification that treats the norm as a constant during backpropagation to reduce memory overhead.",
+      "The forward pass still evaluates the updated norm. The approximation changes which dependencies contribute to the training gradient.",
+      "flow",
+      [
+        "Add ΔW",
+        "Normalize",
+        "Set norm"
+      ],
+      [
+        "Add a low-rank direction correction to the corresponding frozen pretrained matrix.",
+        "Compute a unit bearing from each corrected column’s current norm.",
+        "Rescale the resulting unit bearing with the explicit learned magnitude parameter."
+      ],
+      5,
+      "§4.2, Equations 4–6"
+    ],
+    [
+      "Compare accuracy at similar parameter budgets",
+      "Table 1 averages eight commonsense task accuracies for LLaMA-7B. LoRA scores 74.7% with 0.83% trainable parameters. DoRA scores 78.4% with 0.84%, while half-rank DoRA scores 77.5% with 0.43%. The direction factors and extra column magnitudes jointly determine how many parameters are trained. The baseline figures for these earlier LLaMA models are taken from another study.",
+      "Scores are benchmark averages for specified task mixtures and models. They do not measure hardware cost or guarantee gains on new training settings.",
+      [
+        "bars",
+        [
+          74.7,
+          77.5,
+          78.4
+        ]
+      ],
+      [
+        "LoRA",
+        "Half DoRA",
+        "DoRA"
+      ],
+      [
+        "LoRA averaged seventy-four point seven percent across the eight commonsense tasks.",
+        "Half-rank DoRA averaged seventy-seven point five percent with fewer trainable parameters.",
+        "DoRA averaged seventy-eight point four percent at a similar parameter budget to LoRA."
+      ],
+      6,
+      "§5.1, Table 1"
+    ],
+    [
+      "When might a smaller rank still work?",
+      "The rank controls the flexibility of the direction’s correction. At very low rank, many possible directional changes cannot be expressed through the factors. Independent magnitudes still let the method adjust column scales. Figure 5 compares LoRA and DoRA over several rank settings and shows a wider gap at low ranks in that study. The paper also tries tuning magnitude for more projections than direction.",
+      "Changing which modules receive updates can shift the trade-off between quality, runtime and storage even at the same nominal rank.",
+      "filter",
+      [
+        "Rank",
+        "Modules",
+        "Merge"
+      ],
+      [
+        "Choose the rank controlling the size of the trainable direction factors.",
+        "Decide which matrices get direction updates, magnitude updates, or both types.",
+        "Fold the resulting directions and magnitudes into ordinary weights for use."
+      ],
+      8,
+      "§5.5, Figure 5"
+    ]
+  ],
+  "aside": [
+    "How do you recover the weight vector?",
+    "A unit direction [0.6, 0.8] times magnitude 5 gives [3, 4]. At magnitude 10 it gives [6, 8]. The new vector points the same way with twice the length."
+  ],
+  "takeaway": "DoRA adapts weight magnitude explicitly and uses a low-rank correction to learn weight direction.",
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Average accuracy",
+      "LLaMA-7B LoRA, 0.83% trainable",
+      "74.7%"
+    ],
+    [
+      "Average accuracy",
+      "LLaMA-7B half-rank DoRA, 0.43% trainable",
+      "77.5%"
+    ],
+    [
+      "Average accuracy",
+      "LLaMA-7B DoRA, 0.84% trainable",
+      "78.4%"
+    ]
+  ],
+  "everyday": [
+    "Can you change a flashlight’s reach without turning it?",
+    "Aim a flashlight at the stair and increase its power. To light the door instead, turn it while leaving the power alone.",
+    "The separate controls correspond to independent magnitude and direction adjustments."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Beam",
+      "Aim",
+      "Power"
+    ],
+    [
+      "Start with one beam",
+      "Turn it toward the door",
+      "Change its strength"
+    ]
+  ],
+  "check": [
+    "A weight column has the correct direction but its length is too small. What can DoRA change on its own?",
+    "It can increase only the learned column magnitude. The normalized direction remains the same, so every coordinate grows by the same factor."
+  ]
+}

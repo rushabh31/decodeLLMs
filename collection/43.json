@@ -1,0 +1,192 @@
+{
+  "id": "tree-of-thoughts",
+  "name": "Tree of Thoughts",
+  "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+  "authors": "Shunyu Yao et al.",
+  "concept": "Deliberate search",
+  "headline": "What if a model explores before answering?",
+  "intro": "What can you do with 2, 3, 4 and 9 to make 24? The first move that feels clever may leave you stuck. A model can keep a second promising route open while it checks the first.",
+  "sections": [
+    [
+      "Make the first move a candidate",
+      "Imagine the model tries 9 × 4 and gets 36. That leaves the smaller numbers 2 and 3 available. Another first move, 9 − 3, leaves 6, 2 and 4. The method calls each purposeful chunk of text a thought. Here a thought contains one operation and describes the new numbers still available. Both moves can be written down before we commit to a full solution.",
+      "A thought is a chosen unit of progress. The same system could use a line of an outline on a writing task.",
+      "fork",
+      [
+        "2, 3, 4, 9",
+        "36, 2, 3",
+        "6, 2, 4"
+      ],
+      [
+        "Start with four numbers that must each be used only once.",
+        "Try multiplying nine and four, leaving thirty-six and two smaller numbers.",
+        "Try subtracting three from nine, leaving a six alongside two and four."
+      ]
+    ],
+    [
+      "Judge the partial state",
+      "The numbers 12, 2 and 4 suggest a quick way forward because 12 needs a factor of 2, and 4 − 2 yields exactly that. The 36, 2, 3 state takes more work to assess. A model grader can mark states as promising, uncertain or impossible. The aim is to spend more attempts on branches with remaining numbers that fit the goal.",
+      "A mistaken judgment can discard a useful branch. Keeping a few promising states gives the search room to recover.",
+      "filter",
+      [
+        "Propose",
+        "Inspect",
+        "Decide"
+      ],
+      [
+        "Write one legal operation while leaving the other numbers available.",
+        "Inspect all remaining numbers before rating the branch as promising or impossible.",
+        "Keep enough alternatives that a misleading judgment need not end the search."
+      ]
+    ],
+    [
+      "Finish and verify a branch",
+      "Follow the promising state by making 4 − 2 = 2. Now the only numbers left are 12 and 2. Multiplying them gives 24, so trace the operations back to the start and write (9 + 3) × (4 − 2). A full solution collects the little decisions made at previous nodes. The verifier checks the completed expression before the search can declare success.",
+      "The final verifier can check this expression exactly and confirm that each original number appears once.",
+      "route",
+      [
+        "9 + 3",
+        "4 − 2",
+        "12 × 2"
+      ],
+      [
+        "Make twelve by adding nine and three on the chosen branch.",
+        "Subtract two from four to obtain the remaining factor of two.",
+        "Multiply twelve by two and verify that all originals were used."
+      ]
+    ],
+    [
+      "A state includes the earlier choices",
+      "Figure 1 places direct prompting, chain-of-thought, self-consistency and tree search next to each other. In the tree, a state comprises the original question and the sequence of thoughts chosen so far. Expanding the state means proposing several possible next thoughts. The authors sample independent thoughts for steps such as drafting a plan, and request a list of distinct proposals for tightly structured arithmetic steps.",
+      "Two nodes can display identical remaining numbers but preserve different expressions that got there. State construction controls what the model and final checker can recover.",
+      "tree",
+      [
+        "State",
+        "Sample",
+        "Propose"
+      ],
+      [
+        "Pass the original puzzle and its current thought history together.",
+        "Sample alternative drafts when a useful continuation can be expressed freely.",
+        "Prompt for distinct candidates when possible moves form a constrained list."
+      ],
+      3,
+      "§3, with Figure 1 on p. 2"
+    ],
+    [
+      "Keep several candidates alive",
+      "On Game of 24, the model grades candidate states as sure, maybe or impossible. It makes several judgments per state in the reported implementation. Breadth-first search expands states at the same depth, ranks the results and keeps up to b before moving another layer deeper. In the crossword experiment, a depth-first variant can return to earlier placements when letters clash or judgments turn unfavorable.",
+      "Choosing b = 1 saves work but can permanently discard the winning line. A larger b costs model calls and keeps room for recovery.",
+      "filter",
+      [
+        "Expand",
+        "Rate",
+        "Keep b"
+      ],
+      [
+        "Propose one more operation from every surviving state at this depth.",
+        "Rate each resulting state by the plausibility of completing the puzzle.",
+        "Keep the strongest states together before moving deeper into the tree."
+      ],
+      5,
+      "§4.1, Figure 2"
+    ],
+    [
+      "Compare search width on the same puzzles",
+      "Table 2 reports performance on 100 Game of 24 problems with GPT-4. The single chain-of-thought prompt solved 4.0%, compared with 45% for tree width one and 74% for width five. Figure 3 compares methods by nodes visited and examines how early single chains go wrong. Completed arithmetic can be checked directly, which makes this task unusually friendly to precise evaluation.",
+      "Choosing the best of a hundred completed chains gives 49% in this study. That comparison assumes an automated way to recognize a correct final answer.",
+      [
+        "bars",
+        [
+          4.0,
+          45.0,
+          74.0
+        ]
+      ],
+      [
+        "Greedy CoT",
+        "Width one",
+        "Width five"
+      ],
+      [
+        "The chain-of-thought prompt solved four percent of the arithmetic puzzles.",
+        "Tree search solved forty-five percent with one surviving state per depth.",
+        "Tree search solved seventy-four percent with five surviving states per depth."
+      ],
+      6,
+      "§4.1, Table 2 and Figure 3"
+    ],
+    [
+      "What should count as a thought?",
+      "For creative writing, a thought can hold an entire plan that leads to a separate passage. The evaluator chooses between completed candidates or compares plans. For a crossword, a thought can propose one clue answer, which affects intersecting entries. Search can backtrack when a crossing constrains an earlier guess. A phrase-level split is useful only if its quality can be judged at that point.",
+      "When the judge systematically favors bad partial work, keeping several states may still leave all good routes unvisited. The search procedure spends more computation on guesses supplied by a model.",
+      "loop",
+      [
+        "Place word",
+        "Check cross",
+        "Revisit"
+      ],
+      [
+        "Choose one candidate word that satisfies a clue and its seen letters.",
+        "Look for conflicts with crossing words before committing to more placements.",
+        "If the grid stalls, revisit an earlier choice and try a sibling."
+      ],
+      8,
+      "§4.3, Figure 6"
+    ]
+  ],
+  "aside": [
+    "How many states survive?",
+    "With two surviving states and three proposals per state, one layer can offer six candidates to the evaluator. Width two retains only two of those six, even if several are plausible."
+  ],
+  "takeaway": "Tree of Thoughts wraps a language model in search that proposes, evaluates and revisits intermediate plans before selecting an answer.",
+  "evidence": [
+    [
+      "Measurement",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Success",
+      "GPT-4 chain-of-thought prompt on Game of 24",
+      "4.0%"
+    ],
+    [
+      "Success",
+      "GPT-4 Tree of Thoughts with width 1",
+      "45%"
+    ],
+    [
+      "Success",
+      "GPT-4 Tree of Thoughts with width 5",
+      "74%"
+    ],
+    [
+      "Success",
+      "GPT-4 best of 100 complete chains",
+      "49%"
+    ]
+  ],
+  "everyday": [
+    "How would you plan a rainy picnic?",
+    "You sketch one beach route and one covered route, then check opening hours before buying tickets.",
+    "Keeping both options until the weather and venue checks are done is like evaluating intermediate states before deciding."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Picnic",
+      "Beach",
+      "Shelter"
+    ],
+    [
+      "Start from the same outing",
+      "Keep the shoreline option",
+      "Keep the covered option"
+    ]
+  ],
+  "check": [
+    "Your tree dropped every valid branch at the first rating. Can a wider search later recover?",
+    "Only if it can reopen earlier discarded candidates or regenerate them. A beam that has permanently pruned their first steps can expand its current survivors forever without reaching those routes."
+  ]
+}

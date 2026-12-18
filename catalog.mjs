@@ -1,4 +1,5 @@
-// Categories and years follow awelist/awesome-ai-research-papers. See README.md.
+import {newGuides} from './src/collection.mjs'
+// Preserve the original library's order and routes, then follow the second reading list.
 export const catalog = [
   {"id":"attention","concept":"Transformer","name":"The Transformer","category":"Foundational Papers","year":2017,"headline":"How attention connects words"},
   {"id":"diffusion","concept":"Diffusion","name":"Diffusion models","category":"Generative and Multimodal AI","year":2020,"headline":"How diffusion models work"},
@@ -57,5 +58,6 @@ export const catalog = [
   {"id":"patchy-san","concept":"PATCHY-SAN","name":"PATCHY-SAN","category":"Graph Neural Networks","year":2016,"headline":"How to turn graph neighborhoods into patches"},
   {"id":"meta-lstm","concept":"Meta-LSTM","name":"An optimizer for few-shot learning","category":"Meta-Learning and Few-Shot Learning","year":2017,"headline":"Learning what to keep from each example"},
   {"id":"esl","concept":"Generalization","name":"Statistical learning","category":"Machine Learning","year":2001,"headline":"Which patterns will hold up on new data?"},
+  ...Array.from(newGuides.values(),g=>g.catalog)
 ]
 export default catalog

@@ -1,0 +1,187 @@
+{
+  "id": "deepseek-coder",
+  "name": "DeepSeek-Coder",
+  "title": "DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence",
+  "authors": "Daya Guo et al.",
+  "concept": "Repository training",
+  "headline": "How Can Code Models Learn Across Files?",
+  "sections": [
+    [
+      "Learn from files that belong together",
+      "Software is organized into projects. A helper file can define an operation whose name is used later in another file. DeepSeek-Coder builds training sequences that bring related files from a repository together. When a caller uses a tax helper, seeing the helper declaration first gives the model an example of how names and interfaces connect across files.",
+      "Local syntax remains useful. Repository sequences add examples of larger relationships that isolated files cannot show.",
+      "stack",
+      [
+        "Helper file",
+        "Caller file",
+        "Repository"
+      ],
+      [
+        "Read a helper definition that might be needed elsewhere.",
+        "Read a caller that uses the helper's name and input types.",
+        "Treat their connection as useful training context across file boundaries."
+      ]
+    ],
+    [
+      "Put a missing line between known clues",
+      "Suppose an invoice function begins with an amount and ends by returning a total. A missing middle line could call the project helper to calculate tax. During fill-in-the-middle training, the model sees both nearby parts before predicting the hidden text. This gives a causal model practice using the future context of a code gap without changing how token prediction works.",
+      "Extra context helps only when it contains clues that make the proposed line fit.",
+      "tokens",
+      [
+        "Prefix",
+        "Suffix",
+        "Fill line"
+      ],
+      [
+        "Keep the function setup and imported helper visible before the gap.",
+        "Supply the known return statement as evidence from after the gap.",
+        "Predict a missing line that uses both pieces of context."
+      ]
+    ],
+    [
+      "Bring related files into the prompt at use time",
+      "Repository-level training teaches the model the pattern of a call crossing files. At test time a retriever can supply a matching file from the current project. The benchmark uses a keyword ranker to gather some context. Training and retrieval address different parts of the problem. The first teaches the habit, and the second supplies names and code the model needs now.",
+      "A retrieved file can be irrelevant. The model still has to choose which lines provide evidence for the completion.",
+      "search",
+      [
+        "Open file",
+        "Find helper",
+        "Complete"
+      ],
+      [
+        "The cursor sits in the caller, where a line is missing.",
+        "A retriever finds a relevant helper declaration from the same project.",
+        "The completion must match the available project interface and local suffix."
+      ]
+    ],
+    [
+      "Order related files using imports",
+      "The paper describes extracting dependency relationships and ordering the files so dependencies can appear before their users. A topological sort tracks which files have unmet incoming relationships and orders an acyclic portion accordingly. Real repositories may have circular dependencies, so the implementation has to handle cycles in its preprocessing. The resulting sequence makes more dependency clues available to causal prediction.",
+      "This is a data-construction rule. It is not a promise that the model will infer a correct dependency on every later project.",
+      "route",
+      [
+        "Import",
+        "Definition",
+        "Caller"
+      ],
+      [
+        "Identify import relationships between files in a project.",
+        "Arrange dependency declarations so that later callers can attend to them.",
+        "Handle cycles when a perfect dependency-first ordering is impossible."
+      ],
+      5,
+      "§2.2, Algorithm 1"
+    ],
+    [
+      "Balance fill-in-the-middle with normal prediction",
+      "The authors compare different proportions of examples transformed into infilling tasks. They find that applying the transform to every example improves their single-line infilling metric, while the ordinary completion trade-off matters when selecting a general code model. Their chosen setup mixes transformed and ordinary samples so a single model can handle several prompt styles.",
+      "Figure 3 compares the two styles during training. An objective that helps one metric can move another in a different direction.",
+      "fork",
+      [
+        "Code sample",
+        "Next token",
+        "Missing span"
+      ],
+      [
+        "Ordinary examples teach the model to continue a prefix.",
+        "Transformed examples make the suffix available before predicting the gap.",
+        "Compare both tasks before choosing the training mixture."
+      ],
+      7,
+      "§3.1, Figure 3"
+    ],
+    [
+      "Test the effect of repository context",
+      "On Java in the reported cross-file task, DeepSeek-Coder-Base 6.7B reaches 10.80% exact match without retrieval and 17.72% with it. With retrieval but without repository-level pretraining, the number is 16.64%. The benchmark permits at most 512 tokens of retrieved context inside a capped 2,048-token input, and measures both exact match and edit similarity.",
+      "The exact-match gain measures recovery of the benchmark line. Functionally equivalent alternatives can still receive no exact-match credit.",
+      [
+        "bars",
+        [
+          10.8,
+          16.64,
+          17.72
+        ]
+      ],
+      [
+        "No retrieval",
+        "File train",
+        "Repo train"
+      ],
+      [
+        "Without added retrieval context, Java exact match reaches 10.80%.",
+        "With retrieval and file-level-only training, Java exact match reaches 16.64%.",
+        "With retrieval and repository pretraining, Java exact match reaches 17.72%."
+      ],
+      14,
+      "§4.3, Table 7"
+    ],
+    [
+      "Separate generation, infilling, and repository evaluation",
+      "The paper uses tests for generated solutions to programming problems and measures exact text or edit similarity for code infilling and cross-file completion. The distinction matters. A utility function can solve a problem with a different algorithm and pass behavior tests. A retrieved line may have a legitimate alternative spelling yet differ from the benchmark answer.",
+      "Read each score as an answer to its stated task. The study uses multiple settings because code generation is not one skill.",
+      "tree",
+      [
+        "Code task",
+        "Tests",
+        "Same text"
+      ],
+      [
+        "One evaluation executes code to measure correct program behavior.",
+        "A separate setting checks whether a missing line matches the target.",
+        "Related-file retrieval adds evidence without executing the resulting program."
+      ],
+      13,
+      "§4.2–4.3, Tables 5–7"
+    ]
+  ],
+  "evidence": [
+    [
+      "Model setting",
+      "Java cross-file test",
+      "Exact match"
+    ],
+    [
+      "Base without retrieval",
+      "6.7B",
+      "10.80%"
+    ],
+    [
+      "Retrieval, no repository pretraining",
+      "6.7B",
+      "16.64%"
+    ],
+    [
+      "Retrieval and repository pretraining",
+      "6.7B",
+      "17.72%"
+    ]
+  ],
+  "intro": "Your new function calls a helper whose name lives in another file. How can a model learn to look for the right dependency before completing the call?",
+  "aside": [
+    "Interpret edit similarity separately",
+    "A completion with the correct helper but a different local name may differ by only a few characters. It can have high edit similarity and still have an exact-match score of zero."
+  ],
+  "takeaway": "DeepSeek-Coder trains across ordered project files and fills gaps to use both nearby and repository-level evidence.",
+  "everyday": [
+    "Where would you find a shop's tax rules?",
+    "A checkout note says “apply the standard rate,” while another folder contains that rate.",
+    "Bringing the second document into view is like supplying the helper file to a model completing the first one."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Checkout",
+      "Tax rules",
+      "Total"
+    ],
+    [
+      "Read the payment note",
+      "Find the rule it refers to",
+      "Calculate with both clues"
+    ]
+  ],
+  "check": [
+    "A model learned to use helpers across files but you never show it the current repository's helper name. What is still missing?",
+    "Training taught the pattern of referencing another file. The new repository's definition is evidence about the specific name and arguments. It must come from the visible input or another allowed source."
+  ]
+}

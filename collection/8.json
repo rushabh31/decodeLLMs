@@ -1,0 +1,182 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "title": "Evaluating Large Language Models Trained on Code",
+  "authors": "Mark Chen et al.",
+  "concept": "Code generation evaluation",
+  "headline": "What counts as solving a programming task?",
+  "intro": "A prompt asks for a function that adds the units from a list of receipts. Two programs look very different. How can an evaluation give both credit when their behavior agrees?",
+  "sections": [
+    [
+      "Turn a function description into code",
+      "A task supplies a function signature and a short description of its behavior. Codex continues that text into Python. For a receipt-total function one completion might loop through amounts, while another calls a built-in aggregation. Either can solve the task if, when called on the supplied examples and edge cases, it returns the intended totals.",
+      "The model proposes source text. Executing tests is a separate step in the evaluation.",
+      "flow",
+      [
+        "description",
+        "program",
+        "test output"
+      ],
+      [
+        "The prompt states what the function should return for receipts.",
+        "A model completion fills in the missing body of the function.",
+        "Unit tests check the behavior using actual inputs and expected outputs."
+      ]
+    ],
+    [
+      "Let a second attempt try a different idea",
+      "Sampling means drawing a completion from the model’s predicted probabilities, so repeated attempts can differ. Imagine the first receipt solution mishandles an empty list. A later one may use a different algorithm and return zero correctly. For pass at two, the task counts as solved when either of two sampled candidates passes every supplied test.",
+      "This measure gives credit for producing a correct option somewhere in the set. A user still needs tests or another reliable way to pick it.",
+      "fork",
+      [
+        "receipt task",
+        "first try",
+        "next try"
+      ],
+      [
+        "Keep the prompt fixed while drawing multiple program continuations.",
+        "The first program can fail even if its explanation looks right.",
+        "A later sample may pass through a different approach."
+      ]
+    ],
+    [
+      "Check behavior before rewarding resemblance",
+      "Suppose one receipt solution reads amounts with a loop while the reference uses a sum. Their words differ even if both pass every test. Conversely, a model might resemble the reference but skip a boundary case. HumanEval uses executable unit tests so the score tracks more of the intended behavior than textual overlap alone.",
+      "A passing test suite still samples only some behaviors. It cannot prove correctness on every possible input.",
+      "filter",
+      [
+        "completion",
+        "run tests",
+        "all pass"
+      ],
+      [
+        "Collect candidates without requiring them to use one exact implementation.",
+        "Run each completion against task-specific, predefined test cases.",
+        "Count a candidate only if every supplied test passes."
+      ]
+    ],
+    [
+      "Estimate pass at k from a larger batch",
+      "Suppose four of ten sampled completions pass. The study’s estimator asks how often a uniformly chosen subset of k from those ten contains at least one passing completion. For k equal to two, both choices fail in 15 of the 45 possible pairs. The resulting estimate is 30 out of 45, or roughly 67 percent.",
+      "Figure 3 gives a stable evaluation of that combinatorial expression. Averaging over tasks produces the benchmark score.",
+      "filter",
+      [
+        "ten samples",
+        "failing pair",
+        "any pass"
+      ],
+      [
+        "Record which of ten generated programs pass the complete suite.",
+        "A failing pair must choose both candidates from the six failures.",
+        "Subtract the all failure rate from one to estimate success."
+      ],
+      3,
+      "§2.1, Figure 3"
+    ],
+    [
+      "Adjust how varied the sampled programs are",
+      "Temperature changes how strongly the sampler favors high-probability tokens. Lower temperature concentrates on familiar-looking code. Raising it can produce more varied programs, including unusual correct options and plenty of bad ones. The paper finds that a temperature near 0.2 works well for pass at one and around 0.8 works better for pass at one hundred.",
+      "These are observed choices in the reported HumanEval setup. Different budgets or models can call for different temperatures.",
+      "fork",
+      [
+        "same prompt",
+        "focused draw",
+        "varied draws"
+      ],
+      [
+        "Begin each experiment with exactly the same HumanEval function prompt.",
+        "Low temperature favors the model’s strongest candidate tokens more heavily.",
+        "Higher temperature spreads the sample budget across more possible completions."
+      ],
+      5,
+      "§4, Figures 5–6"
+    ],
+    [
+      "Keep the model variant and sample count visible",
+      "Table 1 puts Codex-12B at 28.81 percent pass at one and 72.31 percent pass at one hundred. A separate model trained further on standalone functions, Codex-S, gives stronger pass-at-one results. The test set contains 164 handwritten Python problems. It measures synthesis of small functions under unit tests, so broader software work is outside the benchmark’s direct scope.",
+      "The abstract’s around 70 percent statement and Table 1’s exact value should be read in their reported contexts.",
+      [
+        "bars",
+        [
+          28.81,
+          46.81,
+          72.31
+        ]
+      ],
+      [
+        "one sample",
+        "ten samples",
+        "100 samples"
+      ],
+      [
+        "Codex-12B reaches 28.81 percent with a single sampled completion.",
+        "With ten samples it reaches 46.81 percent on HumanEval.",
+        "The estimated score reaches 72.31 percent with one hundred samples."
+      ],
+      7,
+      "Table 1"
+    ],
+    [
+      "Inspect which specifications are hard for the model",
+      "The researchers add increasing numbers of natural-language instructions to prompts. Figure 11 shows that performance worsens as a prompt chains more operations together. For a receipt task, the added operations might be filtering returns, grouping by currency, and combining results. A reasonable local step can still be misplaced when several steps depend on each other.",
+      "The evaluation isolates generated toy compositions. A reviewer can reuse the idea by testing individual operations and then their combinations.",
+      "stack",
+      [
+        "filter",
+        "group",
+        "total rows"
+      ],
+      [
+        "A first request asks the function to remove refunds.",
+        "The next request adds a constraint about each currency group.",
+        "The final total depends on both earlier operations being correct."
+      ],
+      10,
+      "§7, Figure 11"
+    ]
+  ],
+  "aside": [
+    "Why the denominator matters",
+    "Ten distinct sampled candidates make 10 times 9 divided by 2, or 45 unordered pairs. The six failures alone make 15 pairs."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "HumanEval pass at one",
+      "Codex-12B",
+      "28.81%"
+    ],
+    [
+      "HumanEval pass at one hundred",
+      "Codex-12B",
+      "72.31%"
+    ]
+  ],
+  "takeaway": "Codex helped establish executable tests and sample-aware scoring as ways to measure generated code.",
+  "everyday": [
+    "Could two clerks sort receipts differently and both succeed?",
+    "One clerk totals the pile directly. A second sorts it first and then totals each group.",
+    "Check both totals against known cases. A different procedure can satisfy the same specification."
+  ],
+  "tile": [
+    "fork",
+    [
+      "receipts",
+      "sort",
+      "check"
+    ],
+    [
+      "Give both the same job",
+      "Allow different approaches",
+      "Check the final totals"
+    ]
+  ],
+  "check": [
+    "If more samples raise pass at one hundred but you ship the first sample, which score describes your procedure?",
+    "Pass at one. The larger score assumes there is a way to inspect a set of candidates and find any passing one."
+  ]
+}

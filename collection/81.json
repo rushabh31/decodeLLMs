@@ -1,0 +1,192 @@
+{
+  "id": "yarn",
+  "name": "YaRN",
+  "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+  "authors": "Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole",
+  "concept": "YaRN",
+  "headline": "How can a model read a longer book?",
+  "intro": "A model learned on passages of 4,096 tokens. Now the clue to a mystery is 60,000 tokens away. Why might squeezing all those positions into its familiar range make it harder to read the sentence right in front of it?",
+  "sections": [
+    [
+      "Turn a position into an angle",
+      "Picture an arrow on a clock. Move it a quarter turn for each word. As you read “the blue door”, you see three different directions. In rotary position embeddings, or RoPE, the arrow is a pair of numbers inside a query or a key. Turning the arrows before comparing them lets attention detect how far apart the words are.",
+      "Move both arrows by the same angle. Their gap stays unchanged. The ordinary similarity calculation can now carry information about relative position.",
+      "clockwork",
+      [
+        "the",
+        "blue",
+        "door"
+      ],
+      [
+        "Start a pair of coordinates pointing to the right.",
+        "Advance by a quarter turn for the next word.",
+        "Another quarter turn puts the third word opposite the first."
+      ]
+    ],
+    [
+      "Why fitting the whole book costs detail",
+      "Suppose a reader has learned how to use a ruler marked from zero to eight. To fit a story twice as long, label every new location with half its original number. The last location fits. But the distance between neighboring words also shrinks from one unit to half a unit. This uniform squeeze is called position interpolation.",
+      "The arithmetic solves a range problem and creates a resolution problem. It changes even pairs of words that were already close together.",
+      "ruler",
+      [
+        "8 places",
+        "16 places",
+        "Half step"
+      ],
+      [
+        "The eight familiar spaces each occupy one interval on the ruler.",
+        "The longer story needs twice as many positions.",
+        "Every original interval now has room for two smaller steps."
+      ]
+    ],
+    [
+      "Let different clocks do different jobs",
+      "RoPE uses many clocks, each ticking at its own speed. A fast hand can complete many turns inside a training passage. It already visits every angle and can separate nearby words. A slow hand might never complete one turn. At longer distances it can land at an angle the model has never seen.",
+      "YaRN stretches the slow clocks most. Its designers preserve the speed of the fastest clocks and blend the adjustments for the rest.",
+      "fork",
+      [
+        "Frequency",
+        "Fast hand",
+        "Slow hand"
+      ],
+      [
+        "Look at how many turns this pair completed during training.",
+        "A fast hand has seen every angle. Keep its local precision.",
+        "A slow hand gets more room by turning less per token."
+      ]
+    ],
+    [
+      "Count turns before choosing a scale",
+      "Take the training length L and divide by the wavelength, the number of tokens for one full turn. The result r counts turns. For the Llama family the authors suggest a lower threshold of one and an upper threshold of 32. Between them, a ramp blends the stretched frequency and the original one.",
+      "With r equal to 16.5 the two frequencies have equal weight. A fourfold extension then gives 0.5 × 0.25 + 0.5 × 1 = 0.625 times the original speed.",
+      [
+        "bars",
+        [
+          0.25,
+          0.625,
+          1
+        ]
+      ],
+      [
+        "r ≤ 1",
+        "r = 16.5",
+        "r ≥ 32"
+      ],
+      [
+        "Fourfold extension makes the slowest clocks turn at one quarter speed.",
+        "At the midpoint the speed is five eighths of the original.",
+        "The fastest clocks still use their full frequency."
+      ],
+      5,
+      "§3.2, Equations 11–13"
+    ],
+    [
+      "Sharpen the competition for attention",
+      "Even after fixing the clocks, a query competes against many more possible keys. The authors adjust the attention scores before softmax turns them into shares. Multiplying each query and each key by the same factor multiplies their dot product by that factor squared. They can fold this adjustment into the cached rotations.",
+      "For a fourfold extension the recommended factor is about 1.139 per vector, or 1.296 on the score. This empirical rule was calibrated for a particular model family.",
+      "merge",
+      [
+        "Query × a",
+        "Key × a",
+        "Score × a²"
+      ],
+      [
+        "Scale the query by a before taking the dot product.",
+        "Apply the same scale to the key as well.",
+        "The dot product receives both factors. Larger gaps become more influential."
+      ],
+      6,
+      "§3.3, Equations 14–15"
+    ],
+    [
+      "Train in stages and measure surprise",
+      "The authors adapt a Llama 2 7B model for 400 steps at scale 16. They then continue from that checkpoint for another 200 steps at scale 32, still training on 64k chunks. They evaluate on ten long Proof-pile documents with a sliding window. Lower perplexity means the model was less surprised by the observed continuation.",
+      "The bars show three lengths for the second checkpoint. Compare the two rows at the same length in the table to isolate the effect of choosing a different checkpoint.",
+      [
+        "bars",
+        [
+          3.56,
+          2.7,
+          2.37
+        ]
+      ],
+      [
+        "8k",
+        "32k",
+        "128k"
+      ],
+      [
+        "At 8,192 tokens the extended checkpoint scores 3.56 perplexity.",
+        "At 32,768 tokens it scores 2.70 on these documents.",
+        "At 131,072 tokens the measured perplexity is 2.37."
+      ],
+      8,
+      "Table 1 and Figure 3"
+    ],
+    [
+      "What would count as remembering the clue?",
+      "The next word in a long novel may be easy to guess from the preceding sentence alone. A model can therefore get good average perplexity while missing a particular distant fact. The authors also test whether a model can retrieve a passkey buried in surrounding text. These two measurements answer different questions.",
+      "To test the original mystery, put the clue at several distances and ask questions that require combining it with a second fact. That is a proposed follow-up beyond copying a key.",
+      "search",
+      [
+        "Question",
+        "Old clue",
+        "Exact key"
+      ],
+      [
+        "Ask for one specific value embedded earlier in the passage.",
+        "Search across unrelated text for the distant clue.",
+        "Compare the returned key with the planted value exactly."
+      ],
+      8,
+      "Figure 3, passkey retrieval"
+    ]
+  ],
+  "aside": [
+    "Why do two rotations leave only a gap?",
+    "If one arrow points at angle a and another at b, the dot product of unit arrows is cos(a − b). Move both by c and the gap becomes (a + c) − (b + c) = a − b. With a frequency ω and positions m and n, the added angle is (m − n)ω."
+  ],
+  "takeaway": "YaRN preserves fine position cues while stretching slower rotations, then adjusts how sharply attention distributes its weight.",
+  "evidence": [
+    [
+      "7B checkpoint",
+      "32,768 tokens",
+      "65,536 tokens",
+      "131,072 tokens"
+    ],
+    [
+      "400 steps",
+      "2.65",
+      "2.42",
+      "> 10"
+    ],
+    [
+      "400 + 200 steps",
+      "2.70",
+      "2.45",
+      "2.37"
+    ]
+  ],
+  "everyday": [
+    "How would you fit a longer trip on one map?",
+    "A cyclist needs to see a whole country and still find the next turn. Shrinking every street equally can hide the tiny gap between two exits.",
+    "Keep a detailed street view for nearby turns and a compressed overview for long distances. YaRN gives position signals different scales for a similar reason. The model uses all those scales together."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Map",
+      "Street",
+      "Country"
+    ],
+    [
+      "Plan a much longer trip",
+      "Preserve local turns",
+      "Compress the long distances"
+    ]
+  ],
+  "check": [
+    "Sixteen times more text fits after dividing every position by sixteen. What happened to two tokens one position apart?",
+    "They now differ by only 1/16 of a position. Every clock advances less, even the fast clocks that used to distinguish neighbors. That is the detail selective scaling tries to preserve."
+  ]
+}

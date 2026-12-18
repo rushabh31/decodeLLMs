@@ -1,0 +1,187 @@
+{
+  "id": "mteb",
+  "name": "MTEB",
+  "title": "MTEB: Massive Text Embedding Benchmark",
+  "authors": "Niklas Muennighoff et al.",
+  "concept": "Embedding evaluation",
+  "headline": "What makes a text embedding useful?",
+  "intro": "An archive wants to find repair notes, group its messages by topic and match translations of notices. Each job uses text embeddings, but success in one job may tell you little about the others.",
+  "sections": [
+    [
+      "Give a sentence a compact address",
+      "An embedding model turns a text into a list of numbers. A search system can use such lists as addresses and ask which ones appear close. Imagine “ramp door stuck” and “entrance jammed” land near each other. That helps a user find a repair note despite the wording change. A separate pair, “open until six” and “closed at six,” can remain semantically related while requiring a different judgment.",
+      "Embedding closeness is a signal used by another procedure. The benchmark varies that procedure and the data it needs to serve.",
+      "flow",
+      [
+        "Door report",
+        "Embedding",
+        "Match"
+      ],
+      [
+        "Start with a short archive question that uses its own wording.",
+        "Convert the query and each document into vectors for a shared comparison.",
+        "Rank the records by vector similarity and inspect what appears first."
+      ]
+    ],
+    [
+      "Reuse the address for another job",
+      "For clustering, put many repair descriptions together and see whether geometry separates door issues, leaks and wiring faults without being told which one is which. For classification, a model reads embeddings of labeled examples and learns a prediction rule. The same embedding can help one of these tasks more than the other because an untrained cluster structure and a trained classifier require different properties.",
+      "MTEB measures both uses, along with ranking, matching sentences, summarization and finding translations.",
+      "fork",
+      [
+        "Embeddings",
+        "Cluster",
+        "Classify"
+      ],
+      [
+        "Reuse the same representation model across two kinds of downstream evaluation.",
+        "Group reports without using their topic labels during the clustering operation.",
+        "Learn a small classifier from labeled embeddings and evaluate it on new examples."
+      ]
+    ],
+    [
+      "Pick the right score for each job",
+      "In semantic textual similarity, people supply graded judgments about pairs. The benchmark looks for agreement in their ordering with the model’s cosine similarities. Retrieval scores instead care where relevant documents appear in a ranked list. Ranking one good document first may matter a lot. A high correlation over sentence pairs does not guarantee that a query will find its best passage.",
+      "The primary metric is selected per task. Treat an aggregate as a summary of those measured tasks rather than a universal embedding quality scale.",
+      "fork",
+      [
+        "Use case",
+        "Pair order",
+        "Rank list"
+      ],
+      [
+        "Decide whether you are judging text-pair similarity or retrieving information from a collection.",
+        "Compare the order of predicted similarities with the order of human grades.",
+        "Look at which relevant documents appear early in the returned candidate list."
+      ]
+    ],
+    [
+      "Cover different shapes of text",
+      "The paper includes eight classes of tasks across 58 datasets and 112 languages. Figure 1 lists the tasks and which datasets are multilingual. Some comparisons are between two sentences, some have a short question and a longer passage, and some compare longer texts. The embedding model must handle these regimes, or use a documented truncation strategy when the text exceeds its capacity.",
+      "Coverage does not mean each task is evaluated in each language. The English comparison and language-specific tests answer different questions.",
+      "grid",
+      [
+        "Sentence",
+        "Passage",
+        "Multilingual"
+      ],
+      [
+        "Evaluate some pairs where both input sides are relatively short sentences.",
+        "Use retrieval tasks where a short query may have a longer relevant passage.",
+        "Include tasks with language pairs to test whether embeddings align across languages."
+      ],
+      3,
+      "§3, Figure 1"
+    ],
+    [
+      "Match procedures before comparing models",
+      "The benchmark fixes recipes for each task. A retrieval task can use cosine similarity to rank candidates and normalized discounted cumulative gain to weight early ranks. Bitext mining looks for matched translations with nearest-neighbor search. Clustering uses an unsupervised algorithm and compares its groups to reference labels. These tests keep the underlying text vector fixed while changing how it is used.",
+      "A failure can reflect both the vector representation and its downstream procedure. A standardized recipe makes model comparisons easier to interpret.",
+      "grid",
+      [
+        "Retrieve",
+        "Find pairs",
+        "Group"
+      ],
+      [
+        "Rank documents and reward relevant items more when they appear near the top.",
+        "Match translations across different languages from a pool of candidate texts.",
+        "Group items by embedding geometry and compare the partition with known labels."
+      ],
+      4,
+      "§3.2"
+    ],
+    [
+      "How one strong metric can hide another",
+      "On the English subsets in Table 1, supervised SimCSE-BERT scores 79.12 in STS and 21.82 in retrieval. Contriever scores 76.51 in STS and 41.88 in retrieval. The larger ST5-XXL scores 82.63 and 42.24 respectively. These columns use different metrics, so compare models within each column. The paper reports both specialized strengths and broader performance.",
+      "Those averages summarize selected datasets and one implementation protocol. For a multilingual deployment, look at tests for the relevant languages and retrieval task.",
+      [
+        "bars",
+        [
+          21.82,
+          41.88,
+          42.24
+        ]
+      ],
+      [
+        "SimCSE",
+        "Contriever",
+        "ST5-XXL"
+      ],
+      [
+        "Supervised SimCSE-BERT scores twenty-one point eight two on the English retrieval group.",
+        "Contriever scores forty-one point eight eight on that same group of datasets.",
+        "ST5-XXL scores forty-two point two four in the same retrieval column."
+      ],
+      5,
+      "Table 1"
+    ],
+    [
+      "Check inference and storage too",
+      "An archive embedding pipeline pays once to encode its documents and again each time a user submits a fresh query. Longer vectors increase index size and can affect search cost. Figure 4 presents performance, speed and embedding size together. Higher-scoring models can require more query time or storage, with the right compromise depending on traffic and hardware.",
+      "A production decision can consult task scores beside encoding throughput and vector dimension. Peak cost can differ from the paper’s speed setup.",
+      "grid",
+      [
+        "Accuracy",
+        "Encode time",
+        "Index size"
+      ],
+      [
+        "Inspect the task that matches the operation planned for the real collection.",
+        "Measure the time to embed new inputs on the hardware you will use.",
+        "Account for vector width when storing millions of embedded documents for retrieval."
+      ],
+      7,
+      "§4.3, Figure 4"
+    ]
+  ],
+  "aside": [
+    "Why the average depends on the dataset mix",
+    "An average across datasets gives 15 retrieval datasets more combined influence than a single summarization dataset. A user who only retrieves passages can instead start with the retrieval column."
+  ],
+  "takeaway": "MTEB measures how text embeddings transfer across several tasks, languages and operating costs rather than a single similarity score.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "STS",
+      "Supervised SimCSE-BERT and Contriever",
+      "79.12 and 76.51"
+    ],
+    [
+      "Retrieval",
+      "Supervised SimCSE-BERT and Contriever",
+      "21.82 and 41.88"
+    ],
+    [
+      "Benchmark coverage",
+      "Paper’s released evaluation",
+      "58 datasets, eight tasks and 112 languages"
+    ]
+  ],
+  "everyday": [
+    "Should one ruler measure every job in the archive?",
+    "The archive tests translation pairing, grouping and search with the same card index. Each department checks a different outcome.",
+    "Each check isolates what the shared representation provides for a specific use."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Index",
+      "Find",
+      "Group"
+    ],
+    [
+      "Start with one shared index",
+      "Find the requested record",
+      "Group similar records"
+    ]
+  ],
+  "check": [
+    "The top STS model in your trial finds fewer useful documents than a lower-ranked STS model. Is that inconsistent?",
+    "No. STS measures agreement with graded sentence-pair similarity, while retrieval rewards relevant passages at high ranks for a query and candidate collection."
+  ]
+}

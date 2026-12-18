@@ -1,0 +1,199 @@
+{
+  "id": "toolformer",
+  "name": "Toolformer",
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "authors": "Timo Schick et al.",
+  "concept": "Self-supervised tool use",
+  "headline": "How does a model learn when to calculate?",
+  "intro": "The text says 18 bins each contain 27 tickets. The next line needs the total. A language model can guess the digits, or it can insert a calculator call and use the result.",
+  "sections": [
+    [
+      "Treat a tool request as part of the text",
+      "A program that accepts an expression and returns a number is a tool. The model can emit special markers enclosing the tool name and a command such as calculator(18 × 27). The runtime executes the call and inserts 486 before resuming sentence generation. This converts a difficult prediction into reading a returned value and writing it in context.",
+      "The model chooses the tool and its arguments. A separate runtime handles execution and returns plain text to the model.",
+      "flow",
+      [
+        "18 × 27",
+        "Calculator",
+        "486 tickets"
+      ],
+      [
+        "The ongoing text specifies a total that requires multiplying two nearby numbers.",
+        "The model emits the calculator name and expression inside tool call markers.",
+        "The runtime returns four hundred eighty-six and the model continues its sentence."
+      ]
+    ],
+    [
+      "Use existing text as the answer key",
+      "During training, a passage already says “486 tickets.” The model is prompted with a few human-written examples of when to use a tool so it can propose a call before those words. After execution, compare how well it predicts the existing suffix with and without the result. If 486 becomes easier to predict, the tool call has demonstrated a use.",
+      "The target text is already available during training. A human need not annotate the best tool call for every passage in the corpus.",
+      "fork",
+      [
+        "Known suffix",
+        "Pass result",
+        "Bare text"
+      ],
+      [
+        "Use existing text whose later words include the true total or another fact.",
+        "Insert the calculator’s result before the suffix and score the original suffix again.",
+        "Score the same words without providing the returned number as a reference condition."
+      ]
+    ],
+    [
+      "Reject a call that adds nothing",
+      "A proposed tool call might ask for 18 + 27 and return 45. That could distract the model from the actual total. Even a correct call is unnecessary when the next words were already easy to predict. Toolformer keeps calls only when their returned information decreases prediction loss enough relative to alternatives. The comparison also includes the request with no result, separating informative output from hints in the command.",
+      "Surviving calls become training examples. At deployment the model must decide from its current prefix, without seeing an answer key.",
+      "filter",
+      [
+        "Propose",
+        "Run",
+        "Test benefit"
+      ],
+      [
+        "Sample more than one potential tool call before an eligible continuation position.",
+        "Execute each candidate independently to learn what information it would actually return.",
+        "Keep only requests whose result improves prediction enough over the best comparison case."
+      ]
+    ],
+    [
+      "What is the exact filtering test?",
+      "The paper assigns larger weight to upcoming original tokens in the continuation loss. For one toy candidate suppose the losses are 2.0 with no call, 1.6 with the call text alone and 0.8 with its result. Compare 0.8 to the lower baseline loss 1.6. The improvement is 0.8. With a minimum required gain of 0.5 the sample passes.",
+      "The filter targets usefulness for predicting the suffix. Wrong or incidental information can pass if it helps predict patterns in the text.",
+      [
+        "bars",
+        [
+          2.0,
+          1.6,
+          0.8
+        ]
+      ],
+      [
+        "No call",
+        "Call alone",
+        "With result"
+      ],
+      [
+        "The modeled passage scores a toy loss of two with no call.",
+        "Writing the command alone lowers the illustrative loss to one point six.",
+        "The returned answer lowers that toy prediction loss further to zero point eight."
+      ],
+      3,
+      "§2, Filtering API Calls"
+    ],
+    [
+      "How inference resumes after the result",
+      "The model learns a sequence containing the original text plus special call markers and tool responses. At test time the runtime recognizes a potential call start, lets the model finish the command, executes it and splices in the output. The authors make calling more likely by allowing a tool token among the ten most likely next tokens and cap calls to one per input in benchmark runs.",
+      "A single call cannot perform composed plans requiring several dependent lookups. That constraint also keeps the experiment from repeatedly calling tools forever.",
+      "loop",
+      [
+        "Start call",
+        "Read result",
+        "Resume"
+      ],
+      [
+        "A tool marker selected during decoding hands control to the tool runner.",
+        "Execute the named tool on the model’s arguments and insert its textual result.",
+        "Resume language model decoding from the prefix extended with the tool output."
+      ],
+      6,
+      "§4.2, Downstream Tasks"
+    ],
+    [
+      "Where did tools help most clearly?",
+      "Table 4 compares GPT-J variants on math datasets. On ASDiv, enabled Toolformer scores 40.4 versus 14.8 for the same model with tools disabled and 7.5 for GPT-J. On SVAMP it scores 29.4 versus 6.3 disabled. The paper uses the first generated number as its zero-shot math answer criterion, which measures end answers without requiring a verified reasoning trace.",
+      "The calculator only helps when called with an appropriate expression. Success reflects tool choice, argument generation and use of the returned value.",
+      [
+        "bars",
+        [
+          7.5,
+          14.8,
+          40.4
+        ]
+      ],
+      [
+        "GPT-J",
+        "Disabled",
+        "Enabled"
+      ],
+      [
+        "The unmodified GPT-J baseline scores seven point five on the ASDiv benchmark.",
+        "The fine-tuned Toolformer with tools disabled scores fourteen point eight on ASDiv.",
+        "Toolformer with tools enabled scores forty point four under the same protocol."
+      ],
+      6,
+      "§4.2.2, Table 4"
+    ],
+    [
+      "When does more capable tool use emerge?",
+      "Figure 4 compares models over a range of sizes, with tool calls enabled and disabled. Very small models show limited gains for most tools in the experiment. Larger ones can both predict the base text better and make better requests. This dependence matters because the same model is used to propose candidate calls and to learn from selected examples.",
+      "The paper covers specific text-to-text tools and model families. A model choosing among a few known APIs may struggle with unseen interfaces or multi-step plans.",
+      "grid",
+      [
+        "Small LM",
+        "Larger LM",
+        "Tool benefit"
+      ],
+      [
+        "Compare baseline generations across model sizes using the same evaluation criteria.",
+        "Let each size learn from its own tool-annotated text under the experimental setup.",
+        "Measure the gap between enabling and disabling tools within a model size."
+      ],
+      9,
+      "§4.4, Figure 4"
+    ]
+  ],
+  "aside": [
+    "Why compare with the call text alone?",
+    "The expression may already strongly hint at the next words. Requiring improvement over the better of no call and bare call makes helpfulness depend on actually giving the model the returned result."
+  ],
+  "takeaway": "Toolformer learns when and how to call tools by retaining returned results that improve prediction of existing text.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "ASDiv score",
+      "GPT-J baseline",
+      "7.5"
+    ],
+    [
+      "ASDiv score",
+      "Toolformer disabled",
+      "14.8"
+    ],
+    [
+      "ASDiv score",
+      "Toolformer enabled",
+      "40.4"
+    ],
+    [
+      "SVAMP score",
+      "Disabled versus enabled",
+      "6.3 versus 29.4"
+    ]
+  ],
+  "everyday": [
+    "Would you interrupt a stock count to use a calculator?",
+    "A worker reads a packing list and stops to multiply bins by tickets per bin. The calculator improves the total they then write down.",
+    "The interruption is a tool call. Its value is the useful number it returns for the next part of the job."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Stock log",
+      "Calculate",
+      "Total"
+    ],
+    [
+      "Read the packing counts",
+      "Check the multiplication",
+      "Finish writing the total"
+    ]
+  ],
+  "check": [
+    "The call text makes the next words easier, but its returned answer does not help further. Should Toolformer keep that sample?",
+    "No. The comparison uses the better baseline, including the call text without a result. The returned information must lower loss by at least the filtering threshold."
+  ]
+}

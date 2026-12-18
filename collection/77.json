@@ -1,0 +1,187 @@
+{
+  "id": "colpali",
+  "name": "ColPali",
+  "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
+  "authors": "Manuel Faysse et al.",
+  "concept": "Visual document retrieval",
+  "headline": "Can a Search Engine Read Page Layout?",
+  "sections": [
+    [
+      "Render each page before searching it",
+      "A document page often combines words, images, and placement. A plain text export may find “travel” and “staff” while losing which cost belongs under each year. ColPali renders each PDF page as an image and encodes that image directly. The retrieval model can learn from the same visible headings, table cells, and spacing that guide a person scanning the page.",
+      "The page image retains visual layout at the chosen resolution. Very small print can still become hard to resolve.",
+      "flow",
+      [
+        "PDF page",
+        "Page image",
+        "Patch cues"
+      ],
+      [
+        "Start with the PDF page containing a table and several headings.",
+        "Render it to a page image that preserves the visible arrangement.",
+        "Encode image regions into patch vectors for later comparison with queries."
+      ]
+    ],
+    [
+      "Match different query words to different places",
+      "A whole-page vector can blur the details of a long report. ColPali keeps separate vectors for many image patches. It also keeps token vectors for the query. A token representing “travel” can prefer the patch near the row heading, while a token representing “2024” can prefer the column heading elsewhere. The score combines their strongest matches on the page.",
+      "Patch matches can provide clues about what was retrieved. They alone cannot guarantee that a cell sits at the correct row-column intersection.",
+      "search",
+      [
+        "Travel 2024",
+        "Two patches",
+        "Page score"
+      ],
+      [
+        "Encode travel and the year as separate pieces of the question.",
+        "Let each question token find its strongest matching visual patch separately.",
+        "Combine those strongest matches to give the page a ranking score."
+      ]
+    ],
+    [
+      "Keep ranking and reading as distinct jobs",
+      "A retrieval system chooses a small group of pages likely to contain the evidence. It can move the budget page above a page with a different chart. A later step still has to read the right cell and explain what it means. Search evaluation measures whether the page was found. A promising retrieval score tells a reader where to look next.",
+      "A page can rank well and a later answering system can still quote the wrong number. Page ranking is independently worth measuring.",
+      "filter",
+      [
+        "Page corpus",
+        "Ranked pages",
+        "Read table"
+      ],
+      [
+        "Start with hundreds of rendered pages from the document collection.",
+        "Rank them by learned similarity to the user's budget question.",
+        "Inspect the retrieved page to locate the exact row and column."
+      ]
+    ],
+    [
+      "Compute a late interaction score by hand",
+      "ColPali uses PaliGemma to produce visual embeddings and projects them into the same comparison space as query embeddings. The final comparison happens after both inputs have been encoded, so it is called late interaction. For each query token, compare its vector to all page patch vectors with dot products. Keep the maximum and sum the maxima across tokens. A page can score well by supplying several separate clues.",
+      "The selected patch can differ across query tokens. One patch can also win for multiple tokens in the same query.",
+      "grid",
+      [
+        "Travel",
+        "2024",
+        "Add maxima"
+      ],
+      [
+        "Create one row of similarities from the travel token to page patches.",
+        "Create another row for the query token referring to the year.",
+        "Take each row's maximum independently, then add those values for ranking."
+      ],
+      6,
+      "§4.1, scoring function"
+    ],
+    [
+      "Learn from matched pages and other pages in the batch",
+      "Training pairs a textual query with a relevant page. In the same batch, other examples supply competing pages. A contrastive objective encourages the relevant page to receive a higher score than a difficult competing page. The authors adapt a pretrained model with low-rank updates, training a smaller set of parameters. A question about travel could teach the scorer to favor the matching report over a visually similar agenda.",
+      "The training pairs include examples drawn from public sources and synthetic queries. Their distribution shapes what counts as a useful match.",
+      "merge",
+      [
+        "Question",
+        "Page pair",
+        "Ranking loss"
+      ],
+      [
+        "Encode a query describing the page a reader is trying to find.",
+        "Compare the matched page with candidate distractors from the training batch.",
+        "Adjust the model so the relevant page tends to score higher."
+      ],
+      6,
+      "§4.2, Training"
+    ],
+    [
+      "Measure performance across visual retrieval datasets",
+      "Table 2 reports average nDCG@5 across the ViDoRe benchmark tasks. This ranking metric rewards bringing relevant pages toward the top five results. Fine-tuned BiSigLIP scores 58.6 and BiPali 58.8, while ColPali reaches 81.3 on the paper's displayed scale. The authors compare successive choices in a document retrieval pipeline, including late interaction.",
+      "The benchmark measures page ranking in its dataset mixture. It does not score the factual accuracy of text generated after retrieval.",
+      [
+        "bars",
+        [
+          58.6,
+          58.8,
+          81.3
+        ]
+      ],
+      [
+        "BiSigLIP",
+        "BiPali",
+        "ColPali"
+      ],
+      [
+        "Fine-tuned BiSigLIP averages 58.6 nDCG@5 on the paper's displayed scale.",
+        "BiPali averages 58.8 nDCG@5 over the same retrieval benchmark mixture.",
+        "ColPali averages 81.3 nDCG@5 with separate token-to-patch comparison at search time."
+      ],
+      7,
+      "§5.1, Table 2"
+    ],
+    [
+      "Trade index size for fine-grained matches",
+      "Keeping many patch vectors per page demands more index space than keeping one vector. The authors investigate pooling, which combines groups of vectors so fewer remain for matching. Figure 3 shows measured retrieval quality as representations are pooled. On the budget page, the tradeoff depends on whether combining regions retains the clue in a small heading next to a large set of numbers.",
+      "Compression changes the candidate matches each query token can use. The throughput and storage value depends on your corpus, hardware, and accuracy target.",
+      "filter",
+      [
+        "All patches",
+        "Pool patches",
+        "Retrieve"
+      ],
+      [
+        "Store each page as a set of visual patch vectors.",
+        "Pool nearby representations to reduce the number of vectors kept in storage.",
+        "Measure whether the compressed representation still finds the intended page reliably."
+      ],
+      9,
+      "Figure 3 (left), token pooling"
+    ]
+  ],
+  "evidence": [
+    [
+      "ViDoRe setup in Table 2",
+      "Representation",
+      "Mean nDCG@5 on displayed scale"
+    ],
+    [
+      "BiSigLIP fine-tuned",
+      "Adapted SigLIP global embedding",
+      "58.6"
+    ],
+    [
+      "BiPali",
+      "PaliGemma with global embedding",
+      "58.8"
+    ],
+    [
+      "ColPali",
+      "Late interaction across patch vectors",
+      "81.3"
+    ]
+  ],
+  "intro": "You want the page showing how a grant budget changed, but the evidence sits inside a colorful table. A plain text extraction drops the column alignment. Could a search engine compare your question with the page as it appears?",
+  "aside": [
+    "MaxSim in a toy table",
+    "Suppose travel matches two patches with scores 0.8 and 0.2, and 2024 matches them with 0.3 and 0.6. Keep 0.8 and 0.6 for a page score of 1.4."
+  ],
+  "takeaway": "ColPali ranks rendered document pages by combining each query token's strongest match to the page's visual patches.",
+  "everyday": [
+    "How do you find a receipt in a crowded folder?",
+    "You remember a blue logo, the word rental, and a bold date in the corner of a receipt.",
+    "Scan each page for distinct clues in different places and prefer the page that matches the set."
+  ],
+  "tile": [
+    "search",
+    [
+      "Clues",
+      "Receipt",
+      "Best page"
+    ],
+    [
+      "Recall the date and rental label",
+      "Match each clue in a new place",
+      "Move the strongest match to top"
+    ]
+  ],
+  "check": [
+    "A page has the right year and the right expense label, but the year appears in an unrelated footnote. Could it rank highly?",
+    "Yes. Separate token matches can give both words a high score. A reader or downstream model still has to verify that they relate to the same table cell."
+  ]
+}

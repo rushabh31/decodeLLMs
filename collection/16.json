@@ -1,0 +1,187 @@
+{
+  "id": "data-constrained-scaling",
+  "name": "Data-Constrained Scaling",
+  "title": "Scaling Data-Constrained Language Models",
+  "authors": "Niklas Muennighoff et al.",
+  "concept": "Training on repeated data",
+  "headline": "What happens when a model runs out of new text?",
+  "intro": "A college library can pay for more practice time but has only one shelf of books. Should a reader reread the shelf, look for nearby materials, or use the time to build a bigger memory?",
+  "sections": [
+    [
+      "Count distinct text and visits separately",
+      "Suppose the shelf contains one hundred million distinct tokens. One pass uses one hundred million training tokens. Four passes process four hundred million tokens even though the model has never seen a second unique shelf. An epoch is one pass over the training collection. This distinction matters because the model can learn more on earlier rereads while gaining less from later ones.",
+      "The paper compares repetition with new text at matching compute. Both consume resources, but they offer different amounts of new information.",
+      "loop",
+      [
+        "one shelf",
+        "first pass",
+        "four passes"
+      ],
+      [
+        "Start with a fixed collection of distinct training token positions.",
+        "Train once through those tokens to complete the first epoch.",
+        "Four epochs process four times as many token visits in total."
+      ]
+    ],
+    [
+      "Spend a fixed budget two ways",
+      "Consider one budget for training. A smaller model can make several passes over the available shelf. A larger model costs more per token, so it may have time for fewer passes. The authors vary width in parameters and duration in token visits to see which combination gives better performance under the same compute allowance.",
+      "Training compute is approximately proportional to model parameters times training tokens in this study’s setup.",
+      "fork",
+      [
+        "compute",
+        "small reader",
+        "large reader"
+      ],
+      [
+        "Set one total training budget before comparing the two options.",
+        "A smaller model can afford more visits to the available text.",
+        "A larger model spends more compute on every token it processes."
+      ]
+    ],
+    [
+      "Try new kinds of material as another option",
+      "If the shelf has too little natural-language prose, add some code from a separate collection. The authors compare that option with repeatedly sampling prose and with filtering the original data more aggressively. The extra code can expose structured relationships even if the target tests mainly use everyday language. Too much changes the mixture substantially.",
+      "For different mixtures, ordinary held-out loss can reflect which text is in the validation set. The study therefore also evaluates on downstream tasks.",
+      "merge",
+      [
+        "prose shelf",
+        "code shelf",
+        "mixed text"
+      ],
+      [
+        "Use the available language text as the common starting collection.",
+        "Fill some missing token budget with new samples of source code.",
+        "Test the mixed model on a set of downstream language tasks."
+      ]
+    ],
+    [
+      "Discount repeated words in the scaling formula",
+      "The authors split training tokens into unique tokens and a count of repetitions. A modified scaling law gives repeated data diminishing marginal value. Each added pass counts for less in the fitted effective data amount, which models how much distinct text the repeated corpus behaves like. They also give excess parameters their own saturating term.",
+      "A fitted scale law describes their runs. It cannot make a guarantee about extreme regimes with very different data or training dynamics.",
+      "stack",
+      [
+        "unique text",
+        "early reread",
+        "late reread"
+      ],
+      [
+        "Count each distinct training position when it is processed first.",
+        "The first repeated passes still add substantial effective training data.",
+        "Later passes add less effective data than the same number of new tokens."
+      ],
+      4,
+      "§3.1, Equation 5"
+    ],
+    [
+      "Find where loss changes at the same quality level",
+      "The authors train 93 models on one hundred million unique tokens while varying model size and epochs, then draw curves through models with similar held-out loss. Under a data cap, increasing parameters alone eventually gives smaller returns. Several passes can be more useful than scaling width further. Results from larger unique-data caps help check whether that pattern travels.",
+      "The comparison fixes distinct data only. Follow the labels to see compute and repetition move separately across the plotted runs.",
+      "grid",
+      [
+        "100M unique",
+        "model size",
+        "epoch count"
+      ],
+      [
+        "Every model starts from the same fixed quantity of distinct text.",
+        "One axis changes how many adjustable parameters the model has.",
+        "The other varies how many times the corpus is processed."
+      ],
+      5,
+      "§5, Figure 3"
+    ],
+    [
+      "Read the cost of four passes in context",
+      "With about 8.7 billion parameters and a matched processing budget, a model trained on 44 billion unique tokens for roughly four epochs ends with 0.5 percent higher validation loss than a single-epoch model using 178 billion tokens. Much heavier repetition degrades the picture. In one regime, runs at 44 epochs see loss rise partway through training.",
+      "These results concern the studied data and budget. The 0.5 percent is relative loss, rather than a difference in downstream accuracy points.",
+      [
+        "bars",
+        [
+          44.0,
+          178.0,
+          178.0
+        ]
+      ],
+      [
+        "unique 4x",
+        "unique 1x",
+        "visits 1x"
+      ],
+      [
+        "The four epoch model sees about 44 billion distinct token positions.",
+        "The single epoch model sees about 178 billion distinct token positions.",
+        "The single epoch run also processes about 178 billion token visits."
+      ],
+      7,
+      "§6, Figure 5"
+    ],
+    [
+      "Compare filtered and mixed shelves with downstream tests",
+      "The mixture experiments score 19 tasks under multiple prompting settings and normalize results before averaging. Replacing about half the data with Python code retains aggregate performance in this setup. Perplexity filtering could help in some settings, while their deduplication treatment did not improve the displayed summary. Different language domains and test tasks may make those comparisons move.",
+      "Removing duplicate text can still help with memorization or governance goals. That is a separate target from the aggregate score studied here.",
+      "fork",
+      [
+        "same budget",
+        "code mix",
+        "filter text"
+      ],
+      [
+        "Keep the processing budget fixed while changing how it is filled.",
+        "Add code up to half of the data in the reported comparison.",
+        "Evaluate the chosen filtering option with downstream tasks as well."
+      ],
+      8,
+      "§7, Figure 6"
+    ]
+  ],
+  "aside": [
+    "Count repetitions from total visits",
+    "With 100 million unique tokens and 450 million visits, the model sees 4.5 epochs worth of tokens. The repetition count beyond the first pass is 3.5."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Models in fixed small-corpus contour study",
+      "100M unique tokens",
+      "93 models"
+    ],
+    [
+      "Validation loss change",
+      "8.7B model, roughly four epochs versus one, matched processing",
+      "0.5% higher"
+    ],
+    [
+      "Downstream task coverage",
+      "Mixture comparisons",
+      "19 natural-language tasks"
+    ]
+  ],
+  "takeaway": "Moderate data repetition can recover much of the value of fresh text at a fixed compute budget, while later passes yield less.",
+  "everyday": [
+    "Should a language student reread the same shelf?",
+    "There are no new books this week, but the student can reread or practice from a collection of plays.",
+    "An early reread improves familiarity. After many passes, new examples can offer more practice with unseen patterns."
+  ],
+  "tile": [
+    "fork",
+    [
+      "shelf",
+      "reread",
+      "add plays"
+    ],
+    [
+      "Start with a small collection",
+      "Reread the material",
+      "Add examples from a new source"
+    ]
+  ],
+  "check": [
+    "If two runs process the same total tokens, why might one end with higher validation loss?",
+    "One may revisit a smaller unique corpus more often. Repeated passages supply less new information than distinct examples, especially after many passes."
+  ]
+}

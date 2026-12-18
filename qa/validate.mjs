@@ -1,4 +1,6 @@
 // Fast structural and SVG checks, also usable while editing a single new paper.
+import {compile} from '../src/guide.mjs'
+import {newGuides} from '../src/collection.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { article, addOutline } from '../src/article.mjs'
@@ -19,16 +21,17 @@ const nonempty = s => typeof s === 'string' && s.trim().length > 0
 const inventory=JSON.parse(fs.readFileSync('research/figures.json'))
 let count = 0, checked = 0
 for (const c of selected) {
+  const addition=newGuides.has(c.id)?compile(c.id):null
   const depth = await visualTopics(c.id)
   checkDepth(c, depth)
-  checkInventory(c.id,depth,inventory[c.id])
+  checkInventory(c.id,depth,addition?.inventory??inventory[c.id])
   if (c.id === 'diffusion') {
     const page = addOutline(fs.readFileSync('pilot/article.html','utf8'))
     assert(page.includes('id="check"') && page.includes('href="#generation"'))
   }
   let sections=[]
   if (c.id !== 'diffusion') {
-    const p = (await import('../papers/' + c.id + '.mjs')).default
+    const p = addition?.paper??(await import('../papers/' + c.id + '.mjs')).default
     assert.equal(p.id, c.id)
     assert.equal(p.year, c.year, c.id)
     assert.equal(new URL(p.source).protocol, 'https:')

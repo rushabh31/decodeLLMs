@@ -1,0 +1,187 @@
+{
+  "id": "gqa",
+  "name": "Grouped-Query Attention",
+  "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+  "authors": "Joshua Ainslie et al.",
+  "concept": "Grouped-query attention",
+  "headline": "How many readers can share one index?",
+  "intro": "Imagine four editors reading a long library archive. Each asks different questions about the same earlier text. What happens if two editors share the same index and extracts while keeping their own questions?",
+  "sections": [
+    [
+      "Store the earlier words for reuse",
+      "During generation, a model adds one token at a time. It saves key and value vectors for earlier tokens in a cache so it can use them again. Keys help match a new query. Values hold information to mix into the result. With four attention heads in an ordinary model, each head has its own set of stored keys and values.",
+      "Repeat that across many layers and a long prompt. Fetching cached values for each new token can use much of the memory bandwidth.",
+      "stack",
+      [
+        "Old tokens",
+        "Key cache",
+        "Value cache"
+      ],
+      [
+        "Previously generated tokens have already been processed through each decoder layer.",
+        "Store their keys so matching can reuse work from previous steps.",
+        "Keep their values nearby so the next attention result can mix them."
+      ]
+    ],
+    [
+      "Keep different questions with shared memory",
+      "Grouped-query attention keeps all four query heads, the parallel attention channels that ask different questions. Put heads one and two in one group and heads three and four in another. Each group shares one key and value channel. The four heads still get separate attention distributions because their queries can produce different scores against the same keys.",
+      "This toy layout halves the number of cached key and value channels. The queries themselves keep their own learned projections.",
+      "fork",
+      [
+        "Four queries",
+        "Group 1 KV",
+        "Group 2 KV"
+      ],
+      [
+        "Four different query heads represent four learned ways to ask about context.",
+        "The first two queries read the same key and value projections.",
+        "The other two queries share their own cached projection pair."
+      ]
+    ],
+    [
+      "Convert a model that already knows language",
+      "A checkpoint is the set of saved model weights. Start with a checkpoint that has four key projections. For the new first group, average the weights of the old first and second key projections. Do the same separately for their value projections. Make the second group from the other pair. Then continue training so the model can adapt to the shared channels.",
+      "The average initializes shared projection matrices. Future key and value vectors are computed with those matrices as tokens arrive.",
+      "merge",
+      [
+        "Old head A",
+        "Old head B",
+        "Group mean"
+      ],
+      [
+        "Take corresponding weights from the projections that the first two heads used.",
+        "Average key weights with key weights and value weights with value weights.",
+        "Continue pretraining from the converted checkpoint so the model can adapt."
+      ]
+    ],
+    [
+      "Place grouped attention between its two endpoints",
+      "At one extreme, multi-head attention assigns a distinct key and value head to every query head. At the other, multi-query attention gives every query head the same pair. For eight query heads, choosing two groups produces four queries per group and takes one quarter as many key and value channels as ordinary multi-head attention.",
+      "The paper’s name GQA-G counts key and value groups. GQA-1 is multi-query, and GQA-H with H query heads is full multi-head attention.",
+      "tree",
+      [
+        "8 Queries",
+        "2 KV groups",
+        "1 KV group"
+      ],
+      [
+        "Start with a separate key and value pair for each query head.",
+        "Two groups each supply four queries with their own shared memory.",
+        "One group extends the sharing to all eight distinct queries."
+      ],
+      2,
+      "§2.2, Figure 2"
+    ],
+    [
+      "Adapt the structure with a short extra run",
+      "The authors start from public T5.1.1 checkpoints and compare different amounts of extra pretraining, called uptraining. The main converted models use 5% as many steps as original pretraining, under the original recipe. They change both decoder self-attention and the bridge from decoder to encoder called cross-attention. The encoder’s own attention stays multi-head.",
+      "Choosing a single original head or randomly initializing the shared projections performed worse than mean pooling in the reported conversion comparisons.",
+      "flow",
+      [
+        "T5 weights",
+        "Mean pooling",
+        "5% more"
+      ],
+      [
+        "Start with a model already trained with separate key and value heads.",
+        "Average the old projection weights inside each proposed sharing group.",
+        "Resume the pretraining recipe for five percent of the original step count."
+      ],
+      4,
+      "§§2.1, 3.3, Figures 4–5"
+    ],
+    [
+      "Compare measured time with answer quality",
+      "On eight TPUv4 chips, the study times greedy decoding with batch sizes chosen to fit each model. The reported time per sample per chip went from 1.51 seconds for multi-head T5-XXL to 0.28 seconds for grouped attention and 0.24 seconds for multi-query. On TriviaQA, the grouped model’s answer overlap F1 sat between the other two.",
+      "The figures compare optimized configurations for this hardware and workload. They do not establish a single-context latency multiplier for every serving setup.",
+      [
+        "bars",
+        [
+          1.51,
+          0.28,
+          0.24
+        ]
+      ],
+      [
+        "Multi-head",
+        "8 groups",
+        "Multi-query"
+      ],
+      [
+        "Full multi-head T5-XXL took 1.51 seconds per sample per chip.",
+        "The eight-group model took 0.28 seconds per sample per chip.",
+        "The one-group model took 0.24 seconds per sample per chip."
+      ],
+      3,
+      "§3.2, Table 1 and Figure 3"
+    ],
+    [
+      "Count replicated memory across devices too",
+      "Large models often split their work across chips. A single shared key and value head can have to be repeated on each partition so every query head can read it locally. Grouped attention offers several independent pairs, which can be placed with the query groups that need them. The paper expects this flexibility to matter for larger models.",
+      "Going from four cached pairs to two gives a logical twofold memory reduction. Device layouts, copies and other model weights determine the actual savings.",
+      "route",
+      [
+        "Group A",
+        "Chip A",
+        "Chip B"
+      ],
+      [
+        "Place the first group’s cache beside the queries that actually use it.",
+        "Keep the cache local when the hardware layout gives groups separate partitions.",
+        "Use another group on the other device without copying the first one."
+      ],
+      2,
+      "§2.2, hardware trade-offs"
+    ]
+  ],
+  "aside": [
+    "Count the cached values",
+    "An eight-query-head layer with 128 entries in each key and value vector stores 2,048 numbers per token under multi-head attention. Two groups store 512. Both versions still form eight query vectors."
+  ],
+  "takeaway": "Grouped-query attention lets many distinct queries share a smaller set of key and value heads, and a short extra training run adapts a multi-head checkpoint.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Time per sample per chip",
+      "T5-XXL MHA, GQA-8, MQA on TPUv4",
+      "1.51, 0.28 and 0.24 seconds"
+    ],
+    [
+      "TriviaQA development F1",
+      "T5-XXL MHA, GQA-8, MQA",
+      "81.9, 81.6 and 81.3"
+    ],
+    [
+      "CNN/Daily Mail ROUGE-1",
+      "T5-XXL MHA, GQA-8, MQA",
+      "47.2, 47.1 and 46.6"
+    ]
+  ],
+  "everyday": [
+    "Can editors share copies of the same archive?",
+    "Four editors ask separate questions. Every two editors share one index and one binder of excerpts.",
+    "The binders are cached keys and values. Their questions remain separate, so sharing still allows different answers."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Editors",
+      "Binder A",
+      "Binder B"
+    ],
+    [
+      "Four different questions",
+      "Two use the first binder",
+      "Two use the second binder"
+    ]
+  ],
+  "check": [
+    "With 12 query heads and three groups, how many key and value vector pairs do you cache per token, and how many distinct attention distributions can you produce?",
+    "Three cached pairs, one per group. The 12 query heads are still separate, so they can produce 12 different distributions."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "generative-agents",
+  "name": "Generative Agents",
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "authors": "Joon Sung Park et al.",
+  "concept": "Simulated behavior",
+  "headline": "How Do Virtual Townsfolk Remember and Plan?",
+  "sections": [
+    [
+      "Write observations into a memory stream",
+      "The paper creates a town populated by characters controlled by a language model and a simulation. When the café owner mentions the party, a listener stores a textual observation about it. Other experiences enter the same stream. During a later conversation about evening plans, the character can retrieve the invitation rather than having to keep the entire day visible.",
+      "The stored entry records what that character observed. Other residents may have different records of the same event.",
+      "flow",
+      [
+        "Party invite",
+        "Observation",
+        "Memory"
+      ],
+      [
+        "One character hears an invitation while visiting the café.",
+        "The system records that event in the listener's memory stream.",
+        "Later decisions can retrieve the event when it becomes relevant."
+      ]
+    ],
+    [
+      "Choose memories for the current question",
+      "When the resident makes dinner plans, the system scores memories by recency, importance, and relevance. Recent items receive a time-based boost. Important events are rated when recorded. Similarity between the query and memory descriptions helps locate topical records. Combining those clues can bring back a party invitation instead of the more recent observation that a chair moved.",
+      "This retrieves a selection, and an important entry can still disappear from view if the scoring misses it.",
+      "search",
+      [
+        "Evening plan",
+        "Score notes",
+        "Invitation"
+      ],
+      [
+        "Ask what the character should do later that evening.",
+        "Compare recent and consequential observations for relevance to the question.",
+        "Bring the invitation and other high-ranked notes into the next prompt."
+      ]
+    ],
+    [
+      "Make a broad plan and revise it",
+      "A resident can make a rough morning-to-evening plan, then break useful portions into more specific actions when their time arrives. New observations can interrupt the schedule. Hearing that the party starts earlier than expected may cause the resident to move an errand and return to the café sooner. A chosen action then becomes another observation for later decisions.",
+      "The simulation tracks events and times. The model supplies language descriptions and proposals for what to do next.",
+      "loop",
+      [
+        "Plan day",
+        "New event",
+        "Replan"
+      ],
+      [
+        "Break a broad day plan into smaller actions when needed.",
+        "Observe an event that changes which actions make sense.",
+        "Rewrite later plans and store what the resident actually does."
+      ]
+    ],
+    [
+      "Distill related memories into reflections",
+      "A long stream of specific memories can hide a pattern. The system periodically asks the model for higher-level questions about recent important memories, retrieves supporting entries, and generates more general statements. These reflections go back into memory alongside observations. For example, several notes about organizing events might support an inference that a neighbor enjoys bringing people together.",
+      "Reflection can condense evidence, but a model can also form a false generalization from incomplete or biased observations.",
+      "merge",
+      [
+        "Party notes",
+        "Other facts",
+        "Reflection"
+      ],
+      [
+        "Select important recent observations as material for a reflection.",
+        "Ask a broader question that connects more than one event.",
+        "Store the resulting inference so future decisions can retrieve it."
+      ],
+      10,
+      "§4.2, Figure 7"
+    ],
+    [
+      "Use plans to connect intention and motion",
+      "The character's plan can name a place and a scheduled activity. The sandbox then resolves navigation and advances the simulation. At each point, fresh observations are available, and the model can decide whether to react or continue. If two characters talk, the current relationship and relevant memories enter the prompt used to generate dialogue.",
+      "Language alone does not position an avatar or establish a clock. The sandbox provides ground truth for location and time.",
+      "route",
+      [
+        "Broad day",
+        "Next place",
+        "Dialogue"
+      ],
+      [
+        "Pick a destination while keeping the day's current priorities in view.",
+        "Use the environment to move the character and advance time.",
+        "Let new encounters feed back into dialogue and planning."
+      ],
+      11,
+      "§4.3.1–4.3.2"
+    ],
+    [
+      "Ask readers which behavior is more believable",
+      "Human evaluators rank responses from simulated characters under several architecture conditions. The authors turn these rankings into TrueSkill ratings. The complete architecture scores 29.89, removing reflection scores 26.88, and removing memory, planning, and reflection scores 21.21. The study measures how believable the written responses seem to evaluators under these prompts.",
+      "The human-authored condition also follows an annotation setup. It does not represent all human behavior in natural settings.",
+      [
+        "bars",
+        [
+          29.89,
+          26.88,
+          21.21
+        ]
+      ],
+      [
+        "Full",
+        "No reflect",
+        "No modules"
+      ],
+      [
+        "The complete system reaches a 29.89 TrueSkill mean rating.",
+        "Removing reflection lowers the mean rating to 26.88 in this test.",
+        "Removing the three components gives a 21.21 mean rating."
+      ],
+      14,
+      "§6.4–6.5, Figure 8"
+    ],
+    [
+      "Watch one invitation spread through town",
+      "The 25-character sandbox lets local interactions produce town-wide patterns. In the reported run, knowledge of Isabella's party rises from one resident to 13. Five of the 12 invited agents attend. Some others report schedule conflicts or fail to follow through. This traces a plausible coordination pattern under particular initial conditions, rather than proving a general model of human social behavior.",
+      "The scripts set the simulated environment and seed facts. The observed invitation path emerges from the model-driven interactions.",
+      "route",
+      [
+        "One invite",
+        "Word spreads",
+        "Guests"
+      ],
+      [
+        "One initial character starts with knowledge of the planned event.",
+        "Conversations spread the news to twelve other characters during play.",
+        "Some invited residents schedule the event and actually appear."
+      ],
+      16,
+      "§7.1.2, Figure 9"
+    ]
+  ],
+  "evidence": [
+    [
+      "Observation",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Party knowledge",
+      "25 simulated characters",
+      "1 initially, 13 after two days"
+    ],
+    [
+      "Party attendance",
+      "12 invited characters",
+      "5 attend"
+    ],
+    [
+      "Believability",
+      "Full architecture, evaluator rankings",
+      "29.89 TrueSkill mean"
+    ]
+  ],
+  "intro": "A virtual café owner invites two neighbors to a party. What lets those neighbors pass the news along and remember when to arrive?",
+  "aside": [
+    "How retrieval merges three clues",
+    "The paper gives the recency, importance, and relevance components a shared scale and sums their weighted scores. If a party note scores 0.4, 0.9, and 0.8 with equal weights, its toy total is 2.1."
+  ],
+  "takeaway": "Generative Agents connects a model to a memory stream, reflections, and plans so simulated choices can depend on earlier events.",
+  "everyday": [
+    "How do you remember a plan made last week?",
+    "A friend mentions a dinner, you add a calendar note, and a later message changes the time.",
+    "The note and update guide your behavior, like the simulation's stored observation and revised plan."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Invite",
+      "Calendar",
+      "Meet"
+    ],
+    [
+      "Hear about dinner",
+      "Record and revise the time",
+      "Show up when it is due"
+    ]
+  ],
+  "check": [
+    "A character remembers every invitation but never adjusts its daily plan. Can it reliably attend a party whose time changes?",
+    "Remembering the new time does not move its other plans. It must retrieve the time at a useful moment and revise the schedule or it may still follow the old plan."
+  ]
+}

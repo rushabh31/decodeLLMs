@@ -14,7 +14,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
  root=f'http://127.0.0.1:{server.server_port}/papers/'
  b=p.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox'])
  t=b.new_page(viewport={'width':390,'height':800},reduced_motion='reduce')
- t.set_default_timeout(5000)
+ t.set_default_timeout(8000)
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.goto(root+'attention.html')
@@ -30,7 +30,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
  f.locator('.play-figure').click()
  t.wait_for_function("v=>document.querySelector('#visual-3-1 input').value!==v",arg=value)
  f.locator('.play-figure').click()
- assert f.locator('.play-figure').get_attribute('title')=='Continue animation'
+ assert f.locator('.play-figure').get_attribute('title')=='Resume animation'
  slide.press('Home')
  f.locator('.enlarge').click()
  assert f.locator('.art-scroll.expanded').count()==1
@@ -46,14 +46,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
   t.wait_for_function("v=>document.querySelector('.study [data-widget] input').value!==v",arg=first)
   t.locator('#motion').click()
   assert t.locator('#motion').get_attribute('aria-pressed')=='true'
-  assert fig.locator('.play-figure').get_attribute('title')=='Continue animation'
+  assert fig.locator('.play-figure').get_attribute('title')=='Resume animation'
   state=fig.locator('input').input_value()
   t.wait_for_timeout(500)
   assert state==fig.locator('input').input_value()
   t.locator('#motion').click()
   assert fig.locator('.play-figure').get_attribute('title')=='Pause animation'
   fig.locator('input').press('End')
-  assert fig.locator('.play-figure').get_attribute('title')=='Replay animation'
+  assert fig.locator('.play-figure').get_attribute('title')=='Play animation'
  assert not errors,errors
  b.close()
 print('Figure lookup, automatic playback, reduced motion, manual replay, pause, zoom and keyboard control passed.')

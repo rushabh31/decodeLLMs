@@ -164,6 +164,8 @@ Use integer steps for counts, years and named states. Label categorical settings
 
 Animate an operation the reader might otherwise have to imagine. An arrow can carry a message to the next node. A mask can reveal one token. Keep the before and after states understandable with motion paused. Avoid pulsating every edge of a graph at once.
 
+Plan three visible checkpoints for every figure. At each one, name what changed and why. Use a setting at each end of the range and a meaningful interior value. For binary controls, compare the two actual results side by side at step three. For a static diagram, specify three regions and captions in drawing coordinates. Keep the labels legible in the enlarged view.
+
 Use the shared reader for demonstrations and pause state. Do not add independent timers or an autoplay loop inside a figure. A user who requests reduced motion or pauses the page can still operate every control. Keep the explanation and control output accurate at the initial frame, during movement and after manual input.
 
 ### Accessible by construction
@@ -215,6 +217,8 @@ For the worked example, [the foundations notes](../research/foundations.md) loca
 | `src/article.css` | Reading measure, colors, responsive type, diagram controls, motion and print styles. |
 | `pilot/` | The diffusion guide has its own HTML, canvas figures, sampler and recorded trajectories. Preserve its separate verification path. |
 | `build.mjs` | Assembles the website, writes versioned assets and generates `coverage.json`. Treat generated pages as build output. |
+
+The [Top 100 collection format](COLLECTION.md) pairs `collection/N.json` with `experiments/N.mjs`. It uses the same header, teaching controls, evidence, chapter links and accessible viewer. Keep the worked experiment specific to the paper and check its calculation independently.
 
 ### A guide module in miniature
 
@@ -403,7 +407,7 @@ Recompute the three key frames independently. At zero, all boxes are empty. At t
 
 Give the everyday example three seconds per step. Sync the caption, drawing and selected number. Play once on entry, pause offscreen and hold the final picture. Keep Pause, Resume and Replay within reach. Choosing a number stops playback at that step. Test the [shared controls](TILE-PREVIEWS.md#playback-inside-the-guide) with reduced motion and a keyboard.
 
-The standard reader renders the default frame before JavaScript, then demonstrates the deeper animation once when visible. Ordered comparisons visit each short step. Continuous illustrations sweep the range. Replay starts at the low end. Manual slider input takes over. Avoid separate clocks. Use meaningful native units, whole steps for categories, and align the default and endpoints with the step size. Keep the dynamic result legible when the animation stops.
+The standard reader renders the default frame before JavaScript, then demonstrates the deeper animation once when visible. Use three 3.6-second checkpoints. On long ranges the slider travels between them. Replay starts at the low end. A manual input stops playback and reveals the exact readout. Test Pause, Resume, Replay, focus, hidden tabs and scroll away with `python3 qa/illustrations.py` and `python3 qa/playback.py`. Avoid separate clocks. Use meaningful native units, whole steps for categories, and align the default and endpoints with the step size. Keep the dynamic result legible when the animation stops.
 
 Run the following from the repository root after replacing `attention` with the catalog ID. Use Node 22 or later and Python with Playwright, Chromium and Markdown installed.
 

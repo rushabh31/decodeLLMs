@@ -1,3 +1,5 @@
+import {compile} from './src/guide.mjs'
+import {newGuides,listMap} from './src/collection.mjs'
 import {validateReading,readingMap} from './src/visual-reading.mjs'
 import {upstreamMap} from './src/upstream.mjs'
 import {visualTopics,record,checkInventory,figureMap} from './src/visuals.mjs'
@@ -20,6 +22,7 @@ for(const f of fs.readdirSync('assets')){
  if(!['article.css','reader.js','graphics.js'].includes(f))files.set(f,fs.readFileSync('assets/'+f))
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
+files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/story.js'))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))
@@ -58,14 +61,15 @@ const inventory=JSON.parse(read('research/figures.json'))
 const readings=JSON.parse(read('research/visual-readings.json'))
 const meta=[],coverage=[]
 for(const c of catalog){
- const pilot=c.id==='diffusion',p=pilot?DDPM:(await import('./papers/'+c.id+'.mjs')).default
+ const addition=newGuides.has(c.id)?compile(c.id):null
+ const pilot=c.id==='diffusion',p=addition?.paper??(pilot?DDPM:(await import('./papers/'+c.id+'.mjs')).default)
  if(p.year!==c.year||p.id!==c.id||!p.source.startsWith('https:')||!files.has(c.id+'.svg'))throw Error(c.id)
  const f=pilot?[]:p.sections.filter(s=>s.figure).map(s=>s.figure)
  if(!pilot&&(f.length<3||f.filter(f=>f.label).length<2||!p.check?.answer||!p.sections.find(s=>s.aside)))throw Error('Incomplete guide '+p.id)
  const depth=await visualTopics(p.id)
  checkDepth(p,depth)
- checkInventory(p.id,depth,inventory[p.id])
- const reading=readings[c.id]
+ checkInventory(p.id,depth,addition?.inventory??inventory[p.id])
+ const reading=addition?.reading??readings[c.id]
  const example=everyday(c.id)
  const page=pilot?diffusion(c,depth,reading,example):article({...p,reading},depth,example)
  const html=addOutline(page).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
@@ -77,7 +81,7 @@ for(const c of catalog){
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)
-if(Object.keys(cats).length!==11||Object.values(cats).some(a=>a.length<3)||new Set(meta.map(x=>x.source)).size!==meta.length)throw Error('Coverage')
+if(new Set(meta.map(x=>x.source)).size!==meta.length)throw Error('Coverage')
 fs.writeFileSync(dist+'index.html',home(meta.map(p=>({...p,preview:previews[p.id].slice(1).join('. ')}))).replaceAll('assets/',assets))
 fs.writeFileSync(dist+'_headers',`/*
   Referrer-Policy: strict-origin-when-cross-origin
@@ -95,6 +99,7 @@ const articles=meta.map((p,i)=>({...p,...coverage[i]}))
 fs.writeFileSync('coverage.json',JSON.stringify({version,articles},null,2))
 fs.writeFileSync('docs/PAPER-MAP.md',paperMap(articles))
 fs.writeFileSync('docs/VISUAL-SOURCES.md',readingMap(articles))
+fs.writeFileSync('docs/LLM-TOP-100.md',listMap(articles))
 fs.writeFileSync('docs/UPSTREAM.md',upstreamMap(articles))
 fs.writeFileSync('docs/FIGURE-MAP.md',figureMap(articles))
 console.log(version,meta.length,'guides',Object.keys(cats).length,'topics',new Set(meta.map(x=>x.year)).size,'years',coverage.reduce((a,x)=>a+x.figures,0),'figures',coverage.reduce((a,x)=>a+x.controls,0),'sliders')
@@ -113,6 +118,6 @@ fs.writeFileSync(dist+'_redirects',`/lessons/* / 302
 /papers/lora/ /papers/lora 302
 /papers/adam/ / 302
 /papers/bpe/ / 302
-/papers/instructgpt/ / 302
+/papers/instructgpt/ /papers/instructgpt 302
 `)
 fs.writeFileSync(dist+'404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · decodeLLMs</title><style>body{margin:15vh auto;padding:20px;max-width:32rem;color:#29254a;font:20px/1.5 system-ui}a{color:#543cbd}</style><main><strong>decodeLLMs</strong><h1>Page not found</h1><p>Try browsing by topic or searching for an author.</p><a href="/">Explore the paper library</a></main></html>`)

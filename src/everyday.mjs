@@ -1,9 +1,11 @@
+import {newGuides} from './collection.mjs'
 import {previews,render} from './previews/index.mjs'
 import './graphics.js'
 
 // A familiar question, the concrete situation, and what the reader can infer.
 // The matching library demonstration is inserted between the last two parts.
 export const examples = {
+  ...Object.fromEntries([...newGuides].map(([id,g])=>[id,g.everyday])),
   attention: [
     'Whose tail is it?',
     '“The cat chased its tail.” To picture the scene, you have to connect “its” to a word you already read. Which one gives you the best clue?',

@@ -1,0 +1,192 @@
+{
+  "id": "qlora",
+  "name": "QLoRA",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "authors": "Tim Dettmers et al.",
+  "concept": "Quantized adaptation",
+  "headline": "How can a big model fit on one GPU?",
+  "intro": "A team wants to adapt a language model to draft library replies. Its graphics card cannot hold all the model’s weights and training updates in full precision. Can it compress the weights it plans to keep fixed?",
+  "sections": [
+    [
+      "Store fixed weights with shorter codes",
+      "A model has billions of numerical weights. Quantization stores an approximate version of each number using fewer bits. Four bits give sixteen possible codes. In a simple toy block with maximum absolute value 2, the value 1.2 is first scaled down to 0.6, assigned a nearby code, and recovered later by multiplying that code’s representative value by 2.",
+      "A block shares one scale. Choosing a different range for each block lets small weights use the available codes even if other blocks contain larger values.",
+      "flow",
+      [
+        "Weights",
+        "4-bit codes",
+        "Read back"
+      ],
+      [
+        "Start with a block of pretrained numbers whose largest magnitude is two.",
+        "Map the normalized numbers to a small set of representative stored codes.",
+        "Look up the representative for each code and restore the block’s scale."
+      ]
+    ],
+    [
+      "Keep the correction trainable",
+      "A reply begins by passing through the fixed backbone. QLoRA dequantizes each base weight tensor as it is used, usually into bfloat16, a 16-bit computation format. A small LoRA adapter computes a correction to that layer’s output. Add the outputs together. During training, gradients can travel through the fixed layer’s calculation, while the adapter’s parameters are the ones updated.",
+      "Keeping the 4-bit base frozen avoids allocating optimizer state for its weights. Multiplication itself still needs more working precision in the reported implementation.",
+      "merge",
+      [
+        "Fixed base",
+        "Adapter",
+        "Reply"
+      ],
+      [
+        "Read low-bit weights into the model’s multiplication at higher working precision.",
+        "Compute an additional output through a small trainable pair of matrix factors.",
+        "Add base and correction outputs before sending them to the next layer."
+      ]
+    ],
+    [
+      "Budget for the rest of training",
+      "The card also stores activations, intermediate values needed to calculate training gradients. Saving every activation can be expensive even when the base is small. Gradient checkpointing saves selected intermediates and recomputes others. A paged optimizer can move some optimizer memory between GPU and CPU when memory gets tight. It addresses short-lived peaks that would otherwise terminate a run.",
+      "Quantizing fixed weights shrinks one large component. Activations, temporary buffers, adapters and their optimizer state still need room.",
+      "stack",
+      [
+        "Stored base",
+        "Activations",
+        "Optimizer"
+      ],
+      [
+        "Hold the quantized backbone that supplies most of the pretrained parameters.",
+        "Budget for intermediate results while deciding which values to recompute later.",
+        "Keep room for adapter updates and move pages if memory spikes."
+      ]
+    ],
+    [
+      "Why the codes crowd around zero",
+      "NormalFloat 4 uses representative levels derived from quantiles of a standard normal distribution, with an exactly representable zero. Weights from a roughly bell-shaped population tend to cluster near zero. Putting more code levels near the center gives those common magnitudes finer spacing. A block’s absolute maximum scales its values into the codebook’s range before assignment.",
+      "The method approximates real weight blocks. The fit of the codebook depends on their distribution, and an outlier can set the block’s scale.",
+      "tokens",
+      [
+        "−1 to 1",
+        "NF4 levels",
+        "Exact zero"
+      ],
+      [
+        "Normalize the block so its values fit the range of the codebook.",
+        "Use denser levels near the middle, where many weight values lie.",
+        "Keep a dedicated exact zero for values such as padding that require it."
+      ],
+      4,
+      "§3, NormalFloat Quantization"
+    ],
+    [
+      "Why scale values are compressed too",
+      "A scale stored for each block is an additional cost. A 32-bit scale shared by 64 weights adds half a bit per weight. Double quantization compresses those scales themselves with another layer of block statistics. The paper reports an average saving of 0.37 bits per parameter. The method recovers a first-level scale before using it to reconstruct its block of frozen weights.",
+      "The paper treats activation gradients as a major cost beyond storage, so reducing adapter rank alone saves less than one might expect.",
+      "stack",
+      [
+        "Codes",
+        "Scales",
+        "Scale group"
+      ],
+      [
+        "Store one low-bit code per fixed weight while retaining block-size information.",
+        "Use first-level constants to give each weight block its own dynamic range.",
+        "Compress those constants in larger groups to reduce the bookkeeping overhead."
+      ],
+      5,
+      "§3, Double Quantization and Paged Optimizers"
+    ],
+    [
+      "What did the held-out tests show?",
+      "Table 3 compares adapter formats and full fine-tuning. For T5-3B on Super-NaturalInstructions, the bfloat16 replication scored 54.9, bfloat16 LoRA scored 55.4 and NF4 with double quantization scored 55.3. Table 2 reports mean perplexity 27.41 for NF4 with double quantization versus 34.34 for Int4 in its language-modeling comparison. Lower perplexity indicates better prediction of held-out text.",
+      "These results support the tested format, configurations and tasks. They cannot show that every quantized model preserves every capability.",
+      [
+        "bars",
+        [
+          54.9,
+          55.4,
+          55.3
+        ]
+      ],
+      [
+        "Full BF16",
+        "BF16 LoRA",
+        "NF4 + DQ"
+      ],
+      [
+        "The bfloat16 full fine-tuning replication scored fifty-four point nine on T5-3B.",
+        "The bfloat16 adapter comparison scored fifty-five point four on the same test.",
+        "The low-bit backbone with quantized scales scored fifty-five point three on T5-3B."
+      ],
+      7,
+      "§4, Tables 2–3"
+    ],
+    [
+      "Where does training still need memory",
+      "Figure 1 compares full fine-tuning, LoRA and QLoRA by what is stored and what receives gradient updates. The QLoRA run still carries model-wide computations and needs temporary materialized tensors. The authors report fitting 65B-parameter adaptation on a single 48 GB GPU under their setup. That headline combines stored weight format, adapter training, checkpointing and memory management.",
+      "Separately measuring response quality and memory use helps avoid interpreting the fit as a universal speedup.",
+      "route",
+      [
+        "Stored 4-bit",
+        "Compute 16",
+        "Update LoRA"
+      ],
+      [
+        "Read fixed weights from compressed storage when the current layer needs them.",
+        "Perform the base and adapter arithmetic at the selected computation precision.",
+        "Update only the small adapter while allowing gradients to travel through the fixed base."
+      ],
+      3,
+      "Figure 1"
+    ]
+  ],
+  "aside": [
+    "What does a shared scale cost?",
+    "Before compressing the scale, one 32-bit constant across 64 weights uses 32 divided by 64, or 0.5 extra bits per weight. The stored code alone gives only part of the memory bill."
+  ],
+  "takeaway": "QLoRA trains a small correction through a frozen, quantized backbone so large-model adaptation needs less GPU memory.",
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Task score",
+      "T5-3B bfloat16 full fine-tuning replication",
+      "54.9"
+    ],
+    [
+      "Task score",
+      "T5-3B bfloat16 LoRA",
+      "55.4"
+    ],
+    [
+      "Task score",
+      "T5-3B NF4 with double quantization",
+      "55.3"
+    ],
+    [
+      "Training fit",
+      "Reported LLaMA 65B setup",
+      "One 48 GB GPU"
+    ]
+  ],
+  "everyday": [
+    "Can you carry a heavy manual to every repair?",
+    "You pack a compact copy of the manual and keep a full-size notepad for repair notes. Open a page at usable size only when needed.",
+    "The manual is the frozen compressed model. The notes stand for the trainable correction."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Manual",
+      "Notes",
+      "Repair"
+    ],
+    [
+      "Bring the compact manual",
+      "Write editable notes",
+      "Use both for each repair"
+    ]
+  ],
+  "check": [
+    "Does shrinking the adapter to one quarter its size also quarter total training memory?",
+    "Only the adapter and related state shrink directly. Frozen weight storage, activations and buffers can dominate total memory, so the overall change can be much smaller."
+  ]
+}

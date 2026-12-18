@@ -1,0 +1,187 @@
+{
+  "id": "flashattention",
+  "name": "FlashAttention",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "authors": "Tri Dao et al.",
+  "concept": "Memory-efficient attention",
+  "headline": "Can attention finish without storing every score?",
+  "intro": "Suppose a long library notice needs every word to compare itself with every other word. The comparisons may be necessary, but do you need to put every result on disk before you can write the summary of those comparisons?",
+  "sections": [
+    [
+      "Open one rectangle of scores",
+      "For each word, attention uses a query vector to ask which other words matter. The key of each word helps produce a match score, while its value supplies information to mix. In a four-word toy notice, four queries and four keys produce 16 scores. Look only at the first two queries and the first two keys to make a four-score tile.",
+      "A tile is a rectangular slice of the comparison grid. Smaller tiles can fit in the GPU’s fast on-chip memory.",
+      "tile",
+      [
+        "Queries",
+        "Keys",
+        "4 scores"
+      ],
+      [
+        "Two query vectors ask about a small part of the notice.",
+        "Two keys supply the matching features while their values wait nearby.",
+        "Compute these four scores together before opening a different rectangle."
+      ]
+    ],
+    [
+      "Carry the right totals across tiles",
+      "For one query, imagine a first tile with scores 0 and 0 and scalar values 2 and 6. Exponentiating the scores gives two weights of 1, so the temporary weighted sum is 8 and the weight total is 2. The next tile has one score 0 and value 10. Carry forward the totals and add 10 and 1.",
+      "The final result is 18 divided by 3, which is 6. Averaging the two tile averages equally would give 7.",
+      "merge",
+      [
+        "Sum 8",
+        "Add 10",
+        "Result 6"
+      ],
+      [
+        "Store the weighted sum and denominator for the two opening entries.",
+        "Add the new value and its weight to the running totals.",
+        "Divide 18 by 3 to recover the exact full-row result."
+      ]
+    ],
+    [
+      "Keep temporary scores close to the chip",
+      "A basic GPU implementation writes the score grid to its large device memory, reads it to turn scores into probabilities, then writes and reloads those probabilities for the final mix. FlashAttention loads pieces of the query, key and value matrices into on-chip storage and does those steps together. It sends out small running summaries and the eventual result.",
+      "The paper targets movement between high-bandwidth memory, or HBM, and on-chip SRAM. Even HBM can be the bottleneck when tens of millions of short-lived values cross that boundary.",
+      "flow",
+      [
+        "Load tile",
+        "Mix nearby",
+        "Write output"
+      ],
+      [
+        "Bring a manageable block of inputs into the GPU’s on-chip storage.",
+        "Score, exponentiate and mix before the temporary scores reach external memory.",
+        "Write useful outputs and running row statistics while dropping raw scores."
+      ]
+    ],
+    [
+      "Change the scale when a larger score arrives",
+      "To avoid huge exponentials, the algorithm represents each subtotal relative to the largest score seen so far. Start with two scores of 0 and two unit weights. Now add a score of ln 2. Relative to the new maximum, each old weight becomes 0.5 and the new weight is 1. Both old totals need that rescaling.",
+      "With values 2, 6 and 10, the rescaled sum is 14 and the total weight is 2. The answer is 7.",
+      "loop",
+      [
+        "Row max",
+        "Rescale old",
+        "Add tile"
+      ],
+      [
+        "Remember the largest score from the tiles processed for this query.",
+        "Shift both stored totals to the new maximum before combining them.",
+        "Add the fresh exponentials on that same scale and continue scanning."
+      ],
+      5,
+      "§3.1, Algorithm 1"
+    ],
+    [
+      "Rebuild the temporary probabilities during training",
+      "Training also needs derivatives, the signals that tell weight updates how to change the result. Standard attention can save its entire probability grid for this backward pass. FlashAttention saves the output and small row statistics. In backward, it reloads the input tile and uses those same statistics to recreate the exact attention probabilities needed for gradients.",
+      "Recomputing a few products can save time when moving a large saved matrix would have been slower. Dense pairwise arithmetic still grows quadratically with sequence length.",
+      "fork",
+      [
+        "Inputs",
+        "Recompute",
+        "Gradients"
+      ],
+      [
+        "Keep the original input tensors and a small summary per query row.",
+        "Recompute scores and probabilities for the part receiving gradients right now.",
+        "Use the recreated block immediately to accumulate gradients and free storage."
+      ],
+      21,
+      "Appendix B, Algorithm 4"
+    ],
+    [
+      "Time both implementations at the same task",
+      "Table 2 reports GPT-2 training on eight A100 GPUs. For the medium model, the reported time dropped from 21.0 days in the Hugging Face baseline to 6.9 days with FlashAttention. Its OpenWebText perplexity, a measure of surprise on text, was 14.3 against 14.2 for that baseline. A different baseline took 11.5 days.",
+      "The model still computes dense attention. The observed speedup is an implementation and workload comparison, so it depends on how well the alternative moves data.",
+      [
+        "bars",
+        [
+          21,
+          11.5,
+          6.9
+        ]
+      ],
+      [
+        "Hugging Face",
+        "Megatron-LM",
+        "FlashAttn"
+      ],
+      [
+        "The Hugging Face medium-model run took 21.0 days in Table 2.",
+        "The Megatron-LM run trained the medium model in 11.5 reported days.",
+        "FlashAttention completed the medium run in 6.9 days on the setup."
+      ],
+      8,
+      "§4.1, Table 2"
+    ],
+    [
+      "Separate exact tiling from leaving pairs out",
+      "In the dense algorithm every allowed pair contributes even if the pair exists only briefly in a tile. The authors also implement a block-sparse version, in which a chosen mask excludes entire blocks. Imagine a notice with disconnected sections. A mask that skips cross-section pairs saves further work and would also remove a link from the appendix back to the first section.",
+      "Sparsity is a separate model choice. The dense method’s memory saving already comes from dropping temporary matrices rather than skipping any allowed pair.",
+      "filter",
+      [
+        "All tiles",
+        "Block mask",
+        "Kept links"
+      ],
+      [
+        "Dense exact attention sends every eligible block through the same streaming calculation.",
+        "A block mask removes chosen blocks before their scores are calculated.",
+        "Only retained query and key pairs can contribute to the result."
+      ],
+      6,
+      "§3.3, Figure 2"
+    ]
+  ],
+  "aside": [
+    "Why does rescaling preserve the result?",
+    "If later scores raise the largest log weight by ln 2, multiply the old weighted sum and old weight total by 0.5. That change rewrites their representation. Their ratio stays the same until you add new evidence."
+  ],
+  "takeaway": "FlashAttention preserves dense attention while saving memory traffic by working in tiles and retaining only the summaries it needs.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "OpenWebText perplexity",
+      "GPT-2 medium, Hugging Face",
+      "14.2"
+    ],
+    [
+      "OpenWebText perplexity",
+      "GPT-2 medium, Megatron-LM and FlashAttention",
+      "14.3 each"
+    ],
+    [
+      "Training time",
+      "GPT-2 medium, 8 A100s, three implementations",
+      "21.0, 11.5 and 6.9 days"
+    ]
+  ],
+  "everyday": [
+    "Can a cashier total a long receipt without keeping every line?",
+    "As items pass, the cashier keeps the running total and puts each receipt strip away.",
+    "The total plays the role of the accumulation. FlashAttention keeps a weighted sum and a weight total as it streams through input pieces."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Items",
+      "Tally",
+      "Receipt"
+    ],
+    [
+      "Read a few prices at once",
+      "Carry a running total",
+      "Write the final number"
+    ]
+  ],
+  "check": [
+    "You normalize each key tile by itself and then average the results. Will that recover full attention?",
+    "Only in special cases, such as when the tiles have equal total unnormalized weight. Track a shared scale and each tile’s total weight to get the global result."
+  ]
+}

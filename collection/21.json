@@ -1,0 +1,187 @@
+{
+  "id": "mixtral",
+  "name": "Mixtral",
+  "title": "Mixtral of Experts",
+  "authors": "Albert Q. Jiang et al.",
+  "concept": "Sparse expert routing",
+  "headline": "Can different tokens use different groups of weights?",
+  "intro": "An assistant reads a French hotel address and then calculates a bill. Could it use one set of transformations for some tokens and another set for the rest without running every available weight on every token?",
+  "sections": [
+    [
+      "Give each feed-forward block several alternatives",
+      "A dense Transformer’s feed-forward block transforms every token with the same weights. Mixtral gives that block eight alternative networks called experts. For a token in the hotel address, only two experts run in that layer. Another token can choose a different pair. The surrounding attention block still helps the token incorporate its conversational context.",
+      "The experts are learned transformations inside each layer. Their names need not correspond to subjects like languages or arithmetic.",
+      "fork",
+      [
+        "token state",
+        "expert A",
+        "expert B"
+      ],
+      [
+        "Take one context-aware token representation into the feed-forward stage.",
+        "One selected expert computes a learned transformation of the token.",
+        "A second selected expert processes that same incoming representation."
+      ]
+    ],
+    [
+      "Turn routing scores into a weighted average",
+      "A small router turns the token representation into scores for the eight experts. Keep the two largest scores and normalize them. Suppose the resulting weights are 0.75 and 0.25. If the chosen experts return 4 and 8 along one feature coordinate, the combined coordinate becomes 0.75 times 4 plus 0.25 times 8, which is 5.",
+      "The router decides what runs and how much each selected result contributes. The token goes through a new routing choice at the next layer.",
+      "merge",
+      [
+        "expert A",
+        "expert B",
+        "token update"
+      ],
+      [
+        "The router gives the first selected expert three quarters of the weight.",
+        "The second selected expert contributes one quarter of the weight.",
+        "The weighted outputs combine into a single updated token representation."
+      ]
+    ],
+    [
+      "Count stored weights and active weights separately",
+      "The system stores all eight alternatives for every expert layer so it can route different tokens to them. At inference for a particular token, the feed-forward computation only uses the selected pair. The report describes about 47 billion total stored parameters and 13 billion active parameters per token, including shared parts such as attention.",
+      "This distinction matters for deployment. The active number is closer to arithmetic work, while the total number affects storage and placement.",
+      "fork",
+      [
+        "model store",
+        "all weights",
+        "active pair"
+      ],
+      [
+        "Load all expert weights so any eligible route remains available.",
+        "The storage budget includes experts skipped by this specific token.",
+        "A token activates a smaller subset plus the shared components."
+      ]
+    ],
+    [
+      "Read where the softmax goes in the router",
+      "For each token the router multiplies its vector by a learned matrix to produce one score per expert. It uses a top-two operation that masks the other six before softmax. Softmax converts the two surviving scores into positive fractions summing to one. The block then multiplies each chosen expert’s output by its fraction.",
+      "With a larger score gap, one expert contributes more heavily. Equal scores for the selected pair give each half of the output.",
+      "filter",
+      [
+        "8 raw scores",
+        "top 2",
+        "weighted sum"
+      ],
+      [
+        "Compute a score for each of the eight expert transformations.",
+        "Keep the two largest scores and remove the rest from softmax.",
+        "Use the resulting weights to blend the two expert outputs."
+      ],
+      2,
+      "§2.1, Figure 1 and Equations 1–3"
+    ],
+    [
+      "Track a route across nearby tokens",
+      "The authors inspect routing across text sources and mark tokens with their assigned experts. They find limited domain specialization in the chosen samples, and neighboring tokens often share assignments more than a simple random comparison would suggest. This can happen when related fragments, formatting or syntactic roles give the router similar inputs. Whole documents need not be sent to one expert.",
+      "This is an observation about routes, rather than proof of what a network’s expert internally represents.",
+      "grid",
+      [
+        "word piece",
+        "punctuation",
+        "next phrase"
+      ],
+      [
+        "Inspect which expert the router picks for one token representation.",
+        "Look at whether a neighboring token uses the same first choice.",
+        "Compare assignment frequencies across text domains and model layers."
+      ],
+      8,
+      "§5, Figure 8 and Table 5"
+    ],
+    [
+      "Compare MMLU and practical code tests separately",
+      "Mixtral reports 70.6 percent MMLU, compared with 69.9 percent for Llama 2 70B. The reported HumanEval scores are 40.2 percent and 29.3 percent, respectively. GSM8K shows 74.4 percent and 69.6 percent. These are benchmarks under the paper’s evaluation settings, and data, architecture, and active size differ between the systems.",
+      "Table 2 lists active sizes. It does not convert this benchmark table into a claim about actual latency on any particular machine.",
+      [
+        "bars",
+        [
+          62.5,
+          69.9,
+          70.6
+        ]
+      ],
+      [
+        "Mistral 7B",
+        "Llama 2 70B",
+        "Mixtral"
+      ],
+      [
+        "Mistral 7B scores 62.5 percent in the reported MMLU table.",
+        "Llama 2 70B reaches 69.9 percent in the same comparison.",
+        "Mixtral scores 70.6 percent with roughly 13 billion active parameters."
+      ],
+      4,
+      "§3, Table 2"
+    ],
+    [
+      "Check memory reach with a deliberately simple test",
+      "The 32K-token model is tested on placing a short passkey at varying positions in a long prompt and asking it to retrieve that string. Figure 4 reports 100 percent retrieval accuracy on the tested grid. The test controls the position and length to check access. Recognizing and integrating several ambiguous clues in the same long prompt is a different requirement.",
+      "The paper also measures perplexity as more context becomes available. This gives a separate view alongside the clean retrieval task.",
+      "search",
+      [
+        "query",
+        "key in text",
+        "retrieve"
+      ],
+      [
+        "Plant a short secret token sequence inside the synthetic context.",
+        "Move its location and change the total length of the prompt.",
+        "Ask the model to reproduce the value and score exact recovery."
+      ],
+      5,
+      "§3.2, Figure 4"
+    ]
+  ],
+  "aside": [
+    "Blend only the chosen experts",
+    "If selected experts produce 10 and 2, with weights 0.4 and 0.6, the combination is 4 plus 1.2, or 5.2."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MMLU",
+      "Mixtral versus Llama 2 70B",
+      "70.6% versus 69.9%"
+    ],
+    [
+      "HumanEval",
+      "Mixtral versus Llama 2 70B",
+      "40.2% versus 29.3%"
+    ],
+    [
+      "GSM8K",
+      "Mixtral versus Llama 2 70B",
+      "74.4% versus 69.6%"
+    ]
+  ],
+  "takeaway": "Mixtral increases available feed-forward capacity while activating two of eight expert blocks per token and per expert layer.",
+  "everyday": [
+    "Must every technician inspect each repair ticket?",
+    "A supervisor reads one ticket, picks two available technicians and weights their recommendations.",
+    "The shop needs the whole roster on hand, while each ticket takes only some of their time."
+  ],
+  "tile": [
+    "fork",
+    [
+      "ticket",
+      "tech A",
+      "tech B"
+    ],
+    [
+      "Read the repair request",
+      "Choose one technician",
+      "Blend with a second opinion"
+    ]
+  ],
+  "check": [
+    "If the model has enough arithmetic capacity for the active weights but insufficient memory for the whole expert roster, what does the active parameter count miss?",
+    "It omits the stored weights of experts that other tokens could choose. A deployment also has to provide those weights from device memory or another storage tier."
+  ]
+}

@@ -5,6 +5,7 @@ const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
 const paragraphs=s=>s?String(s).split(/\n+/).filter(Boolean).map(t=>'<p>'+inline(t)+'</p>').join(''):''
 export function reference(p,s) {
   const url=new URL(p.pdf||p.source)
+  if(p.web)return p.source
   if(s.fragment||p.id==='illustrated'){
     url.hash=s.fragment||''
     return url.href
@@ -24,7 +25,9 @@ function comparison(rows,label) {
   }).join('')+'</tr>'
   return `<div class="comparison" role="region" aria-label="${esc(label)}" tabindex="0"><table><thead>${row(rows[0],true)}</thead><tbody>${rows.slice(1).map(r=>row(r)).join('')}</tbody></table></div>`
 }
-export const workType=p=>({esl:'book',illustrated:'essay',dartmouth:'proposal'}[p.id]||'paper')
+import {newGuides} from './collection.mjs'
+const webItems=Object.fromEntries([...newGuides].filter(([,g])=>[61,67].includes(g.row.n)).map(([id])=>[id,'essay']))
+export const workType=p=>({esl:'book',...webItems,illustrated:'essay',dartmouth:'proposal'}[p.id]||'paper')
 function visualIndex(depth,p){
  const links=depth.flatMap(s=>s.art??[]).filter(f=>f.refs.length)
  if(!links.length)return ''
@@ -42,7 +45,7 @@ export function deepDive(p,depth,figure=()=> ''){
  const sections=depth.map((s,i)=>{
    const ref=reference(p,s)
    return `<section class="study" id="paper-${i+1}"><h2>${esc(s.heading)}</h2>
-     <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${!s.fragment&&p.id!=='illustrated'&&s.page?' · PDF p. '+s.page:''} ↗</a>
+     <a class="citation" href="${esc(ref)}" target="_blank" rel="noopener">${esc(s.ref)}${!p.web&&!s.fragment&&p.id!=='illustrated'&&s.page?' · PDF p. '+s.page:''} ↗</a>
      ${paragraphs(s.text)}${figure(s.figure)}${(s.art??[]).map(figure).join('')}${comparison(s.table,s.heading)}${paragraphs(s.after)}${(i+1)%3===0||i===depth.length-1?'<a class="return-link" href="#contents">Back to contents ↑</a>':''}</section>`
  }).join('\n')
  return `<div id="inside" class="inside"><div class="divider"><b>Inside the ${workType(p)}</b><a href="#contents">Contents ↑</a></div>

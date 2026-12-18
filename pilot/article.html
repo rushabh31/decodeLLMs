@@ -21,7 +21,7 @@
 <section id="mix">
 <h2>First, mess up a picture</h2>
 <p>Suppose we already have a clean drawing. We can make a practice problem by mixing in random speckles. We’ll keep a copy of the speckles. That’s our answer key.</p>
-<figure>
+<figure id="mixFig">
 <div class="trio" id="mixture">
 <div><b class="clean">Clean picture</b><img id="original" alt="Orange fox drawing"></div><span>+</span>
 <div><b class="pink">Random noise</b><canvas width="132" height="132" id="noise" aria-label="The exact noise used"></canvas></div><span>=</span>
@@ -58,7 +58,7 @@
 </figure>
 <details><summary>What’s inside the model? <em>Section 4</em></summary>
 <p>The authors used a <b>U-Net</b>. It shrinks the image into small maps of features, then builds them back up. Small maps help it see the whole animal. Shortcuts carry fine details directly across.</p>
-<div class="unet" aria-label="U-Net with detail shortcuts connecting matching sizes"></div>
+<div class="scene-aside"><div class="unet" aria-label="U-Net with detail shortcuts connecting matching sizes"></div></div>
 <p>The same network works at every noise level. A numerical encoding of the step tells it how noisy the input is. An attention layer lets distant parts of the picture share information.</p>
 </details>
 </section>
@@ -132,7 +132,7 @@
 <div class="formula">x<sub>t−1</sub> = (x<sub>t</sub> − β<sub>t</sub> <span class="purple">ε<sub>θ</sub></span> / √(1−ᾱ<sub>t</sub>)) / √α<sub>t</sub> + σ<sub>t</sub> z</div>
 <p>Here α<sub>t</sub> = 1 − β<sub>t</sub>. Subtract a scaled noise prediction, rescale the picture and add a fresh Gaussian draw z with strength σ<sub>t</sub>. Skip that last sprinkle when t = 1.</p>
 <p>The opening and loop diagrams use recorded numerical states from a toy version of Algorithm 2. Its only possible clean pictures are the eight drawings below. It calculates the ideal prediction from their relative likelihoods instead of training a neural network. Each of three starting seeds runs all 1,000 steps. We show every 25th state.</p>
-<div id="examples"></div>
+<div class="scene-aside"><div id="examples"></div></div>
 <p>For a noisy input, each drawing gets a weight proportional to its Gaussian likelihood under Equation 4. Average the drawings using these weights to estimate x₀, then rearrange the noise equation to estimate ε. The reverse variance is β<sub>t</sub>(1 − ᾱ<sub>t−1</sub>)/(1 − ᾱ<sub>t</sub>).</p>
 </details>
 </section>
@@ -150,7 +150,7 @@
 <p>The paper shows what happens with a learned model on real images. Follow the airplane in Figure 6. The wings take shape before the final colors settle. Those panels show estimates like the middle square here. Our small sampler already knows that every result is a fox, so its early guesses have more in common.</p>
 <details><summary>Why this matters for compression and blending <em>Figures 5, 7–9</em></summary>
 <p>Imagine sending a picture a few bits at a time. The recipient can already make a rough estimate before receiving the fine details. The authors calculated how much error remained as more information arrived.</p>
-<div id="coding"></div>
+<div class="scene-aside"><div id="coding"></div></div>
 <p>On the CIFAR-10 test set, about 0.12 bits per color value brought the typical error down to 12 levels on a 0–255 scale. Getting it below one level took about 1.78 bits. This progressive coding interpretation was too expensive to use as a practical compressor.</p>
 <p>The authors also tried continuing several times from one partly noisy image. The results often shared broad traits. And when they blended two noisy images and denoised the mixture, features such as head pose could change smoothly. Eyewear proved harder to blend.</p>
 <a href="https://hojonathanho.github.io/diffusion/">Inspect the authors’ interpolation examples ↗</a>

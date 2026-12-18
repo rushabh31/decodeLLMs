@@ -1,0 +1,175 @@
+{
+  "id": "t5",
+  "name": "T5",
+  "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+  "authors": "Colin Raffel et al.",
+  "concept": "Text-to-text transfer",
+  "headline": "What if every task answered with text?",
+  "intro": "One message needs a French translation and another needs a short summary. Could the same model receive both requests through one interface, and could controlled experiments tell us which training choices actually help?",
+  "sections": [
+    [
+      "Put the instruction in front",
+      "Write “translate English to French” before “the train is late”. The prefix tells the model what to do with the following text. Change the prefix and supply a timetable notice to request a summary instead. T5 presents both jobs as a string going in and a string coming out, so the outer interface stays the same.",
+      "A classification task can also emit text. For sentiment the target might be the single word “positive”.",
+      "flow",
+      [
+        "task prefix",
+        "source text",
+        "answer text"
+      ],
+      [
+        "Put the task cue ahead of the text to process.",
+        "The encoder reads the cue and input together as context.",
+        "The decoder generates the answer using the shared vocabulary."
+      ]
+    ],
+    [
+      "Take out whole stretches of words",
+      "Start with “the morning train arrives at platform five”. Remove “morning train” and “platform five” as two spans. T5 inserts a different sentinel, a special marker, for each missing span. The decoder has to emit each marker followed by the words that filled that hole, then a final sentinel marks the end.",
+      "The input reveals which parts are missing. The output concentrates on predicting the removed content.",
+      "tokens",
+      [
+        "first hole",
+        "second hole",
+        "fill spans"
+      ],
+      [
+        "A distinct sentinel takes the place of the first span.",
+        "A second sentinel occupies the other missing stretch of text.",
+        "The target lists each sentinel with its missing content."
+      ]
+    ],
+    [
+      "Transfer the reader to a requested task",
+      "During pretraining the model sees many artificial blank-filling examples created from ordinary text. When adapting it to translation, the inputs get translation prefixes and their paired translations become the targets. The model still predicts output tokens in order, but it now learns from the text that an actual task requires.",
+      "The paper compares many transfer configurations. The shared format makes it easier to hold the interface fixed during comparisons.",
+      "route",
+      [
+        "fill gaps",
+        "learn task",
+        "translate"
+      ],
+      [
+        "Practice reconstructing missing spans across a large text corpus first.",
+        "Use paired source and target translations to adapt the weights.",
+        "A new prefix and source sentence elicit a generated translation."
+      ]
+    ],
+    [
+      "See which words each side can read",
+      "The default Transformer has a separate encoder and decoder. Every unmasked input position can attend to the rest of the input in the encoder. The decoder attends across the encoded source but reads its own generated sequence causally, so it cannot see future target words. The paper also compares architectures with shared or decoder-only layers.",
+      "The attention diagrams make each visibility pattern explicit. Sharing the text interface still permits different models behind it.",
+      "grid",
+      [
+        "source mask",
+        "target mask",
+        "cross links"
+      ],
+      [
+        "The encoder builds context from positions on both sides of input tokens.",
+        "The decoder reads only earlier target tokens during generation.",
+        "Cross attention lets the decoder consult representations of the source."
+      ],
+      16,
+      "§3.2.1, Figure 3"
+    ],
+    [
+      "Vary the amount of missing text",
+      "The experiments compare corruption rates and how removed tokens are grouped. Removing 15 percent of tokens with an average span length of three fits the recipe selected later. Grouping adjacent misses under one sentinel keeps input and target strings shorter than marking many individual misses. That changes the cost of pretraining even when the same fraction of content disappears.",
+      "The paper’s 15 percent is a corpus-level design choice. Short individual examples can mask a larger or smaller fraction.",
+      "filter",
+      [
+        "raw words",
+        "mask spans",
+        "short target"
+      ],
+      [
+        "Select a proportion of the original tokens to corrupt.",
+        "Group nearby selected tokens into stretches under distinct sentinels.",
+        "Generate only the missing stretches and their markers as target text."
+      ],
+      24,
+      "§3.3.4, Table 7"
+    ],
+    [
+      "Read the big model’s task scores",
+      "The largest reported model has about 11 billion parameters. It reaches 90.3 on GLUE and 88.53 on SuperGLUE in the paper’s reported comparison. Both are composite benchmark scores whose ingredients differ. To isolate a recipe choice, use the smaller controlled experiments rather than comparing the final model with older systems that used other training data and compute.",
+      "The paper includes results for several sizes under the scaled recipe. Their comparisons and the earlier ablations answer different questions.",
+      "stack",
+      [
+        "GLUE",
+        "SuperGLUE",
+        "task mix"
+      ],
+      [
+        "The largest T5 reports an aggregate GLUE score of 90.3.",
+        "Its aggregate SuperGLUE score is 88.53 in the same study.",
+        "Individual tasks use their own metrics before aggregation is calculated."
+      ],
+      39,
+      "§3.7.2, Tables 14–15"
+    ],
+    [
+      "Keep data quantity separate from relevance",
+      "T5 pretrains on the Colossal Clean Crawled Corpus, a filtered collection from Common Crawl. The study also tries smaller and more specialized collections and studies repeating the same examples. Domain similarity can help a targeted downstream task, while a broader collection supports a general recipe. A new archive with more words may therefore move results differently across tasks.",
+      "Corpus rules affect which language and topics are represented. A shared output format cannot undo a narrow or uneven source collection.",
+      "fork",
+      [
+        "text archive",
+        "broad crawl",
+        "domain text"
+      ],
+      [
+        "Gather text from an archive before creating blank filling examples.",
+        "A broad crawl covers many topics with uneven depth.",
+        "A specialized collection may match one downstream task more closely."
+      ],
+      27,
+      "§3.4, Tables 8–9"
+    ]
+  ],
+  "aside": [
+    "Count the tokens in one target",
+    "For two missing spans of two words each, treating each word as one token, the target has four words plus three sentinels, for seven tokens."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "GLUE aggregate",
+      "T5-11B",
+      "90.3"
+    ],
+    [
+      "SuperGLUE aggregate",
+      "T5-11B",
+      "88.53"
+    ]
+  ],
+  "takeaway": "T5 made transfer experiments easier to compare by expressing varied language tasks through one text-to-text interface.",
+  "everyday": [
+    "Could one repair form serve different jobs?",
+    "A clerk receives “replace tire” or “inspect brakes” followed by a bike identifier.",
+    "The form shape stays fixed while the action prefix determines the requested job."
+  ],
+  "tile": [
+    "flow",
+    [
+      "request",
+      "bike",
+      "job"
+    ],
+    [
+      "Read the action prefix",
+      "Read the bike identifier",
+      "Perform the requested job"
+    ]
+  ],
+  "check": [
+    "Why would a new sentinel for each hole matter if the decoder outputs only missing words?",
+    "It identifies which words belong at which input hole. It makes span boundaries explicit even when two holes contain the same number of words."
+  ]
+}

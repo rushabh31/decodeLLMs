@@ -1,0 +1,187 @@
+{
+  "id": "colbert",
+  "name": "ColBERT",
+  "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+  "authors": "Omar Khatab and Matei Zaharia",
+  "concept": "Late interaction",
+  "headline": "Can search keep a separate clue per word?",
+  "intro": "Someone searches an archive for waterproof hiking boots. A result might mention trail shoes and dry feet without using every search word. ColBERT checks separate clues before combining their scores.",
+  "sections": [
+    [
+      "Read the query and document separately",
+      "A language encoder turns tokens into numbers informed by nearby tokens. In “hiking boots,” the boots vector sees hiking. In “reboots the router,” the surrounding words point to a different sense. ColBERT encodes every document in advance into a sequence of token vectors. At query time it independently encodes the search terms by the same model architecture and matches them against the stored vectors.",
+      "The stored vectors preserve local detail inside the document, while the expensive encoding work can happen before a query arrives.",
+      "merge",
+      [
+        "Query terms",
+        "Passage",
+        "Compare"
+      ],
+      [
+        "Encode the fresh query into separate context-sensitive vectors for its clues.",
+        "Load the passage’s token vectors from an index prepared before the search.",
+        "Compare the query and passage after both representations have already been built."
+      ]
+    ],
+    [
+      "Find each clue's best match",
+      "For “waterproof” the highest toy similarity in a passage might be 0.8 against “sealed.” For “hiking” it might be 0.7 against “trail,” and for “boots” it might be 0.9 against “boots.” ColBERT takes the maximum similarity over document tokens for each query vector. It adds the three maxima to give 2.4. This method is called MaxSim.",
+      "A different document can win on one clue and still lose the sum. The internal matches are learned signals and need not be exact word matches.",
+      "merge",
+      [
+        "Waterproof",
+        "Hiking",
+        "Boots"
+      ],
+      [
+        "Choose the best document token for waterproof, with invented similarity zero point eight.",
+        "The word trail supplies the best match for hiking at zero point seven.",
+        "Boots matches directly at zero point nine before adding the three maximum values."
+      ]
+    ],
+    [
+      "Use the cache to avoid repeated reading",
+      "A cross-encoder feeds the query and passage into one model pass, letting both attend to each other early. That is expressive but expensive for many candidate passages. A single-vector search can precompute one vector per passage. ColBERT keeps multiple vectors per passage, meeting the query later through token matching. A candidate re-ranker can reuse the same document vectors for many queries.",
+      "The trade-off is extra index size and matching work in exchange for more local matching detail than a single aggregate vector.",
+      "fork",
+      [
+        "Passage",
+        "One vector",
+        "Many clues"
+      ],
+      [
+        "Read passage text with a pretrained language encoder after any task adaptation.",
+        "Keep one pooled vector for a compact baseline with cheap vector search.",
+        "Keep multiple token vectors when you want each query clue to match separately."
+      ]
+    ],
+    [
+      "How a query vector reaches the index",
+      "Figure 3 shows query and document markers, BERT encodings, projections and normalization. The model adds a query marker and uses masked slots to give the query representation room for learned expansion. On the document side it can discard vectors for punctuation. A low-dimensional projection reduces the storage cost of each contextual token vector. Unit-length vectors let a dot product act like cosine similarity.",
+      "The encoder still reads context within each input before the query and document token vectors meet.",
+      "flow",
+      [
+        "Query mark",
+        "BERT",
+        "Unit vectors"
+      ],
+      [
+        "Mark the query and provide room for learned expansion through special positions.",
+        "Produce contextual features using BERT before doing any pairing with the passage.",
+        "Project to smaller dimension and normalize the vectors to support fast similarity scores."
+      ],
+      3,
+      "§3.2, Figure 3"
+    ],
+    [
+      "Why nearest neighbors can supply candidates",
+      "A document that scores well usually contains strong matches for some query vectors. ColBERT retrieves nearest document token vectors for each query token with approximate vector search. It takes the union of their containing documents as candidates, then computes the full MaxSim scores for those documents. This avoids fully scoring every passage in a collection of millions.",
+      "Candidate selection can miss a document whose strength comes from several moderate matches. Retrieval quality also depends on the approximate index.",
+      "search",
+      [
+        "Query token",
+        "Find vector",
+        "Rank docs"
+      ],
+      [
+        "Search the passage token index separately for each query vector’s nearest neighbors.",
+        "Collect the source passages that contain at least one of those candidate vectors.",
+        "Re-score the resulting passages using their full stored token vector sets."
+      ],
+      6,
+      "§3.5, End-to-End Retrieval"
+    ],
+    [
+      "How much work did re-ranking save?",
+      "On MS MARCO development queries, Table 1 reports MRR@10 of 34.9 for ColBERT and 36.0 for the authors’ BERT-base cross-encoder. ColBERT takes 61 milliseconds to re-rank 1,000 candidates, versus 10,700 milliseconds for that cross-encoder in the measured setup. MRR@10 rewards high ranks of the first relevant answer up to rank ten.",
+      "Those latencies exclude initial candidate retrieval and depend on hardware. Table 2 separately measures retrieval from the entire collection.",
+      [
+        "bars",
+        [
+          34.9,
+          36.0,
+          16.7
+        ]
+      ],
+      [
+        "ColBERT",
+        "BERT-base",
+        "BM25"
+      ],
+      [
+        "ColBERT reaches thirty-four point nine in the development re-ranking quality column.",
+        "The jointly encoded BERT-base comparison scores thirty-six while doing substantially more arithmetic.",
+        "The initial BM25 ranking scores sixteen point seven on the development queries."
+      ],
+      7,
+      "§4.2, Tables 1–2"
+    ],
+    [
+      "What efficiency costs remain?",
+      "The index contains vectors for many tokens rather than one vector per passage. Lower dimensions and compact storage can shrink it. Table 4 compares storage footprints and retrieval quality as those representations change. A search engineer should look at index size as well as latency. Reusing an encoded document only helps after the initial time and disk space to build the index.",
+      "The method chooses a different point on the quality, latency and storage trade-off from a cross-encoder or single-vector index.",
+      "stack",
+      [
+        "Text",
+        "Token cache",
+        "Search"
+      ],
+      [
+        "Start with a document collection that can be encoded and indexed in advance.",
+        "Budget for projected token-level vectors from many positions in each indexed passage.",
+        "Reuse those vectors to match later queries without encoding those passages again."
+      ],
+      9,
+      "§4.5, Table 4"
+    ]
+  ],
+  "aside": [
+    "How do three maxima combine?",
+    "At 0.8, 0.7 and 0.9, the sum is 2.4. The maxima are selected independently for the three queries. A single document token is allowed to be the best match for more than one query vector."
+  ],
+  "takeaway": "ColBERT caches contextual document token vectors and scores each query vector against its strongest passage match.",
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MRR@10",
+      "ColBERT versus authors’ BERT-base re-ranker",
+      "34.9 versus 36.0 on MS MARCO Dev"
+    ],
+    [
+      "Re-ranking latency",
+      "Same comparison on top 1,000 BM25 candidates",
+      "61 ms versus 10,700 ms"
+    ],
+    [
+      "Recall@1000",
+      "ColBERT L2 end-to-end",
+      "96.8%"
+    ]
+  ],
+  "everyday": [
+    "Can a repair-shop assistant track three clues?",
+    "You ask for a small stainless outdoor screw. The assistant checks where each clue appears in the shelf notes and combines the matches.",
+    "That resembles finding the strongest document token for each query token and adding the scores."
+  ],
+  "tile": [
+    "search",
+    [
+      "Screw",
+      "Clues",
+      "Shelf"
+    ],
+    [
+      "Start with your item request",
+      "Find one match for each clue",
+      "Combine clues to rank shelves"
+    ]
+  ],
+  "check": [
+    "A document scores well for waterproof and hiking but has no match for boots. Must it finish first?",
+    "No. Its total depends on all best-match scores. A balanced document with good matches for all three can outrank a document with two strong matches and a very weak third."
+  ]
+}

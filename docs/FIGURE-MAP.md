@@ -1,6 +1,6 @@
 # Figures in the illustrated library
 
-The first link in each row opens the original PDF at the cited sheet. The second jumps to an interactive explanation. A shared link means that the animation compares a family of related figures. Check each caption for simplifications, illustrative values and readings estimated from graphs.
+The first link in each row opens the original PDF at the cited sheet. The second jumps to an interactive explanation. A shared link means that the animation compares a family of related figures. Check each caption for simplifications, illustrative values and readings estimated from graphs. The LLM Top 100 additions index selected figures discussed in the lessons. Other illustrations are original teaching examples.
 
 ## [Attention Is All You Need](https://decodellms.com/papers/attention#inside)
 
@@ -1107,3 +1107,615 @@ This source has no numbered figures. [Explore the teaching examples](https://dec
 | [Figure 18.18 · p. 704](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=704) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |
 | [Figure 18.19 · p. 707](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=707) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |
 | [Figure 18.20 · p. 710](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=710) | [Many-test comparison](https://decodellms.com/papers/esl#visual-18-9) |
+
+## [Improving Language Understanding by Generative Pre-Training](https://decodellms.com/papers/gpt1#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 4](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=4) | [token · position · final state](https://decodellms.com/papers/gpt1#visual-1-1) |
+| [Figure 2 · p. 7](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=7) | [lower layers · more layers · task head](https://decodellms.com/papers/gpt1#visual-4-1) |
+
+## [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://decodellms.com/papers/t5#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 16](https://arxiv.org/pdf/1910.10683v4#page=16) | [source mask · target mask · cross links](https://decodellms.com/papers/t5#visual-1-1) |
+
+## [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://decodellms.com/papers/roberta#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/roberta#inside).
+
+## [Evaluating Large Language Models Trained on Code](https://decodellms.com/papers/codex#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2107.03374v2#page=3) | [ten samples · failing pair · any pass](https://decodellms.com/papers/codex#visual-1-1) |
+| [Figure 5 · p. 5](https://arxiv.org/pdf/2107.03374v2#page=5) | [same prompt · focused draw · varied draws](https://decodellms.com/papers/codex#visual-2-1) |
+| [Figure 6 · p. 5](https://arxiv.org/pdf/2107.03374v2#page=5) | [same prompt · focused draw · varied draws](https://decodellms.com/papers/codex#visual-2-1) |
+| [Figure 11 · p. 10](https://arxiv.org/pdf/2107.03374v2#page=10) | [filter · group · total rows](https://decodellms.com/papers/codex#visual-4-1) |
+
+## [Training language models to follow instructions with human feedback](https://decodellms.com/papers/instructgpt#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2203.02155v1#page=2) | [API prompts · 1.3B tuned · 175B base](https://decodellms.com/papers/instructgpt#visual-3-1) |
+| [Figure 3 · p. 11](https://arxiv.org/pdf/2203.02155v1#page=11) | [prompt · label group · new group](https://decodellms.com/papers/instructgpt#visual-4-1) |
+
+## [GPT-4 Technical Report](https://decodellms.com/papers/gpt4#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2303.08774v6#page=3) | [more compute · loss curve · task score](https://decodellms.com/papers/gpt4#visual-1-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2303.08774v6#page=3) | [more compute · loss curve · task score](https://decodellms.com/papers/gpt4#visual-1-1) |
+| [Figure 7 · p. 11](https://arxiv.org/pdf/2303.08774v6#page=11) | [answer · check fact · uncertainty](https://decodellms.com/papers/gpt4#visual-4-1) |
+| [Figure 8 · p. 12](https://arxiv.org/pdf/2303.08774v6#page=12) | [confidence · frequency · compare](https://decodellms.com/papers/gpt4#visual-2-1) |
+
+## [Deliberative Alignment: Reasoning Enables Safer Language Models](https://decodellms.com/papers/deliberative-alignment#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2412.16339v2#page=3) | [request set · unsafe cases · benign cases](https://decodellms.com/papers/deliberative-alignment#visual-3-1) |
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2412.16339v2#page=5) | [generate · grade · update](https://decodellms.com/papers/deliberative-alignment#visual-1-1) |
+| [Figure 12 · p. 13](https://arxiv.org/pdf/2412.16339v2#page=13) | [request set · unsafe cases · benign cases](https://decodellms.com/papers/deliberative-alignment#visual-3-1) |
+| [Figure 14 · p. 16](https://arxiv.org/pdf/2412.16339v2#page=16) | [prompt · rule clause · answer check](https://decodellms.com/papers/deliberative-alignment#visual-2-1) |
+
+## [Emergent Abilities of Large Language Models](https://decodellms.com/papers/emergent-abilities#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2206.07682v2#page=4) | [one task · new task · task types](https://decodellms.com/papers/emergent-abilities#visual-2-1) |
+| [Figure 4 · p. 9](https://arxiv.org/pdf/2206.07682v2#page=9) | [model runs · parameters · compute](https://decodellms.com/papers/emergent-abilities#visual-1-1) |
+| [Figure 5 · p. 20](https://arxiv.org/pdf/2206.07682v2#page=20) | [same answer · all correct · partial gain](https://decodellms.com/papers/emergent-abilities#visual-4-1) |
+
+## [Are Emergent Abilities of Large Language Models a Mirage?](https://decodellms.com/papers/emergence-mirage#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2304.15004v2#page=5) | [fixed output · exact score · token edits](https://decodellms.com/papers/emergence-mirage#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2304.15004v2#page=5) | [fixed output · exact score · token edits](https://decodellms.com/papers/emergence-mirage#visual-1-1) |
+| [Figure 5 · p. 7](https://arxiv.org/pdf/2304.15004v2#page=7) | [39 metrics · 4 observed · 2 dominate](https://decodellms.com/papers/emergence-mirage#visual-3-1) |
+| [Figure 6 · p. 7](https://arxiv.org/pdf/2304.15004v2#page=7) | [39 metrics · 4 observed · 2 dominate](https://decodellms.com/papers/emergence-mirage#visual-3-1) |
+| [Figure 7 · p. 8](https://arxiv.org/pdf/2304.15004v2#page=8) | [input image · rebuild · threshold](https://decodellms.com/papers/emergence-mirage#visual-2-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/2304.15004v2#page=8) | [input image · rebuild · threshold](https://decodellms.com/papers/emergence-mirage#visual-2-1) |
+
+## [Scaling Data-Constrained Language Models](https://decodellms.com/papers/data-constrained-scaling#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2305.16264v5#page=5) | [100M unique · model size · epoch count](https://decodellms.com/papers/data-constrained-scaling#visual-2-1) |
+| [Figure 5 · p. 7](https://arxiv.org/pdf/2305.16264v5#page=7) | [unique 4x · unique 1x · visits 1x](https://decodellms.com/papers/data-constrained-scaling#visual-3-1) |
+| [Figure 6 · p. 8](https://arxiv.org/pdf/2305.16264v5#page=8) | [same budget · code mix · filter text](https://decodellms.com/papers/data-constrained-scaling#visual-4-1) |
+
+## [LLaMA: Open and Efficient Foundation Language Models](https://decodellms.com/papers/llama#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2302.13971v1#page=3) | [first tokens · later tokens · task checks](https://decodellms.com/papers/llama#visual-2-1) |
+
+## [Llama 2: Open Foundation and Fine-Tuned Chat Models](https://decodellms.com/papers/llama2#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 9 · p. 16](https://arxiv.org/pdf/2307.09288v2#page=16) | [early rule · later turns · final reply](https://decodellms.com/papers/llama2#visual-2-1) |
+| [Figure 11 · p. 18](https://arxiv.org/pdf/2307.09288v2#page=18) | [new replies · new ranking · new model](https://decodellms.com/papers/llama2#visual-4-1) |
+
+## [The Llama 3 Herd of Models](https://decodellms.com/papers/llama3#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 4](https://arxiv.org/pdf/2407.21783v3#page=4) | [image tokens · text tokens · reply](https://decodellms.com/papers/llama3#visual-4-1) |
+| [Figure 2 · p. 8](https://arxiv.org/pdf/2407.21783v3#page=8) | [small runs · loss minima · size target](https://decodellms.com/papers/llama3#visual-1-1) |
+| [Figure 3 · p. 8](https://arxiv.org/pdf/2407.21783v3#page=8) | [small runs · loss minima · size target](https://decodellms.com/papers/llama3#visual-1-1) |
+| [Figure 5 · p. 11](https://arxiv.org/pdf/2407.21783v3#page=11) | [layer pieces · token chunks · data copies](https://decodellms.com/papers/llama3#visual-2-1) |
+
+## [Mistral 7B](https://decodellms.com/papers/mistral7b#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2310.06825v1#page=2) | [32 queries · 8 KV heads · shared cache](https://decodellms.com/papers/mistral7b#visual-2-1) · [local links · layer paths · test recall](https://decodellms.com/papers/mistral7b#visual-4-1) |
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2310.06825v1#page=3) | [old cache · new chunk · active links](https://decodellms.com/papers/mistral7b#visual-1-1) |
+
+## [Mixtral of Experts](https://decodellms.com/papers/mixtral#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2401.04088v1#page=2) | [8 raw scores · top 2 · weighted sum](https://decodellms.com/papers/mixtral#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2401.04088v1#page=5) | [query · key in text · retrieve](https://decodellms.com/papers/mixtral#visual-4-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/2401.04088v1#page=8) | [word piece · punctuation · next phrase](https://decodellms.com/papers/mixtral#visual-2-1) |
+
+## [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://decodellms.com/papers/deepseek-v2#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2405.04434v5#page=7) | [cached code · query map · dot product](https://decodellms.com/papers/deepseek-v2#visual-1-1) |
+| [Figure 4 · p. 13](https://arxiv.org/pdf/2405.04434v5#page=13) | [long text · target clue · find it](https://decodellms.com/papers/deepseek-v2#visual-4-1) |
+
+## [DeepSeek-V3 Technical Report](https://decodellms.com/papers/deepseek-v3#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 5 · p. 13](https://arxiv.org/pdf/2412.19437v2#page=13) | [computation · network send · overlap](https://decodellms.com/papers/deepseek-v3#visual-2-1) |
+| [Figure 6 · p. 15](https://arxiv.org/pdf/2412.19437v2#page=15) | [computation · network send · overlap](https://decodellms.com/papers/deepseek-v3#visual-2-1) |
+
+## [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://decodellms.com/papers/deepseekr1#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 6](https://arxiv.org/pdf/2501.12948v2#page=6) | [Cold start · Reasoning RL · Filter work](https://decodellms.com/papers/deepseekr1#visual-1-1) |
+
+## [Qwen3 Technical Report](https://decodellms.com/papers/qwen3#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 9](https://arxiv.org/pdf/2505.09388v1#page=9) | [Long CoT · Mode fusion · General RL](https://decodellms.com/papers/qwen3#visual-1-1) |
+| [Figure 2 · p. 20](https://arxiv.org/pdf/2505.09388v1#page=20) | [Short work · More tokens · Test curve](https://decodellms.com/papers/qwen3#visual-4-1) |
+
+## [Gemma 2: Improving Open Language Models at a Practical Size](https://decodellms.com/papers/gemma2#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/gemma2#inside).
+
+## [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://decodellms.com/papers/flashattention#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 6](https://arxiv.org/pdf/2205.14135v2#page=6) | [All tiles · Block mask · Kept links](https://decodellms.com/papers/flashattention#visual-4-1) |
+
+## [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://decodellms.com/papers/flashattention2#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 8](https://arxiv.org/pdf/2307.08691v1#page=8) | [Row owners · Column crew · Add to dQ](https://decodellms.com/papers/flashattention2#visual-1-1) |
+| [Figure 3 · p. 9](https://arxiv.org/pdf/2307.08691v1#page=9) | [64 or 128 · Local state · Worker slots](https://decodellms.com/papers/flashattention2#visual-4-1) |
+
+## [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://decodellms.com/papers/gqa#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 2](https://arxiv.org/pdf/2305.13245v3#page=2) | [8 Queries · 2 KV groups · 1 KV group](https://decodellms.com/papers/gqa#visual-1-1) |
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2305.13245v3#page=3) | [Multi-head · 8 groups · Multi-query](https://decodellms.com/papers/gqa#visual-3-1) |
+| [Figure 4 · p. 4](https://arxiv.org/pdf/2305.13245v3#page=4) | [T5 weights · Mean pooling · 5% more](https://decodellms.com/papers/gqa#visual-2-1) |
+| [Figure 5 · p. 4](https://arxiv.org/pdf/2305.13245v3#page=4) | [T5 weights · Mean pooling · 5% more](https://decodellms.com/papers/gqa#visual-2-1) |
+
+## [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://decodellms.com/papers/rope#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 5](https://arxiv.org/pdf/2104.09864v5#page=5) | [Fast pair · Slow pair · All pairs](https://decodellms.com/papers/rope#visual-1-1) |
+| [Figure 2 · p. 8](https://arxiv.org/pdf/2104.09864v5#page=8) | [Shift angle · Wrap phase · Mix scales](https://decodellms.com/papers/rope#visual-4-1) |
+
+## [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://decodellms.com/papers/mamba#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 6](https://arxiv.org/pdf/2312.00752v2#page=6) | [Input token · B, C, delta · New state](https://decodellms.com/papers/mamba#visual-1-1) |
+| [Figure 8 · p. 15](https://arxiv.org/pdf/2312.00752v2#page=15) | [One step · Same state · More tokens](https://decodellms.com/papers/mamba#visual-4-1) |
+
+## [Ring Attention with Blockwise Transformers for Near-Infinite Context](https://decodellms.com/papers/ringattention#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2310.01889v4#page=4) | [Local chunk · Remote chunk · Global mix](https://decodellms.com/papers/ringattention#visual-1-1) |
+
+## [Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference](https://decodellms.com/papers/modernbert#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/modernbert#inside).
+
+## [Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback](https://decodellms.com/papers/hh-rlhf#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 6](https://arxiv.org/pdf/2204.05862v1#page=6) | [Crowd tastes · Text tasks · Two views](https://decodellms.com/papers/hh-rlhf#visual-4-1) |
+| [Figure 4 · p. 7](https://arxiv.org/pdf/2204.05862v1#page=7) | [Split data · Train judge · Test judge](https://decodellms.com/papers/hh-rlhf#visual-2-1) |
+| [Figure 15 · p. 21](https://arxiv.org/pdf/2204.05862v1#page=21) | [Base · Selected · Online](https://decodellms.com/papers/hh-rlhf#visual-3-1) |
+
+## [Constitutional AI: Harmlessness from AI Feedback](https://decodellms.com/papers/constitutional-ai#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2212.08073v1#page=2) | [Principles · Revise text · Rank replies](https://decodellms.com/papers/constitutional-ai#visual-1-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2212.08073v1#page=3) | [Compare pair · Rate help · Rate harm](https://decodellms.com/papers/constitutional-ai#visual-3-1) |
+
+## [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://decodellms.com/papers/grpo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 4 · p. 13](https://arxiv.org/pdf/2402.03300v3#page=13) | [New policy · Old sampler · Reference](https://decodellms.com/papers/grpo#visual-1-1) |
+
+## [Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models](https://decodellms.com/papers/spin#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/spin#inside).
+
+## [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://decodellms.com/papers/dapo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2503.14476v2#page=5) | [Token spread · Useful mix · Test trend](https://decodellms.com/papers/dapo#visual-4-1) |
+| [Figure 4 · p. 6](https://arxiv.org/pdf/2503.14476v2#page=6) | [2 tokens · 8 tokens · One mean](https://decodellms.com/papers/dapo#visual-1-1) |
+
+## [Let’s Verify Step by Step](https://decodellms.com/papers/verify-step-by-step#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 6](https://arxiv.org/pdf/2305.20050v1#page=6) | [Newline · Step label · Product](https://decodellms.com/papers/verify-step-by-step#visual-1-1) |
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2305.20050v1#page=7) | [Process · Outcome · Vote](https://decodellms.com/papers/verify-step-by-step#visual-3-1) |
+
+## [Large Language Models are Zero-Shot Reasoners](https://decodellms.com/papers/zero-shot-cot#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2205.11916v4#page=4) | [New problem · Worked demos · Single cue](https://decodellms.com/papers/zero-shot-cot#visual-1-1) |
+
+## [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://decodellms.com/papers/tree-of-thoughts#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2305.10601v2#page=2) | [State · Sample · Propose](https://decodellms.com/papers/tree-of-thoughts#visual-1-1) |
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2305.10601v2#page=5) | [Expand · Rate · Keep b](https://decodellms.com/papers/tree-of-thoughts#visual-2-1) |
+| [Figure 3 · p. 6](https://arxiv.org/pdf/2305.10601v2#page=6) | [Greedy CoT · Width one · Width five](https://decodellms.com/papers/tree-of-thoughts#visual-3-1) |
+| [Figure 6 · p. 8](https://arxiv.org/pdf/2305.10601v2#page=8) | [Place word · Check cross · Revisit](https://decodellms.com/papers/tree-of-thoughts#visual-4-1) |
+
+## [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://decodellms.com/papers/self-consistency#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2203.11171v4#page=7) | [Same prompt · Rank one · Vote group](https://decodellms.com/papers/self-consistency#visual-2-1) |
+| [Figure 5 · p. 8](https://arxiv.org/pdf/2203.11171v4#page=8) | [Sample · Tally · Flag doubt](https://decodellms.com/papers/self-consistency#visual-4-1) |
+
+## [The Prompt Report: A Systematic Survey of Prompt Engineering Techniques](https://decodellms.com/papers/prompt-report#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1.4 · p. 7](https://arxiv.org/pdf/2406.06608v6#page=7) | [Draft · Evaluate · Revise](https://decodellms.com/papers/prompt-report#visual-4-1) |
+| [Figure 2.1 · p. 8](https://arxiv.org/pdf/2406.06608v6#page=8) | [Records · Screen · Included](https://decodellms.com/papers/prompt-report#visual-3-1) |
+| [Figure 2.2 · p. 9](https://arxiv.org/pdf/2406.06608v6#page=9) | [One ticket · Examples · Decompose](https://decodellms.com/papers/prompt-report#visual-1-1) |
+| [Figure 2.13 · p. 18](https://arxiv.org/pdf/2406.06608v6#page=18) | [Full text · Read label · Check set](https://decodellms.com/papers/prompt-report#visual-2-1) |
+
+## [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://decodellms.com/papers/test-time-compute#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2408.03314v1#page=2) | [Same budget · Revisions · PRM search](https://decodellms.com/papers/test-time-compute#visual-3-1) |
+| [Figure 2 · p. 8](https://arxiv.org/pdf/2408.03314v1#page=8) | [One step · Beam · Look ahead](https://decodellms.com/papers/test-time-compute#visual-2-1) |
+
+## [STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning](https://decodellms.com/papers/star#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 4 · p. 6](https://arxiv.org/pdf/2203.14465v2#page=6) | [Small sums · Longer sums · Retry](https://decodellms.com/papers/star#visual-4-1) |
+
+## [QLoRA: Efficient Finetuning of Quantized LLMs](https://decodellms.com/papers/qlora#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2305.14314v1#page=3) | [Stored 4-bit · Compute 16 · Update LoRA](https://decodellms.com/papers/qlora#visual-4-1) |
+
+## [DoRA: Weight-Decomposed Low-Rank Adaptation](https://decodellms.com/papers/dora#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2402.09353v6#page=4) | [Full tune · LoRA · DoRA](https://decodellms.com/papers/dora#visual-1-1) |
+| [Figure 5 · p. 8](https://arxiv.org/pdf/2402.09353v6#page=8) | [Rank · Modules · Merge](https://decodellms.com/papers/dora#visual-4-1) |
+
+## [Prefix-Tuning: Optimizing Continuous Prompts for Generation](https://decodellms.com/papers/prefix-tuning#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2101.00190v1#page=4) | [Prefix row · Hidden layer · Attention](https://decodellms.com/papers/prefix-tuning#visual-1-1) |
+
+## [Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning](https://decodellms.com/papers/peft-guide#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2303.15647v2#page=4) | [PEFT · Additive · Compact map](https://decodellms.com/papers/peft-guide#visual-1-1) |
+
+## [LLaMAFACTORY: Unified Efficient Fine-Tuning of 100+ Language Models](https://decodellms.com/papers/llamafactory#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2403.13372v4#page=3) | [Model load · Data worker · Trainer](https://decodellms.com/papers/llamafactory#visual-1-1) |
+
+## [MTEB: Massive Text Embedding Benchmark](https://decodellms.com/papers/mteb#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2210.07316v3#page=3) | [Sentence · Passage · Multilingual](https://decodellms.com/papers/mteb#visual-1-1) |
+| [Figure 4 · p. 7](https://arxiv.org/pdf/2210.07316v3#page=7) | [Accuracy · Encode time · Index size](https://decodellms.com/papers/mteb#visual-4-1) |
+
+## [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://decodellms.com/papers/colbert#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2004.12832v2#page=3) | [Query mark · BERT · Unit vectors](https://decodellms.com/papers/colbert#visual-1-1) |
+
+## [From Local to Global: A GraphRAG Approach to Query-Focused Summarization](https://decodellms.com/papers/graphrag#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 4](https://arxiv.org/pdf/2404.16130v2#page=4) | [Chunks · Graph · Hierarchy](https://decodellms.com/papers/graphrag#visual-1-1) |
+| [Figure 2 · p. 10](https://arxiv.org/pdf/2404.16130v2#page=10) | [125 prompts · Pair judge · Win rates](https://decodellms.com/papers/graphrag#visual-3-1) |
+
+## [Ragas: Automated Evaluation of Retrieval Augmented Generation](https://decodellms.com/papers/ragas#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/ragas#inside).
+
+## [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://decodellms.com/papers/self-rag#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2310.11511v1#page=5) | [Critic tags · Train LM · Self-score](https://decodellms.com/papers/self-rag#visual-1-1) |
+| [Figure 3 · p. 9](https://arxiv.org/pdf/2310.11511v1#page=9) | [New segment · Fetch · Skip fetch](https://decodellms.com/papers/self-rag#visual-4-1) |
+
+## [Extrinsic Hallucinations in LLMs](https://decodellms.com/papers/extrinsic-hallucinations#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/extrinsic-hallucinations#inside).
+
+## [Toolformer: Language Models Can Teach Themselves to Use Tools](https://decodellms.com/papers/toolformer#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 4 · p. 9](https://arxiv.org/pdf/2302.04761v1#page=9) | [Small LM · Larger LM · Tool benefit](https://decodellms.com/papers/toolformer#visual-4-1) |
+
+## [VOYAGER: An Open-Ended Embodied Agent with Large Language Models](https://decodellms.com/papers/voyager#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2305.16291v2#page=3) | [World state · Novel goal · Verifier](https://decodellms.com/papers/voyager#visual-1-1) |
+| [Figure 4 · p. 4](https://arxiv.org/pdf/2305.16291v2#page=4) | [Goal text · Skill notes · Programs](https://decodellms.com/papers/voyager#visual-2-1) |
+| [Figure 7 · p. 7](https://arxiv.org/pdf/2305.16291v2#page=7) | [AutoGPT · No library · Voyager](https://decodellms.com/papers/voyager#visual-3-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/2305.16291v2#page=8) | [Old world · New task · New world](https://decodellms.com/papers/voyager#visual-4-1) |
+
+## [MemGPT: Towards LLMs as Operating Systems](https://decodellms.com/papers/memgpt#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2310.08560v2#page=3) | [Archive · Core facts · Live queue](https://decodellms.com/papers/memgpt#visual-1-1) · [Budget check · Memory call · Continue](https://decodellms.com/papers/memgpt#visual-2-1) |
+| [Figure 7 · p. 7](https://arxiv.org/pdf/2310.08560v2#page=7) | [Question · First record · Next record](https://decodellms.com/papers/memgpt#visual-4-1) |
+| [Figure 8 · p. 7](https://arxiv.org/pdf/2310.08560v2#page=7) | [Question · First record · Next record](https://decodellms.com/papers/memgpt#visual-4-1) |
+
+## [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://decodellms.com/papers/swe-bench#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 2](https://arxiv.org/pdf/2310.06770v3#page=2) | [Pull request · Run tests · Changed test](https://decodellms.com/papers/swe-bench#visual-1-1) |
+
+## [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://decodellms.com/papers/swe-agent#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 4](https://arxiv.org/pdf/2405.15793v3#page=4) | [Search · View · Edit](https://decodellms.com/papers/swe-agent#visual-1-1) |
+| [Figure 5 · p. 7](https://arxiv.org/pdf/2405.15793v3#page=7) | [Same task · Full tool · Ablation](https://decodellms.com/papers/swe-agent#visual-2-1) |
+| [Figure 6 · p. 7](https://arxiv.org/pdf/2405.15793v3#page=7) | [Same task · Full tool · Ablation](https://decodellms.com/papers/swe-agent#visual-2-1) |
+| [Figure 7 · p. 8](https://arxiv.org/pdf/2405.15793v3#page=8) | [Found file · Wrong fix · Good fix](https://decodellms.com/papers/swe-agent#visual-4-1) |
+| [Figure 8 · p. 8](https://arxiv.org/pdf/2405.15793v3#page=8) | [Found file · Wrong fix · Good fix](https://decodellms.com/papers/swe-agent#visual-4-1) |
+
+## [Building Effective Agents](https://decodellms.com/papers/effective-agents#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/effective-agents#inside).
+
+## [Generative Agents: Interactive Simulacra of Human Behavior](https://decodellms.com/papers/generative-agents#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 7 · p. 10](https://arxiv.org/pdf/2304.03442v2#page=10) | [Party notes · Other facts · Reflection](https://decodellms.com/papers/generative-agents#visual-1-1) |
+| [Figure 8 · p. 14](https://arxiv.org/pdf/2304.03442v2#page=14) | [Full · No reflect · No modules](https://decodellms.com/papers/generative-agents#visual-3-1) |
+| [Figure 9 · p. 16](https://arxiv.org/pdf/2304.03442v2#page=16) | [One invite · Word spreads · Guests](https://decodellms.com/papers/generative-agents#visual-4-1) |
+
+## [StarCoder: may the source be with you!](https://decodellms.com/papers/starcoder#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 11](https://arxiv.org/pdf/2305.06161v2#page=11) | [Collected · Deduplicate · Redact](https://decodellms.com/papers/starcoder#visual-2-1) |
+
+## [DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence](https://decodellms.com/papers/deepseek-coder#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2401.14196v2#page=7) | [Code sample · Next token · Missing span](https://decodellms.com/papers/deepseek-coder#visual-2-1) |
+
+## [Competition-Level Code Generation with AlphaCode](https://decodellms.com/papers/alphacode#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 4 · p. 9](https://arxiv.org/pdf/2203.07814v1#page=9) | [Public code · Contest data · Samples](https://decodellms.com/papers/alphacode#visual-1-1) |
+| [Figure 6 · p. 16](https://arxiv.org/pdf/2203.07814v1#page=16) | [More draws · More tests · Costs](https://decodellms.com/papers/alphacode#visual-4-1) |
+
+## [Qwen2.5-Coder Technical Report](https://decodellms.com/papers/qwen25-coder#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 6](https://arxiv.org/pdf/2409.12186v3#page=6) | [General base · File stage · Repo stage](https://decodellms.com/papers/qwen25-coder#visual-1-1) |
+| [Figure 3 · p. 6](https://arxiv.org/pdf/2409.12186v3#page=6) | [General base · File stage · Repo stage](https://decodellms.com/papers/qwen25-coder#visual-1-1) |
+| [Figure 6 · p. 17](https://arxiv.org/pdf/2409.12186v3#page=17) | [Long code · Locate fact · Use fact](https://decodellms.com/papers/qwen25-coder#visual-4-1) |
+
+## [Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering](https://decodellms.com/papers/alphacodium#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 6](https://arxiv.org/pdf/2401.08500v1#page=6) | [Reflection · Tests · Candidate](https://decodellms.com/papers/alphacodium#visual-1-1) |
+
+## [Visual Instruction Tuning](https://decodellms.com/papers/llava#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 4](https://arxiv.org/pdf/2304.08485v2#page=4) | [CLIP · Projection · Vicuna](https://decodellms.com/papers/llava#visual-1-1) |
+
+## [Gemini: A Family of Highly Capable Multimodal Models](https://decodellms.com/papers/gemini#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 3](https://arxiv.org/pdf/2312.11805v5#page=3) | [Solution · Wrong sign · Verify](https://decodellms.com/papers/gemini#visual-4-1) |
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2312.11805v5#page=4) | [Gemini · Ultra/Pro · Nano](https://decodellms.com/papers/gemini#visual-1-1) |
+| [Figure 4 · p. 11](https://arxiv.org/pdf/2312.11805v5#page=11) | [More context · Next token · Recall clue](https://decodellms.com/papers/gemini#visual-2-1) |
+
+## [ColPali: Efficient Document Retrieval with Vision Language Models](https://decodellms.com/papers/colpali#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 9](https://arxiv.org/pdf/2407.01449v6#page=9) | [All patches · Pool patches · Retrieve](https://decodellms.com/papers/colpali#visual-4-1) |
+
+## [Pixtral 12B](https://decodellms.com/papers/pixtral#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2410.07073v2#page=3) | [Patches · 2D RoPE · Mask](https://decodellms.com/papers/pixtral#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2410.07073v2#page=5) | [Image · New request · Score](https://decodellms.com/papers/pixtral#visual-2-1) |
+| [Figure 5 · p. 7](https://arxiv.org/pdf/2410.07073v2#page=7) | [Question · Format rule · Parse](https://decodellms.com/papers/pixtral#visual-4-1) |
+
+## [Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models](https://decodellms.com/papers/molmo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 2](https://arxiv.org/pdf/2409.17146v2#page=2) | [PixMo · Captioning · Pointing](https://decodellms.com/papers/molmo#visual-2-1) |
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2409.17146v2#page=3) | [Full view · Cut edge · Overlap](https://decodellms.com/papers/molmo#visual-1-1) |
+| [Figure 3 · p. 3](https://arxiv.org/pdf/2409.17146v2#page=3) | [Full view · Cut edge · Overlap](https://decodellms.com/papers/molmo#visual-1-1) |
+
+## [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://decodellms.com/papers/alibi#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2108.12409v2#page=5) | [Query row · Subtract · Softmax](https://decodellms.com/papers/alibi#visual-1-1) |
+| [Figure 5 · p. 8](https://arxiv.org/pdf/2108.12409v2#page=8) | [Train 1024 · Test 2048 · Measure](https://decodellms.com/papers/alibi#visual-3-1) |
+| [Figure 6 · p. 8](https://arxiv.org/pdf/2108.12409v2#page=8) | [Train length · Longer input · Curve bend](https://decodellms.com/papers/alibi#visual-4-1) |
+| [Figure 10 · p. 23](https://arxiv.org/pdf/2108.12409v2#page=23) | [Chunk start · Same tokens · Perplexity](https://decodellms.com/papers/alibi#visual-2-1) |
+
+## [YaRN: Efficient Context Window Extension of Large Language Models](https://decodellms.com/papers/yarn#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 8](https://arxiv.org/pdf/2309.00071v3#page=8) | [8k · 32k · 128k](https://decodellms.com/papers/yarn#visual-3-1) · [Question · Old clue · Exact key](https://decodellms.com/papers/yarn#visual-4-1) |
+
+## [LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks](https://decodellms.com/papers/longbench-v2#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2412.15204v2#page=5) | [Submit · Screen · Review](https://decodellms.com/papers/longbench-v2#visual-2-1) |
+| [Figure 4 · p. 8](https://arxiv.org/pdf/2412.15204v2#page=8) | [Query · Rank chunks · Reorder](https://decodellms.com/papers/longbench-v2#visual-4-1) |
+
+## [Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach](https://decodellms.com/papers/self-route#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2407.16833v2#page=3) | [Short read · Full read · Agreement](https://decodellms.com/papers/self-route#visual-2-1) |
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2407.16833v2#page=5) | [One · Five · Ten](https://decodellms.com/papers/self-route#visual-4-1) |
+| [Figure 4 · p. 6](https://arxiv.org/pdf/2407.16833v2#page=6) | [Missed clue · Two hops · Broad topic](https://decodellms.com/papers/self-route#visual-5-1) |
+
+## [Michelangelo: Long Context Evaluations Beyond Haystacks via Latent Structure Queries](https://decodellms.com/papers/michelangelo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 12](https://arxiv.org/pdf/2409.12640v2#page=12) | [Early drop · 128K · One million](https://decodellms.com/papers/michelangelo#visual-3-1) |
+| [Figure 15 · p. 31](https://arxiv.org/pdf/2409.12640v2#page=31) | [Same reply · Near copy · Wrong reply](https://decodellms.com/papers/michelangelo#visual-4-1) |
+
+## [Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models](https://decodellms.com/papers/reinforced-reasoning-survey#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 1 · p. 5](https://arxiv.org/pdf/2501.09686v3#page=5) | [Questions · Generate · Select](https://decodellms.com/papers/reinforced-reasoning-survey#visual-1-1) |
+| [Figure 2 · p. 9](https://arxiv.org/pdf/2501.09686v3#page=9) | [Propose · Evaluate · Update](https://decodellms.com/papers/reinforced-reasoning-survey#visual-2-1) |
+| [Figure 5 · p. 22](https://arxiv.org/pdf/2501.09686v3#page=22) | [Define test · Hold budget · Inspect](https://decodellms.com/papers/reinforced-reasoning-survey#visual-4-1) |
+
+## [Reasoning Language Models: A Blueprint](https://decodellms.com/papers/reasoning-blueprint#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 5 · p. 8](https://arxiv.org/pdf/2501.11223v5#page=8) | [Scheme · Operators · Pipeline](https://decodellms.com/papers/reasoning-blueprint#visual-1-1) |
+
+## [s1: Simple test-time scaling](https://decodellms.com/papers/s1#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2501.19393v3#page=3) | [Questions · Three tests · Fine-tune](https://decodellms.com/papers/s1#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2501.19393v3#page=5) | [Fixed budget · One trace · Many traces](https://decodellms.com/papers/s1#visual-2-1) |
+| [Figure 6 · p. 8](https://arxiv.org/pdf/2501.19393v3#page=8) | [Short budget · Extra check · Long budget](https://decodellms.com/papers/s1#visual-4-1) |
+
+## [Kimi k1.5: Scaling Reinforcement Learning with LLMs](https://decodellms.com/papers/kimi-k15#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 6 · p. 14](https://arxiv.org/pdf/2501.12599v4#page=14) | [Correctness · Token cost · Budget fit](https://decodellms.com/papers/kimi-k15#visual-4-1) |
+| [Figure 7 · p. 14](https://arxiv.org/pdf/2501.12599v4#page=14) | [Long solver · Keep short · Train short](https://decodellms.com/papers/kimi-k15#visual-2-1) · [Correctness · Token cost · Budget fit](https://decodellms.com/papers/kimi-k15#visual-4-1) |
+
+## [LIMO: Less is More for Reasoning](https://decodellms.com/papers/limo#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2502.03387v3#page=4) | [Initial pool · Four tries · 32 tries](https://decodellms.com/papers/limo#visual-1-1) |
+| [Figure 8 · p. 10](https://arxiv.org/pdf/2502.03387v3#page=10) | [Same recipe · New base · More data](https://decodellms.com/papers/limo#visual-4-1) |
+
+## [Demystifying Long Chain-of-Thought Reasoning in LLMs](https://decodellms.com/papers/long-cot#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2502.03373v1#page=5) | [Answer check · Correct path · Wrong path](https://decodellms.com/papers/long-cot#visual-1-1) |
+| [Figure 7 · p. 9](https://arxiv.org/pdf/2502.03373v1#page=9) | [Answer · Trace · Behavior](https://decodellms.com/papers/long-cot#visual-4-1) |
+| [Figure 8 · p. 9](https://arxiv.org/pdf/2502.03373v1#page=9) | [Answer · Trace · Behavior](https://decodellms.com/papers/long-cot#visual-4-1) |
+
+## [GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers](https://decodellms.com/papers/gptq#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 4](https://arxiv.org/pdf/2210.17323v2#page=4) | [Inputs · Curvature · Compensate](https://decodellms.com/papers/gptq#visual-1-1) |
+| [Figure 3 · p. 9](https://arxiv.org/pdf/2210.17323v2#page=9) | [3-bit grid · Memory · Quality](https://decodellms.com/papers/gptq#visual-4-1) |
+
+## [AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration](https://decodellms.com/papers/awq#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2306.00978v6#page=3) | [Direct round · FP16 subset · Scaled](https://decodellms.com/papers/awq#visual-2-1) |
+| [Figure 8 · p. 10](https://arxiv.org/pdf/2306.00978v6#page=10) | [Calibration · Check result · Speed check](https://decodellms.com/papers/awq#visual-4-1) |
+| [Figure 9 · p. 10](https://arxiv.org/pdf/2306.00978v6#page=10) | [Calibration · Check result · Speed check](https://decodellms.com/papers/awq#visual-4-1) |
+| [Figure 10 · p. 11](https://arxiv.org/pdf/2306.00978v6#page=11) | [Low bits · TinyChat · Jetson Orin](https://decodellms.com/papers/awq#visual-3-1) |
+
+## [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://decodellms.com/papers/vllm#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 6 · p. 6](https://arxiv.org/pdf/2309.06180v1#page=6) | [Token index · Block table · GPU slot](https://decodellms.com/papers/vllm#visual-1-1) |
+| [Figure 12 · p. 10](https://arxiv.org/pdf/2309.06180v1#page=10) | [Less waste · Larger batch · Throughput](https://decodellms.com/papers/vllm#visual-3-1) |
+| [Figure 13 · p. 10](https://arxiv.org/pdf/2309.06180v1#page=10) | [Less waste · Larger batch · Throughput](https://decodellms.com/papers/vllm#visual-3-1) |
+| [Figure 19 · p. 13](https://arxiv.org/pdf/2309.06180v1#page=13) | [Workload · Few requests · Busy batch](https://decodellms.com/papers/vllm#visual-4-1) |
+
+## [Fast Inference from Transformers via Speculative Decoding](https://decodellms.com/papers/speculative-decoding#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 3](https://arxiv.org/pdf/2211.17192v2#page=3) | [One accept · Two accepts · Three accept](https://decodellms.com/papers/speculative-decoding#visual-2-1) |
+
+## [MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://decodellms.com/papers/medusa#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 7](https://arxiv.org/pdf/2401.10774v3#page=7) | [Vicuna 7B · MEDUSA-1 · MEDUSA-2](https://decodellms.com/papers/medusa#visual-3-1) |
+| [Figure 4 · p. 8](https://arxiv.org/pdf/2401.10774v3#page=8) | [Tree budget · High rank · Low rank](https://decodellms.com/papers/medusa#visual-4-1) |
+
+## [The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale](https://decodellms.com/papers/fineweb#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 3 · p. 5](https://arxiv.org/pdf/2406.17557v2#page=5) | [Web mixture · Across dates · Within date](https://decodellms.com/papers/fineweb#visual-1-1) |
+| [Figure 4 · p. 5](https://arxiv.org/pdf/2406.17557v2#page=5) | [Web mixture · Across dates · Within date](https://decodellms.com/papers/fineweb#visual-1-1) |
+| [Figure 11 · p. 9](https://arxiv.org/pdf/2406.17557v2#page=9) | [FineWeb · Web-Edu · 4-way chance](https://decodellms.com/papers/fineweb#visual-3-1) |
+
+## [Measuring Massive Multitask Language Understanding](https://decodellms.com/papers/mmlu#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 6 · p. 6](https://arxiv.org/pdf/2009.03300v3#page=6) | [One model · STEM · Social sci](https://decodellms.com/papers/mmlu#visual-2-1) |
+| [Figure 8 · p. 7](https://arxiv.org/pdf/2009.03300v3#page=7) | [Letter score · Correctness · Calibration](https://decodellms.com/papers/mmlu#visual-4-1) |
+
+## [GPQA: A Graduate-Level Google-Proof Q&A Benchmark](https://decodellms.com/papers/gpqa#inside)
+
+No numbered figure is used here. [Explore the teaching examples](https://decodellms.com/papers/gpqa#inside).
+
+## [Instruction-Following Evaluation for Large Language Models](https://decodellms.com/papers/ifeval#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 2 · p. 5](https://arxiv.org/pdf/2311.07911v1#page=5) | [Strict full · Loose full · Strict part](https://decodellms.com/papers/ifeval#visual-3-1) |
+
+## [On the Measure of Intelligence](https://decodellms.com/papers/arc#inside)
+
+| Paper figure | Interactive explanation |
+|---|---|
+| [Figure 4 · p. 48](https://arxiv.org/pdf/1911.01547v2#page=48) | [Cells · Objects · Geometry](https://decodellms.com/papers/arc#visual-1-1) |
+| [Figure 5 · p. 48](https://arxiv.org/pdf/1911.01547v2#page=48) | [Cells · Objects · Geometry](https://decodellms.com/papers/arc#visual-1-1) |

@@ -1,0 +1,185 @@
+{
+  "id": "self-consistency",
+  "name": "Self-Consistency",
+  "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+  "authors": "Xuezhi Wang et al.",
+  "concept": "Answer aggregation",
+  "headline": "Can different reasoning paths agree on an answer?",
+  "intro": "A food stall starts with 18 apples, sells 7 and receives another 4. You can work forward through the transactions or combine both changes first. If a model tries both, should it keep the most fluent explanation or count where the attempts land?",
+  "sections": [
+    [
+      "Give the same question several chances",
+      "A chain of thought is a written sequence of intermediate reasoning. Prompt the model with a few sample problems solved step by step, then ask it about the apples. A greedy decoder keeps the most likely next token each time, producing one answer. A sampling decoder draws tokens from its probability distribution, so separate attempts can choose different paths through the same question.",
+      "Reuse the same model and prompt each time. Diversity comes from the decoding random draws.",
+      "fork",
+      [
+        "Apple count",
+        "Work ahead",
+        "Net change"
+      ],
+      [
+        "Present the same transactions and the same worked examples on every attempt.",
+        "One sampled path subtracts seven first and then adds four.",
+        "Another sampled path calculates a net loss of three before subtracting."
+      ]
+    ],
+    [
+      "Extract a final answer from each path",
+      "One answer ends with “15 apples” after writing 18 − 7 = 11 and 11 + 4 = 15. Another says “15” after combining −7 + 4 first. The count needs those two endings to refer to the same answer. Extract the final answer in a consistent format before counting. In the arithmetic experiments the outputs follow a recognizable answer pattern learned from the prompt examples.",
+      "Answer normalization matters when unit labels or formatting differ. Open-ended responses offer fewer clean boundaries for a vote.",
+      "flow",
+      [
+        "Reasoning",
+        "Read end",
+        "15 apples"
+      ],
+      [
+        "Generate an explanation that carries the two changes through to a result.",
+        "Read the result from the final answer field instead of counting intermediate numbers.",
+        "Treat a bare fifteen and fifteen apples as equivalent answers here."
+      ]
+    ],
+    [
+      "Keep the answer with most support",
+      "Suppose five sampled paths produce final answers 15, 15, 13, 15 and 21. Three outputs support 15, so it wins. The winning answer may have no single dominant explanation. One path can group all costs first while another works chronologically. Self-consistency uses the separate outputs to estimate how much support the model assigns to each answer across the paths it sampled.",
+      "A repeated mistake can win too. The model has provided votes, with no external arithmetic check involved.",
+      "merge",
+      [
+        "Three 15s",
+        "Others",
+        "Answer 15"
+      ],
+      [
+        "Group all outputs with the same final value, regardless of explanation wording.",
+        "One answer gives thirteen and another gives twenty-one, creating two smaller groups.",
+        "Return fifteen because its group has the largest count in this sample."
+      ]
+    ],
+    [
+      "Why count answers instead of explanations?",
+      "Think of a run as drawing both a reasoning path and an answer. In principle the probability of an answer comes from summing over every path that reaches it. An actual run sees only the sampled paths, so it estimates this quantity by counting. The paper compares plain voting with weighting by the probability of an output, including a version that normalizes for output length.",
+      "Output likelihood includes many choices of words that need not indicate arithmetic correctness. The reported experiments often found simple voting competitive with weighting.",
+      "merge",
+      [
+        "Path A",
+        "Path B",
+        "Vote 15"
+      ],
+      [
+        "The chronological solution reaches fifteen by applying each change in order.",
+        "The grouped solution reaches the same value by adding the signed changes.",
+        "Both trajectories add mass to the same answer under the vote."
+      ],
+      3,
+      "§2, Table 1"
+    ],
+    [
+      "Separate sampling from ranking",
+      "Sample-and-rank can generate as many outputs as self-consistency yet select a different result. It rewards one highly rated completion. Self-consistency groups completions by answer first. Beam search often keeps several sequences that share the same early words, so additional beams are less likely to explore independent ideas. A collection of different verbal starts can still entail the same underlying mistake.",
+      "The paper tests different sampling methods and compares beam search and other ensembles. There is no requirement for independent solvers.",
+      "fork",
+      [
+        "Same prompt",
+        "Rank one",
+        "Vote group"
+      ],
+      [
+        "Draw several outputs under one fixed language model and question prompt.",
+        "A ranker selects one output based on the score for that completion.",
+        "Answer voting combines multiple outputs that arrive at the same final result."
+      ],
+      7,
+      "§3.4, Figure 3 and Table 6"
+    ],
+    [
+      "How large were the measured gains?",
+      "The arithmetic comparison applies the same chain-of-thought prompts with two decoding approaches. With PaLM-540B, GSM8K accuracy increases from 56.5% to 74.4%, MAWPS from 79.0% to 86.6%, and MultiArith from 94.7% to 99.3%. Those datasets reward a final answer that can be matched to a reference. The paper also reports results for commonsense, language and symbolic tasks.",
+      "An extra sample is an extra generated completion. A fair deployment comparison should account for latency, tokens and the amount of diversity a model produces.",
+      "grid",
+      [
+        "GSM8K",
+        "MAWPS",
+        "MultiArith"
+      ],
+      [
+        "PaLM gains seventeen point nine accuracy points on GSM8K word problems.",
+        "It gains seven point six accuracy points in the MAWPS comparison.",
+        "It gains four point six accuracy points on the already strong MultiArith baseline."
+      ],
+      5,
+      "§3.2, Table 2"
+    ],
+    [
+      "What does confidence from agreement tell you?",
+      "If twenty sampled outputs disagree widely, one answer may win by a small margin. The paper examines how agreement correlates with accuracy on GSM8K. Higher agreement can be a useful diagnostic. It cannot certify truth for a question with a common false premise or for a prompt that teaches the same faulty shortcut in every path. Repeated samples estimate the model’s distribution under this prompt.",
+      "If the same mistake attracts most of that distribution, more sampling makes the mistaken vote more stable. External evidence can still be needed.",
+      "filter",
+      [
+        "Sample",
+        "Tally",
+        "Flag doubt"
+      ],
+      [
+        "Generate several attempts to expose uncertainty that a single completion would hide.",
+        "Count the leading result and inspect how much the alternatives divide support.",
+        "Use repeated agreement as a cue while checking whether paths share assumptions."
+      ],
+      8,
+      "§3.5, Figure 5"
+    ]
+  ],
+  "aside": [
+    "How does the vote estimate probability?",
+    "If three of five paths end at fifteen, its empirical share is 3 divided by 5, or 60%. This estimates the chance that a draw under these decoding settings ends at fifteen."
+  ],
+  "takeaway": "Self-consistency samples several reasoning paths and chooses the final answer with the most support across them.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "GSM8K accuracy",
+      "PaLM-540B with greedy chain of thought",
+      "56.5%"
+    ],
+    [
+      "GSM8K accuracy",
+      "Same model and prompt with self-consistency",
+      "74.4%"
+    ],
+    [
+      "MAWPS accuracy",
+      "Same comparison",
+      "79.0% to 86.6%"
+    ],
+    [
+      "MultiArith accuracy",
+      "Same comparison",
+      "94.7% to 99.3%"
+    ]
+  ],
+  "everyday": [
+    "Can two grocery counts confirm the total?",
+    "One helper counts four baskets separately and another tallies the shelves as a whole. A third counts one basket twice.",
+    "Matching totals can outweigh one stray count. If everyone double-counts the same basket, agreement cannot find that shared error."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Baskets",
+      "Shelves",
+      "Total"
+    ],
+    [
+      "Count by basket",
+      "Count by shelf",
+      "Compare the final totals"
+    ]
+  ],
+  "check": [
+    "Seven samples say 24 and three say 18. All seven assume that two identical sale signs refer to separate sales. Is the vote enough to trust 24?",
+    "The vote estimates which answer this model favors. If the signs describe the same sale, the seven paths have a shared error. Verify the premise or revise the prompt before trusting the tally."
+  ]
+}

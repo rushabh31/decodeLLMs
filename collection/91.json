@@ -1,0 +1,180 @@
+{
+  "id": "gptq",
+  "name": "GPTQ",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers",
+  "authors": "Elias Frantar et al.",
+  "concept": "Second-order weight quantization",
+  "headline": "Can nearby weights repair a rounding error?",
+  "intro": "When a giant language model’s weights must fit in fewer bits, how can changing one remaining number help repair a rounded one?",
+  "sections": [
+    [
+      "Use fewer marks on the ruler",
+      "A neural layer multiplies inputs by learned weights. Imagine a weight of 1.4 and an allowed ruler with marks at 0, 1 and 2. Quantization stores the nearest mark using fewer bits. The new weight of 1 takes less space and changes the product. GPTQ asks how to choose the other stored weights so the layer’s output remains close to the original on representative inputs.",
+      "The goal is a small change in outputs, measured using calibration examples.",
+      "flow",
+      [
+        "Real weight",
+        "Round weight",
+        "Change"
+      ],
+      [
+        "Read the real-valued weight from the trained model layer.",
+        "Map it to the closest representable step on a small grid.",
+        "Compare the resulting layer output with that from the original weight."
+      ]
+    ],
+    [
+      "Repair a rounded term with a related term",
+      "For a toy row with weights 1.4 and 0.6, suppose both inputs equal 1 on one calibration example. The original output is 2. If the first weight rounds to 1 while the second stays at 0.6, the output becomes 1.6. Moving the unrounded second weight up to 1 restores 2 on that example. With thousands of inputs the same idea becomes a least-squares problem.",
+      "This toy uses one correlated pair, so the exact cancellation need not hold on new inputs.",
+      "merge",
+      [
+        "Rounded term",
+        "Adjust term",
+        "Output"
+      ],
+      [
+        "Round the first coefficient and measure the resulting output difference.",
+        "Adjust a remaining coefficient whose input can offset the difference.",
+        "Check whether both terms together recover the original output value."
+      ]
+    ],
+    [
+      "Work through a layer at a time",
+      "A large Transformer can be compressed without training it from scratch. GPTQ records layer inputs from a small calibration set, rounds weights and corrects remaining weights as it progresses. Once one layer or block is compressed, the examples move through the altered model to prepare the next part. The model can later read compressed weights and unpack them inside a computation kernel.",
+      "Weight compression and activation precision are separate choices.",
+      "route",
+      [
+        "Calibrate",
+        "Quantize",
+        "Generate"
+      ],
+      [
+        "Feed representative input sequences through the current partially compressed model.",
+        "Compress the current weights using the measured structure of its inputs.",
+        "Use a kernel that reads packed weights during text generation."
+      ]
+    ],
+    [
+      "Measure sensitivity from the input matrix",
+      "The layer objective compares the original outputs WX with the compressed outputs WqX across calibration columns X. The squared difference is quadratic, and its curvature for one row is proportional to XXᵀ. This matrix says which input channels tend to vary together and which output deviations are expensive. The inverse curvature supplies directions for compensating after a weight is rounded. Damping helps when the sample statistics are ill-conditioned.",
+      "The statistics come from input activations instead of annotations.",
+      "stack",
+      [
+        "Inputs",
+        "Curvature",
+        "Compensate"
+      ],
+      [
+        "Collect activation vectors for the layer across a calibration sample.",
+        "Use their cross-products to estimate the curvature of output error.",
+        "Use inverse curvature to redistribute the effect of rounding a weight."
+      ],
+      4,
+      "Equation 2, Figure 2"
+    ],
+    [
+      "Quantize a shared column order in blocks",
+      "Earlier Optimal Brain Quantization greedily chose which weight to round for each row. GPTQ uses the same column order across rows so they can share curvature operations. It groups updates into blocks, applies immediate corrections within a block and then sends the accumulated correction to remaining columns. The algorithm uses a Cholesky factor to make updates numerically stable at larger model sizes.",
+      "These changes make a second-order approximation practical on large Transformers.",
+      "route",
+      [
+        "Next column",
+        "Inner block",
+        "Later cols"
+      ],
+      [
+        "All rows process a shared next column in parallel.",
+        "Maintain local corrections while quantizing weights inside the current block.",
+        "Apply accumulated errors to the later columns in a batched update."
+      ],
+      5,
+      "Algorithm 1"
+    ],
+    [
+      "Read timing under its actual configuration",
+      "Table 6 reports OPT-175B generation latency at batch size one and sequence length 128. With A100 GPUs, FP16 averages 230 ms per token across five GPUs, while three-bit GPTQ takes 71 ms per token on one. On A6000 hardware the table reports 589 ms versus 130 ms and eight versus two GPUs. These are distinct configurations with a kernel that dynamically unpacks weights.",
+      "The latency ratios apply to this memory-bound generation setting.",
+      "merge",
+      [
+        "Packed bits",
+        "Kernel",
+        "Measured ms"
+      ],
+      [
+        "Load fewer bytes of weight data during token generation.",
+        "Decode the weight values inside the matrix-vector computation kernel.",
+        "Report per-token latency together with GPU models and counts."
+      ],
+      8,
+      "Table 6"
+    ],
+    [
+      "Calibrate before trusting an aggressive bit width",
+      "A three-bit grid has only eight codes per quantization group, so a poorly chosen scale or unrepresentative calibration inputs can produce conspicuous errors. The paper compares perplexity and zero-shot accuracy as well as speed, and observes larger degradation for naive rounding at three bits on many models. Evaluate the compressed model on the workload you care about. A configuration that saves memory can still alter its outputs.",
+      "Grouped quantization and bit width trade storage against representation error.",
+      "fork",
+      [
+        "3-bit grid",
+        "Memory",
+        "Quality"
+      ],
+      [
+        "Each three-bit code chooses among eight representable values per group.",
+        "Compression reduces weight traffic, especially during small-batch generation.",
+        "Use held-out text and tasks to measure changes in behavior."
+      ],
+      9,
+      "Figure 3, Table 7"
+    ]
+  ],
+  "aside": [
+    "A toy reconstruction loss",
+    "On an input [1, 1], changing [1.4, 0.6] to [1, 0.6] changes the output from 2 to 1.6. Its squared error is 0.16. Adjusting the second coefficient to 1 makes that example’s error zero."
+  ],
+  "takeaway": "GPTQ uses calibration-dependent corrections to quantize large model weights with low layer reconstruction error.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "OPT-175B compression time",
+      "One A100, Table 2",
+      "4.2 hours"
+    ],
+    [
+      "A100 decode latency",
+      "FP16 versus GPTQ 3 bit",
+      "230 versus 71 ms/token"
+    ],
+    [
+      "A6000 decode latency",
+      "FP16 versus GPTQ 3 bit",
+      "589 versus 130 ms/token"
+    ]
+  ],
+  "everyday": [
+    "Can an estimate preserve the dinner bill?",
+    "Round each of two subtotals to whole dollars. One moves down and the other can move up.",
+    "Adjust the second entry while watching the total. You can preserve this bill even when one subtotal changes."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Round",
+      "Adjust",
+      "Total"
+    ],
+    [
+      "Round the first subtotal",
+      "Adjust the second subtotal",
+      "Check the total again"
+    ]
+  ],
+  "check": [
+    "If the two input channels switch from equal values to opposite signs, will the same compensation necessarily work?",
+    "No. Corrections depend on the activation patterns used for calibration. Adding to the other weight can compound the first error when the channels take opposite signs."
+  ]
+}

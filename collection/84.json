@@ -1,0 +1,180 @@
+{
+  "id": "michelangelo",
+  "name": "Michelangelo",
+  "title": "Michelangelo: Long Context Evaluations Beyond Haystacks via Latent Structure Queries",
+  "authors": "Kiran Vodrahalli et al.",
+  "concept": "Long-context evaluation",
+  "headline": "Can a model find the original reply?",
+  "intro": "A long chat contains two poems about trains and a riddle about trains. Can a model copy the second train poem without mixing the replies?",
+  "sections": [
+    [
+      "Read the request inside the request",
+      "Imagine a conversation in which a writer first asks for a train poem, next asks for a train riddle and then requests another train poem. The last user asks for the second train poem. First look for responses to train prompts, then keep only the poems. Now count the poems in the order they appeared. The object to return is an earlier reply, even if the model could write a better poem now.",
+      "The term second applies only after both filters.",
+      "filter",
+      [
+        "Topic",
+        "Form",
+        "Ordinal"
+      ],
+      [
+        "Keep requests about trains and preserve their chronological order.",
+        "Keep the poems while leaving the train riddle behind.",
+        "Count the remaining replies from the beginning of the chat."
+      ]
+    ],
+    [
+      "Keep each prompt and reply together",
+      "Each earlier turn has two parts. A request gives the writing form and topic. The reply gives the text to recover. Copying the second occurrence of the word train could land on a request or on a line inside a poem. Instead, treat the request as the address of the reply and use the order of matching turns to resolve which address the final user meant.",
+      "This is the coreference puzzle in MRCR.",
+      "search",
+      [
+        "Request",
+        "Paired reply",
+        "Copy"
+      ],
+      [
+        "Find the earlier request that matches all the given clues.",
+        "Move from that request to the reply paired with it.",
+        "Return the earlier reply rather than generating another train poem."
+      ]
+    ],
+    [
+      "Separate finding from copying",
+      "Suppose the correct reply begins with the line Night trains cross the bridge. The model may find the right reply and accidentally omit the word night. The test then needs to distinguish a nearly correct copy from selection of the wrong reply. An approximate string similarity score gives some credit for overlap. A marker supplied in the query helps identify where the model’s copied text begins.",
+      "A polished paraphrase can still score below a faithful copy.",
+      "flow",
+      [
+        "Marker",
+        "Copied text",
+        "Similarity"
+      ],
+      [
+        "Find the requested marker at the start of the response.",
+        "Read the output following the marker as the attempted copy.",
+        "Compare the attempt with the reply stored in the conversation."
+      ]
+    ],
+    [
+      "Hide an ordered collection in the conversation",
+      "The paper frames this task as a latent structure query. The chat presents prose, but the evaluator knows the structure underneath it. Treat topic and writing form as keys to an ordered list of replies. The train poet’s query selects one list and then its second entry. Generating similar requests with overlapping keys means that a salient phrase alone can point to more than one answer.",
+      "Latent List and IDK probe other tasks in the same framework.",
+      "stack",
+      [
+        "Topic",
+        "Writing form",
+        "Ordered list"
+      ],
+      [
+        "Group the requests by their recurring topics across the transcript.",
+        "Within each topic separate the writing forms used by requesters.",
+        "Keep an ordered list of replies for each matching pair."
+      ],
+      10,
+      "§3.1.2"
+    ],
+    [
+      "Build a test across several context budgets",
+      "The authors place requests and model-written outputs into long synthetic conversations. For measurement they provide cumulative subsets up to 32K, 128K and one million tokens. Overlapping context buckets can be normalized so the shortest examples do not gain extra weight simply by appearing in several subsets. Few-shot demonstrations use short examples to teach the same task before the longer context is presented.",
+      "A cumulative curve mixes all examples up to the stated length.",
+      "stack",
+      [
+        "32K",
+        "128K",
+        "One million"
+      ],
+      [
+        "Start with the shorter examples when developing the test.",
+        "Add longer contexts while tracking the overlap in prior buckets.",
+        "Normalize repeated buckets to retain a comparable length distribution."
+      ],
+      11,
+      "§3.2–3.3"
+    ],
+    [
+      "Read the length curve as cumulative evidence",
+      "Figure 3 plots mean MRCR score up to successive context lengths. Gemini models lead the illustrated comparison at 128K tokens. Figure 6 extends the Gemini comparison to one million, where the authors describe a leveling after the early decline. The leading model family differs across the companion tasks, so a high MRCR rank gives only partial evidence about other forms of long-context reasoning.",
+      "Model versions and prompt format matter when interpreting the chart.",
+      "route",
+      [
+        "Early drop",
+        "128K",
+        "One million"
+      ],
+      [
+        "Several model curves deteriorate well before the longest supported input.",
+        "Compare the tested families at the same cumulative context length.",
+        "The longest reported plot covers Gemini models rather than every family."
+      ],
+      12,
+      "Figure 3, §4.1"
+    ],
+    [
+      "Treat the scoring rule as part of the task",
+      "Choosing a random reply can earn a little similarity credit even without resolving the reference. Appendix B estimates about 4% on MRCR for a baseline that picks uniformly from all earlier replies. That baseline depends on how many replies appear and how alike they are. A different scoring rule, such as binary exact match, would change this baseline as well as the meaning of small score changes.",
+      "The benchmark tests text reproduction under structured distractors, with limited claims about general reasoning.",
+      "fork",
+      [
+        "Same reply",
+        "Near copy",
+        "Wrong reply"
+      ],
+      [
+        "A faithful copy reproduces the target and earns full similarity credit.",
+        "Copying most of the target can still earn partial credit.",
+        "The wrong reply can overlap with the target by chance."
+      ],
+      31,
+      "Appendix B.1.1, Figure 15"
+    ]
+  ],
+  "aside": [
+    "A toy ordinal calculation",
+    "If the matching request positions are 3, 9 and 12, the second match is position 9. Count after filtering by both topic and form."
+  ],
+  "takeaway": "Michelangelo tests long contexts by requiring operations such as ordered lookup over information hidden in ordinary text.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Chance similarity",
+      "MRCR random earlier reply",
+      "About 4%"
+    ],
+    [
+      "Leading models at 128K",
+      "Cumulative MRCR curves in Figure 3",
+      "Gemini models lead"
+    ],
+    [
+      "Rank agreement",
+      "MRCR vs IDK over ten models at 128K",
+      "Spearman 0.043"
+    ]
+  ],
+  "everyday": [
+    "Which receipt did you mean?",
+    "Your inbox has a train receipt, a bus receipt and another train receipt. A friend asks for the second train receipt.",
+    "Filter by train first, then count the retained receipts in their original order."
+  ],
+  "tile": [
+    "filter",
+    [
+      "Inbox",
+      "Train",
+      "Second"
+    ],
+    [
+      "Open the saved receipts",
+      "Keep just the train receipts",
+      "Return the second train receipt"
+    ]
+  ],
+  "check": [
+    "The train riddle is moved earlier. Does the requested reply change?",
+    "The ordinal is computed among train poems, so moving a riddle leaves their order and the selected reply unchanged."
+  ]
+}

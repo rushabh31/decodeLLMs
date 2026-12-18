@@ -36,10 +36,10 @@
   const alphabetical = new Intl.Collator('en',{numeric:true,sensitivity:'base'})
   const normalize = value => value.normalize('NFKD').replace(/\p{Mark}/gu,'').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim()
   const papers = cards.map(node => {
-    const {id,year,category,keywords} = node.dataset
+    const {id,year,category,keywords,topic,number} = node.dataset
     const name = node.querySelector('h2').textContent
     const search = normalize([name,id,node.querySelector('p').textContent,year,category,keywords,node.querySelector('.concept').textContent].join(' '))
-    return {node,id,year,category,name,search,bookmark:node.querySelector('button')}
+    return {node,id,year,category,topic,number:+number,name,search,bookmark:node.querySelector('button')}
   })
   // Distinguish short names like Ho from “how”, and RAG from “average”.
   const wholeWords=new Set(papers.filter(p=>p.id.length<=3).map(p=>p.id))
@@ -112,17 +112,18 @@
   function filter(){
     const [query,category,year,order] = inputs.map(control=>control.value)
     const terms=normalize(query).split(' ')
-    if(order!==sort){
-      ordered=order?[...papers].sort(sorts[order]):papers
+    const key=order||((category==='LLM Top 100'||papers.some(p=>category&&p.topic===category))?'collection':'')
+    if(key!==sort){
+      ordered=order?[...papers].sort(sorts[order]):key?[...papers].sort((a,b)=>a.number-b.number):papers
       $('cards').append(...ordered.map(p=>p.node))
-      sort=order
+      sort=key
     }
     const noSaved=savedOnly && $('savedCount').hidden
     const active=Boolean(query||category||year)
     visible=[]
     for(const paper of ordered){
       const match=(!savedOnly||saved.has(paper.id)) &&
-        (!category||paper.category===category) &&
+        (!category||paper.category===category||paper.topic===category||(category==='LLM Top 100'&&paper.number)) &&
         (!year||paper.year===year) &&
         terms.every(word=>matches(paper.search,word))
       paper.node.hidden=!match

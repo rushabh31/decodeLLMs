@@ -1,0 +1,187 @@
+{
+  "id": "verify-step-by-step",
+  "name": "Let’s Verify Step by Step",
+  "title": "Let’s Verify Step by Step",
+  "authors": "Hunter Lightman et al.",
+  "concept": "Process supervision",
+  "headline": "Can a grader catch the first wrong step?",
+  "intro": "A student adds the wrong numbers and then makes a second error that happens to land on the right answer. A final-answer checker accepts it. This paper asks whether a model trained to grade each step can pick more dependable solutions.",
+  "sections": [
+    [
+      "Compare two solutions with the same number",
+      "Suppose a homework problem asks how many stickers remain after taking five from three packs of four. One solution computes 12 and then subtracts five for seven. Another says three times four equals 13, then incorrectly claims 13 minus five equals seven. Both finish at seven, but only one provides valid arithmetic. An outcome label records just the final result.",
+      "Checking the whole result is cheap when there is an answer key. It can hide two mistakes that cancel in the final answer.",
+      "fork",
+      [
+        "Sticker task",
+        "Valid trace",
+        "Lucky trace"
+      ],
+      [
+        "Ask the same sticker question and collect two worked solutions to inspect.",
+        "The first reaches seven by using the correct intermediate total of twelve.",
+        "The second also reaches seven, with faulty multiplication and subtraction along the way."
+      ]
+    ],
+    [
+      "Mark each step so an error has a location",
+      "With process supervision, a reviewer judges steps as correct, incorrect or ambiguous. On the second sticker trace, the first multiplication can receive an incorrect tag even though the final answer is right. The paper trains a process reward model, or PRM, to predict these judgments. It gives a score after it reads the part of the solution under inspection.",
+      "A neutral label lets reviewers preserve ambiguity. The scheme distinguishes a subtle or inconclusive step from a clearly invalid operation.",
+      "tokens",
+      [
+        "Multiply",
+        "Check step",
+        "Subtract"
+      ],
+      [
+        "Find the first line where the solution states its intermediate calculation.",
+        "Attach a step label that gives the error an explicit place in the trace.",
+        "Continue reading enough of the solution to understand how the mistake propagated."
+      ]
+    ],
+    [
+      "Pick among several finished solutions",
+      "A generator writes several possible solutions and a separate reward model ranks them. Suppose the valid sticker solution gets step scores 0.95 and 0.96. Multiplying gives about 0.91. If the lucky solution gets 0.25 for its first step and 0.8 for its second, its product is only 0.20. The grader selects the higher-ranked attempt.",
+      "This method improves which answer we choose from a set. The generator has to produce a strong candidate before the grader can select it.",
+      "filter",
+      [
+        "Candidates",
+        "Products",
+        "Best score"
+      ],
+      [
+        "Ask one generator to produce several distinct worked answers to the question.",
+        "Compute a whole-answer score from the estimated correctness of its steps.",
+        "Choose the answer with the largest score under the process reward model."
+      ]
+    ],
+    [
+      "Train the model to stop and score at boundaries",
+      "The authors fine-tune their generator for a newline-delimited step format so reviewers and models can identify step boundaries reliably. The process model predicts label tokens at the end of those steps. At inference a single model pass yields estimates for each boundary. Under their chosen scoring rule, multiply the step correctness probabilities to rank full candidate answers.",
+      "The product penalizes a single bad step and can also favor shorter solutions with fewer chances to lose score. The appendix tests alternative aggregations.",
+      "flow",
+      [
+        "Newline",
+        "Step label",
+        "Product"
+      ],
+      [
+        "A newline marks the point where one instruction-sized reasoning step ends.",
+        "The reward model estimates a label distribution after reading each step boundary.",
+        "Multiply step scores to compare complete solutions from the same generator."
+      ],
+      6,
+      "§2.5, Figure 2 and PRM scoring"
+    ],
+    [
+      "Spend annotation time on plausible mistakes",
+      "Most randomly selected completions may be easy for the current grader to classify. During data collection, the authors prioritize convincing wrong answers. These have a high score from the current process reward model even though their final answer is wrong. Such examples reveal where the grader is overconfident and can teach it to distinguish a subtle mistake from a good derivation.",
+      "The study releases PRM800K, around 800,000 step labels across 75,000 solutions to 12,000 problems. The selection affects which kinds of reasoning faults reviewers see.",
+      "filter",
+      [
+        "Many drafts",
+        "High score",
+        "Wrong answer"
+      ],
+      [
+        "Generate candidate solutions before deciding which ones deserve an expensive human label.",
+        "Retain plausible candidates that the current grader ranks unexpectedly high.",
+        "Give reviewers convincing mistakes so the next grader can learn the difference."
+      ],
+      5,
+      "§2.4, active learning"
+    ],
+    [
+      "Compare graders at a fixed generation budget",
+      "On the study’s subset of MATH test problems, both reward models rank responses generated for the same question. At best-of-1,860 the process reward model solves 78.2%, outcome supervision solves 72.4%, and voting for the most common answer solves 69.6%. The process model also gains more from a larger pool of candidates in the reported curves.",
+      "This is selection among 1,860 outputs per question, with a cost very different from single-answer generation. The result depends on the generator and test subset.",
+      [
+        "bars",
+        [
+          78.2,
+          72.4,
+          69.6
+        ]
+      ],
+      [
+        "Process",
+        "Outcome",
+        "Vote"
+      ],
+      [
+        "Process supervision solved 78.2 percent of problems at best-of-1,860 in the study.",
+        "The outcome-supervised ranker reached 72.4 percent at the same selection budget.",
+        "Majority voting reached 69.6 percent from the same number of sampled responses."
+      ],
+      7,
+      "§3, Figure 3"
+    ],
+    [
+      "Separate label quality from label granularity",
+      "The main process and outcome models use different training collections. To isolate supervision, the authors run a smaller controlled comparison with the same generated solutions. Their large process model acts as a labeling oracle and can supply either fine-grained labels or one outcome label. They also compare against automated checks of final answers, which may accidentally accept invalid derivations.",
+      "The control helps test whether more localized feedback matters. An automated labeler is still a proxy for human judgment, and solving math remains a specific domain.",
+      "fork",
+      [
+        "Same traces",
+        "Step labels",
+        "Single label"
+      ],
+      [
+        "Use the same candidate solutions so their difficulty cannot explain the comparison.",
+        "Train one model from labels assigned across the steps of each solution.",
+        "Collapse supervision to one judgment for the alternative outcome model."
+      ],
+      9,
+      "§4.2, controlled supervision comparisons"
+    ]
+  ],
+  "aside": [
+    "A weak step can dominate the product",
+    "Three scores of 0.99, 0.99 and 0.30 multiply to about 0.29. The low score has a much larger effect than the difference between the first two scores and one."
+  ],
+  "takeaway": "Process supervision trains a reward model to recognize flawed reasoning steps, improving its ability to select correct solutions from a large candidate pool.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MATH subset solved",
+      "Process reward, best-of-1,860",
+      "78.2%"
+    ],
+    [
+      "MATH subset solved",
+      "Outcome reward, best-of-1,860",
+      "72.4%"
+    ],
+    [
+      "MATH subset solved",
+      "Majority voting, 1,860 solutions",
+      "69.6%"
+    ]
+  ],
+  "everyday": [
+    "Would you audit a receipt by looking only at the total?",
+    "Two entries on a receipt can be wrong in opposite directions while the final total still matches.",
+    "Inspecting the line items reveals what a total-only check misses. Process supervision does the same for reasoning."
+  ],
+  "tile": [
+    "tokens",
+    [
+      "Items",
+      "Subtotal",
+      "Total"
+    ],
+    [
+      "Check the first calculation",
+      "Find a later offsetting error",
+      "Inspect more than the total"
+    ]
+  ],
+  "check": [
+    "The generator never produces a valid answer in ten tries. Can a perfect reranker solve the question by selecting one of them?",
+    "No. Reranking can only choose an existing candidate. A better generator or a larger sample pool would be needed to place a correct answer in the set."
+  ]
+}

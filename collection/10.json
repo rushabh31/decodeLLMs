@@ -1,0 +1,182 @@
+{
+  "id": "gpt4",
+  "name": "GPT-4",
+  "title": "GPT-4 Technical Report",
+  "authors": "OpenAI",
+  "concept": "Multimodal evaluation and scaling",
+  "headline": "Can small runs predict a much larger model?",
+  "intro": "A mechanic sends a photo with a written question about a broken fitting. A language model used to seeing only text would need a description first. What does GPT-4 accept, and which parts of its behavior were predictable before the longest training run finished?",
+  "sections": [
+    [
+      "Connect images and words to one question",
+      "A user pairs a photograph with “Which fitting is cracked?” The reported model can take both the image and the written question and return text. This makes it possible to ask about visible features without translating the photo into a hand-written description beforehand. The official paper demonstrates image-plus-text input with a detailed multimodal prompt.",
+      "The public technical report describes the interface and observed capabilities. It does not specify the visual encoder design or how image representations enter the network.",
+      "merge",
+      [
+        "photograph",
+        "question",
+        "text answer"
+      ],
+      [
+        "An image gives the system visible objects and relationships to inspect.",
+        "The question identifies which visual evidence matters for the request.",
+        "The model writes a response based on its interpretation of both."
+      ]
+    ],
+    [
+      "Separate pretraining from preference tuning",
+      "The report describes a Transformer-style model pretrained to predict the next token. That stage can teach patterns in a large text and image-related corpus. Post-training with human feedback adjusts what a reply should do, such as follow a user’s requested format. A troubleshooting question can benefit from both background knowledge and a response tailored to the request.",
+      "The report does not identify the training mixture or parameter count. The general workflow is more public than its implementation details.",
+      "route",
+      [
+        "predict text",
+        "guide reply",
+        "ask a task"
+      ],
+      [
+        "Pretraining learns to assign probabilities to continuations of the input.",
+        "Post-training uses feedback to adjust which responses the model produces.",
+        "The resulting assistant addresses a new task in its requested format."
+      ]
+    ],
+    [
+      "Ask what smaller models can forecast",
+      "A team cannot afford many full-scale training runs. It can train smaller models using a similar method, then plot a measurable quantity at each compute budget. The report shows that a curve fitted to smaller runs forecast GPT-4’s final loss on a held-out code-derived dataset. This does not require smaller models to pass every downstream test.",
+      "Forecasting next-token loss and forecasting success on a specific task are different targets. A good result for one supplies limited evidence for the other.",
+      "flow",
+      [
+        "small runs",
+        "fit a curve",
+        "large loss"
+      ],
+      [
+        "Train models with lower compute and keep the evaluation measurement fixed.",
+        "Use observed loss values to fit the expected scaling relation.",
+        "Check the extrapolated value against the actual final large-model loss."
+      ]
+    ],
+    [
+      "Track how the forecast changes with the metric",
+      "Figure 1 fits a power-law term plus a loss floor. The code-derived validation loss decreases smoothly with compute in the reported tests. For a subset of coding problems, Figure 2 instead forecasts mean log pass rate. The report also describes tasks where small models get worse before a larger model improves, including Hindsight Neglect.",
+      "The curve can guide decisions when its assumptions hold. Which datasets and scores happen to scale smoothly is an empirical question.",
+      "fork",
+      [
+        "more compute",
+        "loss curve",
+        "task score"
+      ],
+      [
+        "Changing training compute produces a family of related model sizes.",
+        "Held-out prediction loss follows a smooth fitted curve in this experiment.",
+        "Some task scores depart from that pattern at intermediate scales."
+      ],
+      3,
+      "§3, Figures 1–2"
+    ],
+    [
+      "Give confidence its own test",
+      "Calibration asks whether predictions given a certain confidence are right about that often. If many answers are made with 80 percent confidence, a well-calibrated model gets about 80 percent of those right. In the report’s MMLU subset, the pretrained GPT-4 model was better calibrated than the post-trained system under their procedure.",
+      "Preference tuning can improve the user-facing behavior while changing confidence properties. Read calibration and accuracy as distinct results.",
+      "grid",
+      [
+        "confidence",
+        "frequency",
+        "compare"
+      ],
+      [
+        "Group multiple choice answers by the confidence assigned to each.",
+        "Measure the fraction correct among answers in each confidence bin.",
+        "Compare predicted confidence against observed accuracy across many examples."
+      ],
+      12,
+      "§5.1, Figure 8"
+    ],
+    [
+      "Read exam results as tests with a protocol",
+      "On the reported simulation of the Uniform Bar Examination, GPT-4 scores 298 out of 400 while GPT-3.5 gets 213. The report maps those to roughly the 90th and 10th percentiles. GPT-4 also gets 86.4 percent on five-shot MMLU, versus 70.0 percent for GPT-3.5. Example selection, scoring and exam conditions shape the comparison.",
+      "A percentile from the reported mapping measures performance on a simulated examination. It cannot establish the reliability needed in everyday professional work.",
+      [
+        "bars",
+        [
+          86.4,
+          70.0,
+          75.2
+        ]
+      ],
+      [
+        "GPT-4",
+        "GPT-3.5",
+        "Flan-PaLM"
+      ],
+      [
+        "GPT-4 scores 86.4 percent on the reported five-shot MMLU protocol.",
+        "GPT-3.5 scores 70.0 percent with the same example count.",
+        "The reported five-shot Flan-PaLM comparison reaches 75.2 percent on MMLU."
+      ],
+      7,
+      "Table 2, with exam protocol in Table 1 on p. 5"
+    ],
+    [
+      "Look for confidently invented details",
+      "The report illustrates incorrect answers even after the model becomes more capable. Its TruthfulQA discussion measures a particular kind of factual response, while red-teaming and additional safety evaluations look at other behaviors. Each uses a different set of prompts and judgments. The resulting tests are informative about those samples, and a mechanic still has to corroborate a physical diagnosis.",
+      "A detailed answer can include a plausible but wrong claim about the image. Good grounding and verification matter when consequences are high.",
+      "filter",
+      [
+        "answer",
+        "check fact",
+        "uncertainty"
+      ],
+      [
+        "Read the generated statement separately from its fluent presentation.",
+        "Find direct evidence in the photo or another reliable source.",
+        "Treat any surviving uncertainty as part of the decision."
+      ],
+      11,
+      "§5.1, Table 4 and Figure 7"
+    ]
+  ],
+  "aside": [
+    "What a power-law forecast assumes",
+    "Suppose error above a floor follows a power of compute with exponent minus one half. Four times as much compute would halve that excess. This is a toy exponent, separate from the reported fit."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Uniform Bar Exam score",
+      "GPT-4 versus GPT-3.5, simulated",
+      "298 versus 213 out of 400"
+    ],
+    [
+      "MMLU five-shot accuracy",
+      "GPT-4 versus GPT-3.5",
+      "86.4% versus 70.0%"
+    ]
+  ],
+  "takeaway": "GPT-4 broadened the input interface to include images and showed that selected large-run metrics could be forecast from smaller training runs.",
+  "everyday": [
+    "Could trial batches predict baking progress?",
+    "A bakery measures the temperature of small test loaves at different oven settings, then fits a trend.",
+    "That trend can forecast temperature under similar conditions, while taste still needs a separate test."
+  ],
+  "tile": [
+    "flow",
+    [
+      "loaves",
+      "measure",
+      "forecast"
+    ],
+    [
+      "Bake smaller trials",
+      "Measure the same quantity",
+      "Fit a trend and forecast"
+    ]
+  ],
+  "check": [
+    "If a series of models has smoothly improving loss, can you assume its bar exam pass rate is smooth too?",
+    "No. Loss and passing an exam measure different things, and a pass cutoff can turn small score changes into a sudden jump."
+  ]
+}

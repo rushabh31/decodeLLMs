@@ -1,3 +1,4 @@
+import {newGuides} from '../collection.mjs'
 import first from './first.mjs'
 import language from './language.mjs'
 import vision from './vision.mjs'
@@ -21,4 +22,4 @@ export function render(id,[art,...lines]){
   return svg(backgrounds.get(id),'<title>'+esc(lines.join('. '))+'</title><g class="example">'+art+'</g>'+track+captions)
 }
 
-export const previews=Object.assign({},...[first,language,vision,graphs,learning,research].map(f=>f(kit)))
+export const previews=Object.assign(Object.fromEntries([...newGuides].map(([id,g])=>[id,[coverArt.previews.get(id),...g.tile[2]]])),...[first,language,vision,graphs,learning,research].map(f=>f(kit)))

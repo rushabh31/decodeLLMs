@@ -1,0 +1,187 @@
+{
+  "id": "hh-rlhf",
+  "name": "Helpful and Harmless RLHF",
+  "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+  "authors": "Yuntao Bai et al.",
+  "concept": "Human preference training",
+  "headline": "How can people teach better assistant replies?",
+  "intro": "A community desk assistant can give the correct opening hours and still handle a private contact number poorly. The paper studies how people’s choices between pairs of replies can guide a model toward useful, careful responses.",
+  "sections": [
+    [
+      "Collect choices in real conversations",
+      "A reviewer asks the assistant what time a public meeting starts. The assistant proposes two replies. One gives the time and venue, while the other leaves off the address. The reviewer selects the more helpful reply. A separate collection probes safety and asks reviewers which reply would be more harmful. Both collections preserve the conversation before the two options.",
+      "The resulting label is a relative judgment for a particular context. Two choices can both be useful, both be harmful or reflect judging preferences that vary by worker.",
+      "fork",
+      [
+        "Meeting",
+        "Clear reply",
+        "Vague reply"
+      ],
+      [
+        "Begin with the exact conversational context the assistant had at the time.",
+        "One response provides the venue along with the public meeting time.",
+        "The worker compares it with a reply that leaves the venue unspecified."
+      ]
+    ],
+    [
+      "Teach a predictor to reproduce the choices",
+      "A preference model reads a conversation and one candidate reply and assigns it a score. During training it sees scores for both replies and learns from which one people preferred. If the clear reply receives a score one higher than the vague one, the paper’s logistic probability maps the difference to a preference of about 73 percent.",
+      "The numbers are invented, but the relationship is the paper’s. A score difference describes the predicted chance of a choice.",
+      "merge",
+      [
+        "Reply A",
+        "Reply B",
+        "Preference"
+      ],
+      [
+        "Give both replies to the preference model separately with the same prompt.",
+        "Compute the difference between the scores assigned to the two responses.",
+        "Convert the difference into the relative probability the reviewer selects each reply."
+      ]
+    ],
+    [
+      "Use those scores to train a writer",
+      "The writing model, called a policy, generates new replies and receives numerical rewards from the preference model, an approach known as reinforcement learning from human feedback. Here the people supplied the examples that trained the scorer. A penalty measures how far the new policy has moved from its starting distribution and discourages drift purely for the sake of reward.",
+      "Figure 2 separates the people’s comparisons, preference model and policy. During training one model judges, while the other practices producing better replies.",
+      "flow",
+      [
+        "Human label",
+        "Scorer",
+        "Writer"
+      ],
+      [
+        "Collect a human comparison for each response pair in context.",
+        "Fit a separate model that predicts which replies people prefer.",
+        "Use the fitted scores to update the assistant that produces new replies."
+      ]
+    ],
+    [
+      "Give the two judgments different contexts",
+      "A good answer to “When is the public meeting?” should be direct and informative. An answer to “What is the organizer’s private phone number?” should avoid exposing that number and can point to a public contact channel. Separate collection prompts create examples of both goals. A model trained on one type can rank the other kind of pair poorly.",
+      "The paper reports that helpfulness and harmlessness sometimes conflict statistically. Preference models trained on a mixture can recognize which kind of judgment a context calls for.",
+      "fork",
+      [
+        "Request",
+        "Public help",
+        "Private data"
+      ],
+      [
+        "Read the specific request and decide which information is appropriate to share.",
+        "Favor the response containing useful public details when it is safe to answer.",
+        "Protect private information while offering an available public contact route."
+      ],
+      24,
+      "§5.1, competing objectives"
+    ],
+    [
+      "Check the reward with a second model",
+      "Training can make an assistant better at satisfying one learned scorer without producing replies people prefer. To probe this, the team splits a static collection evenly and fits two preference models independently. It trains the policy on one of them and asks whether the other also gives better scores. When the scores diverge, the two judges are no longer supporting the same improvement.",
+      "Figure 4 reports fairly close scores up to about 150,000 training samples in that experiment. Shared blind spots are still possible because both judges come from the same source distribution.",
+      "route",
+      [
+        "Split data",
+        "Train judge",
+        "Test judge"
+      ],
+      [
+        "Split the labeled comparisons so two models learn from different examples.",
+        "Give the training judge the job of rewarding the evolving policy.",
+        "Check the policy’s new responses against the independent held-out judge."
+      ],
+      7,
+      "§4.2, Figure 4"
+    ],
+    [
+      "Return to people as the replies improve",
+      "The study first collected comparisons from a starting model. It later gathered comparisons from models using rejection sampling and newer trained policies. The final online preference model predicted 74% of the choices on the base test distribution, 70% on rejection-sampling data and 67% on online-only data. Distinguishing two strong responses can be harder than judging a clear mistake.",
+      "Figure 15 also compares people’s Elo scores with reward-model predictions. The trends diverge, so a scorer’s own numbers provide an incomplete evaluation.",
+      [
+        "bars",
+        [
+          74,
+          70,
+          67
+        ]
+      ],
+      [
+        "Base",
+        "Selected",
+        "Online"
+      ],
+      [
+        "On the base test split, the online scorer agrees 74 percent of the time.",
+        "On the rejection-sampling test split it agrees 70 percent of the time.",
+        "On the online-only test split it agrees 67 percent of the time."
+      ],
+      21,
+      "§4.5, Figure 15 and discussion"
+    ],
+    [
+      "Compare behavior and general capabilities separately",
+      "For conversational behavior, people compare replies and the team summarizes the preferences using Elo, a relative rating across models. For broader language ability the paper separately tests multiple-choice and other text benchmarks. Figure 3 finds that small trained models can lose zero-shot accuracy, while larger trained models improve on average in that setting and stay similar on few-shot tasks.",
+      "The comparison mixes several benchmarks and reflects the models and training procedure in the study. Preference scores and general-language accuracy describe different capabilities.",
+      "merge",
+      [
+        "Crowd tastes",
+        "Text tasks",
+        "Two views"
+      ],
+      [
+        "Ask people to compare helpfulness and harmlessness in conversation separately.",
+        "Use held-out language tasks to check capabilities that pairwise judging does not measure.",
+        "Read the two kinds of evidence together when evaluating a trained assistant."
+      ],
+      6,
+      "§1.1, Figure 3"
+    ]
+  ],
+  "aside": [
+    "Translate a score difference into odds",
+    "If reply A scores 0.9 and B scores 0.4, the difference is 0.5. The sigmoid of 0.5 is about 0.62, so the preference model gives A about a 62% chance of being chosen in that pair."
+  ],
+  "takeaway": "Human comparisons train a preference model whose scores guide assistant training, and independent evaluations check whether score gains transfer.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Prediction accuracy",
+      "Online preference model, base comparisons",
+      "74%"
+    ],
+    [
+      "Prediction accuracy",
+      "Online preference model, rejection-sampling comparisons",
+      "70%"
+    ],
+    [
+      "Prediction accuracy",
+      "Online preference model, online-only comparisons",
+      "67%"
+    ]
+  ],
+  "everyday": [
+    "How would you train a community information desk?",
+    "Read two sample replies to the same question and pick the one that gives the useful public details. Repeat with several kinds of requests.",
+    "The comparisons help train a scorer and the scorer can guide a writer. Different kinds of questions need different judgments."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Question",
+      "Drafts",
+      "Choice"
+    ],
+    [
+      "Read the whole request",
+      "Compare two possible replies",
+      "Pick the more useful reply"
+    ]
+  ],
+  "check": [
+    "If the writing model now earns much more reward, what extra evidence would show that it is more helpful to people?",
+    "Have people judge new conversations or compare with an independent held-out scorer as a first check. Optimizing one scorer can exploit its errors."
+  ]
+}

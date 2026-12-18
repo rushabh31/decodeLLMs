@@ -1,0 +1,180 @@
+{
+  "id": "prompt-report",
+  "name": "The Prompt Report",
+  "title": "The Prompt Report: A Systematic Survey of Prompt Engineering Techniques",
+  "authors": "Sander Schulhoff et al.",
+  "concept": "Prompt design",
+  "headline": "Which parts of a prompt can you change?",
+  "intro": "A library receives “The ramp door is stuck” and must route the message to facilities. You could give the model a rule, show it sample tickets, ask it to explain, or repeat the classification. These change different parts of its job.",
+  "sections": [
+    [
+      "Turn an instruction into a reusable form",
+      "A prompt is the input sent to the model. A template stores an instruction and a space for a new message. For the library, define two labels, facilities and borrowing, then insert one incoming ticket into the blank. Ask for one label. This gives each model call the same instructions while the actual ticket varies from one call to another.",
+      "A template can include literal text, examples and formatting constraints. A completed prompt includes the concrete instance.",
+      "flow",
+      [
+        "Template",
+        "Ramp door",
+        "Facilities"
+      ],
+      [
+        "Write the routing question once and leave room for each new ticket.",
+        "Insert the reader’s actual description of a blocked or damaged door.",
+        "Extract the department label using the output format requested in the template."
+      ]
+    ],
+    [
+      "Show the model the boundary",
+      "An example pair can say “My card has expired” goes to borrowing and “A stair light is out” goes to facilities. These examples supply context at prediction time, a method called few-shot prompting. If the model has confused returning books with a broken return slot, include an example that isolates the physical fault and a second one about an ordinary return.",
+      "The survey identifies example selection, order, label distribution and format as choices in their own right. None updates the model’s weights.",
+      "merge",
+      [
+        "Broken slot",
+        "Late return",
+        "New ticket"
+      ],
+      [
+        "Show a damaged slot as a physical facilities problem despite its location.",
+        "Show an ordinary late return as a borrowing problem with no fault.",
+        "Use the contrasting examples to guide the model on an ambiguous ticket."
+      ]
+    ],
+    [
+      "Change what is returned",
+      "A prompt can ask for a short reason and then a department. The model might produce “The reported problem prevents use of a door. Facilities.” An answer extractor can keep the final department. If you sample several such responses and choose the most common extracted label, you are changing the selection procedure as well as the prompt. Keep those design choices separate when measuring improvements.",
+      "A verbose answer may help a reviewer diagnose confusion but complicate automated routing if the label is buried or phrased inconsistently.",
+      "flow",
+      [
+        "Give reason",
+        "Extract",
+        "Compare"
+      ],
+      [
+        "Ask the model to describe what makes the door a physical fault.",
+        "Read the department from a designated field using a stable extraction rule.",
+        "Measure routing accuracy on held-out tickets using outputs extracted the same way."
+      ]
+    ],
+    [
+      "How the taxonomy separates design choices",
+      "Figure 2.2 arranges techniques into six categories, including zero-shot, few-shot, thought generation, ensembling, self-criticism and decomposition. These names refer to different interventions. Adding two examples affects the prompt. Asking the model to split a ticket into symptoms and user goals changes the reasoning task. Voting across sampled labels changes how outputs become decisions.",
+      "A system can combine categories. The taxonomy gives the pieces names so that an experiment can isolate which component helped.",
+      "fork",
+      [
+        "One ticket",
+        "Examples",
+        "Decompose"
+      ],
+      [
+        "Keep one task and one target output fixed while comparing interventions.",
+        "Add examples whose labels clarify the boundary between the two departments.",
+        "Split a mixed message into symptoms and requests before choosing its route."
+      ],
+      9,
+      "§2.2, Figure 2.2"
+    ],
+    [
+      "Why answer engineering has its own name",
+      "The authors distinguish the desired answer shape, the set of accepted answers and the extraction procedure. For our library, the shape is one label, the space contains two department names, and an extractor might accept a line exactly equal to one label. Adding a fallback for empty or ambiguous outputs changes the measured system. Two model outputs with the same meaning can score differently under different extraction rules.",
+      "Document those rules with the prompt. Otherwise a formatting change can be mistaken for better classification.",
+      "filter",
+      [
+        "Full text",
+        "Read label",
+        "Check set"
+      ],
+      [
+        "Start with the entire response, which may contain reasoning and a label.",
+        "Read the requested answer location using one predeclared extraction rule.",
+        "Reject or route separately when the result falls outside the valid labels."
+      ],
+      18,
+      "§2.5, Figure 2.13"
+    ],
+    [
+      "What the systematic review measures",
+      "The authors use a systematic screening pipeline to assemble their source corpus. Figure 2.1 reports 4,247 unique records and 1,565 included records. For the screening classifier operating point reported in §2.1, precision was 89% and recall 75%. The review catalogues 58 text techniques. These are counts and screening metrics. They do not say which prompt would best route tickets.",
+      "Some papers can be missed and techniques can be classified differently. Comparisons across models, tasks, examples and scoring rules need care.",
+      "filter",
+      [
+        "Records",
+        "Screen",
+        "Included"
+      ],
+      [
+        "The systematic review accumulates four thousand two hundred forty-seven unique records.",
+        "Human and model screening identify records relevant to the literature review question.",
+        "One thousand five hundred sixty-five records enter the reported final corpus."
+      ],
+      8,
+      "§2.1, Figure 2.1"
+    ],
+    [
+      "Tune on one set and measure on another",
+      "The prompt engineering process includes trying changes, checking outputs and revising. A library could develop prompts on tickets with known routing labels, then leave another group untouched until comparison. “Broken return slot” is a good development example. Reporting the final prompt alongside the inference settings and extraction rule lets another team reproduce the decision procedure.",
+      "Any prompt revision after seeing test failures uses information from that test. Fresh test tickets then give a clearer measure of generalization.",
+      "loop",
+      [
+        "Draft",
+        "Evaluate",
+        "Revise"
+      ],
+      [
+        "Try one revised boundary description on a set of labeled development tickets.",
+        "Compare answers after extraction and inspect recurring errors or formatting failures.",
+        "Revise on the development set before assessing the chosen procedure on new tickets."
+      ],
+      7,
+      "§1.3, Figure 1.4"
+    ]
+  ],
+  "aside": [
+    "How much did screening remove?",
+    "Subtracting 1,565 included from 4,247 unique records gives 2,682 unique records outside the final corpus. The difference measures scope and screening, rather than which prompt performed best."
+  ],
+  "takeaway": "The Prompt Report organizes prompting into separately testable choices about instructions, examples, reasoning and answer extraction.",
+  "evidence": [
+    [
+      "Measure",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Included papers",
+      "Systematic review",
+      "1,565 of 4,247 unique records"
+    ],
+    [
+      "Taxonomy",
+      "Text prompting",
+      "58 techniques in six categories"
+    ],
+    [
+      "Screening",
+      "Reported classifier operating point",
+      "89% precision and 75% recall"
+    ]
+  ],
+  "everyday": [
+    "How do two clerks use the same script?",
+    "They share a form with a blank for the complaint. One clerk adds worked examples and they both return a department name.",
+    "The script is the template, the filled form is the prompt and the department line is the extracted answer."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Form",
+      "Complaint",
+      "Route"
+    ],
+    [
+      "Keep the standard wording",
+      "Insert this reader’s issue",
+      "Return a department name"
+    ]
+  ],
+  "check": [
+    "One prompt asks for a paragraph and another for a label. Scores favor the latter when the grader requires an exact label. What changed?",
+    "The paragraph may contain the correct department without matching exactly. Compare both with a documented extraction rule that can recognize the requested label in each format."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "test-time-compute",
+  "name": "Scaling Test-Time Compute",
+  "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+  "authors": "Charlie Snell et al.",
+  "concept": "Inference budgets",
+  "headline": "Should a model revise or try again?",
+  "intro": "You have four chances to solve a puzzle. You could spend them polishing one solution or writing several from scratch. A model faces the same allocation when it gets extra computation after a question arrives.",
+  "sections": [
+    [
+      "Split a four-attempt budget",
+      "Suppose the model is finding the dimensions of a frame from its perimeter and area. It makes one plausible rectangle but gets a sign wrong in the area equation. You can take that draft and request a revision, then revise again. Or you can try four independent solutions from the original question. The first strategy concentrates effort. The second can discover a different starting idea.",
+      "Test-time computation here means deliberate extra generation and scoring during inference. The underlying model can stay fixed while that work changes.",
+      "fork",
+      [
+        "One puzzle",
+        "Revise",
+        "Restart"
+      ],
+      [
+        "Give both strategies the same problem about a frame’s dimensions.",
+        "Use a previous draft as context so the next try can repair it.",
+        "Begin from the bare question to give a fresh idea room to appear."
+      ]
+    ],
+    [
+      "Choose between full candidates",
+      "Best-of-N draws N complete answers and selects the one with the highest score from a trained verifier. A verifier predicts whether a proposed solution is good. In our frame example, one draft may state valid dimensions after a faulty explanation. Another has a reasonable equation but fails to solve it. Scoring whole candidates decides where the generation budget ultimately lands.",
+      "A verifier’s judgment can be wrong. Sampling gives it a better menu only when useful answers appear among those candidates.",
+      "filter",
+      [
+        "Drafts",
+        "Score",
+        "Select"
+      ],
+      [
+        "Generate competing solutions until the available answer generation budget runs out.",
+        "Apply a learned verifier to measure how credible each solution appears.",
+        "Select the candidate with the greatest score under the same scoring procedure."
+      ]
+    ],
+    [
+      "Judge before a path finishes",
+      "A process reward model can score intermediate math steps as well as finished responses. If a promising frame solution correctly writes 2w + 2h for perimeter, a search procedure can try several continuations from that partial result. Another path may be pruned when its formula is weak. This spends budget unevenly on different branches of the solution tree.",
+      "The early scores could also reward a plausible-looking wrong path. Searching harder can exploit an imperfect verifier instead of solving more problems.",
+      "tree",
+      [
+        "Perimeter",
+        "Area",
+        "Wrong sign"
+      ],
+      [
+        "Begin with a partial expression for the perimeter of the frame.",
+        "Extend the high-scoring branch with an equation for the area.",
+        "Rank a flawed branch lower so it receives fewer proposed continuations."
+      ]
+    ],
+    [
+      "How difficulty changes the recipe",
+      "The authors group MATH questions by a model-dependent difficulty estimate, based either on known correctness from repeated samples or on verifier scores. Then they choose inference settings across budgets within each group. For a weakly challenging question, a good initial answer may benefit from extra revision. For a harder question, several starting routes can help uncover a solution skeleton the first try missed.",
+      "Their practical strategy estimates difficulty without access to the correct answer. The oracle bins are an analysis tool and use more information.",
+      "filter",
+      [
+        "Sample",
+        "Bin",
+        "Allocate"
+      ],
+      [
+        "Inspect repeated samples to estimate how well this model handles the problem.",
+        "Group problems by estimated difficulty rather than assigning identical settings to all.",
+        "Choose the revision or search configuration that does well in that group."
+      ],
+      6,
+      "§3.1–3.2"
+    ],
+    [
+      "When search spends its budget unwisely",
+      "Figure 2 distinguishes best-of-N, beam search and lookahead search. A beam keeps a limited set of partial paths with good verifier scores. Lookahead generates further steps before deciding which path deserves attention, so a step with a delayed benefit can receive credit. At high budgets an inaccurate verifier can repeatedly select paths that optimize its score and weaken answer accuracy.",
+      "The accuracy of the verifier and the number of generation steps both matter. A method compared at one budget may rank differently at another.",
+      "tree",
+      [
+        "One step",
+        "Beam",
+        "Look ahead"
+      ],
+      [
+        "Extend the current partial solution by a candidate reasoning step.",
+        "Keep several high-scoring paths active under a bounded search width.",
+        "Spend additional generation on later steps before scoring earlier decisions."
+      ],
+      8,
+      "§5, Figure 2"
+    ],
+    [
+      "How much compute did allocation save?",
+      "Figure 1 summarizes experiments with PaLM 2 variants on MATH. In the revision setting, adaptive allocation outperformed parallel best-of-N with about four times less test-time compute at reported points. For search guided by a process reward model it nearly exceeded the baseline using up to four times less. The authors also compare inference spending with a model roughly fourteen times larger under approximate FLOPs matching.",
+      "That larger model remained stronger on the hardest questions in their comparison. The figures describe this benchmark, verifier and budget range rather than a universal scaling exchange rate.",
+      "fork",
+      [
+        "Same budget",
+        "Revisions",
+        "PRM search"
+      ],
+      [
+        "Compare test-time strategies by the compute spent to reach accuracy levels.",
+        "Adaptive revisions can beat parallel sampling at about one quarter the compute.",
+        "Adaptive process search nearly matches stronger-budget best-of-N at some reported points."
+      ],
+      2,
+      "Figure 1"
+    ],
+    [
+      "When is a bigger model the better purchase?",
+      "The cost comparison includes expected training and inference computation. A larger model pays its training bill once and uses more compute per question. A smaller model using search pays additional inference cost on each question. Which has an advantage depends on traffic and difficulty. If the smaller model almost never starts on a viable solution, asking for more of the same may bring little benefit.",
+      "The study finds favorable regimes, particularly where the smaller model has nontrivial initial success. Arithmetic tasks permit correctness checks that general assistant questions may not.",
+      "fork",
+      [
+        "New demand",
+        "More calls",
+        "Larger LM"
+      ],
+      [
+        "Estimate how many questions arrive and how often the smaller model succeeds.",
+        "Spend budget on extra candidates or revisions for questions that can improve.",
+        "Compare against extra training and per-question costs for a larger model."
+      ],
+      14,
+      "§7, Tying Training and Test-Time Compute"
+    ]
+  ],
+  "aside": [
+    "How can four attempts be arranged?",
+    "Four drafts can be one chain of four, four independent drafts, or two independent drafts each revised once. They share a generation-count budget but use history in different ways. Length and verifier overhead can change the true compute."
+  ],
+  "takeaway": "The study shows that allocating inference work by problem difficulty can improve accuracy per unit of compute on the tested math problems.",
+  "evidence": [
+    [
+      "Finding",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Revision efficiency",
+      "Adaptive allocation versus parallel best-of-N",
+      "Outperformed at about 4× less compute in Figure 1"
+    ],
+    [
+      "Search efficiency",
+      "Process verifier guided adaptive search",
+      "Nearly outperformed at up to 4× less compute"
+    ],
+    [
+      "Model-size comparison",
+      "FLOPs-matched inference and training comparison",
+      "Smaller model can beat a roughly 14× larger model in favorable regimes"
+    ]
+  ],
+  "everyday": [
+    "Would you ask for a rewrite or a new sketch?",
+    "A table layout fits the room but blocks an aisle. A minor revision might work. A layout based on the wrong room measurements deserves a fresh sketch.",
+    "Inspecting how much of the first attempt is sound helps decide between revision and a restart."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Layout",
+      "Repair",
+      "Restart"
+    ],
+    [
+      "Look at the first layout",
+      "Move the offending table",
+      "Try a new arrangement"
+    ]
+  ],
+  "check": [
+    "A verifier always favors longer derivations. What happens if beam search repeatedly keeps the longest candidates?",
+    "The beam can spend more of its budget following a length preference that is unrelated to correctness. The vulnerability grows as the search has more chances to exploit that preference."
+  ]
+}

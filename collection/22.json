@@ -1,0 +1,180 @@
+{
+  "id": "deepseek-v2",
+  "name": "DeepSeek-V2",
+  "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+  "authors": "DeepSeek-AI",
+  "concept": "Latent attention and sparse experts",
+  "headline": "Can a model keep a shorter memory?",
+  "intro": "A model reviewing a long contract needs old information when it writes each new word. Can it store a compact version of that history and still run a large collection of feed-forward transformations selectively?",
+  "sections": [
+    [
+      "Keep one learned summary for several attention heads",
+      "A key is a vector a new token compares with to decide where to look. A value is information retrieved from a past token. Traditional attention stores many key and value vectors for each old token. Multi-head Latent Attention, or MLA, learns a smaller shared vector from which the head-specific content keys and values can be reconstructed.",
+      "Each saved vector is a learned representation rather than a compressed copy of the original text. Its dimensions are trained for the attention task.",
+      "flow",
+      [
+        "old token",
+        "latent cache",
+        "head views"
+      ],
+      [
+        "Collect the representation for a token already in the contract.",
+        "Project it into a smaller shared vector for storage.",
+        "Use learned projections to recover each head’s access to the token."
+      ]
+    ],
+    [
+      "Keep positional clues on a separate track",
+      "A word near the start of the contract and the same word near the end can serve different roles. The attention score needs position as well as content. V2 keeps a small separate positional key built with rotary position encoding, while the cached latent holds the compressed content part. Together they let the model compare both signals.",
+      "Rotary position encoding incorporates a position-dependent operation. Moving it onto a separate part keeps the main content cache compact.",
+      "merge",
+      [
+        "content code",
+        "position key",
+        "attention"
+      ],
+      [
+        "Store the smaller content vector so several heads can reuse it.",
+        "Keep the position-dependent key alongside the compressed content vector.",
+        "A query can combine evidence from matching content and position."
+      ]
+    ],
+    [
+      "Keep general transforms and choose specialist ones",
+      "A feed-forward block transforms the representation after attention. In V2, some of its small networks run for every token and some run only when a router selects them. A contract term may use shared transformations plus a selected set of six routes. The model can maintain a larger inventory of transformations while every token only runs a subset.",
+      "The network learns these groups by training. “Expert” names the feed-forward module rather than a declared subject specialization.",
+      "merge",
+      [
+        "shared work",
+        "routed work",
+        "token update"
+      ],
+      [
+        "Run the shared feed-forward experts for each token in the layer.",
+        "Select six routed paths from the learned expert roster.",
+        "Add both kinds of output to the representation passed onward."
+      ]
+    ],
+    [
+      "Move the reconstruction into the comparison",
+      "Imagine a content key created by multiplying a cached vector by a matrix. A query’s dot product with that key can instead use a transformed query and the cached vector directly. Because linear maps can be regrouped, MLA can fold the key expansion into the query projection and the value expansion into the output projection during inference.",
+      "The rotary position portion still has its own cached key. This is why reducing cache size is more than just lowering the number of heads.",
+      "flow",
+      [
+        "cached code",
+        "query map",
+        "dot product"
+      ],
+      [
+        "Start with one compressed vector already stored for the old token.",
+        "Move the key projection into the query side of the multiplication.",
+        "Compare directly against the cached vector without storing expanded content keys."
+      ],
+      7,
+      "§2.1.2–2.1.3, Figure 3"
+    ],
+    [
+      "Limit which devices a token visits",
+      "The experts may live on separate devices. If a token chooses six experts scattered across distant devices, sending its data and collecting the outputs can take substantial time. V2 first limits routing to a smaller set of devices based on their expert scores, then selects experts within that set. The design also monitors balance across experts and devices.",
+      "Communication work depends on where experts reside as well as how many execute. A routed model must manage both budgets.",
+      "route",
+      [
+        "token",
+        "choose hosts",
+        "get outputs"
+      ],
+      [
+        "Score the experts associated with devices that could receive this token.",
+        "Limit dispatch to a subset of high scoring destinations first.",
+        "Run the selected experts and gather the weighted contributions afterward."
+      ],
+      10,
+      "§2.2.2–2.2.3"
+    ],
+    [
+      "Separate reported savings from general promises",
+      "The report compares V2 with the earlier DeepSeek 67B implementation and reports 93.3 percent lower key-value cache use, 42.5 percent lower training cost and a 5.76-fold increase in maximum generation throughput. V2 Base also reports MMLU of 78.5 percent in the paper’s five-shot setup. Hardware, batch size and system implementation matter for reproducing the serving numbers.",
+      "These are reported system comparisons, so each number has a specific baseline and unit. Cache savings alone need not produce the same throughput difference elsewhere.",
+      "fork",
+      [
+        "DeepSeek 67B",
+        "cache delta",
+        "throughput"
+      ],
+      [
+        "Use the earlier DeepSeek 67B implementation as the system baseline.",
+        "The reported comparison cuts key and value cache use by 93.3 percent.",
+        "Maximum generation throughput rises to 5.76 times that baseline in testing."
+      ],
+      15,
+      "§3.3, Table 2 and §3.4 inference comparison on p. 16"
+    ],
+    [
+      "Extend the context and test one kind of retrieval",
+      "The authors extend the initial 4K context to 128K with YaRN, a method that modifies the positional behavior for longer contexts. Their needle test places a target passage at different depths and asks for its content. Success in that controlled test shows access to a known type of clue, while more complicated legal comparisons still require their own validation.",
+      "The window size gives the amount of text the model can receive. A clean retrieval probe remains narrower than analysis of a whole contract.",
+      "search",
+      [
+        "long text",
+        "target clue",
+        "find it"
+      ],
+      [
+        "Insert a known target passage into a much longer input document.",
+        "Vary where it appears and how much other text surrounds it.",
+        "Ask a question with a known answer from that inserted clue."
+      ],
+      13,
+      "§3.2.3, Figure 4"
+    ]
+  ],
+  "aside": [
+    "Regroup a scalar version",
+    "If expansion multiplies the stored value 3 by 4 and the query is 2, then 2 times 12 and 8 times 3 both give 24. Matrix versions use a transpose to put the projection on the query side."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "KV cache reduction",
+      "DeepSeek-V2 versus DeepSeek 67B",
+      "93.3%"
+    ],
+    [
+      "Maximum generation throughput",
+      "DeepSeek-V2 versus DeepSeek 67B",
+      "5.76×"
+    ],
+    [
+      "MMLU five-shot",
+      "DeepSeek-V2 Base",
+      "78.5%"
+    ]
+  ],
+  "takeaway": "DeepSeek-V2 combines a shared latent attention cache with selective expert computation to reduce storage and data movement.",
+  "everyday": [
+    "Can a law office file one digest per page?",
+    "Staff keep a short digest and a page number. Reviewers interpret the same digest through different checklists.",
+    "The shared record reduces duplication while the page number preserves location information."
+  ],
+  "tile": [
+    "merge",
+    [
+      "digest",
+      "page",
+      "read"
+    ],
+    [
+      "Keep one compact record",
+      "Preserve the page location",
+      "Apply each review checklist"
+    ]
+  ],
+  "check": [
+    "Would a compact cache help if the main bottleneck were dispatching experts between devices?",
+    "It would reduce attention memory, while expert dispatch could still dominate. Routing limits and better communication address a different part of the system."
+  ]
+}

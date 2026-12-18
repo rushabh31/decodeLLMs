@@ -1,0 +1,187 @@
+{
+  "id": "gpt1",
+  "name": "GPT-1",
+  "title": "Improving Language Understanding by Generative Pre-Training",
+  "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans and Ilya Sutskever",
+  "concept": "Generative pretraining",
+  "headline": "Can a reader learn from unlabeled novels?",
+  "intro": "A passage says a train left before noon. A second sentence says it departed in the morning. How could a model learn to compare those statements when most books contain no labels about logical relationships?",
+  "sections": [
+    [
+      "Turn ordinary prose into an answer key",
+      "Take the opening of a story about the train. From “the train left before”, the model tries to predict “noon”. On its next step, the observed “noon” joins the input and the next piece of text becomes the target. Because every position supplies its own answer, an ordinary book can provide many training examples without anyone tagging them.",
+      "This first stage is language modeling. It adjusts a network to assign high probability to the actual next piece of text.",
+      "tokens",
+      [
+        "the train",
+        "left before",
+        "noon"
+      ],
+      [
+        "Start with part of the story as visible input.",
+        "Ask the model what text should come after this prefix.",
+        "Use the actual next token to score the prediction."
+      ]
+    ],
+    [
+      "Give the same reader a different job",
+      "Next the authors take the trained reader and fine-tune it, meaning they continue training it on examples with task labels. For inference, the example contains a premise and a hypothesis. The model sees both sentences and learns to put more score on the label “entails” when the second sentence follows from the first.",
+      "The language model supplies most of the starting weights. A new classifier converts its final representation into task scores.",
+      "flow",
+      [
+        "premise",
+        "hypothesis",
+        "entails"
+      ],
+      [
+        "Read the claim that the train left before noon.",
+        "Compare the claim that the train departed in the morning.",
+        "Use labeled examples to learn when entailment is appropriate."
+      ]
+    ],
+    [
+      "Run each possible answer through one reader",
+      "Suppose a question asks when the train left and offers “morning” and “evening”. Each choice forms a separate input with the same passage and question. The model gives each formatted candidate a score, and training encourages the right candidate to outrank the others. The same reader can process candidate sequences even when the task changes.",
+      "The system repackages structured inputs as text sequences with separators. The decision layer handles the task’s particular outputs.",
+      "fork",
+      [
+        "departure",
+        "morning",
+        "evening"
+      ],
+      [
+        "Keep the same passage and question for both answer choices.",
+        "Score the passage, question and morning choice as one sequence.",
+        "Score the evening choice separately and compare the two scores."
+      ]
+    ],
+    [
+      "Preserve order and prevent looking ahead",
+      "GPT-1 uses a stack of twelve decoder blocks. The attention mask prevents a token position from viewing any token to its right, so a prediction of “noon” cannot depend on seeing “noon”. Learned position embeddings give each position its own added vector. Fine-tuning uses the last position to read the whole formatted example because that position can attend to every earlier token.",
+      "Figure 1 ties that final position to the classifier. Its input layouts show how tasks share the language model.",
+      "flow",
+      [
+        "token",
+        "position",
+        "final state"
+      ],
+      [
+        "Each position starts with its token and position vectors.",
+        "Attention permits information to move from earlier positions only.",
+        "The last position can collect clues from the whole example."
+      ],
+      4,
+      "Figure 1 and §3.3"
+    ],
+    [
+      "Keep practicing prediction during the new task",
+      "The authors also keep a weighted next-token objective during most task fine-tuning. Consider a toy objective where a correct label has probability 0.8 and one observed next token has probability 0.5. The two signals are computed separately. A coefficient of 0.5 gives the language-modeling term half its original weight when the objectives are combined.",
+      "The paper uses that coefficient for its usual fine-tuning setup. Its ablation compares runs with and without the extra objective.",
+      "merge",
+      [
+        "task labels",
+        "next tokens",
+        "both losses"
+      ],
+      [
+        "The classifier learns from an annotated relationship between the sentences.",
+        "The language objective still learns from the next observed token.",
+        "A coefficient sets how much the language objective contributes."
+      ],
+      3,
+      "§3.2, Equations 3–4"
+    ],
+    [
+      "Check which tasks benefited",
+      "Table 2 compares results across several kinds of inference. The model scores 82.1 percent on matched MultiNLI and 88.1 percent on QNLI. The simpler story of universal improvement breaks on RTE, where its 56.0 percent falls below another reported result of 61.7 percent. These experiments compare task-tuned systems rather than the raw ability of the pretrained model.",
+      "The authors report stronger results than earlier systems on nine of twelve tasks overall. The size of the gain varies by dataset.",
+      [
+        "bars",
+        [
+          82.1,
+          88.1,
+          56.0
+        ]
+      ],
+      [
+        "MultiNLI",
+        "QNLI",
+        "RTE"
+      ],
+      [
+        "Matched MultiNLI reached 82.1 percent accuracy after supervised fine-tuning.",
+        "The model reached 88.1 percent accuracy on the QNLI task.",
+        "Recognizing Textual Entailment reached 56.0 percent accuracy in the comparison."
+      ],
+      6,
+      "Table 2 and §4.2"
+    ],
+    [
+      "Separate the role of training from the model design",
+      "If the test scores came just from having a Transformer, training the same Transformer from scratch on the task should work about as well. The authors try that comparison and report lower performance on the tasks in their ablation. Figure 2 also transfers increasing numbers of pretrained layers on two tasks. Performance generally improves as the system transfers more layers.",
+      "The ablation supports reusing the book-trained representation under these conditions. It does not measure how an arbitrary corpus or larger network would behave.",
+      "stack",
+      [
+        "lower layers",
+        "more layers",
+        "task head"
+      ],
+      [
+        "Begin with a portion of the pretrained network as initialization.",
+        "Bring more layers across from the language-modeling stage.",
+        "Measure how well the newly adapted reader performs on each task."
+      ],
+      7,
+      "Figure 2 and §5"
+    ]
+  ],
+  "aside": [
+    "How expensive was a wrong guess?",
+    "A token assigned probability one half contributes about 0.693 to negative log loss. Probability one quarter costs about 1.386. Confidence in the actual token matters even when the highest-scoring guess stays unchanged."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Matched MultiNLI accuracy",
+      "Fine-tuned GPT-1 versus reported prior result",
+      "82.1% versus 80.6%"
+    ],
+    [
+      "QNLI accuracy",
+      "Fine-tuned GPT-1 versus reported prior result",
+      "88.1% versus 82.3%"
+    ],
+    [
+      "RTE accuracy",
+      "Fine-tuned GPT-1 versus multitask BiLSTM with attention",
+      "56.0% versus 61.7%"
+    ]
+  ],
+  "takeaway": "GPT-1 showed that training a causal Transformer to predict text can give many supervised language tasks a useful starting point.",
+  "everyday": [
+    "Could a new dispatcher train with old timetables?",
+    "A trainee first reads thousands of old timetables and guesses each hidden field from the fields before it.",
+    "The trainee later studies a small set of labeled delay cases, using the earlier timetable patterns as a starting point."
+  ],
+  "tile": [
+    "flow",
+    [
+      "read",
+      "guess",
+      "label"
+    ],
+    [
+      "Read ordinary timetables",
+      "Guess the next field",
+      "Practice labeled delay cases"
+    ]
+  ],
+  "check": [
+    "If you remove the separator from a passage plus question while keeping the words, what useful cue disappears?",
+    "The model loses an explicit boundary between the passage and the question. It may still infer their roles from text and position, but the separator marked the change unambiguously."
+  ]
+}

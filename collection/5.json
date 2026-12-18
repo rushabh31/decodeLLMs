@@ -1,0 +1,175 @@
+{
+  "id": "roberta",
+  "name": "RoBERTa",
+  "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+  "authors": "Yinhan Liu et al.",
+  "concept": "Encoder pretraining",
+  "headline": "How much can a better practice schedule change?",
+  "intro": "A reader fills blanks in the same article several times. If every copy hides the same words, the reader practices the same clues repeatedly. What changes if the hidden words move and the reading pile grows?",
+  "sections": [
+    [
+      "Change the blank on the next visit",
+      "The sentence “the ferry leaves from the north pier” can hide “ferry” on one visit and “north” on the next. The model predicts each missing token using the surrounding visible pieces. In dynamic masking, the blank is sampled when the example is served, so revisiting identical text can produce a different training question.",
+      "The setup initially compares static mask variants with dynamic masking. The paper adopts dynamic masking after finding comparable or slightly better downstream scores.",
+      "tokens",
+      [
+        "ferry",
+        "north",
+        "new mask"
+      ],
+      [
+        "The first visit hides the subject and keeps its context.",
+        "A later visit can hide the location word instead.",
+        "The original words supply labels for whichever positions were selected."
+      ]
+    ],
+    [
+      "Let full stretches of text share space",
+      "BERT included a classification task asking if one segment follows another. RoBERTa tests training formats that drop this task. A full-sentences input can pack multiple consecutive sentences, keeping text order within a document and optionally crossing a document boundary to fill the length limit. Its learning target is still the masked words.",
+      "The study changes input format as well as the auxiliary target in some comparisons. Those comparisons must be read together.",
+      "stack",
+      [
+        "ferry notice",
+        "pier details",
+        "masked words"
+      ],
+      [
+        "Place nearby sentences from a notice in the same input.",
+        "Pack enough sentences to fill more of the available sequence.",
+        "Train the masked word predictor from the resulting text."
+      ]
+    ],
+    [
+      "Broaden the material and train for longer",
+      "The reader starts on books and Wikipedia. The final runs add news, stories and web text. A larger and more varied pool gives the model more contexts in which “pier” might appear. The authors also look at the batch size, which is the number of sequences used to estimate one training update.",
+      "Training data, batch size and total schedule all affect the final model. The paper compares these choices before combining them.",
+      "merge",
+      [
+        "books",
+        "news and web",
+        "longer run"
+      ],
+      [
+        "The original small mixture supplies books and encyclopedia articles.",
+        "Added sources broaden the kinds of passages the model sees.",
+        "Longer training revisits the larger mixture with new masks."
+      ]
+    ],
+    [
+      "Compare input formats before making a conclusion",
+      "Table 2 compares BERT’s segment pairs, sentence pairs, full sentences and document-contained sentences. Single sentence pairs were weaker on several development tasks. The longer full-sentence and document formats without next-sentence prediction matched or improved several scores. This makes sequence construction part of the explanation for why the auxiliary training target could be removed.",
+      "The results concern the variants tested at base model scale. Removal and packing are independent knobs in principle.",
+      "fork",
+      [
+        "pair input",
+        "full text",
+        "doc only"
+      ],
+      [
+        "Pairs keep the older format used in next sentence classification.",
+        "Full sentences can make a richer context by filling the sequence.",
+        "Document-contained sentences preserve a single source document in each input."
+      ],
+      5,
+      "§4.2, Table 2"
+    ],
+    [
+      "Relate update count to examples actually seen",
+      "With a larger batch the model sees more sequences per update. RoBERTa compares batches of 256, 2,000 and 8,000 with adjusted learning rates and steps so the number of sequences consumed is comparable. It checks held-out language-modeling perplexity and downstream development scores. The results support using large batches under their tuned settings.",
+      "The useful comparison is total data processed and training configuration. Matching the number of optimizer updates alone would change the total examples.",
+      "grid",
+      [
+        "256 seq.",
+        "2,000 seq.",
+        "8,000 seq."
+      ],
+      [
+        "A small batch combines fewer sequences in each update.",
+        "The middle batch uses a different number of training updates.",
+        "The largest batch changes how examples are grouped before an update."
+      ],
+      6,
+      "§4.3, Table 3"
+    ],
+    [
+      "Read the benchmark with the training recipe in view",
+      "The best submitted RoBERTa configuration reports an 88.5 GLUE score. The individual ablations are development-set comparisons and have different uses from the leaderboard result. For example, adding data and training longer improves several tasks in Table 4. Table 5 compares strong systems but also describes when ensembles or extra task data are used.",
+      "A leaderboard result supplies evidence about the configured system. The controlled experiments are better evidence about its individual choices.",
+      "flow",
+      [
+        "one change",
+        "dev scores",
+        "test score"
+      ],
+      [
+        "Isolate a recipe change and examine the development set first.",
+        "Compare several training choices while keeping other factors fixed where possible.",
+        "The submitted system reaches a reported 88.5 aggregate GLUE score."
+      ],
+      8,
+      "§5.1, Table 5"
+    ],
+    [
+      "Explain why byte encoding matters for the same sentence",
+      "RoBERTa replaces the original tokenizer with a byte-level subword vocabulary. A tokenizer splits text into pieces the model can index. Starting from bytes makes it possible to encode unusual characters with sequences of known pieces. That prevents a novel ferry name from requiring a special unknown token in the byte-level representation.",
+      "Vocabulary changes affect sequence length and embedding size. The paper reports small mixed effects in its initial comparison before choosing the scheme.",
+      "flow",
+      [
+        "odd spelling",
+        "byte pieces",
+        "token IDs"
+      ],
+      [
+        "A name with unusual characters arrives as ordinary text.",
+        "Bytes give the tokenizer a way to represent every character.",
+        "Known subword pieces map the text to usable token IDs."
+      ],
+      6,
+      "§4.4, Text Encoding"
+    ]
+  ],
+  "aside": [
+    "How batches change a toy budget",
+    "Sixteen thousand sequences need eight updates at a batch size of two thousand. A batch of eight thousand uses two. Both see the same number of sequences."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "GLUE leaderboard",
+      "Reported RoBERTa submission",
+      "88.5 aggregate"
+    ],
+    [
+      "Pretraining source size",
+      "Original BERT data versus expanded RoBERTa mix",
+      "About 16 GB versus over 160 GB"
+    ]
+  ],
+  "takeaway": "RoBERTa showed that changing how a BERT encoder is trained can substantially raise performance without replacing the encoder design.",
+  "everyday": [
+    "Could you make one map useful for many quizzes?",
+    "Show friends the same ferry map while hiding a different label each time.",
+    "They practice using different nearby clues even though the printed map stays the same."
+  ],
+  "tile": [
+    "tokens",
+    [
+      "map",
+      "hide",
+      "reveal"
+    ],
+    [
+      "Start with the same ferry map",
+      "Hide a different place label",
+      "Check against the printed map"
+    ]
+  ],
+  "check": [
+    "Why would ten copies with one fixed mask each differ from resampling a mask indefinitely?",
+    "The fixed copies can vary the questions, but after their set is made they repeat it. Resampling can create new questions on later visits."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "self-rag",
+  "name": "Self-RAG",
+  "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+  "authors": "Akari Asai et al.",
+  "concept": "Adaptive retrieval",
+  "headline": "When should a model interrupt itself to look up evidence?",
+  "intro": "A city assistant can rewrite an announcement from the text already supplied. A question about a holiday ferry schedule needs a current timetable. Self-RAG learns a small vocabulary of signals for deciding when to look and which results to trust.",
+  "sections": [
+    [
+      "Decide whether a segment needs a source",
+      "The model drafts a ferry reply piece by piece. Before a fact such as “The last service leaves at eight,” it can emit a retrieval signal that asks an external search system for passages. For a greeting or a rewrite based on supplied text, it can emit the signal for proceeding without fetching anything. The decision may be repeated for later segments.",
+      "Retrieval is a model prediction, and a model can skip a lookup it needed. At use time a threshold can make lookups more or less frequent.",
+      "fork",
+      [
+        "Question",
+        "Search",
+        "Continue"
+      ],
+      [
+        "Begin producing the next segment with the user’s instruction and prior text.",
+        "Request passages when a question calls for a current ferry timetable fact.",
+        "Continue directly when the next segment already has the information it needs."
+      ]
+    ],
+    [
+      "Try a segment against each passage",
+      "Suppose one retrieval result contains the normal schedule and another contains holiday times. Self-RAG can produce a candidate continuation using each passage separately. With the normal timetable the draft mentions eight. With the holiday timetable it mentions six. A relevance token says whether the passage addresses the question. A support token says whether the generated segment follows from that passage.",
+      "A passage can be relevant yet fail to support some specific claim. Those receive distinct signals in the framework.",
+      "fork",
+      [
+        "Holiday ask",
+        "Regular day",
+        "Holiday page"
+      ],
+      [
+        "Keep the holiday question and prior answer prefix fixed for every candidate draft.",
+        "The ordinary timetable suggests eight but fails to address the specified day.",
+        "The holiday notice suggests six and can support that claim about the holiday."
+      ]
+    ],
+    [
+      "Keep useful, supported segments",
+      "A promising candidate should be readable and answer the question as well as cite the right evidence. Self-RAG predicts tokens assessing answer utility in addition to relevance and support. A decoding rule can use the relative probabilities of these tokens alongside its usual generation score. With a stronger support weight, the six o’clock segment can beat a more fluent eight o’clock segment.",
+      "Those signals are learned from training labels and are fallible. The decoding rule can be adjusted for an application’s priorities.",
+      "filter",
+      [
+        "Relevant?",
+        "Supported?",
+        "Useful?"
+      ],
+      [
+        "Check whether the candidate’s passage addresses the day and service in question.",
+        "Judge whether the generated time claim follows from the passage being cited.",
+        "Combine evidence and task utility with the language model’s own continuation score."
+      ]
+    ],
+    [
+      "How the generator learns to critique",
+      "Figure 2 shows annotated responses. A separately trained critic adds reflection tokens to a corpus of responses by labeling whether a passage should be retrieved and judging candidate evidence and text. The generator learns to output ordinary answer text interleaved with these labels through next-token training. At inference time the generator predicts the labels itself and queries the retriever when directed.",
+      "The critic supplies supervision during corpus preparation. It does not need to grade each answer as a separate deployed model.",
+      "flow",
+      [
+        "Critic tags",
+        "Train LM",
+        "Self-score"
+      ],
+      [
+        "Train a critic to supply retrieval and critique judgments for example text.",
+        "Fit the generator to produce response text interleaved with the inserted reflection tokens.",
+        "Use the generator’s own predicted tokens to score retrieval and writing at inference."
+      ],
+      5,
+      "§3.2, Figure 2"
+    ],
+    [
+      "How scores change a beam search",
+      "When it retrieves K passages, the model proposes one segment per passage and can preserve several promising continuations across steps. That set is a beam. A segment gets a score based on its generation likelihood and weighted token probabilities for relevance, support and utility. A rule can also reject segments whose predicted token indicates no support.",
+      "Boosting the support weight can favor cited claims without asking for new model weights. The result still depends on what the retriever found and what the model judged.",
+      "tree",
+      [
+        "One prefix",
+        "Passage A",
+        "Passage B"
+      ],
+      [
+        "Begin with the portion of the response shared by the current continuations.",
+        "Extend it using one retrieved passage and evaluate the resulting segment.",
+        "Compare another grounded branch using the same score weights and beam capacity."
+      ],
+      6,
+      "§3.3, Equations 3–4"
+    ],
+    [
+      "Where do citations and correctness improve?",
+      "Table 2 reports PopQA accuracy of 54.9 for Self-RAG 7B, 55.8 for Self-RAG 13B and 51.8 for retrieval-augmented Llama2-chat 13B. On ASQA, Self-RAG 13B reports citation precision 70.3 and recall 71.3. The retrieval-augmented ChatGPT comparator scores 65.1 and 76.6 on those citation metrics. Higher precision and higher recall can favor different variants.",
+      "These are zero-shot benchmarks with particular retrievers and evaluation procedures. Citation accuracy is related to whether evidence supports claims and does not guarantee absolute truth.",
+      [
+        "bars",
+        [
+          54.9,
+          55.8,
+          51.8
+        ]
+      ],
+      [
+        "Self 7B",
+        "Self 13B",
+        "Ret LM 13B"
+      ],
+      [
+        "The seven-billion Self-RAG model reaches fifty-four point nine PopQA accuracy.",
+        "The thirteen-billion Self-RAG model reaches fifty-five point eight on the same benchmark.",
+        "The retrieval-augmented Llama2-chat baseline reaches fifty-one point eight PopQA accuracy."
+      ],
+      8,
+      "§5.1, Table 2"
+    ],
+    [
+      "What happens when search is compulsory?",
+      "Figure 3 compares adaptive retrieval with other test-time settings and shows how the threshold affects retrieval frequency. Forcing a lookup may introduce distracting passages, while rarely retrieving can leave factual segments under-supported. The preferred setting depends on the input distribution, and tasks can reward different generation properties. Training includes segments that need no retrieval so the behavior can vary.",
+      "Measure both how often the system retrieves and how answer quality changes when you move the threshold.",
+      "fork",
+      [
+        "New segment",
+        "Fetch",
+        "Skip fetch"
+      ],
+      [
+        "Observe the current segment context before deciding whether outside information would help.",
+        "Lower the retrieval threshold to make the model request passages more often.",
+        "Raise the threshold if lookups on ordinary writing tasks are mostly distractions."
+      ],
+      9,
+      "§5.2, Figure 3"
+    ]
+  ],
+  "aside": [
+    "How could a toy threshold change the call?",
+    "If normalized retrieval probability is 0.65, a threshold of 0.5 triggers search and a threshold of 0.8 does not. The generator is identical in both runs, while its routing rule changes."
+  ],
+  "takeaway": "Self-RAG trains a generator to decide when to retrieve and to score evidence-bearing continuations using its own reflection tokens.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "PopQA accuracy",
+      "Self-RAG 7B and 13B",
+      "54.9 and 55.8"
+    ],
+    [
+      "PopQA accuracy",
+      "Retrieval-augmented Llama2-chat 13B",
+      "51.8"
+    ],
+    [
+      "ASQA citation precision and recall",
+      "Self-RAG 13B",
+      "70.3 and 71.3"
+    ]
+  ],
+  "everyday": [
+    "Would a ferry clerk look up every sentence?",
+    "A clerk can greet you directly, then check the holiday timetable for the last boat. They ignore an ordinary Tuesday schedule after reading the date.",
+    "That is like retrieving for a factual segment, then judging whether a result supports the specific answer."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Ferry ask",
+      "Greeting",
+      "Schedule"
+    ],
+    [
+      "Start with the visitor’s request",
+      "Greet without a lookup",
+      "Verify the holiday timetable"
+    ]
+  ],
+  "check": [
+    "Two passages mention the ferry, but only one confirms the claimed last departure. How should the critique signals differ?",
+    "Both may be relevant to the question. The one that specifies the claimed holiday departure should get stronger support for that segment."
+  ]
+}

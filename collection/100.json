@@ -1,0 +1,192 @@
+{
+  "id": "arc",
+  "name": "On the Measure of Intelligence",
+  "title": "On the Measure of Intelligence",
+  "authors": "François Chollet",
+  "concept": "Skill acquisition and ARC",
+  "headline": "How quickly can a solver learn?",
+  "intro": "A child sees two mosaics before and after a missing half was filled. Given a third mosaic, they carry the pattern across without practicing thousands of nearly identical puzzles. Chollet asks how to measure that kind of learning, when both the examples and the solver’s starting knowledge matter.",
+  "sections": [
+    [
+      "Infer a rule from demonstrations",
+      "A toy grid shows a red cell just above the main diagonal on the input and an extra red cell mirrored below it on the output. A second example puts blue cells elsewhere, and the outputs mirror those too. Those pairs suggest a rule that applies to colors and positions beyond the examples the solver first saw.",
+      "Each ARC task presents input-output pairs instead of a sentence naming its hidden transformation.",
+      "grid",
+      [
+        "Red example",
+        "Blue example",
+        "Infer mirror"
+      ],
+      [
+        "The first pair shows a red square and its reflected copy.",
+        "The next pair moves the pattern and changes its color.",
+        "Matching geometry across examples suggests a reusable reflection rule for the task."
+      ]
+    ],
+    [
+      "Construct a grid for a new input",
+      "A third toy grid contains green cells and leaves the output blank. Preserve each original green cell and reflect it across the same diagonal. The solver has to decide the output’s dimensions and fill every location. A rule matching most of the grid can still fail if it adds a single green cell in the wrong position.",
+      "The ARC task grade requires exact outputs for its test inputs.",
+      "grid",
+      [
+        "New grid",
+        "Reflect",
+        "Exact grid"
+      ],
+      [
+        "The test grid contains a new pattern and an unseen color.",
+        "The candidate rule maps each occupied coordinate across the main diagonal.",
+        "The complete proposed grid is compared with the known solution."
+      ]
+    ],
+    [
+      "Separate knowing from adapting",
+      "Two solvers get the same score on reflection puzzles. One was trained on many reflection examples and knows what the task will be. The other infers which transformation applies from a few demonstrations on a new puzzle. Their final skill is equal on this example, but how they reached it reveals different abilities to acquire a skill.",
+      "The paper’s proposal treats prior knowledge, experience, scope, and generalization difficulty as relevant to measuring intelligence.",
+      "fork",
+      [
+        "Same score",
+        "Known rule",
+        "New rule"
+      ],
+      [
+        "Both solvers reproduce all the values in the scored output.",
+        "One solver arrives with the transformation encoded from prior practice.",
+        "The other solver identifies which familiar operation the new demonstrations require."
+      ]
+    ],
+    [
+      "Make prior knowledge explicit",
+      "ARC assumes a small family of building blocks inspired by human Core Knowledge, including objectness, goal-directedness, small quantities, and basic geometry and topology. For the mirror puzzle, spatial geometry gives a solver a plausible reflection hypothesis. Other puzzles can require treating touching same-color cells as one object and applying the operation to an entire shape.",
+      "Making these assumptions explicit helps readers see what information a solver is expected to bring.",
+      "stack",
+      [
+        "Cells",
+        "Objects",
+        "Geometry"
+      ],
+      [
+        "Each grid can be parsed first into colored locations and groups.",
+        "Connected cells can form objects that survive a task transformation.",
+        "Geometric concepts explain changes such as mirror symmetry or movement."
+      ],
+      48,
+      "§III.1.2, Figures 4 and 5"
+    ],
+    [
+      "Evaluate generalization beyond the developer",
+      "A public development set lets researchers try approaches. If a system gets tuned repeatedly against known evaluation puzzles, success can depend on transformations the developer added after seeing those puzzles. Chollet’s developer-aware generalization asks whether a method handles tasks unknown to both solver developers and the solver before the evaluation session.",
+      "Test-time demonstrations are intentionally available. Access to the specific evaluation tasks during system design is the concern.",
+      "route",
+      [
+        "Develop",
+        "Hold out",
+        "Infer rule"
+      ],
+      [
+        "Researchers can learn the benchmark format on the public training tasks.",
+        "Evaluation tasks remain unknown to developers for a cleaner comparison.",
+        "The solver uses the task’s supplied examples during the test itself."
+      ],
+      45,
+      "§II.3.2, Ideal Intelligence Benchmark"
+    ],
+    [
+      "Read the corpus design as evidence",
+      "The original paper describes 400 training tasks, 400 public evaluation tasks, and 200 private evaluation tasks. It reports an average of 3.3 demonstration examples per task. Each test input permits three trials in the original protocol with binary correctness feedback. These are corpus and evaluation design facts, and the paper presents them as a benchmark proposal.",
+      "The split counts describe this paper’s original ARC. They should be read with the protocol, including task-level all-or-nothing scoring.",
+      [
+        "bars",
+        [
+          400,
+          400,
+          200
+        ]
+      ],
+      [
+        "Training",
+        "Public eval",
+        "Private eval"
+      ],
+      [
+        "Four hundred training tasks familiarize developers with the puzzle format.",
+        "Four hundred evaluation tasks are available in the public evaluation split.",
+        "Two hundred evaluation tasks are set aside in the private split."
+      ],
+      46,
+      "§III.1.1, corpus description continued on page 47"
+    ],
+    [
+      "Check what a puzzle score can establish",
+      "A grid benchmark samples some kinds of task abstraction. It makes simple rules and tiny demonstrations concrete enough to study. The paper argues that a broad claim about an ability needs evidence of how scores relate to other tasks and what experience was available. Search budget, memorized rule libraries, and human familiarity can complicate a comparison.",
+      "A reported success rate is most interpretable alongside the solver’s priors and the resources it could use.",
+      "merge",
+      [
+        "Task score",
+        "Experience",
+        "Interpret"
+      ],
+      [
+        "Puzzle accuracy records whether the intended transformation was produced exactly.",
+        "The comparison also depends on prior assumptions and examples seen earlier.",
+        "Those ingredients give a narrower, more interpretable account of acquisition efficiency."
+      ],
+      51,
+      "§III.1.3, ARC evaluation discussion"
+    ]
+  ],
+  "aside": [
+    "Which cell should turn green?",
+    "In a 4 by 4 grid, a green cell at row 1, column 3 maps across the main diagonal to row 3, column 1. The toy rule keeps both cells."
+  ],
+  "takeaway": "Chollet proposes measuring how efficiently a system acquires new skills and introduces ARC to test that idea with grid transformations.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Training tasks",
+      "Original ARC",
+      "400"
+    ],
+    [
+      "Evaluation tasks",
+      "Original public / private splits",
+      "400 / 200"
+    ],
+    [
+      "Demonstrations",
+      "Mean per task",
+      "3.3"
+    ],
+    [
+      "Attempts",
+      "Original trials per test example",
+      "3"
+    ]
+  ],
+  "everyday": [
+    "Could you infer the pattern on a new quilt?",
+    "Two incomplete quilts are shown beside their finished versions. The maker gives you a third with a different pattern.",
+    "Infer the shared transformation from the finished quilts, then use it to complete the new design."
+  ],
+  "tile": [
+    "grid",
+    [
+      "Quilt 1",
+      "Quilt 2",
+      "New quilt"
+    ],
+    [
+      "Inspect a completed design",
+      "Find what changed again",
+      "Finish the new pattern"
+    ]
+  ],
+  "check": [
+    "Both a copy rule and a mirror rule fit a demonstration. What would a useful second demonstration look like?",
+    "Choose an asymmetric input for which copying and mirroring put the marked cell in different places. Its output distinguishes the candidate rules."
+  ]
+}

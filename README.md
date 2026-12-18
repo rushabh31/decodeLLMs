@@ -8,6 +8,10 @@ Explore AI research through animated illustrations, short explanations, optional
 
 Hover over a paper or focus its link to see a three-step visual explanation. On mobile, pause scrolling to play the nearest fully readable cover. Only one plays at a time. Use the button next to the bookmark to stop or replay it. Tapping the drawing opens the guide. Reduced motion disables autoplay and shows a completed diagram on request.
 
+[Browse the LLM Top 100](https://decodellms.com/?category=LLM+Top+100#library) in reading order or choose one of its 16 topic groups from the category menu. The library has 145 distinct guides. Twelve works belong to both reading lists and share the same bookmark.
+
+As each illustration comes into view, three captioned steps explain the change. Use Pause, Resume or Replay, jump to a step or explore individual values with the slider. Leaving the viewport freezes playback. A manual pause or selection stays put when you return.
+
 Use **Everyday example** near the top of a guide to jump to a short story. When the drawing comes into view it plays once, one caption at a time. Pause, resume, replay or choose a numbered step to study it. The steps work with a keyboard and without JavaScript. Reduced motion keeps the drawing still until you choose to play it.
 
 The library follows your device theme. The sun or moon control remembers an override in this browser. Each guide has a short illustrated route, an expandable outline and a longer “Inside the paper” section. [Browse the questions and page citations](docs/PAPER-MAP.md) or [read the Transformer audit](docs/TRANSFORMER-AUDIT.md).
@@ -27,7 +31,7 @@ Open http://localhost:8080/. For a production release, use a clean checkout. The
 
 Open **Inside the paper** and choose **Find a figure from the paper**. Follow a numbered entry to its animation and compare the original PDF using the links below the drawing. The [figure map](docs/FIGURE-MAP.md) lists these links across the entire library. One animation may compare several related panels. The [visual review](docs/VISUAL-REVIEW.md) records the learning questions behind this pass.
 
-Each guide pairs one exercise with an illustrated explanation from another author. [Browse those explanations by guide](docs/VISUAL-SOURCES.md) or [read the concept review](docs/CONCEPT-REVIEW.md). The notes beside the drawings explain which part of the example to compare. Previous and next buttons move each standard diagram one step. Returning to the top or the contents follows the reader’s motion preference.
+Each guide pairs one exercise with a visual tutorial or a passage from its primary source. [Browse those explanations by guide](docs/VISUAL-SOURCES.md) or [read the concept review](docs/CONCEPT-REVIEW.md). The notes beside the drawings explain which part of the example to compare. Previous and next buttons move each standard diagram one step. Returning to the top or the contents follows the reader’s motion preference.
 
 ## Writing and reviewing a guide
 
@@ -38,6 +42,8 @@ Follow [the Transformer guide](papers/attention.mjs) from translation to one num
 Run `npm run validate -- attention` to check one module, replacing `attention` with its catalog ID. Run `npm run validate` for the full library and `npm test` for the browser suite.
 
 ### Source files
+
+- The [Top 100 index](docs/LLM-TOP-100.md) maps the second reading list. The new lessons pair `collection/<number>.json` with `experiments/<number>.mjs`. The [collection format](docs/COLLECTION.md) explains content, diagram states, source sheets and tests.
 
 - Edit reading order, concept badge (`concept`), headline, year and category in `catalog.mjs`. The guide’s `title` supplies its visible heading and hover text. Keep `name` as a searchable short name.
 - Build a small worked example in [src/previews](src/previews/). Use the same visual vocabulary as the poster. Write a matching everyday question, situation and conclusion in `src/everyday.mjs`. See [the tile instructions](docs/TILE-PREVIEWS.md) for timing and checks.
@@ -65,6 +71,8 @@ To regenerate the printable manual after changing the design instructions, run `
 The tests start local HTTP servers. They exercise the paper filters, browser history, saved papers, keyboard navigation, small screens, diagrams and slider states. Set `SHOTS=1` when running `python3 qa/verify.py` for sample article screenshots.
 
 ## Sources and credits
+
+[LLM Must-Read Top 100 Papers](https://github.com/johnsonlee/llm.johnsonlee.io/blob/387f2f4b42541af0c11d06c002f9daad61fc3491/llm-must-read-top-100-papers.md) by Johnson Lee supplies the order and links for the [Top 100 collection](docs/LLM-TOP-100.md). The snapshot in `research/llm-top-100.json` preserves the listed aliases and primary sources. The 88 new guides include two web essays. They use author-created diagrams and link to selected figures, tables and sections in the cited editions.
 
 The [coverage index](docs/UPSTREAM.md) maps all 58 reading-list entries to 57 distinct guides across the 11 categories in [Awesome AI Research Papers](https://github.com/awelist/awesome-ai-research-papers) by awelist and contributors. The selection adapts the list's categories and years under its [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). That adapted catalog is provided under the same license. Years sometimes reflect the first preprint. The two entries pointing to the same 1986 Nature article both find the backpropagation guide. The companion to The Illustrated Transformer cites the web essay. The guide to The Elements of Statistical Learning uses the first publication year and follows all 18 chapters of the corrected second edition.
 

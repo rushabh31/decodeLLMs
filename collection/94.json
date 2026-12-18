@@ -1,0 +1,194 @@
+{
+  "id": "speculative-decoding",
+  "name": "Speculative Decoding",
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "authors": "Yaniv Leviathan, Matan Kalman, and Yossi Matias",
+  "concept": "Exact accelerated decoding",
+  "headline": "Can a small model save big steps?",
+  "intro": "An assistant has written “the train” and needs a few more words. A small model can quickly guess “arrives at noon.” The large model could check all three guesses in one pass. How could the system use a successful guess without giving the small model control of the answer distribution?",
+  "sections": [
+    [
+      "Draft a continuation",
+      "A language model typically generates one token, adds it to the prefix, then runs again. A cheap draft model starts from the current prefix and proposes several successive tokens first. For “the train,” it might propose “arrives,” “at,” and “noon.” This draft is speculative because those tokens will be kept only after the large target model has checked the path.",
+      "Drafting still takes multiple steps. It can pay off because each step uses a smaller model.",
+      "tokens",
+      [
+        "arrives",
+        "at",
+        "noon"
+      ],
+      [
+        "The smaller draft starts from the same prefix as the target.",
+        "Each new draft prediction can read its own earlier token.",
+        "The draft block is a candidate continuation awaiting independent verification."
+      ]
+    ],
+    [
+      "Check several prefixes together",
+      "Given the draft, the target can evaluate the distributions after “the train,” “the train arrives,” and “the train arrives at” in parallel. Causal masking lets each position read earlier tokens and blocks it from seeing future ones. One expensive target pass therefore supplies the predictions needed to check several guesses, even though ordinary target generation must first choose each preceding token.",
+      "The checks can run together because the draft has supplied the entire candidate path.",
+      "stack",
+      [
+        "The train",
+        "+ arrives",
+        "+ at"
+      ],
+      [
+        "The first score distribution conditions on the original prompt alone.",
+        "The next score distribution additionally reads the first drafted token.",
+        "The third distribution reads both drafted tokens preceding its position."
+      ]
+    ],
+    [
+      "Keep a prefix, then resume",
+      "Suppose “arrives” passes but “at” fails. Keep “arrives,” pick a correction at the next position, and discard “noon.” The discarded token was checked under a prefix containing “at,” so it has no verified status under the correction. If all guesses pass, the target supplies one fresh token using the scores at the end of the draft.",
+      "A pass always advances the generation by at least one token.",
+      "route",
+      [
+        "Keep arrives",
+        "Replace at",
+        "Discard noon"
+      ],
+      [
+        "Successful guesses survive until the moment the first rejection occurs.",
+        "The target and draft distributions determine a replacement at that position.",
+        "Later guesses require a new prefix once a correction is appended."
+      ]
+    ],
+    [
+      "Correct exactly where drafts overpredict",
+      "In a toy step, target probabilities for A and B are 0.6 and 0.4, while the draft uses 0.8 and 0.2. A is kept with probability 0.6 divided by 0.8, giving 0.6 accepted mass. B is always kept when proposed. The remaining 0.2 rejected mass is assigned to B, where the target still has probability to fill.",
+      "The correction draws from the positive part of target minus draft probabilities, normalized to sum to one.",
+      "merge",
+      [
+        "Draft A",
+        "Accept 0.75",
+        "Fill B"
+      ],
+      [
+        "The small model initially gives A eight tenths of probability.",
+        "Accepting three quarters of those proposals contributes the target six tenths.",
+        "The rejected two tenths complete the target probability assigned to B."
+      ],
+      3,
+      "§2.3, Algorithm 1"
+    ],
+    [
+      "Balance agreement and draft cost",
+      "With constant independent toy acceptance probability 0.8 and three guesses, the expected progress is 1 plus 0.8 plus 0.64 plus 0.512, or 2.952 tokens. Each added term is the probability of advancing one token farther. More guesses buy diminishing expected progress, while the cost of drafting grows with every additional guess.",
+      "The paper models the draft step relative to the cost of a target step and examines throughput as well as time.",
+      [
+        "bars",
+        [
+          80,
+          64,
+          51.2
+        ]
+      ],
+      [
+        "One accept",
+        "Two accepts",
+        "Three accept"
+      ],
+      [
+        "An eighty percent toy chance reaches the first additional token.",
+        "Two independent successes have a sixty four percent joint probability.",
+        "Three successes reduce that toy probability to fifty one point two percent."
+      ],
+      3,
+      "§3.1, Equation 1 and Figure 2, wall-time model on page 4"
+    ],
+    [
+      "Compare wall time by task",
+      "The authors tested T5-XXL with T5 draft models on English-to-German translation and news summarization. For the best tested draft, T5-small, summarization ran 2.3× faster with standard sampling and 3.1× faster with greedy decoding. The benchmark used batch size one on a TPU-v4. Changing device, load, target, or expected agreement can change the balance.",
+      "Draft model accuracy is only half the comparison. The lowest measured latency came from the cheapest tested draft.",
+      [
+        "bars",
+        [
+          1,
+          2.3,
+          3.1
+        ]
+      ],
+      [
+        "Target only",
+        "Sampled",
+        "Greedy"
+      ],
+      [
+        "Target-only decoding provides the one-times reference for reported wall time.",
+        "Summarization with standard sampling ran about two point three times faster.",
+        "Greedy summarization ran about three point one times faster in this setup."
+      ],
+      6,
+      "§4.1, Table 2"
+    ],
+    [
+      "Trace the guarantee through a rejection",
+      "The exactness argument is local. At a fixed prefix the accepted mass for each token is the smaller of its draft and target probabilities. Rejection redistributes the leftover mass exactly where the target needs it. Once the corrected token is emitted, the next call establishes the same property for its new prefix, so conditional correctness extends to generated sequences.",
+      "The guarantee matches distributions. Two independently sampled runs can produce different individual continuations.",
+      "loop",
+      [
+        "Fixed prefix",
+        "Exact token",
+        "New prefix"
+      ],
+      [
+        "Choose the current prefix to define both next-token probability tables.",
+        "Acceptance and correction together restore the target distribution for this token.",
+        "The selected token extends the prefix for the next application."
+      ],
+      3,
+      "§2.3, Algorithm 1 and Appendix A.1"
+    ]
+  ],
+  "aside": [
+    "Where did the missing probability go?",
+    "With A probabilities 0.8 draft and 0.6 target, rejecting one quarter of A proposals discards 0.8 × 0.25 = 0.2. Assign that mass to B and recover 0.4."
+  ],
+  "takeaway": "A cheap draft can speed up generation while a target check and a probability correction preserve the target distribution.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Summarization speedup",
+      "T5-small draft, sampling",
+      "2.3×"
+    ],
+    [
+      "Summarization speedup",
+      "T5-small draft, greedy",
+      "3.1×"
+    ],
+    [
+      "Translation speedup",
+      "T5-small draft, sampling",
+      "2.6×"
+    ]
+  ],
+  "everyday": [
+    "What can a junior editor prepare?",
+    "Before the editor arrives, a junior colleague drafts three lines of a timetable announcement.",
+    "The editor checks the lines together, keeps the agreed opening and rewrites the next line before continuing."
+  ],
+  "tile": [
+    "route",
+    [
+      "Draft",
+      "Review",
+      "Rewrite"
+    ],
+    [
+      "Prepare three lines",
+      "Check the whole candidate",
+      "Replace the first failed line"
+    ]
+  ],
+  "check": [
+    "Why discard a third token after correcting the second?",
+    "Its whole target check assumed the rejected second token. Scoring under the revised prefix is a different conditional prediction."
+  ]
+}

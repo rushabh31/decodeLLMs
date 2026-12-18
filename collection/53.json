@@ -1,0 +1,187 @@
+{
+  "id": "peft-guide",
+  "name": "A Guide to PEFT",
+  "title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
+  "authors": "Vladislav Lialin et al.",
+  "concept": "Adaptation methods",
+  "headline": "Where should a small training budget go?",
+  "intro": "You want one model to label repair forms and summarize inspection notes. Copies of the whole model would be expensive. A small trainable change can help, but buying a small file and buying a small training run are different goals.",
+  "sections": [
+    [
+      "Choose the knobs you will train",
+      "Imagine the base model keeps a large matrix of fixed numbers. To change its behavior on repair forms, you could add a small trainable module beside it, allow some of its existing entries to change, or train a compact representation for its overall correction. The guide sorts methods by this basic choice. Each way changes the function seen by the next layer.",
+      "The families can overlap when a method combines components. Choosing a family helps anticipate costs without determining them fully.",
+      "tree",
+      [
+        "Base model",
+        "Add blocks",
+        "Tune subset"
+      ],
+      [
+        "Begin with a single set of pretrained weights shared by several tasks.",
+        "Attach a compact task-trained component at a selected place in the network.",
+        "Let only chosen parameters in the original network move during training."
+      ]
+    ],
+    [
+      "Count more than the saved weights",
+      "If the adaptation stores a million weights, the task-specific file can be far smaller than a billion-weight backbone. During training, however, the full model may compute every layer and retain activations for gradients. An adapter near the input needs gradient information from almost all later layers. The training memory bill reflects where the trainable pieces sit.",
+      "A small trainable fraction helps optimizer state and checkpoint size. It cannot tell you peak memory on its own.",
+      "stack",
+      [
+        "Task file",
+        "Activations",
+        "Compute"
+      ],
+      [
+        "Count the task-specific parameters that will be stored or transferred per job.",
+        "Account for intermediate values needed to send gradients to early trainable components.",
+        "Measure the training work done by both fixed layers and trainable layers."
+      ]
+    ],
+    [
+      "Choose whether the extra path remains",
+      "A low-rank correction to a matrix can be multiplied out and added before deployment. A small nonlinear adapter between layers usually has to run as its own operation. A learned prefix adds positions that attention can read and that inference may need to cache. These choices affect runtime independently of the number of trainable values.",
+      "Task adapters can also be hot-swapped with a common base. Materializing a merged matrix per task trades switching flexibility for simpler execution.",
+      "fork",
+      [
+        "Task delta",
+        "Fold in",
+        "Run beside"
+      ],
+      [
+        "Pick an adaptation mechanism after choosing the task and deployment budget.",
+        "Fold a compatible additive matrix correction into the frozen layer for execution.",
+        "Run separate adapter operations when they cannot be collapsed into one matrix."
+      ]
+    ],
+    [
+      "Three families and a hybrid",
+      "Figure 2 organizes additive methods such as adapters and soft prompts, selective methods such as bias or layer updates, and reparameterization methods such as LoRA. A hybrid can combine a prefix, adapter and rank-constrained update. For the same repair classifier, bold differences in where learning happens can be more consequential than differences between two nearby ranks.",
+      "The authors compare methods on what is stored, which gradients are needed and whether extra operations persist at inference.",
+      "tree",
+      [
+        "PEFT",
+        "Additive",
+        "Compact map"
+      ],
+      [
+        "Group methods by how they modify the pretrained model during adaptation.",
+        "Add new trainable modules or additional context to influence the fixed backbone.",
+        "Express a large effective change with a smaller set of trainable parameters."
+      ],
+      4,
+      "§3, Figure 2"
+    ],
+    [
+      "Count an actual rank budget",
+      "For a square matrix 1,000 by 1,000, an unconstrained update has a million values. A rank-eight correction can use a 1,000 by 8 factor and an 8 by 1,000 factor, for 16,000 values. This limits which corrections are expressible. A selective method that updates 16,000 existing entries reaches the same trainable count with a different set of possible effective matrices.",
+      "Equal counts hide different memory access and computation. Both approaches still depend on which backbone layers receive those changes.",
+      "merge",
+      [
+        "1000 × 8",
+        "8 × 1000",
+        "Rank eight"
+      ],
+      [
+        "Use a first small factor that compresses the width to eight coordinates.",
+        "Use a second factor to map those eight coordinates to the output width.",
+        "Multiply the factors to recover a matrix correction of rank at most eight."
+      ],
+      16,
+      "§9.2, LoRA"
+    ],
+    [
+      "What did the survey's own comparison find?",
+      "The authors evaluated selected PEFT methods with three T5 model sizes and a set of text tasks. In Table 4, the 3B model scores 74.83 with full fine-tuning, 75.49 ± 1.71 with LoRA on query and value projections, and 74.66 ± 1.68 with Houlsby adapters. Those are aggregate scores across the study’s datasets. Differences near the measured spread deserve caution.",
+      "A fixed optimization budget can favor fast-learning methods. Hardware, metrics and hyperparameter choices affect which comparisons transfer.",
+      [
+        "bars",
+        [
+          74.83,
+          75.49,
+          74.66
+        ]
+      ],
+      [
+        "Full tune",
+        "Q,V LoRA",
+        "Adapters"
+      ],
+      [
+        "The T5-3B full fine-tuning baseline scored seventy-four point eight three on average.",
+        "LoRA on query and value projections scored seventy-five point four nine on average.",
+        "Houlsby adapters scored seventy-four point six six in the same model column."
+      ],
+      29,
+      "§11, Tables 3–4"
+    ],
+    [
+      "Why combining components changes the budget",
+      "A hybrid can put small operations in several places. One component handles a task prompt, another modifies a projection and another changes representations between layers. This can add flexibility at a modest trainable count, yet produce interactions that require more tuning. Their comparison table includes disk, RAM and compute columns because each method moves costs between resources rather than removing all of them.",
+      "For a deployed shared model, compare which costs recur per task, per batch and per generated answer.",
+      "grid",
+      [
+        "Disk",
+        "RAM",
+        "Runtime"
+      ],
+      [
+        "Check how many task-specific weights you need to store alongside a shared backbone.",
+        "Estimate peak training memory with activations, gradients and optimizer state included.",
+        "Check which modules and extra positions survive into the deployed inference graph."
+      ],
+      7,
+      "§4, Table 1"
+    ]
+  ],
+  "aside": [
+    "What does the rank calculation omit?",
+    "The 16,000 factor entries are 1.6% of one million. This is a trainable-weight comparison for one layer. It leaves out the original dense matrix and the rest of the training graph."
+  ],
+  "takeaway": "The guide compares ways to adapt models with fewer trainable parameters and distinguishes that savings from memory and compute costs.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Average score",
+      "T5-3B full tuning",
+      "74.83"
+    ],
+    [
+      "Average score",
+      "T5-3B query/value LoRA",
+      "75.49 ± 1.71"
+    ],
+    [
+      "Average score",
+      "T5-3B Houlsby adapters",
+      "74.66 ± 1.68"
+    ]
+  ],
+  "everyday": [
+    "How would you tailor a shared form for different desks?",
+    "One office adds a sticky note, another edits selected boxes, and a third keeps a compact overlay of corrections.",
+    "Every office begins with the same form but applies its adjustment in a different place, like the three adaptation families."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Form",
+      "Add note",
+      "Edit box"
+    ],
+    [
+      "Start with a shared form",
+      "Attach a small instruction",
+      "Change selected entries"
+    ]
+  ],
+  "check": [
+    "Two methods store equally small checkpoints. One adds a separate nonlinear layer at every block. Which might run more slowly after deployment?",
+    "The separate layers can add execution and memory access even when their weights are small. Compare their actual graph to a method whose updates can be directly merged."
+  ]
+}

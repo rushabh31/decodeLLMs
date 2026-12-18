@@ -1,0 +1,187 @@
+{
+  "id": "s1",
+  "name": "s1",
+  "title": "s1: Simple test-time scaling",
+  "authors": "Niklas Muennighoff et al.",
+  "concept": "Budget forcing",
+  "headline": "Can a model be asked to think longer?",
+  "intro": "A model wants to hand in the first solution to a puzzle. What happens if you make it check its work one more time?",
+  "sections": [
+    [
+      "Pause at the end of a thought",
+      "A model solving a route puzzle may find a path that looks short and begin writing a final answer. If we want another check, we can intervene while it is still generating the reasoning trace. The paper proposes budget forcing, a way to control how much reasoning text is produced before an answer. The model’s trained weights stay the same during this intervention.",
+      "The budget controls continuation, so quality still depends on what the extra text does.",
+      "flow",
+      [
+        "Route puzzle",
+        "Reasoning",
+        "Final answer"
+      ],
+      [
+        "Give the model a puzzle with several possible paths.",
+        "Let it produce a reasoning trace before committing to an answer.",
+        "Choose when the generation should move into the final response."
+      ]
+    ],
+    [
+      "Ask for another pass",
+      "When the model attempts to end its thinking before the desired lower budget, the method suppresses the closing delimiter and appends Wait to the existing trace. The model then continues from this modified history. It may notice that its route used a closed bridge, work out an alternative, or simply repeat itself. This is one longer attempt in which later words can build on earlier work.",
+      "A prompt token changes the continuation without updating the model.",
+      "loop",
+      [
+        "Attempt stop",
+        "Wait",
+        "Continue"
+      ],
+      [
+        "Watch for an attempted stop before the minimum reasoning budget.",
+        "Append the chosen continuation token to the existing reasoning text.",
+        "Resume from that prefix so the model can revisit its work."
+      ]
+    ],
+    [
+      "Choose a hard exit when time is short",
+      "The same system can constrain reasoning from above. When a maximum number of thinking tokens is reached, it inserts the end-of-thinking delimiter and asks the model to generate the answer. A maximum can be valuable when a user needs predictable latency. It can also interrupt a necessary calculation, because the model has no guaranteed way to complete every puzzle within the same limit.",
+      "Minimum and maximum budgets control different stopping events.",
+      "fork",
+      [
+        "Token count",
+        "Still time",
+        "Budget hit"
+      ],
+      [
+        "Track how many tokens the model spends on reasoning.",
+        "Continue until the model stops or reaches the limit.",
+        "Insert the delimiter and switch the model to its answer."
+      ]
+    ],
+    [
+      "Train with a carefully filtered thousand examples",
+      "The authors start with a much larger collection and select one thousand problems with teacher-generated reasoning traces. They use quality filters, difficulty signals from model performance and trace length, and diversity across source domains. The selected set spans 50 domains. They then fine-tune Qwen2.5-32B-Instruct on the selected demonstrations so the later inference intervention acts on a model accustomed to producing a reasoning stream.",
+      "Teacher traces are useful supervision even though some contain errors.",
+      "filter",
+      [
+        "Questions",
+        "Three tests",
+        "Fine-tune"
+      ],
+      [
+        "Start with a mix of math and other reasoning questions.",
+        "Filter for quality, difficulty and variety before selecting demonstrations.",
+        "Teach the base model to produce reasoning before its answer."
+      ],
+      3,
+      "§2, Figure 2"
+    ],
+    [
+      "Distinguish continuing from voting",
+      "Sequential scaling extends a single reasoning stream and can let a later step correct an earlier one. Parallel scaling generates separate answers and combines them, for instance by majority vote. The methods spend tokens in different places. Extra independent samples help if the model sometimes finds the right answer and the selector can recognize it. More tokens on a single trace help if the trace actually improves.",
+      "Either method can waste compute, through repetition or correlated errors.",
+      "fork",
+      [
+        "Fixed budget",
+        "One trace",
+        "Many traces"
+      ],
+      [
+        "Choose the same task and decide how much computation is available.",
+        "Spend extra tokens continuing one answer from its earlier reasoning.",
+        "Sample several answers independently and use an agreement or verification rule."
+      ],
+      5,
+      "Figure 4"
+    ],
+    [
+      "Read the comparison with and without forcing",
+      "On AIME24, Qwen2.5-32B-Instruct scored 26.7% while the fine-tuned s1-32B model scored 50.0% without budget forcing and 56.7% with it. These settings use the same underlying family but differ in training and test-time generation. The benchmark contains 30 contest problems, so two additional correct answers move the accuracy by about 6.7 points.",
+      "AIME24 contains only 30 questions, and the resulting estimates can move with a few answers.",
+      [
+        "bars",
+        [
+          26.7,
+          50,
+          56.7
+        ]
+      ],
+      [
+        "Qwen base",
+        "No forcing",
+        "With forcing"
+      ],
+      [
+        "The base model reaches twenty six point seven percent on AIME24.",
+        "s1 without budget forcing reaches fifty percent on the same exam.",
+        "s1 with budget forcing reaches fifty six point seven percent on AIME24."
+      ],
+      5,
+      "Table 1"
+    ],
+    [
+      "Test for a point of diminishing returns",
+      "Longer reasoning may correct an overlooked bridge closure early and then become repetitive. In a latency-sensitive application, compare several budgets instead of selecting the longest one by default. The paper plots quality against consumed thinking tokens and examines different continuation choices. Its results support evaluating crossover points for a fixed task, because a model can respond differently as the prompt or available context changes.",
+      "Useful budget control is a trade-off between computation and better answers.",
+      "route",
+      [
+        "Short budget",
+        "Extra check",
+        "Long budget"
+      ],
+      [
+        "Find performance when the model answers after a short attempt.",
+        "Check whether a second pass resolves a specific earlier error.",
+        "Track whether still more words improve or plateau in accuracy."
+      ],
+      8,
+      "Table 4, Figure 6"
+    ]
+  ],
+  "aside": [
+    "A toy budget rule",
+    "If the model tries to stop after four thinking tokens and the minimum is six, the decoding loop suppresses that stop. An upper budget of ten independently ends thinking by token ten."
+  ],
+  "takeaway": "Budget forcing steers one fine-tuned model’s reasoning length at inference with a simple change to decoding.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "AIME24 accuracy",
+      "s1 without versus with budget forcing",
+      "50.0% versus 56.7%"
+    ],
+    [
+      "MATH500 accuracy",
+      "Same comparison",
+      "92.6% versus 93.0%"
+    ],
+    [
+      "GPQA Diamond accuracy",
+      "Same comparison",
+      "56.6% versus 59.6%"
+    ]
+  ],
+  "everyday": [
+    "Do you submit a crossword now?",
+    "You have an answer that fits most of the crossings, but one letter looks suspicious.",
+    "A second check uses your existing solution as a starting point. Starting two fresh solutions would spend the extra work differently."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Draft",
+      "Wait",
+      "Recheck"
+    ],
+    [
+      "Fill the likely crossword answer",
+      "Pause before handing it in",
+      "Recheck the suspicious crossing"
+    ]
+  ],
+  "check": [
+    "If the model already exceeds the lower budget before it tries to stop, should the system append Wait?",
+    "No. The lower-bound intervention is used when the model tries to stop too early. A separate upper cap can still force an exit."
+  ]
+}

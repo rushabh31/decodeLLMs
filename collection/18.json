@@ -1,0 +1,187 @@
+{
+  "id": "llama2",
+  "name": "Llama 2",
+  "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+  "authors": "Hugo Touvron et al.",
+  "concept": "Chat post-training",
+  "headline": "How does a base reader become a chat assistant?",
+  "intro": "A librarian asks a model to suggest books and remember the rule “keep each reply short.” The first answer obeys, then the conversation drifts. What has to change in training for the instruction to survive later turns?",
+  "sections": [
+    [
+      "Build a stronger base before adapting chat",
+      "Llama 2 begins as a model trained to predict the next token in text. The paper increases the pretraining budget to two trillion tokens per model and doubles the standard context length from Llama 1 to 4,096 tokens. Chat adaptation then changes how that learned reader responds to actual conversational requests.",
+      "A longer context can contain more dialogue. The model still needs to learn to pay attention to the old instruction.",
+      "flow",
+      [
+        "text corpus",
+        "base model",
+        "chat replies"
+      ],
+      [
+        "Pretrain on a broad mixture of publicly available text sources.",
+        "Keep the resulting next-token model as the base for later tasks.",
+        "Train a chat variant on examples of requests and useful responses."
+      ]
+    ],
+    [
+      "Give helpfulness and safety their own judges",
+      "Two replies might have different merits. One gives several useful book ideas but ignores a privacy concern, while another asks for appropriate context before giving suggestions. Human comparisons train reward models that score helpfulness and safety separately. Having separate signals helps the training procedure apply different judgment when the prompt raises a safety concern.",
+      "The reward models are learned approximations to judgments collected under the study’s policy and instructions.",
+      "fork",
+      [
+        "chat target",
+        "helpfulness",
+        "safety"
+      ],
+      [
+        "Judge whether the completion meets the user’s stated request.",
+        "Use preference comparisons to learn what makes an answer helpful.",
+        "Score relevant safety behavior through a dedicated comparison model."
+      ]
+    ],
+    [
+      "Try several replies before keeping one",
+      "The chat model produces multiple candidates for the same request, each sampled from its expected token probabilities. A reward model ranks them, and supervised learning on the selected answer will make similar replies more likely. This method is called rejection sampling. The paper also uses reinforcement learning, which updates the generation policy using the estimated reward.",
+      "Trying more candidates gives the scorer a chance to find a better answer. Generating them also costs more.",
+      "filter",
+      [
+        "one prompt",
+        "draw replies",
+        "keep best"
+      ],
+      [
+        "Use the same opening message to generate several possible responses.",
+        "Score their helpfulness and safety with the trained reward models.",
+        "Choose a high scoring sample as a target for later training."
+      ]
+    ],
+    [
+      "Pack more context without duplicating every memory",
+      "The largest Llama 2 models use grouped-query attention. Several query heads share one key head and one value head. While answering the current turn, each query still compares with the stored history through its own projected query vector. Sharing reduces the number of key and value vectors kept in memory from earlier positions.",
+      "Table 1 marks grouped-query attention for the 34B and 70B models. The mechanism changes the memory budget of longer decoding sequences.",
+      "merge",
+      [
+        "query group",
+        "shared cache",
+        "next token"
+      ],
+      [
+        "Multiple heads ask their own questions about the stored dialogue.",
+        "A group reuses one stored key and value stream.",
+        "Each query can still produce its own attention weighted result."
+      ],
+      6,
+      "§2.2, Table 1 and Appendix A.2.1"
+    ],
+    [
+      "Teach an early instruction to matter on later turns",
+      "Ghost Attention is a method for synthetic dialogue preparation. During sample generation, the instruction is prepended to each user turn, reminding the teacher model about it throughout the conversation. For the selected training dialogue, later repeated instructions are removed and the training objective focuses on the final model answer. This creates examples where the original instruction still governs the later output.",
+      "A long context by itself gives visibility. This setup specifically supplies practice with persistent instructions.",
+      "route",
+      [
+        "early rule",
+        "later turns",
+        "final reply"
+      ],
+      [
+        "Insert an instruction at the beginning of the training dialogue.",
+        "The teacher receives a reminder while generating each later response.",
+        "Remove those reminders and train the final answer with the rule still applied."
+      ],
+      16,
+      "§3.3, Figure 9"
+    ],
+    [
+      "Read the base benchmark before the chat ranking",
+      "In the base model comparison, MMLU improves from 45.3 at 7B to 54.8 at 13B and 68.9 at 70B. The human chat evaluation addresses a different question by comparing helpfulness and safety of fine-tuned systems. Apparent agreement or disagreement between the two tables can reflect these differences in model variant, prompt or scoring target.",
+      "Chat rankings depend on the reviewers and tasks in the sampling protocol. Report the exact model and benchmark each time.",
+      [
+        "bars",
+        [
+          45.3,
+          54.8,
+          68.9
+        ]
+      ],
+      [
+        "Llama 2 7B",
+        "Llama 2 13B",
+        "Llama 2 70B"
+      ],
+      [
+        "Llama 2 7B reaches 45.3 on the base model MMLU test.",
+        "The 13B base model reports 54.8 in the same column.",
+        "The 70B base model reaches 68.9 under that test setup."
+      ],
+      8,
+      "§2.3, Table 3"
+    ],
+    [
+      "Follow what changed after a new round of feedback",
+      "As the chat model improves, obvious mistakes become less representative of the choices people actually compare. The authors collect new comparisons on more recent model outputs, then update reward models and continue improving the assistant. Figure 11 shows snapshots after successive fine-tuning iterations. This gives the feedback process a moving target rather than one permanently fixed comparison set.",
+      "A stronger reward score can partly reflect the way recent examples were collected. Independent human checks remain important.",
+      "loop",
+      [
+        "new replies",
+        "new ranking",
+        "new model"
+      ],
+      [
+        "Sample responses from the latest version of the chat model.",
+        "Collect preference feedback on the current kinds of competing answers.",
+        "Use those comparisons to continue training and examine fresh outputs."
+      ],
+      18,
+      "§3.4, Figure 11"
+    ]
+  ],
+  "aside": [
+    "Count cache groups in a toy model",
+    "Eight query heads could each own a key and value stream. Group them in pairs and the model stores four of each, so that part of cache storage is halved."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 2 7B base",
+      "45.3"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 2 13B base",
+      "54.8"
+    ],
+    [
+      "MMLU five-shot",
+      "Llama 2 70B base",
+      "68.9"
+    ]
+  ],
+  "takeaway": "Llama 2 combined a stronger base with successive preference-driven training stages and specific practice retaining instructions across chat turns.",
+  "everyday": [
+    "Can a receptionist remember a rule through a call?",
+    "The opener says “keep everything brief,” then the caller asks several unrelated questions.",
+    "Training with later examples that still obey the opener teaches the receptionist to keep applying the rule."
+  ],
+  "tile": [
+    "route",
+    [
+      "rule",
+      "later ask",
+      "reply"
+    ],
+    [
+      "Hear the initial instruction",
+      "Handle a new request later",
+      "Answer under the original rule"
+    ]
+  ],
+  "check": [
+    "Why is a higher score on base MMLU insufficient to choose the best short-answer chat assistant?",
+    "The base score tests subject questions in a particular format. Chat brevity and instruction retention are behaviors influenced by post-training and should be evaluated directly."
+  ]
+}

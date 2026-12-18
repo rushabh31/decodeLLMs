@@ -146,10 +146,19 @@ const patch=(x,y,n)=>G(A(5,i=>G(P('M0 0H57','none',ink,3)+C(57,0,11,i<n?teal:whi
 spark('patchy-san',lav,patch(111,100,3)+arrow(194,100,1.5)+A(9,i=>R(259+34*(i%3),50+34*Math.floor(i/3),30,30,[white,teal,teal,teal,gold,white,white,white,white][i],6)))
 spark('gin',sun,patch(108,100,2)+T(220,113,'≠',38)+patch(332,100,3))
 }
+import {newGuides} from './src/collection.mjs'
+import {tileDrawing} from './src/previews/collection.mjs'
+import {motion} from './src/previews/motion.mjs'
+const previews=new Map()
+for(const [id,g] of newGuides){
+ const {poster,preview,background}=tileDrawing(g,{P,R,C,T,G,A,arrow,star,vote,sheet,lens,robot,cloud,ink,pur,light,teal,coral,gold,pink,blue,white,night,mint,lav,peach,sky,rose,sun,pal,sprout,mag,cube,stack,mug,board,camera,boat,film,feel,eyes,sheetCheck,goldStar,bike,tree,...motion})
+ save(id,background,poster)
+ previews.set(id,preview)
+}
 for (let {id} of catalog)if(!fs.existsSync('assets/'+id+'.svg'))throw new Error('Missing '+id)
 
 // Posters and their short demonstrations share the same artwork.
-export const coverArt={backgrounds,svg,P,R,C,T,G,A,arrow,star,tree,vote,sheet,lens,bike,radio,fox,robot,cloud,
+export const coverArt={backgrounds,previews,svg,P,R,C,T,G,A,arrow,star,tree,vote,sheet,lens,bike,radio,fox,robot,cloud,
  ink,pur,light,teal,coral,gold,pink,blue,white,night,mint,lav,peach,sky,rose,sun,pal,noise:t=>run.state[t],
  sprout,mag,cube,dot,stack,digit,label,ice,mug,board,camera,birdCard,boat,mountain,quilt,shell,film,feel,eyes,
  dashed,sheetCheck,goldStar,graph,wave}

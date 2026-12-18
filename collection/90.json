@@ -1,0 +1,187 @@
+{
+  "id": "long-cot",
+  "name": "Long Chain of Thought",
+  "title": "Demystifying Long Chain-of-Thought Reasoning in LLMs",
+  "authors": "Edward Yeo et al.",
+  "concept": "Reasoning reward design",
+  "headline": "Does a longer solution actually help?",
+  "intro": "Two models solve the same arithmetic puzzle. One adds useful checks, and one repeats a paragraph. How can training tell those outcomes apart?",
+  "sections": [
+    [
+      "Distinguish progress from verbosity",
+      "A robot counts boxes in a warehouse by summing aisle totals. It can stop after the first total, or cross-check that each aisle contributed once. Writing another line helps if it changes the calculation or catches an omission. Training only on final answers gives the model little guidance about when to stop. This study tests which training choices lead to longer reasoning that is useful on new questions.",
+      "Length is an observed behavior, while answer quality is a separate outcome.",
+      "fork",
+      [
+        "One solution",
+        "Useful check",
+        "Repetition"
+      ],
+      [
+        "Start from the same aisle total and puzzle constraints.",
+        "A second calculation can reveal an aisle counted twice.",
+        "Repeating the same sentence consumes tokens without testing the result."
+      ]
+    ],
+    [
+      "Choose the first reasoning patterns",
+      "The paper compares constructed long traces with traces distilled from a model that already produces extended reasoning. An artificially padded solution can be long with little revision. A naturally produced solution may attempt a shortcut, discover a mistake and then solve the problem differently. Supervised fine-tuning initializes the model with these patterns before reinforcement learning asks it to generate and improve its own answers.",
+      "The quality of the starting traces affects what later rewards can reinforce.",
+      "fork",
+      [
+        "Training set",
+        "Constructed",
+        "Emergent"
+      ],
+      [
+        "Use the same math prompts when comparing two trace sources.",
+        "Constructed examples deliberately extend or assemble a longer solution.",
+        "Emergent traces come from a stronger model’s own long attempts."
+      ]
+    ],
+    [
+      "Let success and length compete in the score",
+      "Imagine four attempts sorted by whether they are correct and how long they are. A short correct solution is useful and efficient. A wrong guess after one sentence provides little indication that the model checked its result. The authors design a reward that distinguishes these cases. The score remains sparse, meaning it is assigned once at the end rather than after every step.",
+      "The signal shapes the overall use of tokens without verifying every intermediate claim.",
+      "grid",
+      [
+        "Correctness",
+        "Length",
+        "Reward"
+      ],
+      [
+        "Verify the final arithmetic result to identify the correctness branch.",
+        "Measure the number of tokens used to reach the answer.",
+        "Use both quantities to assign the completed response a reward."
+      ]
+    ],
+    [
+      "Read the two sides of the cosine reward",
+      "Figure 3 compares a constant correctness reward with the proposed length-dependent cosine reward. The design favors shorter correct answers over longer correct answers. Among wrong answers, a longer try is penalized less than a premature wrong guess under the reported ordering. A smooth cosine curve lets the researchers adjust that pressure by choosing endpoint values and a length scale. These are incentives applied to completed traces.",
+      "The design discourages both premature guessing and unnecessary work on solved tasks.",
+      "fork",
+      [
+        "Answer check",
+        "Correct path",
+        "Wrong path"
+      ],
+      [
+        "Decide whether the response passed the final-answer verifier.",
+        "Among correct answers favor using fewer tokens to get there.",
+        "Among wrong answers penalize short unsupported guesses more strongly."
+      ],
+      5,
+      "§4.2, Figure 3"
+    ],
+    [
+      "Watch the training window and verifier",
+      "A larger context window can let a model try more steps, but the training runs can become unstable if length and repetition grow without control. The authors vary the window and add a penalty for repeated text. Later they compare a rule-based verifier for short final answers with a learned verifier. Filtering prompts toward checkable short answers changes which verifier performs well.",
+      "A verifier can change both measured quality and the behaviors rewarded during training.",
+      "filter",
+      [
+        "Window",
+        "Repetition",
+        "Verifier"
+      ],
+      [
+        "Set a limit for the length of possible training trajectories.",
+        "Discourage repetitive generation that consumes that limit without progress.",
+        "Watch for incorrect answers that exploit a lenient checking rule."
+      ],
+      8,
+      "§6, Table 3"
+    ],
+    [
+      "Compare initial traces under the same prompts",
+      "Table 1 reports that supervised fine-tuning on emergent traces reaches 54.1 on MATH500, versus 48.2 with constructed traces. After reinforcement learning those numbers are 59.4 and 52.4 respectively. The variants use Llama-3.1-8B and the MATH training prompt set. These comparisons support the value of the initialization under these conditions. They do not establish that all naturally produced traces are superior.",
+      "The study separately varies reward shape, context windows and supervision.",
+      [
+        "bars",
+        [
+          48.2,
+          54.1,
+          59.4
+        ]
+      ],
+      [
+        "Built SFT",
+        "Natural SFT",
+        "Natural RL"
+      ],
+      [
+        "Constructed traces reach 48.2 on MATH500 after supervised training.",
+        "Emergent traces reach 54.1 on MATH500 after supervised training.",
+        "The emergent-trace model reaches 59.4 after additional reinforcement learning."
+      ],
+      4,
+      "Table 1"
+    ],
+    [
+      "Inspect behaviors before claiming general reasoning",
+      "The authors monitor reflection keywords and patterns associated with alternative approaches across tasks. These indicators can reveal changes in generated style, but a word like alternatively can occur in a wrong explanation. When evaluating a new warehouse puzzle, separately measure answer correctness, token length, repeated spans and how often a proposed check actually catches an error. This makes it harder to confuse a change in prose with a change in reasoning.",
+      "A correlation between response length and score does not establish why the answer improved.",
+      "route",
+      [
+        "Answer",
+        "Trace",
+        "Behavior"
+      ],
+      [
+        "Check the final numeric answer under a clear scoring rule.",
+        "Measure length and repetition independently of whether it was correct.",
+        "Inspect which revisions really changed the underlying solution on examples."
+      ],
+      9,
+      "Figures 7–8"
+    ]
+  ],
+  "aside": [
+    "A toy ranking of rewards",
+    "One possible ordering gives a short correct answer 1.0 and a long correct answer 0.8, while a short wrong answer gets −1.0 and a long wrong answer −0.2. These are illustrative endpoints, not reported settings."
+  ],
+  "takeaway": "Long reasoning is more useful when training distinguishes successful checking from token length alone.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "MATH500",
+      "Constructed versus emergent supervised traces",
+      "48.2 versus 54.1"
+    ],
+    [
+      "MATH500",
+      "Constructed versus emergent after RL",
+      "52.4 versus 59.4"
+    ],
+    [
+      "MMLU-Pro-1k",
+      "Same sandbox, constructed versus emergent after RL",
+      "19.2 versus 34.6"
+    ]
+  ],
+  "everyday": [
+    "When should you recount the boxes?",
+    "You suspect an aisle was skipped, so you count from the opposite end.",
+    "That check can expose a specific mistake. Repeating the original count in the same order may only repeat the error."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Count",
+      "Recheck",
+      "Compare"
+    ],
+    [
+      "Make the first count",
+      "Count from the other end",
+      "Resolve any difference"
+    ]
+  ],
+  "check": [
+    "A model repeats the word check twenty times and its output grows longer. What evidence would show that the reward improved reasoning?",
+    "Measure correctness under the same evaluation, and inspect whether the added checks test a real constraint or repair an error. Keyword frequency alone is insufficient."
+  ]
+}

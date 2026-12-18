@@ -1,0 +1,187 @@
+{
+  "id": "pixtral",
+  "name": "Pixtral 12B",
+  "title": "Pixtral 12B",
+  "authors": "Mistral AI Science team",
+  "concept": "Variable-size image tokens",
+  "headline": "How Can Wide Pictures Keep Their Shape?",
+  "sections": [
+    [
+      "Represent the page with a grid that fits its shape",
+      "An image encoder breaks a picture into small squares called patches. A wide chart gives a grid with many columns and fewer rows. A tall menu can have fewer columns and more rows. Pixtral's encoder accepts varying grids rather than requiring both inputs to start from the same square. The resulting sequence lengths can differ with the dimensions and resolution.",
+      "Images still face preprocessing and context limits. Preserving a usable aspect ratio does not guarantee that the model can read tiny labels.",
+      "grid",
+      [
+        "Wide chart",
+        "Patch rows",
+        "Image tokens"
+      ],
+      [
+        "Keep the price chart wide enough to represent its original layout.",
+        "Split the raster into equal-size patches across rows and columns.",
+        "Encode the grid into visual tokens while retaining its two-dimensional structure."
+      ]
+    ],
+    [
+      "Use markers to make a flattened grid readable",
+      "Once patches are flattened into a line of tokens, an eight-patch row and two four-patch rows both have eight patch tokens. Pixtral includes a special marker between rows and an end marker after an image. These markers tell the language-facing stream how the image was arranged. In a chart, the boundary between rows can separate one row of labels from the marks below it.",
+      "The markers make the grid boundaries explicit. The vision encoder also models relative position between patches before sending visual features onward.",
+      "tokens",
+      [
+        "First row",
+        "Row break",
+        "Last row"
+      ],
+      [
+        "Read the patch tokens from one row in their original order.",
+        "Insert a distinct break marker each time one row ends.",
+        "Use an end marker to separate the final row from later input."
+      ]
+    ],
+    [
+      "Ask a follow-up that needs both pictures",
+      "Projected visual tokens and ordinary text tokens share the decoder's input. You can send a menu photo, ask which dishes are vegetarian, and supply a price chart before asking which option costs less. The decoder can attend to earlier evidence from both pictures when writing the next answer. The number and size of images together consume some of the text-and-vision context budget.",
+      "The model receives both images in the same conversation. Correct comparison still requires reading the dish names and aligning them across sources.",
+      "merge",
+      [
+        "Menu board",
+        "Price chart",
+        "Comparison"
+      ],
+      [
+        "Supply the first image so the decoder can read the menu options.",
+        "Supply a second image that contains corresponding prices for those options.",
+        "Ask a follow-up that joins the names and prices across both images."
+      ]
+    ],
+    [
+      "Keep each image separate inside pooled batching",
+      "Pixtral-ViT is a vision transformer trained from scratch with 16-pixel patches. Its two-dimensional rotary position encoding uses horizontal and vertical locations in the attention calculation. To process several image sequences efficiently in a batch, the encoder can pack them into one longer sequence. A block-diagonal mask prevents a patch from one image from attending to patches in another during this vision step.",
+      "The decoder can later combine evidence from different images. Encoder batching keeps their visual representations from interacting prematurely.",
+      "stack",
+      [
+        "Patches",
+        "2D RoPE",
+        "Mask"
+      ],
+      [
+        "Map each 16-pixel square to a feature before running encoder attention.",
+        "Use horizontal and vertical position relationships inside the vision attention layers.",
+        "Block attention between patches belonging to different images during packed encoding."
+      ],
+      3,
+      "§2.2, Figure 2, Table 1"
+    ],
+    [
+      "Evaluate a conversation that changes over turns",
+      "The report introduces MM-MT-Bench to test following multimodal instructions across multiple turns. A sequence can introduce an image in one turn and ask the model to produce a different format or analysis later. The benchmark uses a model judge with scoring criteria for answers. This covers interactive behavior that a single choice question misses, but ratings remain dependent on the judge and rubric.",
+      "Good ratings cannot prove every visual assertion in a lengthy reply. Checking a specific answer may still require reading the source image directly.",
+      "loop",
+      [
+        "Image",
+        "New request",
+        "Score"
+      ],
+      [
+        "Begin with one prompt that introduces the image and a first task.",
+        "Add a follow-up instruction that changes what the response should provide.",
+        "Have the evaluation judge score the replies using its prescribed criteria."
+      ],
+      5,
+      "§3, Figure 4"
+    ],
+    [
+      "Inspect which answers the scorer accepts",
+      "In Table 2's ChartQA column, Qwen2-VL 7B scores 41.2 with strict parsing and 77.5 with a flexible parser for the same model evaluation. Pixtral 12B scores 81.8 under the report's strict parsing. A scorer might reject a number surrounded by extra words when it expects a particular answer format. Flexible parsing can recover the intended answer, but a parser choice changes how results should be interpreted.",
+      "These are reported benchmark scores. The two Qwen figures differ in answer extraction, while comparing Qwen and Pixtral also changes the model.",
+      [
+        "bars",
+        [
+          41.2,
+          77.5,
+          81.8
+        ]
+      ],
+      [
+        "Qwen strict",
+        "Qwen flex",
+        "Pixtral"
+      ],
+      [
+        "Strict parsing gives Qwen2-VL 7B a score of 41.2 on ChartQA.",
+        "Flexible parsing gives the same model 77.5 on the ChartQA benchmark.",
+        "Pixtral 12B scores 81.8 in the report's strict ChartQA comparison."
+      ],
+      6,
+      "§4, Table 2"
+    ],
+    [
+      "Specify the response format before measuring it",
+      "The report compares broad instructions with explicit instructions about what to output. A benchmark prompt may say to select a listed option, and the model might reply with the full food name. If the scorer expects only “B,” it can mark that answer wrong. A precise prompt that requests the letter makes it easier to separate visual recognition from following the evaluation format.",
+      "Explicit instructions can change performance differently across models. Keep the prompt and parser fixed when forming a closely controlled comparison.",
+      "filter",
+      [
+        "Question",
+        "Format rule",
+        "Parse"
+      ],
+      [
+        "Show the multiple-choice question about the price visible in the chart.",
+        "Tell the model to answer with the letter of the correct option.",
+        "Check the requested format with the declared parser before counting correctness."
+      ],
+      7,
+      "§4.2, Figure 5"
+    ]
+  ],
+  "evidence": [
+    [
+      "ChartQA in Table 2",
+      "Answer extraction",
+      "Score"
+    ],
+    [
+      "Qwen2-VL 7B",
+      "Strict",
+      "41.2"
+    ],
+    [
+      "Qwen2-VL 7B",
+      "Flexible",
+      "77.5"
+    ],
+    [
+      "Pixtral 12B",
+      "Strict",
+      "81.8"
+    ]
+  ],
+  "intro": "One photo shows a tall menu board and another shows a wide price chart. You ask which meal is cheaper. A model needs to read both images without squeezing either into a shape that obscures the text.",
+  "aside": [
+    "Count two toy image grids",
+    "An image grid with two rows and four columns has eight patch positions, like a four-row grid with two columns. The first needs one between-row marker and the second needs three, before the image end marker."
+  ],
+  "takeaway": "Pixtral preserves variable image grids with position information and row markers, then reads several images and text in one decoder context.",
+  "everyday": [
+    "How would you compare two restaurant signs?",
+    "Your friend sends a photo of a narrow specials board and a wide table of prices, then asks which item is cheapest.",
+    "Preserve the layout of both pictures so you can line up their text and corresponding prices."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Menu",
+      "Price",
+      "Compare"
+    ],
+    [
+      "Read the tall specials board",
+      "Read the wide price grid",
+      "Match the dish across both"
+    ]
+  ],
+  "check": [
+    "Two images contribute the same number of patches. Why can their token sequences still be told apart?",
+    "Their row boundaries can differ, and the image encoder uses horizontal and vertical positions. A wide grid and a tall grid need not be treated as the same arrangement."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "grpo",
+  "name": "GRPO",
+  "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+  "authors": "Zhihong Shao et al.",
+  "concept": "Group relative policy optimization",
+  "headline": "Can several guesses replace a learned baseline?",
+  "intro": "A practice app asks for the area of a 5-by-8 rectangle. Several answers come from the same model, and some are better than others. GRPO uses that group to tell which attempts were unusually good for this question.",
+  "sections": [
+    [
+      "Use peers from the same problem",
+      "A policy is the model’s distribution over replies. Imagine sampling four solutions to the rectangle problem. Their rewards are [0, 0, 1, 1] because two finish with 40 and two use the wrong operation. A baseline gives us a point of comparison for those scores. The mean reward of this group is 0.5, reflecting how the current model did on that exact question.",
+      "Using the same question keeps the comparison local. A correct answer to a hard problem can be informative even when the model’s average score over all prompts is low.",
+      "fork",
+      [
+        "Area prompt",
+        "Correct 40",
+        "Wrong 13"
+      ],
+      [
+        "Generate several different responses to the very same rectangle area problem.",
+        "Give a reward of one to solutions that finish with the correct area.",
+        "The replies that add length and height instead receive a reward of zero."
+      ]
+    ],
+    [
+      "Turn rewards into relative advantages",
+      "The advantage is the signal that tells an update which sampled choices did better or worse than their baseline. For [0, 0, 1, 1], subtract the mean 0.5 and divide by the standard deviation 0.5. The two correct replies get +1 and the two incorrect replies get −1. Reward magnitudes are now measured relative to the variation in that group.",
+      "In outcome supervision every token in a reply receives that reply’s group advantage. The signal helps assign credit at the response level.",
+      "flow",
+      [
+        "0, 0, 1, 1",
+        "Center 0.5",
+        "±1 advantage"
+      ],
+      [
+        "Start with the four rewards observed on the same math prompt.",
+        "Subtract the group mean so above- and below-average attempts have opposite signs.",
+        "Scale by the group standard deviation before using the signal to train."
+      ]
+    ],
+    [
+      "Limit how far a single update pushes",
+      "The updated policy can become more likely to write the useful tokens. GRPO compares each sampled token’s current probability with its sampling-time probability. If the old probability of “multiply” was 0.20 and the new one is 0.26, the ratio is 1.30. A clipped objective with an upper bound of 1.20 stops rewarding additional increases for this positively advantaged token.",
+      "The limit applies to an objective term. It does not literally force every probability ratio in the model to lie within the clip interval.",
+      "filter",
+      [
+        "Old 0.20",
+        "New 0.26",
+        "Clip 1.20"
+      ],
+      [
+        "Remember the probability under the checkpoint that sampled the training reply.",
+        "Measure the current policy’s probability at the same prefix and token.",
+        "Limit the objective’s gain when a favorable ratio has grown too far."
+      ]
+    ],
+    [
+      "Remove one large learned baseline",
+      "Proximal Policy Optimization commonly uses a value model to predict how much reward an action prefix can be expected to earn. GRPO replaces this learned baseline with statistics of sampled completions for the same question. It still needs a reward source. The paper shows both approaches in Figure 4 and keeps a separate reference policy for a regularization penalty.",
+      "The old policy samples and supplies probability ratios. The reference policy is the anchor for a penalty on distribution shift. The two roles can use different snapshots.",
+      "fork",
+      [
+        "New policy",
+        "Old sampler",
+        "Reference"
+      ],
+      [
+        "The current policy is the one whose parameters are being optimized.",
+        "The old policy samples the group and supplies probabilities for comparison.",
+        "The reference supplies the fixed distribution used in the KL penalty."
+      ],
+      13,
+      "§4.1.1, Figure 4 and Equation 3"
+    ],
+    [
+      "Place reward at steps as well as endings",
+      "The report examines process supervision as well as outcome supervision. A process reward model scores individual solution steps. GRPO standardizes the collection of step rewards within the question group, then adds the normalized scores of steps at or after a token to give that token its advantage. For a toy two-step trace with normalized rewards 0.8 and −0.3, the first step’s tokens receive 0.5.",
+      "Outcome supervision uses one normalized reply score at every token, while process supervision can change the signal at each boundary. These are variants explored in the paper.",
+      "tokens",
+      [
+        "Early step",
+        "Late step",
+        "Sum ahead"
+      ],
+      [
+        "An early token receives the standardized rewards for both steps at or after it.",
+        "A token after the first step boundary receives the later step’s score.",
+        "The summed score differs with position even within a single sampled reply."
+      ],
+      14,
+      "§§4.1.2–4.1.3, outcome and process supervision"
+    ],
+    [
+      "Check the change on held-out math problems",
+      "The reported DeepSeekMath-RL-7B run starts from the instruction-tuned model and uses about 144,000 reasoning questions for reinforcement learning. On GSM8K, chain-of-thought accuracy moves from 82.9% to 88.2%. On the more demanding MATH dataset it moves from 46.8% to 51.7%. A separate result takes a majority over 64 samples for MATH.",
+      "The 60.9% many-sample result costs more generation than a single sample. The gains also incorporate the math-focused pretraining and instruction-tuning pipeline.",
+      [
+        "bars",
+        [
+          46.8,
+          51.7,
+          60.9
+        ]
+      ],
+      [
+        "Instruct",
+        "RL single",
+        "RL vote 64"
+      ],
+      [
+        "The instruction-tuned model scored 46.8 percent on MATH with worked reasoning.",
+        "Additional reinforcement learning reached 51.7 percent on the single-response MATH evaluation.",
+        "Voting over 64 samples reached 60.9 percent in the separate reported comparison."
+      ],
+      15,
+      "§4.2, Table 5 discussion"
+    ],
+    [
+      "Keep the scorer useful as the policy changes",
+      "In iterative GRPO, the answers sampled for a question can improve or change style over time. The paper explores training the reward model further using new samples and replaying some older data. Algorithm 1 also replaces the reference policy at the beginning of outer iterations. Sampling still uses an old snapshot for the current group so the later update has a probability baseline.",
+      "An iterative reward-model update is distinct from repeating the inner policy updates. Group sampling can cost substantial generation time even without a separate value model.",
+      "loop",
+      [
+        "Sample group",
+        "Refresh RM",
+        "Policy step"
+      ],
+      [
+        "Collect candidate replies for the current question from the current sampling snapshot.",
+        "Keep the reward model useful with new examples and some replayed data.",
+        "Repeat GRPO updates against the updated reward model and reference snapshot."
+      ],
+      14,
+      "§4.1.4, Algorithm 1"
+    ]
+  ],
+  "aside": [
+    "Read an advantage of zero",
+    "A reward equal to its group mean receives a centered value of zero. If the rewards all tie, the spread vanishes too, so the group provides no relative ranking signal without an implementation safeguard."
+  ],
+  "takeaway": "GRPO estimates advantage from competing replies to the same prompt, avoiding a separate value model while retaining clipped policy updates.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "GSM8K chain-of-thought accuracy",
+      "DeepSeekMath-Instruct and DeepSeekMath-RL 7B",
+      "82.9% and 88.2%"
+    ],
+    [
+      "MATH chain-of-thought accuracy",
+      "DeepSeekMath-Instruct and DeepSeekMath-RL 7B",
+      "46.8% and 51.7%"
+    ],
+    [
+      "MATH self-consistency accuracy",
+      "DeepSeekMath-RL 7B, vote over 64 samples",
+      "60.9%"
+    ]
+  ],
+  "everyday": [
+    "Can a coach grade drills relative to each other?",
+    "Have a player take four shots from one spot and compare the attempts with the average result at that spot.",
+    "The average captures this group’s difficulty. GRPO uses the same idea with answers sampled for one question."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Attempts",
+      "Average",
+      "Compare"
+    ],
+    [
+      "Try four shots from one spot",
+      "Compare with the local mean",
+      "Reward the stronger attempts"
+    ]
+  ],
+  "check": [
+    "Two groups have the same best raw reward. Why might the corresponding best replies get different advantages?",
+    "Each reward is centered and scaled using its own group. The lead over other attempts and the spread among those attempts can differ."
+  ]
+}

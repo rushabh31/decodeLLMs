@@ -1,0 +1,187 @@
+{
+  "id": "starcoder",
+  "name": "StarCoder",
+  "title": "StarCoder: may the source be with you!",
+  "authors": "Raymond Li et al.",
+  "concept": "Code infilling",
+  "headline": "How Can a Model Fill Missing Code?",
+  "sections": [
+    [
+      "Give the model both sides of a gap",
+      "A language model ordinarily guesses what comes next. StarCoder can also fill in a blank. Put the code before the blank and the code after it into a prompt with markers. The model then produces the missing code at the end of that reorganized prompt. It can use a later return statement to choose an earlier variable name.",
+      "The prompt changes the order seen by the model. The final program puts the generated text back in the gap.",
+      "tokens",
+      [
+        "Before",
+        "After",
+        "Middle"
+      ],
+      [
+        "Read the function lines before the missing part of the program.",
+        "Read code that already follows the missing lines in the file.",
+        "Write the missing lines after the prompt, then insert them into place."
+      ]
+    ],
+    [
+      "Learn patterns across many kinds of code",
+      "The training set includes code across more than 80 languages, alongside projects' issue text, commits, and notebook material. These sources expose different clues. A function body shows how code is written. An issue describes what someone wants changed. A notebook can pair an explanation of an analysis with the lines that execute it.",
+      "The data mix supports several code-related uses, and performance can still differ across languages and tasks.",
+      "merge",
+      [
+        "Source files",
+        "Project text",
+        "Training"
+      ],
+      [
+        "Source code supplies examples of syntax, APIs, and recurring implementation patterns.",
+        "Project discussions and notebooks connect code with explanations or desired changes.",
+        "Train the shared model on a formatted mixture of these sources."
+      ]
+    ],
+    [
+      "Measure a suggestion by running tests",
+      "A plausible-looking function can give the wrong output on a special input. Code generation benchmarks provide a task prompt and tests that check behavior. The model writes a completion and the evaluator runs it. If a temperature conversion works for positive numbers but mishandles a negative value, the test can expose that even when the code looks ordinary.",
+      "A test suite samples behavior. Passing it does not prove a program is correct for every input.",
+      "flow",
+      [
+        "Function",
+        "Completion",
+        "Test result"
+      ],
+      [
+        "Read a function signature and a description of its required behavior.",
+        "Generate code that appears to implement the stated calculation.",
+        "Count whether prescribed tests pass when the completion is executed."
+      ]
+    ],
+    [
+      "Format an infilling example for causal prediction",
+      "During training, some source examples are split into prefix, middle, and suffix and represented through special sentinel tokens. The fill-in-the-middle transform exposes the surrounding pieces before the held-out region the model must predict. The model also reads normal left-to-right code. Both modes train the same model to predict a following token in the presented sequence.",
+      "A sentinel token marks which segment is being supplied. It gives the model a consistent convention for alternating between tasks.",
+      "tokens",
+      [
+        "Prefix tag",
+        "Suffix tag",
+        "Middle tag"
+      ],
+      [
+        "Label the already visible beginning of the source file.",
+        "Expose the known suffix before asking for the missing body.",
+        "Use a middle marker so the next tokens belong in the gap."
+      ],
+      16,
+      "§5.1, Table 10"
+    ],
+    [
+      "Curate code and flag potential private information",
+      "The authors curate permissively licensed code and reduce duplicates. To address sensitive information, they collect annotated examples and train a detector to identify types of personal information and secrets in source text. Found spans can be replaced before training. The paper additionally presents attribution tools that can help users check whether a generated passage resembles training material.",
+      "Redaction and deduplication reduce some risks. Both can miss cases, so a generated snippet still deserves review before use.",
+      "filter",
+      [
+        "Collected",
+        "Deduplicate",
+        "Redact"
+      ],
+      [
+        "Gather code under the collection's stated selection and licensing policy.",
+        "Reduce repeated copies that would otherwise dominate some sources.",
+        "Mask discovered sensitive spans before the data enters model training."
+      ],
+      11,
+      "§4, Figure 1"
+    ],
+    [
+      "Measure Python completions with two test suites",
+      "Table 12 reports first-sample pass rates on HumanEval and MBPP. The 15.5-billion-parameter StarCoderBase gets 30.4% on HumanEval. The Python-adapted StarCoder reaches 33.6%, while CodeGen-Mono reaches 29.3%. The two StarCoder models also differ on MBPP, where the reported results are 49.0% for Base and 52.7% for the adapted model.",
+      "These Python benchmarks compare particular model variants under the paper's evaluation. They do not predict success in every programming language.",
+      [
+        "bars",
+        [
+          29.3,
+          30.4,
+          33.6
+        ]
+      ],
+      [
+        "CodeGen Mono",
+        "StarCoder B",
+        "StarCoder"
+      ],
+      [
+        "CodeGen-Mono reaches 29.3% first-sample accuracy on HumanEval in the comparison.",
+        "StarCoderBase scores 30.4% on the same HumanEval test suite.",
+        "The adapted StarCoder reaches 33.6% on that HumanEval test suite."
+      ],
+      18,
+      "§6.1.1, Table 12"
+    ],
+    [
+      "Understand long inputs and costs",
+      "StarCoder uses an 8,192-token context and multi-query attention. Multiple attention heads can have separate queries while sharing key and value representations. Sharing reduces the cache required during generation relative to retaining separate keys and values for all heads. This can make serving larger batches easier, which matters when processing several long source files.",
+      "A long window can fit more source text. It cannot ensure the model identifies the right definition within that text.",
+      "route",
+      [
+        "File prefix",
+        "Shared keys",
+        "Completion"
+      ],
+      [
+        "Keep the available surrounding code within the model's supported input window.",
+        "Reuse shared key and value information across several attention queries.",
+        "Generate a completion by attending within that window and format."
+      ],
+      17,
+      "§5.4, Table 11"
+    ]
+  ],
+  "evidence": [
+    [
+      "Model",
+      "HumanEval pass at one",
+      "MBPP pass at one"
+    ],
+    [
+      "CodeGen-Mono",
+      "29.3%",
+      "35.3%"
+    ],
+    [
+      "StarCoderBase",
+      "30.4%",
+      "49.0%"
+    ],
+    [
+      "StarCoder",
+      "33.6%",
+      "52.7%"
+    ]
+  ],
+  "intro": "A file already contains a function header and a later return line. Can a code model complete the missing middle while keeping both of those clues visible?",
+  "aside": [
+    "What pass at one asks",
+    "For a toy benchmark of 20 prompts, suppose one generated program per prompt passes all tests on five prompts. Its first-sample pass rate is 5 divided by 20, or 25%."
+  ],
+  "takeaway": "StarCoder combines a broad code corpus, infilling-aware training, and a long context to complete code with clues on either side.",
+  "everyday": [
+    "Can you fill a recipe's missing instruction?",
+    "You know which ingredients were added and that the last line says to refrigerate the batter.",
+    "The last line helps constrain the missing instruction, as the suffix helps a code model fill a blank."
+  ],
+  "tile": [
+    "tokens",
+    [
+      "Before",
+      "After",
+      "Fill"
+    ],
+    [
+      "Read the steps before the gap",
+      "Read what follows it",
+      "Write the missing instruction"
+    ]
+  ],
+  "check": [
+    "A completion renames the variable to total, but the preserved suffix still returns subtotal. What can infilling learn from this mistake?",
+    "The suffix reveals the name the later code expects. A completion that uses that clue can fit with the surrounding program instead of leaving a name the program cannot find."
+  ]
+}

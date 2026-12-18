@@ -1,0 +1,187 @@
+{
+  "id": "zero-shot-cot",
+  "name": "Zero-Shot CoT",
+  "title": "Large Language Models are Zero-Shot Reasoners",
+  "authors": "Takeshi Kojima et al.",
+  "concept": "Zero-shot reasoning prompts",
+  "headline": "Can one sentence get the model to show work?",
+  "intro": "A library buys three packs of four labels and uses five labels on overdue books. If a model blurts out an answer, it may skip the subtraction. The paper tries a short cue that asks for an intermediate calculation without giving a worked example.",
+  "sections": [
+    [
+      "Change the cue before the answer",
+      "Zero-shot prompting means asking for a task without giving examples of solved instances in the prompt. Present the library label problem and ask for an answer directly. In the experimental version, follow it with “Let’s think step by step.” The same model can now continue with a statement of how many labels were bought and a separate statement of how many are left.",
+      "The cue changes the text the model conditions on. The experiment keeps the learned weights fixed.",
+      "fork",
+      [
+        "Label puzzle",
+        "Direct reply",
+        "Show work"
+      ],
+      [
+        "Give the model the same question without any worked demonstration to copy.",
+        "A plain answer cue allows the model to produce a number immediately.",
+        "The reasoning cue invites it to write intermediate calculations before committing."
+      ]
+    ],
+    [
+      "Carry the intermediate result forward",
+      "A language model predicts each new token from tokens that are already available. If the first generated line is “3 × 4 = 12,” the model can see that entire line when writing the next one. It can then compute “12 − 5 = 7.” The extra text makes a previous output available for the next decision in solving the problem.",
+      "The chain can also preserve a bad result. If the first line calculates 11, careful-looking later text may still rely on the wrong number.",
+      "tokens",
+      [
+        "3 × 4",
+        "12 − 5",
+        "7 labels"
+      ],
+      [
+        "Multiply the number of packages by the number of labels in each.",
+        "Reuse the resulting twelve in a separate subtraction for the used labels.",
+        "Write the final count after the steps have been generated in order."
+      ]
+    ],
+    [
+      "Ask a second time for just the answer",
+      "The paper uses a separate completion to extract the answer. It sends the original question and reasoning cue again, appends the already generated scratch work, and adds a short answer trigger. For a numeric task it asks for an Arabic numeral. The model continues from that longer prefix and a parser turns the generated text into a scoreable answer.",
+      "Extraction makes different answers easier to compare with a key. It does not check that the earlier calculations are correct.",
+      "flow",
+      [
+        "Question",
+        "Work trace",
+        "Final number"
+      ],
+      [
+        "Keep the prompt that originally produced the model’s chain of reasoning.",
+        "Append the work itself so the second completion can read it.",
+        "Add the numeric answer cue and parse the number the model supplies."
+      ]
+    ],
+    [
+      "Distinguish a demonstration from an instruction",
+      "Few-shot chain-of-thought shows solved problems with their intermediate steps before the new problem. Zero-shot chain-of-thought uses a short reasoning trigger in place of those worked prompts. Figure 2 runs the same model twice for the zero-shot case, first to get the trace and then to get its answer. Both completions use greedy selection in the experiments.",
+      "Greedy selection means taking the highest-probability next token each time, a form of decoding distinct from voting across many sampled explanations.",
+      "fork",
+      [
+        "New problem",
+        "Worked demos",
+        "Single cue"
+      ],
+      [
+        "Choose a new test question with the target answer held outside the prompt.",
+        "Few-shot uses examples to demonstrate both the solving process and reply format.",
+        "Zero-shot supplies a reasoning instruction and extracts an answer in a second pass."
+      ],
+      4,
+      "§3, Figure 2"
+    ],
+    [
+      "Separate reasoning gains from extraction choices",
+      "For each task, the parser has to distinguish an answer from other numbers in the model’s text. A letter for a multiple-choice question and a numeral for arithmetic need different parsing rules. The authors compare task-specific answer prompts with a generic answer cue. On MultiArith, both versions show a substantial gain with the reasoning trigger, even though the reported percentages shift.",
+      "When reproducing the experiment, preserve both the first cue and the parsing rules. Improving answer extraction alone can alter measured accuracy.",
+      "filter",
+      [
+        "Reply text",
+        "Answer cue",
+        "Parsed value"
+      ],
+      [
+        "Keep the generated solution before asking for an answer in a cleaner format.",
+        "Use a different extraction trigger for a multiple-choice letter than for a number.",
+        "Parse the final response into a stable value before recording task accuracy."
+      ],
+      6,
+      "§4, Table 1"
+    ],
+    [
+      "Check where the cue helped or hurt",
+      "With text-davinci-002 and task-specific answer extraction, MultiArith accuracy rose from 17.7% to 78.7% and GSM8K from 10.4% to 40.7%. CommonsenseQA moved from 68.8% down to 64.6% under that setup. The large gains occur in tasks where an intermediate result can help a model get to a later calculation.",
+      "These are measured results for one model and prompt setup. Accuracy does not measure whether all intermediate claims are valid, even on tasks with large gains.",
+      "fork",
+      [
+        "12 tasks",
+        "MultiArith",
+        "Commonsense"
+      ],
+      [
+        "Use the same two prompting conditions across a diverse collection of test tasks.",
+        "For MultiArith the reasoning cue raises accuracy from 17.7 to 78.7 percent.",
+        "For CommonsenseQA it lowers accuracy from 68.8 to 64.6 percent here."
+      ],
+      6,
+      "§4, Tables 1–2"
+    ],
+    [
+      "Vary the wording and inspect wrong answers",
+      "Table 4 compares triggers on the same MultiArith task. “First,” gets 77.3%, close to the step-by-step cue at 78.7%. A short irrelevant remark about finding a restaurant scores 17.5%, close to standard zero-shot at 17.7%. The authors also examine cases where commonsense explanations are plausible-looking but misleading or where the model chooses a poor option.",
+      "The experiment supports meaningful wording as a factor. The trigger is neither an external calculator nor a guarantee that generated reasoning will stay on track.",
+      [
+        "bars",
+        [
+          78.7,
+          77.3,
+          17.5
+        ]
+      ],
+      [
+        "Step by step",
+        "First",
+        "Irrelevant"
+      ],
+      [
+        "The standard step-by-step cue scored 78.7 percent on the MultiArith test.",
+        "A simple “First,” cue scored 77.3 percent using the same model.",
+        "The unrelated restaurant cue reached only 17.5 percent in that comparison."
+      ],
+      8,
+      "§5, Table 4"
+    ]
+  ],
+  "aside": [
+    "Why the second prompt can refer back",
+    "The first reply writes 3 × 4 = 12 and 12 − 5 = 7. The second prompt includes those very lines, so the answer cue can extract seven from its own earlier continuation."
+  ],
+  "takeaway": "Zero-shot chain-of-thought elicits intermediate text with a short cue and extracts a final answer without adding solved demonstrations to the prompt.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Accuracy",
+      "MultiArith, direct → zero-shot CoT",
+      "17.7% → 78.7%"
+    ],
+    [
+      "Accuracy",
+      "GSM8K, direct → zero-shot CoT",
+      "10.4% → 40.7%"
+    ],
+    [
+      "Accuracy",
+      "CommonsenseQA, direct → zero-shot CoT",
+      "68.8% → 64.6%"
+    ]
+  ],
+  "everyday": [
+    "Can a librarian ask for scratch work without giving an example?",
+    "Give a fresh label-count problem and ask the volunteer to work it through, then ask for the final number.",
+    "The request is the reasoning cue. Reading only the final number is the extraction pass."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Question",
+      "Work",
+      "Number"
+    ],
+    [
+      "Present a new count problem",
+      "Ask for the intermediate work",
+      "Collect just the final count"
+    ]
+  ],
+  "check": [
+    "What happens if the first completion multiplies the packs incorrectly but the second prompt extracts a clean number?",
+    "You get a well-formatted answer based on flawed work unless the model happens to correct itself. Extraction standardizes the reply rather than verifying its reasoning."
+  ]
+}

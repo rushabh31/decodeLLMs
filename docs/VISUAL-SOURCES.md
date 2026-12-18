@@ -365,3 +365,563 @@ Compare the examples that show how sum, mean and max summarize node features. Ou
 [A Gentle Introduction to Graph Neural Networks](https://distill.pub/2021/gnn-intro/)
 
 Compare the two adjacency matrices for the same graph. Our PATCHY-SAN example shows how renaming devices changes their input IDs while the normalized patch follows their rooted structural roles.
+
+## Transformer Foundations
+
+### [GPT-1](https://decodellms.com/papers/gpt1#visual-1-1)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Find the masked attention pattern in GPT-2. Which positions can the original GPT use to predict the next word?
+
+### [T5](https://decodellms.com/papers/t5#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Trace a decoder query to the encoder’s keys. Then trace it to earlier output tokens. The two routes use different masks.
+
+### [RoBERTa](https://decodellms.com/papers/roberta#visual-1-1)
+
+[The Illustrated BERT, ELMo, and co. · Masked Language Model](https://jalammar.github.io/illustrated-bert/#masked-language-model)
+
+Look at the masked word in the BERT example. Imagine erasing a different word each time the same sentence comes back.
+
+## The GPT Lineage
+
+### [Codex](https://decodellms.com/papers/codex#visual-1-1)
+
+[Codex · Figure 3](https://arxiv.org/pdf/2107.03374v2#page=3)
+
+Compare the test cases with the problem statement. Which behavior could pass those tests while still violating the request?
+
+### [InstructGPT](https://decodellms.com/papers/instructgpt#visual-3-1)
+
+[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+
+Follow the winning answer and its rejected partner. Locate the separate reward model that InstructGPT trains before policy optimization.
+
+### [GPT-4](https://decodellms.com/papers/gpt4#visual-1-1)
+
+[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
+
+Look at the smaller runs that inform a scaling curve. Mark where a prediction for the largest run would sit beyond the observations.
+
+### [Deliberative Alignment](https://decodellms.com/papers/deliberative-alignment#visual-1-1)
+
+[Deliberative Alignment · Figure 3](https://arxiv.org/pdf/2412.16339v2#page=5)
+
+Find the point at which a written safety rule enters the training process. Which input will the deployed model still need?
+
+## Scaling Laws & Training Theory
+
+### [Emergent Abilities](https://decodellms.com/papers/emergent-abilities#visual-1-1)
+
+[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
+
+Compare the smooth trend in language modeling loss with the score on a single task. The two vertical axes measure different things.
+
+### [Emergence Mirage](https://decodellms.com/papers/emergence-mirage#visual-1-1)
+
+[Emergence Mirage · Figure 3](https://arxiv.org/pdf/2304.15004v2#page=5)
+
+Follow one set of predictions as the scoring rule changes. Which information does exact matching discard?
+
+### [Data-Constrained Scaling](https://decodellms.com/papers/data-constrained-scaling#visual-2-1)
+
+[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
+
+Trace the training tokens assigned to a model at one compute budget. Which of those tokens would be repeats if the supply of fresh text ran out?
+
+## Open-Source LLM Milestones
+
+### [LLaMA](https://decodellms.com/papers/llama#visual-2-1)
+
+[Google DeepMind · An empirical analysis of compute-optimal large language model training](https://deepmind.google/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/)
+
+Look at how the preferred model size changes with the training budget. Consider how the choice changes if the model must serve many more predictions later.
+
+### [Llama 2](https://decodellms.com/papers/llama2#visual-2-1)
+
+[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+
+Identify the preference pair. In Llama 2, ask whether the rating rewards a helpful response or a safe one.
+
+### [Llama 3](https://decodellms.com/papers/llama3#visual-1-1)
+
+[Stanford CS336 · Scaling Laws Basics, lecture 9](https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/fb79eb018fa047bf99c4c785dcbbd62fff361e54/nonexecutable/2025%20Lecture%209%20-%20Scaling%20laws%20basics.pdf#page=42)
+
+Trace the lowest loss attainable along each fixed compute budget. Those points help choose how to divide the next training run between model size and data.
+
+### [Mistral 7B](https://decodellms.com/papers/mistral7b#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Start with a single row of attention scores. Slide a short window across it and notice which older positions become unreachable in one layer.
+
+### [Mixtral](https://decodellms.com/papers/mixtral#visual-1-1)
+
+[Mixtral · Figure 1](https://arxiv.org/pdf/2401.04088v1#page=2)
+
+Count the routes that receive weight for a single token. Then compare that count with the total number of available experts.
+
+### [DeepSeek-V2](https://decodellms.com/papers/deepseek-v2#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Identify the keys and values associated with old positions. Which information would you need to recover from one stored latent vector?
+
+### [DeepSeek-V3](https://decodellms.com/papers/deepseek-v3#visual-2-1)
+
+[DeepSeek-V3 · Figure 5](https://arxiv.org/pdf/2412.19437v2#page=13)
+
+Identify the pieces of work that can run at once. A shorter wait for communication changes elapsed time without deleting model layers.
+
+### [DeepSeek-R1](https://decodellms.com/papers/deepseekr1#visual-1-1)
+
+[DeepSeek-R1 · Figure 2](https://arxiv.org/pdf/2501.12948v2#page=6)
+
+Read the horizontal axis as training progress. Compare how the evaluation score changes with how much reasoning the model generates.
+
+### [Qwen3](https://decodellms.com/papers/qwen3#visual-1-1)
+
+[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+
+Find the worked reasoning in the prompt example. Qwen3 also lets the user influence whether the model spends tokens working through the answer.
+
+### [Gemma 2](https://decodellms.com/papers/gemma2#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Follow the scores just before the softmax. Soft-capping changes how far an extreme score can pull away from its neighbors.
+
+## Efficient Attention & Architecture Innovations
+
+### [FlashAttention](https://decodellms.com/papers/flashattention#visual-4-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Locate the large matrix between the query–key product and the value product. FlashAttention computes parts of that matrix only when needed.
+
+### [FlashAttention-2](https://decodellms.com/papers/flashattention2#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Trace one query row to its output. Which quantities would two workers have to combine if they split the row across keys?
+
+### [Grouped-Query Attention](https://decodellms.com/papers/gqa#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Count the query, key and value projections in the multi-head example. Keep the queries separate while sharing keys and values within a group.
+
+### [Rotary Position Embedding](https://decodellms.com/papers/rope#visual-1-1)
+
+[Rotary Position Embedding · Figure 1](https://arxiv.org/pdf/2104.09864v5#page=5)
+
+Trace each vector from its original direction to its rotated one. Move both positions equally and check what happens to their angular difference.
+
+### [Mamba](https://decodellms.com/papers/mamba#visual-1-1)
+
+[Mamba · Figure 2](https://arxiv.org/pdf/2312.00752v2#page=6)
+
+Follow the recurrent state through one input. Look for the quantities computed from the current token that control what enters and leaves that state.
+
+### [Ring Attention](https://decodellms.com/papers/ringattention#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Pick one block of queries. Follow the information it needs from keys and values as each new block reaches its device.
+
+### [ModernBERT](https://decodellms.com/papers/modernbert#visual-1-1)
+
+[The Illustrated BERT, ELMo, and co. · Masked Language Model](https://jalammar.github.io/illustrated-bert/#masked-language-model)
+
+Find the two directions of context in the masked-word example. A local layer keeps both directions but limits how far each one can reach.
+
+## Alignment & Safety
+
+### [Helpful and Harmless RLHF](https://decodellms.com/papers/hh-rlhf#visual-2-1)
+
+[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+
+Track two answers to the same prompt. Which reward signal could prefer an answer that gives less information to a risky request?
+
+### [Constitutional AI](https://decodellms.com/papers/constitutional-ai#visual-1-1)
+
+[Constitutional AI · Figure 1](https://arxiv.org/pdf/2212.08073v1#page=2)
+
+Locate the written principle used to critique a draft. Then find where model-generated comparisons change later training.
+
+### [GRPO](https://decodellms.com/papers/grpo#visual-1-1)
+
+[Hugging Face Deep RL Course · The Clipped Surrogate Objective Function](https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective)
+
+Find the ratio comparing the current and old policies. GRPO also needs an advantage, which it estimates from other answers to the same prompt.
+
+### [SPIN](https://decodellms.com/papers/spin#visual-1-1)
+
+[Preference Tuning LLMs with Direct Preference Optimization Methods](https://huggingface.co/blog/pref-tuning#alignment-without-reinforcement-learning)
+
+Trace the source of the losing answer in a preference pair. In SPIN the current model supplies its own competing response.
+
+### [DAPO](https://decodellms.com/papers/dapo#visual-1-1)
+
+[Hugging Face Deep RL Course · The Clipped Surrogate Objective Function](https://huggingface.co/learn/deep-rl-course/unit8/clipped-surrogate-objective)
+
+Inspect both boundaries of the clipping region. What changes if only the upper boundary moves farther from one?
+
+### [Let’s Verify Step by Step](https://decodellms.com/papers/verify-step-by-step#visual-1-1)
+
+[Let’s Verify Step by Step · Figure 2](https://arxiv.org/pdf/2305.20050v1#page=6)
+
+Compare scoring the final answer with scoring each line. Find the earliest place a faulty solution could be detected.
+
+## Prompting & Reasoning Strategies
+
+### [Zero-Shot CoT](https://decodellms.com/papers/zero-shot-cot#visual-1-1)
+
+[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+
+Locate the examples in the illustrated prompt. What information disappears when only a short instruction to reason remains?
+
+### [Tree of Thoughts](https://decodellms.com/papers/tree-of-thoughts#visual-1-1)
+
+[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+
+Trace one chain of intermediate results. At which point could a second candidate be worth keeping until a later check?
+
+### [Self-Consistency](https://decodellms.com/papers/self-consistency#visual-2-1)
+
+[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+
+Cover the intermediate steps and compare only the proposed final answers. Different paths can vote for the same outcome.
+
+### [The Prompt Report](https://decodellms.com/papers/prompt-report#visual-1-1)
+
+[The Prompt Report · Figure 2.2](https://arxiv.org/pdf/2406.06608v6#page=9)
+
+Locate a technique you use in the taxonomy. Which of its neighboring techniques could you test without changing the task?
+
+### [Scaling Test-Time Compute](https://decodellms.com/papers/test-time-compute#visual-2-1)
+
+[Scaling Test-Time Compute · Figure 2](https://arxiv.org/pdf/2408.03314v1#page=8)
+
+Follow the score for one level of problem difficulty as the budget changes. Repeat at another difficulty before choosing a search strategy.
+
+### [STaR](https://decodellms.com/papers/star#visual-4-1)
+
+[STaR · Figure 4](https://arxiv.org/pdf/2203.14465v2#page=6)
+
+Find the return arrow from accepted explanations to training. Which attempted explanations get a second chance with an answer hint?
+
+## Parameter-Efficient Fine-Tuning
+
+### [QLoRA](https://decodellms.com/papers/qlora#visual-4-1)
+
+[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+
+Separate the frozen weights from the update path. Identify which storage cost falls when the frozen part uses fewer bits.
+
+### [DoRA](https://decodellms.com/papers/dora#visual-1-1)
+
+[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+
+Trace direction and magnitude separately in the weight diagram. Which part changes if you turn a vector without stretching it?
+
+### [Prefix-Tuning](https://decodellms.com/papers/prefix-tuning#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Locate the key and value rows. Imagine inserting learned rows before the positions occupied by the example.
+
+### [A Guide to PEFT](https://decodellms.com/papers/peft-guide#visual-1-1)
+
+[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+
+Mark the trainable matrices in the adapter. Then compare their placement with methods that add new positions to attention.
+
+### [LLaMA-Factory](https://decodellms.com/papers/llamafactory#visual-1-1)
+
+[LoRA Recap in Improving LoRA: Implementing DoRA from Scratch](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)
+
+Identify the small trainable update. Which other settings must stay fixed for a fair comparison between two fine-tuning runs?
+
+## Retrieval-Augmented Generation
+
+### [MTEB](https://decodellms.com/papers/mteb#visual-1-1)
+
+[The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/#skipgram)
+
+Look at the distance between two vectors. The benchmark changes what counts as a good neighbor from task to task.
+
+### [ColBERT](https://decodellms.com/papers/colbert#visual-1-1)
+
+[The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/#skipgram)
+
+Trace one word to its vector. For late interaction, keep a vector for each contextualized token and find its best partner separately.
+
+### [GraphRAG](https://decodellms.com/papers/graphrag#visual-1-1)
+
+[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
+
+Find the point where passages enter the generator. Compare this evidence with a set of reports summarizing communities in a graph.
+
+### [Ragas](https://decodellms.com/papers/ragas#visual-1-1)
+
+[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
+
+Separate the retrieved passages from the generated answer. Which comparison would catch a true statement unrelated to the question?
+
+### [Self-RAG](https://decodellms.com/papers/self-rag#visual-1-1)
+
+[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
+
+Follow the retriever’s output into the generator. Mark the extra decisions needed to skip retrieval or reject weak support.
+
+### [Extrinsic Hallucinations](https://decodellms.com/papers/extrinsic-hallucinations#visual-1-1)
+
+[Extrinsic Hallucinations · Retrieval-Augmented Evaluation](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+
+Trace a claim back to its apparent support. Ask whether the evidence actually entails the statement or simply shares its vocabulary.
+
+## Agents & Tool Use
+
+### [Toolformer](https://decodellms.com/papers/toolformer#visual-4-1)
+
+[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+
+Find where an observation enters the model’s context. Toolformer evaluates whether the inserted result helps predict the text that follows.
+
+### [Voyager](https://decodellms.com/papers/voyager#visual-1-1)
+
+[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+
+Trace action and observation around one cycle. Voyager adds a library so a verified behavior can be retrieved in another cycle.
+
+### [MemGPT](https://decodellms.com/papers/memgpt#visual-1-1)
+
+[Retrieval Augmented Generation with Hugging Face Transformers and Ray](https://huggingface.co/blog/ray-rag)
+
+Identify what sits outside the prompt. What operation would let a reader revise a stored fact instead of only retrieving it?
+
+### [SWE-bench](https://decodellms.com/papers/swe-bench#visual-1-1)
+
+[SWE-bench · Figure 2](https://arxiv.org/pdf/2310.06770v3#page=2)
+
+Locate the issue, the initial repository state and the tests. Which of these establishes whether a proposed repair succeeds?
+
+### [SWE-agent](https://decodellms.com/papers/swe-agent#visual-1-1)
+
+[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+
+Follow one action into the environment and examine the returned observation. What would change if the tool showed a smaller part of a file?
+
+### [Effective Agents](https://decodellms.com/papers/effective-agents#visual-1-1)
+
+[Effective Agents · Workflow: Prompt chaining and Workflow: Evaluator-optimizer](https://www.anthropic.com/research/building-effective-agents)
+
+Compare who chooses the next operation in a fixed chain and in the agent loop. Locate where a person could inspect a result.
+
+### [Generative Agents](https://decodellms.com/papers/generative-agents#visual-1-1)
+
+[Generative Agents · Figure 7](https://arxiv.org/pdf/2304.03442v2#page=10)
+
+Trace a remembered event into a later plan. Look for the separate operation that turns several observations into a broader reflection.
+
+## Code Generation
+
+### [StarCoder](https://decodellms.com/papers/starcoder#visual-2-1)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Look at the tokens available before each prediction. Consider how rearranging a suffix into the prefix lets a causal model fill a gap.
+
+### [DeepSeek-Coder](https://decodellms.com/papers/deepseek-coder#visual-2-1)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Trace the earlier context a generated token can use. What changes when related source files are presented together in a useful order?
+
+### [AlphaCode](https://decodellms.com/papers/alphacode#visual-1-1)
+
+[AlphaCode · Figure 4](https://arxiv.org/pdf/2203.07814v1#page=9)
+
+Find the transition from generated candidates to submissions. Which tests can eliminate a candidate without identifying the correct solution?
+
+### [Qwen2.5-Coder](https://decodellms.com/papers/qwen25-coder#visual-1-1)
+
+[Qwen2.5-Coder · Figure 2](https://arxiv.org/pdf/2409.12186v3#page=6)
+
+Track which data enters each training stage. Look for the change from learning code patterns to answering explicit requests.
+
+### [AlphaCodium](https://decodellms.com/papers/alphacodium#visual-1-1)
+
+[ReAct: Synergizing Reasoning and Acting in Language Models](https://react-lm.github.io/)
+
+Follow the model’s action into a tool. A failed test can become a concrete observation for the next proposed program.
+
+## Multimodal Models
+
+### [LLaVA](https://decodellms.com/papers/llava#visual-1-1)
+
+[Tackling Multiple Tasks With a Single Visual Language Model · Google DeepMind](https://deepmind.google/discover/blog/tackling-multiple-tasks-with-a-single-visual-language-model/)
+
+Find where image features enter the language model. Compare a learned projection with a separate cross-attention pathway.
+
+### [Gemini 1.0](https://decodellms.com/papers/gemini#visual-1-1)
+
+[CLIP: Connecting Text and Images · OpenAI](https://openai.com/index/clip/)
+
+Compare pairing a whole image with a caption to reasoning over a mixture of visual and written information in one input.
+
+### [ColPali](https://decodellms.com/papers/colpali#visual-4-1)
+
+[Transformers for Image Recognition at Scale · Google Research](https://research.google/blog/transformers-for-image-recognition-at-scale/)
+
+Trace one patch from a page into the visual encoder. Keep that patch representation available so an individual query token can select it.
+
+### [Pixtral 12B](https://decodellms.com/papers/pixtral#visual-1-1)
+
+[Transformers for Image Recognition at Scale · Google Research](https://research.google/blog/transformers-for-image-recognition-at-scale/)
+
+Count the patches along the width and height of the input. Which counts change if the image becomes wider at the same patch size?
+
+### [Molmo](https://decodellms.com/papers/molmo#visual-1-1)
+
+[Molmo · Figure 2](https://arxiv.org/pdf/2409.17146v2#page=3)
+
+Follow one description or pointing example into training. What extra information does a location provide beyond an object’s name?
+
+## Long Context
+
+### [ALiBi](https://decodellms.com/papers/alibi#visual-1-1)
+
+[Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/#attention)
+
+Find the score matrix before normalization. Place a larger penalty on each successively more distant key and compare two heads with different slopes.
+
+### [YaRN](https://decodellms.com/papers/yarn#visual-3-1)
+
+[YaRN · Figure 3](https://arxiv.org/pdf/2309.00071v3#page=8)
+
+Separate the curve for next-token surprise from the passkey result. Which measurement actually requires returning one specific distant fact?
+
+### [LongBench v2](https://decodellms.com/papers/longbench-v2#visual-2-1)
+
+[LongBench v2 · Figure 2](https://arxiv.org/pdf/2412.15204v2#page=5)
+
+Follow a submitted question through both review steps. Which answers cause the question to return to its author for revision?
+
+### [Self-Route](https://decodellms.com/papers/self-route#visual-2-1)
+
+[Self-Route · Figure 2](https://arxiv.org/pdf/2407.16833v2#page=3)
+
+Locate the cases where the paired scores agree. Agreement alone leaves open the possibility that both answers are wrong.
+
+### [Michelangelo](https://decodellms.com/papers/michelangelo#visual-3-1)
+
+[Michelangelo · Figure 3](https://arxiv.org/pdf/2409.12640v2#page=12)
+
+Track the requested turn through the conversation. How would you distinguish selecting the wrong occurrence from copying the right occurrence incorrectly?
+
+## Reasoning Models
+
+### [Reasoning Survey](https://decodellms.com/papers/reinforced-reasoning-survey#visual-1-1)
+
+[Prompt Engineering Guide · Chain-of-Thought Prompting](https://www.promptingguide.ai/techniques/cot)
+
+Locate the generated intermediate steps. Which could receive a reward while training, and which consume extra time only when answering?
+
+### [Reasoning Blueprint](https://decodellms.com/papers/reasoning-blueprint#visual-1-1)
+
+[Reasoning Blueprint · Figure 5](https://arxiv.org/pdf/2501.11223v5#page=8)
+
+Locate the components that affect training and those used during inference. Which could you change while keeping model weights fixed?
+
+### [s1](https://decodellms.com/papers/s1#visual-1-1)
+
+[s1 · Figure 2](https://arxiv.org/pdf/2501.19393v3#page=3)
+
+Find where the model tries to stop. Compare ending the response there with extending the available reasoning budget.
+
+### [Kimi k1.5](https://decodellms.com/papers/kimi-k15#visual-2-1)
+
+[Kimi k1.5 · Figure 7](https://arxiv.org/pdf/2501.12599v4#page=14)
+
+Follow the relationship between response length and performance. Compare a long reasoning trace with a model trained to produce a shorter one.
+
+### [LIMO](https://decodellms.com/papers/limo#visual-1-1)
+
+[LIMO · Figure 2](https://arxiv.org/pdf/2502.03387v3#page=4)
+
+Look at how the examples are chosen. Which control would separate the effect of the selection process from the effect of dataset size?
+
+### [Long Chain of Thought](https://decodellms.com/papers/long-cot#visual-1-1)
+
+[Long Chain of Thought · Figure 3](https://arxiv.org/pdf/2502.03373v1#page=5)
+
+Compare two reasoning paths reaching the same answer. Check how a length-dependent reward can rank the two paths differently.
+
+## Quantization & Inference Optimization
+
+### [GPTQ](https://decodellms.com/papers/gptq#visual-1-1)
+
+[GPTQ · Figure 2](https://arxiv.org/pdf/2210.17323v2#page=4)
+
+Follow the error introduced by rounding a weight. Locate where the algorithm adjusts the weights still waiting to be rounded.
+
+### [AWQ](https://decodellms.com/papers/awq#visual-2-1)
+
+[AWQ · Figure 2](https://arxiv.org/pdf/2306.00978v6#page=3)
+
+Identify the channels activated most strongly by the calibration data. Look for how scaling those channels changes the effect of rounding.
+
+### [vLLM](https://decodellms.com/papers/vllm#visual-1-1)
+
+[vLLM · Figure 6](https://arxiv.org/pdf/2309.06180v1#page=6)
+
+Follow a request’s logical blocks to their physical locations. Adjacent tokens can occupy different regions of memory.
+
+### [Speculative Decoding](https://decodellms.com/papers/speculative-decoding#visual-2-1)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Find the next-token distribution of the large model. A smaller proposer can draft several guesses before the larger model verifies them.
+
+### [Medusa](https://decodellms.com/papers/medusa#visual-3-1)
+
+[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/#the-illustrated-masked-self-attention)
+
+Trace a single next-token prediction. What extra guesses become possible if different heads predict farther ahead from the same state?
+
+## Data Engineering & Evaluation
+
+### [FineWeb](https://decodellms.com/papers/fineweb#visual-1-1)
+
+[FineWeb · Figure 3](https://arxiv.org/pdf/2406.17557v2#page=5)
+
+Compare the document collections before and after each filtering decision. Check what the authors measure to decide whether a filter helped.
+
+### [MMLU](https://decodellms.com/papers/mmlu#visual-2-1)
+
+[Jay Alammar · How GPT3 Works](https://jalammar.github.io/how-gpt3-works-visualizations-animations/)
+
+Find the examples placed before a test question. What would you hold constant when comparing scores across different subjects?
+
+### [GPQA](https://decodellms.com/papers/gpqa#visual-1-1)
+
+[GPQA · §3, Table 2](https://arxiv.org/pdf/2311.12022v1#page=6)
+
+Look at how the benchmark separates expert and non-expert responses. Which evidence would help distinguish a hard question from an ambiguous one?
+
+### [IFEval](https://decodellms.com/papers/ifeval#visual-3-1)
+
+[IFEval · Figure 2](https://arxiv.org/pdf/2311.07911v1#page=5)
+
+Identify the verifiable requirements in the instruction. Which ones can be tested separately, and when does the entire response pass?
+
+### [On the Measure of Intelligence](https://decodellms.com/papers/arc#visual-1-1)
+
+[On the Measure of Intelligence · Figure 4](https://arxiv.org/pdf/1911.01547v2#page=48)
+
+Trace one colored cell from the demonstration input to the output. Apply the same transformation to a test grid with a different color.

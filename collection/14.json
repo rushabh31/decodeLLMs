@@ -1,0 +1,187 @@
+{
+  "id": "emergent-abilities",
+  "name": "Emergent Abilities",
+  "title": "Emergent Abilities of Large Language Models",
+  "authors": "Jason Wei et al.",
+  "concept": "Scaling and capability measurement",
+  "headline": "When does a skill appear at scale?",
+  "intro": "Several language models try the same arithmetic puzzle. The smaller ones rarely give the exact answer, while a larger model answers many correctly. Is that jump predictable from the earlier models?",
+  "sections": [
+    [
+      "Show examples before asking a new question",
+      "Write two solved arithmetic examples in the prompt and then end it with an unsolved problem. A language model can respond to the pattern in the examples without changing its weights. This is few-shot prompting, where “shot” counts an example provided in the prompt. Keep those examples fixed when comparing smaller and larger models.",
+      "If you change the worked examples between models, you have changed what the test provides as well as the model.",
+      "tokens",
+      [
+        "worked sum",
+        "worked sum",
+        "new sum"
+      ],
+      [
+        "The first worked answer shows what a completion should look like.",
+        "A second example reinforces the format and intended calculation.",
+        "An unseen problem tests the model using the same prompt pattern."
+      ]
+    ],
+    [
+      "Compare a measured score with a baseline",
+      "Imagine the arithmetic benchmark scores only exact answers. In a toy comparison, three smaller models get near-zero scores and the larger one solves half the problems. The paper calls an ability emergent when it is absent in smaller models and present in larger ones, with the smaller-scale trend failing to predict the larger result.",
+      "A below-threshold answer can still be partly right. The paper discusses how the metric chosen affects what readers observe.",
+      "grid",
+      [
+        "small model",
+        "mid model",
+        "large model"
+      ],
+      [
+        "Test the small model using the same examples and answer rules.",
+        "Keep the baseline fixed when moving to the medium model.",
+        "A large score increase may become apparent at the final scale."
+      ]
+    ],
+    [
+      "Distinguish a task from a technique that helps it",
+      "One question is whether a model can carry out the arithmetic at all. Another is whether adding worked reasoning steps to the prompt boosts its score. The researchers also study techniques whose benefits appear only at enough scale. On a small model, the added material can offer little gain even if a stronger one benefits from the cue.",
+      "The second result compares two prompting methods within a model before comparing the gain across sizes.",
+      "fork",
+      [
+        "one problem",
+        "short prompt",
+        "worked steps"
+      ],
+      [
+        "Keep the target question identical in both prompting conditions.",
+        "The short prompt asks directly for the answer format.",
+        "The other prompt demonstrates intermediate steps before asking the question."
+      ]
+    ],
+    [
+      "Choose an axis for the comparison",
+      "A model can be larger in number of parameters or in the training compute it consumed. Size alone omits how many tokens it processed, while compute mixes architecture, data and training duration. The paper also explores perplexity, a measure of next-token prediction quality. Under different choices of axis, models with different training recipes can move relative to one another.",
+      "The figures combine several named model families. Within-family trajectories are easier to interpret than a single size threshold across all systems.",
+      "fork",
+      [
+        "model runs",
+        "parameters",
+        "compute"
+      ],
+      [
+        "Gather the performance scores for each trained model variant.",
+        "Plot them against the number of adjustable parameters in each model.",
+        "Replot scores against the amount of computation used for training."
+      ],
+      9,
+      "§5, Figure 4"
+    ],
+    [
+      "Read several task curves as separate observations",
+      "Figure 2 includes modified arithmetic, word unscrambling and other benchmark tasks. A point represents a model variant, not another attempt by the same network. The authors observe some tasks where several variants are near the baseline and a larger variant improves sharply. Other tasks still show little success at the largest scales tested.",
+      "Success depends on the selected task and the evaluation protocol. The arrangement of points can also depend on which models researchers trained.",
+      "grid",
+      [
+        "one task",
+        "new task",
+        "task types"
+      ],
+      [
+        "Compare variants on modified arithmetic with the same two examples.",
+        "Change to word unscrambling while keeping the measurement setup labeled.",
+        "Look for where the observed curve starts rising on each task."
+      ],
+      4,
+      "§3, Figure 2"
+    ],
+    [
+      "Use measured scales without turning them into laws",
+      "Table 1 reports examples of the first observed scales for selected abilities. In GPT-3, three-digit addition and subtraction appear at 13 billion parameters in the listed runs. Four- to five-digit arithmetic and the reported MMLU result appear at 175 billion. Other model families can improve on MMLU at different sizes and with different training budgets.",
+      "These are reported locations within tested runs and protocols. Finer sampling around a jump could reveal a more gradual shape.",
+      [
+        "bars",
+        [
+          13.0,
+          175.0,
+          175.0
+        ]
+      ],
+      [
+        "GPT-3 3 dig",
+        "GPT-3 5 dig",
+        "GPT-3 MMLU"
+      ],
+      [
+        "Three digit addition and subtraction are listed at 13 billion parameters.",
+        "Four to five digit arithmetic is listed at 175 billion parameters.",
+        "The selected GPT-3 MMLU result is listed at 175 billion parameters."
+      ],
+      6,
+      "Table 1"
+    ],
+    [
+      "Check what exact answers hide",
+      "If the correct number is 427 and the model writes 426, exact match assigns zero. A smoother measure gives some credit for matching two of three digits. The paper examines cross-entropy and alternative scores for selected tasks in Appendix A. In some cases prediction quality improves earlier despite little downstream exact success, and the paper also highlights cases that remain harder to predict.",
+      "For applications where any wrong digit matters, exact correctness remains operationally useful. For explaining learning it helps to report a smoother signal as well.",
+      "fork",
+      [
+        "same answer",
+        "all correct",
+        "partial gain"
+      ],
+      [
+        "Save the model’s exact output before computing any scores.",
+        "Exact matching gives every partly right number a score of zero.",
+        "A graded measure can reveal progress hidden by that threshold."
+      ],
+      20,
+      "Appendix A, Figure 5"
+    ]
+  ],
+  "aside": [
+    "Why a cutoff hides progress",
+    "A model that predicts two independent digits correctly 70 percent of the time gets both right only 49 percent of the time. Three digits bring it down to about 34 percent."
+  ],
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Three-digit addition and subtraction",
+      "GPT-3 few-shot, reported scale",
+      "13B parameters"
+    ],
+    [
+      "Four- to five-digit addition and subtraction",
+      "GPT-3 few-shot, reported scale",
+      "175B parameters"
+    ],
+    [
+      "MMLU, 30 topics",
+      "Chinchilla few-shot, reported scale",
+      "70B parameters"
+    ]
+  ],
+  "takeaway": "The paper documented task and prompting scores that rose abruptly at observed scales and investigated why the smaller runs offered little warning.",
+  "everyday": [
+    "When does a violin student pass the whole piece?",
+    "The student gradually improves individual measures but must play all of them without a slip to pass.",
+    "A full-piece pass can arrive suddenly even while the weekly practice recordings show steady progress."
+  ],
+  "tile": [
+    "grid",
+    [
+      "measures",
+      "full run",
+      "pass"
+    ],
+    [
+      "Practice short passages",
+      "Play the whole piece",
+      "Pass once every measure works"
+    ]
+  ],
+  "check": [
+    "If a new intermediate model lands halfway between two scores, what changes about the apparent jump?",
+    "The observed rise is less abrupt at the finer scale. A sparse set of checkpoints can overstate how sudden it was."
+  ]
+}

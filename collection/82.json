@@ -1,0 +1,199 @@
+{
+  "id": "longbench-v2",
+  "name": "LongBench v2",
+  "title": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks",
+  "authors": "Yushi Bai et al.",
+  "concept": "LongBench v2",
+  "headline": "Can a reader connect clues across a whole archive?",
+  "intro": "A travel policy allows dinner claims up to $30. A separate memo cuts that limit to $20 for day trips. A traveler claims $25. Finding the line that says “$30” is easy. What would a reader need to know before approving the claim?",
+  "sections": [
+    [
+      "Start with a question that needs two clues",
+      "Our traveler returns on the same evening. Combine that fact with the memo to select the day-trip rule. This is the kind of distinction a long-context test should probe. The context is the material supplied with a question. It might contain documents, code or the history of a conversation.",
+      "The day-trip cap applies, so the full $25 cannot be approved. This expense example is invented for practice.",
+      "merge",
+      [
+        "Day trip",
+        "$20 limit",
+        "Over by $5"
+      ],
+      [
+        "The itinerary says the traveler came back that evening.",
+        "A separate memo sets the day-trip ceiling at twenty dollars.",
+        "The twenty-five dollar dinner exceeds the applicable cap by five dollars."
+      ]
+    ],
+    [
+      "Make plausible mistakes visible",
+      "Imagine four choices. Approve the whole claim, pay $20, pay $5 or reject all meals. Each wrong answer can represent a specific mistake. One ignores the exception. One confuses the excess with the allowed amount. Another turns a partial restriction into a total ban. LongBench v2 uses four choices with one correct answer.",
+      "A fixed answer key simplifies scoring. It cannot reveal which reasoning path produced a lucky guess.",
+      "filter",
+      [
+        "4 choices",
+        "Apply cap",
+        "Pay $20"
+      ],
+      [
+        "Begin with four choices and a single correct answer.",
+        "Eliminate any answer that violates the day-trip restriction.",
+        "The permitted amount is twenty dollars, even though the excess is five."
+      ]
+    ],
+    [
+      "Separate reading space from reasoning",
+      "Suppose the travel policy fills the first page and the itinerary fills the last. An input window is the number of tokens a model can receive at once. When the text exceeds the window, the evaluation removes a middle span. What if that is exactly where the exception appeared?",
+      "The same wrong answer could come from a lost passage or a mistaken inference. Check what reached the reader before diagnosing a reasoning failure.",
+      "truncate",
+      [
+        "Policy",
+        "Exception",
+        "Itinerary"
+      ],
+      [
+        "The policy and itinerary sit at opposite ends of the file.",
+        "The decisive exception is buried between those two ends.",
+        "Removing the middle preserves the endpoints but loses the crucial evidence."
+      ]
+    ],
+    [
+      "What goes into the benchmark?",
+      "The authors gathered 503 English questions across six task families. Alongside single-document and multi-document questions, readers must learn from examples, follow conversations, inspect code repositories and use structured data. A repository can require tracing a dependency through several files. A dialogue can require tracking which preference the user changed last.",
+      "These three examples use median lengths in thousands of words. Task mix varies with length. Comparing short and long groups alone cannot isolate a length effect.",
+      [
+        "bars",
+        [
+          25,
+          49,
+          167
+        ]
+      ],
+      [
+        "Dialogue",
+        "Structured",
+        "Code"
+      ],
+      [
+        "The median dialogue-history context contains about 25 thousand words.",
+        "For structured data the reported median is 49 thousand words.",
+        "Repository questions reach a median of 167 thousand words."
+      ],
+      4,
+      "Table 1, task statistics"
+    ],
+    [
+      "Follow a question through review",
+      "The contributor supplies a source, a question and candidate answers. Three screening models attempt the question. If all three succeed the contributor must make it harder. A human expert then reviews the question for quality, difficulty and correctness. Failed submissions can return for revision.",
+      "This screening process changes the population being tested. A high error rate on this deliberately challenging collection does not estimate the error rate on everyday reading.",
+      "loop",
+      [
+        "Submit",
+        "Screen",
+        "Review"
+      ],
+      [
+        "An annotator proposes a question and supplies the answer key.",
+        "Three correct screening responses send the item back for revision.",
+        "A human reviewer can flag ambiguity or an incorrect key."
+      ],
+      5,
+      "Figure 2, review process"
+    ],
+    [
+      "Read the scores with the time limit attached",
+      "The table separates prompts that ask for a direct answer from prompts that explicitly ask the model to reason first. GPT-4o improves with the second prompt in this experiment. The o1-preview entry uses its own reasoning mechanism. The human reviewers could answer “I don’t know” after fifteen minutes.",
+      "The 57.7 and 53.7 scores differ by four percentage points. They describe particular systems, prompts, and time limits. The comparison cannot establish a general advantage over human readers.",
+      [
+        "bars",
+        [
+          46,
+          51.4,
+          57.7
+        ]
+      ],
+      [
+        "Direct",
+        "With steps",
+        "o1-preview"
+      ],
+      [
+        "GPT-4o answers 46.0 percent correctly with the direct prompt.",
+        "The same model reaches 51.4 percent with explicit reasoning.",
+        "The separately evaluated o1-preview reaches 57.7 percent overall."
+      ],
+      7,
+      "Table 2, overall accuracy"
+    ],
+    [
+      "What happens if we retrieve a subset?",
+      "One alternative to discarding the middle is to retrieve likely evidence. The authors embed the question with its choices and rank 512-token chunks. They restore the original order of the selected chunks before asking for an answer. A bigger selection can recover a missing exception, but it also adds distractors.",
+      "In our claim, check whether the memo actually survives retrieval. If it does, try changing only the trip type to test whether the answer follows the evidence.",
+      "search",
+      [
+        "Query",
+        "Rank chunks",
+        "Reorder"
+      ],
+      [
+        "Combine the question and all candidate answers into one search request.",
+        "Rank passages by how close their representations are to the request.",
+        "Read the selected passages in their original order."
+      ],
+      8,
+      "§4.2, Figure 4"
+    ]
+  ],
+  "aside": [
+    "What would random guessing achieve?",
+    "Four equally likely choices give a correct guess probability of 1/4. Over 503 questions the expected score is 503 ÷ 4 = 125.75 correct answers. Any one run gives a whole number. The fractional value is the average over many imaginary runs."
+  ],
+  "takeaway": "A long input window makes evidence available. LongBench v2 tests whether readers can also select and combine it.",
+  "evidence": [
+    [
+      "Reader",
+      "Condition",
+      "Overall"
+    ],
+    [
+      "GPT-4o, Nov 2024",
+      "Direct",
+      "46.0%"
+    ],
+    [
+      "GPT-4o, Nov 2024",
+      "Reasoning prompt",
+      "51.4%"
+    ],
+    [
+      "o1-preview",
+      "Direct prompt",
+      "57.7%"
+    ],
+    [
+      "Human experts",
+      "15-minute limit",
+      "53.7%"
+    ]
+  ],
+  "everyday": [
+    "Can the birthday cake be served to everyone?",
+    "A cookbook says the frosting contains almond paste. A message from one parent says their child cannot eat almonds. The invitation lists that child among the guests.",
+    "The frosting needs a safe substitute. Each document supplies a different part of the answer. A useful long-context question tests whether you joined those parts."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Recipe",
+      "Guests",
+      "Change"
+    ],
+    [
+      "Read the frosting ingredients",
+      "Check the guest messages",
+      "Find a safe alternative"
+    ]
+  ],
+  "check": [
+    "A model answers the expense question correctly even when you remove the memo. What should you check next?",
+    "Replace the cap with a different amount that changes the correct choice. If the answer never moves, a guess or a clue in the options could explain the original success."
+  ]
+}

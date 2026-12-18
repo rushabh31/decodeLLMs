@@ -1,0 +1,180 @@
+{
+  "id": "reinforced-reasoning-survey",
+  "name": "Reasoning Survey",
+  "title": "Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models",
+  "authors": "Fengli Xu et al.",
+  "concept": "Reinforced reasoning",
+  "headline": "When should a model reconsider its answer?",
+  "intro": "A model finds one plausible route through a logic puzzle. Should it finish, check the latest step, or try another route entirely?",
+  "sections": [
+    [
+      "Make room for a second attempt",
+      "A scheduling puzzle asks you to find a meeting slot when everyone is free. One candidate is Tuesday morning, but that choice rules out someone whose availability appears later in the question. A model can try the first answer quickly or spend more time constructing and checking alternatives. The survey uses reasoning reinforcement broadly to organize work on improving the model’s choices during training and during inference.",
+      "The two interventions spend computation at different times.",
+      "fork",
+      [
+        "Puzzle",
+        "First answer",
+        "Check more"
+      ],
+      [
+        "Read availability and retain the constraints from each participant.",
+        "The first answer can stop as soon as it looks plausible.",
+        "Further attempts can catch a conflict hidden later in the question."
+      ]
+    ],
+    [
+      "Decide what to reward",
+      "One checker looks only at the final proposed slot. Another checks whether each reasoning step obeys the constraints. For a mistaken final answer, the second checker can identify the first bad step and preserve useful earlier work. It needs trustworthy intermediate judgments. A cheap final checker can be enough for tasks with exact answers, but gives less information about where to revise a failed attempt.",
+      "Outcome and process supervision trade annotation cost against feedback detail.",
+      "fork",
+      [
+        "Attempt",
+        "Final check",
+        "Step check"
+      ],
+      [
+        "Start with a proposed answer and the reasoning behind it.",
+        "Judge the final choice against all the declared availability constraints.",
+        "Judge steps separately to locate the earliest unsupported decision."
+      ]
+    ],
+    [
+      "Use the budget on paths worth exploring",
+      "If Tuesday fails and Wednesday looks promising, you might refine Wednesday or compare it with Thursday. Repeating full attempts independently is simple and can be parallelized. A search procedure can instead keep a promising partial route and branch from there. This can save duplicated work, but only if its scores reliably distinguish useful partial solutions from those that merely look confident.",
+      "The survey compares several ways to allocate extra attempts.",
+      "tree",
+      [
+        "Partial plan",
+        "Refine",
+        "Branch"
+      ],
+      [
+        "Keep the constraints that the existing partial plan already satisfies.",
+        "Extend the plan toward a complete answer using more tokens.",
+        "Try an alternative if the current path misses a constraint."
+      ]
+    ],
+    [
+      "Look at how demonstrations get assembled",
+      "The survey separates routes to reasoning data, including human-written annotations and traces synthesized or filtered using other models. To build a meeting-planning demonstration, one could keep only final-valid schedules, annotate why intermediate branches fail, or ask a teacher for a full solution. These methods leave different footprints in the data. Agreement with an answer key does not certify every sentence in a generated trace.",
+      "Data construction changes both the task mix and the reasoning patterns available to learn.",
+      "filter",
+      [
+        "Questions",
+        "Generate",
+        "Select"
+      ],
+      [
+        "Collect prompts that actually require reasoning rather than simple recall.",
+        "Produce demonstrations or multiple candidate traces from a teacher model.",
+        "Select useful examples using final checks or labeled intermediate decisions."
+      ],
+      5,
+      "§2, Figure 1"
+    ],
+    [
+      "Separate a reward from an action policy",
+      "An action policy proposes what to write or which move to try. A reward provides a signal about how well a sampled answer did. The survey distinguishes rule-based verification, learned outcome evaluators and process evaluators. If the policy keeps proposing Tuesday because the prose sounds convincing, a verifier that checks the calendar can supply a different signal from a reward model trained to prefer convincing explanations.",
+      "A reward is a proxy for the desired behavior.",
+      "loop",
+      [
+        "Propose",
+        "Evaluate",
+        "Update"
+      ],
+      [
+        "Sample a candidate solution from the current reasoning policy itself.",
+        "Check the final answer or score particular intermediate reasoning steps.",
+        "Use rewards to change which traces the model samples next."
+      ],
+      9,
+      "Figure 2"
+    ],
+    [
+      "Compare the evidence each design can supply",
+      "Table 2 groups open reasoning efforts by their contributions rather than providing a single leaderboard. Figure 3 compares strategies such as independent sampling, tree search and other policies for expanding candidates. Figure 5 groups benchmarks by the skills they test. Together these comparisons explain why results from a math benchmark with exact checking cannot settle which strategy works for an open-ended planning problem.",
+      "The survey synthesizes work evaluated under different models, tasks and budgets.",
+      "grid",
+      [
+        "Training",
+        "Search",
+        "Benchmarks"
+      ],
+      [
+        "Compare what each release contributes to the training pipeline.",
+        "Inspect which candidates each search policy decides to expand next.",
+        "Read benchmark results with their task and evaluation assumptions attached."
+      ],
+      15,
+      "Table 2"
+    ],
+    [
+      "Use a small test before scaling a search",
+      "For an unfamiliar reasoning task, start by checking whether the answer has a reliable test. If it does, compare repeated independent attempts under a fixed token budget with a method that revisits earlier work. If answers are hard to score, collect examples where the evaluator can disagree with itself or favor fluent mistakes. This turns the taxonomy into a set of questions about the task.",
+      "Evaluation should measure quality as well as the resources consumed.",
+      "route",
+      [
+        "Define test",
+        "Hold budget",
+        "Inspect"
+      ],
+      [
+        "Specify what counts as correct on the problem under study.",
+        "Compare two strategies with the same amount of inference computation.",
+        "Inspect whether successes come from extra chances or better checks."
+      ],
+      22,
+      "Figure 5"
+    ]
+  ],
+  "aside": [
+    "Two toy chances",
+    "If two independent attempts each have a 50% chance of success, at least one succeeds with probability 75%. Real attempts can be correlated, and a selection rule still has to recognize the success."
+  ],
+  "takeaway": "Reasoning can be reinforced through training feedback, inference search, and careful control of how answers are checked.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Data construction",
+      "Table 1",
+      "Compares routes to reasoning annotations"
+    ],
+    [
+      "Reward design",
+      "Figure 2",
+      "Contrasts outcome and process signals"
+    ],
+    [
+      "Evaluation design",
+      "Figure 5",
+      "Groups benchmarks by tested reasoning skills"
+    ]
+  ],
+  "everyday": [
+    "How should you plan a reunion?",
+    "You can propose several dates at once or keep refining the one that almost works.",
+    "Use the availability list to verify any choice, and spend additional time where the remaining conflict is easiest to resolve."
+  ],
+  "tile": [
+    "fork",
+    [
+      "Dates",
+      "Try more",
+      "Refine"
+    ],
+    [
+      "Collect the possible dates",
+      "Compare independent choices",
+      "Fix the remaining conflict"
+    ]
+  ],
+  "check": [
+    "Would a detailed check always require a learned reward model?",
+    "No. A calendar or answer key can verify a result directly in tasks with precise constraints. Learned evaluation is one option when the desired quality is harder to formalize."
+  ]
+}

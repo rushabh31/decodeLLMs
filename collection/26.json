@@ -1,0 +1,180 @@
+{
+  "id": "gemma2",
+  "name": "Gemma 2",
+  "title": "Gemma 2: Improving Open Language Models at a Practical Size",
+  "authors": "Gemma Team, Google DeepMind",
+  "concept": "Compact language models",
+  "headline": "Can a small model learn from richer guesses?",
+  "intro": "If a tutor sees “The library will open at,” they might predict “noon” while also allowing “nine” or “ten.” Gemma 2’s smaller models train from a large teacher’s full set of probabilities, which conveys those alternatives.",
+  "sections": [
+    [
+      "Make a target with room for other answers",
+      "A standard next-token example marks the observed next token as the target. If the training text says “noon,” it gets the entire target weight. A teacher model instead assigns scores to possible tokens. Suppose in a toy example it puts 0.65 on “noon,” 0.25 on “nine” and 0.10 on “ten.” Those choices all influence what the smaller model learns.",
+      "The actual teacher distribution covers the vocabulary. Distillation makes the learner imitate that distribution for the given prefix.",
+      "fork",
+      [
+        "Open at",
+        "Noon 65%",
+        "Other times"
+      ],
+      [
+        "Give the teacher and the student the same prefix ending in “at.”",
+        "The teacher makes noon its most probable continuation for this toy example.",
+        "Still preserve some evidence for other plausible words in the target distribution."
+      ]
+    ],
+    [
+      "Teach one smaller student with these targets",
+      "The student gives its own probabilities to each next token. Training penalizes it when it gives little probability to words the teacher thinks are likely. A student predicting “noon” with 0.5 and “nine” with 0.4 can learn to favor “noon” more strongly while retaining some probability for “nine.” After pretraining, the student produces text on its own.",
+      "The Gemma 2 models labeled 2B and 9B use distillation for pretraining. The 27B model is trained from scratch.",
+      "flow",
+      [
+        "Teacher odds",
+        "Student odds",
+        "Update"
+      ],
+      [
+        "Read teacher probabilities for the same prefix the student is trying to continue.",
+        "Compare the two distributions rather than checking just the top predicted word.",
+        "Update the student so its next-token preferences move closer to the teacher’s."
+      ]
+    ],
+    [
+      "Mix nearby attention with long lookbacks",
+      "Gemma 2 is a decoder that reads the already given part of each sequence. Its local attention layers keep a window of 4,096 tokens, while alternate global layers can reach across the 8,192-token context. A local layer can pair “open at” with what comes next nearby, and a global layer can connect a mention of holiday hours from much earlier.",
+      "The model uses grouped-query attention too. Several query heads can share keys and values, reducing the size of those stored vectors.",
+      "stack",
+      [
+        "Local layer",
+        "Global layer",
+        "Local layer"
+      ],
+      [
+        "Nearby words provide a cheap source of context in the local layer.",
+        "A global layer connects to earlier eligible tokens farther back in the prefix.",
+        "The next local layer works with representations that already carry distant clues."
+      ]
+    ],
+    [
+      "Limit extreme scores smoothly",
+      "A logit is a score used before converting alternatives to probabilities. Gemma 2 maps scores through a scaled hyperbolic tangent to keep them within a range. The bound is 50 for attention and 30 for the final next-token scores. A final score of 60 becomes about 28.9 after applying 30 times tanh of 60 divided by 30.",
+      "Scores near zero change little. Scores far from zero are compressed toward the bound without a sharp cutoff. The architecture also normalizes inputs and outputs of sublayers.",
+      "route",
+      [
+        "Raw score",
+        "Smooth cap",
+        "Probability"
+      ],
+      [
+        "Start from the layer’s original score before any probability is assigned.",
+        "A smooth function compresses very large positive or negative scores toward a bound.",
+        "Feed the bounded scores into the model’s usual distribution calculation."
+      ],
+      2,
+      "§2, Table 1 and logit soft-capping"
+    ],
+    [
+      "Train the published sizes from different amounts of text",
+      "The report describes 2 trillion tokens for the 2B size, 8 trillion for 9B, and 13 trillion for 27B. The mixture is primarily English and includes web text, code and science articles. The tokenizer splits digits and preserves whitespace and can represent unusual strings as bytes. It uses roughly 256,000 entries shared with Gemma 1 and Gemini.",
+      "The labels 2B, 9B and 27B are shorthand. Table 2 distinguishes embedding weights from the rest, a meaningful difference with a large vocabulary.",
+      "stack",
+      [
+        "2T tokens",
+        "8T tokens",
+        "13T tokens"
+      ],
+      [
+        "The smallest reported size trains on two trillion tokens with distillation.",
+        "The middle model uses eight trillion tokens and also learns from a teacher.",
+        "The largest model trains from scratch on thirteen trillion tokens of data."
+      ],
+      3,
+      "§§3.1–3.2, Table 3"
+    ],
+    [
+      "Compare a student trained with and without a teacher",
+      "Table 6 compares two 2B models trained on 500 billion tokens. The score averaged over three benchmarks is 60.3 for training from scratch and 67.7 for distillation from a 7B model. Table 7 checks a different measure for smaller students. For a one-billion-parameter student, validation perplexity falls from 17 to 15 with the teacher.",
+      "Perplexity measures average surprise about true text. Its result is separate from the benchmark average, and both are reported ablations rather than the final public 2B model’s scores.",
+      "fork",
+      [
+        "500B tokens",
+        "Score 60.3",
+        "Score 67.7"
+      ],
+      [
+        "Hold the 2B model size and amount of training text fixed.",
+        "Using ordinary next-token targets from scratch yields a three-benchmark average of 60.3.",
+        "Using probabilities from a 7B teacher raises the reported average to 67.7."
+      ],
+      5,
+      "§5, Tables 6–7"
+    ],
+    [
+      "Turn a base predictor into a chat model",
+      "The report describes a separate post-training pipeline. Supervised fine-tuning teaches the model to follow conversational examples. A learned reward signal then steers its writing toward preferred behavior. The team also averages weights from several training runs. At use time, special tokens identify who is speaking and tell the model when its turn has ended.",
+      "A strong base-model score measures a different capability from reliable chat behavior. For example, a correct short completion may still need formatting for a multi-turn exchange.",
+      "flow",
+      [
+        "Base model",
+        "Tune replies",
+        "Chat turns"
+      ],
+      [
+        "Start with a model that has already learned a distribution over text.",
+        "Use supervised examples and learned feedback to shape its assistant behavior.",
+        "Mark user and model turns explicitly when packaging the next conversation."
+      ],
+      4,
+      "§4, Table 5"
+    ]
+  ],
+  "aside": [
+    "Compare target penalties",
+    "If the teacher puts 0.65, 0.25 and 0.10 on three answers, the student loss weights the negative logs of its corresponding probabilities by those three values. A one-token target puts weight one on only the observed answer."
+  ],
+  "takeaway": "Gemma 2 improves practical model sizes with richer teacher targets for smaller models and architectural changes that reduce attention cost.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Average score over three benchmarks",
+      "2B trained on 500B tokens from scratch",
+      "60.3"
+    ],
+    [
+      "Average score over three benchmarks",
+      "2B distilled from 7B on 500B tokens",
+      "67.7"
+    ],
+    [
+      "Validation perplexity",
+      "1B from scratch and a 1B distilled student",
+      "17 and 15"
+    ]
+  ],
+  "everyday": [
+    "How can a tutor grade a fill-in-the-blank?",
+    "Instead of marking only one answer correct, show which words would be most natural and which alternatives still make sense.",
+    "Those graded alternatives are like teacher probabilities. A learner can copy their relative merits."
+  ],
+  "tile": [
+    "flow",
+    [
+      "Blank",
+      "Tutor",
+      "Student"
+    ],
+    [
+      "Read the cue before the blank",
+      "Rate plausible alternatives",
+      "Learn the shape of the ratings"
+    ]
+  ],
+  "check": [
+    "If two plausible continuations were absent from the original book passage, can they still influence distillation?",
+    "Yes. They can receive positive teacher probability for the same prefix, and the student’s training objective incorporates that probability."
+  ]
+}

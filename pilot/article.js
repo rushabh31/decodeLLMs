@@ -4,25 +4,6 @@ const runs=RUN_DATA
 const frames=runs.map(run=>Object.fromEntries(Object.entries(run.state).map(([k,v])=>{
  const img=new Image();img.src=v;return [k,img]
 })))
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
-try{paused=JSON.parse(localStorage.getItem('decodeLLMs.motion'))??paused}catch{}
-document.addEventListener('guide-motion',e=>{paused=e.detail})
-const live=new Set(),tasks=[]
-const view=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target)),{threshold:.18})
-function animation(el,fn){
- let d={el:$(el),tick:fn,elapsed:0,held:false}
- view.observe(d.el);tasks.push(d);return d
-}
-function hold(d,control){
- const stop=()=>{d.held=true}
- for(const name of ['input','pointerdown','keydown','focus'])$(control).addEventListener(name,stop)
-}
-let last=performance.now()
-function animate(now){
- const dt=Math.min(now-last,75)
- if(!paused)for(const d of tasks)if(!d.held&&live.has(d.el)){d.elapsed+=dt;d.tick(d.elapsed)}
- last=now;requestAnimationFrame(animate)
-}
 const arrow='<svg viewBox="0 0 38 22" aria-hidden="true"><path d="M2 11H35M27 3L35 11L27 19"/><circle r="5" cx="4" cy="11"/></svg>'
 function network(){
  const pts=[[34,80,126],[21,60,100,139],[34,80,126]],xs=[22,80,138]
@@ -45,17 +26,6 @@ function fillChain(){
 function transition(ctx,time,from,to){
  const t=time/25,amount=clamp(t),one=frames[0][from],two=frames[0][to]
  ctx.drawImage(one,0,0,192,192);ctx.globalAlpha=amount;ctx.drawImage(two,0,0,192,192);ctx.globalAlpha=1
-}
-function chainFrame(ms){
- const t=ms%8200
- for(let i=1;i<=3;i++){
-  const a=initial[i],start=t-800-1500*(i-1),levels=i===1?[325,300,275,250]:i===2?[175,150,125,100]:[75,50,25]
-  if(start<0||t>7550)continue
-  if(t>=6800){transition(thumbs[i],(t-6800)/28,levels.at(-1),a);continue}
-  if(start>1500)continue
-  const k=clamp(start/1380)*(levels.length-1),n=Math.min(Math.floor(k),levels.length-2)
-  transition(thumbs[i],(k-n)*25,levels[n],levels[n+1])
- }
 }
 function put(el,arr){
  const g=el.getContext('2d'),d=g.createImageData(el.width,el.height)
@@ -113,17 +83,10 @@ function initMix(){
  }
  mix()
  $('amount').oninput=mix
- const motion=animation('mixture',ms=>{
-  if(ms>11500){motion.held=true;$('amount').value=245;mix();return}
-  if(ms>1000 && Math.floor(ms/50)!==motion.frame){motion.frame=Math.floor(ms/50);$('amount').value=Math.round(245+219*Math.sin((ms-1000)/10500*2*Math.PI));mix()}
- })
- hold(motion,'amount')
- hold(motion,'practice-amount')
  $('practice-amount').oninput=()=>{
   $('amount').value=$('practice-amount').value
   mix()
  }
- $('mix').querySelector('details').ontoggle=()=>motion.held=true
 }
 function undo(pic,eps,r){
  const err=Float32Array.from(pic,()=>gauss(r)),recovered=new Float32Array(pic.length)
@@ -146,11 +109,6 @@ function undo(pic,eps,r){
   $('missHelp').textContent=e?'Slide left until the guess is perfect. Which fox clears up last?':'With a perfect guess, both drawings come back exactly.'
  }
  invert();$('miss').oninput=invert
- const demo=animation('undoFig',ms=>{
-  if(ms>8400){demo.held=true;return}
-  if(ms>1200){$('miss').value=10+Math.round(14*Math.sin(Math.PI*(ms-1200)/7200));invert()}
- })
- hold(demo,'miss')
 }
 function unet(){
  let s='<svg viewBox="0 0 420 216" role="img" aria-label="The network passes details across levels and combines them on the way up">'
@@ -179,11 +137,6 @@ function compare(){
  $('lossFill').style.width=(loss/3.24*100)+'%'
 }
 $('prediction').oninput=compare;compare()
-const pixelTask=animation('pixel',t=>{
- if(t>7200){pixelTask.held=true;$('prediction').value=20;compare();return}
- if(t>1600){$('prediction').value=20+Math.round(42*Math.sin(clamp((t-1600)/5600)*Math.PI));compare()}
-})
-hold(pixelTask,'prediction')
 function hills(){
  const a=+.58,s=.28,x=+$('shade').value/100,f=(x,u)=>Math.exp(-.5*((x-u)/s)**2),X=x=>320+247*x,Y=x=>197-133*(f(x,-a)+f(x,a))
  const num=Math.round(127.5*(1+Math.min(1,Math.max(-1,x))))
@@ -207,7 +160,10 @@ function bindDrag(id,fn){
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);fn(positionOn(el,e))}
  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))fn(positionOn(el,e))}
 }
-bindDrag('hills',pos=>{$('shade').value=Math.round((640*pos-320)/2.47);hills()})
+bindDrag('hills',pos=>{
+ $('shade').value=Math.round((640*pos-320)/2.47)
+ $('shade').dispatchEvent(new Event('input'))
+})
 let run=0
 function sampleAt(){
  const t=1000-Number($('iteration').value)
@@ -215,19 +171,11 @@ function sampleAt(){
  $('before').src=frames[run][t].src;$('after').src=frames[run][t-25].src
  $('done').textContent=(1000-t)+' → '+(1025-t)
 }
-function begin(ms){
- const t=clamp((ms-500)/8700)
- const v=Math.round(39*(1-(1-t)**1.7))*25
- if(Number($('iteration').value)===v&&t<1)return
- $('iteration').value=v
- sampleAt()
- if(t===1)loop.held=true
-}
-const loop=animation('loopFig',ms=>{if(ms<1350)return;begin(ms-1350)})
-hold(loop,'iteration');$('iteration').oninput=sampleAt
+$('iteration').oninput=sampleAt
 $('again').onclick=()=>{
- run=(run+1)%3;loop.elapsed=1350;loop.held=paused
- $('iteration').value=paused?975:0;sampleAt()
+ run=(run+1)%runs.length
+ sampleAt()
+ $('iteration').dispatchEvent(new Event('input'))
 }
 // Keep the two noise-prediction training setups fixed while changing metric.
 $('metric').oninput=()=>{
@@ -271,21 +219,13 @@ async function compareEstimates(){
    panels[1].drawImage(guesses[example][i],0,0)
    panels[2].drawImage(states[0],0,0)
  }
- let last=-1
- const scrub=animation('results',ms=>{
-   if(ms<1300)return
-   const next=Math.min(steps.length-1,Math.floor((ms-1300)/550))
-   if(next!==last){slider.value=next;update();last=next}
-   if(next===steps.length-1)scrub.held=true
- })
- hold(scrub,'column')
  slider.oninput=update
  $('switch-run').onclick=()=>{
-   scrub.held=true
    example=(example+1)%runs.length
-   update()
+   slider.dispatchEvent(new Event('input'))
  }
  update()
+ return steps
 }
 const data=[[0,67.60125],[.00013,60.9717],[.00081,54.18826],[.00282,46.12765],[.00716,38.03236],[.01507,30.80948],[.02866,24.43656],[.05415,18.47482],[.11994,12.02277],[1.77581,.95136]]
 function coding(){
@@ -294,7 +234,7 @@ function coding(){
 }
 drawingsReady.then(async()=>{
  await Promise.all(Object.values(frames[0]).map(a=>a.decode()))
- fillChain();animation('opening',chainFrame)
+ fillChain()
  initMix()
  for(const f of foxes){let img=f.cloneNode();img.alt='';$('examples').append(img)}
  let choice=1
@@ -305,6 +245,118 @@ drawingsReady.then(async()=>{
  }
  $('new-seed').onclick=()=>{choice=(choice+1)%runs.length;showRun()}
  showRun()
- sampleAt();unet();coding();compareEstimates()
- requestAnimationFrame(animate)
+ sampleAt();unet();coding()
+ const checkpoints=await compareEstimates()
+ installScenes(checkpoints)
 })
+
+// The diagrams use the same clock as the guide. Each canvas continues to use
+// the original sampler, noise arrays and manual range input.
+function installScenes(checkpoints){
+ const {player,spotlight,reserveReadouts}=window.foxPlayer
+ function focus(name,scene,groups,captions,draw){
+   let last=-1
+   const box=scene.closest('figure,.scene-aside')
+   return player({box,scene,name,captions,insert:box.querySelector('figcaption'),paint(i,p){
+     if(i!==last){
+       for(const nodes of groups)for(const el of nodes)el.classList.remove('spotlit')
+       groups[i].forEach(el=>el.classList.add('spotlit'))
+       last=i
+     }
+     if(draw)draw(i,p)
+   }})
+ }
+ function range(id,view,stops,caption){
+   const slider=$(id),box=slider.closest('figure'),scene=document.querySelector(view)
+   const name=slider.getAttribute('aria-label')||slider.labels[0].textContent
+   const step=Number(slider.step)||1
+   const captions=stops.map(caption)
+   const samples=Array.from({length:Math.min(101,Number(slider.max)-Number(slider.min)+1)},(_,i)=>i)
+   const collect=new Set(samples.map((n,i,a)=>caption(+slider.min+Math.round((+slider.max-slider.min)*n/((a.length-1)*step))*step)))
+   return player({box,scene,slider,name,captions,collect,insert:box.querySelector('figcaption'),
+     read:()=>[stops.indexOf(+slider.value),caption(+slider.value)],
+     paint(i,p){
+       const a=stops[Math.max(0,i-1)],b=stops[i]
+       const v=Math.abs(b-a)<=step?b:a+step*Math.round((b-a)*p/step)
+       if(+slider.value!==v){
+         slider.value=v
+         slider.oninput()
+       }
+       return caption(+slider.value)
+     }
+   })
+ }
+ const chain=thumbs.map(t=>t.canvas)
+ focus('From noise to a fox',$('chain'),[[chain[0]],[chain[1],chain[2],chain[3]],[chain[4]]],[
+   'Begin with random colors. The sampler has no clean picture to uncover.',
+   'Each correction leaves a new input. Watch the outline of the ears emerge across the middle frames.',
+   'After 1,000 updates, this run arrives at an orange fox. Another start can lead to a different drawing.'
+ ],(i,p)=>{
+   for(let j=1;j<=3;j++){
+     const t=i===0?0:i===2?1:clamp(2*p-(j-1)/2)
+     transition(thumbs[j],25*t,initial[j],initial[j]-50)
+   }
+ })
+ const mix=range('amount','#mixture',[1,245,1000],v=>{
+   const signal=Math.sqrt(ab[v]).toFixed(3),noise=Math.sqrt(1-ab[v]).toFixed(3)
+   return 'Step '+v+' mixes '+signal+' × fox with '+noise+' × noise. '+(v<120?'The outline is still clear.':v<600?'Look for the ears through the speckles.':'Very little of the picture remains.')
+ })
+ const practice=focus('Guess the added noise',$('practiceFig').querySelector('.predict'),[[$('input')],[$('net')],[$('guess'),$('answer')]],[
+   'The model sees a noisy fox and the step number. The saved noise stays hidden.',
+   'This classroom model uses nearby pixels to estimate how much noise was added.',
+   'Compare the prediction with the saved noise at the marked pixel. The difference supplies a training signal.'
+ ])
+ // Both controls edit the same mixture. A manual edit in either panel wins.
+ $('practice-amount').addEventListener('input',()=>{practice.hold();mix.syncRange()})
+ for(const event of ['pointerdown','focus'])$('practice-amount').addEventListener(event,mix.hold)
+ $('mix').querySelector('details').addEventListener('toggle',mix.hold)
+ const unetScene=document.querySelector('.unet')
+ player({box:unetScene.parentElement,scene:unetScene,name:'U-Net shortcuts',captions:[
+   'On the way down, each smaller map describes a wider part of the original image.',
+   'At the bottom, the model can combine clues from distant parts of the fox.',
+   'On the way up, matching shortcuts restore fine detail for the noise prediction.'
+ ],paint:spotlight(unetScene.querySelector('svg'),[[14,5,141,112],[125,117,170,95],[264,5,142,112]])})
+ range('prediction','#patches',[-20,20,80],v=>{
+   const error=(80-v)/100
+   return 'The target is 0.80. '+(error===0?'A matching guess leaves zero loss.':
+    'A guess of '+(v/100).toFixed(2)+' misses by '+Math.abs(error).toFixed(2)+'. Squaring gives '+Number((error*error).toFixed(4))+'.')
+ })
+ range('shade','#hills',[-31,0,31],v=>v===0?'The two groups are equally likely at the midpoint. Their pushes cancel.':
+   'The shade lies '+(v<0?'left':'right')+' of center. The '+(v<0?'dark':'light')+' group is the more likely source of this pixel.')
+ range('miss','.recover',[0,10,35],v=>!v?'An exact noise estimate recovers both foxes. The amount of noise alone does not prevent inversion.':
+   'Error strength '+(v/100).toFixed(2)+'. The faint signal at step 675 amplifies the same mistake much more than the stronger signal at step 120.')
+ range('iteration','#loopFig .predict',[0,725,975],v=>v===0?'Start with a fresh noise sample. The right square shows the first 25 small corrections.':
+   v===975?'The last 25 updates finish the drawing. The final step adds no new random noise.':
+   'After '+v+' updates, the model uses its current picture to take another 25 steps. The output becomes the next input.')
+ const samples=all('#examples img')
+ focus('Which drawings are possible?',$('examples'),[[samples[0]],[samples[3]],[$('examples')]],[
+   'This orange fox is one possible clean drawing. The sampler knows its pixels.',
+   'The white fox is another candidate. Compare its outline and background with the first.',
+   'The sampler weights all eight drawings by how well each could explain the current noisy image.'
+ ])
+ range('column','#loupe',[0,Math.floor(checkpoints.length/2),checkpoints.length-1],v=>{
+   const n=1000-checkpoints[v]
+   return n===0?'The sampler starts with noise. The middle picture averages possible drawings using their likelihoods.':
+    n===1000?'The current image now matches the final result. Earlier clean estimates had to use the evidence available then.':
+    'After '+n+' updates, compare the middle estimate with the final drawing. Only the left image and step are available to the sampler.'
+ })
+ range('metric','.bars .bar',[1,2,3],v=>[
+   'FID falls from 13.51 to 3.17. The simplified loss produces image features closer to the real collection.',
+   'Inception Score rises from 7.67 to 9.46. This measure also favors the simplified loss.',
+   'The likelihood bound rises from 3.70 to 3.75 bits per dimension. Here the original weighting wins.'
+ ][v-1])
+ player({box:$('coding').parentElement,scene:$('coding'),name:'Compression and pixel error',captions:[
+   'With no bits received, the image estimate is off by about 68 color levels.',
+   'At roughly 0.12 bits per color value, the error has already dropped to about 12 levels.',
+   'Getting below one level takes about 1.78 bits per color value. Fine details cost considerably more.'
+ ],paint:spotlight($('coding').querySelector('svg'),[[39,14,52,50],[74,166,49,50],[561,203,49,44]])})
+ focus('A different starting point',$('closing'),[[$('dotsEnd')],[$('endNet')],[$('foxEnd')]],[
+   'Each run begins with a new set of random dots.',
+   'The same prediction rule makes 1,000 updates. Only the starting noise and random draws change.',
+   'Compare this fox with the opening run. Try another starting point to see which details change.'
+ ])
+ reserveReadouts()
+ all('.scene-aside').forEach(el=>el.closest('details').addEventListener('toggle',()=>{
+   if(el.closest('details').open)reserveReadouts()
+ }))
+}

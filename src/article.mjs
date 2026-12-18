@@ -34,7 +34,7 @@ export function illustrations(p) {
   // Ignore engine-dependent floating point noise in the server-rendered geometry.
   svg=svg.replace(/<[^>]+>/g,tag=>tag.replace(/-?\d+\.\d{9,}(?:e[-+]?\d+)?/gi,n=>String(+Number(n).toFixed(6))))
   if(dynamic)functions.push(`{draw:${fn(f.draw)},readout:${f.readout?fn(f.readout):'null'}}`)
-  return `<figure class="lesson-figure"${anchor?' id="'+anchor+'"':''}${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
+  return `<figure class="lesson-figure"${f.tour?' data-tour="'+esc(JSON.stringify(f.tour))+'"':''}${anchor?' id="'+anchor+'"':''}${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
   ${dynamic?`<div class="control"><label for="knob${id}">${esc(f.label)}</label><input id="knob${id}" type="range" step="${f.step??1}" min="${f.min}" max="${f.max}" value="${f.value}"><output for="knob${id}">${f.value}</output></div>${f.readout?`<div class="result">${esc(f.readout(f.value))}</div>`:''}`:''}
   ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}${links(p,f)}</figure>${reference?visualReading(p.reading):''}`
  }

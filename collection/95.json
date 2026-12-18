@@ -1,0 +1,187 @@
+{
+  "id": "medusa",
+  "name": "Medusa",
+  "title": "MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+  "authors": "Tianle Cai et al.",
+  "concept": "Multi-token proposal heads",
+  "headline": "How does one model draft several futures?",
+  "intro": "An assistant answering a shopping question might continue “the blue shirt costs.” After “the blue,” it could guess several entire continuations. Medusa uses extra outputs on the same language model to propose those futures, then checks only a carefully chosen collection of compatible continuations.",
+  "sections": [
+    [
+      "Give each future position a predictor",
+      "A regular language model turns its last hidden vector into a score for the next token. Medusa attaches extra prediction heads to that vector. One head can predict the token after the next, and another can predict the following position. From “the blue,” the same read of the prefix might propose “shirt” at one position and “costs” farther ahead.",
+      "Independent future guesses are inexpensive to get, but they may fit different possible continuations.",
+      "stack",
+      [
+        "Prefix state",
+        "Near head",
+        "Far head"
+      ],
+      [
+        "All predictors begin from the same computed hidden state representation.",
+        "The nearer predictor guesses a word close to the prefix.",
+        "A farther predictor offers candidates for a later unseen position."
+      ]
+    ],
+    [
+      "Represent shared beginnings in a tree",
+      "Suppose the first guesses are “shirt” and “bag,” and candidate continuations include “shirt costs,” “shirt fits,” and “bag costs.” A tree stores “shirt” once with two children, while “bag” begins another branch. If only certain combinations are likely to work, a small tree lets the verifier check a useful subset without building every possible sequence.",
+      "Candidates at one level can be reused across multiple branches. A wider tree spends more verification work.",
+      "tree",
+      [
+        "The blue",
+        "shirt",
+        "bag"
+      ],
+      [
+        "The already generated prefix forms the common root of candidates.",
+        "The shirt branch can share its first token across continuations.",
+        "A competing bag branch gets its own continuation and scores."
+      ]
+    ],
+    [
+      "Keep one coherent candidate",
+      "The original model checks candidate branches with a mask that lets each token see the prompt and its own ancestors. “Fits” beneath “shirt” can use “shirt.” It cannot read “bag” from a sibling branch. The decoder chooses a long acceptable continuation, commits its tokens, and uses the surviving path to continue generation.",
+      "Tree verification makes several proposed futures share one target computation while preserving each path’s context.",
+      "filter",
+      [
+        "Tree mask",
+        "Accepted run",
+        "Commit path"
+      ],
+      [
+        "The verifier reads matching ancestors and excludes competing branch tokens.",
+        "The acceptance rule finds a continuous usable span on each branch.",
+        "Only the selected continuation becomes part of the real prefix."
+      ]
+    ],
+    [
+      "Train a head for its own offset",
+      "The heads are trained with cross-entropy against later observed tokens. For a toy training fragment ending “blue shirt costs five,” a later head at “blue” gets “costs” as an example target. MEDUSA-1 freezes the original language model while training the extra heads. MEDUSA-2 jointly updates the model and heads and includes the original language modeling loss.",
+      "Freezing preserves the original model’s logits. The acceptance policy still determines what happens when using the proposed branches.",
+      "fork",
+      [
+        "Prefix",
+        "Frozen base",
+        "Joint update"
+      ],
+      [
+        "Each future head sees a label at its predicted offset.",
+        "MEDUSA-1 updates the extra heads with the base weights fixed.",
+        "MEDUSA-2 also updates the language model during controlled joint training."
+      ],
+      4,
+      "§2.2.1 and §2.2.2, Equations 1 and 2"
+    ],
+    [
+      "Exchange exact sampling for a tolerance rule",
+      "For greedy generation the candidate must follow target choices to preserve the same output. For non-greedy generation, the paper proposes typical acceptance. A candidate can pass if its target probability exceeds a threshold informed by the uncertainty of the target distribution. A choice that passes typical acceptance is deemed plausible without requiring equality to a particular sampled token.",
+      "Typical acceptance can alter the distribution. Its quality has to be evaluated empirically, unlike exact speculative sampling.",
+      "fork",
+      [
+        "Target score",
+        "Accept token",
+        "Stop branch"
+      ],
+      [
+        "The original model provides a score for a proposed token.",
+        "A sufficiently plausible token can survive under the typical policy.",
+        "An implausible continuation stops adding tokens to the eligible prefix."
+      ],
+      5,
+      "§2.3.1, Typical Acceptance"
+    ],
+    [
+      "Measure the extra heads against a baseline",
+      "For Vicuna-7B the paper reports a 2.18× throughput speedup with MEDUSA-1 and 2.83× with MEDUSA-2 over default Hugging Face generation. The 13B model reaches 2.33× and 2.83× respectively. Speed differed by task category, consistent with some prompts allowing multiple likely guesses in succession. These ratios compare complete setups, including their acceptance settings.",
+      "The baseline implementation and model family are part of the result.",
+      [
+        "bars",
+        [
+          1,
+          2.18,
+          2.83
+        ]
+      ],
+      [
+        "Vicuna 7B",
+        "MEDUSA-1",
+        "MEDUSA-2"
+      ],
+      [
+        "Default Hugging Face decoding sets the one-times Vicuna reference here.",
+        "Extra heads on a frozen model reach two point eighteen times.",
+        "Joint training reaches two point eighty three times that baseline."
+      ],
+      7,
+      "§3.1, Figure 3"
+    ],
+    [
+      "Spend tree slots where candidates are useful",
+      "Taking three possibilities per head with three heads would give 27 full paths. Medusa uses measured head and candidate-rank accuracy to construct useful sparse tree choices. The aim is to spend verification capacity on candidates that stand a realistic chance of passing. More candidates increase coverage and can make verification itself more expensive.",
+      "The paper’s ablation compares tree size with both acceptance length and realized speed.",
+      "tree",
+      [
+        "Tree budget",
+        "High rank",
+        "Low rank"
+      ],
+      [
+        "A limited verification budget restricts how many candidate nodes fit.",
+        "Accurate early candidates are good places to grow plausible branches.",
+        "Extra lower-ranked tokens can cost computation with few additional acceptances."
+      ],
+      8,
+      "§3.3.1, Figure 4"
+    ]
+  ],
+  "aside": [
+    "How many guesses fit?",
+    "Three independent choices at each of three positions yield 3 × 3 × 3 = 27 complete paths. A sparse tree can choose a small fraction and still share common prefixes."
+  ],
+  "takeaway": "Medusa accelerates decoding by attaching future-token heads and verifying candidate continuations with a tree mask.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Vicuna-7B speedup",
+      "MEDUSA-1, frozen backbone",
+      "2.18×"
+    ],
+    [
+      "Vicuna-7B speedup",
+      "MEDUSA-2, joint training",
+      "2.83×"
+    ],
+    [
+      "Vicuna-13B speedup",
+      "MEDUSA-1, frozen backbone",
+      "2.33×"
+    ]
+  ],
+  "everyday": [
+    "How can a crossword solver prepare alternatives?",
+    "A solver pencils in a few possible word sequences and predicts likely crossings before using the remaining clues.",
+    "One set of clue checks rules out whole branches. The longest surviving sequence can stay."
+  ],
+  "tile": [
+    "tree",
+    [
+      "Start",
+      "Branch A",
+      "Branch B"
+    ],
+    [
+      "One starting grid",
+      "Try a likely crossing",
+      "Check a competing crossing"
+    ]
+  ],
+  "check": [
+    "Could the same spelling have different scores under two branches?",
+    "Yes. Its verifier conditions on the tokens before it. Identically spelled tokens in different branches can follow different words and therefore have different scores."
+  ]
+}

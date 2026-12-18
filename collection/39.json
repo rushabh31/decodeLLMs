@@ -1,0 +1,187 @@
+{
+  "id": "dapo",
+  "name": "DAPO",
+  "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+  "authors": "ByteDance Seed, Tsinghua AIR, The University of Hong Kong and SIA-Lab",
+  "concept": "Reasoning policy optimization",
+  "headline": "How do you keep a model exploring?",
+  "intro": "A math tutor sees six practice answers to one puzzle. Sometimes all six succeed, or all six miss. Neither set shows which answer a model should prefer. DAPO changes how reasoning practice is sampled and scored so training gets more meaningful comparisons.",
+  "sections": [
+    [
+      "Keep the questions that yield mixed results",
+      "Start with a toy problem about splitting 24 books among six shelves. A model samples four attempts. A group with rewards [1, 1, 0, 0] distinguishes successful replies from unsuccessful ones, while [1, 1, 1, 1] provides no relative ranking. DAPO keeps questions whose rollouts include at least one correct and one incorrect answer, and keeps collecting until the training buffer is full.",
+      "The rule filters groups rather than keeping only successful answers. The unsuccessful attempts are the useful contrast inside a retained group.",
+      "filter",
+      [
+        "All correct",
+        "All wrong",
+        "Mixed group"
+      ],
+      [
+        "A uniformly correct answer group gives no useful relative ranking signal.",
+        "An entirely wrong group also lacks an answer that earns a stronger reward.",
+        "Save a group with both correct and incorrect attempts for training."
+      ]
+    ],
+    [
+      "Give a promising rare token room to grow",
+      "A probability ratio compares the current policy with the older model that generated an attempt. Original symmetric clipping restricts the gain for sufficiently large increases and decreases by equal amounts. DAPO lets the upper cutoff rise while keeping the lower cutoff fixed. This gives a rare token in a strong answer more room to become probable before the objective stops rewarding further growth.",
+      "The reported lower and upper clipping offsets are 0.20 and 0.28. A positively advantaged ratio of 1.25 is beyond the old symmetric upper limit but within the new one.",
+      "route",
+      [
+        "Ratio 1.00",
+        "Old 1.20",
+        "New 1.28"
+      ],
+      [
+        "Start from a token with the same probability in both policy snapshots.",
+        "A symmetric offset of 0.20 clips the reward gain above 1.20.",
+        "Moving the upper limit to 1.28 preserves the gain from further growth."
+      ]
+    ],
+    [
+      "Tell a long response from a cut-off one",
+      "If the generator has a hard token limit, a promising solution can end before stating its answer. Treating it as an ordinary error can teach the wrong lesson. DAPO experiments first with discarding the loss of truncated replies, then with a gradual negative reward near the length limit. This makes excessive length part of the feedback before the hard cutoff arrives.",
+      "The reward still checks the final answer. A long but correct response can lose some reward if it enters the soft penalty interval.",
+      "route",
+      [
+        "Safe length",
+        "Soft penalty",
+        "Hard cutoff"
+      ],
+      [
+        "A reply ending below the soft interval receives no extra length penalty.",
+        "The penalty rises gradually as the answer uses more of its reserved buffer.",
+        "At the maximum generation length, an unfinished response can be cut off."
+      ]
+    ],
+    [
+      "Average over tokens rather than whole answers",
+      "Suppose one retained reply has two tokens and another has eight. If you average each reply first and then average the replies, one token in the short reply has four times the weight of a token in the long reply. DAPO averages the loss over all ten tokens, so each gets the same weight before its advantage and clip terms.",
+      "The longer answer now contributes more total weight. This lets repetitive tokens in a long weak response affect training instead of having their impact diluted by the per-answer mean.",
+      "merge",
+      [
+        "2 tokens",
+        "8 tokens",
+        "One mean"
+      ],
+      [
+        "The short reply contributes two token losses with their individual policy terms.",
+        "The longer reply contributes eight token losses to the same group pool.",
+        "Divide the combined sum by ten rather than giving the replies equal weight."
+      ],
+      6,
+      "§3.3, Equation 12 and Figure 4"
+    ],
+    [
+      "Match the reward implementation to the math data",
+      "The paper uses a curated math training set with answers converted into integer form so checking is straightforward. A generated reply is sampled with a fixed budget, and its final answer is checked for equivalence. The training setup uses 512 prompts and 16 replies per prompt, with additional sampling if filtering leaves too few usefully mixed groups.",
+      "The max generation length in the reported setup is 20,480 tokens, including a 4,096-token soft penalty buffer. The length process is specific to the training setting.",
+      "flow",
+      [
+        "Math prompt",
+        "16 attempts",
+        "Fill buffer"
+      ],
+      [
+        "Present the policy with a math question paired with a verifiable integer answer.",
+        "Generate multiple attempts to expose differences in outcome for this question.",
+        "Check replies and keep rolling out groups until the buffer is filled."
+      ],
+      8,
+      "§§3.5, 4.1, training details"
+    ],
+    [
+      "Follow the successive changes on AIME",
+      "Table 1 reports 30 on AIME 2024 for naive GRPO using the Qwen2.5-32B base model. Adding overlong filtering reaches 36. After including the clipping change, soft length punishment and token-level loss, the score is 42. The final configuration adds dynamic sampling and reaches 50 when performance is averaged across 32 evaluations.",
+      "The table adds changes cumulatively, so the increase after each step is tied to the earlier settings and order. The reported DeepSeek comparison scores 47.",
+      [
+        "bars",
+        [
+          30,
+          42,
+          50
+        ]
+      ],
+      [
+        "Naive GRPO",
+        "Token loss",
+        "Full DAPO"
+      ],
+      [
+        "Naive GRPO scored 30 on the reported AIME 2024 evaluation.",
+        "The cumulative configuration including token-level loss scored 42 using the same metric.",
+        "Adding dynamic sampling brought the final run to 50 averaged over 32 evaluations."
+      ],
+      9,
+      "§4.2, Table 1"
+    ],
+    [
+      "Check exploration with training traces",
+      "Entropy measures spread in the model’s token probabilities. The paper examines what happens when distributions become very peaked behaviorally, leaving fewer varied responses and fewer useful group comparisons. Figures 2 and 3 track entropy and clipping during training. Giving promising tokens more room to gain can help exploration, while aggressive reward shaping and unhealthy long outputs can push the trace in different directions.",
+      "Higher entropy alone does not signal better reasoning. The study tracks accuracy, lengths and reward together to judge whether variation is productive.",
+      "route",
+      [
+        "Token spread",
+        "Useful mix",
+        "Test trend"
+      ],
+      [
+        "Monitor how concentrated the policy’s token choices become while the model learns.",
+        "Check whether the sampled groups still contain both successful and unsuccessful answers.",
+        "Compare those training signals with benchmark accuracy before interpreting exploration as progress."
+      ],
+      5,
+      "§§3.1–3.2, Figure 3"
+    ]
+  ],
+  "aside": [
+    "Calculate a soft length penalty",
+    "With a nominal limit of 16,384 tokens and a 4,096-token buffer, a reply of 18,432 tokens is halfway through the buffer. Equation 13 adds a penalty of −0.5 at that length."
+  ],
+  "takeaway": "DAPO stabilizes long-answer reinforcement learning by preserving mixed comparisons, allowing more upward probability movement, and adjusting token and length weighting.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "AIME 2024 avg@32",
+      "Naive GRPO from Qwen2.5-32B Base",
+      "30"
+    ],
+    [
+      "AIME 2024 avg@32",
+      "Cumulative setup through token-level policy loss",
+      "42"
+    ],
+    [
+      "AIME 2024 avg@32",
+      "Full DAPO with dynamic sampling",
+      "50"
+    ]
+  ],
+  "everyday": [
+    "Which practice drills give a useful comparison?",
+    "The coach sets aside drills everyone passed or everyone missed, and studies a drill where different approaches succeeded and failed.",
+    "Mixed results provide a comparison. DAPO uses it to decide how the current model should change."
+  ],
+  "tile": [
+    "filter",
+    [
+      "All pass",
+      "All miss",
+      "Mixed"
+    ],
+    [
+      "Set aside universal success",
+      "Set aside universal failure",
+      "Practice with useful contrasts"
+    ]
+  ],
+  "check": [
+    "Does dropping an all-correct group mean those replies were bad?",
+    "No. Every reply passed. They are dropped because group-relative feedback has no basis for favoring one reply over another in that group."
+  ]
+}

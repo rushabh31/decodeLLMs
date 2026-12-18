@@ -1,0 +1,180 @@
+{
+  "id": "effective-agents",
+  "name": "Effective Agents",
+  "title": "Building Effective Agents",
+  "authors": "Erik Schluntz and Barry Zhang",
+  "concept": "Workflow design",
+  "headline": "When Does a Task Need an Agent?",
+  "sections": [
+    [
+      "Try the smallest useful system first",
+      "The authors start with an ordinary language model call. A return with a clear policy may need only one answer grounded in a policy document. If that is accurate and fast enough, extra decisions can add cost without helping. Define the task and a success measure before moving to a more complicated pattern. Add retrieval or tools only when the job needs them.",
+      "The article offers practitioner guidance based on experience. It is not a controlled ranking of system architectures.",
+      "route",
+      [
+        "Request",
+        "Single call",
+        "Check result"
+      ],
+      [
+        "Ask whether one grounded answer already solves the ordinary request.",
+        "Measure the result before introducing more calls or choices.",
+        "Add complexity only where the measured failure calls for it."
+      ]
+    ],
+    [
+      "Make fixed procedures explicit",
+      "A workflow arranges model and tool calls through paths decided by the program. A router might send a refund request to the return policy and a book reservation to an inventory process. Another workflow can chain familiar steps, such as extracting an order number and then looking up its status. The call sequence is predictable even though an individual response is generated.",
+      "Use separate paths when the categories have clear boundaries and different instructions.",
+      "tree",
+      [
+        "Request",
+        "Return",
+        "Order"
+      ],
+      [
+        "Read the broad intent before trying to complete the request.",
+        "Send a refund to the path with the return rules.",
+        "Send a reservation to the path that checks inventory."
+      ]
+    ],
+    [
+      "Allow the model to choose the next action",
+      "For a special order, the right next step may depend on what a supplier reports. The model might query availability, inspect alternatives, or ask the customer about a substitute. The article calls this an agent when the model chooses the sequence of actions itself. Each action should return evidence, and a stopping condition should prevent the loop from continuing without a reason.",
+      "The wider decision space can solve open-ended tasks but can also compound earlier errors.",
+      "loop",
+      [
+        "Observe",
+        "Choose",
+        "Verify"
+      ],
+      [
+        "Start with the requested edition and check the available facts.",
+        "Choose a new action based on the previous tool result.",
+        "Stop for a confirmed answer or ask for help when blocked."
+      ]
+    ],
+    [
+      "Choose between fixed chaining and feedback loops",
+      "Prompt chaining works when a job decomposes into a predictable succession of stages. A program can check a note between stages before passing it onward. Evaluator-optimizer uses a second model call to review an answer and return feedback for another attempt. It is useful when reasonable evaluation criteria are available and feedback actually improves results across iterations.",
+      "If a simple format check can rule out bad outputs, a full judge loop may not be worth its latency.",
+      "fork",
+      [
+        "Order task",
+        "Chain",
+        "Review loop"
+      ],
+      [
+        "Break a stable process into smaller steps with explicit gates.",
+        "Check a draft quote against a clear set of requirements.",
+        "Repeat only when feedback identifies a change worth making."
+      ],
+      1,
+      "Workflow: Prompt chaining and Workflow: Evaluator-optimizer"
+    ],
+    [
+      "Decide who splits the work",
+      "Parallelization runs independent pieces together, or asks several models to vote on the same decision. In an orchestrator-workers workflow, a top-level model instead decides which subtasks are needed after seeing the input, assigns them, and combines the results. A catalog expansion could have fixed independent sections, while investigating an unfamiliar ordering issue may call for a new decomposition.",
+      "Choose the pattern by asking whether the work map is known in advance or has to be discovered from the task.",
+      "fork",
+      [
+        "Large job",
+        "Fixed split",
+        "Adaptive"
+      ],
+      [
+        "Use independent parallel calls when the sections are already known.",
+        "Ask several checks to vote when different judgments are useful.",
+        "Use an orchestrator when the input itself determines the needed subtasks."
+      ],
+      1,
+      "Workflow: Parallelization and Workflow: Orchestrator-workers"
+    ],
+    [
+      "Compare designs with observable checks",
+      "The article describes customer support and software engineering as domains where a system can act and get useful feedback. For example, tests can tell a coding assistant whether a proposed change works, while an inventory result can confirm availability. The case examples motivate measuring how well a simple workflow and an agent do on the same valid requests.",
+      "The examples are qualitative design experience. The authors do not provide a common numerical experiment comparing all patterns.",
+      "filter",
+      [
+        "Test cases",
+        "Measure",
+        "Simplify"
+      ],
+      [
+        "Choose tasks with an observable result before testing a design.",
+        "Compare accuracy, time, and cost for representative requests.",
+        "Keep the simplest pattern that consistently meets the required outcome."
+      ],
+      1,
+      "Summary and Appendix 1: Agents in practice"
+    ],
+    [
+      "Treat tools and stopping as part of the design",
+      "An agent needs to know what each tool does, when its input format is valid, and what its output means. The article recommends treating documentation and examples as seriously as the main prompt. In a bookstore, a reservation tool might require a catalog ID. Clear fields and a validation error help the assistant recover before submitting a second order.",
+      "For tasks with costly or irreversible effects, deliberate stopping rules and human checkpoints can limit repeated mistakes.",
+      "loop",
+      [
+        "Tool call",
+        "New facts",
+        "Stop rule"
+      ],
+      [
+        "Describe each field and report actionable errors to the model.",
+        "Let the agent inspect actual tool results before deciding again.",
+        "Use a maximum iteration limit or human checkpoint where appropriate."
+      ],
+      1,
+      "Agents and Appendix 2: Prompt engineering your tools"
+    ]
+  ],
+  "evidence": [
+    [
+      "Pattern",
+      "Suitable condition",
+      "Article's reported basis"
+    ],
+    [
+      "Prompt chain",
+      "Predictable sequence and checks",
+      "Qualitative design guidance"
+    ],
+    [
+      "Orchestrator-workers",
+      "Subtasks depend on input",
+      "Qualitative examples"
+    ],
+    [
+      "Agent",
+      "Next action depends on results",
+      "Experience from support and coding"
+    ]
+  ],
+  "intro": "A small bookstore wants an assistant for returns and tricky special orders. Should every request use the same procedure, or should the assistant decide how to proceed?",
+  "aside": [
+    "A simple routing check",
+    "Suppose 18 of 20 ordinary return requests already get a correct answer from one grounded call. Before adding an autonomous purchasing process, inspect the two failures and test whether a policy lookup handles them."
+  ],
+  "takeaway": "Choose the least complex pattern that solves the job, and give any additional model decisions clear evidence and stopping rules.",
+  "everyday": [
+    "Who should handle a missing grocery item?",
+    "A clerk can follow a fixed rule for routine returns and look up inventory when a product is missing.",
+    "When the result determines the next step, letting the clerk choose among tools resembles the article's agent pattern."
+  ],
+  "tile": [
+    "tree",
+    [
+      "Request",
+      "Routine",
+      "Unusual"
+    ],
+    [
+      "Read the request",
+      "Follow a fixed process",
+      "Choose the next check"
+    ]
+  ],
+  "check": [
+    "A shop always checks a receipt and then a stock count, in that order. Both checks are already reliable. What would adding an agent buy?",
+    "There is little reason to add model-controlled sequencing if the sequence never changes. A fixed workflow is easier to test for this case and avoids unnecessary decisions."
+  ]
+}

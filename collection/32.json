@@ -1,0 +1,187 @@
+{
+  "id": "ringattention",
+  "name": "Ring Attention",
+  "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+  "authors": "Hao Liu, Matei Zaharia and Pieter Abbeel",
+  "concept": "Distributed attention",
+  "headline": "Can attention pass a long book around?",
+  "intro": "Three readers each hold a different chapter of a book. Every reader must compare their own chapter with all the others. Passing one chapter at a time lets each reader finish without keeping three copies on their desk.",
+  "sections": [
+    [
+      "Split the sequence across devices",
+      "A query block is a group of positions that will each produce an attention result. Three devices can each hold one query block from a long book, along with the corresponding keys and values. Keys let a query measure a match. Values supply information for its weighted mix. Each device first compares its queries with its local key and value block.",
+      "Dividing by positions spreads the sequence’s activations, the intermediate results held between layers. It also creates a need for remote comparisons.",
+      "stack",
+      [
+        "Device A",
+        "Device B",
+        "Device C"
+      ],
+      [
+        "Put each sequence chunk and its projections on its own device.",
+        "Assign output query positions to the device holding their original chunk.",
+        "Start scoring the current queries against locally available keys and values."
+      ]
+    ],
+    [
+      "Leave the questions and rotate the sources",
+      "Once device A has started comparing its local chunk, send those keys and values to device B. B sends its own chunk to C, and C sends its chunk to A. At the next round, every device computes against the newly arrived chunk. After a full circuit each set of queries has considered all three blocks.",
+      "Each device keeps its own queries and accumulator. Moving just the key and value blocks avoids storing a complete copy of every chunk everywhere.",
+      "loop",
+      [
+        "A to B",
+        "B to C",
+        "C to A"
+      ],
+      [
+        "A sends the sources it is using toward the next neighboring device.",
+        "B passes onward a different block in that same exchange round.",
+        "C sends to A so the path closes into a repeating ring."
+      ]
+    ],
+    [
+      "Start passing while the current block works",
+      "Local multiplication and data transfer use different resources. Suppose a toy block takes six milliseconds to process and the exchange takes four. Begin the exchange while the six-millisecond computation runs. The next source block is ready when the device needs it, so the four milliseconds do not add to that round. A slower link can make the device wait.",
+      "Overlap hides transfer time only when the local operation lasts long enough. Bookkeeping and the initial and final rounds also matter in implementations.",
+      "merge",
+      [
+        "Compute 6ms",
+        "Send 4ms",
+        "Next block"
+      ],
+      [
+        "Start the current query and key calculation on the local device.",
+        "Pass the current source block while the device is still busy with arithmetic.",
+        "Prepare the incoming block for the next round without a long idle gap."
+      ]
+    ],
+    [
+      "Keep one softmax across the whole ring",
+      "Attention weights for a query must add up across every eligible key. Device A can see its local chunk first, then the chunk from C, then the chunk from B. Each round updates an unnormalized weighted sum and total weight on a shared exponential scale. If a new largest score appears, rescale the earlier totals before adding the new ones.",
+      "This is why visiting key blocks in ring order preserves exact attention. An independent softmax per block would assign too much weight to some blocks.",
+      "loop",
+      [
+        "Local chunk",
+        "Remote chunk",
+        "Global mix"
+      ],
+      [
+        "Start the accumulator with the query’s scores against the local block.",
+        "Merge a remote block’s evidence through a shared denominator and running maximum.",
+        "Finish after every key block that can contribute has passed the query."
+      ],
+      4,
+      "§3, Figure 2"
+    ],
+    [
+      "Estimate when the communication can hide",
+      "For block length c and hidden width d, the paper estimates about 4dc² operations to score and mix one block and 4cd bytes to exchange two bfloat16 arrays. Dividing leaves c operations per byte. If usable arithmetic throughput is F operations per second and interconnect bandwidth is B bytes per second, the model predicts overlap once c is at least F divided by B.",
+      "Bigger blocks help hide transfer but need more local memory. The bound is a simplified design estimate with sustained compute and bandwidth values.",
+      "flow",
+      [
+        "Block work",
+        "Link bytes",
+        "Threshold"
+      ],
+      [
+        "Increase block size and the amount of pairwise arithmetic grows quadratically.",
+        "Key and value exchange grows only linearly with the block’s length.",
+        "Choose a block large enough for the current transfer to finish during calculation."
+      ],
+      4,
+      "§3, arithmetic intensity analysis"
+    ],
+    [
+      "Ask how much prompt fits on one setup",
+      "With a 3-billion-parameter model and eight A100s linked by NVLink, Table 3 reports maximum training contexts of 32,000 tokens with memory-efficient attention, 64,000 with memory-efficient attention and feedforward layers, and 512,000 with Ring Attention. Sharding the long activation along the position dimension is what frees enough capacity to test larger inputs.",
+      "Maximum supported context is a memory and execution measurement. It does not show that a model can answer a hard question about any part of a 512,000-token book.",
+      [
+        "bars",
+        [
+          32,
+          64,
+          512
+        ]
+      ],
+      [
+        "Tiled attn",
+        "Tiled + FFN",
+        "Ring"
+      ],
+      [
+        "Memory-efficient attention fits a context of 32,000 tokens in this setup.",
+        "Memory-efficient feedforward layers bring the reported maximum to 64,000 tokens.",
+        "Ring Attention reaches 512,000 tokens for the same model and devices."
+      ],
+      7,
+      "§4.1, Table 3"
+    ],
+    [
+      "Separate storing the sequence from scoring it",
+      "Ring Attention changes who stores each sequence block and how its comparisons are scheduled. Feedforward layers transform each block once its local attention result is ready. Doubling the number of blocks adds more trips around the ring with more positions to compare. For dense attention the total pair work still increases quadratically with the number of tokens.",
+      "The architecture removes a per-device memory barrier under its assumptions. Actual cost also depends on device count, mask, block sizes and links.",
+      "route",
+      [
+        "Own block",
+        "Ring rounds",
+        "Local FFN"
+      ],
+      [
+        "Keep the layer input for this device’s positions in local memory.",
+        "Visit the other blocks while their data rotates through the device ring.",
+        "Apply the positionwise feedforward work to this device’s completed query outputs."
+      ],
+      6,
+      "§3, Algorithm 1"
+    ]
+  ],
+  "aside": [
+    "Estimate an overlap threshold",
+    "At a toy sustained rate of 100 billion operations per second and 1 billion bytes per second, the paper’s simple ratio gives a threshold of 100 tokens per block. Real rates can be lower than hardware peaks."
+  ],
+  "takeaway": "Ring Attention distributes sequence blocks and overlaps passing keys and values with the computation of exact blockwise attention.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "Max context length",
+      "3B on 8 A100s, vanilla attention",
+      "4,000 tokens"
+    ],
+    [
+      "Max context length",
+      "3B on 8 A100s, tiled attention and feedforward",
+      "64,000 tokens"
+    ],
+    [
+      "Max context length",
+      "3B on 8 A100s, Ring Attention",
+      "512,000 tokens"
+    ]
+  ],
+  "everyday": [
+    "Can three proofreaders share one book?",
+    "Each keeps a list of questions about their chapter. They pass the pages one seat over while reviewing the ones in hand.",
+    "The pages are rotating keys and values. The lists of questions and their written answers stay with each reader."
+  ],
+  "tile": [
+    "loop",
+    [
+      "Desk A",
+      "Desk B",
+      "Desk C"
+    ],
+    [
+      "Pass the pages one seat along",
+      "Read the pages already in hand",
+      "Every set of pages comes around"
+    ]
+  ],
+  "check": [
+    "A device averages its three per-block outputs without tracking any weights. Will it match dense attention?",
+    "Generally no. The blocks may carry different total probability mass. The device needs its running weighted sum and denominator on one shared scale."
+  ]
+}

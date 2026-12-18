@@ -1,0 +1,187 @@
+{
+  "id": "prefix-tuning",
+  "name": "Prefix-Tuning",
+  "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+  "authors": "Xiang Lisa Li and Percy Liang",
+  "concept": "Continuous prefixes",
+  "headline": "Can a frozen model learn a new preface?",
+  "intro": "A café record lists a name, street and cuisine. A model can turn it into prose, but you want a consistent one-line listing. Could you teach a frozen model a task-specific preface that readers never see?",
+  "sections": [
+    [
+      "Put learned context ahead of the record",
+      "Say the record contains Nori Café, Station Road and noodles. A hard prompt might say “Write a short listing.” Prefix-tuning learns a row of vectors instead of a phrase a person can read. The vectors occupy reserved positions ahead of the input and influence attention. An attention operation chooses which pieces of earlier context should supply information to the current position.",
+      "The same learned prefix conditions every record for the task. The record itself still supplies the specific facts to mention.",
+      "tokens",
+      [
+        "Soft prefix",
+        "Café record",
+        "Listing"
+      ],
+      [
+        "Put trainable numerical context in front of the real input positions.",
+        "Feed the café facts through the pretrained model’s ordinary text processing.",
+        "Generate a task-shaped sentence using the record and the learned context together."
+      ]
+    ],
+    [
+      "Tape down the large model",
+      "Show the model a target sentence such as “Nori Café serves noodles on Station Road.” Compute ordinary next-token training loss against the target words. The loss gives a direction for changing the prefix variables. The rest of the model keeps its pretrained parameters while the prefix improves. Repeat across many record and sentence pairs for a reusable listing prefix.",
+      "The weight updates live in the prefix. The frozen model still does the forward computation that makes those vectors matter.",
+      "loop",
+      [
+        "Show record",
+        "Score text",
+        "Tune prefix"
+      ],
+      [
+        "Begin with a café record and its paired target listing text.",
+        "Ask the frozen model to predict the target’s next words under the prefix.",
+        "Use the error to adjust only the numerical prefix for this task."
+      ]
+    ],
+    [
+      "Swap the prefix for a different job",
+      "To generate a shorter amenity label, load another learned prefix. To produce restaurant introductions, restore the listing prefix. Both use the same large model. The prefix can be thought of as virtual positions the model can read. Their content does not have to match any actual vocabulary words, and they are never emitted as text in the final listing.",
+      "A new prefix is a training artifact. Merely changing the requested style in ordinary language is a different intervention.",
+      "fork",
+      [
+        "Shared LM",
+        "Listing",
+        "Amenities"
+      ],
+      [
+        "Keep the learned language model fixed for all of the supported tasks.",
+        "Load the prefix trained on full one-sentence listing examples for the record.",
+        "Load a different prefix learned from records paired with amenity labels."
+      ]
+    ],
+    [
+      "Why every layer gets context",
+      "Figure 2 contrasts an autoregressive model with an encoder–decoder. In the first, prefix activations precede the combined input and output sequence. In the second, the encoder and decoder get prefixes so both sides can use learned task context. The full method sets prefix activations throughout the depth of the model. An embedding-only variant can influence higher layers through their ordinary transformations but cannot set those activations directly.",
+      "Extra prefix positions need attention resources. The shared model can still be far larger than the stored task variables.",
+      "stack",
+      [
+        "Prefix row",
+        "Hidden layer",
+        "Attention"
+      ],
+      [
+        "Place learned numerical context in reserved slots before the real text stream.",
+        "Provide trainable prefix activations throughout the depth of the target architecture.",
+        "Let later positions attend to those slots alongside the ordinary input."
+      ],
+      4,
+      "§4, Figure 2"
+    ],
+    [
+      "How training stabilizes those vectors",
+      "Directly optimizing a full table of prefix activations was difficult in the authors’ experiments. They learn a smaller prefix representation and feed it through a small reparameterization network while training. The network maps the compact input to activations of the needed shape. At deployment they keep the resulting prefix and do not need to run the training network again.",
+      "The paper also finds that initialization from real-word activations can help with little data. Random initialization fared worse in some low-data experiments.",
+      "flow",
+      [
+        "Small table",
+        "MLP",
+        "Prefix cache"
+      ],
+      [
+        "Start training from a smaller trainable table for the virtual positions.",
+        "Use a multilayer network to map the small values to layer activations.",
+        "Store the finished activated prefix for inference and discard the training transformation."
+      ],
+      5,
+      "§4.3"
+    ],
+    [
+      "When did the small prefix compare well?",
+      "On E2E restaurant generation with GPT-2 Medium, Table 1 reports BLEU 68.2 for full fine-tuning, 69.7 for prefix-tuning, and 66.3 for a similarly small adapter. BLEU estimates overlap with reference wording. The prefix is around 0.1% of parameters in this setting. XSUM summarization experiments use a different model family and show a modest gap versus full tuning in the full-data setting.",
+      "Restaurant table-to-text generation and article summarization are distinct tasks. One result cannot predict parity in a harder text generation setting.",
+      [
+        "bars",
+        [
+          68.2,
+          69.7,
+          66.3
+        ]
+      ],
+      [
+        "Full tune",
+        "Prefix",
+        "Adapter"
+      ],
+      [
+        "Full fine-tuning reaches sixty-eight point two BLEU on the E2E evaluation.",
+        "Prefix-tuning reaches sixty-nine point seven BLEU with about one-thousandth task parameters.",
+        "A zero point one percent adapter reaches sixty-six point three E2E BLEU."
+      ],
+      7,
+      "§6, Tables 1–2"
+    ],
+    [
+      "What does extrapolation add to the test?",
+      "Randomly held-out examples can share topics with the training corpus. The paper also compares extrapolation to unseen topics, such as WebNLG categories held apart during training. The prefix and full-tuning models may score differently from their in-domain comparison. Another experiment varies how many examples the model gets, because limited data can reward stronger constraints on what parameters change.",
+      "Topic shifts vary in severity. Experiments on held-out categories reveal one kind of generalization while leaving others open.",
+      "filter",
+      [
+        "Known topics",
+        "Hold out",
+        "New topic"
+      ],
+      [
+        "Train model variants on the same categories of structured descriptions and examples.",
+        "Reserve examples whose subject categories never appear in the training set.",
+        "Measure generation separately when the record belongs to a new category."
+      ],
+      7,
+      "§6.3, Table 3"
+    ]
+  ],
+  "aside": [
+    "How much task storage changes?",
+    "At 0.1%, a model with 100 million parameters would have around 100,000 task-dependent parameters. The full pretrained model still has to be available when those parameters are used."
+  ],
+  "takeaway": "Prefix-tuning learns continuous attention context for a task while leaving the pretrained generator’s weights frozen.",
+  "evidence": [
+    [
+      "Metric",
+      "Setup",
+      "Result"
+    ],
+    [
+      "E2E BLEU",
+      "GPT-2 Medium full fine-tuning",
+      "68.2"
+    ],
+    [
+      "E2E BLEU",
+      "GPT-2 Medium prefix-tuning at about 0.1%",
+      "69.7"
+    ],
+    [
+      "E2E BLEU",
+      "GPT-2 Medium adapter at 0.1%",
+      "66.3"
+    ]
+  ],
+  "everyday": [
+    "Can an editor switch house styles without relearning grammar?",
+    "An editor keeps one style card for directory entries and another for menu captions. A new record always gives the facts.",
+    "The learned prefixes play the role of swappable style cards for a shared fixed generator."
+  ],
+  "tile": [
+    "merge",
+    [
+      "Style",
+      "Café data",
+      "Listing"
+    ],
+    [
+      "Load the task’s style card",
+      "Supply new café details",
+      "Write one consistent listing"
+    ]
+  ],
+  "check": [
+    "You change a trained prefix to a different one but freeze every original model weight. Can the output still change?",
+    "Yes. Attention can use the new learned context. The function remains fixed as a function of its inputs, but the prefix changes part of what it receives."
+  ]
+}
