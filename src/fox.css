@@ -1,0 +1,93 @@
+/* A single reading cycle. Keep the same drawing at either end and in print. */
+@keyframes fox-read {
+  0%,100% { transform:translateY(0) }
+  18%,34% { transform:translateY(4px) rotate(-5deg) }
+  46% { transform:translateY(1px) rotate(-8deg) }
+  57% { transform:translateY(5px) rotate(-3deg) }
+  66%,76% { transform:translateY(-3px) rotate(2deg) }
+  82% { transform:translateY(-1px) rotate(1deg) }
+}
+@keyframes fox-scan {
+  0%,100% { transform:translate(0,0) }
+  6%,21%,46%,50% { transform:translate(-6px,5px) }
+  18%,33%,58% { transform:translate(6px,5px) }
+  66%,79% { transform:translate(1px,-3px) }
+}
+@keyframes fox-blink {
+  0%,28%,31%,60%,63%,89%,92%,100% { transform:scaleY(1) }
+  29.5%,61.5%,90.5% { transform:scaleY(.1) }
+}
+@keyframes fox-listen {
+  0%,59%,68%,100% { transform:rotate(0) }
+  62% { transform:rotate(var(--tilt)) }
+  65% { transform:rotate(calc(-.5 * var(--tilt))) }
+}
+@keyframes fox-swish {
+  0%,50%,80%,100% { transform:rotate(0) }
+  15%,44%,59%,75%,90% { transform:rotate(5deg) }
+  30%,66%,83% { transform:rotate(-9deg) }
+}
+@keyframes fox-hold {
+  0%,100% { transform:translateY(0) }
+  36%,60% { transform:translateY(2px) }
+  43% { transform:translateY(-2px) rotate(-2deg) }
+  71% { transform:translateY(-2px) rotate(1deg) }
+}
+@keyframes fox-turn {
+  0%,34%,49%,100% { opacity:0 }
+  35%,48% { opacity:1 }
+  35% { d:path("M242 162Q282 133 330 131L332 139Q283 144 242 169Z") }
+  39% { d:path("M242 162Q251 113 302 107L312 135Q263 139 242 169Z") }
+  42% { d:path("M242 162Q236 113 217 98L241 118Q247 131 242 169Z") }
+  45% { d:path("M242 162Q206 107 170 122L171 138Q215 135 242 169Z") }
+  48% { d:path("M242 162Q204 134 155 135L154 142Q203 144 242 169Z") }
+}
+@keyframes fox-float {
+  0%,100% { transform:translateY(0) }
+  50% { transform:translateY(-5px) }
+}
+@keyframes fox-flash {
+  0%,57%,83%,100% { opacity:0 }
+  58% { opacity:1;stroke-dashoffset:19 }
+  82% { opacity:1;stroke-dashoffset:-181 }
+}
+@keyframes fox-idea {
+  0%,100% { transform:scale(1);opacity:1 }
+  9%,59% { transform:scale(.8);opacity:0 }
+  66% { transform:scale(1.09) rotate(-4deg);opacity:1 }
+  72% { transform:scale(1);opacity:1 }
+}
+@keyframes fox-shine {
+  0%,52%,78%,100% { transform:scale(1) }
+  62% { transform:scale(.55) rotate(-12deg) }
+  69% { transform:scale(1.22) rotate(10deg) }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .scene :is(.fox-head,.fox-gaze,.fox-eyes,.ear-left,.ear-right,.fox-tail,.fox-book,.leaf,.book-star,.idea,.fox-network,.fox-chart,.trace,.signal,.fox-spark path) {
+    animation-duration:var(--fox-speed,4.9s);
+    animation-iteration-count:var(--fox-repeat,1);
+    animation-play-state:var(--fox-state,running);
+    animation-timing-function:ease-in-out;
+  }
+  .scene .fox-head{animation-name:fox-read;transform-origin:242px 130px}
+  .scene .fox-gaze{animation-name:fox-scan}
+  .scene .fox-eyes{animation-name:fox-blink;transform-origin:242px 100px}
+  .scene .ear-left{animation-name:fox-listen;--tilt:-10deg;transform-origin:195px 67px}
+  .scene .ear-right{animation-name:fox-listen;--tilt:10deg;transform-origin:290px 67px}
+  .scene .fox-tail{animation-name:fox-swish;transform-origin:311px 209px}
+  .scene .fox-book{animation-name:fox-hold;transform-origin:242px 180px}
+  .scene .leaf{animation-name:fox-turn;animation-timing-function:linear}
+  .scene .idea{animation-name:fox-idea;transform-origin:132px 47px}
+  .scene .fox-chart,.scene .fox-network{animation-name:fox-float}
+  .scene .fox-chart{animation-delay:-2s}
+  .scene .signal,.scene .trace{animation-name:fox-flash;animation-timing-function:linear}
+  .scene .book-star{animation-name:fox-shine;transform-origin:289px 182px}
+  .scene .fox-spark path{animation-name:fox-twinkle;transform-box:fill-box;transform-origin:center}
+  .scene .fox-spark g:nth-child(even) path{animation-delay:-2s}
+  .scene .small-stars path{animation-delay:-3.25s}
+}
+/* Use individual scale to preserve each star's SVG transform. */
+@keyframes fox-twinkle {
+  0%,40%,80%,100% { scale:1;opacity:1 }
+  20%,60% { scale:.42;opacity:.48 }
+}

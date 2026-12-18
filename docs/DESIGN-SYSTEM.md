@@ -202,7 +202,7 @@ For the worked example, [the foundations notes](../research/foundations.md) loca
 
 | File | Responsibility |
 | --- | --- |
-| `catalog.mjs` | Stable ID, short name, human headline, year, category and library order. |
+| `catalog.mjs` | Stable ID, short name, concept badge, headline, year, category and library order. |
 | `papers/<id>.mjs` | Default export with metadata, prose, figure functions, explanatory notes, takeaway and check. |
 | `depth/<id>.mjs` | Follow-up topics with references, tables and additional explanations. |
 | `visuals/<id>.mjs` | Animated redraws and teaching exercises linked to deeper topics. |
@@ -295,7 +295,7 @@ The coverage inventory records sources, figure counts and control counts. It can
 - [ ] **Interaction.** Test the minimum, default, maximum and one meaningful transition. Confirm that the illustration, control output, readout and words all agree.
 - [ ] **Accessibility.** Try the outline, anchors, controls, notes, magnification and check by keyboard. Confirm focus and readout behavior with a screen reader. Test reduced motion and manual pause.
 - [ ] **Layout.** Inspect at 320, 390, 768 and 1280 px, including expanded notes. Check transformed SVG labels, long formulas, scales and z-order by eye. Automated bounding boxes miss some of these.
-- [ ] **Navigation.** Search for the original paper title, apply category and year filters, open the card, save it, return and follow the source link. Verify the preserved filter state.
+- [ ] **Navigation.** Search by full title and concept badge, apply category and year filters, open the card, save it, return and follow the source link. Verify the preserved filter state.
 - [ ] **Teaching.** Ask a fresh reader to predict the transfer case before opening the answer. If they can only repeat a definition, revise the worked example.
 
 **Handoff.** Give the next reviewer the ID, learner question, primary source locations, toy inputs, one checked calculation, relevant breakpoints, test outcomes and unresolved limitations. Include an image of the most complex figure at its narrowest useful width. Say which checks remain unperformed.
@@ -343,7 +343,7 @@ Draw the idea with the library’s own shapes. Keep the original order of operat
 
 Use a short lowercase ID throughout. Work in a clean checkout and pair each new file with the corresponding Transformer example. Read [the annotated review](VISUAL-REVIEW.md) for examples across other fields.
 
-1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `category`, numeric `year` and a headline. Choose an existing category unless updating the category rules and filters too. Add an original `save(id, background, artwork)` call in `covers.mjs`. The drawing area is 440 × 200.
+1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `concept`, `category`, numeric `year` and a headline. Use a searchable badge like RAG or Random Forest. The full publication title from the guide appears on the tile and on hover. Choose an existing category unless updating the category rules and filters too. Add an original `save(id, background, artwork)` call in `covers.mjs`. The drawing area is 440 × 200.
 2. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Give every opening concept its own interactive diagram. Include at least three walkthrough figures, a math or evidence aside, a takeaway and a transfer question with an answer.
 3. Add `depth/<id>.mjs`. Export an array of at least four substantial, uniquely headed topics. Cover the full argument even when this needs many more sections. Include at least one comparison table with a header and consistent columns.
 4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.

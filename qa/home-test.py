@@ -32,6 +32,33 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     def visible(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>el.dataset.id)")
     def years(): return t.locator('article:visible').evaluate_all("els=>els.map(el=>+el.dataset.year)")
     original=visible()
+    guides=json.loads(Path('coverage.json').read_text())['articles']
+    tiles=t.locator('#cards article').evaluate_all("""cards=>cards.map(card=>[
+        card.dataset.id,card.querySelector('h2').innerText,card.querySelector('a').title,
+        card.querySelector('.concept').innerText
+    ])""")
+    assert tiles==[[g['id'],g['title'],g['title'],g['concept']] for g in guides]
+    for slug,concept in [('rag','RAG'),('forest','Random Forest'),('diffusion','Diffusion'),('bert','BERT')]:
+        assert [c for i,_,_,c in tiles if i==slug]==[concept]
+    fox=t.locator('.scene')
+    motion=t.locator('#fox-motion')
+    t.emulate_media(reduced_motion="no-preference")
+    t.wait_for_function("document.querySelector('.fox-stage.playing:not(.away)')")
+    def states():
+        return fox.evaluate("f=>f.getAnimations({subtree:true}).map(a=>[a.animationName,a.playState])")
+    animations=dict(states())
+    assert all(animations.get(k)=='running' for k in ['fox-scan','fox-blink','fox-turn','fox-swish'])
+    motion.click()
+    assert motion.get_attribute('aria-label')=='Play fox animation'
+    assert all(state=='paused' for name,state in states())
+    t.reload()
+    assert motion.get_attribute('aria-label')=='Play fox animation'
+    motion.press('Enter')
+    assert motion.get_attribute('aria-label')=='Pause fox animation'
+    t.emulate_media(reduced_motion='reduce')
+    motion.wait_for(state='hidden')
+    assert states()==[]
+    print('Paper titles, hover text, concept badges, fox playback, persistence and reduced motion passed.')
     entries=json.loads(Path('research/upstream.json').read_text())['entries']
     assert {e['id'] for e in entries} <= set(original)
     for entry in entries:
@@ -58,7 +85,7 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
         t.fill('#q',keyword)
         assert expected in visible(),(keyword,visible())
         t.click('#erase')
-    for name,target in [('RAG','rag'),('DDPM','diffusion'),('SVM','svm')]:
+    for name,target in [('Random Forest','forest'),('RAG','rag'),('DDPM','diffusion'),('SVM','svm')]:
         t.fill('#q',name)
         assert visible()==[target],(name,visible())
     t.fill('#q','qzqxz')
@@ -70,7 +97,8 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
     t.select_option('#sort','oldest')
     assert years()==sorted(years())
     t.select_option('#sort','az')
-    assert visible()[0]!=original[0]
+    titles=t.locator('article:visible h2').all_text_contents()
+    assert t.evaluate("xs=>xs.every((x,i)=>!i || xs[i-1].localeCompare(x,'en',{numeric:true,sensitivity:'base'})<=0)", titles)
     t.select_option('#sort','')
     assert original==visible()
     t.select_option('#category','Machine Learning')
@@ -107,6 +135,13 @@ with serve(sys.argv[1] if len(sys.argv)>1 else 'dist') as url, sync_playwright()
         assert t.evaluate('document.body.scrollWidth<=innerWidth'),(width,'horizontal overflow')
         over=t.evaluate("""[...document.querySelectorAll('article h2, article .meta, article p, #label, .tools,.summary,.results,.hero h1,.hero p')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.textContent.trim())""")
         assert not over,(width,over)
+        wrapped=t.locator('article .meta').evaluate_all("""items=>items.filter(m=>{
+            const badge=m.querySelector('.concept').getBoundingClientRect()
+            const year=m.querySelector('time').getBoundingClientRect()
+            return year.top>=badge.bottom || year.bottom<=badge.top ||
+                m.parentNode.nextElementSibling.getBoundingClientRect().left < year.right-1
+        }).map(m=>m.textContent)""")
+        assert not wrapped,(width,wrapped)
         assert t.evaluate('document.querySelector("h1").clientHeight<parseFloat(getComputedStyle(document.querySelector("h1")).fontSize)*1.2'),width
         t.select_option('#category','Generative and Multimodal AI')
         t.select_option('#sort','newest')

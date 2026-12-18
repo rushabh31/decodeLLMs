@@ -2,7 +2,7 @@ import {themeButton,themeHead} from './theme.mjs'
 import fs from 'node:fs'
 import {crc32,deflateRawSync} from 'node:zlib'
 import {wordSvg,icon,logo,intro,line,drawing} from './identity.mjs'
-import {readingFox} from './home.mjs'
+import {readingFox} from './fox.mjs'
 
 const read=file=>fs.readFileSync(file,'utf8')
 const b64=s=>Buffer.from(s).toString('base64')
@@ -12,8 +12,10 @@ const arrow='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" 
 const download='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
 const replay='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6L4 9m0-6v6h6"/></svg>'
 const colors=[['Ink','#202238'],['Iris','#6141C8'],['Lilac','#E6DDFF'],['Mint','#00796E'],['Marigold','#FFC447'],['Fox','#FF832D']]
-const fox=readingFox.replace('aria-hidden="true"','width="980" height="492" role="img" aria-label="A fox in glasses reading a book"')
+const fox=readingFox.replace('aria-hidden="true"','width="980" height="506" role="img" aria-label="A fox in glasses reading a book"')
  .replace(/<text x="86".*?<\/text>/,'<g transform="rotate(-10 86 48)">'+line('Aha!',86,48,59,'#6340cc')+'</g>')
+// The animation is self-contained in the download. Keep social posters still.
+const animatedFox=fox.replace('</svg>', '<style>'+read('src/fox.css')+'</style></svg>')
 const foxArt=fox.slice(fox.indexOf('>')+1,fox.lastIndexOf('</svg>'))
 function social(w,h){
  const square=h>=w
@@ -61,7 +63,7 @@ function archive(files){
 
 const art={
  'wordmark.svg':wordSvg(), 'wordmark-dark.svg':wordSvg(true),
- 'reading-fox.svg':fox, 'icon.svg':icon.replace('aria-hidden="true"','role="img" aria-label="Stacked pages"'),
+ 'reading-fox.svg':animatedFox, 'icon.svg':icon.replace('aria-hidden="true"','role="img" aria-label="Stacked pages"'),
  'intro.svg':intro(), 'poster.svg':intro(false),
  'share-wide.svg':social(1200,630), 'share-square.svg':social(1080,1080), 'share-portrait.svg':social(1080,1350)
 }
@@ -121,7 +123,7 @@ function marketing(guides){
  <div><h1>See how <span>AI works.</span></h1>
  <p>Follow one example from the first question to the final calculation. Explore ${guides.length} illustrated guides across ${topicCount} areas of AI.</p>
  <div class="actions"><a class="primary" href="${root}/">Browse papers ${arrow}</a><a href="#try">Try an example ↓</a></div></div>
- <div class="hero-fox">${fox}</div></section>
+ <div class="hero-fox">${animatedFox}</div></section>
  <section class="try" id="try">
  <div class="prompt"><p class="pen">Try it yourself</p>
  <h2>What does “it” refer to?</h2>

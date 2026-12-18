@@ -1,5 +1,35 @@
 (() => {
   const $ = id => document.getElementById(id)
+  // The hero starts from the reader's motion setting. Its play button
+  // controls the fox independently of the illustrations inside papers.
+  const stage=document.querySelector('.fox-stage')
+  const motion=$('fox-motion')
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  let stopped=false
+  function displayFox(){
+    motion.hidden=reduce.matches
+    stage.classList.toggle('playing',!stopped&&!reduce.matches)
+    motion.title=stopped?'Play fox animation':'Pause fox animation'
+    motion.setAttribute('aria-label',motion.title)
+  }
+  function restoreFox(){
+    try{
+      stopped=JSON.parse(localStorage.getItem('decodeLLMs.fox')??localStorage.getItem('decodeLLMs.motion'))===true
+    }catch{}
+    displayFox()
+  }
+  motion.onclick=()=>{
+    stopped=!stopped
+    try{localStorage.setItem('decodeLLMs.fox',JSON.stringify(stopped))}catch{}
+    displayFox()
+  }
+  stage.classList.add('interactive')
+  reduce.addEventListener('change',displayFox)
+  addEventListener('pageshow',restoreFox)
+  restoreFox()
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>stage.classList.toggle('away',!entry.isIntersecting)).observe(stage)
+  }
   const inputs = ['q','category','year','sort'].map($)
   const cards = Array.from($('cards').children)
   const storageKey = 'decodeLLMs.saved'
@@ -8,7 +38,7 @@
   const papers = cards.map(node => {
     const {id,year,category,keywords} = node.dataset
     const name = node.querySelector('h2').textContent
-    const search = normalize([name,id,node.querySelector('p').textContent,year,category,keywords,node.querySelector('.meta span').textContent].join(' '))
+    const search = normalize([name,id,node.querySelector('p').textContent,year,category,keywords,node.querySelector('.concept').textContent].join(' '))
     return {node,id,year,category,name,search,bookmark:node.querySelector('button')}
   })
   // Distinguish short names like Ho from “how”, and RAG from “average”.
@@ -176,6 +206,7 @@
   addEventListener('pageshow',restore)
   addEventListener('popstate',restore)
   addEventListener('storage',event=>{
+    if(!event.key||['decodeLLMs.fox','decodeLLMs.motion'].includes(event.key))restoreFox()
     if(!event.key||event.key===storageKey){
       readSaved()
       refreshBookmarks()

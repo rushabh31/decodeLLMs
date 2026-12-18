@@ -1,8 +1,9 @@
 {
-  "version": "271e922db23d",
+  "version": "eb3d5a6e6d03",
   "articles": [
     {
       "id": "attention",
+      "concept": "Transformer",
       "name": "The Transformer",
       "category": "Foundational Papers",
       "year": 2017,
@@ -253,6 +254,7 @@
     },
     {
       "id": "diffusion",
+      "concept": "Diffusion",
       "name": "Diffusion models",
       "category": "Generative and Multimodal AI",
       "year": 2020,
@@ -549,6 +551,7 @@
     },
     {
       "id": "forest",
+      "concept": "Random Forest",
       "name": "Random forests",
       "category": "Machine Learning",
       "year": 2001,
@@ -693,6 +696,7 @@
     },
     {
       "id": "rag",
+      "concept": "RAG",
       "name": "Retrieval-augmented generation",
       "category": "Large Language Models and Foundation Models",
       "year": 2020,
@@ -829,6 +833,7 @@
     },
     {
       "id": "yolo",
+      "concept": "YOLO",
       "name": "YOLO",
       "category": "Computer Vision",
       "year": 2016,
@@ -968,6 +973,7 @@
     },
     {
       "id": "ppo",
+      "concept": "PPO",
       "name": "PPO",
       "category": "Reinforcement Learning",
       "year": 2017,
@@ -1120,6 +1126,7 @@
     },
     {
       "id": "shannon",
+      "concept": "Entropy",
       "name": "Information theory",
       "category": "Foundational Papers",
       "year": 1948,
@@ -1330,6 +1337,7 @@
     },
     {
       "id": "backprop",
+      "concept": "Backpropagation",
       "name": "Backpropagation",
       "category": "Foundational Papers",
       "year": 1986,
@@ -1456,6 +1464,7 @@
     },
     {
       "id": "svm",
+      "concept": "SVM",
       "name": "Support vector machines",
       "category": "Machine Learning",
       "year": 1995,
@@ -1616,6 +1625,7 @@
     },
     {
       "id": "xgboost",
+      "concept": "XGBoost",
       "name": "XGBoost",
       "category": "Machine Learning",
       "year": 2016,
@@ -1819,6 +1829,7 @@
     },
     {
       "id": "resnet",
+      "concept": "ResNet",
       "name": "ResNet",
       "category": "Deep Learning",
       "year": 2015,
@@ -1971,6 +1982,7 @@
     },
     {
       "id": "gan",
+      "concept": "GAN",
       "name": "Generative adversarial networks",
       "category": "Deep Learning",
       "year": 2014,
@@ -2093,6 +2105,7 @@
     },
     {
       "id": "bert",
+      "concept": "BERT",
       "name": "BERT",
       "category": "Deep Learning",
       "year": 2018,
@@ -2235,6 +2248,7 @@
     },
     {
       "id": "word2vec",
+      "concept": "Word2Vec",
       "name": "Word2Vec",
       "category": "Natural Language Processing (NLP)",
       "year": 2013,
@@ -2339,6 +2353,7 @@
     },
     {
       "id": "glove",
+      "concept": "GloVe",
       "name": "GloVe",
       "category": "Natural Language Processing (NLP)",
       "year": 2014,
@@ -2459,6 +2474,7 @@
     },
     {
       "id": "elmo",
+      "concept": "ELMo",
       "name": "ELMo",
       "category": "Natural Language Processing (NLP)",
       "year": 2018,
@@ -2569,6 +2585,7 @@
     },
     {
       "id": "lora",
+      "concept": "LoRA",
       "name": "LoRA",
       "category": "Large Language Models and Foundation Models",
       "year": 2021,
@@ -2711,6 +2728,7 @@
     },
     {
       "id": "gpt3",
+      "concept": "GPT-3",
       "name": "GPT-3",
       "category": "Large Language Models and Foundation Models",
       "year": 2020,
@@ -3422,6 +3440,7 @@
     },
     {
       "id": "nerf",
+      "concept": "NeRF",
       "name": "NeRF",
       "category": "Computer Vision",
       "year": 2020,
@@ -3592,6 +3611,7 @@
     },
     {
       "id": "vit",
+      "concept": "ViT",
       "name": "Vision Transformer",
       "category": "Computer Vision",
       "year": 2020,
@@ -3793,6 +3813,7 @@
     },
     {
       "id": "vae",
+      "concept": "VAE",
       "name": "Variational autoencoders",
       "category": "Generative and Multimodal AI",
       "year": 2013,
@@ -3940,6 +3961,7 @@
     },
     {
       "id": "clip",
+      "concept": "CLIP",
       "name": "CLIP",
       "category": "Generative and Multimodal AI",
       "year": 2021,
@@ -4209,6 +4231,7 @@
     },
     {
       "id": "latent",
+      "concept": "Latent diffusion",
       "name": "Latent diffusion",
       "category": "Generative and Multimodal AI",
       "year": 2021,
@@ -4552,6 +4575,7 @@
     },
     {
       "id": "dqn",
+      "concept": "DQN",
       "name": "Deep Q-learning",
       "category": "Reinforcement Learning",
       "year": 2013,
@@ -4674,6 +4698,7 @@
     },
     {
       "id": "dreamer",
+      "concept": "Dreamer",
       "name": "Dreamer",
       "category": "Reinforcement Learning",
       "year": 2019,
@@ -4878,6 +4903,7 @@
     },
     {
       "id": "shades",
+      "concept": "Gender Shades",
       "name": "Gender Shades",
       "category": "AI Ethics and Fairness",
       "year": 2018,
@@ -5012,6 +5038,7 @@
     },
     {
       "id": "datasheets",
+      "concept": "Datasheets",
       "name": "Datasheets for datasets",
       "category": "AI Ethics and Fairness",
       "year": 2018,
@@ -5139,6 +5166,7 @@
     },
     {
       "id": "cards",
+      "concept": "Model cards",
       "name": "Model cards",
       "category": "AI Ethics and Fairness",
       "year": 2018,
@@ -5255,6 +5283,7 @@
     },
     {
       "id": "matching",
+      "concept": "One-shot",
       "name": "Matching networks",
       "category": "Meta-Learning and Few-Shot Learning",
       "year": 2016,
@@ -5371,6 +5400,7 @@
     },
     {
       "id": "maml",
+      "concept": "MAML",
       "name": "MAML",
       "category": "Meta-Learning and Few-Shot Learning",
       "year": 2017,
@@ -5514,6 +5544,7 @@
     },
     {
       "id": "proto",
+      "concept": "ProtoNet",
       "name": "Prototypical networks",
       "category": "Meta-Learning and Few-Shot Learning",
       "year": 2017,
@@ -5635,6 +5666,7 @@
     },
     {
       "id": "gcn",
+      "concept": "GCN",
       "name": "Graph convolutional networks",
       "category": "Graph Neural Networks",
       "year": 2016,
@@ -5774,6 +5806,7 @@
     },
     {
       "id": "sage",
+      "concept": "GraphSAGE",
       "name": "GraphSAGE",
       "category": "Graph Neural Networks",
       "year": 2017,
@@ -5896,6 +5929,7 @@
     },
     {
       "id": "gat",
+      "concept": "GAT",
       "name": "Graph attention networks",
       "category": "Graph Neural Networks",
       "year": 2017,
@@ -6006,6 +6040,7 @@
     },
     {
       "id": "dpo",
+      "concept": "DPO",
       "name": "Direct preference optimization",
       "category": "Large Language Models and Foundation Models",
       "year": 2023,
@@ -6139,6 +6174,7 @@
     },
     {
       "id": "alphago",
+      "concept": "AlphaGo",
       "name": "AlphaGo",
       "category": "Reinforcement Learning",
       "year": 2016,
@@ -6287,6 +6323,7 @@
     },
     {
       "id": "alexnet",
+      "concept": "AlexNet",
       "name": "AlexNet",
       "category": "Deep Learning",
       "year": 2012,
@@ -6423,6 +6460,7 @@
     },
     {
       "id": "cot",
+      "concept": "CoT",
       "name": "Chain-of-thought prompting",
       "category": "Large Language Models and Foundation Models",
       "year": 2022,
@@ -6588,6 +6626,7 @@
     },
     {
       "id": "dartmouth",
+      "concept": "Origins of AI",
       "name": "The Dartmouth proposal",
       "category": "Foundational Papers",
       "year": 1955,
@@ -6700,6 +6739,7 @@
     },
     {
       "id": "gin",
+      "concept": "GIN",
       "name": "Graph isomorphism networks",
       "category": "Graph Neural Networks",
       "year": 2018,
@@ -6828,6 +6868,7 @@
     },
     {
       "id": "flamingo",
+      "concept": "Flamingo",
       "name": "Flamingo",
       "category": "Generative and Multimodal AI",
       "year": 2022,
@@ -7067,6 +7108,7 @@
     },
     {
       "id": "mythos",
+      "concept": "Interpretability",
       "name": "The mythos of interpretability",
       "category": "AI Ethics and Fairness",
       "year": 2017,
@@ -7177,6 +7219,7 @@
     },
     {
       "id": "lottery",
+      "concept": "Pruning",
       "name": "The lottery ticket hypothesis",
       "category": "Machine Learning",
       "year": 2019,
@@ -7577,6 +7620,7 @@
     },
     {
       "id": "hog",
+      "concept": "HOG",
       "name": "Oriented gradients",
       "category": "Computer Vision",
       "year": 2005,
@@ -7717,6 +7761,7 @@
     },
     {
       "id": "gpt2",
+      "concept": "GPT-2",
       "name": "GPT-2",
       "category": "Natural Language Processing (NLP)",
       "year": 2019,
@@ -7850,6 +7895,7 @@
     },
     {
       "id": "chinchilla",
+      "concept": "Chinchilla",
       "name": "Chinchilla",
       "category": "Large Language Models and Foundation Models",
       "year": 2022,
@@ -8153,6 +8199,7 @@
     },
     {
       "id": "a3c",
+      "concept": "A3C",
       "name": "Asynchronous reinforcement learning",
       "category": "Reinforcement Learning",
       "year": 2016,
@@ -8323,6 +8370,7 @@
     },
     {
       "id": "faster-rcnn",
+      "concept": "Faster R-CNN",
       "name": "Faster R-CNN",
       "category": "Computer Vision",
       "year": 2015,
@@ -8470,6 +8518,7 @@
     },
     {
       "id": "abstraction",
+      "concept": "Fairness",
       "name": "Fairness and abstraction",
       "category": "AI Ethics and Fairness",
       "year": 2018,
@@ -8568,6 +8617,7 @@
     },
     {
       "id": "perceptron",
+      "concept": "Perceptron",
       "name": "The perceptron",
       "category": "Foundational Papers",
       "year": 1958,
@@ -8745,6 +8795,7 @@
     },
     {
       "id": "l2l",
+      "concept": "Meta-optimizer",
       "name": "Learning to optimize",
       "category": "Meta-Learning and Few-Shot Learning",
       "year": 2016,
@@ -8945,6 +8996,7 @@
     },
     {
       "id": "react",
+      "concept": "ReAct",
       "name": "ReAct",
       "category": "Large Language Models and Foundation Models",
       "year": 2022,
@@ -9073,6 +9125,7 @@
     },
     {
       "id": "scaling",
+      "concept": "Scaling laws",
       "name": "Language model scaling laws",
       "category": "Large Language Models and Foundation Models",
       "year": 2020,
@@ -9396,6 +9449,7 @@
     },
     {
       "id": "illustrated",
+      "concept": "Self-attention",
       "name": "The Illustrated Transformer",
       "category": "Natural Language Processing (NLP)",
       "year": 2018,
@@ -9536,6 +9590,7 @@
     },
     {
       "id": "patchy-san",
+      "concept": "PATCHY-SAN",
       "name": "PATCHY-SAN",
       "category": "Graph Neural Networks",
       "year": 2016,
@@ -9664,6 +9719,7 @@
     },
     {
       "id": "meta-lstm",
+      "concept": "Meta-LSTM",
       "name": "An optimizer for few-shot learning",
       "category": "Meta-Learning and Few-Shot Learning",
       "year": 2017,
@@ -9794,6 +9850,7 @@
     },
     {
       "id": "esl",
+      "concept": "Generalization",
       "name": "Statistical learning",
       "category": "Machine Learning",
       "year": 2001,

@@ -35,7 +35,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 
 ### Source files
 
-- Edit the reading order, introduction on the card, year and topic in `catalog.mjs`.
+- Edit reading order, concept badge (`concept`), headline, year and category in `catalog.mjs`. The guide’s `title` supplies its visible heading and hover text. Keep `name` as a searchable short name.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
 - Read a visual explanation of the paper or a specific technique. Add its title, URL, lesson and matching interactive control label to `research/visual-readings.json`. The build will check the match and rebuild the illustrated reading index.

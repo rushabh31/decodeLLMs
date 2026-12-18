@@ -19,6 +19,7 @@ for(const f of fs.readdirSync('assets')){
  if(!['article.css','reader.js','graphics.js'].includes(f))files.set(f,fs.readFileSync('assets/'+f))
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
+files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 const runs=JSON.parse(read('pilot/runs.json'))
 // Sample the early, ambiguous predictions more densely. Ship only the

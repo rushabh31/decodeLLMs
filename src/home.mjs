@@ -1,3 +1,4 @@
+import {readingFox} from './fox.mjs'
 import {sourceNames} from './upstream.mjs'
 import {themeButton,themeHead} from './theme.mjs'
 import {icon as mark,logo} from './identity.mjs'
@@ -15,81 +16,6 @@ const paths = {
   x: 'M6 6L18 18M18 6L6 18',
 }
 const icon = key => `<svg class="icon ${key}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`
-
-// decodeLLMs's fox, taking a closer look. The book and glasses are drawn
-// around the same muzzle and tufts as the fox in the diffusion lesson.
-const star = (x,y,size,color) => `<path transform="translate(${x} ${y}) scale(${size})" fill="${color}" d="M0 -13Q1 -2 11 0Q1 1 0 13Q-1 1 -11 0Q-1 -2 0 -13Z"/>`
-export const readingFox = `<svg class="scene" viewBox="0 0 490 246" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="240" cy="224" rx="226" ry="9" fill="#ede9ff"/>
-<g stroke-linecap="round" stroke-linejoin="round">
-  <g transform="translate(354 44) rotate(-13 52 35)">
-    <path d="M0 12L48 0 96 12 48 36 0 12V58L48 0 96 58 48 36 0 58 48 72 96 12V58L48 72 0 12" fill="none" stroke="#ad9ee9" stroke-width="2.5"/>
-    <g fill="#19b8a0"><circle cy="12" r="7.5"/><circle cy="58" r="7.5"/></g>
-    <g fill="#8666ec"><circle cx="48" r="8.5"/><circle cx="48" cy="36" r="8.5"/><circle cx="48" cy="72" r="8.5"/></g>
-    <g fill="#fb9e39"><circle cx="96" cy="12" r="7.5"/><circle cx="96" cy="58" r="7.5"/></g>
-  </g>
-  <g transform="translate(33 76) rotate(-12)">
-    <path d="M0 0V56H76" stroke="#9388bb" stroke-width="3" fill="none"/>
-    <path d="M7 44C29 45 31 2 45 13Q61 26 73 3L73 49H7Z" fill="#daf5f1"/>
-    <path d="M7 44C29 45 31 2 45 13Q61 26 73 3" fill="none" stroke="#16aa99" stroke-width="4"/>
-    <circle cx="73" cy="3" r="6" fill="#16aa99"/>
-  </g>
-  <text x="86" y="48" fill="#6340cc" transform="rotate(-10 86 48)" style="font:600 34px Pen,cursive">Aha!</text>
-  <path d="M146 49l14 6M151 33l14 12M159 67l-11 1" stroke="#805cdf" stroke-width="3.4"/>
-  <g fill="#77d5ba">
-    <path d="M58 214C15 209 0 178 15 180Q32 180 58 214M53 208C29 200 12 139 34 151Q48 155 53 208"/>
-    <path d="M409 218C419 173 445 146 453 165Q458 177 409 218M416 219C442 191 478 178 475 194Q473 207 416 219"/>
-  </g>
-  <path d="M397 222Q433 144 418 147Q405 143 397 222M411 222Q478 217 462 207Q447 201 411 222" fill="#26b29e"/>
-  <path d="M276 198C339 180 373 190 385 121C440 170 398 236 304 222Z" fill="#e25416"/>
-  <path d="M274 210C321 158 363 183 385 121Q397 206 274 210" fill="#ff842f"/>
-  <path d="M337 171Q372 161 385 121Q411 142 407 173L396 166 390 183 377 168 364 178 358 164 351 174Z" fill="#fff4da"/>
-  <path d="M178 125Q128 187 164 219H319Q353 194 300 125Z" fill="#ec601a"/>
-  <g transform="rotate(4 241 105)">
-    <path d="M174 91Q162 38 176 10Q198 15 222 46H264Q289 16 312 10Q322 43 309 91Z" fill="#ff832d"/>
-    <path d="M182 78Q174 57 180 26Q199 40 210 59ZM276 57Q291 35 305 26Q312 50 300 77Z" fill="#d9501b"/>
-    <path d="M147 116L161 101L153 101Q176 81 185 63Q198 39 242 39Q286 40 299 66Q312 86 329 100L320 100L335 116Q292 159 242 159Q182 159 147 116Z" fill="#ff832d"/>
-    <path d="M147 116Q196 91 242 122Q285 92 335 116Q316 141 288 146L298 149Q241 175 184 149L193 145Q172 142 147 116Z" fill="#fff8df"/>
-    <g fill="#fa956f"><ellipse cx="185" cy="121" rx="10" ry="5.5"/><ellipse cx="297" cy="121" rx="10" ry="5.5"/></g>
-    <g fill="#242237">
-      <ellipse cx="209" cy="100" rx="6" ry="8"/><ellipse cx="274" cy="100" rx="6" ry="8"/>
-      <path d="M228 118Q227 110 242 111Q257 110 255 118Q242 136 228 118"/>
-    </g>
-    <g fill="#fff"><circle cx="211" cy="97" r="2"/><circle cx="276" cy="97" r="2"/></g>
-    <g stroke="#29243c" fill="none">
-      <path d="M242 123V128M233 132Q239 134 242 128Q245 134 251 132" stroke-width="2.6"/>
-      <g stroke-width="4">
-        <circle cx="206" cy="98" r="23"/><circle cx="277" cy="98" r="23"/>
-        <path d="M170 87L183 93M230 96Q241 89 253 96M300 92L312 85"/>
-      </g>
-    </g>
-  </g>
-  <path d="M242 161Q204 135 155 135L157 145L242 174L331 142 330 131Q276 134 242 161" fill="#fff6dd" stroke="#e5cab4" stroke-width="2.5"/>
-  <path d="M242 161Q204 144 153 138M242 161Q287 143 332 136" stroke="#f2ddc6" fill="none" stroke-width="2.5"/>
-  <path d="M238 161L147 139 155 209 236 229H248L329 208 338 136 246 161" stroke="#5035b2" stroke-width="6" fill="#8264ed"/>
-  <path d="M242 161H246L338 136 329 208 246 229H242" fill="#6547cf"/>
-  <path d="M237 163V227Q242 230 247 227V163Z" fill="#472fa7"/>
-  ${star(289,182,1.5,'#fff3bc')}${star(302,169,.58,'#fff3bc')}
-  <path d="M179 213L192 217V237L185 231 179 234Z" fill="#fcad37"/>
-  <path d="M144 194Q133 169 151 166Q167 164 168 177Q169 187 158 192Q151 196 144 194M337 193Q351 168 332 165Q315 164 316 178Q317 190 337 193" fill="#342a43"/>
-  <path d="M148 179l6-2M329 176l6 2" stroke="#66536d" stroke-width="3"/>
-  <g transform="translate(31 202) scale(.81 1)">
-    <path d="M0 0H99Q110 9 99 21H0Z" fill="#fff3df" stroke="#7758dc" stroke-width="5"/>
-    <path d="M0 0H89Q99 10 89 21H0Q-7 11 0 0" fill="#9479ef"/>
-    <path d="M8 7H22M8 13H36" stroke="#d7cafd" stroke-width="2.5"/>
-    <path d="M127 -20H29Q20 -9 29 -1H127" fill="#fff3df" stroke="#13a18e" stroke-width="5"/>
-    <path d="M127 -20H43Q34 -9 43 -1H127Q133 -11 127 -20" fill="#37c6ad"/>
-    <path d="M111 -18V-4M116 -18V-4" stroke="#127d79" stroke-width="3"/>
-    <g transform="rotate(5 103 -20)">
-      <path d="M14 -38H89Q97 -29 89 -19H14" fill="#fff7ea" stroke="#f08a34" stroke-width="5"/>
-      <path d="M14 -38H77Q84 -27 77 -19H14Q9 -28 14 -38" fill="#ffbc47"/>
-      <path d="M21 -29H39" stroke="#fff3c9" stroke-width="3"/>
-    </g>
-  </g>
-  ${star(18,48,.87,'#ffb929')}${star(127,119,1.15,'#ffb929')}${star(361,20,.76,'#ffb929')}${star(465,121,1.1,'#ffb929')}
-  ${star(65,140,.53,'#ad94fa')}${star(332,34,.55,'#ad94fa')}${star(346,117,.66,'#ad94fa')}
-</g>
-</svg>`
 
 const escape = input => String(input).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const shortCategories = {
@@ -132,18 +58,19 @@ const aliases = {
   'faster-rcnn':'Faster RCNN region proposal', a3c:'A3C asynchronous advantage actor critic', lottery:'lottery ticket pruning',
   shannon:'entropy', proto:'ProtoNet', shades:'bias'
 }
-function card({id, name, headline, title, year, authors, category}, i) {
+function card({id, name, concept, headline, title, year, authors, category}, i) {
   const names = (sourceNames.get(id)??[]).filter(r=>r.title!==title).map(r=>r.title+' '+r.year).join(' ')
-  const label = shortCategories[category] || category
-  return `<article data-id="${escape(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(names)} ${escape(title)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
-      <a href="papers/${escape(id)}.html" title="${escape(title)}">
+  if (!concept?.trim() || !title?.trim()) throw Error('Missing tile concept or paper title for '+id)
+  const label = selectedNames[category] || category
+  return `<article data-id="${escape(id)}" data-year="${escape(year)}" data-category="${escape(category)}" data-keywords="${escape(names)} ${escape(name)} ${escape(shortCategories[category]||category)} ${escape(authors)} ${escape(selectedNames[category]||'')} ${aliases[id]||''}">
+      <a href="papers/${escape(id)}.html" title="${escape(title)}" aria-labelledby="title-${escape(id)}" aria-describedby="meta-${escape(id)}">
         <div class="cover"><img width="550" height="250" src="assets/${escape(id)}.svg" alt="" ${i>=6?'loading="lazy"':''}></div>
-        <div class="meta"><span class="${categoryColor[category] || 'purple'}">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
-        <h2>${escape(name)}</h2>
+        <div class="meta" id="meta-${escape(id)}"><span class="concept ${categoryColor[category] || 'purple'}">${escape(concept)}</span><span class="category-name">${escape(label)}</span><span class="dot" aria-hidden="true">·</span><time>${escape(year)}</time></div>
+        <h2 id="title-${escape(id)}">${escape(title)}</h2>
         <p>${escape(headline)}</p>
-        <small>${escape(title)} · ${escape(authors)}</small>
+        <small>${escape(authors)}</small>
       </a>
-      <button type="button" class="bookmark" aria-label="Save ${escape(name)}" aria-pressed="false" title="Save paper">${icon('save')}</button>
+      <button type="button" class="bookmark" aria-label="Save ${escape(title)}" aria-pressed="false" title="Save paper">${icon('save')}</button>
     </article>`
 }
 
@@ -189,13 +116,21 @@ ${themeHead}</head>
         <h1>Saved <span>papers</span></h1>
         <p>Your reading list is saved in this browser.</p>
       </div>
-      ${readingFox}
+      <div class="fox-stage">
+        ${readingFox}
+        <button hidden type="button" id="fox-motion" aria-label="Pause fox animation">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z"/>
+            <path class="play" d="M5 3L15 9L5 15Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <section id="library" tabindex="-1" aria-label="Paper library">
       <div class="filters" id="filters" role="search" aria-label="Find a paper">
         <div class="field query">
           ${icon('search')}
-          <input id="q" type="search" aria-label="Search papers, topics or authors" placeholder="Search papers or authors" autocomplete="off" spellcheck="false">
+          <input id="q" type="search" aria-label="Search papers, concepts or authors" placeholder="Search papers or concepts" autocomplete="off" spellcheck="false">
           <button type="button" id="erase" aria-label="Clear search" hidden>${icon('x')}</button>
         </div>
         <label class="field category">
@@ -216,7 +151,7 @@ ${themeHead}</head>
         </div>
         <label class="sort">${icon('order')}
           <select id="sort" aria-label="Sort by">
-            <option value="">Curated order</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option>
+            <option value="">Curated order</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option>
           </select>
           ${icon('down')}
         </label>
