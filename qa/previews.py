@@ -102,10 +102,45 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(root))) a
             box('.preview-toggle').right<=box('.bookmark').left+1
         })"""),width
     t.set_viewport_size({'width':375,'height':790})
-    t.locator('.preview-toggle').first.tap()
-    t.locator('.preview').wait_for()
-    t.locator('.preview-toggle').first.tap()
+    t.evaluate('''()=>{
+      window.maxPreviews=0
+      new MutationObserver(()=>{
+        window.maxPreviews=Math.max(window.maxPreviews,document.querySelectorAll('.cover .preview').length)
+      }).observe(document.querySelector('#cards'),{childList:true,subtree:true})
+    }''')
+    def center(slug):
+        card=t.locator('article[data-id="'+slug+'"]')
+        card.locator('.cover').evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        return card
+    # No hover or tap. Test every tile, then scroll back and verify replay.
+    for slug in ids+[ids[0]]:
+        card=center(slug)
+        card.locator('.preview svg').wait_for()
+        assert card.locator('.preview-toggle').get_attribute('aria-pressed')=='true',slug
+        assert card.locator('.preview').evaluate("el=>el.getAnimations({subtree:true}).some(a=>a.playState==='running')"),slug
+    assert t.evaluate('window.maxPreviews')==1
+    first=t.locator('.preview-toggle').first
+    first.tap()
+    t.evaluate("scrollBy({top:5,behavior:'instant'})")
+    t.wait_for_timeout(350)
     assert not t.locator('.preview').count()
+    first.tap()
+    t.locator('.preview').wait_for()
+    center('forest')
+    t.locator('[data-id=attention] .preview').wait_for(state='detached',timeout=1000)
+    t.locator('[data-id=forest] .preview').wait_for()
+    t.emulate_media(reduced_motion='reduce')
+    t.wait_for_timeout(300)
+    assert not t.locator('.preview').count()
+    t.evaluate("localStorage.setItem('decodeLLMs.motion','true')")
+    t.emulate_media(reduced_motion='no-preference')
+    center('diffusion')
+    t.wait_for_timeout(350)
+    assert not t.locator('.preview').count()
+    t.evaluate("localStorage.removeItem('decodeLLMs.motion')")
+    center('attention')
+    t.locator('[data-id=attention] .preview').wait_for()
+    print(len(ids),'tiles passed mobile autoplay, one-at-a-time playback, scroll, stop, replay and motion preference checks.')
     t.locator('article a').first.tap()
     t.wait_for_url('**/papers/attention.html')
     assert not errors,errors[:4]

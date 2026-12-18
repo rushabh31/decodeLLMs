@@ -370,3 +370,23 @@ details.fig-sources{background:none!important;margin:5px auto 0;padding:0}
 #metric-reading{display:block;min-height:3em}
 #practice-step{min-width:4ch;font-variant-numeric:tabular-nums}
 @media(max-width:480px){#metric-reading{min-height:6em}}
+
+/* The last worked example is readable without motion, JavaScript or a hover. */
+.everyday{border-top:1px solid var(--line);padding-top:30px}
+.everyday::before{content:"An everyday example";display:block;font:600 29px/1.2 var(--pen);color:var(--purple);margin-bottom:8px}
+.everyday h2{font-size:clamp(26px,3vw,32px)}
+.everyday figure{max-width:510px;margin:24px auto}
+.everyday .preview{border-radius:17px;overflow:hidden}
+.everyday .preview svg{width:100%;height:auto}
+.example-steps{display:flex;justify-content:center;gap:6px;align-items:center;font-size:15px;margin-top:10px}
+.example-steps>span{color:var(--dim);margin-right:9px}
+.example-steps label{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.example-steps input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.example-steps label span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--purple)}
+.example-steps input:checked+span{background:var(--purple);color:var(--bg,#fff)}
+.example-steps input:focus-visible+span{outline:3px solid var(--purple);outline-offset:3px}
+.example-steps label:hover span{box-shadow:inset 0 0 0 1px var(--purple)}
+.everyday figure:has(input[value="1"]:checked){--moment:1.42s}
+.everyday figure:has(input[value="2"]:checked){--moment:3.04s}
+@media print{.example-steps{display:none}.everyday .preview{--moment:5s}}
+@media(forced-colors:active){.example-steps input:checked+span{outline:3px solid Highlight}}

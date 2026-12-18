@@ -208,6 +208,7 @@ For the worked example, [the foundations notes](../research/foundations.md) loca
 | `visuals/<id>.mjs` | Animated redraws and teaching exercises linked to deeper topics. |
 | `research/figures.json` | Original figure IDs and PDF sheets checked by the builder. |
 | `covers.mjs` | Original 2.2 to 1 art. Show the article’s object or operation without requiring a caption to identify it. |
+| `src/everyday.mjs` | A familiar question, a short story and the lesson behind the three-step tile illustration. |
 | `src/article.mjs` | Shared header, category link, heading, numbered section anchors, outline, figures, optional details, transfer check and source. |
 | `src/graphics.js` | Shared drawing primitives available as `g` inside a figure. |
 | `src/reader.js` | Range input, pause preference, saved guides, responsive magnification and return navigation. |
@@ -349,7 +350,7 @@ Use a short lowercase ID throughout. Work in a clean checkout and pair each new 
 4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.
 5. Export the new animations from `visuals/<id>.mjs`. Every deeper topic needs a working interactive visual. Map every registered figure to an animation. When a topic has two distinct operations, give each space to be read separately.
 6. Add an entry keyed by guide ID in `research/visual-readings.json`. Use `title`, the verified HTTPS `url`, the exact unique slider `label` and a short `lesson` telling readers what to compare. Open the link, check the artwork and anchor, then verify that the new drawing teaches the comparison. See the [examples](VISUAL-SOURCES.md).
-7. Create a [tile preview](TILE-PREVIEWS.md) in `src/previews/`. Reuse the cover’s objects to show one input, a change and its result in three 1.6-second stages. The last drawing must also work alone with reduced motion. Run `python3 qa/previews.py` after rebuilding.
+7. Create a [tile preview](TILE-PREVIEWS.md) in `src/previews/`. Reuse the cover’s objects to show one input, a change and its result in three 1.6-second stages. The last drawing must also work alone with reduced motion. Add a matching everyday story in `src/everyday.mjs` before the transfer question. Check the three stages on scroll and in the guide. See the [authoring recipe](TILE-PREVIEWS.md#turn-the-preview-into-an-everyday-example).
 
 ### Wire a deeper topic to a drawing
 

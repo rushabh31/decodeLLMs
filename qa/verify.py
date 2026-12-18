@@ -79,8 +79,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
    assert t.input_value('#practice-amount')=='500'
    t.locator('#practice-amount').fill('245')
    assert t.input_value('#amount')=='245'
-   assert t.locator('article section:not(#check):not(.study)').count()==9
-   assert t.evaluate('''Array.from(document.querySelectorAll('article section:not(#check):not(.study)')).every(s=>s.querySelector('figure input,figure button'))''')
+   assert t.locator('article section:not(#check):not(#everyday):not(.study)').count()==9
+   assert t.evaluate('''Array.from(document.querySelectorAll('article section:not(#check):not(#everyday):not(.study)')).every(s=>s.querySelector('figure input,figure button'))''')
    t.locator('#metric').fill('3')
    assert t.locator('.bars b').all_text_contents()==['3.70','3.75']
    t.locator('#column').press('End')

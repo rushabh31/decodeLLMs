@@ -30,7 +30,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert target.locator('label').inner_text()==companion['label'],slug
   assert t.locator('figure#'+companion['anchor']+' + .visual-reading a').get_attribute('href')==companion['url'],slug
   assert t.locator('.visual-reading p').inner_text()==companion['lesson'],slug
-  assert t.locator('figure image,figure img[src^="http"]').count()==0,slug
+  assert t.locator('figure image,figure img[src^="http"]').count()==(3 if slug=='diffusion' else 0),slug
+  if slug=='diffusion':
+   # The three frames in this recap come from our own toy sampler.
+   run=json.loads(Path('pilot/runs.json').read_text())[0]['state']
+   assert t.locator('#everyday image').evaluate_all("xs=>xs.map(x=>x.getAttribute('href'))")==[run[str(i)] for i in [1000,175,0]]
+  assert t.locator('#everyday + #check').count()==1,slug
+  assert t.locator('#everyday h2').inner_text()==guide['everyday']['question'],slug
+  assert t.locator('#everyday > p').count()==2,slug
+  t.locator('.guide-nav > a[href="#everyday"]').click()
+  assert t.url.endswith('#everyday'),slug
+  example=t.locator('#everyday')
+  expected_height=example.evaluate('e=>e.offsetHeight')
+  for n in [1,2,3]:
+   choice=example.locator('input[value="'+str(n)+'"]')
+   choice.check()
+   labels=example.locator('.preview > svg > g.cue > text').evaluate_all('''els=>els.filter(el=>getComputedStyle(el.parentNode).opacity>0.5).map(el=>el.textContent)''')
+   assert len(labels)==1 and choice.get_attribute('aria-label').endswith(labels[0]),(slug,n,labels)
+   assert example.evaluate('e=>e.offsetHeight')==expected_height,slug
   assert t.locator('.study .citation').evaluate_all('(els)=>els.map(a=>a.href)')==[s['source'] for s in guide['topics']],slug
   assert t.locator('.study h2').all_text_contents()==[s['heading'] for s in guide['topics']],slug
   assert t.evaluate('''() => Array.from(document.querySelectorAll('.study')).every(s=>s.querySelector('.lesson-figure[data-widget] .play-figure'))'''),slug
@@ -75,6 +92,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
  t.goto(root+'vae.html')
  assert t.locator('#motion').get_attribute('aria-pressed')=='true'
  assert not errors,errors
- print('Passed outlines, transfer answers and mobile layout for every guide, SVG magnification tests and cross-guide motion settings.')
+ print('Passed outlines, everyday examples, transfer answers and mobile layout for every guide, SVG magnification tests and cross-guide motion settings.')
  b.close()
  server.shutdown()

@@ -9,6 +9,7 @@ import crypto from 'node:crypto'
 import {home,mark} from './src/home.mjs'
 import {header,crumb,end,article,addOutline,illustrations} from './src/article.mjs'
 import catalog from './catalog.mjs'
+import {everyday,examples} from './src/everyday.mjs'
 import {previews,render} from './src/previews/index.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
 const dist='dist/'
@@ -20,7 +21,7 @@ for(const f of fs.readdirSync('assets')){
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
-for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
+for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))
 files.set('home.js',files.get('home.js')+'\n'+read('src/previews/preview.js'))
 for(const {id} of catalog){
@@ -42,14 +43,14 @@ fs.mkdirSync(dist+assets,{recursive:true})
 fs.mkdirSync(dist+'papers',{recursive:true})
 for(const [name,data] of files) fs.writeFileSync(dist+assets+name,typeof data==='string'?data.replaceAll('../assets/','../'+assets):data)
 const DDPM={title:'Denoising Diffusion Probabilistic Models',authors:'Jonathan Ho, Ajay Jain and Pieter Abbeel',source:'https://arxiv.org/abs/2006.11239v2',year:2020,id:'diffusion'}
-function diffusion(c,depth,reading){
+function diffusion(c,depth,reading,example){
  const {figure,scripts}=illustrations({...DDPM,reading})
  return read('pilot/article.html')
  .replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"><meta name="description" content="Experiment with a denoising model and see how predicted noise helps create a picture of a fox.">')
  .replace(/<header[\s\S]*?<\/header>/,header(c,DDPM))
  .replace('<body>','<body data-paper="diffusion">')
  .replace('<article>','<article>'+crumb(c,DDPM))
- .replace('<section id="check"',deepDive(DDPM,depth,figure)+'<section id="check"')
+ .replace('<section id="check"',deepDive(DDPM,depth,figure)+example+'<section id="check"')
  .replace('</article>','</article>'+end(c,DDPM))
  .replace(/<script>[\s\S]*?<\/script>/,()=>scripts()+'<script src="../assets/diffusion.js"></script>')
 }
@@ -65,12 +66,14 @@ for(const c of catalog){
  checkDepth(p,depth)
  checkInventory(p.id,depth,inventory[p.id])
  const reading=readings[c.id]
- const html=addOutline(pilot?diffusion(c,depth,reading):article({...p,reading},depth)).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ const example=everyday(c.id)
+ const page=pilot?diffusion(c,depth,reading,example):article({...p,reading},depth,example)
+ const html=addOutline(page).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
  validateReading(c.id,reading,html)
  const anchor=depth.flatMap(s=>s.art).find(f=>f.label===reading.label)?.anchor||'worked-example'
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
- coverage.push({id:p.id,reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+ coverage.push({id:p.id,everyday:{anchor:'everyday',question:examples[p.id][0]},reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)

@@ -10,7 +10,7 @@ Pick one idea a reader can follow without opening the guide. A good preview lets
 | 1.6 to 3.2 s | What changes? | Trace connections with widths that reflect the example weights. |
 | 3.2 to 4.8 s | What can the reader conclude? | Highlight the word receiving the largest share. Show its percentage. |
 
-Use the guide’s own examples, artwork and palette. Keep numbers simple and identify illustrative data. Check any reported measurement against the paper. Use one short active caption per stage, ideally under 32 characters. Each new drawing must explain something even with its caption covered. Begin and end on a readable image. A reader with reduced motion sees the final state immediately.
+Use the guide’s own examples, artwork and palette. Keep numbers simple and identify illustrative data. Check any reported measurement against the paper. Use one short active caption per stage, ideally under 32 characters. Each new drawing must explain something even with its caption covered. Begin and end on a readable image. A reader with reduced motion can request the final state without waiting for an animation.
 
 ## Draw and register the scene
 
@@ -20,4 +20,22 @@ Use the guide’s own examples, artwork and palette. Keep numbers simple and ide
 4. Use `step(n, art)` for one stage and `show(n, art)` to keep a change visible. Stages start at 1. Use `pop(t, art)`, `trace(t, duration, path)` and `move(t, duration, dx, dy, art)` for individual actions. Times are absolute seconds from playback start. Translate an object to show where it goes or trace the connection a reader should follow.
 5. Run `npm run build` then `python3 qa/previews.py`. Inspect the animation at phone and desktop widths in both themes. Verify the title, guide link and bookmark remain usable and that the final state holds. Check re-entry, keyboard focus, Escape, the touch preview button and reduced motion.
 
-The build produces one versioned SVG per guide. The client loads a drawing only on intent, reuses it on repeat visits to that tile and plays one preview at a time. Captions are also available as the link’s accessible description.
+The build produces one versioned SVG per guide. The client loads the selected drawing on demand, reuses it on repeat visits to that tile and plays one preview at a time. Captions are also available as the link’s accessible description.
+
+## Mobile playback
+
+On a touch-first device or a viewport up to 740 CSS pixels wide, let scrolling settle for 180 ms. Among covers with at least 70% of their width and height in view, choose the one nearest the screen center. Exclude the area behind sticky controls. On ties, keep the current choice or use library order. Release the old drawing when it falls below the threshold. A manual stop holds while that cover remains selected. Honor the device and reading preferences for reduced motion.
+
+Keep the guide link and the stop or replay button separate. Test a quick swipe, scrolling back, tapping stop, opening a guide and revisiting the Saved list. Check that a delayed download cannot replace a newer selection.
+
+## Turn the preview into an everyday example
+
+Before **Try it yourself**, give the reader one last chance to follow the idea from start to finish. The library tile introduces the picture. The guide lets readers inspect it one step at a time. Use the same objects and values in both places.
+
+Add an entry under the guide ID in `src/everyday.mjs`. Its three strings have distinct jobs.
+
+1. **Ask a familiar question.** Could someone answer it without knowing the paper’s title? For Random Forests, ask whether a fruit sorter should keep an apple.
+2. **Give the relevant clues.** Describe the people, objects and choices. Show how two sorters can vote to keep the apple while one votes against it.
+3. **Explain the outcome.** Give the answer and identify the part of the method that produced it. Two votes decide the outcome. Each tree learns its questions from a different sample. State the limit of the comparison if a reader might mistake an invented number for a reported measurement.
+
+Keep the whole story visible and readable without motion. Use the numbered controls to revisit each stage without moving the page. The question appears in the guide outline and in the [paper map](PAPER-MAP.md). Check the `#everyday` link at phone width and test all three steps with `python3 qa/reading.py`.

@@ -6,7 +6,9 @@
 
 Explore AI research through animated illustrations, short explanations, optional math and hands-on examples. Search by topic, title or author, combine category and year filters, or save guides in the current browser. Motion follows the device preference and can be paused in each guide. No videos, remote fonts, sign-in or application database are needed.
 
-Hover over a paper or focus its link to see a three-step visual explanation. On touchscreens, use the play button next to the bookmark. Tap the drawing to open the guide. Reduced motion shows the completed diagram immediately.
+Hover over a paper or focus its link to see a three-step visual explanation. On mobile, pause scrolling to play the nearest fully readable cover. Only one plays at a time. Use the button next to the bookmark to stop or replay it. Tapping the drawing opens the guide. Reduced motion disables autoplay and shows a completed diagram on request.
+
+Use **Everyday example** near the top of a guide to jump to a short story, step through its picture and try a new question. The numbered steps work with a keyboard and without JavaScript.
 
 The library follows your device theme. The sun or moon control remembers an override in this browser. Each guide has a short illustrated route, an expandable outline and a longer “Inside the paper” section. [Browse the questions and page citations](docs/PAPER-MAP.md) or [read the Transformer audit](docs/TRANSFORMER-AUDIT.md).
 
@@ -38,7 +40,7 @@ Run `npm run validate -- attention` to check one module, replacing `attention` w
 ### Source files
 
 - Edit reading order, concept badge (`concept`), headline, year and category in `catalog.mjs`. The guide’s `title` supplies its visible heading and hover text. Keep `name` as a searchable short name.
-- Build a small worked example in [src/previews](src/previews/). Use the same visual vocabulary as the poster. See [the tile instructions](docs/TILE-PREVIEWS.md) for timing and checks.
+- Build a small worked example in [src/previews](src/previews/). Use the same visual vocabulary as the poster. Write a matching everyday question, situation and conclusion in `src/everyday.mjs`. See [the tile instructions](docs/TILE-PREVIEWS.md) for timing and checks.
 - Guides in `papers/` contain the text and diagram functions. See `papers/attention.mjs` for a complete example. Cite the primary paper and distinguish examples from measured results. Add source notes to `research/`.
 - Write the follow-up sections in `depth/<id>.mjs`. Each section needs a question or heading, explanatory text, a source reference and a one-based PDF page. Include at least one table per guide. The build regenerates `docs/PAPER-MAP.md` and `coverage.json` from the same content.
 - Read a visual explanation of the paper or a specific technique. Add its title, URL, lesson and matching interactive control label to `research/visual-readings.json`. The build will check the match and rebuild the illustrated reading index.

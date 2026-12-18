@@ -40,7 +40,7 @@ export function illustrations(p) {
  }
  return {figure,scripts:()=>`<script src="../assets/graphics.js"></script><script>window.widgets=[${functions.join(',\n')}]</script><script src="../assets/reader.js"></script>`}
 }
-export function article(p,depth=[]) {
+export function article(p,depth=[],example='') {
  const c=catalog.find(x=>x.id===p.id)
  if(!c)throw Error('Bad id '+p.id)
  const {figure,scripts}=illustrations(p)
@@ -55,6 +55,7 @@ export function article(p,depth=[]) {
  ${p.sections.map(section).join('\n')}
  ${p.takeaway?`<p class="takeaway"><b>In short</b> ${inline(p.takeaway)}</p>`:''}
  ${deepDive(p,depth,figure)}
+ ${example}
  <section class="check" id="check"><h2>Try it yourself</h2>${para(p.check.question)}<details><summary>Check your thinking</summary>${para(p.check.answer)}</details></section>
  </article>${end(c,p)}</main>${scripts()}</body></html>`
 }
@@ -67,7 +68,8 @@ export function addOutline(html) {
  const index=sections.findIndex(([,id])=>id.startsWith('paper-'))
  const chapters=index===-1?links.join(''):links.slice(0,index).join('')+
    '</ol><strong>Inside the '+type+'</strong><ol>'+links.slice(index).join('')
- const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a><a href="#check">Test yourself ↓</a>'
+ const example=html.includes('id="everyday"')?'<a href="#everyday">Everyday example ↓</a>':''
+ const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a>'+example+'<a href="#check">Test yourself ↓</a>'
  const outline=`<div class="guide-nav" id="contents"><details class="outline"><summary>In this guide</summary><ol>${chapters}</ol></details>${jump}</div>`
  return html.replace('<html ', '<html id="top" ').replace('</head>',themeHead+'</head>').replace(/<p class="intro">.*?<\/p>/s, intro=>intro+outline)
 }
