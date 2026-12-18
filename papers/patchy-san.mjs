@@ -9,6 +9,7 @@ export default {
 {
   heading: "A cable diagram has no top-left corner",
   text: "A technician wants a model to spot wiring patterns in a network. An image model can inspect a square around a pixel, with a neighbor above and another to its left. Cables connect devices without giving them such an order. PATCHY-SAN turns a small region around each selected device into a consistently ordered field so a convolution can read it.",
+  after:"Slide the window across the grid. Each square inside the window has a job. A filter looking for a dark pixel above a bright one can use the same two positions wherever the window lands. Applying one list of weights repeatedly in this way is a **convolution**.\nNow take a cable diagram and move a device from the left of the page to the right without reconnecting any cables. The network still works exactly as before. Any detector that treated “on the left” as important would have changed its mind for the wrong reason.\nThe paper calls the devices **nodes** and their connections **edges**. The patch is a small view of nodes and edges around a chosen center. We need a rule for its slots that survives a redrawing.",
   figure: {
   label: "Grid window center",
   min: 1,
@@ -37,6 +38,7 @@ export default {
 {
   heading: "Choose which devices get a patch",
   text: "Start with a proposed ordering of devices based on their structural roles. Read along that list with a fixed **stride**, which is how many entries the procedure advances before taking the next center. The paper selects a fixed number of centers and pads a graph that has too few. Choosing centers determines which regions get a direct view.",
+  after:"Imagine a list of six devices ranked by how many cables each has, with a rule to settle ties. Suppose the network expects three patches. A stride of one takes entries 1, 2 and 3. A stride of two takes 1, 3 and 5. The moves happen on the ranked list, so taking two steps here need not mean traveling two cables.\nA device can still appear in a patch built around a different center. Two neighboring centers may even see many of the same devices. That overlap is familiar from the grid, where adjacent windows reuse most of their pixels.",
   figure: {
   label: "Center selected",
   min: 1,
@@ -64,7 +66,7 @@ export default {
 },
 {
   heading: "Grow, order and trim the neighborhood",
-  text: "Start a field at H. Add devices one connection away, then two connections away if more slots are needed. In the toy graph, A and B are one step away and C attaches to A at distance two. If a distance band produces more candidates than slots, keep the nearer ones first and use a structural ranking within a tie. A graph with too few reachable devices gets empty positions.",
+  text: "Start a field at H. Add devices one connection away, then two connections away if more slots are needed. In the toy graph, A and B are one step away and C attaches to A at distance two.\nIf a distance band produces more candidates than slots, keep the nearer ones first and use a structural ranking within a tie. A graph with too few reachable devices gets empty positions.",
   figure: {
   label: "Receptive field size",
   min: 2,
@@ -93,7 +95,7 @@ export default {
 },
   readout: v=>v===5?"Four real nodes and one disconnected padding slot.":v+" real nodes, including the root."
 },
-  after: "The paper preserves the selected links between kept devices. Node readings go into ordered positions and link readings go into an ordered grid.",
+  after: "The paper preserves the selected links between kept devices. Node readings go into ordered positions and link readings go into an ordered grid.\nSet the field size to two. The first slot belongs to H. Only one slot remains for its two immediate neighbors. In our chosen ordering A wins the tie. Increase the size to three to admit B, then to four to reach C.\nThe fifth slot exposes a different problem. We have run out of connected devices. Adding a zero keeps the input the right length without inventing a cable. This fixed-length view is the **receptive field**, the part of the graph that can affect one local calculation.",
   aside: {
   title: "How do you break a tie?",
   body: "Rank by the distance to the root and a graph labeling such as Weisfeiler–Lehman. The implementation canonicalizes the induced patch while respecting that ranking. A canonical form chooses a consistent order for equivalent arrangements.",
@@ -127,11 +129,12 @@ export default {
 },
   readout: v=>"1 × 2 + "+v+" × 1 + 0 × (−1) = "+(2+v)+". The order gives each weight a consistent slot."
 },
-  after: "If different diagrams place comparable roles in comparable slots, the same filter can detect their shared feature. The patch extraction itself does not learn those filter weights."
+  after: "If different diagrams place comparable roles in comparable slots, the same filter can detect their shared feature. The patch extraction itself does not learn those filter weights.\nSuppose an installer happened to list B ahead of A. Feeding [1, 0, 1] in place of [1, 1, 0] would give 2 + 0 − 1 = 1 for exactly the same network. The negative weight has moved onto the live reading. This two-point swing is why the order of slots matters so much."
 },
 {
   heading: "See which benchmark needed different fields",
-  text: "On MUTAG, Table 1 reports 88.95% for PATCHY-SAN with 10 node slots and 92.63% with 10 slots plus edge attributes, compared with 80.72% for the Weisfeiler–Lehman kernel. On NCI1 the WL kernel scored 80.22%, ahead of the 78.59% edge-attribute configuration. The paper also reports how field generation slows as neighborhoods grow.",
+  text: "For evaluation, imagine filing an entire wiring diagram under “safe” or “needs inspection.” The model must combine information from many local patches to choose one label for the diagram. The paper tests this kind of whole-graph prediction on datasets including molecules, where atoms are nodes and bonds are edges.\nOn MUTAG, Table 1 reports 88.95% for PATCHY-SAN with 10 node slots and 92.63% with 10 slots plus edge attributes, compared with 80.72% for the Weisfeiler–Lehman kernel. On NCI1 the WL kernel scored 80.22%, ahead of the 78.59% edge-attribute configuration. The paper also reports how field generation slows as neighborhoods grow.",
+  after:"An edge attribute describes a connection, such as the kind of chemical bond. Compare the two PATCHY-SAN bars for MUTAG. Keeping extra information about the links adds 92.63 − 88.95 = 3.68 percentage points on this comparison. Switch to another dataset before deciding how much the extra work might be worth.",
   figure: {
   label: "Graph classification dataset",
   min: 1,
@@ -205,6 +208,6 @@ export default {
   takeaway: "PATCHY-SAN gives an ordinary convolution ordered, fixed-size graph neighborhoods to compare.",
   check: {
   question: "A field needs five slots but the center’s entire connected component has only three nodes. What should the method pass to the convolution?",
-  answer: "Keep the three nodes in the normalized order and add two disconnected dummy positions. The convolution still receives five slots, and the padding supplies no real node or edge features."
+  answer: "Keep the three nodes in the normalized order and add two disconnected dummy positions. The convolution still receives five slots, and the padding supplies no real node or edge features.\nThe edge table will have 5 × 5 = 25 cells. Only the first three rows and first three columns can contain real connections. Every entry touching slot four or five stays zero. Borrowing devices from another component would create a misleading picture of what lies near the center."
 }
 };

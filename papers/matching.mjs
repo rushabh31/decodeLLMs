@@ -8,7 +8,8 @@ export default {
   sections: [
     {
       heading: 'Let the examples supply the labels',
-      text: 'A museum label says one tile came from Studio Reed and another from Studio Cove. It wants to file an unmarked tile under one of those studios. One example per possible label is **one-shot classification**. The labeled references make up the **support set**. The unmarked tile is the **query**.\nThe supplied labels tell a Matching Network what answers it can give. It uses a learned **encoder** to turn every tile photo into a numerical description, called an embedding. Useful embeddings may respond to shapes such as curls or ridges even when two tiles were photographed under different lights.',
+      text: 'A museum has one labeled tile from Studio Reed and another from Studio Cove. A curator wants to file an unmarked tile under one of those studios. One example per possible label is **one-shot classification**. The labeled references make up the **support set**. The unmarked tile is the **query**.\nThe supplied labels tell a Matching Network what answers it can give. It uses a learned **encoder** to turn every tile photo into a numerical description, called an embedding. Useful embeddings may respond to shapes such as curls or ridges even when two tiles were photographed under different lights.',
+      after:'Cover the two studio names with your hand. You can still see that one carving has a curl like the unmarked tile. Uncover the name below that reference and you can turn a visual resemblance into a studio name. The network separates these two jobs too. It can learn a comparison skill across many earlier exhibits and borrow the current names from the cards.',
       figure: {
         label: 'Reference tile to compare', min: 1, max: 2, step: 1, value: 1, h: 225,
         alt: 'A curly unmarked tile is compared with the Reed tile or the Cove tile in a labeled support set.',
@@ -32,6 +33,7 @@ export default {
     {
       heading: 'Give each example a weighted vote',
       text: 'Picture each description as an arrow that starts at the same point. **Cosine similarity** measures how nearly two arrows point in the same direction. The query in the diagram starts 25 degrees from Reed and 65 degrees from Cove. Its similarity to Reed is about 0.91, while Cove gets about 0.42.\nA function called **softmax** gives each support example a vote. It turns the two scores into positive numbers, then divides by their total so the votes make up 100%. Here Reed gets about 62% and Cove gets 38%. When the query points midway between the two, they split the vote evenly.',
+      after:'Move the arrow all the way to Reed. Its cosine score reaches 1. Cove is now at a right angle, giving a cosine of 0. Softmax raises the number e, about 2.718, to each score. The resulting amounts are 2.718 and 1, so even this clear geometric match gives Reed only about 73% of the vote.\nA longer arrow pointing in exactly the same direction would leave the cosine unchanged. This lets us reason about the angle alone in this drawing.',
       figure: {
         alt: 'A query arrow pivots between two example arrows and shifts their voting weights.',
         label: 'Query angle in degrees', min: 0, max: 90, step: 5, value: 25, h: 253,
@@ -89,11 +91,12 @@ export default {
         readout: v => v===1?'Without Reed 2, Cove has 57.4% of the total vote.':'Cove still has the strongest individual match. Together the two Reed examples win with 57.4%.',
         note: 'Toy similarities 0.60 and 0.40 for Reed and 0.90 for Cove. The denominator includes only visible support examples. The bottom tick marks half of the total.'
       },
-      after: 'All three tiles still matter. A rule that picked only the closest tile would choose Cove here. The choice changes because the Matching Network lets several similar examples support the same label.'
+      after: 'All three tiles still matter. A rule that picked only the closest tile would choose Cove here. The choice changes because the Matching Network lets several similar examples support the same label.\nRemove Reed’s second reference. Now the denominator includes only e raised to 0.60 and e raised to 0.90, about 1.82 + 2.46. Cove takes 2.46 divided by 4.28, about 57.4%. Adding Reed’s second tile changes even Cove’s share because the same individual match now competes with more evidence.'
     },
     {
       heading: 'Train on small classification puzzles',
-      text: 'The encoder learns by solving many small puzzles called **episodes**. In one puzzle, show an earlier studio’s labeled tiles and hold back other tiles from the same studio as practice queries. Suppose the network gives an actual Reed query only 35% of the vote. Training changes its encoder to increase the share for the correct label. The next practice episode can use a different set of studios and examples.\nThe paper also tests **full-context embeddings**. Here the encoder takes the other reference tiles into account when it describes one tile. A feature such as a tight spiral may become more useful when other tiles in this particular reference set already share the same glaze.',
+      text: 'The encoder learns by solving many small puzzles called **episodes**. In one puzzle, show an earlier studio’s labeled tiles and hold back other tiles from the same studio as practice queries.\nIn a practice exhibit like our museum example, suppose a query from Reed gives its own studio just 35% of the vote. Training changes its encoder to increase the share for the correct label. The next practice episode can use a different set of studios and examples.\nThe paper also tests **full-context embeddings**. Here the encoder takes the other reference tiles into account when it describes one tile. A feature such as a tight spiral may become more useful when other tiles in this particular reference set already share the same glaze.',
+      after:'Move from one to three references per studio. There are six labeled photographs on the table, and the two query photos are separate. If a reference were also used as its own query, a perfect visual match could make the practice exercise artificially easy.',
       figure: {
         alt: 'Two rows each show support cards from one studio and a fresh query. The slider changes the support count.',
         label: 'Labeled examples per studio', min: 1, max: 3, step: 1, value: 1, h: 263,
@@ -123,6 +126,7 @@ export default {
     {
       heading: 'Replace the reference tiles at test time',
       text: 'Imagine an exhibition with two additional studios. A new support set contains one labeled tile from each. Feed those tiles and a query to the trained network. The labels available now come from the new support tiles. The learned comparison works the same way, even though training used different studios. In the basic version, nothing needs to be fitted to the new references before making a prediction.',
+      after:'Switch to Elm and Bay and ask where a Reed answer could come from. No reference carries that label, so there is nowhere to put a Reed vote. If the museum accidentally supplies a Reed query, the network still picks among the studios on display. Recognizing that none fits would require an extra decision rule.',
       figure: {
         label: 'Support exhibition', min: 1, max: 2, step: 1, value: 2, h: 277,
         alt: 'Changing the supplied reference tiles replaces the available studio labels. The same embedding comparison accepts either support set.',
@@ -150,6 +154,7 @@ export default {
     {
       heading: 'Recognize a new handwritten character',
       text: 'In Table 1, the no-fine-tuning Matching Network reached 93.8% on Omniglot when it had one labeled example for each of 20 possible characters. The Siamese network without fine-tuning scored 88.0%. Both beat the 5% chance rate. The authors also tried one-shot recognition of dog breeds in Table 3. There, their model scored 58.8% and the Inception feature baseline scored 59.8% on the harder dogs-only candidate set.',
+      after:'Check the chance bar when you change tasks. Choosing among five dog breeds gives a 20% chance rate. Choosing among twenty characters gives 5%. Even with fewer candidates the dog task proved difficult. The relevant details might be as subtle as ear shape or the texture of a coat.',
       figure: {
         label: "One-shot benchmark", min: 1, max: 2, step: 1, value: 1, h: 253,
         alt: "Relative accuracy on Omniglot and the dogs-only benchmark changes when changing the selected test.",
@@ -175,6 +180,6 @@ export default {
   takeaway: 'A Matching Network compares a new item with each supplied example and adds the votes that share a label.',
   check: {
     question: 'A query gives 48% of the vote to one Cove tile and 30% and 22% to two Reed tiles. Which studio does the Matching Network choose, and which would a closest-tile rule choose?',
-    answer: 'The Matching Network chooses Reed with 52% in total. A closest-tile rule picks Cove because its one tile has the highest individual score.'
+    answer: 'The Matching Network chooses Reed with 52% in total. A closest-tile rule picks Cove because its one tile has the highest individual score.\nA quick check is that 48 + 30 + 22 = 100. Sorting the three votes picks the most similar item. Grouping them by the names on the cards before sorting picks the studio with the most support. The difference is only four percentage points here, so a small change in the comparisons could change the winner.'
   }
 };

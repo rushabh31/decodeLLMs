@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Keep the outline and refine it',
-      text:'Imagine a network recognizing a bicycle. Early layers turn its pixels into **feature maps**, grids of numbers that respond to patterns such as edges. Suppose one map already responds strongly around a wheel. The next part of the network could keep that outline and add evidence for the spokes.\n\nA **residual block** starts by sending the same map down two paths. One path simply carries it forward. The other passes it through layers that look at nearby patterns and learn a change. Where the paths meet, the block adds matching cells of the two maps.',
+      text:"Imagine a network recognizing a bicycle. Early layers turn its pixels into **feature maps**, grids of numbers that respond to patterns such as edges. Suppose one map already responds strongly around a wheel. The next part of the network could keep that outline and add evidence for the spokes.\n\nA **residual block** starts by sending the same map down two paths. One path simply carries it forward. The other passes it through layers that look at nearby patterns and learn a change. Where the paths meet, the block adds matching cells of the two maps.\nFollow one wheel position through the split. Both paths begin with the same response to the rim. The copy path keeps that number, and the learned path can look at features near the hub to decide how much to change the response. They meet at the matching position in the output grid.",
       figure:{
         alt:'A bicycle wheel feature map branches into an unchanged rim and a learned spoke map, then the two combine.',
         h:287,label:'Stage of the residual block',min:1,max:3,step:1,value:3,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Change one feature value',
-      text:'Zoom in on a position near a spoke. Say the input is 4 and the learned branch adds 2. The sum is 6. A change of −2 weakens the feature to 2, while zero lets the 4 through. The **residual** is the amount this branch must add or subtract to get the output we want. In a real block, it predicts one correction for every location and channel.',
+      text:"Zoom in on a position near a spoke. Say the input is 4 and the learned branch adds 2. The sum is 6. A change of −2 weakens the feature to 2, while zero lets the 4 through. The **residual** is the amount this branch must add or subtract to get the output we want. In a real block, it predicts one correction for every location and channel.\nTry adding zero at several positions rather than only one. Every positive value with a zero correction survives the sum there. Other positions can get different positive or negative corrections, so the same branch can sharpen the spokes at the center and damp a misleading stripe near the edge.",
       figure:{
         alt:'Three number lines show an input of four, a signed change and the resulting sum.',
         label:'Learned change',min:-4,max:4,step:1,value:2,h:248,
@@ -72,7 +72,7 @@ export default {
     },
     {
       heading:'How the branch learns to change the map',
-      text:'After the addition, the original block clips negative values to zero and keeps positive values. This rule is called **ReLU**. A value of 4 plus a correction of −6 gives −2 before clipping and 0 afterward. A correction of +2 gives 6, which passes on to the next block.\n\nThe real network never receives the instruction “make this spoke value 6.” Training shows it images with labels, such as bicycle, and adjusts the learned weights according to how wrong its eventual classification is. That feedback reaches the learned branch through the blocks after it.',
+      text:"After the addition, the original block clips negative values to zero and keeps positive values. This rule is called **ReLU**. A value of 4 plus a correction of −6 gives −2 before clipping and 0 afterward. A correction of +2 gives 6, which passes on to the next block.\n\nThe real network never receives the instruction “make this spoke value 6.” Training shows it images with labels, such as bicycle, and adjusts the learned weights according to how wrong its eventual classification is. That feedback reaches the learned branch through the blocks after it.\nAn eventual error can be attributed in part to the weights that changed the spoke response. Updating the network repeats this calculation over many photos. A feature correction that helps distinguish a wheel from a striped background tends to receive different training feedback from an equally large correction that makes the two easier to confuse.",
       figure:{
         alt:'A wheel feature of four plus a draggable correction passes through a sum and ReLU to produce a nonnegative output.',
         label:'Correction to the spoke feature',min:-7,max:4,step:1,value:-6,h:208,
@@ -93,7 +93,7 @@ export default {
     },
     {
       heading:'Give extra layers a way to keep the signal',
-      text:'A deeper plain network could in principle copy the shallower network and make its extra layers pass inputs unchanged. In practice, fitting that copying operation through several layers proved difficult. An identity shortcut copies its input directly. If a positive feature already works, a residual block can leave it alone by learning a change near zero. Stack several blocks and each can make its own correction.',
+      text:"A deeper plain network could in principle copy the shallower network and make its extra layers pass inputs unchanged. In practice, fitting that copying operation through several layers proved difficult. An identity shortcut copies its input directly. If a positive feature already works, a residual block can leave it alone by learning a change near zero. Stack several blocks and each can make its own correction.\nAn identity function returns the input unchanged. In the original block, a positive input plus zero passes through the final ReLU unchanged. The correction branch can therefore start from an existing useful feature, while the model can still spend its extra layers improving it when training finds a helpful change.",
       figure:{
         alt:'A positive wheel feature crosses three residual blocks. Later blocks temporarily add one and then subtract one.',
         label:'Blocks applied',min:0,max:3,step:1,value:2,h:222,
@@ -120,7 +120,7 @@ export default {
     },
     {
       heading:'Match the shapes before adding',
-      text:'A **channel** is one grid of feature values. Imagine one channel tracks curved edges and another tracks thin lines. A later stage might use a third channel to distinguish spokes from the frame. Now the learned path has three numbers at each location while the shortcut has only two. The numbers have to line up before we can add them.',
+      text:"A **channel** is one grid of feature values. Imagine one channel tracks curved edges and another tracks thin lines. A later stage might use a third channel to distinguish spokes from the frame. Now the learned path has three numbers at each location while the shortcut has only two. The numbers have to line up before we can add them.\nA one-by-one projection mixes channel values without gathering a larger spatial neighborhood. At a chosen position it can compute three output values from the two input values. Padding with a zero, another shortcut option, preserves the two original channels and leaves the new one to the learned path.",
       figure:{
         alt:'A two-channel shortcut adds a zero or projects to a third value before elementwise addition with the learned correction.',
         h:239,label:'How the shortcut reaches three channels',min:0,max:1,step:1,value:0,
@@ -145,7 +145,7 @@ export default {
     },
     {
       heading:'What happened when the authors added layers?',
-      text:'The authors trained models to choose an image label on ImageNet. In **Table 2**, top-1 error is the share of validation images whose most likely label was wrong. Going from 18 to 34 layers raised plain-network error from 27.94% to 28.54%, but lowered residual-network error from 27.88% to 25.03%. These shortcuts added no learned parameters.',
+      text:"The authors trained models to choose an image label on ImageNet. In **Table 2**, top-1 error is the share of validation images whose most likely label was wrong. Going from 18 to 34 layers raised plain-network error from 27.94% to 28.54%, but lowered residual-network error from 27.88% to 25.03%. These shortcuts added no learned parameters.\nCompare both pairs at 18 layers before comparing the change to 34. The similar starting values and opposite directions at greater depth make the training design relevant. Training error is measured on the pictures used for learning, while these table entries describe performance on separate validation images.",
       after:'Figure 4 also shows worse training error in the deeper plain network. That matters because a model that merely overfits would tend to do better on its training images. The experiment shows that shortcuts helped optimization here. The result applies to the tested training setup. Table 3 also compares ways to handle shape changes. At 34 layers, the option that uses projections only when dimensions increase reaches 24.52% top-1 error, compared with 25.03% for the parameter-free option.',
       figure:{
         alt:'A dot plot of top-one ImageNet error shows the plain model worsening with depth and the residual model improving.',
@@ -171,6 +171,6 @@ export default {
   takeaway:'A residual block carries a feature forward and learns how much to change it.',
   check:{
     question:'A block receives a spoke feature of 5. What comes out after ReLU if the learned branch returns −2? What if it returns −7?',
-    answer:'With −2, the sum is 3 and ReLU passes it through. With −7, the sum is −2 and ReLU turns it into 0.'
+    answer:"With −2, the sum is 3 and ReLU passes it through. With −7, the sum is −2 and ReLU turns it into 0.\nThe first sum is 5 − 2 = 3, so ReLU leaves 3. The second sum is 5 − 7 = −2, so ReLU gives 0. Copying the five down the shortcut preserves one term in the arithmetic, and a strong enough negative correction can still turn the feature off."
   }
 }

@@ -2,7 +2,7 @@
 
 Start with an illustrated guide or jump to a specific question. Each question has a companion source link. The page numbers count PDF sheets from the first page of the cited edition. Some PDF readers ignore the page link, so the section or figure label is included too.
 
-145 guides · 1143 deeper sections · 199 tables · 2185 illustrations · 2031 sliders · 145 everyday examples
+145 guides · 1207 deeper sections · 199 tables · 2249 illustrations · 2095 sliders · 145 everyday examples
 
 An [index of the original figures](FIGURE-MAP.md) pairs each PDF page with its interactive illustration. The [visual review](VISUAL-REVIEW.md) explains the teaching goals.
 
@@ -28,6 +28,7 @@ Everyday example · [Whose tail is it?](https://decodellms.com/papers/attention#
 - [Was eight the right number of heads?](https://decodellms.com/papers/attention#paper-10) — [§6.2 · Table 3, groups A–E · PDF p. 9](https://arxiv.org/pdf/1706.03762v5#page=9)
 - [Could the decoder write a tree?](https://decodellms.com/papers/attention#paper-11) — [§6.3 · Table 4 · PDF p. 9](https://arxiv.org/pdf/1706.03762v5#page=9)
 - [What do the colored lines actually show?](https://decodellms.com/papers/attention#paper-12) — [Appendix · Figures 3–5, §7 · PDF p. 13](https://arxiv.org/pdf/1706.03762v5#page=13)
+- [Does the biggest attention weight always contribute the most?](https://decodellms.com/papers/attention#paper-13) — [Method · §3.2.1 · Figure 2, Equation 1, note 4 · PDF p. 4](https://arxiv.org/pdf/1706.03762v5#page=4)
 
 ### [The Illustrated Transformer](https://decodellms.com/papers/illustrated)
 
@@ -43,6 +44,7 @@ Everyday example · [Why ask two readers about the same word?](https://decodellm
 - [When is the answer visible to the decoder?](https://decodellms.com/papers/illustrated#paper-6) — [The Decoder Side · The Final Linear and Softmax Layer](https://jalammar.github.io/illustrated-transformer/#the-decoder-side)
 - [What signal moves the weights during training?](https://decodellms.com/papers/illustrated#paper-7) — [Recap Of Training · The Loss Function](https://jalammar.github.io/illustrated-transformer/#the-loss-function)
 - [What if the best first word leads to a weak ending?](https://decodellms.com/papers/illustrated#paper-8) — [The Loss Function · Go Forth And Transform](https://jalammar.github.io/illustrated-transformer/#the-loss-function)
+- [Which answer words may the decoder see?](https://decodellms.com/papers/illustrated#paper-9) — [Method · The Decoder Side · The Final Linear and Softmax Layer](https://jalammar.github.io/illustrated-transformer/#the-decoder-side)
 
 ### [Mixtral of Experts](https://decodellms.com/papers/mixtral)
 
@@ -204,6 +206,7 @@ Everyday example · [Could you draw a fox from static?](https://decodellms.com/p
 - [How one network handles a thousand times](https://decodellms.com/papers/diffusion#paper-6) — [Appendix B · Architecture and training · PDF p. 14](https://arxiv.org/pdf/2006.11239v2#page=14)
 - [How many bits buy the last details?](https://decodellms.com/papers/diffusion#paper-7) — [§4.3 · Table 4 · PDF p. 13](https://arxiv.org/pdf/2006.11239v2#page=13)
 - [What can two faces and a bedroom tell us?](https://decodellms.com/papers/diffusion#paper-8) — [§4.4 · Figure 8 and Table 3 · PDF p. 8](https://arxiv.org/pdf/2006.11239v2#page=8)
+- [Can two different pictures make the same noisy pixel?](https://decodellms.com/papers/diffusion#paper-9) — [Method · §2 · Equations 1–7 · PDF p. 3](https://arxiv.org/pdf/2006.11239v2#page=3)
 
 ### [Generative Adversarial Nets](https://decodellms.com/papers/gan)
 
@@ -216,6 +219,7 @@ Everyday example · [Could a handwriting game teach someone to draw?](https://de
 - [Why does a perfect discriminator settle on fifty-fifty?](https://decodellms.com/papers/gan#paper-3) — [§4.1 · Proposition 1 · Theorem 1 · Equations 2–6 · PDF p. 4](https://arxiv.org/pdf/1406.2661v1#page=4)
 - [Check fidelity and variety with the experiments](https://decodellms.com/papers/gan#paper-4) — [§5 · Table 1 · Figures 2–3 · PDF p. 6](https://arxiv.org/pdf/1406.2661v1#page=6)
 - [What the method makes easy, and what it leaves hard](https://decodellms.com/papers/gan#paper-5) — [§6 · Table 2 · §7 · PDF p. 7](https://arxiv.org/pdf/1406.2661v1#page=7)
+- [Why might a discriminator prefer a real example here?](https://decodellms.com/papers/gan#paper-6) — [Method · §4.1 · Proposition 1 · Theorem 1 · Equations 2–6 · PDF p. 4](https://arxiv.org/pdf/1406.2661v1#page=4)
 
 ### [Auto-Encoding Variational Bayes](https://decodellms.com/papers/vae)
 
@@ -229,6 +233,7 @@ Everyday example · [Why do two handwritten zeros look different?](https://decod
 - [What does the decoder predict?](https://decodellms.com/papers/vae#paper-4) — [§3 · Appendix C · PDF p. 11](https://arxiv.org/pdf/1312.6114v11#page=11)
 - [What did the wake-sleep comparison test?](https://decodellms.com/papers/vae#paper-5) — [§5 · Figure 2 · PDF p. 7](https://arxiv.org/pdf/1312.6114v11#page=7)
 - [A second experiment checks the bound](https://decodellms.com/papers/vae#paper-6) — [Figure 3 · Appendices D–F · PDF p. 8](https://arxiv.org/pdf/1312.6114v11#page=8)
+- [Can you move the sample while keeping the luck fixed?](https://decodellms.com/papers/vae#paper-7) — [Method · §§2.3–2.4 · Algorithm 1 · PDF p. 4](https://arxiv.org/pdf/1312.6114v11#page=4)
 
 ### [High-Resolution Image Synthesis with Latent Diffusion Models](https://decodellms.com/papers/latent)
 
@@ -243,6 +248,7 @@ Everyday example · [Why start a mural with a small sketch?](https://decodellms.
 - [Which pictures disappear when scores improve?](https://decodellms.com/papers/latent#paper-5) — [Tables 1 and 3 · ImageNet · PDF p. 7](https://arxiv.org/pdf/2112.10752v2#page=7)
 - [What does it mean to restore an image?](https://decodellms.com/papers/latent#paper-6) — [§§4.4–4.5 · Tables 4–6 · PDF p. 8](https://arxiv.org/pdf/2112.10752v2#page=8)
 - [When does the first stage become a liability?](https://decodellms.com/papers/latent#paper-7) — [Table 7 · Limitations and societal impact · PDF p. 9](https://arxiv.org/pdf/2112.10752v2#page=9)
+- [How many locations does the denoiser visit?](https://decodellms.com/papers/latent#paper-8) — [Method · §4.1 · Figures 6–7 · PDF p. 6](https://arxiv.org/pdf/2112.10752v2#page=6)
 
 ## Machine Learning
 
@@ -258,6 +264,7 @@ Everyday example · [Would you keep this apple?](https://decodellms.com/papers/f
 - [What if inputs are weak or training labels are wrong?](https://decodellms.com/papers/forest#paper-4) — [§§7–9 · Table 4 · PDF p. 16](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=16)
 - [What does shuffling one column tell us?](https://decodellms.com/papers/forest#paper-5) — [§10 · Figures 4–6 · PDF p. 19](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=19)
 - [Predict a number by averaging the trees](https://decodellms.com/papers/forest#paper-6) — [§§11–12 · Theorems 11.1–11.2 · Table 6 · PDF p. 23](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=23)
+- [Who gets to vote on a familiar apple?](https://decodellms.com/papers/forest#paper-7) — [Method · §§3.1, 4 and 6 · Figure 1 · Table 2 · PDF p. 10](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=10)
 
 ### [Support-Vector Networks](https://decodellms.com/papers/svm)
 
@@ -270,6 +277,7 @@ Everyday example · [Where would you paint a dividing line?](https://decodellms.
 - [How do support vectors become the prediction rule?](https://decodellms.com/papers/svm#paper-3) — [§§2.1–2.2 and 5.1 · Figures 3–4 · PDF p. 6](https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=6)
 - [Compute an expanded dot product without expanding the points](https://decodellms.com/papers/svm#paper-4) — [§§4–5.2 · Equation 39 · PDF p. 13](https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=13)
 - [What did the digit studies establish?](https://decodellms.com/papers/svm#paper-5) — [§§5.3, 6.2.1 and 6.2.2 · Tables 2–3 · Figure 9 · PDF p. 16](https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=16)
+- [When is a correct prediction still costly?](https://decodellms.com/papers/svm#paper-6) — [Method · §3 · Equations 21–24 · PDF p. 8](https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=8)
 
 ### [XGBoost: A Scalable Tree Boosting System](https://decodellms.com/papers/xgboost)
 
@@ -283,6 +291,7 @@ Everyday example · [Why did the delivery estimate change twice?](https://decode
 - [Choose candidate cutoffs by weighted rank](https://decodellms.com/papers/xgboost#paper-4) — [§§3.1–3.3 · Algorithms 1–2 · Figure 3 · PDF p. 4](https://arxiv.org/pdf/1603.02754v3#page=4)
 - [Make the scans fit the hardware](https://decodellms.com/papers/xgboost#paper-5) — [§§3.4, 4.1–4.3 · Figures 4–9 · PDF p. 5](https://arxiv.org/pdf/1603.02754v3#page=5)
 - [What did the benchmarks measure?](https://decodellms.com/papers/xgboost#paper-6) — [§§6.2–6.6 · Tables 2–4 · Figures 11–13 · PDF p. 8](https://arxiv.org/pdf/1603.02754v3#page=8)
+- [Why leave some of a correction for later?](https://decodellms.com/papers/xgboost#paper-7) — [Method · §2.3 · Table 3 · PDF p. 3](https://arxiv.org/pdf/1603.02754v3#page=3)
 
 ### [The Elements of Statistical Learning](https://decodellms.com/papers/esl)
 
@@ -308,6 +317,7 @@ Everyday example · [How many bikes should the shop prepare?](https://decodellms
 - [Should every model get a vote?](https://decodellms.com/papers/esl#paper-16) — [Chapter 16 · Ensemble Learning · PDF p. 624](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=624)
 - [Can two signals become independent?](https://decodellms.com/papers/esl#paper-17) — [Chapter 17 · Undirected Graphical Models · PDF p. 644](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=644)
 - [What if we have more sensors than days?](https://decodellms.com/papers/esl#paper-18) — [Chapter 18 · High-Dimensional Problems · PDF p. 668](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=668)
+- [Could the test answer travel through an average?](https://decodellms.com/papers/esl#paper-19) — [Method · Chapter 7 · Model Assessment and Selection · PDF p. 238](https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=238)
 
 ## Retrieval & RAG
 
@@ -323,6 +333,7 @@ Everyday example · [Which planet has a moon with methane lakes?](https://decode
 - [Compare open questions, generated clues and verification](https://decodellms.com/papers/rag#paper-4) — [§§3.1–4.4 · Tables 1–4 · PDF p. 6](https://arxiv.org/pdf/2005.11401v4#page=6)
 - [Does learning retrieval help every kind of query?](https://decodellms.com/papers/rag#paper-5) — [§4.5 · Tables 5–6 and Figure 3 · PDF p. 8](https://arxiv.org/pdf/2005.11401v4#page=8)
 - [Can you update an answer by changing the index?](https://decodellms.com/papers/rag#paper-6) — [§4.5 · Index hot-swapping · PDF p. 8](https://arxiv.org/pdf/2005.11401v4#page=8)
+- [Which passage contributed most to the answer?](https://decodellms.com/papers/rag#paper-7) — [Method · §§2.1, 2.4 · Figure 2 · PDF p. 3](https://arxiv.org/pdf/2005.11401v4#page=3)
 
 ### [MTEB: Massive Text Embedding Benchmark](https://decodellms.com/papers/mteb)
 
@@ -433,6 +444,7 @@ Everyday example · [Can you spot the bike and the tree at once?](https://decode
 - [Learn from the winning box and lightly penalize empty boxes](https://decodellms.com/papers/yolo#paper-3) — [§2.2 · Equation 3 · PDF p. 4](https://arxiv.org/pdf/1506.02640v5#page=4)
 - [Count what went wrong at a fixed cutoff](https://decodellms.com/papers/yolo#paper-4) — [§4.2 · Figure 4 · PDF p. 6](https://arxiv.org/pdf/1506.02640v5#page=6)
 - [Combine complementary detectors and test outside photos](https://decodellms.com/papers/yolo#paper-5) — [§4.3–4.5 · Tables 2–3 · Figure 5 · PDF p. 6](https://arxiv.org/pdf/1506.02640v5#page=6)
+- [Can the less confident box win for one class?](https://decodellms.com/papers/yolo#paper-6) — [Method · §2 · Figure 2 · PDF p. 2](https://arxiv.org/pdf/1506.02640v5#page=2)
 
 ### [Deep Residual Learning for Image Recognition](https://decodellms.com/papers/resnet)
 
@@ -446,6 +458,7 @@ Everyday example · [Would you rewrite the whole shopping list?](https://decodel
 - [Make room for more layers with a bottleneck](https://decodellms.com/papers/resnet#paper-4) — [§4.1 · Figure 5 · Tables 1 and 3 · PDF p. 6](https://arxiv.org/pdf/1512.03385v1#page=6)
 - [When did an extra thousand layers stop helping?](https://decodellms.com/papers/resnet#paper-5) — [§4.2 · Table 6 · Figures 6–7 · PDF p. 7](https://arxiv.org/pdf/1512.03385v1#page=7)
 - [Reuse the learned visual features for detection](https://decodellms.com/papers/resnet#paper-6) — [§4.3 · Tables 7–8 · Appendix A · PDF p. 8](https://arxiv.org/pdf/1512.03385v1#page=8)
+- [What if two backward routes disagree?](https://decodellms.com/papers/resnet#paper-7) — [Method · §3.1–3.2 · Equations 1–2 · Figure 2 · PDF p. 3](https://arxiv.org/pdf/1512.03385v1#page=3)
 
 ### [NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis](https://decodellms.com/papers/nerf)
 
@@ -459,6 +472,7 @@ Everyday example · [What would the mug look like from the other side?](https://
 - [Train both passes, then render with the fine pass](https://decodellms.com/papers/nerf#paper-4) — [§5.2–5.3 · Equations 5–6 · PDF p. 9](https://arxiv.org/pdf/2003.08934v2#page=9)
 - [Check what each component contributed](https://decodellms.com/papers/nerf#paper-5) — [§6.4 · Table 2 · PDF p. 14](https://arxiv.org/pdf/2003.08934v2#page=14)
 - [Understand which views the test actually holds out](https://decodellms.com/papers/nerf#paper-6) — [§6.1–6.3 · Table 1 · Appendix A · PDF p. 10](https://arxiv.org/pdf/2003.08934v2#page=10)
+- [How much of a distant surface reaches the camera?](https://decodellms.com/papers/nerf#paper-7) — [Method · §4 · Equations 1–3 · PDF p. 6](https://arxiv.org/pdf/2003.08934v2#page=6)
 
 ### [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://decodellms.com/papers/vit)
 
@@ -471,6 +485,7 @@ Everyday example · [Can you recognize a bird from puzzle pieces?](https://decod
 - [Measure how scale changes the useful model size](https://decodellms.com/papers/vit#paper-3) — [§4.1 and §4.3 · Figures 3–4 · Appendix D.1, Table 5 · PDF p. 15](https://arxiv.org/pdf/2010.11929v2#page=15)
 - [Compare pure, hybrid, and convolutional models](https://decodellms.com/papers/vit#paper-4) — [§4.2 and §4.4 · Tables 1–2 · Figure 5 · PDF p. 7](https://arxiv.org/pdf/2010.11929v2#page=7)
 - [Inspect what the model learned about flat images](https://decodellms.com/papers/vit#paper-5) — [§4.5 · Figures 6–7 · Appendix D.3–D.4 · PDF p. 8](https://arxiv.org/pdf/2010.11929v2#page=8)
+- [What does doubling the image width cost?](https://decodellms.com/papers/vit#paper-6) — [Method · §3.2 · Appendix B.1 · PDF p. 4](https://arxiv.org/pdf/2010.11929v2#page=4)
 
 ### [ImageNet Classification with Deep Convolutional Neural Networks](https://decodellms.com/papers/alexnet)
 
@@ -484,6 +499,7 @@ Everyday example · [How do little lines turn into a landscape?](https://decodel
 - [See what the first filters learned](https://decodellms.com/papers/alexnet#paper-4) — [Sections 5 and 6.1 · Figure 3 · PDF p. 6](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=6)
 - [Read predictions and neighbors as different tests](https://decodellms.com/papers/alexnet#paper-5) — [Section 6.1 · Figure 4 · PDF p. 8](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=8)
 - [Separate years, splits and model counts when reading the scores](https://decodellms.com/papers/alexnet#paper-6) — [Section 6 · Tables 1–2 · PDF p. 7](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7)
+- [Can the answer be wrong and still make the shortlist?](https://decodellms.com/papers/alexnet#paper-7) — [Method · Section 6 · Tables 1–2 · PDF p. 7](https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7)
 
 ### [Histograms of Oriented Gradients for Human Detection](https://decodellms.com/papers/hog)
 
@@ -496,6 +512,7 @@ Everyday example · [Can you recognize a walker in a silhouette?](https://decode
 - [Choose how much neighborhood one block captures](https://decodellms.com/papers/hog#paper-3) — [§6.4 · Figures 4c–d and 5 · PDF p. 5](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=5)
 - [Train on false positives before measuring recall](https://decodellms.com/papers/hog#paper-4) — [§4 · Figure 2 · PDF p. 3](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=3)
 - [Read the error curves and the learned weights](https://decodellms.com/papers/hog#paper-5) — [§5–6.7 · Figures 3 and 6 · PDF p. 4](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=4)
+- [Can a diagonal edge vote in two directions?](https://decodellms.com/papers/hog#paper-6) — [Method · §3 · Figure 1 · PDF p. 2](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=2)
 
 ### [Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks](https://decodellms.com/papers/faster-rcnn)
 
@@ -509,6 +526,7 @@ Everyday example · [Where should you look for the sun?](https://decodellms.com/
 - [Bring the two stages onto a common backbone](https://decodellms.com/papers/faster-rcnn#paper-4) — [§3.2–3.3 · 4-step alternating training · PDF p. 6](https://arxiv.org/pdf/1506.01497v3#page=6)
 - [Determine whether the shortlist still reaches the objects](https://decodellms.com/papers/faster-rcnn#paper-5) — [§4.1 · Figure 4 · Tables 2 and 10 · PDF p. 10](https://arxiv.org/pdf/1506.01497v3#page=10)
 - [Separate speed, dataset scale and detection accuracy](https://decodellms.com/papers/faster-rcnn#paper-6) — [§4.1–4.3 · Figures 5–6 · Tables 5 and 11 · PDF p. 8](https://arxiv.org/pdf/1506.01497v3#page=8)
+- [Can a better classifier rescue a missing proposal?](https://decodellms.com/papers/faster-rcnn#paper-7) — [Method · §4.1 · Figure 4 · Tables 2 and 10 · PDF p. 10](https://arxiv.org/pdf/1506.01497v3#page=10)
 
 ## Reinforcement Learning
 
@@ -523,6 +541,7 @@ Everyday example · [How much should one good catch change your game?](https://d
 - [What does optimizing the policy also involve?](https://decodellms.com/papers/ppo#paper-3) — [§3 and §5 · Equation 9 and Algorithm 1 · PDF p. 5](https://arxiv.org/pdf/1707.06347v2#page=5)
 - [What if you penalize overall change instead?](https://decodellms.com/papers/ppo#paper-4) — [§2.2 and §4 · Equations 3–5 and 8 · PDF p. 4](https://arxiv.org/pdf/1707.06347v2#page=4)
 - [What changes when success means learning sooner?](https://decodellms.com/papers/ppo#paper-5) — [§6.2–6.4 · Figures 3–4 and Table 2 · PDF p. 8](https://arxiv.org/pdf/1707.06347v2#page=8)
+- [When does a good action stop earning extra credit?](https://decodellms.com/papers/ppo#paper-6) — [Method · §2–3 · Equations 1–7 · PDF p. 3](https://arxiv.org/pdf/1707.06347v2#page=3)
 
 ### [Playing Atari with Deep Reinforcement Learning](https://decodellms.com/papers/dqn)
 
@@ -535,6 +554,7 @@ Everyday example · [Which turn should the delivery robot take?](https://decodel
 - [Who tried the move and who gets credit?](https://decodellms.com/papers/dqn#paper-3) — [§4 · Algorithm 1 · PDF p. 5](https://arxiv.org/pdf/1312.5602v1#page=5)
 - [What made the seven-game experiment comparable?](https://decodellms.com/papers/dqn#paper-4) — [§5–5.2 · Figures 2–3 · PDF p. 6](https://arxiv.org/pdf/1312.5602v1#page=6)
 - [How much did the result vary by game?](https://decodellms.com/papers/dqn#paper-5) — [§5.3 · Table 1 · PDF p. 8](https://arxiv.org/pdf/1312.5602v1#page=8)
+- [When should the next score disappear?](https://decodellms.com/papers/dqn#paper-6) — [Method · §2 · Equations 1–3 · PDF p. 3](https://arxiv.org/pdf/1312.5602v1#page=3)
 
 ### [Dream to Control: Learning Behaviors by Latent Imagination](https://decodellms.com/papers/dreamer)
 
@@ -547,6 +567,7 @@ Everyday example · [Can a robot practice without moving?](https://decodellms.co
 - [How can a future imagined reward change an early push?](https://decodellms.com/papers/dreamer#paper-3) — [§3 · Equations 3 and 7–8 · PDF p. 5](https://arxiv.org/pdf/1912.01603v3#page=5)
 - [Why learn an actor if the model can already plan?](https://decodellms.com/papers/dreamer#paper-4) — [§2–3, §6 and Appendix D · Figures 4 and 10 · PDF p. 17](https://arxiv.org/pdf/1912.01603v3#page=17)
 - [Which parts of the evidence concern experience, compute or representation?](https://decodellms.com/papers/dreamer#paper-5) — [§6 · Figures 6 and 8 · PDF p. 8](https://arxiv.org/pdf/1912.01603v3#page=8)
+- [How much trust goes to a longer imagined path?](https://decodellms.com/papers/dreamer#paper-6) — [Method · §3 · Equations 4–6 and Figure 4 · PDF p. 4](https://arxiv.org/pdf/1912.01603v3#page=4)
 
 ### [Mastering the game of Go with deep neural networks and tree search](https://decodellms.com/papers/alphago)
 
@@ -560,6 +581,7 @@ Everyday example · [Which move deserves a closer look?](https://decodellms.com/
 - [How do asynchronous search and hardware work together?](https://decodellms.com/papers/alphago#paper-4) — [Methods · Figure 4c and Extended Data Tables 8, 10–11 · PDF p. 7](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=7)
 - [What does a move analysis reveal that a match score cannot?](https://decodellms.com/papers/alphago#paper-5) — [Figures 4a–b and 5 · Extended Data Tables 6–7 · PDF p. 4](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=4)
 - [Which matches support the headline result?](https://decodellms.com/papers/alphago#paper-6) — [Figure 6 and Extended Data Table 1 · PDF p. 10](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=10)
+- [Can search overturn a favorite opening?](https://decodellms.com/papers/alphago#paper-7) — [Method · Figure 3 · Methods, Search algorithm · PDF p. 7](https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=7)
 
 ### [Asynchronous Methods for Deep Reinforcement Learning](https://decodellms.com/papers/a3c)
 
@@ -572,6 +594,7 @@ Everyday example · [Can three couriers teach each other on the go?](https://dec
 - [What helps many workers share one optimizer?](https://decodellms.com/papers/a3c#paper-3) — [Section 4 and Supplementary Section 7 · Figures 2, S5, S11 · PDF p. 11](https://arxiv.org/pdf/1602.01783v2#page=11)
 - [Did more workers save steps or only time?](https://decodellms.com/papers/a3c#paper-4) — [Section 5.5 · Table 2 · Figures 3–4 and S9–S10 · PDF p. 8](https://arxiv.org/pdf/1602.01783v2#page=8)
 - [Where did the benchmark evidence travel?](https://decodellms.com/papers/a3c#paper-5) — [Sections 5.1–5.4 · Table 1 and Figures S6–S8 · PDF p. 5](https://arxiv.org/pdf/1602.01783v2#page=5)
+- [How does tomorrow’s reward reach today’s move?](https://decodellms.com/papers/a3c#paper-6) — [Method · Section 4 and Supplementary Algorithms S1–S3 · PDF p. 14](https://arxiv.org/pdf/1602.01783v2#page=14)
 
 ## AI Foundations
 
@@ -588,6 +611,7 @@ Everyday example · [How can a weather station send shorter reports?](https://de
 - [What changes when signals are continuous?](https://decodellms.com/papers/shannon#paper-5) — [§§19–24 · Table I · Theorem 16 · PDF p. 40](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=40)
 - [How much can a noisy analog radio carry?](https://decodellms.com/papers/shannon#paper-6) — [§§24–26 · Theorems 16–17 and 19–20 · PDF p. 43](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=43)
 - [How many bits buy an acceptable reconstruction?](https://decodellms.com/papers/shannon#paper-7) — [§§27–29 · Theorems 21–23 · PDF p. 50](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=50)
+- [How many questions locate a parcel?](https://decodellms.com/papers/shannon#paper-8) — [Method · §§12–16 · Theorems 10–11 · PDF p. 20](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=20)
 
 ### [Learning Representations by Back-Propagating Errors](https://decodellms.com/papers/backprop)
 
@@ -600,6 +624,7 @@ Everyday example · [Which knob should you turn?](https://decodellms.com/papers/
 - [Why start with different weights, and why use momentum?](https://decodellms.com/papers/backprop#paper-3) — [Equations 8–9 · Figure 1 · PDF p. 3](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3)
 - [Read the family-tree experiment as a generalization test](https://decodellms.com/papers/backprop#paper-4) — [Figures 2–4 · PDF p. 3](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3)
 - [Reuse one weight over several time steps](https://decodellms.com/papers/backprop#paper-5) — [Figure 5 · Equations 5–7 · PDF p. 3](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3)
+- [Should a shared dial turn left or right?](https://decodellms.com/papers/backprop#paper-6) — [Method · Equations 5–7 · PDF p. 3](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3)
 
 ### [A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence](https://decodellms.com/papers/dartmouth)
 
@@ -613,6 +638,7 @@ Everyday example · [Could a machine fetch your library book?](https://decodellm
 - [Compare the four proposed investigations](https://decodellms.com/papers/dartmouth#paper-4) — [Individual research statements · PDF sheets 8–19 · PDF p. 8](https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=8)
 - [What would count as a successful improvement?](https://decodellms.com/papers/dartmouth#paper-5) — [Topics 5–7 · self-improvement, abstractions and randomness · PDF p. 4](https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=4)
 - [Read the budget as part of the proposed research design](https://decodellms.com/papers/dartmouth#paper-6) — [Estimated Expenses · original proposal · PDF p. 7](https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=7)
+- [How could you tell a rule from a memorized list?](https://decodellms.com/papers/dartmouth#paper-7) — [Method · Topics 5–7 · self-improvement, abstractions and randomness · PDF p. 4](https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=4)
 
 ### [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://decodellms.com/papers/lottery)
 
@@ -627,6 +653,7 @@ Everyday example · [Could a smaller band learn the same song?](https://decodell
 - [Which knobs affect the result in the smaller networks?](https://decodellms.com/papers/lottery#paper-5) — [Appendices G–H · Figures 26–37 · PDF p. 25](https://arxiv.org/pdf/1803.03635v5#page=25)
 - [Why did deeper networks need a modified training schedule?](https://decodellms.com/papers/lottery#paper-6) — [Section 4 and Appendix I · Figures 7–8 and 38–45 · PDF p. 8](https://arxiv.org/pdf/1803.03635v5#page=8)
 - [Count the cost of finding the ticket separately](https://decodellms.com/papers/lottery#paper-7) — [Sections 5–6 · Appendix E, Figure 14 · PDF p. 9](https://arxiv.org/pdf/1803.03635v5#page=9)
+- [Which weights survive two pruning rounds?](https://decodellms.com/papers/lottery#paper-8) — [Method · Section 2 · Figures 3–4 and Appendices B–D · PDF p. 4](https://arxiv.org/pdf/1803.03635v5#page=4)
 
 ### [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://decodellms.com/papers/perceptron)
 
@@ -640,6 +667,7 @@ Everyday example · [Should you pack an umbrella?](https://decodellms.com/papers
 - [Can it remember arbitrary flashes without learning a category?](https://decodellms.com/papers/perceptron#paper-4) — [Ideal environment · Figures 7–10 · PDF p. 79](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=79)
 - [When can classification carry over to new shapes?](https://decodellms.com/papers/perceptron#paper-5) — [Differentiated environment · Equations 9–11 · Figure 11 · PDF p. 83](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=83)
 - [How could a response encode more than one property?](https://decodellms.com/papers/perceptron#paper-6) — [Bivalent systems · Figure 12 · conclusions on PDF pp. 86–87 · PDF p. 85](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=85)
+- [Can a changed picture reuse a learned response?](https://decodellms.com/papers/perceptron#paper-7) — [Method · Fixed thresholds · Equations 1–2 · Figures 4–6 · PDF p. 75](https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=75)
 
 ## Language Models
 
@@ -655,6 +683,7 @@ Everyday example · [What word did the rain wash away?](https://decodellms.com/p
 - [Teach the reader to withhold an answer](https://decodellms.com/papers/bert#paper-4) — [§4.2–4.3 · Tables 2–3 · PDF p. 7](https://arxiv.org/pdf/1810.04805v2#page=7)
 - [How broadly did the same encoder transfer?](https://decodellms.com/papers/bert#paper-5) — [§4.1 and §4.4 · Tables 1 and 4 · PDF p. 6](https://arxiv.org/pdf/1810.04805v2#page=6)
 - [Choose between updating the encoder and freezing it](https://decodellms.com/papers/bert#paper-6) — [§5.2–5.3 · Tables 6–7 · PDF p. 9](https://arxiv.org/pdf/1810.04805v2#page=9)
+- [Should the reader point to a word or abstain?](https://decodellms.com/papers/bert#paper-7) — [Method · §4.2–4.3 · Tables 2–3 · PDF p. 7](https://arxiv.org/pdf/1810.04805v2#page=7)
 
 ### [Language Models are Few-Shot Learners](https://decodellms.com/papers/gpt3)
 
@@ -670,6 +699,7 @@ Everyday example · [What belongs after “fox”?](https://decodellms.com/paper
 - [A convincing continuation can still change the facts](https://decodellms.com/papers/gpt3#paper-6) — [§§3.9.4–3.9.6 · Tables 3.11–3.12 and Figure 3.17 · PDF p. 27](https://arxiv.org/pdf/2005.14165v4#page=27)
 - [Audit what was already in the training set](https://decodellms.com/papers/gpt3#paper-7) — [§§4–5 · Figures 4.1–4.2 and Appendix C · PDF p. 32](https://arxiv.org/pdf/2005.14165v4#page=32)
 - [Scale leaves questions about bias, misuse and cost](https://decodellms.com/papers/gpt3#paper-8) — [§§6.1–6.3 · Figure 6.1 and Tables 6.1–6.2 · PDF p. 39](https://arxiv.org/pdf/2005.14165v4#page=39)
+- [Did the examples teach the label convention?](https://decodellms.com/papers/gpt3#paper-9) — [Method · §§3.9.1–3.9.3 · Tables 3.9–3.10 and Figure 3.12 · PDF p. 23](https://arxiv.org/pdf/2005.14165v4#page=23)
 
 ### [Language Models are Unsupervised Multitask Learners](https://decodellms.com/papers/gpt2)
 
@@ -682,6 +712,7 @@ Everyday example · [How does a phone finish a sentence?](https://decodellms.com
 - [Why is filling in a blank different from continuing a passage?](https://decodellms.com/papers/gpt2#paper-3) — [§§3.2–3.5 · Figures 2–3 · PDF p. 6](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6)
 - [What transfers poorly even with useful prompts?](https://decodellms.com/papers/gpt2#paper-4) — [§§3.6–3.8, 4 · Tables 4–5 and Figure 4 · PDF p. 7](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=7)
 - [How did the authors look for repeated text?](https://decodellms.com/papers/gpt2#paper-5) — [§4 · Table 6 and Appendix A Figure 5 · PDF p. 13](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=13)
+- [Can the words after a gap change the best guess?](https://decodellms.com/papers/gpt2#paper-6) — [Method · §§3.2–3.5 · Figures 2–3 · PDF p. 6](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6)
 
 ### [Improving Language Understanding by Generative Pre-Training](https://decodellms.com/papers/gpt1)
 
@@ -872,6 +903,7 @@ Everyday example · [Could you learn two words without a dictionary?](https://de
 - [Distant words get fewer chances to teach](https://decodellms.com/papers/word2vec#paper-3) — [§3.2 · Figure 1 · PDF p. 4](https://arxiv.org/pdf/1301.3781v3#page=4)
 - [Where did extra training time pay off?](https://decodellms.com/papers/word2vec#paper-4) — [§4.2–4.4 · Tables 2, 5 and 6 · PDF p. 8](https://arxiv.org/pdf/1301.3781v3#page=8)
 - [Analogy and sentence completion test different skills](https://decodellms.com/papers/word2vec#paper-5) — [§§4.1, 4.5, 5 · Tables 1, 7 and 8 · PDF p. 9](https://arxiv.org/pdf/1301.3781v3#page=9)
+- [How often does a distant word join the lesson?](https://decodellms.com/papers/word2vec#paper-6) — [Method · §3.2 · Figure 1 · PDF p. 4](https://arxiv.org/pdf/1301.3781v3#page=4)
 
 ### [GloVe: Global Vectors for Word Representation](https://decodellms.com/papers/glove)
 
@@ -884,6 +916,8 @@ Everyday example · [Why does “solid” help distinguish ice from steam?](http
 - [What changes when counts are collected first?](https://decodellms.com/papers/glove#paper-3) — [§§3.1–3.2 · Equations 10–21 · PDF p. 5](https://aclanthology.org/D14-1162.pdf#page=5)
 - [Corpus, window and width move different scores](https://decodellms.com/papers/glove#paper-4) — [§§4.2, 4.4–4.7 · Figures 2–4 and Table 2 · PDF p. 9](https://aclanthology.org/D14-1162.pdf#page=9)
 - [Similar words and useful features are separate tests](https://decodellms.com/papers/glove#paper-5) — [§§4.1–4.3 · Tables 3–4 · PDF p. 8](https://aclanthology.org/D14-1162.pdf#page=8)
+- [Which clue separates two words?](https://decodellms.com/papers/glove#paper-6) — [Method · §3 · Equations 3–8 and Table 1 · PDF p. 3](https://aclanthology.org/D14-1162.pdf#page=3)
+- [Can a popular word win on counts alone?](https://decodellms.com/papers/glove#paper-7) — [Method · §3 · Equations 3–8 and Table 1 · PDF p. 3](https://aclanthology.org/D14-1162.pdf#page=3)
 
 ### [Deep Contextualized Word Representations](https://decodellms.com/papers/elmo)
 
@@ -896,6 +930,8 @@ Everyday example · [What does “play” mean tonight?](https://decodellms.com/
 - [How do you test what a layer knows?](https://decodellms.com/papers/elmo#paper-3) — [§5.3 · Tables 4–6 · PDF p. 7](https://arxiv.org/pdf/1802.05365v2#page=7)
 - [Pretraining changes how much labeled data you need](https://decodellms.com/papers/elmo#paper-4) — [§§3.4, 5.4–5.5 · Figures 1–2 and Appendix Table 7 · PDF p. 8](https://arxiv.org/pdf/1802.05365v2#page=8)
 - [Read the six task scores in their own units](https://decodellms.com/papers/elmo#paper-5) — [§4 · Table 1 · PDF p. 5](https://arxiv.org/pdf/1802.05365v2#page=5)
+- [How does a task choose a blend of layers?](https://decodellms.com/papers/elmo#paper-6) — [Method · §§3.2–3.3, 5.1–5.2 · Equation 1 and Tables 2–3 · PDF p. 6](https://arxiv.org/pdf/1802.05365v2#page=6)
+- [What if the word stays the same but the sentence changes?](https://decodellms.com/papers/elmo#paper-7) — [Method · §§3.1–3.4 · Appendix A · PDF p. 4](https://arxiv.org/pdf/1802.05365v2#page=4)
 
 ## Fine-Tuning
 
@@ -910,6 +946,8 @@ Everyday example · [Can you customize a cookbook without reprinting it?](https:
 - [Optimizer memory, stored changes and latency differ](https://decodellms.com/papers/lora#paper-3) — [§§3, 4.1–4.2 · Table 1 and footnotes 4–5 · PDF p. 5](https://arxiv.org/pdf/2106.09685v2#page=5)
 - [How the comparisons span classification and generation](https://decodellms.com/papers/lora#paper-4) — [§§5.1–5.5 · Tables 2–4 and Figure 2 · PDF p. 8](https://arxiv.org/pdf/2106.09685v2#page=8)
 - [Which directions does a small correction recover?](https://decodellms.com/papers/lora#paper-5) — [§§7.2–7.3 · Figures 3–4 and Table 7 · PDF p. 11](https://arxiv.org/pdf/2106.09685v2#page=11)
+- [Where do the trainable numbers go?](https://decodellms.com/papers/lora#paper-6) — [Method · §§3, 4.1–4.2 · Table 1 and footnotes 4–5 · PDF p. 5](https://arxiv.org/pdf/2106.09685v2#page=5)
+- [When does a wider adapter stop saving space?](https://decodellms.com/papers/lora#paper-7) — [Method · §§4.2, 7.1–7.2 · Tables 5–6 · PDF p. 10](https://arxiv.org/pdf/2106.09685v2#page=10)
 
 ### [QLoRA: Efficient Finetuning of Quantized LLMs](https://decodellms.com/papers/qlora)
 
@@ -1006,6 +1044,7 @@ Everyday example · [Which caption belongs in the photo album?](https://decodell
 - [Will the accuracy travel to new photos?](https://decodellms.com/papers/clip#paper-5) — [§3.3 · Figures 14–15 · PDF p. 15](https://arxiv.org/pdf/2103.00020v1#page=15)
 - [What did the evaluation rule out?](https://decodellms.com/papers/clip#paper-6) — [§4 · Table 2 and §5 · PDF p. 17](https://arxiv.org/pdf/2103.00020v1#page=17)
 - [How a label list changes who gets hurt](https://decodellms.com/papers/clip#paper-7) — [§7 · Table 7 · PDF p. 22](https://arxiv.org/pdf/2103.00020v1#page=22)
+- [How many wrong captions come free with a batch?](https://decodellms.com/papers/clip#paper-8) — [Method · Figure 3 · §§2.4–2.5 · PDF p. 4](https://arxiv.org/pdf/2103.00020v1#page=4)
 
 ### [Flamingo: a Visual Language Model for Few-Shot Learning](https://decodellms.com/papers/flamingo)
 
@@ -1021,6 +1060,7 @@ Everyday example · [What fills the gap under a photo?](https://decodellms.com/p
 - [Format examples, choose support, and score only the answer](https://decodellms.com/papers/flamingo#paper-6) — [§3.3 · Figures 1 and 8 · §4.1.3 · PDF p. 16](https://arxiv.org/pdf/2204.14198v1#page=16)
 - [Interpret the benchmarks and architecture ablations](https://decodellms.com/papers/flamingo#paper-7) — [§4.1–4.4 · Figures 2 and 9 · Tables 3, 6 and 7 · PDF p. 22](https://arxiv.org/pdf/2204.14198v1#page=22)
 - [Check what the answer actually comes from](https://decodellms.com/papers/flamingo#paper-8) — [§5–6 · Figures 10–13 · Table 8 · Appendix B · PDF p. 34](https://arxiv.org/pdf/2204.14198v1#page=34)
+- [Which photo can a question read directly?](https://decodellms.com/papers/flamingo#paper-9) — [Method · §3 · Equation 1 · §3.1.3 · Figure 6 · PDF p. 13](https://arxiv.org/pdf/2204.14198v1#page=13)
 
 ### [Visual Instruction Tuning](https://decodellms.com/papers/llava)
 
@@ -1115,6 +1155,7 @@ Everyday example · [Can a 90% success rate hide a problem?](https://decodellms.
 - [The three products showed different error patterns](https://decodellms.com/papers/shades#paper-3) — [§4.4–4.5 · Table 4 · PDF p. 9](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9)
 - [What did the more consistent photos test?](https://decodellms.com/papers/shades#paper-4) — [§4.4, §4.7 · Table 5 · PDF p. 10](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=10)
 - [What a confidence score could and could not reveal](https://decodellms.com/papers/shades#paper-5) — [§4.6–5 · Figure 4 · PDF p. 11](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11)
+- [What does a single overall rate conceal?](https://decodellms.com/papers/shades#paper-6) — [Method · §4.2–4.4 · Table 4 · Supplement Tables 1–2 · PDF p. 9](https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9)
 
 ### [Datasheets for Datasets](https://decodellms.com/papers/datasheets)
 
@@ -1127,6 +1168,7 @@ Everyday example · [Where did all the owls go?](https://decodellms.com/papers/d
 - [Reconstruct the movie-review example](https://decodellms.com/papers/datasheets#paper-3) — [Appendix · Figures 1–3 · PDF p. 17](https://arxiv.org/pdf/1803.09010v8#page=17)
 - [Distribution and maintenance matter after publication](https://decodellms.com/papers/datasheets#paper-4) — [§3.6–3.7 · Appendix, Figures 3–4 · PDF p. 9](https://arxiv.org/pdf/1803.09010v8#page=9)
 - [Use unknowns to improve the next release](https://decodellms.com/papers/datasheets#paper-5) — [§3.5, §4 · Impact and challenges · PDF p. 10](https://arxiv.org/pdf/1803.09010v8#page=10)
+- [Why count contributors as well as recordings?](https://decodellms.com/papers/datasheets#paper-6) — [Method · §3.1–3.3 · Motivation, composition and collection · PDF p. 5](https://arxiv.org/pdf/1803.09010v8#page=5)
 
 ### [Model Cards for Model Reporting](https://decodellms.com/papers/cards)
 
@@ -1139,6 +1181,8 @@ Everyday example · [Would this parcel scanner work on the night shift?](https:/
 - [How much evidence is there for a difference?](https://decodellms.com/papers/cards#paper-3) — [§4.4.3, §4.7, §5.1 · Figure 2 · PDF p. 7](https://arxiv.org/pdf/1810.03993v2#page=7)
 - [A rating curve can test separation without choosing a threshold](https://decodellms.com/papers/cards#paper-4) — [§4.4.2, §5.2 · Figure 3 · PDF p. 8](https://arxiv.org/pdf/1810.03993v2#page=8)
 - [Make room for missing evidence and ethical questions](https://decodellms.com/papers/cards#paper-5) — [§4.3–4.9, §6 · PDF p. 6](https://arxiv.org/pdf/1810.03993v2#page=6)
+- [Which question does the denominator answer?](https://decodellms.com/papers/cards#paper-6) — [Method · §4.4.1 · Classification systems · PDF p. 5](https://arxiv.org/pdf/1810.03993v2#page=5)
+- [Does the same percentage mean the same certainty?](https://decodellms.com/papers/cards#paper-7) — [Method · §4.4.3, §4.7, §5.1 · Figure 2 · PDF p. 7](https://arxiv.org/pdf/1810.03993v2#page=7)
 
 ### [The Mythos of Model Interpretability](https://decodellms.com/papers/mythos)
 
@@ -1151,6 +1195,8 @@ Everyday example · [Should you trust a frost warning?](https://decodellms.com/p
 - [An explanation may be informative without replaying the model](https://decodellms.com/papers/mythos#paper-3) — [§3.2.1–3.2.4 · Figure 2 · PDF p. 6](https://arxiv.org/pdf/1606.03490v3#page=6)
 - [An association can break when someone acts on it](https://decodellms.com/papers/mythos#paper-4) — [§2.2–2.3 · PDF p. 3](https://arxiv.org/pdf/1606.03490v3#page=3)
 - [Make a claim someone can check](https://decodellms.com/papers/mythos#paper-5) — [§4.1–4.3 · PDF p. 7](https://arxiv.org/pdf/1606.03490v3#page=7)
+- [Can a person reproduce the decision?](https://decodellms.com/papers/mythos#paper-6) — [Method · §3.1.1–3.1.3 · PDF p. 4](https://arxiv.org/pdf/1606.03490v3#page=4)
+- [Could two explanations fit the same predictions?](https://decodellms.com/papers/mythos#paper-7) — [Method · §3.2.1–3.2.4 · Figure 2 · PDF p. 6](https://arxiv.org/pdf/1606.03490v3#page=6)
 
 ### [Fairness and Abstraction in Sociotechnical Systems](https://decodellms.com/papers/abstraction)
 
@@ -1163,6 +1209,7 @@ Everyday example · [Do equal room bookings mean equal access?](https://decodell
 - [Keep disagreement about values visible](https://decodellms.com/papers/abstraction#paper-3) — [§2.3 and §3.3 · PDF p. 3](https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=3)
 - [Measure what changes after deployment](https://decodellms.com/papers/abstraction#paper-4) — [§2.4 and §3.4 · PDF p. 4](https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=4)
 - [Compare the model with changes to the institution](https://decodellms.com/papers/abstraction#paper-5) — [§2.5, §3.5 and proposed process · PDF p. 8](https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=8)
+- [Who disappears before a waiting-time score is calculated?](https://decodellms.com/papers/abstraction#paper-6) — [Method · §2.1 and §3.1 · PDF p. 2](https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=2)
 
 ## Meta-Learning
 
@@ -1177,6 +1224,7 @@ Everyday example · [Which workshop made the mystery tile?](https://decodellms.c
 - [What exactly does a training episode optimize?](https://decodellms.com/papers/matching#paper-3) — [§2.2 · Equation 2 · PDF p. 4](https://arxiv.org/pdf/1606.04080v2#page=4)
 - [When did full context and more examples help?](https://decodellms.com/papers/matching#paper-4) — [§4.1.1–4.1.2 · Tables 1–3 · PDF p. 7](https://arxiv.org/pdf/1606.04080v2#page=7)
 - [Does the same scheme work when the examples are sentences?](https://decodellms.com/papers/matching#paper-5) — [§4.1.3 · One-shot language modeling · PDF p. 8](https://arxiv.org/pdf/1606.04080v2#page=8)
+- [Can two weaker matches beat the closest picture?](https://decodellms.com/papers/matching#paper-6) — [Method · §2.1–2.1.1 · Equation 1 and Figure 1 · PDF p. 2](https://arxiv.org/pdf/1606.04080v2#page=2)
 
 ### [Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks](https://decodellms.com/papers/maml)
 
@@ -1189,6 +1237,7 @@ Everyday example · [Where should a sailing school keep its boat?](https://decod
 - [What does the sine-wave trial actually test?](https://decodellms.com/papers/maml#paper-3) — [§5.1 · Figures 2–3 and Appendix C Table 2 · PDF p. 6](https://arxiv.org/pdf/1703.03400v3#page=6)
 - [How does fast adaptation show up in image recognition?](https://decodellms.com/papers/maml#paper-4) — [§5.2 · Table 1 · PDF p. 7](https://arxiv.org/pdf/1703.03400v3#page=7)
 - [What replaces the support examples for a controller?](https://decodellms.com/papers/maml#paper-5) — [§3.2 and §5.3 · Algorithm 3 and Figures 4–5 · PDF p. 8](https://arxiv.org/pdf/1703.03400v3#page=8)
+- [Is the best starting point the best final answer?](https://decodellms.com/papers/maml#paper-6) — [Method · §2.1–2.2 · Figure 1 and Algorithm 1 · PDF p. 2](https://arxiv.org/pdf/1703.03400v3#page=2)
 
 ### [Prototypical Networks for Few-shot Learning](https://decodellms.com/papers/proto)
 
@@ -1201,6 +1250,7 @@ Everyday example · [Which family does this seashell belong to?](https://decodel
 - [What does a training episode change?](https://decodellms.com/papers/proto#paper-3) — [§2.2 and §2.5–2.6 · Algorithm 1 · PDF p. 3](https://arxiv.org/pdf/1703.05175v2#page=3)
 - [Why can training with more choices help a five-way test?](https://decodellms.com/papers/proto#paper-4) — [§3.1–3.2 and Appendix B · Figure 2 and Table 5 · PDF p. 13](https://arxiv.org/pdf/1703.05175v2#page=13)
 - [Where does a prototype come from with zero labeled photographs?](https://decodellms.com/papers/proto#paper-5) — [§2.7 and §3.3 · Figure 1 and Table 3 · PDF p. 7](https://arxiv.org/pdf/1703.05175v2#page=7)
+- [Can a distant example move the class center?](https://decodellms.com/papers/proto#paper-6) — [Method · §2.2–2.3 · Equations 1–6 · PDF p. 3](https://arxiv.org/pdf/1703.05175v2#page=3)
 
 ### [Learning to learn by gradient descent by gradient descent](https://decodellms.com/papers/l2l)
 
@@ -1214,6 +1264,7 @@ Everyday example · [How far should you turn the brightness dial?](https://decod
 - [What transferred, and where did it fall short?](https://decodellms.com/papers/l2l#paper-4) — [Sections 3.1–3.3 · Figures 4–7 · PDF p. 6](https://arxiv.org/pdf/1606.04474v2#page=6)
 - [What do the image experiments reveal about the learned updates?](https://decodellms.com/papers/l2l#paper-5) — [Section 3.4 and Appendix B · Figures 8–13 · PDF p. 8](https://arxiv.org/pdf/1606.04474v2#page=8)
 - [How could a learned rule couple coordinates?](https://decodellms.com/papers/l2l#paper-6) — [Appendices D–E · Figures 14–15 · PDF p. 16](https://arxiv.org/pdf/1606.04474v2#page=16)
+- [Which optimizer would you teach from this run?](https://decodellms.com/papers/l2l#paper-7) — [Method · Sections 1–2 · Equations 1–3 and Figure 1 · PDF p. 3](https://arxiv.org/pdf/1606.04474v2#page=3)
 
 ### [Optimization as a Model for Few-Shot Learning](https://decodellms.com/papers/meta-lstm)
 
@@ -1227,6 +1278,7 @@ Everyday example · [What should you remember after seeing two leaves?](https://
 - [Which statistics can a new episode use?](https://decodellms.com/papers/meta-lstm#paper-4) — [Section 3.4 · Batch normalization · PDF p. 5](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=5)
 - [How did performance change with the adaptation budget?](https://decodellms.com/papers/meta-lstm#paper-5) — [Section 5.1 · Table 1 · PDF p. 8](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=8)
 - [What did the learned gates actually do?](https://decodellms.com/papers/meta-lstm#paper-6) — [Section 5.2 · Figure 3 · PDF p. 9](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=9)
+- [How much of an old weight should survive?](https://decodellms.com/papers/meta-lstm#paper-7) — [Method · Section 3.1 · Equations 1–2 · PDF p. 3](https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=3)
 
 ## Graph Neural Networks
 
@@ -1241,6 +1293,7 @@ Everyday example · [Can a citation help you classify a paper?](https://decodell
 - [How did the authors test different kinds of links?](https://decodellms.com/papers/gcn#paper-3) — [§5.1–5.2 · Table 1 · PDF p. 5](https://arxiv.org/pdf/1609.02907v4#page=5)
 - [What did the graph and renormalization each add?](https://decodellms.com/papers/gcn#paper-4) — [§6.1–6.2 · Tables 2–3 · PDF p. 7](https://arxiv.org/pdf/1609.02907v4#page=7)
 - [Sparse computation can still run out of memory](https://decodellms.com/papers/gcn#paper-5) — [§6.3–7.2 · Figure 2 · Appendix B · PDF p. 8](https://arxiv.org/pdf/1609.02907v4#page=8)
+- [How quickly can a clue travel down a chain?](https://decodellms.com/papers/gcn#paper-6) — [Method · §2.1–2.2 · Equations 3–8 · PDF p. 2](https://arxiv.org/pdf/1609.02907v4#page=2)
 
 ### [Inductive Representation Learning on Large Graphs](https://decodellms.com/papers/sage)
 
@@ -1253,6 +1306,7 @@ Everyday example · [How would you tag a brand-new post?](https://decodellms.com
 - [Learn the recipe even without community labels](https://decodellms.com/papers/sage#paper-3) — [§3.2 · Equation 1 · PDF p. 5](https://arxiv.org/pdf/1706.02216v4#page=5)
 - [Test both later nodes and wholly new graphs](https://decodellms.com/papers/sage#paper-4) — [§4.1–4.2 · Table 1 · PDF p. 7](https://arxiv.org/pdf/1706.02216v4#page=7)
 - [How far should the model look?](https://decodellms.com/papers/sage#paper-5) — [§4.3–5 · Figure 2 · Theorem 1 · PDF p. 8](https://arxiv.org/pdf/1706.02216v4#page=8)
+- [How many people does a two-hop sample reach?](https://decodellms.com/papers/sage#paper-6) — [Method · §3.1 · Algorithm 1 · Appendix A, Algorithm 2 · PDF p. 12](https://arxiv.org/pdf/1706.02216v4#page=12)
 
 ### [Graph Attention Networks](https://decodellms.com/papers/gat)
 
@@ -1265,6 +1319,7 @@ Everyday example · [Which delay matters most for your train?](https://decodellm
 - [Why use softmax for papers and sigmoid for proteins?](https://decodellms.com/papers/gat#paper-3) — [§3.1, §3.3 · Table 1 · PDF p. 6](https://arxiv.org/pdf/1710.10903v3#page=6)
 - [Read the citation and protein results together](https://decodellms.com/papers/gat#paper-4) — [§3.4 · Tables 2–3 · PDF p. 8](https://arxiv.org/pdf/1710.10903v3#page=8)
 - [What does the picture of attention show?](https://decodellms.com/papers/gat#paper-5) — [§3.4 · Figure 2 · §4 · PDF p. 9](https://arxiv.org/pdf/1710.10903v3#page=9)
+- [Can an unchanged neighbor lose attention?](https://decodellms.com/papers/gat#paper-6) — [Method · §2.1–2.2 · Equations 2, 4–6 · Figure 1 · PDF p. 4](https://arxiv.org/pdf/1710.10903v3#page=4)
 
 ### [How Powerful are Graph Neural Networks?](https://decodellms.com/papers/gin)
 
@@ -1277,6 +1332,7 @@ Everyday example · [How many people brought a chair?](https://decodellms.com/pa
 - [Construct a count-preserving sum](https://decodellms.com/papers/gin#paper-3) — [§4.1 · Lemma 5 and Corollary 6 · Appendix D · PDF p. 5](https://arxiv.org/pdf/1810.00826v3#page=5)
 - [Choose what information the summary retains](https://decodellms.com/papers/gin#paper-4) — [§5.1–5.4 · Figures 2–3 · Appendices F–H · PDF p. 6](https://arxiv.org/pdf/1810.00826v3#page=6)
 - [Read training curves beside test scores](https://decodellms.com/papers/gin#paper-5) — [§4.2, §7–7.1 · Figure 4 · Table 1 · PDF p. 9](https://arxiv.org/pdf/1810.00826v3#page=9)
+- [Can different bags produce the same sum?](https://decodellms.com/papers/gin#paper-6) — [Method · §4.1 · Lemma 5 and Corollary 6 · Appendix D · PDF p. 5](https://arxiv.org/pdf/1810.00826v3#page=5)
 
 ### [Learning Convolutional Neural Networks for Graphs](https://decodellms.com/papers/patchy-san)
 
@@ -1289,6 +1345,8 @@ Everyday example · [How can you compare two different street maps?](https://dec
 - [Why use a labeling heuristic and canonicalization?](https://decodellms.com/papers/patchy-san#paper-3) — [§4.3 · Theorems 1–2 · Figure 3 · PDF p. 5](https://arxiv.org/pdf/1605.05273v4#page=5)
 - [What makes field construction fast or slow?](https://decodellms.com/papers/patchy-san#paper-4) — [§5–6.1 · Figure 4 · PDF p. 6](https://arxiv.org/pdf/1605.05273v4#page=6)
 - [What do the learned field patterns show?](https://decodellms.com/papers/patchy-san#paper-5) — [§6.2–6.3 · Figure 5 · Tables 1–2 · PDF p. 7](https://arxiv.org/pdf/1605.05273v4#page=7)
+- [What if there are more neighbors than places?](https://decodellms.com/papers/patchy-san#paper-6) — [Method · §4.1–4.3 · Algorithms 1–4 · Figures 2–3 · PDF p. 4](https://arxiv.org/pdf/1605.05273v4#page=4)
+- [Why would exchanging two slots change the answer?](https://decodellms.com/papers/patchy-san#paper-7) — [Method · §4.3 · Theorems 1–2 · Figure 3 · PDF p. 5](https://arxiv.org/pdf/1605.05273v4#page=5)
 
 ## Alignment & Safety
 
@@ -1303,6 +1361,7 @@ Everyday example · [Which help-desk reply would you rather receive?](https://de
 - [Follow the training signal for one pair](https://decodellms.com/papers/dpo#paper-3) — [§4 · Equation 7 and the gradient in §4 · PDF p. 5](https://arxiv.org/pdf/2305.18290v3#page=5)
 - [Separate the controlled reward test from judged text quality](https://decodellms.com/papers/dpo#paper-4) — [§6 · Figures 2–3 and Appendix Figure 4 · PDF p. 7](https://arxiv.org/pdf/2305.18290v3#page=7)
 - [Does the evaluator favor the same writing as people?](https://decodellms.com/papers/dpo#paper-5) — [§6.4 · Table 2 and Appendix Figure 5 · PDF p. 10](https://arxiv.org/pdf/2305.18290v3#page=10)
+- [Can a preferred reply lose probability and still gain ground?](https://decodellms.com/papers/dpo#paper-6) — [Method · §4 · Equation 7 and the gradient in §4 · PDF p. 5](https://arxiv.org/pdf/2305.18290v3#page=5)
 
 ### [Training language models to follow instructions with human feedback](https://decodellms.com/papers/instructgpt)
 
@@ -1445,6 +1504,7 @@ Everyday example · [How many cupcakes should you pack?](https://decodellms.com/
 - [Test whether the steps, length or style carry the gain](https://decodellms.com/papers/cot#paper-3) — [§§3.3–3.4 · Figures 5–6 and Appendix Figure 11 · PDF p. 6](https://arxiv.org/pdf/2201.11903v6#page=6)
 - [Extend a worked procedure beyond the demonstration length](https://decodellms.com/papers/cot#paper-4) — [§§4–5 · Figures 7–8 and Tables 4–5 · PDF p. 8](https://arxiv.org/pdf/2201.11903v6#page=8)
 - [Audit skipped steps, misunderstood questions and lucky answers](https://decodellms.com/papers/cot#paper-5) — [Appendices B and D · Figures 9–10 and Tables 8–11 · PDF p. 16](https://arxiv.org/pdf/2201.11903v6#page=16)
+- [Can the right total hide two wrong steps?](https://decodellms.com/papers/cot#paper-6) — [Method · Appendices B and D · Figures 9–10 and Tables 8–11 · PDF p. 16](https://arxiv.org/pdf/2201.11903v6#page=16)
 
 ### [Large Language Models are Zero-Shot Reasoners](https://decodellms.com/papers/zero-shot-cot)
 
@@ -1530,6 +1590,7 @@ Everyday example · [How would you spend a fixed study budget?](https://decodell
 - [Do the averages hide tasks that got worse?](https://decodellms.com/papers/chinchilla#paper-10) — [§§4.2.2 and 4.2.4 · Figures 6–7 · Tables A6–A7 · PDF p. 11](https://arxiv.org/pdf/2203.15556v1#page=11)
 - [What makes two question-answering scores comparable?](https://decodellms.com/papers/chinchilla#paper-11) — [§§4.2.3–4.2.6 · Tables 7–9 · PDF p. 13](https://arxiv.org/pdf/2203.15556v1#page=13)
 - [What risks remain after a lower loss?](https://decodellms.com/papers/chinchilla#paper-12) — [§4.2.7, Table 10 · §5 · Appendices H.3 and I · PDF p. 15](https://arxiv.org/pdf/2203.15556v1#page=15)
+- [What can double when total work stays fixed?](https://decodellms.com/papers/chinchilla#paper-13) — [Method · §§1–2, Table 1 · Appendix F, Table A4 · PDF p. 3](https://arxiv.org/pdf/2203.15556v1#page=3)
 
 ### [Scaling Laws for Neural Language Models](https://decodellms.com/papers/scaling)
 
@@ -1546,6 +1607,7 @@ Everyday example · [Is another hour of practice worth it?](https://decodellms.c
 - [Why can a larger model need fewer updates?](https://decodellms.com/papers/scaling#paper-7) — [§§5.2–5.3, Equation 5.6 · Table 3 · Appendix D.6 · PDF p. 14](https://arxiv.org/pdf/2001.08361v1#page=14)
 - [Where is the best use of a fixed budget?](https://decodellms.com/papers/scaling#paper-8) — [§§6.1–6.2 · Appendix B, Equations B.3–B.17 · PDF p. 16](https://arxiv.org/pdf/2001.08361v1#page=16)
 - [Can these curves both keep falling?](https://decodellms.com/papers/scaling#paper-9) — [§6.3, Equations 6.6–6.8 · §§7–8 · Appendix C · PDF p. 17](https://arxiv.org/pdf/2001.08361v1#page=17)
+- [How many updates fit under one budget?](https://decodellms.com/papers/scaling#paper-10) — [Method · §§6.1–6.2 · Appendix B, Equations B.3–B.17 · PDF p. 16](https://arxiv.org/pdf/2001.08361v1#page=16)
 
 ### [Emergent Abilities of Large Language Models](https://decodellms.com/papers/emergent-abilities)
 
@@ -1624,6 +1686,8 @@ Everyday example · [What happens when the library shelf is empty?](https://deco
 - [What changed when the model learned from trajectories?](https://decodellms.com/papers/react#paper-3) — [§3.3 · Figure 3 and Appendix B.1 · PDF p. 7](https://arxiv.org/pdf/2210.03629v3#page=7)
 - [Check the provenance of an answer and of its label](https://decodellms.com/papers/react#paper-4) — [§3.3 · Table 2 and Appendix Figure 4 · PDF p. 14](https://arxiv.org/pdf/2210.03629v3#page=14)
 - [Track subgoals in simulated houses and storefronts](https://decodellms.com/papers/react#paper-5) — [§4 · Tables 3–4 and Appendix Figure 5 · PDF p. 8](https://arxiv.org/pdf/2210.03629v3#page=8)
+- [Which line can actually change the world?](https://decodellms.com/papers/react#paper-6) — [Method · §§2–3.2 · Figure 1 · PDF p. 4](https://arxiv.org/pdf/2210.03629v3#page=4)
+- [What survives a failed action?](https://decodellms.com/papers/react#paper-7) — [Method · §4 · Tables 3–4 and Appendix Figure 5 · PDF p. 8](https://arxiv.org/pdf/2210.03629v3#page=8)
 
 ### [Toolformer: Language Models Can Teach Themselves to Use Tools](https://decodellms.com/papers/toolformer)
 

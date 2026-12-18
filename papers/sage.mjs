@@ -9,6 +9,7 @@ export default {
     {
       heading:'A new post arrives',
       text:'A post titled “Hills after rain” could belong in trail running or gardening. The forum can read the title and see that some commenters also replied to older threads. Draw a point for each post and connect two posts when they share a commenter. Now the new post has two running neighbors and one gardening neighbor.\n\nThe phrase “Hills after rain” arrived after training. GraphSAGE learns a shared procedure that can build a feature list for a new post from its text and connections. That feature list can then help predict the community.',
+      after:'Imagine storing a row of numbers for every post the day training ends. When tomorrow’s post arrives, there is no row to look up. GraphSAGE solves that problem by learning how to fill in a row. The letters SAGE stand for **sample and aggregate**. The first operation picks nearby posts to read. The second combines their clues.\nThe link means only that someone commented on both posts. That person could easily enjoy running and growing vegetables. The network needs to learn how often those links actually help.',
       figure:{
         alt:'A new forum post links to three older posts through shared commenters.',
         label:'Neighbor to inspect',min:1,max:3,step:1,value:1,
@@ -34,7 +35,8 @@ export default {
     },
     {
       heading:'Sample neighbors in each round',
-      text:'Some popular posts link to hundreds of threads. Looking up all their neighbors and all of those neighbors’ neighbors soon gets expensive. GraphSAGE picks a limited number of neighbors at random for each layer. The new post needs only those sampled branches for the calculation.\n\nIf we pick three neighbors for the new post and three for each selected neighbor, we use up to nine second-hop slots. Two slots can lead to the same actual post when neighborhoods overlap. The slider keeps the selection order fixed so you can see exactly which branches are added.',
+      text:'Some popular posts link to hundreds of threads. Looking up all their neighbors and all of those neighbors’ neighbors soon gets expensive. GraphSAGE builds the description in rounds called **layers**. It picks a limited number of neighbors at random for each layer. The new post needs only those sampled branches for the calculation.\n\nIf we pick three neighbors for the new post and three for each selected neighbor, we use up to nine second-hop slots. Two slots can lead to the same actual post when neighborhoods overlap. The slider keeps the selection order fixed so you can see exactly which branches are added.',
+      after:'Set the sample size to two. The new post sends us to two older threads. Each of those sends us to two more, giving 2 × 2 = 4 second-hop slots. Increasing the sample by just one per round adds five slots at that outer edge. This multiplication is one reason to choose a budget before looking up the neighbors.',
       figure:{
         alt:'Two rounds of neighbor sampling form a tree. The sample size controls how many edges light up in each round.',
         label:'Sampled neighbors per round',min:1,max:3,step:1,value:2,h:264,
@@ -62,6 +64,7 @@ export default {
     {
       heading:'Turn those clues into a feature list',
       text:'The sampling step discovers what to look up. To compute a representation, start at the outermost posts and work back in. A selected neighbor in the first hop can already carry a summary of its own neighbors before it contributes to the new post.\n\nFor a one-layer calculation, give a nearby post 1 when it contains an explicit running cue and 0 otherwise. The sampled running clues [1, 0] have a mean of 0.50. If Hill repeats joins them, [1, 0, 1] has a mean of 0.67. This is the **mean aggregator**, which averages each feature separately.',
+      after:'Follow the mean as the sample grows. The first post alone points entirely toward running. Wet roots brings the average down to a half, then Hill repeats brings it back up. A zero records the absence of our chosen keyword. It gives no direct proof that the writer was discussing gardening.',
       figure:{
         alt:'Three possible running cues contribute to an average, which is combined with the new post’s own features.',
         label:'Neighbors included in the mean',min:1,max:3,step:1,value:2,h:218,
@@ -112,11 +115,11 @@ export default {
         note:'Toy transformation. The real model learns weights for all the components, applies a nonlinearity and rescales the result to length one.',
         readout:v=>'With the post clue fixed at 1, the transform gives 0.4 × 1 + 0.6 × '+(v/100).toFixed(2)+' = '+(.4+.006*v).toFixed(2)+'.'
       },
-      after:'The example weights 0.4 and 0.6 turn those two inputs into a 0.70 feature. If the only sampled thread were Wet roots, its running cue of 0 would reduce that feature to 0.40. A downstream classifier uses all the new features together. Changing the sample can change the prediction even though the title stayed the same.'
+      after:'The example weights 0.4 and 0.6 turn those two inputs into a 0.70 feature. If the only sampled thread were Wet roots, its running cue of 0 would reduce that feature to 0.40. A downstream classifier uses all the new features together. Changing the sample can change the prediction even though the title stayed the same.\nIf all the neighboring threads contain a running cue, the toy output reaches 1.00. Here 0.70 and 1.00 are internal measurements. To turn those measurements into a community prediction the model still needs a rule trained on examples with known communities.'
     },
     {
       heading:'Test the recipe on later posts',
-      text:'Using the same learned operations on posts that were absent during training is **inductive learning**. The paper tested this by training on the first 20 days of September 2014 and evaluating on later Reddit posts from the same selected set of communities. Links came from shared commenters, and post features included clues from titles and comments.',
+      text:'Using the same learned operations on posts that were absent during training is **inductive learning**. The paper tested this by training on the first 20 days of September 2014 and evaluating on later Reddit posts from the same selected set of communities. Links came from shared commenters, and post features included clues from titles and comments.\nFor a fair test, freeze the learned rule before you try it on the later posts. Otherwise the program could learn something about the new threads from their answer keys and credit that knowledge to its ability to handle new arrivals.',
       after:'Table 1 reports a micro-F1 of 0.950 for GraphSAGE-mean trained with labels, compared with 0.585 using the post features alone. Micro-F1 pools decisions across the communities before combining precision, the share of predictions that were right, and recall, the share of actual labels found.\nFigure 2B shows how larger samples improved results in the citation experiment while adding computation. A newly posted message may still have no comments or useful links. In that situation the method cannot bring in the same neighboring clues that were available in this evaluation.',
       figure:{
         alt:'Reddit results from Table 1 show 0.585 micro-F1 using raw features and 0.950 using supervised GraphSAGE-mean.',
@@ -141,6 +144,6 @@ export default {
   takeaway:'GraphSAGE reuses a learned neighborhood recipe on new posts, with a sample size that trades computing cost for more clues.',
   check:{
     question:'The toy post has two running neighbors and one gardening neighbor. What running average could a one-neighbor sample give, and what would you expect from taking all three?',
-    answer:'One sampled neighbor can give 1 or 0 depending on which post is drawn. All three give (1 + 0 + 1) / 3, or about 0.67. The larger sample makes the result less sensitive to any one thread.'
+    answer:'One sampled neighbor can give 1 or 0 depending on which post is drawn. All three give (1 + 0 + 1) / 3, or about 0.67. The larger sample makes the result less sensitive to any one thread.\nWith a uniform draw, a 1 occurs two times out of three in the long run. Across many single draws the expected average is also two thirds. The advantage of looking at all three distinct neighbors is that we get that fraction on this particular prediction, with no luck involved.'
   }
 };

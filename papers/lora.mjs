@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Teach a branch beside the original layer',
-      text: 'Imagine a pretrained language model reading a help-desk chat. Inside the model, a layer takes a list of numbers and produces a new list. A **weight matrix** is the grid that controls that transformation. Each output entry comes from multiplying the input entries by one row of weights and adding the products.\n**Full fine-tuning** adapts the model by updating its existing weights using examples of the new job. **LoRA**, or low-rank adaptation, keeps the original matrix fixed and learns a correction in two smaller grids. Both paths get the same input. Add their results and the layer can produce a different output for the summary task.',
+      text: "Imagine a pretrained language model reading a help-desk chat. Inside the model, a layer takes a list of numbers and produces a new list. A **weight matrix** is the grid that controls that transformation. Each output entry comes from multiplying the input entries by one row of weights and adding the products.\n**Full fine-tuning** adapts the model by updating its existing weights using examples of the new job. **LoRA**, or low-rank adaptation, keeps the original matrix fixed and learns a correction in two smaller grids. Both paths get the same input. Add their results and the layer can produce a different output for the summary task.\n\nThe **base model** already has weights that let it interpret the help-desk message. We want it to change how it handles the new task without having to relearn every transformation. In the diagram, inspect where the two paths join. A branch may adjust the blend of features that goes to the next layer, while the original path still contributes the same answer for that input.",
       figure: {
         alt: 'Toggle the frozen and learned branches before and after training, then see the two maps collapse into one merged matrix.',
         label:'Layer lifecycle',min:1,max:3,step:1,value:2,
@@ -34,7 +34,7 @@ export default {
     },
     {
       heading: 'Follow one correction from input to output',
-      text: 'Give a toy layer two input features, [2, 1]. The frozen grid simply copies them. In the other branch, matrix A is the row [1, −1]. It turns the two inputs into one number by taking 2 − 1 = 1. Matrix B turns that one number back into a two-entry correction. Multiplying by its entries 0.5 and −0.5 gives [0.5, −0.5].\nAdd this correction to the original output, entry by entry. The layer now returns [2.5, 0.5]. Move the input slider. The correction changes size and can reverse direction, but the two entries always move by equal amounts in opposite directions. That restriction is the price of fitting the correction into a one-number branch.',
+      text: "Give a toy layer two input features, [2, 1]. The frozen grid simply copies them. In the other branch, matrix A is the row [1, −1]. It turns the two inputs into one number by taking 2 − 1 = 1. Matrix B turns that one number back into a two-entry correction. Multiplying by its entries 0.5 and −0.5 gives [0.5, −0.5].\nAdd this correction to the original output, entry by entry. The layer now returns [2.5, 0.5]. Move the input slider. The correction changes size and can reverse direction, but the two entries always move by equal amounts in opposite directions. That restriction is the price of fitting the correction into a one-number branch.\n\nMove the second coordinate up to 3. Now A returns 2 − 3 = −1. B multiplies that coefficient by its two entries and gives [−0.5, 0.5]. The frozen copy gives [2, 3], so the joined output is [1.5, 3.5]. Both examples use the same correction direction. Reversing the sign reverses the movement along that direction.",
       figure: {
         alt: 'The frozen path copies the input. A subtracts its second entry from two. B turns the result into two opposite corrections, which are added to the frozen output.',
         label: 'Second input entry', min: 0, max: 3, step: 1, value: 1,
@@ -60,7 +60,7 @@ export default {
     },
     {
       heading: 'A narrow branch has fewer numbers to learn',
-      text: 'The length of the list between A and B is the **rank limit**, written r. In the last example, r was 1, so every correction was a multiple of the same direction chosen by B. Increase r and B can combine more independent directions. That makes the branch more expressive and adds more values to train.\nFor a square matrix with 4,096 input and output entries, full fine-tuning would train 4,096 × 4,096 weights in that layer. At rank 8, A and B together use 8 × (4,096 + 4,096) = 65,536 trainable weights, 256 times fewer. The frozen matrix remains part of the model.',
+      text: "The length of the list between A and B is the **rank limit**, written r. In the last example, r was 1, so every correction was a multiple of the same direction chosen by B. Increase r and B can combine more independent directions. That makes the branch more expressive and adds more values to train.\nFor a square matrix with 4,096 input and output entries, full fine-tuning would train 4,096 × 4,096 weights in that layer. At rank 8, A and B together use 8 × (4,096 + 4,096) = 65,536 trainable weights, 256 times fewer. The frozen matrix remains part of the model.\n\nImagine a target correction that increases both entries by one. The one available direction always gives opposite-sign changes, so no coefficient choice can reach [1, 1]. A second independent direction can help reach it. The reason rank changes the parameter budget is that A has to produce another intermediate number and B needs another column describing what to do with it.",
       figure: {
         alt: 'A six-by-six correction matrix is represented by six-by-r and r-by-six factor grids. The number of trainable cells changes with rank.',
         label: 'Rank limit', min: 1, max: 5, step: 1, value: 2,
@@ -86,7 +86,7 @@ export default {
     },
     {
       heading: 'Train a correction and reuse the base',
-      text: 'The paper initializes B with zeros, so the branch starts by adding zero regardless of the input. During summary training, give the model chats with reference summaries. Its errors update A and B. The frozen layer still supplies its original output. Repeat with routing examples and you can store a separate pair of factors for that job.\nWhen you choose the summary job for deployment, multiply B by A once and apply the branch’s scale to get the correction grid. With the toy scale of one, its rows are [0.5, −0.5] and [−0.5, 0.5]. Add that grid to the frozen grid in advance. The merged layer now produces the same output with one matrix multiplication.',
+      text: "The paper initializes B with zeros, so the branch starts by adding zero regardless of the input. During summary training, give the model chats with reference summaries. Its errors update A and B. The frozen layer still supplies its original output. Repeat with routing examples and you can store a separate pair of factors for that job.\nWhen you choose the summary job for deployment, multiply B by A once and apply the branch’s scale to get the correction grid. With the toy scale of one, its rows are [0.5, −0.5] and [−0.5, 0.5]. Add that grid to the frozen grid in advance. The merged layer now produces the same output with one matrix multiplication.\n\nFor one routing request after training, you can think of the frozen matrix and the routing correction as two grids to add. For the summary job, use a different correction grid. When a single branch is merged beforehand, applying the combined grid has the same result as applying each grid to the very same input and adding the outputs.",
       figure: {
         alt: 'A shared base layer combines with either the chat summary or ticket routing correction to form a layer ready for one job.',
         label: 'Help-desk job', min: 1, max: 2, step: 1, value: 1,
@@ -111,7 +111,7 @@ export default {
     },
     {
       heading: 'How much training did it save?',
-      text: 'Table 4 compares full fine-tuning of GPT-3 with LoRA. In one configuration, LoRA trained 37.7 million numbers while full fine-tuning trained about 175 billion. On the SAMSum chat summary benchmark, that configuration scored 45.1 and full fine-tuning scored 44.5 on ROUGE-L, which rewards words in common with a reference in the same order. Both systems still run the large underlying model.',
+      text: "Table 4 compares full fine-tuning of GPT-3 with LoRA. In one configuration, LoRA trained 37.7 million numbers while full fine-tuning trained about 175 billion. On the SAMSum chat summary benchmark, that configuration scored 45.1 and full fine-tuning scored 44.5 on ROUGE-L, which rewards words in common with a reference in the same order. Both systems still run the large underlying model.\n\nMove the chart from trainable weights to benchmark score. Those are two different quantities. Training far fewer numbers can shrink the stored adapter substantially while still giving a similar summary score. It does not make GPT-3 itself a 37.7-million-parameter model. The frozen layer weights continue to have their role every time a summary is generated.",
       after: 'That result comes from one choice of model, ranks, and adapted matrices. A narrow correction constrains what the trained layer can do. Merging is convenient for a chosen job. A batch containing both routing and summary requests needs either separate merged weights or a way to choose an unmerged correction for each request.',
       figure: {
         alt: 'Switch between the very different trainable parameter counts and the close SAMSum summary scores for full fine-tuning and LoRA.',
@@ -133,7 +133,7 @@ export default {
   ],
   check: {
     question: 'Both jobs share one frozen model. If only a routing rule changes, what do you retrain? What happens to a layer’s output if its new B starts at all zeros?',
-    answer: 'Retrain the routing factors A and B. With B at zero, the correction is zero at every input, so the layer initially gives the same output as the frozen base.'
+    answer: "Retrain the routing factors A and B. With B at zero, the correction is zero at every input, so the layer initially gives the same output as the frozen base.\n\nTrain the branch that transforms help-desk chats for routing and leave the summary branch available for its own requests. At initialization the new A can already compute a coefficient, but multiplying it by a zero B makes every output correction zero. The first useful update can change B. Further updates can change both factors."
   },
   takeaway: 'LoRA adapts a layer by training a small correction while keeping the original weights fixed.'
 };

@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Let several robots practice at once',
-      text:'Each robot sees a view of its own simulated warehouse, takes an action and earns a **reward**, a number that says how the move went. One robot is near a shelf while another approaches a delivery point. Their experiences help train one shared model. Each **worker** has its own warehouse simulation and holds a temporary copy of the model.',
+      text:'Each robot sees a view of its own simulated warehouse, takes an action and earns a **reward**, a number that says how the move went. One robot is near a shelf while another approaches a delivery point. Their experiences help train one shared model. Each **worker** has its own warehouse simulation and holds a temporary copy of the model.\nFollow two robots for a moment. The first moves one step closer to a shelf, then sees almost the same shelf again. The second passes a doorway and sees a parcel. Learning from both trips gives the shared network a chance to adjust to different views between repetitions of any one scene. The robots share what they learn as changes to the model’s numerical weights.',
       figure:{
         label:'Worker to follow',min:1,max:3,step:1,value:2,h:232,
         alt:'Three simulated robots each follow a separate route and send feedback to one shared model.',
@@ -30,7 +30,7 @@ export default {
     },
     {
       heading:'Ask the actor to choose and the critic to predict',
-      text:'At one fork, the **actor** gives a chance of taking each possible turn. The robot samples from those chances. The **critic** estimates how much reward it can still earn from that view. The actor can sample the upper route even if it gives that route a smaller chance. The critic’s estimate supplies a point of comparison once the robot sees how the choice turns out.',
+      text:'At one fork, the **actor** gives a chance of taking each possible turn. The robot samples from those chances. The **critic** estimates how much reward it can still earn from that view. The actor can sample the upper route even if it gives that route a smaller chance. The critic’s estimate supplies a point of comparison once the robot sees how the choice turns out.\nThink of the actor as drawing one ticket from a stack numbered 1 through 100. Tickets 1 through 40 select the upper turn, and the remaining tickets choose the lower one. Move the draw past 40 and watch the selected path switch. The critic still predicts two points for starting at this fork because it estimates the reward the current policy tends to get from here, averaging over the choices that policy makes.',
       figure:{
         label: 'Draw from 1 to 100', min: 1, max: 100, step: 1, value: 28, h: 278,
         alt: 'A random draw picks the upper route for the first 40 of 100 equally likely outcomes, or otherwise the lower route. The critic estimate stays at 2.',
@@ -54,7 +54,7 @@ export default {
     },
     {
       heading:'Compare an actual trip with the prediction',
-      text:'The robot takes the upper turn for zero reward, then drops off a parcel for one point while the trip continues. The critic expects two more points from the view after the drop-off. With a discount of 0.9 per move, work back from that view. The second move has target 1 + 0.9 × 2 = 2.8. The turn has target 0 + 0.9 × 2.8 = 2.52. The turn beat the original prediction of 2 by 0.52. That difference is an estimate of its **advantage**.',
+      text:'The robot takes the upper turn for zero reward, then drops off a parcel for one point while the trip continues. The critic expects two more points from the view after the drop-off. With a discount of 0.9 per move, work back from that view. The second move has target 1 + 0.9 × 2 = 2.8. The turn has target 0 + 0.9 × 2.8 = 2.52. The turn beat the original prediction of 2 by 0.52. That difference is an estimate of its **advantage**.\nWork backward because the last observation supplies the first available estimate. Multiply its two predicted points by 0.9 to get 1.8, then add the actual one-point drop-off reward. Moving back across the upper turn discounts that combined 2.8 again. The reward immediately after the turn was zero, but the useful outcome happened later. Comparing the final 2.52 with the old prediction tells the actor how to adjust the chance of this particular choice.',
       figure:{
         label:'Critic estimate after drop-off',min:0,max:4,step:.5,value:2,h:253,
         alt:'A two-move warehouse return is worked out backward from the later critic forecast.',
@@ -81,7 +81,7 @@ export default {
     },
     {
       heading:'Send the update while the others keep working',
-      text:'The robot adds up its learning signals over the short trip and applies them to the shared weights. It can do so while the other robots are still using earlier copies. That is what **asynchronous** means here. Before collecting its next stretch of experience, the worker copies the latest shared weights. A later worker might already have changed those weights while its current trip was in progress.',
+      text:'The robot adds up its learning signals over the short trip and applies them to the shared weights. It can do so while the other robots are still using earlier copies. That is what **asynchronous** means here. Before collecting its next stretch of experience, the worker copies the latest shared weights. A later worker might already have changed those weights while its current trip was in progress.\nMove through the update events and track the gaps between worker visits. A worker can finish its short trip and apply an update while another is still acting with an earlier copy in the toy timeline. The second worker keeps that copy to finish the trip, then sends a correction calculated from it. The correction adds to the current shared weights without resetting their starting value.',
       figure:{
         label:'Worker update event',min:1,max:4,step:1,value:3,h:211,
         alt:'Three differently timed worker rollouts update the shared model without waiting for one another.',
@@ -103,7 +103,7 @@ export default {
     },
     {
       heading:'Measure time and score separately',
-      text:'On seven Atari games, 16 A3C workers reached a fixed score in 12.5 times less time on average than one worker. On 57 games, the four-day recurrent A3C model had a higher mean human-normalized score than Prioritized DQN, but its median was lower. Human-normalized scores compare a result with a random agent and an expert human. Means can move a long way when a few games produce unusually high scores.',
+      text:'On seven Atari games, 16 A3C workers reached a fixed score in 12.5 times less time on average than one worker. On 57 games, the four-day recurrent A3C model had a higher mean human-normalized score than Prioritized DQN, but its median was lower. Human-normalized scores compare a result with a random agent and an expert human. Means can move a long way when a few games produce unusually high scores.\nA 12.5× speedup would turn a toy 125-minute training run to the same target score into a 10-minute run. Some of that gain could come from gathering warehouse experience simultaneously, and some could come from what the resulting mixture of experience teaches. A separate comparison against total environment steps can help distinguish the two. For scores across games, the median describes the middle game, which can stay modest even when extreme successes lift the mean.',
       figure:{
         label:'Number of worker settings',min:1,max:5,step:1,value:5,h:206,
         alt:'A3C speedups for 1, 2, 4, 8 and 16 workers, compared with one worker.',
@@ -122,5 +122,5 @@ export default {
     }
   ],
   takeaway:'A3C learns one policy from many short trips that workers collect and update independently.',
-  check:{question:'At the fork the critic predicts 2. Suppose the drop-off ends the trip and the rewards are still 0 then 1. Does the actor now increase or decrease the upper turn’s chance?',answer:'The turn’s target becomes 0.9 because there is no future value after a terminal drop-off. Its estimated advantage is 0.9 − 2 = −1.1, giving the actor a signal to decrease that turn’s chance.'}
+  check:{question:'At the fork the critic predicts 2. Suppose the drop-off ends the trip and the rewards are still 0 then 1. Does the actor now increase or decrease the upper turn’s chance?',answer:'The turn’s target becomes 0.9 because there is no future value after a terminal drop-off. Its estimated advantage is 0.9 − 2 = −1.1, giving the actor a signal to decrease that turn’s chance.\nStart from zero after the drop-off. The last move gets 1 + 0.9 × 0 = 1, and the earlier turn gets 0 + 0.9 × 1 = 0.9. This is still a positive reward estimate. The negative learning signal comes from how far below the expected two points it lands.'}
 };

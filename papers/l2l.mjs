@@ -4,7 +4,7 @@ export default {
   sections:[
     {
       heading:'Separate the picture from the rule that edits it',
-      text:'Suppose a brightness dial should reach 2 from a starting point of 0. The farther it sits from 2, the larger the **loss**, the number we want to reduce. A **gradient** tells us how the loss changes if we move the dial slightly. The **optimizer** decides the size and direction of the actual step. The dial setting is what the optimizer changes. The paper calls the thing being optimized, such as a dial or the weights of an image classifier, the **optimizee**.',
+      text:'Suppose a brightness dial should reach 2 from a starting point of 0. The farther it sits from 2, the larger the **loss**, the number we want to reduce. A **gradient** tells us how the loss changes if we move the dial slightly. The **optimizer** decides the size and direction of the actual step. The dial setting is what the optimizer changes. The paper calls the thing being optimized, such as a dial or the weights of an image classifier, the **optimizee**.\nRead the horizontal position as the value you can edit and the vertical position as the loss it produces. At brightness zero the loss is high and the gradient is negative, meaning a small increase in brightness lowers the loss. At brightness four the same increase would raise it. Move the marker through two and watch the proposed correction switch direction. The optimizer is the rule behind that arrow, while the dial is the number being changed.',
       figure:{
         label: 'Starting brightness', min: 0, max: 4, step: 0.25, value: 0, h: 276,
         alt: 'The gradient points uphill on a quadratic loss. An illustrative optimizer steps in the opposite direction toward brightness 2.',
@@ -25,7 +25,7 @@ export default {
     },
     {
       heading:'Choose how far to step',
-      text:'For our toy dial, loss is one half the squared distance to 2. At 0 the gradient is −2, so increasing the dial reduces loss here. Ordinary gradient descent subtracts the gradient multiplied by a fixed **learning rate**. At rate 0.25, it moves the dial to 0.5 and the loss drops from 2 to 1.125. A step past the target can still help if it leaves the dial closer to 2, and a very large step can make things worse.',
+      text:'For our toy dial, loss is one half the squared distance to 2. At 0 the gradient is −2, so increasing the dial reduces loss here. Ordinary gradient descent subtracts the gradient multiplied by a fixed **learning rate**. At rate 0.25, it moves the dial to 0.5 and the loss drops from 2 to 1.125. A step past the target can still help if it leaves the dial closer to 2, and a very large step can make things worse.\nAt a rate of 0.3 the slider proposes a change of −0.3 × (−2) = +0.6. The new distance from the target is 1.4, so the loss becomes half of 1.4 squared, or 0.98. At a rate of one it reaches the target in this one-dimensional toy. At 1.2 it reaches 2.4 and lands on the other side, even though the distance is smaller than at the start.',
       figure:{
         label:'Learning rate in tenths',min:0,max:12,step:1,value:3,h:211,
         alt:'Vary the length of a first gradient step and watch the brightness dial and its loss change.',
@@ -41,7 +41,7 @@ export default {
     },
     {
       heading:'Let recent gradients change the next step',
-      text:'The paper puts a recurrent network in the optimizer’s place. It receives the current gradient and a private memory of past steps, then proposes a signed change and updates its memory. A **long short-term memory network**, or LSTM, is a type of recurrent network that can learn which parts of its state to retain. If the dial’s recent gradients kept the same sign, the optimizer could learn to react differently than if the sign just flipped.',
+      text:'The paper puts a recurrent network in the optimizer’s place. It receives the current gradient and a private memory of past steps, then proposes a signed change and updates its memory. A **long short-term memory network**, or LSTM, is a type of recurrent network that can learn which parts of its state to retain. If the dial’s recent gradients kept the same sign, the optimizer could learn to react differently than if the sign just flipped.\nCompare the rows whose latest value is −2. The latest gradient tells the system the same direction in all three cases. The earlier signs convey different histories. A stable sign may suggest that larger steps have been useful; a recent change may indicate an overshoot. A recurrent state is information carried from previous calls. It gives the learned rule a way to respond to those patterns without storing each old gradient as text.',
       figure:{
         label:'Recent gradient pattern',min:1,max:3,step:1,value:2,h:215,
         alt:'Three toy gradient histories end with the same gradient, but a memory-based optimizer can propose different updates.',
@@ -64,7 +64,7 @@ export default {
     },
     {
       heading:'Train the rule on practice problems',
-      text:'Draw a new practice picture or a new toy target. Let the optimizer take several steps, then grade it by the losses along that path. A step that helps early can improve the grade even when two rules finish at the same place. Gradients pass backward through the optimizer’s proposed steps, and an outer optimizer updates the weights of the update rule itself.',
+      text:'Draw a new practice picture or a new toy target. Let the optimizer take several steps, then grade it by the losses along that path. A step that helps early can improve the grade even when two rules finish at the same place. Gradients pass backward through the optimizer’s proposed steps, and an outer optimizer updates the weights of the update rule itself.\nAt two included losses, the displayed practice grade adds 2 and 1.125, giving 3.125. At three it includes another 0.633. For two rules with an equal number of steps, a lower total means the trajectory spent more time nearer the target. Compare like with like. Adding another step usually increases the sum even if the rule improves the dial, so changing the length control is useful for reading the objective and is not itself a comparison of optimizer quality.',
       figure:{
         label:'Length of the toy practice run',min:1,max:4,step:1,value:3,h:216,
         alt:'A practice trajectory accumulates several picture losses into a grade for the optimizer.',
@@ -85,7 +85,7 @@ export default {
     },
     {
       heading:'Try the rule on a problem it did not practice',
-      text:'Figure 4 shows a learned rule reducing loss faster than tuned baselines on fresh examples from its training problem family. In Figure 5, a rule trained to tune a small MNIST model could also tune some modified networks. Swapping sigmoid activations for ReLUs was a difficult transfer. In the image-styling experiment, the authors successfully tested a learned rule on a different style and on images whose width and height doubled.',
+      text:'Figure 4 shows a learned rule reducing loss faster than tuned baselines on fresh examples from its training problem family. In Figure 5, a rule trained to tune a small MNIST model could also tune some modified networks. Swapping sigmoid activations for ReLUs was a difficult transfer. In the image-styling experiment, the authors successfully tested a learned rule on a different style and on images whose width and height doubled.\nWidth and height each double, so the grid covers four times as many cells at the same number of color channels. The shared update rule does not have to learn a separate parameter for every new pixel value. It is invoked more times, once at each editable channel, using that channel’s private state. Transfer still needs a good test, because the average gradient pattern or preferred update might differ on another size or style.',
       figure:{
         label:'Image styling condition',min:1,max:2,step:1,value:2,h:211,
         alt:'The tested image size doubles along each edge and contains four times the pixel channels.',
@@ -102,5 +102,5 @@ export default {
     }
   ],
   takeaway:'A learned optimizer turns gradient history into update steps using a rule trained on related practice problems.',
-  check:{question:'Two model weights have the same gradient right now. One has had that sign for ten steps and the other just reversed. Can the learned optimizer move them differently even when it shares the rule?',answer:'Yes. The shared rule takes both the current gradient and each weight’s separate memory. Different memories can produce different signed updates.'}
+  check:{question:'Two model weights have the same gradient right now. One has had that sign for ten steps and the other just reversed. Can the learned optimizer move them differently even when it shares the rule?',answer:'Yes. The shared rule takes both the current gradient and each weight’s separate memory. Different memories can produce different signed updates.\nThe latest gradients alone do not fix the step. If the memory of the first coordinate makes the rule interpret its steady sign as continued progress, it may propose a larger move. The recent reversal in the second history can lead to a different response. During actual use, the shared parameters stay fixed while these state histories evolve.'}
 };

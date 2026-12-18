@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Follow a photo into the dataset',
-      text:'A park installs cameras along its main trail to make a field guide. A photograph is one **example** in the dataset. A name such as “wren,” added by a reviewer, is its **label**. The released folder contains selected photos and their labels. A **datasheet** gives the folder a record of why, where and how it was made.\n\nMonths later, someone asks whether birds visit the trail more often at dusk. The photos look relevant. To see whether they can answer that question, follow one capture through to the release.',
+      text:'A park installs cameras along its main trail to make a field guide. A photograph is one **example** in the dataset. A name such as “wren,” added by a reviewer, is its **label**. The released folder contains selected photos and their labels. A **datasheet** gives the folder a record of why, where and how it was made.\n\nMonths later, someone asks whether birds visit the trail more often at dusk. The photos look relevant. To see whether they can answer that question, follow one capture through to the release.\nRead the first image as a record created by a camera in a particular place and time. The label is an interpretation added afterward. A datasheet gives the next reader a way to distinguish those two sources of information.',
       figure:{
         alt:'A bird photo travels from a trail camera through human labeling to a published photo collection.',
         label:'Record stage',min:1,max:3,step:1,value:1,
@@ -33,7 +33,7 @@ export default {
     },
     {
       heading:'Document the photos that never made it in',
-      text:'Suppose that on one trial the cameras captured six sunny images and four dim ones. The park removes two dim images too blurry to identify the bird confidently. The release now has eight photos, with just two dim scenes. The field guide gains clearer pictures. Someone counting photos of birds at dusk would see half the recorded dim scenes.\n\nThe slider simulates tightening the brightness rule. Count the retained photos and then ask what the folder cannot tell you about the ones that were dropped.',
+      text:'Suppose that on one trial the cameras captured six sunny images and four dim ones. The park removes two dim images too blurry to identify the bird confidently. The release now has eight photos, with just two dim scenes. The field guide gains clearer pictures. Someone counting photos of birds at dusk would see half the recorded dim scenes.\n\nThe slider simulates tightening the brightness rule. Count the retained photos and then ask what the folder cannot tell you about the ones that were dropped.\nAt the starting condition, four of ten recorded images are dim. Removing two makes dim images two of eight, or 25% instead of 40%. The reported share changes even if exactly the same birds used the trail.',
       figure:{
         alt:'Ten bird-photo thumbnails, with dim photos removed as the brightness requirement grows.',
         label:'Dim photos removed',min:0,max:4,step:1,value:2,h:197,
@@ -58,7 +58,7 @@ export default {
     },
     {
       heading:'Keep the trail from capture to label',
-      text:'One dim frame makes it through the filter. A ranger supports a “wren” label by looking at the bird’s shape. The other dim frames are too faint for an identification. The park leaves out the unidentifiable frames and records that reason. It also records the reviewers’ instructions, who applied the labels and where someone can request a correction. Those details let later users decide whether a label fits their task.',
+      text:'One dim frame makes it through the filter. A ranger supports a “wren” label by looking at the bird’s shape. The other dim frames are too faint for an identification. The park leaves out the unidentifiable frames and records that reason. It also records the reviewers’ instructions, who applied the labels and where someone can request a correction. Those details let later users decide whether a label fits their task.\nThe filter decided whether staff would see the frame. The reviewer decided which label to attach once they saw it. Keeping both events in the record helps trace whether an absence arose in collection, filtering, or labeling.',
       figure:{
         alt:'A dim trail camera image becomes a labeled wren record, with capture time and who identified the bird.',
         label:'Information revealed',min:1,max:3,step:1,value:3,
@@ -81,7 +81,7 @@ export default {
     },
     {
       heading:'Make the file useful at each stage',
-      text:'The park opens the datasheet with its motivation, making a field guide, and describes the composition, the photos and labels it contains. The collection and preparation sections document where and when the cameras ran and how staff filtered and labeled the images. The uses, distribution and maintenance sections cover suitable projects, how to get a copy and how changes will be handled. These are the seven groups of questions in Section 3.\n\nThe park could fill the datasheet out as it works. If it expects a future dusk survey, it can keep camera-hours and rejection counts before they are lost.',
+      text:'The park opens the datasheet with its motivation, making a field guide, and describes the composition, the photos and labels it contains. The collection and preparation sections document where and when the cameras ran and how staff filtered and labeled the images. The uses, distribution and maintenance sections cover suitable projects, how to get a copy and how changes will be handled. These are the seven groups of questions in Section 3.\n\nThe park could fill the datasheet out as it works. If it expects a future dusk survey, it can keep camera-hours and rejection counts before they are lost.\nOpen the collection excerpt and look for a date range or a statement of missingness. A location map and a label list answer useful questions, but neither tells a surveyor how long each camera was active.',
       aside:{
         title:'Write down the source of each label',
         body:'Section 3.4 asks about preprocessing, cleaning and labeling, access to raw data, and availability of the software used. A species name checked by a ranger and one copied from an automated tag need different descriptions. A future reader can then judge whether to reuse the labels or check them again.',
@@ -109,7 +109,7 @@ export default {
     },
     {
       heading:'A record of real selection choices',
-      text:'In Appendix Figure 3, the authors document Pang and Lee’s movie-review dataset. A review needed a recognizable star rating. For reviews scored out of five, four or more stars became positive and two or fewer became negative. Middle ratings were dropped, and explicit rating text was removed from the reviews used as inputs. A program then had to infer sentiment from the remaining words.\n\nThe rule matters for reuse. If you need a model to distinguish mixed opinions from strongly positive and negative ones, these labels leave out the very examples needed to practice that decision.',
+      text:'In Appendix Figure 3, the authors document Pang and Lee’s movie-review dataset. A review needed a recognizable star rating. For reviews scored out of five, four or more stars became positive and two or fewer became negative. Middle ratings were dropped, and explicit rating text was removed from the reviews used as inputs. A program then had to infer sentiment from the remaining words.\n\nThe rule matters for reuse. If you need a model to distinguish mixed opinions from strongly positive and negative ones, these labels leave out the very examples needed to practice that decision.\nTry three stars, then one and five. Here a neutral opinion is outside the retained extremes, while a one-star review becomes negative and a five-star review becomes positive. That choice defines the classification task downstream.',
       after:'The datasheet authors could recover the labeling rule from existing documentation. They marked the collection timeframe as unknown to them. These are distinct kinds of evidence. The rule explains a known selection effect, while the unknown timeframe leaves open whether the reviews represent the period your project covers.',
       figure:{
         alt:'Five-star review scores split into two labeled groups and an omitted middle, following the appendix.',
@@ -137,6 +137,6 @@ export default {
   takeaway:'A dataset is fit for a new job only if its documented collection and preparation support the claims you want to make.',
   check:{
     question:'A researcher wants to compare how often birds appear during the day and at night. What should they check in the park’s datasheet?',
-    answer:'Check which cameras ran during each period, how long they ran and how many images were removed. If that information is missing, keep using the photos to teach identification and collect additional data to compare activity.'
+    answer:'Check which cameras ran during each period, how long they ran and how many images were removed. If that information is missing, keep using the photos to teach identification and collect additional data to compare activity.\nCompute any activity rate only once you know the observation effort, for example retained bird events per camera-hour in each window. Compare detection conditions and account for repeated frames as well. Counting fewer retained night photos can reflect the brightness filter or fewer operating hours, even if the same number of birds visited.'
   }
 };

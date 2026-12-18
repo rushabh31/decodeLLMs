@@ -25,12 +25,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=sys.argv[1] if
   assert t.locator('.outline a').count()==t.locator('article section h2').count(),slug
   assert t.locator('.outline a').count()>=5
   assert t.locator('.study').count()==len(guide['topics'])>=4,slug
+  assert guide['figures']>=14,slug
+  assert t.locator('.jump-worked[href="#worked"]').count()==1,slug
+  worked=t.locator('#worked ~ .study')
+  assert worked.count()>=1,slug
+  title='Worked example' if worked.count()==1 else 'Worked examples'
+  assert t.locator('#worked b').inner_text()==title,slug
+  assert t.locator('.outline strong').all_text_contents()[-2:]==[title,'Check your understanding'],slug
   if slug in expanded:
-   assert guide['figures']>=14 and len(guide['topics'])>=9,slug
-   assert t.locator('.jump-worked[href="#worked"]').count()==1,slug
-   assert t.locator('#worked ~ .study').count()>=5,slug
+   assert len(guide['topics'])>=9,slug
+   assert worked.count()>=5,slug
    assert t.locator('#worked ~ .study .visual-reading a').get_attribute('href')==guide['reading']['url'],slug
-   assert t.locator('.outline strong').all_text_contents()[-2:]==['Worked examples','Check your understanding'],slug
   assert t.locator('.comparison table').count()==guide['tables']>=1,slug
   companion=guide['reading']
   target=t.locator('figure#'+companion['anchor']+'[data-widget]')

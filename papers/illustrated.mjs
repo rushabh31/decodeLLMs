@@ -5,7 +5,7 @@ export default {
   sections:[
     {
       heading:'Read once, then write a word at a time',
-      text:'Alammar opens the translator to reveal two jobs. An **encoder** gives each input word a description that takes its neighbors into account. A **decoder** uses those descriptions and the translation so far to choose what to write next.\nAdvance the translation. How much English is available when the decoder has written only “Rosa”?',
+      text:"Alammar opens the translator to reveal two jobs. An **encoder** gives each input word a description that takes its neighbors into account. A **decoder** uses those descriptions and the translation so far to choose what to write next.\nAdvance the translation. How much English is available when the decoder has written only “Rosa”?\n\nAfter “Rosa”, the decoder can already use the encoded descriptions of “missed”, “her” and “train”. Its Spanish prefix contains just the first word. Once it writes “perdió”, it can use that new word on the next pass. Follow the source row and the growing target row separately. They are two different inputs to the next decision.",
       figure:{
         h:252,label:'Spanish words already written',min:0,max:4,step:1,value:2,
         alt:'All four English words stay visible while Spanish words appear one by one, followed by a stop decision.',
@@ -27,7 +27,7 @@ export default {
     },
     {
       heading:'Give “her” an address',
-      text:'Each word starts with a learned list of numbers called an **embedding**. It says which token we looked up. A second list says where it occurs. Add them entry by entry.\nTry moving the same word to another position. What stays constant? The real model can divide words into smaller tokens. We use one word per token and just two numbers to keep the addition visible.',
+      text:"Each word starts with a learned list of numbers called an **embedding**. It says which token we looked up. A second list says where it occurs. Add them entry by entry.\nTry moving the same word to another position. What stays constant? The real model can divide words into smaller tokens. We use one word per token and just two numbers to keep the addition visible.\n\nAt position zero, the two-number position signal is [0, 1] because sin(0) = 0 and cos(0) = 1. Adding that to the toy embedding [1, 0] gives [1, 1]. Moving the word changes only the position signal in this step. A later layer receives the combined numbers and can learn to use both cues.",
       figure:{
         h:247,label:'Position of “her”, starting at zero',min:0,max:3,step:1,value:2,
         alt:'The same two embedding numbers receive different sine and cosine offsets as the word changes position.',
@@ -49,7 +49,7 @@ export default {
     },
     {
       heading:'Which word gets a larger share?',
-      text:'Now hold “her” in its original slot. **Self-attention** lets that position gather information from the other words. A learned projection turns its description into a query. Another turns every word’s description into a key. Compare the query with each key by multiplying corresponding entries and adding the products.\nAfter scaling these scores, the model applies **softmax**. It exponentiates each score to get a positive weight, then divides each by the total. Suppose the four positive weights are 2, 1, 1 and 1. How much of the available attention goes to Rosa?',
+      text:"Now hold “her” in its original slot. **Self-attention** lets that position gather information from the other words. A learned projection turns its description into a query. Another turns every word’s description into a key. Compare the query with each key by multiplying corresponding entries and adding the products.\nAfter scaling these scores, the model applies **softmax**. It exponentiates each score to get a positive weight, then divides each by the total. Suppose the four positive weights are 2, 1, 1 and 1. How much of the available attention goes to Rosa?\n\nWith positive weights 2, 1, 1 and 1, the total is 5. Rosa takes 2/5 = 0.4 and the others get 1/5 = 0.2 apiece. If Rosa’s weight rises to 4, the new total is 7. Its share rises to 4/7 and the other three shrink, even though their own raw scores never changed.",
       figure:{
         h:256,label:'Positive weight for Rosa before normalization',min:1,max:9,step:1,value:2,
         alt:'Four links from “her” thicken in proportion to the normalized weights. Increasing the weight on Rosa reduces the other three shares.',
@@ -70,7 +70,7 @@ export default {
     },
     {
       heading:'Read the message that travels down each link',
-      text:'A third projection supplies a **value**, the message available at each position. Multiply each message by its share and add. Start again with Rosa receiving 40% and every other word 20%.\nOur four messages are [3, 0], [0, 1], [1, 1] and [0, 2]. Rosa supplies [1.2, 0]. Try removing that contribution without changing her share.',
+      text:"A third projection supplies a **value**, the message available at each position. Multiply each message by its share and add. Start again with Rosa receiving 40% and every other word 20%.\nOur four messages are [3, 0], [0, 1], [1, 1] and [0, 2]. Rosa supplies [1.2, 0]. Try removing that contribution without changing her share.\n\nCompute the second coordinate separately. Rosa contributes zero there, while “missed” and “her” each supply 0.2 and “train” supplies 0.4. Their total is 0.8. Set Rosa’s first value to zero and the first coordinate falls from 1.4 to 0.2. The second stays the same. The link specifies how much of a message to take, and its content determines which coordinates are affected.",
       figure:{
         h:253,label:'First value coordinate at Rosa',min:0,max:5,step:.5,value:3,
         alt:'A stacked bar shows Rosa’s adjustable contribution to coordinate one. The other three contributions stay fixed.',
@@ -97,7 +97,7 @@ export default {
     },
     {
       heading:'Turn the description into a Spanish word',
-      text:'The decoder has written “Rosa perdió”. Its next query can now draw on the encoded sentence, including our updated description of “her”. The decoder produces one score for each possible next token. A second softmax turns these scores into probabilities.\nThis time the choices are Spanish tokens. Suppose “su” has score 1 while two alternatives have score 0. Would simply taking the largest probability choose “su”?',
+      text:"The decoder has written “Rosa perdió”. Its next query can now draw on the encoded sentence, including our updated description of “her”. The decoder produces one score for each possible next token. A second softmax turns these scores into probabilities.\nThis time the choices are Spanish tokens. Suppose “su” has score 1 while two alternatives have score 0. Would simply taking the largest probability choose “su”?\n\nThe raw vocabulary scores are often called **logits**. Here the positive weights are e¹ ≈ 2.72, e⁰ = 1 and e⁰ = 1, so “su” gets about 2.72 out of 4.72. If its score were zero too, the candidates would tie at one third each. This softmax distributes guesses across the vocabulary. The earlier one distributed messages across source positions.",
       figure:{
         h:239,label:'Vocabulary score for “su”',min:-2,max:3,step:.5,value:1,
         alt:'Three Spanish candidates compete after “Rosa perdió”. Their probabilities always sum to one.',
@@ -117,5 +117,5 @@ export default {
     }
   ],
   takeaway:'Attention chooses how to combine information from positions, while the final vocabulary distribution lets the decoder choose what to write.',
-  check:{question:'Suppose Rosa and “train” get the same attention share. Must they contribute the same message? Does the Spanish word with the largest probability reveal which one mattered more?',answer:'No to both. At a quarter each, [3, 0] contributes [0.75, 0] and [0, 2] contributes [0, 0.5]. Multiple heads, shortcuts and later layers transform these messages before the vocabulary decision. Its winner cannot tell us how much each source word mattered.'}
+  check:{question:'Suppose Rosa and “train” get the same attention share. Must they contribute the same message? Does the Spanish word with the largest probability reveal which one mattered more?',answer:"No to both. At a quarter each, [3, 0] contributes [0.75, 0] and [0, 2] contributes [0, 0.5]. Multiple heads, shortcuts and later layers transform these messages before the vocabulary decision. Its winner cannot tell us how much each source word mattered.\n\nTry setting the share of both words to zero while holding the others fixed in a toy sum. You lose 0.75 from the first coordinate and 0.50 from the second. Which loss changes the next word depends on the model’s remaining computations."}
 }

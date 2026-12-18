@@ -5,7 +5,7 @@ export default {
   sections:[
     {
       heading:'Separate the suggested move from the likely outcome',
-      text:'Suppose AlphaGo considers two candidate moves, A and B. A **policy network** gives each legal move a probability. A **value network** estimates how good a position is for the player to move. Those answer different questions. A may look like a move a strong human would choose. Looking ahead may show that B leaves a stronger position after the replies.',
+      text:'Suppose AlphaGo considers two candidate moves, A and B. A **policy network** gives each legal move a probability. A **value network** estimates how good a position is for the player to move. Those answer different questions. A may look like a move a strong human would choose. Looking ahead may show that B leaves a stronger position after the replies.\nFor a fresh position, think of the policy output as a list of suggestions for where to spend attention. A receives 70 percent and B receives 30 percent in the toy. Those numbers describe moves from the same position. Switch the illustration to the value prediction and notice that it describes the position as a whole. A move’s attractiveness can change once the search reaches the position after an opponent reply.',
       figure:{
         label: 'Which prediction to inspect', min: 1, max: 2, step: 1, value: 1, h: 271,
         alt: 'An abstract position can enter a policy network, which suggests moves, or a value network, which rates the current position.',
@@ -28,7 +28,7 @@ export default {
     },
     {
       heading:'Learn promising moves from people and from self-play',
-      text:'The authors first trained a policy to predict expert moves from positions in recorded games. Then they made a copy and trained that copy through games against earlier versions of itself to improve its chances of winning. They used self-play by the improved policy to train the value network. A fast, separately trained move predictor supplied cheap choices when the search needed to finish a simulated game.',
+      text:'The authors first trained a policy to predict expert moves from positions in recorded games. Then they made a copy and trained that copy through games against earlier versions of itself to improve its chances of winning. They used self-play by the improved policy to train the value network. A fast, separately trained move predictor supplied cheap choices when the search needed to finish a simulated game.\nThe human examples tell the first policy which action an expert actually took. They offer a practical way to start the search in a game with many legal moves. A self-play result supplies a different signal, whether the whole game ended in a win. The fast predictor stays useful because a full simulated finish requires a large number of inexpensive intermediate decisions.',
       figure:{
         label:'Part of training',min:1,max:3,step:1,value:2,h:213,
         alt:'Human examples teach a move policy, self-play improves a copy, and the resulting games teach the value predictor.',
@@ -48,7 +48,7 @@ export default {
     },
     {
       heading:'Search where the evidence is worth collecting',
-      text:'At each candidate, keep the prior move probability, average value from earlier simulations and number of visits. A bonus makes a promising candidate worth trying when it has been examined only a few times. In this toy example A has prior 0.7, average 0.40 and nine visits. B has prior 0.3, average 0.35 and one visit. With the bonus included, B can be the next branch examined even though A looks better by either prior or average alone.',
+      text:'At each candidate, keep the prior move probability, average value from earlier simulations and number of visits. A bonus makes a promising candidate worth trying when it has been examined only a few times. In this toy example A has prior 0.7, average 0.40 and nine visits. B has prior 0.3, average 0.35 and one visit. With the bonus included, B can be the next branch examined even though A looks better by either prior or average alone.\nTry moving B’s visit count while holding its prior and estimated value fixed. The bonus falls as the denominator for B grows, so revisiting it becomes less urgent. The score in this figure is a priority for which branch to inspect next. Before a move has much evidence, a prior can have a noticeable influence. Later, the accumulated values and visit counts can tell a different story.',
       figure:{
         label:'Visits already made to B',min:1,max:9,step:1,value:1,h:215,
         alt:'Change the visit count to B. Its exploration bonus changes and so does the preferred branch for further search.',
@@ -68,7 +68,7 @@ export default {
     },
     {
       heading:'Mix two forecasts at the leaf and send the result back',
-      text:'A simulation follows promising moves until it reaches a **leaf**, a position at the current edge of the search. The value network gives an immediate estimate, which might be 0.4 on a scale from −1 to +1. A cheap simulated finish might end in a loss, worth −1 from the same player’s perspective. At equal weights the combined estimate is −0.3. AlphaGo updates the averages and visit counts along the route that reached the leaf. A switch in player reverses the sign of the estimate.',
+      text:'A simulation follows promising moves until it reaches a **leaf**, a position at the current edge of the search. The value network gives an immediate estimate, which might be 0.4 on a scale from −1 to +1. A cheap simulated finish might end in a loss, worth −1 from the same player’s perspective. At equal weights the combined estimate is −0.3. AlphaGo updates the averages and visit counts along the route that reached the leaf. A switch in player reverses the sign of the estimate.\nThe network estimate and the simulated finish have to describe the same player’s chances before averaging them. Think of a win for the player who began the simulation as a loss for the opponent. Once the signs line up, a new result counts as another observation along the path. An edge with many earlier visits changes its average less per additional result than an edge that has been explored just once.',
       figure:{
         label:'Weight on the simulated finish (%)',min:0,max:100,step:5,value:50,h:216,
         alt:'A point moves from the value network estimate to the losing rollout outcome as their mixture changes.',
@@ -86,7 +86,7 @@ export default {
     },
     {
       heading:'Look at what the 2016 match established',
-      text:'Single-machine AlphaGo won 494 of 495 games against other programs in the paper’s tournament. The distributed system won all five formal games against European champion Fan Hui. It won three of the five shorter informal games. Both results come from the system that combines learned move priors, position estimates and search. They do not tell us what one network would have achieved by itself.',
+      text:'Single-machine AlphaGo won 494 of 495 games against other programs in the paper’s tournament. The distributed system won all five formal games against European champion Fan Hui. It won three of the five shorter informal games. Both results come from the system that combines learned move priors, position estimates and search. They do not tell us what one network would have achieved by itself.\nMatch formats specify how long the players can think, and the two protocols differed here. Reading both results keeps the smaller informal set in view when interpreting the 5–0 formal result. That formal sweep demonstrates what the system achieved against a particular strong player under the agreed conditions. A sample of five cannot give a precise chance of winning every future game.',
       figure:{
         label:'Games to compare',min:1,max:2,step:1,value:1,h:188,
         alt:'Five formal or five informal games are marked by wins for AlphaGo and Fan Hui.',
@@ -105,5 +105,5 @@ export default {
     }
   ],
   takeaway:'AlphaGo uses learned suggestions to guide search, then chooses a move from the evidence accumulated across simulations.',
-  check:{question:'Move A has a stronger prior than move B, but AlphaGo’s search visits B more often. Which one does it play in the original algorithm?',answer:'It plays B. The move prior helps steer early search, while the final move is the one with the greatest visit count.'}
+  check:{question:'Move A has a stronger prior than move B, but AlphaGo’s search visits B more often. Which one does it play in the original algorithm?',answer:'It plays B. The move prior helps steer early search, while the final move is the one with the greatest visit count.\nThe higher prior helped A receive attention early. If the search repeatedly chose B after considering replies and its history of evaluations, B eventually collected more visits. Once search ends, the algorithm reads those visits to make its actual move, using the judgments gathered during the allotted computation.'}
 };

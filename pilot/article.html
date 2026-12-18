@@ -20,7 +20,7 @@
 <p>A <strong>diffusion model</strong> is a program that learns from examples. It uses the answer to make one small change, then asks again. We’ll follow <a href="https://arxiv.org/abs/2006.11239v2">Ho, Jain and Abbeel’s paper</a> with a tiny example that knows just eight fox drawings.</p>
 <section id="mix">
 <h2>First, mess up a picture</h2>
-<p>Suppose we already have a clean drawing. We can make a practice problem by mixing in random speckles. We’ll keep a copy of the speckles. That’s our answer key.</p>
+<p>Suppose we already have a clean drawing. We can make a practice problem by mixing in random speckles. We’ll keep a copy of the speckles. That’s our answer key.</p><p>Pick a spot on an ear and keep your eye on it as you change the mix. A brighter spot might be pale fur or a strong upward push from a speckle. Knowing the clean drawing during practice lets us check which explanation fits this particular spot.</p>
 <figure id="mixFig">
 <div class="trio" id="mixture">
 <div><b class="clean">Clean picture</b><img id="original" alt="Orange fox drawing"></div><span>+</span>
@@ -175,7 +175,7 @@
 </section>
 <section id="check" class="check"><h2>Try it yourself</h2>
 <p>Imagine we train on photos of birds and then start with a fresh square of noise. Where would we get the correct bird picture to compare with each guess?</p>
-<details><summary>Check your thinking</summary><p>There is no target bird during generation. During training we started with a real bird and saved the noise we added. Now the model applies that learned rule to new dots, one step at a time. A second run can produce a different bird.</p></details></section>
+<details><summary>Check your thinking</summary><p>There is no target bird during generation. During training we started with a real bird and saved the noise we added. Now the model applies that learned rule to new dots, one step at a time. A second run can produce a different bird.</p><p>To test a noise prediction against a known answer, return to a held-out bird photo and deliberately add a recorded noise pattern. That gives you a target again. To test whether fresh samples show many kinds of birds, examine a collection of generated pictures. Those two checks answer different questions.</p></details></section>
 <footer>
 <h3>Paper &amp; further reading</h3>
 <p>Jonathan Ho, Ajay Jain &amp; Pieter Abbeel. <a href="https://arxiv.org/abs/2006.11239v2">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020. All fox drawings and sampling demonstrations were created for this guide.</p>

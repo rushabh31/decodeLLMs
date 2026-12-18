@@ -7,7 +7,7 @@ export default {
   sections:[
     {
       heading:'Break the request into jobs',
-      text:'The helper has to interpret a sentence, recognize a book among other objects, choose a route and respond if the book is missing. The Dartmouth proposal brings problems like these into one research program. The authors conjectured that features of intelligence could be described precisely enough for machines to simulate. They proposed a two-month study for ten researchers in summer 1956.\nAs you follow the invented library task, notice how each small job can be made precise enough to try.',
+      text:'The helper has to interpret a sentence, recognize a book among other objects, choose a route and respond if the book is missing. The Dartmouth proposal brings problems like these into one research program. The authors conjectured that features of intelligence could be described precisely enough for machines to simulate. They proposed a two-month study for ten researchers in summer 1956.\nAs you follow the invented library task, notice how each small job can be made precise enough to try.\n\nStart the illustrated sequence with the written card. “Green” describes the object and “reading room” narrows where it might be. The helper still has to connect those words to what its sensors can see and to possible actions. If it cannot find anything on the shelf, it needs a rule for what to try next.\n\nBreaking the request apart helps turn a large claim about intelligence into experiments. You can test sentence interpretation with the machine still at the desk. Then you can test navigation with a room already named. The integrated request asks whether those partial successes can work together.',
       figure:{
         alt:'A written request leads through a sequence of jobs toward finding a green book.',h:205,label:'Library task step',min:1,max:3,step:1,value:1,
         draw(v,g){
@@ -24,7 +24,7 @@ export default {
     },
     {
       heading:'Give the words implications',
-      text:'Suppose the helper learns that books and maps both count as items people can borrow. Add a new term, “loan item,” and rules that connect it to things the helper already knows. Now the request “bring a loan item” can match a labeled book without a separate copy of the rule for every title. The proposal describes this kind of generalization as admitting a new word and rules for what sentences containing it imply or follow from.',
+      text:'Suppose the helper learns that books and maps both count as items people can borrow. Add a new term, “loan item,” and rules that connect it to things the helper already knows.\n\nNow the request “bring a loan item” can match a labeled book without a separate copy of the rule for every title. The proposal describes this kind of generalization as admitting a new word and rules for what sentences containing it imply or follow from.\n\nTry the map and the chair. Both can be seen, but the lending rules apply to the map because it belongs to a category the library treats as loanable. A new novel can be handled by the same rule once the system identifies it as a book. The ability to reuse a rule is what makes the new word useful.\n\nThere is another step between recognizing an item and deciding what to do. The helper has to know the current local rule. A reference volume might look like another book while a library policy prevents it from leaving the room.',
       figure:{
         alt:'Choosing an object reveals whether a rule licenses calling it a loan item.',h:203,label:'Object in front of the helper',min:1,max:3,step:1,value:1,
         draw(v,g){
@@ -41,7 +41,7 @@ export default {
     },
     {
       heading:'Look for a feature across different views',
-      text:'A book viewed flat and a book viewed from the side can look different. An **abstraction** retains something useful across those changes. For the helper, a flat rectangle can be a weak clue, and a spine with a row of page edges can be a stronger clue. The proposal asks how networks of hypothetical neurons might form concepts and separately calls for a classification of different kinds of abstraction.',
+      text:'A book viewed flat and a book viewed from the side can look different. An **abstraction** retains something useful across those changes. For the helper, a flat rectangle can be a weak clue, and a spine with a row of page edges can be a stronger clue. The proposal asks how networks of hypothetical neurons might form concepts and separately calls for a classification of different kinds of abstraction.\n\nTry the edge view. The green cover may be mostly hidden, yet the thin layers along the exposed edge offer another clue. Rotate to the angled view and the apparent outline changes again. The challenge is to recover enough stable information across appearances to use the same “book” concept in a rule.\n\nNow consider a green storage box. It could satisfy a simple color check and still fail a test for pages. This makes a concept useful for prediction as well as recognition. If an object is a book, turning it or opening it should reveal certain other features.',
       figure:{
         alt:'Several stylized views occupy fixed positions. A focus marker points to the current clue used to identify the same object.',h:204,label:'View of the same book',min:1,max:3,step:1,value:1,
         draw(v,g){
@@ -59,7 +59,7 @@ export default {
     },
     {
       heading:'Count the checks the helper makes',
-      text:'Suppose a sensor can check a shelf reliably. That gives a test for whether a proposed location is correct. The helper could try every shelf in order. If two rooms each contain three shelves, this takes up to six checks. If a trustworthy location rule names one room, it takes at most three. The proposal distinguishes a problem whose answer can be checked mechanically from the challenge of finding an efficient calculation.',
+      text:'Suppose a sensor can check a shelf reliably. That gives a test for whether a proposed location is correct. The helper could try every shelf in order. If two rooms each contain three shelves, this takes up to six checks. If a trustworthy location rule names one room, it takes at most three. The proposal distinguishes a problem whose answer can be checked mechanically from the challenge of finding an efficient calculation.\n\nImagine the helper can ask one question per shelf. Use the diagram to count what stays in play with and without the reading-room hint. Without the hint, either row could contain the book and there are six possible checks. Keeping only the reading room halves the worst-case count under the assumption that the hint is always right.\n\nThe goal test asks whether a shelf has the requested item. The search plan determines which shelf to test next. The checker can be perfectly accurate each time it is used and still miss the item if the plan never visits its shelf.',
       figure:{
         alt:'Two rooms each hold three shelves. A location rule eliminates the need to check the second room.',h:216,label:'Use the room rule',min:0,max:1,step:1,value:1,
         draw(v,g){
@@ -84,7 +84,7 @@ export default {
     },
     {
       heading:'Turn an idea into something the group could study',
-      text:'If the helper repeatedly looks in the wrong room, it could test a different route and change its rule after a successful attempt. The proposal puts **self-improvement** on the agenda and asks whether guided randomness could help escape an unproductive routine. A random move alone supplies no test of success.\nThe full plan says participants would exchange prior work, meet in regular seminars and work alone or in small groups. The document sets a direction. It does not report that anyone built this helper or solved machine intelligence in two months.',
+      text:'If the helper repeatedly looks in the wrong room, it could test a different route and change its rule after a successful attempt. The proposal puts **self-improvement** on the agenda and asks whether guided randomness could help escape an unproductive routine. A random move alone supplies no test of success.\nThe full plan says participants would exchange prior work, meet in regular seminars and work alone or in small groups. The document sets a direction. It does not report that anyone built this helper or solved machine intelligence in two months.\n\nTry the successful outcome and see the helper favor the route that found the book. If the route failed, the same movement plan has supplied information, but success needs to remain open. The helper could try an alternate shelf order or check the other room. Track whether any revised behavior improves the next search and at what cost.\n\nGuided variation means choosing a new route within a set of plausible moves. Random action can generate new candidates. The feedback from finding a book tells the machine which candidates were worth trying.',
       figure:{
         alt:'A route trial branches to a successful rule update or back to another attempt when no book is found.',h:211,label:'Outcome of the route trial',min:0,max:1,step:1,value:1,
         draw(v,g){
@@ -103,6 +103,6 @@ export default {
   takeaway:'The Dartmouth proposal treated several aspects of intelligence as research problems that might be described precisely enough for machines to simulate.',
   check:{
     question:'The helper checks fewer shelves after adding a room rule, but the book can sometimes be left in the workroom. What should the researchers measure next?',
-    answer:'Measure whether the book is found as well as how many checks are made. Retaining a fallback search lets the helper keep the shortcut when the clue is right and still look elsewhere when it fails.'
+    answer:'Measure whether the book is found as well as how many checks are made. Retaining a fallback search lets the helper keep the shortcut when the clue is right and still look elsewhere when it fails.\n\nGive both policies the same requests and keep track of two outcomes. For example, out of eight books, a one-room-only search could find six while a fallback finds all eight. The second policy may check extra shelves. Recording both missing books and work spent tells you whether the extra search is justified.'
   }
 }

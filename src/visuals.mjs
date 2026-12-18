@@ -1,5 +1,6 @@
 // Numbering of deep topics starts at one, as do PDF sheets.
 import {newGuides} from './collection.mjs'
+import {appendPractice} from './practice.mjs'
 import {compile} from './guide.mjs'
 import {reference} from './depth.mjs'
 export async function visualTopics(id) {
@@ -14,7 +15,7 @@ export async function visualTopics(id) {
    s.art.push({...f,anchor:'visual-'+f.section+'-'+(s.art.length+1)})
  }
  for(const s of sections)if(!s.figure?.label&&!s.art.length)throw Error(id+' missing animation in '+s.heading)
- return sections
+ return appendPractice(id,sections)
 }
 export function record(p,s) {
  return [...(s.figure?.label?[{...s.figure,refs:[],anchor:'paper-'+s.index}]:[]),...s.art].map(f=>({anchor:f.anchor,label:f.label,alt:f.alt,refs:f.refs.map(([n,page])=>({number:String(n),page,source:reference(p,{page})}))}))

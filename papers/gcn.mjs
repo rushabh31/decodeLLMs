@@ -9,6 +9,7 @@ export default {
     {
       heading:'A library with only a few labels',
       text:'A librarian wants to file the Sensors paper. The word “sensors” could fit soil science or optics, and the librarian has assigned topics to only a few papers. We can also see the reference lists. Draw each paper as a **node** and add an **edge** if either paper cites the other. The GCN in this paper lets information flow both ways along those edges.\n\nGive each node a list of numbers called **features**. A simple feature is 1 if its abstract includes a word, such as “moisture,” and 0 if it does not. Which topic to assign is a separate answer, the **label**. The model uses the words and links to learn how to guess that answer.',
+      after:'Imagine a second abstract with exactly the same word list as Sensors. A classifier that uses just those lists has to give both the same answer. Now let the second paper cite only work on lenses. A graph convolutional network, or **GCN**, can distinguish the two papers if the words in their neighborhoods differ.',
       figure:{
         alt:'An unlabeled paper sits in a citation graph between soil and optics papers, with two known topic labels.',
         label:'Evidence visible to Sensors',min:1,max:2,step:1,value:2,
@@ -35,6 +36,7 @@ export default {
     {
       heading:'One layer reaches one link',
       text:'One **layer** updates each paper’s feature list once. Sensors has direct links to Roots and Lenses, so it gets a piece of each of their feature lists. It also keeps part of its own list by adding a link to itself, a **self-loop**. Every other paper does the same update at the same time.\n\nIn the second layer, Sensors uses the updated lists. Roots now carries clues from Soil and Clay, so both can influence Sensors over two links. Drag the slider to see which papers can contribute after zero, one and two updates.',
+      after:'Try tracing Clay’s contribution with a finger. On the first update, Clay can reach Roots. Sensors still reads the old copy of Roots, because the new copies are being prepared together. Only when everyone has finished can Sensors read the new copy. This timing explains why a single layer cannot collect features from the entire connected library.',
       figure:{
         alt:'Successive layers expand the set of papers whose features can influence the Sensors paper.',
         label:'Message-passing layers',min:0,max:2,step:1,value:1,h:215,
@@ -62,6 +64,7 @@ export default {
     {
       heading:'Scale a link by how busy both ends are',
       text:'If every neighbor sent its full feature list, a heavily cited paper could add many more terms to its sum than a sparsely cited one. To scale those messages, count each node’s links, including its self-loop. This count is its **degree**. The edge multiplier is one divided by the square root of the product of the two degrees.\n\nSensors has degree 3. Roots starts with one direct link in the demo, plus its self-loop. Give it two more links to match the earlier graph. Its degree rises to 4, and the contribution along its link to Sensors is multiplied by 1/√12, about 0.289.',
+      after:'At zero extra citations, the same calculation gives 1/√6, about 0.408. Doubling the number of links at Roots reduces its influence on this route even though Sensors has the same neighbors. The direction of the citation played no part in this calculation.',
       figure:{
         alt:'Adding citations to Roots flips on more edges and lowers its individual edge weight into Sensors.',
         label:'Extra citations attached to Roots',min:0,max:4,step:1,value:2,h:212,
@@ -116,11 +119,11 @@ export default {
         note:'Toy first-layer calculation, rounded. The node’s own link uses the same degree rule as its other links.',
         readout:v=>{const w=1/Math.sqrt(3*v);return 'Roots sends '+w.toFixed(3)+' in the moisture coordinate. Sensors receives ['+(1/3+w).toFixed(3)+', 0.333].';}
       },
-      after:'Sensors started with no lens clue. After one exchange its feature list carries a little of the word “lens” and a stronger signal for “moisture.” The layer uses shared learned weights to turn the combined numbers into new features. The next layer can use those features to distinguish related subjects, even if a particular word appears across them.'
+      after:'Sensors started with no lens clue. After one exchange its feature list carries a little of the word “lens” and a stronger signal for “moisture.” The layer uses shared learned weights to turn the combined numbers into new features. The next layer can use those features to distinguish related subjects, even if a particular word appears across them.\nRead down the two columns separately. The first adds 0.333 from Sensors and 0.289 from Roots to make about 0.622. The second gets 0.333 from Lenses alone. Their sum is about 0.955. That is fine for two word signals. There is no requirement for the two entries to add up to a probability of one.'
     },
     {
       heading:'Train from a few answers',
-      text:'At the end of the second layer, a score for each topic becomes a prediction. Compare those predictions with the training labels for Clay and Light, and update the shared weights to make their predictions more accurate. The same weights give a prediction for Sensors even though its correct label stayed hidden.\n\nThis is **semi-supervised** learning. Every paper has text and can pass along features. Only papers with a training label tell the model whether its prediction was right.',
+      text:'At the end of the second layer, a score for each topic becomes a prediction. Compare those predictions with the training labels for Clay and Light, and update the shared weights to make their predictions more accurate. The same weights give a prediction for Sensors even though its correct label stayed hidden.\n\nThis is **semi-supervised** learning. Every paper has text and can pass along features. Only papers with a training label tell the model whether its prediction was right.\nThink of a learned weight as a dial that changes how much a word signal matters for a topic. The librarian never sets a separate dial for Sensors. Turning the moisture dial to correct a mistake on Clay also changes how the model treats moisture in an unfamiliar abstract.',
       after:'On the real Cora citation network, Table 2 reports 81.5% test accuracy for this GCN and 75.7% for the Planetoid baseline on the same fixed split. There were 2,708 papers across seven topics, with just 20 training labels per topic. The GCN averaged 80.1% on random splits.\nThe citation network and features of the test papers were present during training, so the result measures how well the model predicts unknown labels inside a known graph. A link can also connect very different topics, so its contribution needs to be interpreted in context.',
       figure:{
         alt:'Cora classification accuracy from Table 2: Planetoid 75.7%, GCN 81.5%, GCN on random splits 80.1%.',
@@ -145,6 +148,6 @@ export default {
   takeaway:'A GCN uses normalized messages from connected nodes to learn topic predictions from a small set of labels.',
   check:{
     question:'Lenses gets three new citations while Sensors keeps the same links. Which direct message into Sensors changes, and what happens to the self-message?',
-    answer:'The Lenses message gets a smaller multiplier because its degree increased. The self-message keeps the same multiplier of 1/3 since the degree of Sensors stayed at 3.'
+    answer:'The Lenses message gets a smaller multiplier because its degree increased. The self-message keeps the same multiplier of 1/3 since the degree of Sensors stayed at 3.\nStarting from degree 3, Lenses now has degree 6. Its multiplier falls from 1/3 to 1/√18, about 0.236. Roots has kept all its links, so its direct multiplier stays near 0.289. Later layers could also carry new word signals from the three added papers through Lenses.'
   }
 };

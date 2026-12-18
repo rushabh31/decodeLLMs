@@ -5,7 +5,7 @@ export default {
   sections:[
     {
       heading:'First decide what “better” means',
-      text:'Hide the end of “She poured the tea into a …” and reveal the actual next token, “cup”. One model gave it a 25% chance. Another gave it 50%. How much credit should each receive?\nA **token** is a unit of text, sometimes only part of a word. The paper scores each prediction by its surprise, −ln p, where p is the probability assigned to the token that actually appeared. The natural logarithm gives units called nats. Being confidently wrong is expensive.',
+      text:"Hide the end of “She poured the tea into a …” and reveal the actual next token, “cup”. One model gave it a 25% chance. Another gave it 50%. How much credit should each receive?\nA **token** is a unit of text, sometimes only part of a word. The paper scores each prediction by its surprise, −ln p, where p is the probability assigned to the token that actually appeared. The natural logarithm gives units called nats. Being confidently wrong is expensive.\n\nAt 25%, the surprise is −ln(0.25) = ln 4, or about 1.39. At 50%, it is ln 2, or about 0.69. A natural logarithm asks what power of e gives a number. These two penalties differ by ln 2 because we doubled the probability of the word that actually appeared.",
       figure:{
         h:232,label:'Probability given to “cup” (%)',min:5,max:100,step:5,value:25,
         alt:'A cup fills with the probability assigned to the correct token. The surprise bar shrinks as that probability increases.',
@@ -27,7 +27,7 @@ export default {
     },
     {
       heading:'Buy a larger model or read farther?',
-      text:'A parameter is a number the model learns. More parameters mean more arithmetic for every token processed. For these dense Transformers the authors estimate about six floating-point operations per non-embedding parameter per training token.\nOur starting budget is 6 × 100 million × 1 billion = 600 quadrillion operations. Spend the same amount with a different shape. The rectangle should keep its area.',
+      text:"A parameter is a number the model learns. More parameters mean more arithmetic for every token processed. For these dense Transformers the authors estimate about six floating-point operations per non-embedding parameter per training token.\nOur starting budget is 6 × 100 million × 1 billion = 600 quadrillion operations. Spend the same amount with a different shape. The rectangle should keep its area.\n\nGive the model 200 million parameters. There is now room to process about 500 million tokens, so 6 × 200 million × 500 million gives the same estimate. The count is for token presentations. Reading a 250-million-token collection twice uses the same budget in this approximation as reading 500 million distinct tokens once.",
       figure:{
         h:291,label:'Parameters in millions',min:50,max:200,step:10,value:100,
         alt:'As the rectangle gets wider for a larger model, its height falls to keep total training work constant.',
@@ -48,7 +48,7 @@ export default {
     },
     {
       heading:'Give the larger model enough time first',
-      text:'To see what size alone buys, temporarily lift the budget. Imagine that both models have abundant text and can train until further updates barely help. Kaplan and colleagues found a surprisingly simple relationship. Doubling the weight count multiplied the fitted loss by about 0.95.\nThis is a **power law**. The same proportional increase in size predicts the same proportional change in loss. Try doubling again. Do you save the same number of nats?',
+      text:"To see what size alone buys, temporarily lift the budget. Imagine that both models have abundant text and can train until further updates barely help. Kaplan and colleagues found a surprisingly simple relationship. Doubling the weight count multiplied the fitted loss by about 0.95.\nThis is a **power law**. The same proportional increase in size predicts the same proportional change in loss. Try doubling again. Do you save the same number of nats?\n\nIf the fitted loss starts at 3.00, one doubling brings it to about 2.85. Another brings it to about 2.71. The first improvement is 0.15 nats and the second is roughly 0.14. A 5% improvement is a fraction of the old loss, so its absolute size gets smaller as the old loss falls.",
       figure:{
         h:245,label:'Doublings from 100 million parameters',min:0,max:3,step:1,value:1,
         alt:'Four dots trace decreasing fitted loss at 100, 200, 400 and 800 million parameters. The selected dot shows the next size.',
@@ -73,7 +73,7 @@ export default {
     },
     {
       heading:'A small library can hide the gain',
-      text:'Suppose we can collect only a small sample of text. Reading it repeatedly can improve predictions on that sample while leaving new text difficult. The authors stop each run when its held-out loss stops improving. Then they compare it with a model of the same size given much more data.\nFor a 100-million-parameter model, expand the library. Watch the gap between the best fitted loss on limited data and the estimate with virtually unlimited data.',
+      text:"Suppose we can collect only a small sample of text. Reading it repeatedly can improve predictions on that sample while leaving new text difficult. The authors stop each run when its held-out loss stops improving. Then they compare it with a model of the same size given much more data.\nFor a 100-million-parameter model, expand the library. Watch the gap between the best fitted loss on limited data and the estimate with virtually unlimited data.\n\nAt first, another chapter can teach patterns that recur in many places. Another pass through the same chapter supplies the same examples. Monitoring held-out text shows whether those extra updates still help elsewhere. When the gap nearly disappears, the model is approaching what the fit predicts for this size with plenty of distinct data.",
       figure:{
         h:199,label:'Distinct training tokens in billions',min:1,max:20,step:1,value:2,
         alt:'A fixed baseline marks the fitted loss with unlimited data. A marker on a common scale approaches it as the data supply grows.',
@@ -90,7 +90,7 @@ export default {
     },
     {
       heading:'Return to the original budget',
-      text:'Larger models took fewer examples to reach the same loss in these experiments. They also spent more arithmetic on each example. The authors looked for the model that reached the lowest loss at a given cost, then repeated the comparison at larger budgets.\nTheir 2020 estimate assigned most extra work to parameters. Suppose our starting allocation already lay on their best curve. If we could afford ten times the work, what size and reading budget would that imply?',
+      text:"Larger models took fewer examples to reach the same loss in these experiments. They also spent more arithmetic on each example. The authors looked for the model that reached the lowest loss at a given cost, then repeated the comparison at larger budgets.\nTheir 2020 estimate assigned most extra work to parameters. Suppose our starting allocation already lay on their best curve. If we could afford ten times the work, what size and reading budget would that imply?\n\nTen times the budget gives about 10^0.73 ≈ 5.4 times the parameters and 10^0.27 ≈ 1.9 times the tokens. Together those factors use the whole larger budget. Compare that plan with keeping the model fixed and spending all ten times on tokens. The fit favors the first under its experimental conditions.",
       figure:{
         h:233,label:'Multiple of the starting compute budget',min:1,max:10,step:1,value:10,
         alt:'Two bars begin at one times the starting allocation. The model-size multiplier grows faster than the number of tokens processed.',
@@ -111,5 +111,5 @@ export default {
     }
   ],
   takeaway:'A scaling law estimates how loss changes under specific constraints, so check which resource actually limits the next run.',
-  check:{question:'A team doubles both parameter count and tokens per update, keeping the number of updates fixed. Does that use twice the compute? Can it claim the parameter-only loss improvement?',answer:'The estimate 6NBS grows fourfold. Nothing here shows that either run reached convergence or had enough distinct text. The predicted 5% loss reduction for doubling N relies on those conditions.'}
+  check:{question:'A team doubles both parameter count and tokens per update, keeping the number of updates fixed. Does that use twice the compute? Can it claim the parameter-only loss improvement?',answer:"The estimate 6NBS grows fourfold. Nothing here shows that either run reached convergence or had enough distinct text. The predicted 5% loss reduction for doubling N relies on those conditions.\n\nFor example, 100 million parameters, 1,000 tokens per update and 10,000 updates process 10 million tokens. Doubling both numbers makes the 20 million processed tokens each cost twice as much. A fourfold bill alone tells us no measured test loss."}
 }

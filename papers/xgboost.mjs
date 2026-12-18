@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Build a prediction by adding corrections',
-      text: 'Start with a delivery estimate of 20 minutes. A small tree asks whether the route crosses a bridge. If so, one of its leaves adds three minutes. A second tree sees that the new estimate runs high at quiet times and subtracts one minute for this order. That is **boosting**. Each new tree trains against the predictions already made, and the final prediction adds the scores from all of the trees.',
+      text: 'Start with a delivery estimate of 20 minutes. A small tree asks whether the route crosses a bridge. If so, one of its leaves adds three minutes. A second tree sees that the new estimate runs high at quiet times and subtracts one minute for this order. That is **boosting**. Each new tree trains against the predictions already made, and the final prediction adds the scores from all of the trees.\n\nWatch the estimate after each addition. The trees each ask questions about the same order, but the answer from a leaf is a number of minutes to add or subtract. The first leaf adds three, carrying the running estimate to 23. The later tree has been trained on errors left by earlier predictions, so that one can learn to take a minute back.',
       figure: {
         alt: 'A 20-minute delivery estimate moves up 3 minutes along one branch and back 1 minute along a second branch.',
         h: 235,label:'Trees already added',min:0,max:2,step:1,value:1,
@@ -41,7 +41,7 @@ export default {
     },
     {
       heading: 'Size the correction using the mistakes',
-      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add their average miss, five minutes, before any penalty. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks.\nAt a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.',
+      text: 'Suppose two bridge deliveries took six and four minutes longer than the current estimates. With squared error, a leaf serving those two deliveries would add their average miss, five minutes, before any penalty. XGBoost can charge for large leaf scores. Increase that penalty and the correction shrinks.\nAt a penalty of 2, the leaf adds 2.50 minutes. A delivery currently predicted at 20 minutes moves to 22.50. The two bridge deliveries that took 26 and 24 minutes are now just 3.50 and 1.50 minutes above their predictions. A later tree learns from those new misses.\n\nIf the correction were five minutes, the first order would go from six minutes late to one minute late and the second would go from four minutes late to one minute early. Each change reduces the squared error. The extra cost for correction size balances those gains. Move the control up and see both estimates move less, leaving larger positive misses for later rounds.',
       figure: {
         alt: 'Two past delivery misses average five minutes. The learned leaf correction shrinks as the penalty increases.',
         label: 'Penalty on large leaf scores (λ)', min: 0, max: 8, step: 1, value: 2,
@@ -74,7 +74,7 @@ export default {
     },
     {
       heading: 'Decide whether a branch earns its cost',
-      text: 'A new tree begins with one leaf that could adjust every delivery by the same amount. Splitting on the bridge reading lets one leaf add minutes and the other take minutes away. Does that fit improve enough to justify the extra leaf? XGBoost compares the best scores on both sides with the best single score before the split. It then subtracts a charge, γ, for adding a leaf.',
+      text: 'A new tree begins with one leaf that could adjust every delivery by the same amount. Splitting on the bridge reading lets one leaf add minutes and the other take minutes away. Does that fit improve enough to justify the extra leaf? XGBoost compares the best scores on both sides with the best single score before the split. It then subtracts a charge, γ, for adding a leaf.\n\nThe split question builds two groups with different corrections. Count the fixed charge once for the new leaf, because replacing one leaf with two increases the total by one. Slide the charge until it approaches the gain before the charge. The marker shows where the training improvement and the additional leaf cost cancel. A different question could still earn a split.',
       figure: {
         alt: 'A parent leaf becomes two leaves with separate predictions, and increasing the charge for an extra leaf makes the split gain fall.',
         label: 'Charge for adding a leaf (γ)', min: 0, max: 30, step: 1, value: 5,
@@ -105,7 +105,7 @@ export default {
     },
     {
       heading: 'Learn a route for missing measurements',
-      text: 'A delivery might have no bridge reading. When XGBoost considers a split, it tries sending all missing readings left and then right. In our example the missing delivery took four minutes longer than predicted. Grouping it with the other late deliveries yields a larger **gain**, the improvement in the training objective.\nIt can scan only the entries that are present. Subtract their combined statistics from the total to get the statistics for the missing group. The same split stores its chosen direction for future missing readings.',
+      text: 'A delivery might have no bridge reading. When XGBoost considers a split, it tries sending all missing readings left and then right. In our example the missing delivery took four minutes longer than predicted. Grouping it with the other late deliveries yields a larger **gain**, the improvement in the training objective.\nIt can scan only the entries that are present. Subtract their combined statistics from the total to get the statistics for the missing group. The same split stores its chosen direction for future missing readings.\n\nAt prediction time, an unread bridge sensor does not reveal whether a bridge was present. The learned branch is a useful default chosen because it helped on similar training cases with missing values. If missing readings usually came from late deliveries in the training set, they can be routed with the late group. A new reason for missing readings could change that pattern.',
       figure: {
         alt: 'Several known bridge readings take their normal branches. One missing reading follows the selectable default branch which changes the split gain.',
         label: 'Default branch for missing readings', min: 0, max: 1, step: 1, value: 0,
@@ -136,7 +136,7 @@ export default {
     },
     {
       heading: 'Make the split search fast enough',
-      text: 'XGBoost can sort feature values in advance and store them in blocks, so later trees can scan those values in order. An exact search tests each candidate gap between sorted values. An approximate search groups values into ranges and tests fewer dividing points. These choices matter because training repeats the search at many branches across many trees.\nIn Table 3, both XGBoost and scikit-learn used exact greedy split search on a one-million-example Higgs event dataset. XGBoost took 0.6841 seconds per tree versus 28.51 on that machine, with nearly identical test AUC, a measure of how well the model ranks examples across decision thresholds.',
+      text: 'XGBoost can sort feature values in advance and store them in blocks, so later trees can scan those values in order. An exact search tests each candidate gap between sorted values. An approximate search groups values into ranges and tests fewer dividing points. These choices matter because training repeats the search at many branches across many trees.\nIn Table 3, both XGBoost and scikit-learn used exact greedy split search on a one-million-example Higgs event dataset. XGBoost took 0.6841 seconds per tree versus 28.51 on that machine, with nearly identical test AUC, a measure of how well the model ranks examples across decision thresholds.\n\nSuppose a distance column is already sorted. You can move a divider along it, carrying the totals from the left side and moving one row’s contribution at a time. The system avoids rebuilding a sorted view at every tree. This is one way the implementation changes the time per tree while retaining the objective and still checking the same candidate gaps in an exact scan.',
       figure: {
         alt: 'Two horizontal bars show 0.6841 seconds per XGBoost tree and 28.51 seconds per scikit-learn tree.',
         h: 236,label:'Benchmark measure',min:1,max:2,step:1,value:1,
@@ -163,6 +163,6 @@ export default {
   takeaway: 'XGBoost trains each tree to correct the current predictions and uses penalties to decide how large and complex the correction should be.',
   check: {
     question: 'If the estimator already gives accurate times for bridge routes, should the next tree still add a large positive score there?',
-    answer: 'The next tree learns from the remaining errors. If those routes already have accurate estimates, a large positive correction would increase the loss.'
+    answer: 'The next tree learns from the remaining errors. If those routes already have accurate estimates, a large positive correction would increase the loss.\n\nSuppose two bridge deliveries are now predicted within a few seconds of their actual times. Their signed errors can nearly cancel, so a leaf serving them gets little reason to make a positive adjustment. If the same leaf also serves consistently late deliveries, any correction it learns is shared across that mixed group.'
   }
 }

@@ -8,7 +8,7 @@ export default {
   sections: [
 {
   heading: "Which neighborhood has more neighbors?",
-  text: "Two networks have a hub with several devices of type A. One hub has two copies of that neighbor feature. Another has four. A graph network often compresses the neighbor list before it makes a decision. Can its summary remember how many devices it saw?",
+  text: "A technician is choosing a power supply for a hub. Each connected device draws one unit of power. A supply rated for three units can safely run two such devices. Four would overload it. Could a program tell which wiring diagram needs the larger supply?\nDraw every device and hub as a dot, called a **node**. A cable between dots is an **edge**. Focus on the hub for a moment. We will call this particular node the **root** and the devices one cable away its **neighbors**.\nTwo networks have a hub with several devices of type A. One hub has two copies of that neighbor feature. Another has four. A graph network often compresses the neighbor list before it makes a decision. This step is called **aggregation**. Can its summary remember how many devices it saw?",
   figure: {
   label: "Neighbor list under review",
   min: 1,
@@ -31,7 +31,7 @@ export default {
 },
   readout: v=>v===1?"The hub sees two copies of A.":"The hub sees four copies of A. A multiset records repeated copies."
 },
-  after: "A bag of features that keeps repeated copies is called a **multiset**. Reordering it leaves the same bag, but adding another copy changes it."
+  after: "A bag of features that keeps repeated copies is called a **multiset**. Reordering it leaves the same bag, but adding another copy changes it.\nImagine an installer swapping the order in which the cables are listed. The power requirement should stay the same. Adding another live cable really does change the requirement. A useful summary for this job must ignore the first change and detect the second."
 },
 {
   heading: "See which summaries forget the count",
@@ -59,7 +59,7 @@ export default {
 },
   readout: v=>v===3?"Two copies sum to 2 and four copies sum to 4.":"Both neighbor bags become 1. A later function receiving only that output cannot recover the count."
 },
-  after: "An **injective** summary sends any two different bags in its domain to different outputs. The paper proves that a sum with a suitable encoding can be injective for bounded multisets from a countable feature space.",
+  after: "An **injective** summary sends any two different bags in its domain to different outputs. The paper proves that a sum with a suitable encoding can be injective when the bag size has a fixed upper limit and the possible feature types can be listed one by one.\nHere a **collision** means that two different inputs give the same summary. If the summary feeds an alarm with a threshold of three, the sums trigger the alarm for the larger installation alone. The means send a 1 to the alarm both times. No single threshold applied to that 1 can give two different decisions.\nThe assumptions about the input matter. Give a type B device the value 2, and one B now has the same raw sum as two A devices. That is fine for total power. It would be a problem if we needed an inventory of devices by type.",
   aside: {
   title: "Why does the encoding matter?",
   formula: "f(A) = [1, 0], f(B) = [0, 1]",
@@ -69,7 +69,8 @@ export default {
 },
 {
   heading: "Keep the root in the calculation",
-  text: "The Graph Isomorphism Network, or **GIN**, sums neighbors and adds the root’s features with a separate multiplier, 1 + ε. Then a learned neural network transforms the result. For the toy root B with two A neighbors, these operations supply [2, 1] to the learned transformation when ε is zero. Try increasing the root term.",
+  text: "To keep an inventory, give each device two slots, one per type. Write A as [1, 0] and B as [0, 1]. These are **one-hot features** because exactly one slot is switched on. Adding two A devices gives [2, 0]. Now we have to decide what to do with the hub’s own type.\nThe Graph Isomorphism Network, or **GIN**, sums neighbors and adds the root’s features with a separate multiplier, 1 + ε. Then a learned neural network transforms the result. For the toy root B with two A neighbors, these operations supply [2, 1] to the learned transformation when ε is zero. Try increasing the root term.",
+  after:"The Greek letter ε, pronounced epsilon, adjusts how heavily the center counts. At ε = 1, multiply [0, 1] by two and add [2, 0] to get [2, 2]. No extra B device has appeared. The update is giving the root extra emphasis.\nThe next operation is a small network called a **multilayer perceptron**, or MLP. It mixes these slots with learned weights and applies nonlinear functions. During training it can learn to respond strongly to particular combinations of hub and device types.",
   figure: {
   label: "Root emphasis ε",
   min: 0,
@@ -118,11 +119,12 @@ export default {
 },
   readout: v=>v===0?"Both start with six copies of the same feature.":"Every node still sees two neighbors of the same color, so both color histograms stay identical."
 },
-  after: "The cycle and the two triangles differ in connectivity. Their colors still match round after round. This is a limit of the refinement test and the neighborhood-aggregation models in the paper’s setting."
+  after: "The cycle and the two triangles differ in connectivity. Their colors still match round after round. This is a limit of the refinement test and the neighborhood-aggregation models in the paper’s setting.\nTry describing the first update using just the information available to one dot. In either drawing its report reads “I have two neighbors, both blue.” The next round only changes the name of the color in that sentence. Whether those neighbors also have a cable directly between them is the missing fact."
 },
 {
   heading: "Separate fitting from generalization",
-  text: "Table 1 reports GIN-0 at 92.4% on REDDIT-BINARY, compared with 50.0% for the mean–MLP variant in the authors’ setup. On MUTAG, GIN-0 scores 89.4%, against 92.6% for the PATCHY-SAN comparison. Better ability to distinguish neighborhoods can help fit the inputs. Which model predicts new labels better still depends on the dataset and training setup.",
+  text: "A model that gives exactly the same internal description to two graphs with opposite labels has to make at least one mistake. Avoiding such collisions can help it **fit** the examples it has already seen. Predicting labels on unfamiliar graphs is a second challenge, called **generalization**.\nTable 1 reports GIN-0 at 92.4% on REDDIT-BINARY, compared with 50.0% for the mean–MLP variant in the authors’ setup. On MUTAG, GIN-0 scores 89.4%, against 92.6% for the PATCHY-SAN comparison. Better ability to distinguish neighborhoods can help fit the inputs. Which model predicts new labels better still depends on the dataset and training setup.",
+  after:"GIN-0 fixes the root adjustment at zero. For REDDIT-BINARY, compare its result with the one for the model using a mean before the MLP. The 42.4 percentage point gap is striking. Switch datasets and check whether that gap survives. The choice of summary has consequences that depend on what the labels ask the model to recognize.",
   figure: {
   label: "Evaluation dataset",
   min: 1,
@@ -196,6 +198,6 @@ export default {
   takeaway: "A graph network can distinguish only what its neighbor summaries, updates and readout preserve.",
   check: {
   question: "If two hubs have neighbor bags [A, A, B] and [A, B, B], can mean distinguish them with one-hot features? What would max report?",
-  answer: "Yes. Their mean vectors are [2/3, 1/3] and [1/3, 2/3]. Both coordinatewise maxima are [1, 1], so max keeps the same set of feature types and forgets which type appeared twice."
+  answer: "Yes. Their mean vectors are [2/3, 1/3] and [1/3, 2/3]. Both coordinatewise maxima are [1, 1], so max keeps the same set of feature types and forgets which type appeared twice.\nAdd the one-hot vectors first. The two sums are [2, 1] and [1, 2]. Because both bags contain three items, dividing by three preserves the difference. Doubling every entry of the first bag instead would double both its sum and its size, leaving its mean unchanged."
 }
 };

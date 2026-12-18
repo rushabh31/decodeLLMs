@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'One look across the street',
-      text:'A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it.\nA bicycle can cross several boundaries and still belong to one cell. The grid assigns responsibility for each object. The network still takes in the whole image at once, so the cell near the bicycle frame can use evidence from both wheels.',
+      text:"A detector names objects and draws a tight rectangle around each one. Original YOLO runs one network on the whole image, then reads predictions from a grid. The cell containing an object’s **center** is responsible for detecting it.\nA bicycle can cross several boundaries and still belong to one cell. The grid assigns responsibility for each object. The network still takes in the whole image at once, so the cell near the bicycle frame can use evidence from both wheels.\nThe box can extend past the cell that is responsible for it. Watch the bicycle’s midpoint cross a grid boundary as you move it. Its responsibility changes there, even if a wheel was already on the other side. This assignment is a way to arrange the model’s outputs, not a crop of the image the network sees.",
       figure:{
         alt:'A bicycle moves across a seven by seven grid. Its center determines which cell is highlighted.',
         label:'Bicycle center column',min:2,max:6,step:1,value:4,h:287,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Score a box by how well it fits',
-      text:'Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center and size. The center is measured relative to its cell, so a center of (0.5, 0.5) lies right in the middle. Width and height are measured relative to the whole image, which allows the box to extend beyond the cell. Each box also gets a confidence score, while the cell supplies one shared set of class probabilities.\nDuring training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0. Slide the prediction 35 units to the right. The overlap is 105 units wide and the union is 175 units wide. The height cancels because both rectangles have the same height, giving 105 ÷ 175 = 0.60.',
+      text:"Each cell proposes two boxes in the paper’s PASCAL VOC setup. Each box has a center and size. The center is measured relative to its cell, so a center of (0.5, 0.5) lies right in the middle. Width and height are measured relative to the whole image, which allows the box to extend beyond the cell. Each box also gets a confidence score, while the cell supplies one shared set of class probabilities.\nDuring training, a box’s fit to the labeled bicycle is measured by **intersection over union**, or IoU. Divide the area covered by both boxes by the area covered by either box. Identical boxes give 1. Separated boxes give 0. Slide the prediction 35 units to the right. The overlap is 105 units wide and the union is 175 units wide. The height cancels because both rectangles have the same height, giving 105 ÷ 175 = 0.60.\nThe union counts each piece of shared area once. With two equal-width toy boxes you add both widths and subtract the overlapping width to get the union width. A small shift changes the shared area and the union in opposite directions, which is why the fit decreases clearly as the boxes slide apart.",
       figure:{
         alt:'Sliding a predicted box across a fixed reference rectangle changes the striped intersection and overlap score.',
         label:'Distance between boxes',min:0,max:140,step:5,value:35,h:250,
@@ -72,7 +72,7 @@ export default {
     },
     {
       heading:'Turn the bicycle cell’s outputs into scores',
-      text:'Our bicycle cell proposes two boxes. Suppose their box confidences are 0.80 and 0.60, and the cell gives “bicycle” a probability of 0.90 if an object is present. For a bicycle detection, multiply each box’s confidence by that 0.90. The two rectangles now have comparable bicycle scores of 0.72 and 0.54. Predict what happens to their order if the cell halves the bicycle probability. On the full grid, the network proposes 49 × 2 = 98 boxes before filtering.',
+      text:"Our bicycle cell proposes two boxes. Suppose their box confidences are 0.80 and 0.60, and the cell gives “bicycle” a probability of 0.90 if an object is present. For a bicycle detection, multiply each box’s confidence by that 0.90. The two rectangles now have comparable bicycle scores of 0.72 and 0.54. Predict what happens to their order if the cell halves the bicycle probability. On the full grid, the network proposes 49 × 2 = 98 boxes before filtering.\nThe class share is common to this cell, while box confidence belongs to each rectangle. Halving the class probability halves both bicycle scores and keeps their relative order. It can still change whether a box clears a score threshold. Location and class evidence act together before filtering begins.",
       figure:{
         h:241,label:'Bicycle probability given an object (%)',min:0,max:100,step:10,value:90,
         alt:'A shared bicycle class probability changes the two final class scores while individual box confidences stay fixed.',
@@ -93,7 +93,7 @@ export default {
     },
     {
       heading:'Keep the strongest box for each bicycle',
-      text:'Our two boxes may both cover the same bicycle. **Non-maximum suppression** ranks candidates by their scores for each class. Keep the highest-scoring box, then drop lower-scoring boxes that overlap it more than a chosen cutoff. Repeat with the remaining boxes.\n\nSay the two boxes from our cell overlap by 0.70 IoU and the cutoff is 0.50. A’s score of 0.72 ranks first, so B is suppressed. A box on a second bicycle across the street could have an IoU of 0.10 with A. It stays because the boxes cover separate parts of the image.',
+      text:"Our two boxes may both cover the same bicycle. **Non-maximum suppression** ranks candidates by their scores for each class. Keep the highest-scoring box, then drop lower-scoring boxes that overlap it more than a chosen cutoff. Repeat with the remaining boxes.\n\nSay the two boxes from our cell overlap by 0.70 IoU and the cutoff is 0.50. A’s score of 0.72 ranks first, so B is suppressed. A box on a second bicycle across the street could have an IoU of 0.10 with A. It stays because the boxes cover separate parts of the image.\nThe procedure operates on a ranked list for a class. The largest score gets compared with the boxes behind it in rank, and only close overlaps are removed at that step. A low-scoring box can survive if it covers a distinct bicycle, although a separate confidence threshold might later exclude it.",
       figure:{
         h:266,label:'Shift candidate B to the right',min:0,max:120,step:10,value:30,
         alt:'Moving the second bicycle box reduces its overlap with the strongest box and can change whether suppression keeps it.',
@@ -117,7 +117,7 @@ export default {
     },
     {
       heading:'How much speed did that buy?',
-      text:'On the PASCAL VOC 2007 test set, **Table 1** reports 45 frames per second and 63.4 mAP for standard YOLO, versus 7 frames per second and 73.2 mAP for Faster R-CNN VGG-16. Mean average precision summarizes the trade-off between how many predictions are correct and how many labeled objects are found, across confidence levels and object classes.\nFigure 4 shows another trade-off against Fast R-CNN. YOLO made fewer background errors but more mistakes in box placement among the top detections. For each class, that analysis kept as many top detections as there were labeled objects.',
+      text:"On the PASCAL VOC 2007 test set, **Table 1** reports 45 frames per second and 63.4 mAP for standard YOLO, versus 7 frames per second and 73.2 mAP for Faster R-CNN VGG-16. Mean average precision summarizes the trade-off between how many predictions are correct and how many labeled objects are found, across confidence levels and object classes.\nFigure 4 shows another trade-off against Fast R-CNN. YOLO made fewer background errors but more mistakes in box placement among the top detections. For each class, that analysis kept as many top detections as there were labeled objects.\nFrames per second measures how quickly images are processed under the paper’s timing setup. The higher number is relevant to video, where many frames must be handled in sequence. The accuracy metric covers the quality of ranked detections. An application can value these outcomes differently when a loose, fast location is enough or when precise boundaries matter.",
       figure:{
         h:319,label:'Detector to inspect',min:1,max:3,step:1,value:2,
         alt:'A highlighted point selects Faster R-CNN VGG-16, YOLO, or Fast YOLO on a VOC 2007 speed and accuracy plot.',
@@ -141,6 +141,6 @@ export default {
   takeaway:'Original YOLO turns a whole photo into scored object boxes in one network pass, then removes duplicates.',
   check:{
     question:'A street photo shows two bicycles. The detector’s strong box scores 0.72 and a second box scores 0.54. Should YOLO drop the second box when their IoU is 0.10 and the cutoff is 0.50?',
-    answer:'No. The overlap is below the cutoff, so non-maximum suppression keeps both. The score controls which candidate is considered first, while overlap decides whether another candidate is a duplicate.'
+    answer:"No. The overlap is below the cutoff, so non-maximum suppression keeps both. The score controls which candidate is considered first, while overlap decides whether another candidate is a duplicate.\nThe second box clears this overlap comparison because 0.10 is below 0.50. The weaker score determines the order in which it gets compared, and the overlap determines whether the stronger box suppresses it. A separate threshold could still remove the lower-scoring candidate even when the objects are far apart."
   }
 }

@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Write down the job the model was tested for',
-      text:'At a warehouse, a camera gives each parcel a score from 0 to 1. The larger the score, the more strongly the model flags a visible dent. The warehouse wants to send likely dents to a worker, who can inspect and decide what to do. The model’s job is to prioritize that queue.\n\nA **model card** gives the team the information it needs to make that choice. It names the model version, explains the job it was built for, gives test results and says where those results apply. Here the card needs to help the warehouse pick a score at which a parcel goes to review.',
+      text:'At a warehouse, a camera gives each parcel a score from 0 to 1. The larger the score, the more strongly the model flags a visible dent. The warehouse wants to send likely dents to a worker, who can inspect and decide what to do. The model’s job is to prioritize that queue.\n\nA **model card** gives the team the information it needs to make that choice. It names the model version, explains the job it was built for, gives test results and says where those results apply. Here the card needs to help the warehouse pick a score at which a parcel goes to review.\nStart by naming the action. A score of .78 places one parcel above a proposed routing line. The next step is a human look at the box, not an automatic claim about every kind of damage.',
       figure:{
         alt:'A parcel enters a camera station. A score sends it toward a worker’s review or the shipping belt.',
         label:'Parcel score (%)',min:40,max:90,step:1,value:78,
@@ -38,7 +38,7 @@ export default {
     },
     {
       heading:'Move the line between two decisions',
-      text:'A **decision threshold** is the score at or above which the model flags a parcel. At 50%, the fictional model flags the 0.78 example and ships a parcel scored 0.45 without review. A score may rank parcels well without being a reliable probability of a dent.\n\nAn inspector checked ten parcels for the test. The upper row shows the five genuinely dented parcels. The lower row shows the five intact parcels. Drag the threshold from 50% up to 60%. How many dents now go straight to shipping, and how many intact parcels enter the review queue?',
+      text:'A **decision threshold** is the score at or above which the model flags a parcel. At 50%, the fictional model flags the 0.78 example and ships a parcel scored 0.45 without review. A score may rank parcels well without being a reliable probability of a dent.\n\nAn inspector checked ten parcels for the test. The upper row shows the five genuinely dented parcels. The lower row shows the five intact parcels. Drag the threshold from 50% up to 60%. How many dents now go straight to shipping, and how many intact parcels enter the review queue?\nAt 60%, a marker between 50% and 60% drops out of the review queue. Check which row contains it, since moving a dented parcel and moving an intact one have different consequences.',
       figure:{
         alt:'Two rows of parcel scores and a movable threshold. Changing the threshold changes the number of false flags and missed dents.',
         label:'Flag at this score or higher (%)',min:10,max:90,step:5,value:50,h:219,
@@ -66,7 +66,7 @@ export default {
     },
     {
       heading:'Count both mistakes at the chosen threshold',
-      text:'At 50%, four of five dented parcels go to review, and one goes straight to shipping. That is one missed dent out of five, or a 20% **false negative rate**. Two of five intact parcels also go to review, a 40% **false positive rate**. These rates start from the inspector’s finding. Each denominator counts the parcels of that actual kind.',
+      text:'At 50%, four of five dented parcels go to review, and one goes straight to shipping. That is one missed dent out of five, or a 20% **false negative rate**. Two of five intact parcels also go to review, a 40% **false positive rate**. These rates start from the inspector’s finding. Each denominator counts the parcels of that actual kind.\nThe missed-dent count grows from one to two, so the rate rises from 1 ÷ 5 = 20% to 2 ÷ 5 = 40%. Read those fractions before deciding whether the saved inspection is worth it.',
       figure:{
         alt:'A confusion matrix shows how the same ten parcels are routed at the 50 and 60 percent thresholds.',
         label:'Threshold for this tally (%)',min:50,max:60,step:10,value:50,
@@ -95,7 +95,7 @@ export default {
     },
     {
       heading:'Report where the misses happen',
-      text:'Now inspect the same two misses at 60%. In bright light the model missed zero of three dents. In dim light it missed both. Lighting is a **factor** because it could change the model’s performance. Camera angle or the kind of box might matter too. If the warehouse mostly operates in dim light, the pooled result would conceal the part of the test it most needs to inspect.\n\nThe group sizes matter. A result of zero misses out of three gives much less evidence than zero misses out of 300. The paper asks for estimates of uncertainty and how those estimates were computed.',
+      text:'Now inspect the same two misses at 60%. In bright light the model missed zero of three dents. In dim light it missed both. Lighting is a **factor** because it could change the model’s performance. Camera angle or the kind of box might matter too. If the warehouse mostly operates in dim light, the pooled result would conceal the part of the test it most needs to inspect.\n\nThe group sizes matter. A result of zero misses out of three gives much less evidence than zero misses out of 300. The paper asks for estimates of uncertainty and how those estimates were computed.\nWatch the denominator when you switch groups. The zero bright-light misses describe only three confirmed dents, while the dim-light result describes two. Include the counts so a later reviewer can see the difference in evidence.',
       figure:{
         alt:'Missed dents broken down by bright and dim lighting, with the number of dented test parcels in each group.',
         label:'Flag at this score or higher (%)',min:25,max:90,step:5,value:60,h:220,
@@ -131,7 +131,7 @@ export default {
     },
     {
       heading:'Refresh the report for each version',
-      text:'If the warehouse puts a new model version behind its camera, its scores may change even on the same parcels. Retest the chosen threshold, including the dim-light examples, before carrying over the old routing rule. The card should identify the new version and record the evidence for the new choice.\n\nFigure 3 of the paper compares versions 1 and 5 of Perspective API’s toxicity model. The authors put different identity terms into the same scripted comments and compared how well each version ranked toxic and non-toxic comments using each term against a background of comments with other terms.\nSeveral terms with poorer results in version 1 had better results in version 5. That controlled test illuminates particular errors, while the card explains that the comment templates cover a limited set of patterns.',
+      text:'If the warehouse puts a new model version behind its camera, its scores may change even on the same parcels. Retest the chosen threshold, including the dim-light examples, before carrying over the old routing rule. The card should identify the new version and record the evidence for the new choice.\n\nFigure 3 of the paper compares versions 1 and 5 of Perspective API’s toxicity model. The authors put different identity terms into the same scripted comments and compared how well each version ranked toxic and non-toxic comments using each term against a background of comments with other terms.\nSeveral terms with poorer results in version 1 had better results in version 5. That controlled test illuminates particular errors, while the card explains that the comment templates cover a limited set of patterns.\nCompare the snapshots under the same test and ask whether a new score would put different boxes in review. A version number makes this comparison traceable if software continues changing after the card is released.',
       after:'The card lists assisting human moderators as an intended use. It lists fully automated moderation as out of scope.',
       figure:{
         alt:'A set of comment templates is applied to both toxicity model versions and reported on the same card.',
@@ -162,6 +162,6 @@ export default {
   takeaway:'Use the card to choose a model version and threshold by checking who or what was tested, under which conditions, and how each kind of mistake was counted.',
   check:{
     question:'A warehouse wants to use the parcel model to detect water damage with a new infrared camera. What evidence should it look for?',
-    answer:'Ask for results from infrared photos of water-damaged and intact parcels. Count missed damage and unnecessary reviews at the proposed threshold. The visible-dent results would support keeping that original workflow while testing the new one.'
+    answer:'Ask for results from infrared photos of water-damaged and intact parcels. Count missed damage and unnecessary reviews at the proposed threshold. The visible-dent results would support keeping that original workflow while testing the new one.\nChoose an inspection reference independent of the infrared model and record which packages are actually water-damaged. Compare the model’s decisions with those findings in the new setting. A threshold that worked for visible dents has no measured water-damage error rate until you carry out a test of that job.'
   }
 };

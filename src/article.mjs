@@ -80,7 +80,7 @@ export function addOutline(html) {
    if(at>=0)links[at]='</ol><strong>'+title+'</strong><ol>'+links[at]
  }
  group(index,'Inside the '+type)
- group(start,'Worked examples')
+ group(start,review-start===1?'Worked example':'Worked examples')
  group(review,'Check your understanding')
  const chapters=links.join('')
  const example=html.includes('id="everyday"')?'<a href="#everyday">Everyday example ↓</a>':''

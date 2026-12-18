@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Read the whole sentence, then write one piece at a time',
-      text: 'Start with “New laws make voting more difficult.” We want “Neue Gesetze machen das Wählen schwieriger.” The **encoder** reads the whole English sentence and leaves behind one context-rich description for each piece of it. The **decoder** consults those descriptions while writing German. After “Neue Gesetze machen,” its immediate job is to predict the next piece.',
+      text: 'Start with “New laws make voting more difficult.” We want “Neue Gesetze machen das Wählen schwieriger.” The **encoder** reads the whole English sentence and leaves behind one context-rich description for each piece of it. The **decoder** consults those descriptions while writing German. After “Neue Gesetze machen,” its immediate job is to predict the next piece.\nImagine a translator with a printed English sentence and a partly written German sentence. The translator can reread any English word, even the last one. On the German side, the page ends at the last word the translator has written. Watch which side stays fixed as the translation grows.',
       figure: {
         alt: 'The six source words stay visible. The decoder advances the German prefix one word at a time and stops after the last word.',
         h: 294, label:'Words written so far',min:0,max:6,value:3,
@@ -103,7 +103,7 @@ export default {
     },
     {
       heading: 'Make three different rows for each position',
-      text: 'From the row for “make,” the layer builds a **query** for finding relevant information. From the row for “difficult,” it builds a **key** describing what a query might match and a **value** containing what that position can contribute. Every position makes all three. The same learned recipe for making queries is used everywhere, and keys and values have their own learned recipes.\nFollow one comparison. Which of the three rows can we leave untouched until we know the shares?',
+      text: 'From the row for “make,” the layer builds a **query** for finding relevant information. From the row for “difficult,” it builds a **key** describing what a query might match and a **value** containing what that position can contribute. Every position makes all three. The same learned recipe for making queries is used everywhere, and keys and values have their own learned recipes.\nThink of each position as both a reader and a source of clues. When “make” is the reader, its query sets the question. Each other position offers a key for comparison. When “voting” becomes the reader, it supplies a different query, so the very same keys can receive different scores.\nFollow one comparison. Which of the three rows can we leave untouched until we know the shares?',
       figure: {
         alt: 'A query and a key are multiplied entry by entry. Their products are added and scaled, while a separate value row waits for a weight.',
         h: 352, label: 'Step in one match calculation', min: 1, max: 4, step: 1, value: 4,
@@ -137,7 +137,7 @@ export default {
     },
     {
       heading: 'Turn a match into a share',
-      text: 'Repeat that comparison between the “make” query and every key. To keep the arithmetic readable we’ll show only “make,” “voting,” “more” and “difficult.” In the full sentence, “New” and “laws” would have scores too.\nThese four scores are 0, 1, 0.5 and 2. To get shares, **softmax** raises the fixed number e (about 2.72) to each score, then divides each result by their sum. At score 2, “difficult” gets e², about 7.39, out of a total of 12.76. That is about 58%.',
+      text: 'Repeat that comparison between the “make” query and every key. To keep the arithmetic readable we’ll show only “make,” “voting,” “more” and “difficult.” In the full sentence, “New” and “laws” would have scores too.\nThese four scores are 0, 1, 0.5 and 2. To get shares, **softmax** raises the fixed number e (about 2.72) to each score, then divides each result by their sum. At score 2, “difficult” gets e², about 7.39, out of a total of 12.76. That is about 58%.\nYou can check the denominator with a calculator. The four positive numbers are approximately 1, 2.72, 1.65 and 7.39. Every share uses their common total. Raise just one score and you also change the shares of all the other words, even though their scores stay fixed.',
       figure: {
         alt: 'Four example attention scores become percentages. The weight for difficult grows when its score increases.',
         label: 'Score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
@@ -416,6 +416,6 @@ export default {
   takeaway: 'The Transformer writes a translation one token at a time by using learned comparisons to choose what information to carry forward.',
   check: {
     question: 'While predicting “das,” should the decoder be allowed to read “Wählen” in the answer key? Could it read “voting” in the English sentence?',
-    answer: 'The decoder uses only the German prefix “Neue Gesetze machen” at that step. The mask keeps the later German word out. It can read “voting” through cross-attention because the entire English sentence is already available.'
+    answer: 'The decoder uses only the German prefix “Neue Gesetze machen” at that step. The mask keeps the later German word out. It can read “voting” through cross-attention because the entire English sentence is already available.\nNow move forward by one step. After the decoder writes “das,” it may use that word to predict “Wählen.” Letting it see “Wählen” during that prediction would let it copy the answer during practice, a shortcut unavailable when translating a new sentence.'
   }
 }

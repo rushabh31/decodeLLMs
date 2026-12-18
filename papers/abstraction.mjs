@@ -8,7 +8,7 @@ export default {
   sections: [
 {
   heading: "What counts as part of the system?",
-  text: "A library proposes software to allocate eight room slots. A narrow review might ask whether the software awards the same number to web and desk applicants. The people who use the service also have to reach a request channel, confirm a slot and enter the building. Move the boundary and see which events become part of the review.",
+  text: "A library proposes software to allocate eight room slots. A narrow review might ask whether the software awards the same number to web and desk applicants. The people who use the service also have to reach a request channel, confirm a slot and enter the building. Move the boundary and see which events become part of the review.\nStart at the center of the diagram. You could verify the rule without knowing how anyone submitted a request. Widen the boundary once and the application stage comes into view. Widen it again and the question changes from “was a slot awarded?” to “could the borrower get into the room?” Each step changes the evidence a reviewer would need.",
   figure: {
   label: "Boundary of the review",
   min: 1,
@@ -37,7 +37,7 @@ export default {
 },
 {
   heading: "Follow four awards past the dashboard",
-  text: "The booking rule gives four slots to requests made online and four to requests made at the desk. Both routes look even on the dashboard. In this fictional week, three visits follow web requests and one follows desk requests. Confirmation and building hours can create a new barrier after the award.",
+  text: "The booking rule gives four slots to requests made online and four to requests made at the desk. Both routes look even on the dashboard. In this fictional week, three visits follow web requests and one follows desk requests. Confirmation and building hours can create a new barrier after the award.\nOf four awards, three web-route recipients make a visit, giving 3 ÷ 4 = 75%. The desk route converts 1 ÷ 4 = 25% of awards to visits. Move the control and count which dots disappear. The observed gap tells us where to investigate next. The animation does not reveal how the missed visits happened.",
   figure: {
   label: "Stage being counted",
   min: 1,
@@ -70,7 +70,7 @@ export default {
 },
 {
   heading: "Take the same rule to another branch",
-  text: "Both branches give 48 hours to confirm a Friday notice. One desk opens every day. The other closes Saturday and Sunday. A booking policy that seemed routine in the first branch now makes a different demand on someone who needs to confirm in person. This is the **portability trap**.",
+  text: "Both branches give 48 hours to confirm a Friday notice. One desk opens every day. The other closes Saturday and Sunday. A booking policy that seemed routine in the first branch now makes a different demand on someone who needs to confirm in person. This is the **portability trap**.\nFollow the line from Friday’s notice to Sunday’s deadline. At the daily branch, a patron can ask a question on Saturday and still confirm in time. At the closed branch, turning up Monday is already too late. Checking the written duration alone misses how many usable hours a person actually had.",
   figure: {
   label: "Branch policy",
   min: 1,
@@ -98,7 +98,7 @@ export default {
 },
 {
   heading: "Give fairness more than one test",
-  text: "Counting awards captures a narrow idea of even allocation. People who need an accessible room or a way to correct a cancellation could care about timely entry or contestability. **Formalism** becomes a trap when one precise rule is treated as the full value everyone is trying to protect.",
+  text: "Counting awards captures a narrow idea of even allocation. People who need an accessible room or a way to correct a cancellation could care about timely entry or contestability. **Formalism** becomes a trap when one precise rule is treated as the full value everyone is trying to protect.\nPick an objective and name the evidence that would let a patron challenge the claim. For equal awards, inspect allocation records. For access, trace who completed a visit. For appeals, count how many disputed reservations were resolved before their slots passed. Good results on one measure leave the other questions open.",
   figure: {
   label: "What the library values",
   min: 1,
@@ -199,7 +199,7 @@ export default {
 },
 {
   heading: "Watch behavior after the rule arrives",
-  text: "Suppose a rule rewards frequent reservations. People may reserve a slot even when they are unsure they can come. Reported awards stay the same, but empty rooms rise. The paper calls such changes in behavior or institutional power a **ripple effect**. Observe use after launch rather than assuming the old records describe the new process.",
+  text: "Suppose a rule rewards frequent reservations. People may reserve a slot even when they are unsure they can come. Reported awards stay the same, but empty rooms rise. The paper calls such changes in behavior or institutional power a **ripple effect**. Observe use after launch rather than assuming the old records describe the new process.\nMove from the earlier setting to the later one and inspect how many awarded rooms stand empty. The result could reflect people trying to preserve future access under the reward rule. It could also reflect a change in demand or scheduling. Records of when reservations were made, released, and used would help distinguish those accounts.",
   figure: {
   label: "Unused awards per week",
   min: 0,
@@ -224,7 +224,7 @@ export default {
 },
 {
   heading: "Consider whether a score is needed",
-  text: "The library could change the hours, offer a second confirmation route or try a simple lottery for comparable requests. A software intervention is one choice among others. The authors call it **solutionism** to skip the question of whether a technical fix serves the social goal. Their paper draws on Science and Technology Studies and pretrial decision examples to propose a process of inquiry.",
+  text: "The library could change the hours, offer a second confirmation route or try a simple lottery for comparable requests. A software intervention is one choice among others. The authors call it **solutionism** to skip the question of whether a technical fix serves the social goal. Their paper draws on Science and Technology Studies and pretrial decision examples to propose a process of inquiry.\nBefore comparing options, state the desired outcome in everyday terms. Maybe patrons should be able to meet in a room they can reach at the time they need it. If confirmation is the barrier, longer desk hours or a phone option directly change that stage. A sorting score leaves that barrier where it was.",
   figure: {
   label: "Option under review",
   min: 1,
@@ -254,6 +254,6 @@ export default {
   takeaway: "Evaluate a tool inside the real decision process, where people, rules and feedback shape the outcome.",
   check: {
   question: "A booking model gives the same share of invitations to requests at two branches, but one branch stops accepting confirmations by phone. Which traps should the library investigate?",
-  answer: "Check portability because the branches have different confirmation conditions, and framing because an invitation is only one step toward entering the room. If the change alters how people reserve or contest slots, also monitor ripple effects."
+  answer: "Check portability because the branches have different confirmation conditions, and framing because an invitation is only one step toward entering the room. If the change alters how people reserve or contest slots, also monitor ripple effects.\nStart with invitation, successful confirmation and completed visit as three separate outcomes. If the branches match at the first stage and diverge at the next, ask who used the phone before and which alternatives are available now. Changing the confirmation policy could be more effective for that gap than retuning the allocation model."
 }
 };

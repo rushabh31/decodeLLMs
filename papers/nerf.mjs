@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Ask the scene how it looks from here',
-      text:'A **neural radiance field**, or NeRF, is a learned description that answers questions about one scene. Give it a point in 3D, such as a spot on the mug’s rim, and a viewing direction, which tells it where the camera sees that point from.\nIt returns **density**, which controls how much light is blocked there, and a color for that viewing direction. A fixed spot on the mug has the same density from every angle. Its color can change when a bright reflection sweeps across it.',
+      text:"A **neural radiance field**, or NeRF, is a learned description that answers questions about one scene. Give it a point in 3D, such as a spot on the mug’s rim, and a viewing direction, which tells it where the camera sees that point from.\nIt returns **density**, which controls how much light is blocked there, and a color for that viewing direction. A fixed spot on the mug has the same density from every angle. Its color can change when a bright reflection sweeps across it.\nImagine keeping your finger on the very same place on the blue rim while moving the camera. The camera position changes the viewing direction. A specular highlight can brighten that rim point in one view and leave it darker in the other, even though the scene geometry never moves.",
       figure:{
         alt:'Camera positions circle a mug. Moving the virtual camera changes the rendered mug’s perspective and reflection.',
         label:'Camera angle',min:-45,max:45,step:5,value:20,h:255,
@@ -39,7 +39,7 @@ export default {
     },
     {
       heading:'Follow one pixel into the scene',
-      text:'A pixel in the virtual camera looks out along a ray. NeRF samples points along that line and blends their colors from front to back. The original method uses a coarse network to find promising regions, then a fine network evaluates a denser set of samples there. An empty point contributes almost no color.\nA dense section of the mug contributes more and hides points behind it. At 55% opacity, the blue sample uses 55% of the pixel’s color budget. The orange sample uses three quarters of what remains, about 34%. The pale background fills the last 11%. Increase the blue opacity and watch the orange share shrink.',
+      text:"A pixel in the virtual camera looks out along a ray. NeRF samples points along that line and blends their colors from front to back. The original method uses a coarse network to find promising regions, then a fine network evaluates a denser set of samples there. An empty point contributes almost no color.\nA dense section of the mug contributes more and hides points behind it. At 55% opacity, the blue sample uses 55% of the pixel’s color budget. The orange sample uses three quarters of what remains, about 34%. The pale background fills the last 11%. Increase the blue opacity and watch the orange share shrink.\nThe order along the ray determines whose color reaches the pixel. At 55% front opacity, 45% of the weight is still available to everything behind it. The handle uses 0.75 × 0.45 of the original total, not three quarters of the original total immediately. Follow the shrinking orange block as the blue front wall becomes more opaque.",
       figure:{
         alt:'A ray crosses a blue sample in front of an orange sample. Increasing blue opacity raises its contribution to the final pixel.',
         label:'Front sample opacity (%)',min:0,max:100,step:5,value:55,h:282,
@@ -77,7 +77,7 @@ export default {
     },
     {
       heading:'Learn from the photographs you took',
-      text:'Start with photographs and known camera **poses**, meaning each camera’s position and orientation. Pick a pixel in one photograph. Use its pose to send a ray through the same part of the mug, then render a guess for the pixel’s color. Compare the guess with the actual pixel.\n\nDo this for pixels from many views. Two cameras can see the same part of the mug, so the shared field must account for both. The network can give that location a different color by viewing direction, such as when the highlight is only visible from one pose. Choose a camera below and compare its own rendered pixel and photograph. The loss measures a pixel error, so the rendering calculation has to carry that feedback back to the contributing samples.',
+      text:"Start with photographs and known camera **poses**, meaning each camera’s position and orientation. Pick a pixel in one photograph. Use its pose to send a ray through the same part of the mug, then render a guess for the pixel’s color. Compare the guess with the actual pixel.\n\nDo this for pixels from many views. Two cameras can see the same part of the mug, so the shared field must account for both. The network can give that location a different color by viewing direction, such as when the highlight is only visible from one pose. Choose a camera below and compare its own rendered pixel and photograph. The loss measures a pixel error, so the rendering calculation has to carry that feedback back to the contributing samples.\nThe known viewpoint converts a pixel on the image plane into a specific direction from the camera. Without that connection, the model would not know whether two bright areas in different photos belong to a common part of the mug. Aligning many rays against the same learned field turns separate flat images into constraints on one 3D description.",
       figure:{
         h:264,label:'Training camera to inspect',min:1,max:2,step:1,value:1,
         alt:'The highlighted camera ray touches the same mug surface location, and its rendered red value is compared with the corresponding photograph.',
@@ -100,7 +100,7 @@ export default {
     },
     {
       heading:'Turn a pixel mistake into a training signal',
-      text:'Zoom in on the red component of our toy ray. With blue opacity at 55%, the blue sample supplies 0.55 × 44 red units. The orange sample contributes about 0.34 × 247, and the background contributes the rest. The total rounds to 134. If the photograph’s red value is 114, the difference is 20 and the squared error is 400.',
+      text:"Zoom in on the red component of our toy ray. With blue opacity at 55%, the blue sample supplies 0.55 × 44 red units. The orange sample contributes about 0.34 × 247, and the background contributes the rest. The total rounds to 134. If the photograph’s red value is 114, the difference is 20 and the squared error is 400.\nThe error changes when the foreground and background weights change. If the orange sample sends too much red through, a higher blue opacity can reduce the error for this ray. Changing the orange color could also help, but it may disagree with another photograph where that handle is plainly visible. Fitting many rays limits such one-pixel shortcuts.",
       figure:{
         alt:'A rendered red channel is compared with the measured value of 114. Moving the opacity slider changes the rendered value and squared red error.',
         label:'Front sample opacity (%)',min:0,max:100,step:5,value:55,h:260,
@@ -126,7 +126,7 @@ export default {
     },
     {
       heading:'Spend more samples where surfaces matter',
-      text:'Most of a ray might be empty air. NeRF first evaluates samples across the ray to estimate which parts contribute to the picture. It then draws more samples near the parts with high contribution, such as the mug’s rim, and uses the combined set to render a finer image. The actual locations vary from ray to ray.',
+      text:"Most of a ray might be empty air. NeRF first evaluates samples across the ray to estimate which parts contribute to the picture. It then draws more samples near the parts with high contribution, such as the mug’s rim, and uses the combined set to render a finer image. The actual locations vary from ray to ray.\nMove from the first pass to the second and notice the denser samples near candidate surfaces. A point can be dense and still get little new attention when earlier points already block its contribution. The sampler uses the estimated contribution weights, so it tends to spend extra work on surfaces that matter to the rendered pixel.",
       figure:{
         alt:'Two ray passes compare samples spaced across the whole view with a second pass adding samples near the mug surface.',
         label:'Ray pass',min:1,max:2,step:1,value:2,h:229,
@@ -149,7 +149,7 @@ export default {
     },
     {
       heading:'Test on camera angles held back',
-      text:'For eight realistic synthetic scenes, the authors used 100 training views and reserved 200 views per scene for testing. **Table 1** reports 31.01 dB for NeRF and 24.88 dB for LLFF on PSNR, a score that rises as pixel error falls. Results depended on setup and metric. For real forward-facing scenes, LLFF had the better LPIPS score, a measure based on visual features.\nTraining the original scene-specific networks typically took one to two days on a single V100 GPU. Table 2 shows that a field trained on only 25 input views reached 27.78 dB on the synthetic scenes, compared with 31.01 dB with 100 views. The quality depends in part on what the input cameras let the field learn.',
+      text:"For eight realistic synthetic scenes, the authors used 100 training views and reserved 200 views per scene for testing. **Table 1** reports 31.01 dB for NeRF and 24.88 dB for LLFF on PSNR, a score that rises as pixel error falls. Results depended on setup and metric. For real forward-facing scenes, LLFF had the better LPIPS score, a measure based on visual features.\nTraining the original scene-specific networks typically took one to two days on a single V100 GPU. Table 2 shows that a field trained on only 25 input views reached 27.78 dB on the synthetic scenes, compared with 31.01 dB with 100 views. The quality depends in part on what the input cameras let the field learn.\nA held-out photograph from the same scene tests whether the learned field can predict a nearby camera it did not see during fitting. It does not test a different mug or altered lighting. Keep track of which images influenced the field and which only evaluate it, and use the score that matches the kind of error you care about.",
       figure:{
         h:280,label:'Held-out scene group',min:1,max:3,step:1,value:2,
         alt:'Three model points show test PSNR when switching among diffuse synthetic, realistic synthetic, and real forward-facing scenes.',
@@ -172,6 +172,6 @@ export default {
   takeaway:'NeRF learns a scene from photographs and renders a new view by blending learned colors along each camera ray.',
   check:{
     question:'Suppose an orange handle sits behind an almost opaque blue wall of the mug. Can the orange handle explain a bright orange pixel on that ray?',
-    answer:'It can contribute very little. The blue wall uses almost all of the color budget before the ray reaches the handle. An orange pixel would require some orange color nearer the camera or enough transmission to see past the blue wall.'
+    answer:"It can contribute very little. The blue wall uses almost all of the color budget before the ray reaches the handle. An orange pixel would require some orange color nearer the camera or enough transmission to see past the blue wall.\nIf the blue wall has opacity 0.98, only 0.02 of the ray weight remains for the orange handle and anything behind it. A bright orange pixel would be hard to explain with that hidden sample alone. The field would need visible orange closer to the camera, a different front color, or lower foreground opacity, consistent with evidence from other views."
   }
 }

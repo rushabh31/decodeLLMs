@@ -8,7 +8,7 @@ export default {
   sections: [
     {
       heading: 'Collect experience with one policy',
-      text: 'The cart sees its position and a falling parcel. It can nudge left, nudge right or wait. A **policy** gives a probability to each possible move. Under its current policy, the cart nudges right 40% of the time in the pictured situation. At a different position these numbers could change. With this policy the cart tries a batch of catches, recording what it saw, what move it chose and the reward that followed.',
+      text: 'The cart sees its position and a falling parcel. It can nudge left, nudge right or wait. A **policy** gives a probability to each possible move. Under its current policy, the cart nudges right 40% of the time in the pictured situation. At a different position these numbers could change. With this policy the cart tries a batch of catches, recording what it saw, what move it chose and the reward that followed.\nTry a draw of 79 and see which region of the distribution contains that draw. Right can be the chosen nudge at this moment without becoming an unconditional rule. The cart records the observation as well as the move so later training can interpret it in the right situation.',
       figure: {
         label: 'Draw from 1 to 100', min: 1, max: 100, step: 1, value: 79, h: 270,
         alt: 'A sample from the old policy selects left, wait or right with probabilities 30, 30 and 40 percent.',
@@ -32,7 +32,7 @@ export default {
     },
     {
       heading: 'Compare a move with what usually happens',
-      text: 'A catch says that the whole attempt went well. To judge a particular nudge, PPO compares the reward that followed with a **value estimate** for that situation. A value estimate predicts how much reward an attempt can still earn from here under the current policy. In this toy example the estimate is 3. An outcome worth 5 produces advantage +2. An outcome worth 1 produces advantage −2.',
+      text: 'A catch says that the whole attempt went well. To judge a particular nudge, PPO compares the reward that followed with a **value estimate** for that situation. A value estimate predicts how much reward an attempt can still earn from here under the current policy. In this toy example the estimate is 3. An outcome worth 5 produces advantage +2. An outcome worth 1 produces advantage −2.\nThe baseline matters because an outcome worth three could be excellent from far away and disappointing when the parcel is already over the cart. Hold the forecast fixed in the figure and watch the sign change as actual return crosses it.',
       figure: {
         label: 'Reward actually earned', min: 1, max: 5, step: 1, value: 5, h: 250,
         alt: 'A fixed baseline of 3 is compared with a varying observed return. The signed gap is the toy advantage.',
@@ -52,7 +52,7 @@ export default {
     },
     {
       heading: 'Compare old and proposed probabilities',
-      text: 'The cart has already collected its data. PPO asks how much a proposed policy would favor the same action in the same situation. Going from a 40% chance of nudging right to 44% gives a **probability ratio** of 44 ÷ 40 = 1.10. A ratio of 1 means this move’s probability is unchanged. A ratio of 1.10 means the new policy chooses the action 10% more often relative to the old one, even though the two percentages are four points apart.',
+      text: 'The cart has already collected its data. PPO asks how much a proposed policy would favor the same action in the same situation. Going from a 40% chance of nudging right to 44% gives a **probability ratio** of 44 ÷ 40 = 1.10. A ratio of 1 means this move’s probability is unchanged. A ratio of 1.10 means the new policy chooses the action 10% more often relative to the old one, even though the two percentages are four points apart.\nIf the proposal falls to 36 percent instead, its ratio is 0.90. That is a four-point decrease and a ten-percent relative decrease. Ratios let the update notice that four points mean a larger proportional change to an already rare move.',
       figure: {
         alt: 'A fixed old probability of 40 percent is compared to the proposed probability, which sets the PPO ratio.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 44, h: 211,
@@ -72,7 +72,7 @@ export default {
     },
     {
       heading: 'Stop rewarding oversized changes',
-      text: 'If raising the chance of a few successful right nudges kept earning more training credit, an update could make those moves nearly automatic. That would make some catches harder and the old batch less representative of what the cart now does. PPO changes which proposals earn credit. The **clipping** setting below is 0.20. The training score for a good nudge grows until the new chance reaches 48%, or 1.20 times the old 40%. After that it levels off.\nA bad nudge gives the mirror case. The score improves as the nudge gets rarer, until its chance reaches 32%, or 0.80 times the old chance. Beyond there, reducing it further earns no extra credit. Changes in the harmful direction still lower the score. These are plateaus in the score for one sample. Other samples and shared model weights can still move the probability past those boundaries.',
+      text: 'If raising the chance of a few successful right nudges kept earning more training credit, an update could make those moves nearly automatic. That would make some catches harder and the old batch less representative of what the cart now does. PPO changes which proposals earn credit. The **clipping** setting below is 0.20. The training score for a good nudge grows until the new chance reaches 48%, or 1.20 times the old 40%. After that it levels off.\nA bad nudge gives the mirror case. The score improves as the nudge gets rarer, until its chance reaches 32%, or 0.80 times the old chance. Beyond there, reducing it further earns no extra credit. Changes in the harmful direction still lower the score. These are plateaus in the score for one sample. Other samples and shared model weights can still move the probability past those boundaries.\nThe figure displays scores normalized to advantages of +1 and −1 so the two curves fit the same scale. An advantage of +2 doubles its illustrated score and a negative advantage of −2 doubles the magnitude along the other curve. The cutoffs stay in the same places.',
       figure: {
         alt: 'The contribution of a good move flattens above ratio 1.2. The contribution of a bad move flattens below 0.8.',
         label: 'Proposed right nudge (%)', min: 20, max: 64, step: 2, value: 52, h: 276,
@@ -105,7 +105,7 @@ export default {
     },
     {
       heading: 'Update for a while, then go catch again',
-      text: 'PPO freezes a snapshot of the policy that collected the batch. It uses that snapshot as the denominator while it makes several passes through the recorded moves. The policy itself changes during those passes. Its value estimator trains alongside it. After the passes, the new policy collects fresh practice and becomes the next reference.',
+      text: 'PPO freezes a snapshot of the policy that collected the batch. It uses that snapshot as the denominator while it makes several passes through the recorded moves. The policy itself changes during those passes. Its value estimator trains alongside it. After the passes, the new policy collects fresh practice and becomes the next reference.\nA later pass may have already changed the live policy’s right-nudge chance. Divide each new proposal by the probability saved when the sample was generated. Using that fixed denominator keeps the same reference through all passes on the batch.',
       figure: {
         label: 'Practice and update stage', min: 1, max: 5, step: 1, value: 3, h: 275,
         alt: 'A fixed reference and practice buffer remain in place during optimizer passes. They change after the next collection.',
@@ -132,7 +132,7 @@ export default {
     },
     {
       heading: 'Measure what clipping changed',
-      text: 'Table 1 compares settings on seven simulated movement tasks with three runs each. Clipping at 0.20 scored 0.82 on the authors’ normalized scale, while the version without clipping or a penalty scored −0.39. On each task a random policy anchored zero and the best result anchored one. The below-zero average was driven by very poor performance on the half-cheetah task. The best clipping value here comes from this benchmark.',
+      text: 'Table 1 compares settings on seven simulated movement tasks with three runs each. Clipping at 0.20 scored 0.82 on the authors’ normalized scale, while the version without clipping or a penalty scored −0.39. On each task a random policy anchored zero and the best result anchored one. The below-zero average was driven by very poor performance on the half-cheetah task. The best clipping value here comes from this benchmark.\nThe normalized bars summarize differences across tasks with different score scales. A negative bar means the chosen condition fell below the random-policy anchor on average after normalization, even though individual tasks in the group can vary widely.',
       figure: {
         label: 'Setting to inspect', min: 1, max: 4, step: 1, value: 3, h: 282,
         alt: 'On a shared scale, three clipping settings score above zero and the run without clipping or a penalty scores below zero.',
@@ -159,6 +159,6 @@ export default {
   takeaway: 'PPO uses recent experience to improve a policy while limiting the extra credit from large changes to action probabilities.',
   check: {
     question: 'A below-average nudge had probability 40%. Two proposed policies drop it to 28% and 24%. With clipping at 0.20, which earns more credit for that sample?',
-    answer: 'They earn the same credit. Both proposals are already below 32%, so the score has flattened at the ratio of 0.80.'
+    answer: 'They earn the same credit. Both proposals are already below 32%, so the score has flattened at the ratio of 0.80.\nThe proposed ratios are 28 ÷ 40 = 0.70 and 24 ÷ 40 = 0.60. For a negative advantage, both fall below the useful reduction boundary. At advantage −2 they both get a score of 0.80 × −2 = −1.60, even though the proposed action frequencies differ.'
   }
 };

@@ -8,7 +8,7 @@ export default {
   sections:[
     {
       heading:'Use the same image features twice',
-      text:'Start with the whole photograph. A convolutional network turns it into a grid of visual features. At each grid position, a **region proposal network**, or RPN, suggests boxes that might cover an object. A second stage, Fast R-CNN, looks at the features inside those proposals to name objects and refine their boxes. Both stages reuse the same grid.',
+      text:"Start with the whole photograph. A convolutional network turns it into a grid of visual features. At each grid position, a **region proposal network**, or RPN, suggests boxes that might cover an object. A second stage, Fast R-CNN, looks at the features inside those proposals to name objects and refine their boxes. Both stages reuse the same grid.\nFollow the bicycle from the whole picture to the small neighborhood that contains it. The shared grid keeps clues about many locations, including edges around the wheels. The proposal stage asks where to look more carefully. The detector stage asks what is at each shortlisted location and how to adjust its boundary. Reusing the same features avoids rerunning the full image network for every rectangle.",
       figure:{
         h:238,label:'Detection stage',min:1,max:3,step:1,value:2,
         alt:'The bicycle photo flows through a shared feature map into object proposals and a labeled bicycle box.',
@@ -28,7 +28,7 @@ export default {
     },
     {
       heading:'Start each proposal with a reusable shape',
-      text:'The RPN visits each location on the feature grid using the same small network. At every location it starts from nine **anchors**, rectangles with three sizes and three aspect ratios. A wide rectangle is a better starting fit for our bicycle than a tall one. Move the shared center and the same set of shapes moves with it.',
+      text:"The RPN visits each location on the feature grid using the same small network. At every location it starts from nine **anchors**, rectangles with three sizes and three aspect ratios. A wide rectangle is a better starting fit for our bicycle than a tall one. Move the shared center and the same set of shapes moves with it.\nAn aspect ratio is width divided by height. Stretching a reference horizontally can cover a bicycle frame with less wasted area than a tall template. The anchor is only a reference for predicted corrections. It need not enclose an object yet. Repeating the templates across locations lets the same correction policy apply to a bicycle elsewhere in the picture.",
       figure:{
         h:220,label:'Anchor center column',min:1,max:5,step:1,value:3,
         alt:'Square, tall, and wide anchor shapes move together across a feature grid.',
@@ -46,7 +46,7 @@ export default {
     },
     {
       heading:'Turn the wide anchor into a tighter box',
-      text:'Each anchor gets an **objectness score**, an estimate that it contains some object, and four numbers that move or resize the rectangle. Horizontal movement is expressed as a fraction of anchor width. In our example, an anchor 80 pixels wide and a predicted offset of 0.25 move the box center 20 pixels right. The RPN can also change width by predicting its logarithmic ratio to anchor width.',
+      text:"Each anchor gets an **objectness score**, an estimate that it contains some object, and four numbers that move or resize the rectangle. Horizontal movement is expressed as a fraction of anchor width. In our example, an anchor 80 pixels wide and a predicted offset of 0.25 move the box center 20 pixels right. The RPN can also change width by predicting its logarithmic ratio to anchor width.\nWatch the center as you increase the offset. The unit is the anchor’s own width. A 40-pixel anchor with the same offset moves 10 pixels rather than 20. Width changes use a different calculation. Exponentiating the predicted log ratio recovers an ordinary scale factor, so that an unchanged width corresponds to a predicted log ratio of zero.",
       figure:{
         h:242,label:'Horizontal offset × 100',min:-40,max:40,step:5,value:25,
         alt:'A bicycle stays still as a predicted box moves left or right from a fixed reference anchor.',
@@ -66,7 +66,7 @@ export default {
     },
     {
       heading:'Teach proposals with labeled objects and background',
-      text:'During training, every labeled object needs at least one positive anchor. The paper marks the highest-overlap anchor or anchors for each ground-truth box as positive, and also marks anchors with overlap above 0.7. Unassigned anchors below 0.3 for every object are negative. Overlap means **intersection over union**, the area both rectangles share divided by their combined footprint. The RPN learns objectness from positives and negatives, but box corrections only from positives.',
+      text:"During training, every labeled object needs at least one positive anchor. The paper marks the highest-overlap anchor or anchors for each ground-truth box as positive, and also marks anchors with overlap above 0.7. Unassigned anchors below 0.3 for every object are negative. Overlap means **intersection over union**, the area both rectangles share divided by their combined footprint. The RPN learns objectness from positives and negatives, but box corrections only from positives.\nIf the true bicycle and anchor overlap in 60 square pixels of a 100-square-pixel union, their IoU is 0.60. That misses the automatic positive threshold. It can still be used as the positive example if it has the highest overlap for that particular object. This fallback keeps a difficult bike in the training signal.",
       figure:{
         h:207,label:'Candidate overlap (%)',min:0,max:100,step:5,value:55,
         alt:'A marker on an IoU scale moves through negative, ignored, and positive training ranges.',
@@ -82,7 +82,7 @@ export default {
     },
     {
       heading:'Use the shortlist to recognize the bicycle',
-      text:'At test time the RPN ranks adjusted boxes by objectness. Non-maximum suppression keeps high-scoring boxes and removes lower-scoring ones with too much overlap. The final system sends at most 300 proposals into Fast R-CNN. Inside one proposal, **region-of-interest pooling** collects a fixed-size grid of features even when the rectangle has a different size. The detector then produces class scores and another box adjustment.',
+      text:"At test time the RPN ranks adjusted boxes by objectness. Non-maximum suppression keeps high-scoring boxes and removes lower-scoring ones with too much overlap. The final system sends at most 300 proposals into Fast R-CNN. Inside one proposal, **region-of-interest pooling** collects a fixed-size grid of features even when the rectangle has a different size. The detector then produces class scores and another box adjustment.\nA proposal covering the bicycle can be much wider than a proposal covering a pedestrian. Dividing each region into the same number of pooling bins gives the classifier a consistent input size. Once it sees that pooled region, the detector can distinguish bicycle from person and correct the rectangle further. Objectness alone only suggests somewhere worth checking.",
       figure:{
         h:226,label:'Shortlist processing step',min:1,max:3,step:1,value:2,
         alt:'Overlapping proposals reduce to a selected box whose feature region is pooled and labeled bicycle.',
@@ -103,7 +103,7 @@ export default {
     },
     {
       heading:'Check speed and accuracy together',
-      text:'In the matched VGG-16 comparison on VOC 2007, changing from Selective Search to shared RPN proposals raised mAP from 66.9 to 69.9 with both systems trained on VOC 2007 trainval. Mean average precision summarizes ranked detections by class. Table 5 times the complete systems. The RPN version takes 198 ms per image versus 1,830 ms for the Selective Search pipeline, including that baseline’s CPU proposal stage. Switch the chart between the stages. Where did most of the time go?',
+      text:"In the matched VGG-16 comparison on VOC 2007, changing from Selective Search to shared RPN proposals raised mAP from 66.9 to 69.9 with both systems trained on VOC 2007 trainval. Mean average precision summarizes ranked detections by class. Table 5 times the complete systems. The RPN version takes 198 ms per image versus 1,830 ms for the Selective Search pipeline, including that baseline’s CPU proposal stage. Switch the chart between the stages. Where did most of the time go?\nAdd the stages when comparing speed. The proposal rectangle search is expensive if it runs independently on the original pixels. The shared RPN does work on the feature map that the detector already needs. A gain for the full pipeline can also reflect how many pooled regions the later detector processes, so compare the stated system settings.",
       figure:{
         h:254,label:'Timing budget to compare',min:1,max:3,step:1,value:1,
         alt:'On a common scale within each setting, two bars compare proposal-stage, region-wise, or total detector time.',
@@ -123,5 +123,5 @@ export default {
     }
   ],
   takeaway:'Faster R-CNN learns where to look and what it found using two stages that share one image feature map.',
-  check:{question:'A proposal tightly encloses a bicycle and has high RPN objectness. Has the system already decided it is a bicycle?',answer:'No. The RPN estimates whether the region contains an object of any class. The second-stage detector reads its pooled features to decide whether the object is a bicycle.'}
+  check:{question:'A proposal tightly encloses a bicycle and has high RPN objectness. Has the system already decided it is a bicycle?',answer:"No. The RPN estimates whether the region contains an object of any class. The second-stage detector reads its pooled features to decide whether the object is a bicycle.\nA tightly enclosed stroller could also receive high objectness. Fast R-CNN must read the pooled features before it chooses between those classes, and it can still adjust the proposed edges after it chooses the bicycle label."}
 };

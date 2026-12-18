@@ -9,6 +9,7 @@ export default {
     {
       heading: 'Start with a model you can adjust',
       text: 'Tides have a repeating shape, but their height and timing vary between harbors. For any given time, a model trained to make one prediction for all harbors may just give you the average. To forecast at an unfamiliar harbor, you want a starting model that can change quickly after seeing a few local readings. That’s what **Model-Agnostic Meta-Learning**, or MAML, trains.\nDuring training, each harbor is a separate task. Train by making a copy of the shared start, adapting that copy to the harbor, then checking how well its forecast works. Later, use the shared start and a few readings at a harbor it hasn’t seen.',
+      after:'Think of keeping a master copy of a forecasting notebook. You hand the same starting page to two crews. Each crew can write on its own copy. When both crews return with forecasts, you can ask how to improve the starting page you hand out next time. Learning that starting page is the “meta” part.',
       figure: {
         label: 'Local harbor for adaptation', min: 1, max: 2, step: 1, value: 2, h: 274,
         alt: 'The shared tide forecast peaks at 3. In one step toward harbor A it drops to 2.75, while a step toward harbor B lifts it to 3.25.',
@@ -29,7 +30,8 @@ export default {
     },
     {
       heading: 'Try a single correction',
-      text: 'Give the toy forecast known timing and one adjustable number, the height above the midpoint at high tide. Suppose the starting model predicts 2 and the harbor’s one practice reading is 4. A **gradient** says how a tiny change in the adjustable number changes the error.\nHere a higher forecast reduces that error. Our **inner step** closes one quarter of the gap. One quarter of 4 − 2 is 0.5, so the adapted model predicts a peak of 2.5. The original paper adjusts many network weights at once.',
+      text: 'Give the toy forecast known timing and one adjustable number, the height above the midpoint at high tide. Suppose the starting model predicts 2 and the harbor’s one practice reading is 4. A **gradient** says how a tiny change in the adjustable number changes the error.\nHere a higher forecast reduces that error. Our **inner step** closes one quarter of the gap. One quarter of the gap is (4 − 2) ÷ 4 = 0.5, so the adapted model predicts a peak of 2.5. The original paper adjusts many network weights at once.',
+      after:'Push the start past the observed height, to 6. Now the gap is 4 − 6 = −2. A quarter of that gap is −0.5, moving the forecast down to 5.5. The same rule can correct in either direction, and at a start of 4 there is nothing to correct.',
       figure: {
         alt: 'A tide forecast moves one quarter of the way from its starting amplitude toward the reading of four units.',
         label: 'Starting tide amplitude', min: 0, max: 6, step: .5, value: 2, h: 250,
@@ -59,6 +61,7 @@ export default {
     {
       heading: 'Judge the start after the correction',
       text: 'Start two copies at 3. Harbor A has a peak of 2 and B has a peak of 4. Their local readings pull the copies in different directions. A moves a quarter of the way down to 2.75. B moves a quarter of the way up to 3.25. Neither change alters the common starting value.\nNow test each adapted copy on a different reading from the same harbor, such as the next high tide. These **held-out readings** measure how well the small correction helps the model predict beyond its practice reading. The training score adds up this kind of error across harbors.',
+      after:'Why use another reading? A passing boat could raise the first measurement for a moment. A forecast that followed that disturbance exactly might look brilliant on the practice observation and fail at the next tide. A fresh observation helps expose that failure.',
       figure: {
         alt: 'Two tide tasks independently adapt from one starting amplitude and their held-out errors are used to improve it.',
         label: 'Shared starting amplitude', min: 0, max: 6, step: .5, value: 3, h: 250,
@@ -118,11 +121,11 @@ export default {
         },
         note: 'Toy outer gradient held at −1.125 from the old shared start 2. Each slider setting makes new adapted copies before measuring their two held-out errors.'
       },
-      after: 'MAML differentiates this held-out loss with respect to the common starting weights. It accounts for how changing the start changes each task’s inner step. In the toy model the slope at 2 is −1.125. Subtracting half that slope moves the shared start up to 2.5625. In the next round, every harbor gets a fresh copy of that improved start.'
+      after: 'MAML differentiates this held-out loss with respect to the common starting weights. It accounts for how changing the start changes each task’s inner step. In the toy model the slope at 2 is −1.125. Subtracting half that slope moves the shared start up to 2.5625. In the next round, every harbor gets a fresh copy of that improved start.\nThe control changes how large an **outer step** we take. Follow the new shared start into both forecasts. At a step size of 0.5, the start rounds to 2.563. Harbor A’s copy then moves down to about 2.422, and B’s moves up to about 2.922. The new average loss is close to 0.670.'
     },
     {
       heading: 'Adapt once more at a harbor the model has never seen',
-      text: 'Bring the learned shared start to an unfamiliar harbor. Now the new readings tell the model how to adapt. In our toy example, start at 3 and use one reading of 5. Closing a quarter of the gap moves the adapted forecast to 3.5. The next prediction uses that new curve. Updating the shared starting weights was part of meta-training. Making a local correction is what happens at test time.',
+      text: 'Bring the learned shared start to an unfamiliar harbor. Now the new readings tell the model how to adapt. In our toy example, start at 3 and use one reading of 5. Closing a quarter of the gap moves the adapted forecast to 3.5. The next prediction uses that new curve.\nUpdating the shared starting weights was part of meta-training. Making a local correction is what happens at test time.',
       figure: {
         label: 'Reading at the new harbor', min: 1, max: 5, step: 0.25, value: 5, h: 241,
         alt: 'A new local reading moves the adapted peak a quarter of the way from the learned shared peak toward the observation.',
@@ -139,11 +142,12 @@ export default {
         readout: v => 'The shared start stays at 3. A reading of '+v+' gives a local peak of '+(3+.25*(v-3)).toFixed(2)+'.',
         note: 'Toy test-time step on a harbor unseen during training. The shared start stays available for the next harbor.'
       },
-      after: '“Model-agnostic” means MAML changes how the starting weights are trained. It can use different models and tasks as long as a gradient can tell the model how to change its weights. A new task is easier when the earlier tasks taught a starting point it can use.'
+      after: '“Model-agnostic” means MAML changes how the starting weights are trained. It can use different models and tasks as long as a gradient can tell the model how to change its weights. A new task is easier when the earlier tasks taught a starting point it can use.\nThe harbor exercise assumes the time of the peak is already known. If the new harbor peaks several hours later, adjusting height alone cannot fix the timing. The set of things the model can change still constrains what a good starting point can do.'
     },
     {
       heading: 'Check adaptation on unfamiliar tasks',
-      text: 'Figure 2 shows that with five samples, MAML could fit parts of a toy sine wave where it had no readings. A supervised model pretrained on the same range of waves extrapolated poorly in the example. Table 1 tests adaptation on images. Given one example per class and five candidate classes, MAML reached 48.70% on held-out miniImageNet tasks, versus 28.86% for the fine-tuning baseline. The authors meta-trained on related tasks before testing on new ones.',
+      text: 'Figure 2 shows that with five samples, MAML could fit parts of a toy sine wave where it had no readings. A supervised model pretrained on the same range of waves extrapolated poorly in the example.\nTable 1 tests adaptation on images. Given one example per class and five candidate classes, MAML reached 48.70% on held-out miniImageNet tasks, versus 28.86% for the fine-tuning baseline. The authors meta-trained on related tasks before testing on new ones.',
+      after:'Five candidate classes give random guessing a one-in-five chance. With five labeled examples of each class, the learner gets 25 images to practice on. Move to that setting and compare both bars. The fine-tuning baseline also benefits from extra evidence.',
       figure: {
         label: "Examples per class", min: 1, max: 5, step: 4, value: 1, h: 253,
         alt: "A five-way miniImageNet comparison shows how accuracy changes when each label gets one or five support examples.",
@@ -169,6 +173,6 @@ export default {
   takeaway: 'MAML learns a starting point by checking how well a small correction works on fresh examples of each practice task.',
   check: {
     question: 'MAML trains on many harbors. A new harbor has only two readings. Which weights does it start with, and does adapting on those readings change what another harbor starts with?',
-    answer: 'It copies the weights learned during meta-training, then adjusts that copy with the two local readings. Another harbor can still start from the original shared weights.'
+    answer: 'It copies the weights learned during meta-training, then adjusts that copy with the two local readings. Another harbor can still start from the original shared weights.\nThe two readings serve as practice data for this harbor. To decide whether to change the shared starting weights during training, MAML would also need evidence about how adapted copies perform on fresh observations. At test time the next harbor should receive the same starting opportunity as this one.'
   }
 };

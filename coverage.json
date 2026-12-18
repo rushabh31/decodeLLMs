@@ -251,10 +251,24 @@
           ],
           "ref": "Appendix · Figures 3–5, §7",
           "source": "https://arxiv.org/pdf/1706.03762v5#page=13"
+        },
+        {
+          "heading": "Does the biggest attention weight always contribute the most?",
+          "anchor": "paper-13",
+          "animations": [
+            {
+              "anchor": "visual-13-1",
+              "label": "Contributions to one coordinate",
+              "alt": "Contributions to one coordinate. A receives the largest share of attention, sixty percent. B carries a value of four, four times as large as the value at A. Multiplying each value by its share gives B the largest contribution, 1.2.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.2.1 · Figure 2, Equation 1, note 4",
+          "source": "https://arxiv.org/pdf/1706.03762v5#page=4"
         }
       ],
-      "figures": 30,
-      "controls": 28
+      "figures": 31,
+      "controls": 29
     },
     {
       "id": "diffusion",
@@ -552,10 +566,24 @@
           ],
           "ref": "§4.4 · Figure 8 and Table 3",
           "source": "https://arxiv.org/pdf/2006.11239v2#page=8"
+        },
+        {
+          "heading": "Can two different pictures make the same noisy pixel?",
+          "anchor": "paper-9",
+          "animations": [
+            {
+              "anchor": "visual-9-1",
+              "label": "Two ways to observe 0.6",
+              "alt": "Two ways to observe 0.6. Case A starts at zero. Adding 0.6 times a noise draw of one produces 0.6. Case B starts at 0.75. Multiplying it by 0.8 already gives 0.6. With a noise draw of zero, B ends at exactly the same observation as A.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2 · Equations 1–7",
+          "source": "https://arxiv.org/pdf/2006.11239v2#page=3"
         }
       ],
-      "figures": 28,
-      "controls": 25
+      "figures": 29,
+      "controls": 26
     },
     {
       "id": "forest",
@@ -701,10 +729,24 @@
           ],
           "ref": "§§11–12 · Theorems 11.1–11.2 · Table 6",
           "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=23"
+        },
+        {
+          "heading": "Who gets to vote on a familiar apple?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Trees eligible for this check",
+              "alt": "Trees eligible for this check. Trees 1 and 2 both trained on this apple. They may remember its label. Cross out those two votes and inspect the trees that missed the apple. Trees 3 and 4 qualify. One votes keep and the other reject.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3.1, 4 and 6 · Figure 1 · Table 2",
+          "source": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=10"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "rag",
@@ -842,10 +884,24 @@
           ],
           "ref": "§4.5 · Index hot-swapping",
           "source": "https://arxiv.org/pdf/2005.11401v4#page=8"
+        },
+        {
+          "heading": "Which passage contributed most to the answer?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Support for the token “six”",
+              "alt": "Support for the token “six”. The shop passage receives four times the retrieval weight of the gallery passage. With the gallery passage, the answer token has a much higher chance. Multiplying down the columns gives 0.08 and 0.18. The gallery contributes more.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§2.1, 2.4 · Figure 2",
+          "source": "https://arxiv.org/pdf/2005.11401v4#page=3"
         }
       ],
-      "figures": 15,
-      "controls": 13
+      "figures": 16,
+      "controls": 14
     },
     {
       "id": "yolo",
@@ -986,10 +1042,24 @@
           ],
           "ref": "§4.3–4.5 · Tables 2–3 · Figure 5",
           "source": "https://arxiv.org/pdf/1506.02640v5#page=6"
+        },
+        {
+          "heading": "Can the less confident box win for one class?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Scores for the dog class",
+              "alt": "Scores for the dog class. Box A leads on confidence alone. The cell containing B gives twice as much support to the dog label. The products reverse the order. B scores 0.48 and A scores 0.36.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2 · Figure 2",
+          "source": "https://arxiv.org/pdf/1506.02640v5#page=2"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "ppo",
@@ -1143,10 +1213,24 @@
           ],
           "ref": "§6.2–6.4 · Figures 3–4 and Table 2",
           "source": "https://arxiv.org/pdf/1707.06347v2#page=8"
+        },
+        {
+          "heading": "When does a good action stop earning extra credit?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Credit for one favorable move",
+              "alt": "Credit for one favorable move. The initial ratio is one because the two policies agree. A probability of 0.24 gives a ratio of 1.2, right at the upper edge. At 0.30 the ratio reaches 1.5, but this term still awards only 1.2.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2–3 · Equations 1–7",
+          "source": "https://arxiv.org/pdf/1707.06347v2#page=3"
         }
       ],
-      "figures": 16,
-      "controls": 15
+      "figures": 17,
+      "controls": 16
     },
     {
       "id": "shannon",
@@ -1358,10 +1442,24 @@
           ],
           "ref": "§§27–29 · Theorems 21–23",
           "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=50"
+        },
+        {
+          "heading": "How many questions locate a parcel?",
+          "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Lockers still possible",
+              "alt": "Lockers still possible. Starting with eight lockers, the first reply leaves four. The second reply cuts four possibilities to two. One last answer leaves a single locker. Three balanced questions locate the parcel.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§12–16 · Theorems 10–11",
+          "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=20"
         }
       ],
-      "figures": 17,
-      "controls": 16
+      "figures": 18,
+      "controls": 17
     },
     {
       "id": "backprop",
@@ -1489,10 +1587,24 @@
           ],
           "ref": "Figure 5 · Equations 5–7",
           "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
+        },
+        {
+          "heading": "Should a shared dial turn left or right?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Running slope at the dial",
+              "alt": "Running slope at the dial. Before following either path, the accumulated slope is zero. Path A adds 3. Acting on this path alone would turn the dial down. Path B adds −5. The sum falls to −2, so a small increase now looks helpful.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Equations 5–7",
+          "source": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf#page=3"
         }
       ],
-      "figures": 13,
-      "controls": 11
+      "figures": 14,
+      "controls": 12
     },
     {
       "id": "svm",
@@ -1654,10 +1766,24 @@
           ],
           "ref": "§§5.3, 6.2.1 and 6.2.2 · Tables 2–3 · Figure 9",
           "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=16"
+        },
+        {
+          "heading": "When is a correct prediction still costly?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Hinge loss as the score rises",
+              "alt": "Hinge loss as the score rises. A score of −0.5 lies on the wrong side. The shortfall from 1 is 1.5. At +0.5 the label is correct, but half a unit of shortfall remains. At +1.5 the point clears the margin. The loss stops at zero.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Equations 21–24",
+          "source": "https://link.springer.com/content/pdf/10.1007/BF00994018.pdf#page=8"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "xgboost",
@@ -1862,10 +1988,24 @@
           ],
           "ref": "§§6.2–6.6 · Tables 2–4 · Figures 11–13",
           "source": "https://arxiv.org/pdf/1603.02754v3#page=8"
+        },
+        {
+          "heading": "Why leave some of a correction for later?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Predicted delivery time in minutes",
+              "alt": "Predicted delivery time in minutes. The first estimate is 10 minutes, eight short of the measured time. Tree 1 proposes eight more minutes. Half of eight raises the prediction to 14. Tree 2 sees a gap of four. Adding half of four gives 16 minutes.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.3 · Table 3",
+          "source": "https://arxiv.org/pdf/1603.02754v3#page=3"
         }
       ],
-      "figures": 16,
-      "controls": 15
+      "figures": 17,
+      "controls": 16
     },
     {
       "id": "resnet",
@@ -2019,10 +2159,24 @@
           ],
           "ref": "§4.3 · Tables 7–8 · Appendix A",
           "source": "https://arxiv.org/pdf/1512.03385v1#page=8"
+        },
+        {
+          "heading": "What if two backward routes disagree?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Total slope reaching the input",
+              "alt": "Total slope reaching the input. A flat learned branch contributes zero. The direct path still carries 1. A branch contribution of −0.4 leaves 1 − 0.4 = 0.6. A contribution of −1 cancels the direct path in this example.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.1–3.2 · Equations 1–2 · Figure 2",
+          "source": "https://arxiv.org/pdf/1512.03385v1#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gan",
@@ -2146,10 +2300,24 @@
           ],
           "ref": "§6 · Table 2 · §7",
           "source": "https://arxiv.org/pdf/1406.2661v1#page=7"
+        },
+        {
+          "heading": "Why might a discriminator prefer a real example here?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Origins in one neighborhood",
+              "alt": "Origins in one neighborhood. Six of eight nearby images are real. The empirical fraction is 75%. With six of each kind the same neighborhood is now split evenly. When twelve generated images land here, only six of eighteen are real.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.1 · Proposition 1 · Theorem 1 · Equations 2–6",
+          "source": "https://arxiv.org/pdf/1406.2661v1#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "bert",
@@ -2293,10 +2461,24 @@
           ],
           "ref": "§5.2–5.3 · Tables 6–7",
           "source": "https://arxiv.org/pdf/1810.04805v2#page=9"
+        },
+        {
+          "heading": "Should the reader point to a word or abstain?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Candidate answer scores",
+              "alt": "Candidate answer scores. Among the words in the passage, York wins with a score of 7. Include the no-answer choice. Its 9 beats 7, so with a zero threshold the reader abstains. Ask where Mira boarded instead. The new score of 11 for York beats 9.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.2–4.3 · Tables 2–3",
+          "source": "https://arxiv.org/pdf/1810.04805v2#page=7"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "word2vec",
@@ -2402,10 +2584,24 @@
           ],
           "ref": "§§4.1, 4.5, 5 · Tables 1, 7 and 8",
           "source": "https://arxiv.org/pdf/1301.3781v3#page=9"
+        },
+        {
+          "heading": "How often does a distant word join the lesson?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Inclusions across three radii",
+              "alt": "Inclusions across three radii. Radius one reaches chased and stops there. Radius two reaches chased again and includes the for the first time. Radius three includes all three. The nearest word appears three times and the farthest once.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.2 · Figure 1",
+          "source": "https://arxiv.org/pdf/1301.3781v3#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 13
     },
     {
       "id": "glove",
@@ -2527,10 +2723,38 @@
           ],
           "ref": "§§4.1–4.3 · Tables 3–4",
           "source": "https://aclanthology.org/D14-1162.pdf#page=8"
+        },
+        {
+          "heading": "Which clue separates two words?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Context counts and ratios",
+              "alt": "Context counts and ratios. Steam appears beside hot twelve times and beside water twenty times. Ice appears beside hot three times and beside water twenty times. The ratios are four and one. Hot separates the words even though water is more frequent.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Equations 3–8 and Table 1",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=3"
+        },
+        {
+          "heading": "Can a popular word win on counts alone?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Hot per hundred opportunities",
+              "alt": "Hot per hundred opportunities. The raw counts still favor steam by four to one. Steam had eighty chances to produce the clue and ice had only twenty. Divide hits by chances. Both conditional rates are fifteen percent.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Equations 3–8 and Table 1",
+          "source": "https://aclanthology.org/D14-1162.pdf#page=3"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "elmo",
@@ -2642,10 +2866,38 @@
           ],
           "ref": "§4 · Table 1",
           "source": "https://arxiv.org/pdf/1802.05365v2#page=5"
+        },
+        {
+          "heading": "How does a task choose a blend of layers?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Layer shares out of four parts",
+              "alt": "Layer shares out of four parts. Three lower parts and one higher part give (6 + 6) ÷ 4 = 3. Two parts from each layer give (4 + 12) ÷ 4 = 4. One lower part and three higher parts give (2 + 18) ÷ 4 = 5.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3.2–3.3, 5.1–5.2 · Equation 1 and Tables 2–3",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=6"
+        },
+        {
+          "heading": "What if the word stays the same but the sentence changes?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "A feature for two uses of bat",
+              "alt": "A feature for two uses of bat. Both occurrences start with the same lower coordinate, 2. Reading different neighbors gives 6 in the flight sentence and 0 in the other. The same averaging rule now gives 4 for one occurrence and 1 for the other.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3.1–3.4 · Appendix A",
+          "source": "https://arxiv.org/pdf/1802.05365v2#page=4"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "lora",
@@ -2789,10 +3041,38 @@
           ],
           "ref": "§§7.2–7.3 · Figures 3–4 and Table 7",
           "source": "https://arxiv.org/pdf/2106.09685v2#page=11"
+        },
+        {
+          "heading": "Where do the trainable numbers go?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Parameters in two small factors",
+              "alt": "Parameters in two small factors. Four coefficients turn the four input values into one intermediate number. Six more coefficients carry it to the six outputs. Add the two groups. The adapter learns ten numbers for this block.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3, 4.1–4.2 · Table 1 and footnotes 4–5",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=5"
+        },
+        {
+          "heading": "When does a wider adapter stop saving space?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Trainable values as rank increases",
+              "alt": "Trainable values as rank increases. Rank one uses ten trainable values, fewer than the full 24. Rank two uses twenty, saving four values. Rank three uses thirty, six more than a direct update would require.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§4.2, 7.1–7.2 · Tables 5–6",
+          "source": "https://arxiv.org/pdf/2106.09685v2#page=10"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "gpt3",
@@ -3505,10 +3785,24 @@
           ],
           "ref": "§§6.1–6.3 · Figure 6.1 and Tables 6.1–6.2",
           "source": "https://arxiv.org/pdf/2005.14165v4#page=39"
+        },
+        {
+          "heading": "Did the examples teach the label convention?",
+          "anchor": "paper-9",
+          "animations": [
+            {
+              "anchor": "visual-9-1",
+              "label": "Expected label for “I loved it”",
+              "alt": "Expected label for “I loved it”. Without a convention either shape could name a happy review. The first demonstrations use circles for praise, so choose circle. Reverse the convention in the examples. Now square is the expected answer.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3.9.1–3.9.3 · Tables 3.9–3.10 and Figure 3.12",
+          "source": "https://arxiv.org/pdf/2005.14165v4#page=23"
         }
       ],
-      "figures": 32,
-      "controls": 31
+      "figures": 33,
+      "controls": 32
     },
     {
       "id": "nerf",
@@ -3680,10 +3974,24 @@
           ],
           "ref": "§6.1–6.3 · Table 1 · Appendix A",
           "source": "https://arxiv.org/pdf/2003.08934v2#page=10"
+        },
+        {
+          "heading": "How much of a distant surface reaches the camera?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Shares of the pixel color",
+              "alt": "Shares of the pixel color. The veil claims fifty of the hundred shares and leaves fifty. The next layer takes sixty percent of fifty, so its contribution is thirty. The wall receives the remaining twenty. All shares are now assigned.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4 · Equations 1–3",
+          "source": "https://arxiv.org/pdf/2003.08934v2#page=6"
         }
       ],
-      "figures": 16,
-      "controls": 15
+      "figures": 17,
+      "controls": 16
     },
     {
       "id": "vit",
@@ -3886,10 +4194,24 @@
           ],
           "ref": "§4.5 · Figures 6–7 · Appendix D.3–D.4",
           "source": "https://arxiv.org/pdf/2010.11929v2#page=8"
+        },
+        {
+          "heading": "What does doubling the image width cost?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Patch comparisons per head",
+              "alt": "Patch comparisons per head. Four patches each compare with four patches. That gives sixteen scores. Double the width and there are eight patches. Eight times eight gives sixty-four. Double both sides and sixteen patches require 256 pair scores.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.2 · Appendix B.1",
+          "source": "https://arxiv.org/pdf/2010.11929v2#page=4"
         }
       ],
-      "figures": 17,
-      "controls": 16
+      "figures": 18,
+      "controls": 17
     },
     {
       "id": "vae",
@@ -4038,10 +4360,24 @@
           ],
           "ref": "Figure 3 · Appendices D–F",
           "source": "https://arxiv.org/pdf/1312.6114v11#page=8"
+        },
+        {
+          "heading": "Can you move the sample while keeping the luck fixed?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "One draw through three settings",
+              "alt": "One draw through three settings. Start at 1 and add half of 2. The sample is 2. Move the center to 3. With the same offset, the sample moves to 4. Double the spread to 1. The sample now reaches 5.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§2.3–2.4 · Algorithm 1",
+          "source": "https://arxiv.org/pdf/1312.6114v11#page=4"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "clip",
@@ -4312,10 +4648,24 @@
           ],
           "ref": "§7 · Table 7",
           "source": "https://arxiv.org/pdf/2103.00020v1#page=22"
+        },
+        {
+          "heading": "How many wrong captions come free with a batch?",
+          "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Image and caption matches",
+              "alt": "Image and caption matches. One photo and one caption give a single marked match. Two pairs make four comparisons, including two off the diagonal. Three pairs make nine comparisons. Three are designated matches and six are alternatives.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Figure 3 · §§2.4–2.5",
+          "source": "https://arxiv.org/pdf/2103.00020v1#page=4"
         }
       ],
-      "figures": 19,
-      "controls": 18
+      "figures": 20,
+      "controls": 19
     },
     {
       "id": "latent",
@@ -4660,10 +5010,24 @@
           ],
           "ref": "Table 7 · Limitations and societal impact",
           "source": "https://arxiv.org/pdf/2112.10752v2#page=9"
+        },
+        {
+          "heading": "How many locations does the denoiser visit?",
+          "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Spatial locations per denoising pass",
+              "alt": "Spatial locations per denoising pass. The original image has 64 × 64 = 4,096 positions. At factor four, 16 × 16 leaves 256 positions. At factor eight, 8 × 8 leaves 64 positions.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.1 · Figures 6–7",
+          "source": "https://arxiv.org/pdf/2112.10752v2#page=6"
         }
       ],
-      "figures": 21,
-      "controls": 20
+      "figures": 22,
+      "controls": 21
     },
     {
       "id": "dqn",
@@ -4787,10 +5151,24 @@
           ],
           "ref": "§5.3 · Table 1",
           "source": "https://arxiv.org/pdf/1312.5602v1#page=8"
+        },
+        {
+          "heading": "When should the next score disappear?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Target for the same reward",
+              "alt": "Target for the same reward. Both moves pay the same two points immediately. While playing, half of six adds three. After a true game ending there is no future move. Add the rows. The two targets are five and two.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2 · Equations 1–3",
+          "source": "https://arxiv.org/pdf/1312.5602v1#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "dreamer",
@@ -4996,10 +5374,24 @@
           ],
           "ref": "§6 · Figures 6 and 8",
           "source": "https://arxiv.org/pdf/1912.01603v3#page=8"
+        },
+        {
+          "heading": "How much trust goes to a longer imagined path?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Weight on two return estimates",
+              "alt": "Weight on two return estimates. Using only the short estimate gives four points. An even blend gives half of four plus half of eight, or six. Assign three quarters to the longer estimate. One plus six gives seven.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Equations 4–6 and Figure 4",
+          "source": "https://arxiv.org/pdf/1912.01603v3#page=4"
         }
       ],
-      "figures": 19,
-      "controls": 18
+      "figures": 20,
+      "controls": 19
     },
     {
       "id": "shades",
@@ -5135,10 +5527,24 @@
           ],
           "ref": "§4.6–5 · Figure 4",
           "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=11"
+        },
+        {
+          "heading": "What does a single overall rate conceal?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Error rates by group",
+              "alt": "Error rates by group. Two errors in each group add up to four mistakes. The groups have very different sizes. Only ten of the hundred images belong to A. The overall error is 4%. Group A has 20% and B has about 2.22%.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.2–4.4 · Table 4 · Supplement Tables 1–2",
+          "source": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf#page=9"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "datasheets",
@@ -5267,10 +5673,24 @@
           ],
           "ref": "§3.5, §4 · Impact and challenges",
           "source": "https://arxiv.org/pdf/1803.09010v8#page=10"
+        },
+        {
+          "heading": "Why count contributors as well as recordings?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Recordings by speaker",
+              "alt": "Recordings by speaker. An even split would give four recordings per person. A different twelve-clip collection could have six, four and two. In the most uneven collection, one person supplies nine of twelve recordings.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.1–3.3 · Motivation, composition and collection",
+          "source": "https://arxiv.org/pdf/1803.09010v8#page=5"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "cards",
@@ -5388,10 +5808,38 @@
           ],
           "ref": "§4.3–4.9, §6",
           "source": "https://arxiv.org/pdf/1810.03993v2#page=6"
+        },
+        {
+          "heading": "Which question does the denominator answer?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Items behind the two rates",
+              "alt": "Items behind the two rates. Six correct flags appear in both calculations. Of eight flags, six are useful. Precision is six eighths, or 75%. Ten items needed review. Finding six means recall is 60%.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.4.1 · Classification systems",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=5"
+        },
+        {
+          "heading": "Does the same percentage mean the same certainty?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Effect of one correction",
+              "alt": "Effect of one correction. The test sets contain five and one hundred cases. Four out of five and eighty out of a hundred give the same initial rate. Change one success to a failure. The revised scores are 60% and 79%.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.4.3, §4.7, §5.1 · Figure 2",
+          "source": "https://arxiv.org/pdf/1810.03993v2#page=7"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "matching",
@@ -5509,10 +5957,24 @@
           ],
           "ref": "§4.1.3 · One-shot language modeling",
           "source": "https://arxiv.org/pdf/1606.04080v2#page=8"
+        },
+        {
+          "heading": "Can two weaker matches beat the closest picture?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Accumulated label support out of 100",
+              "alt": "Accumulated label support out of 100. The pear starts with the strongest single match, worth 45 points. The first apple contributes 30 points, still below the pear. The second apple adds 25 more. Apples now lead 55 to 45.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.1–2.1.1 · Equation 1 and Figure 1",
+          "source": "https://arxiv.org/pdf/1606.04080v2#page=2"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "maml",
@@ -5657,10 +6119,24 @@
           ],
           "ref": "§3.2 and §5.3 · Algorithm 3 and Figures 4–5",
           "source": "https://arxiv.org/pdf/1703.03400v3#page=8"
+        },
+        {
+          "heading": "Is the best starting point the best final answer?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Two copies of one starting dial",
+              "alt": "Two copies of one starting dial. Both tasks inherit the same starting value of five. The practice examples pull one dial toward two and the other toward eight. Halfway updates leave both copies 1.5 units from their targets.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.1–2.2 · Figure 1 and Algorithm 1",
+          "source": "https://arxiv.org/pdf/1703.03400v3#page=2"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "proto",
@@ -5783,10 +6259,24 @@
           ],
           "ref": "§2.7 and §3.3 · Figure 1 and Table 3",
           "source": "https://arxiv.org/pdf/1703.05175v2#page=7"
+        },
+        {
+          "heading": "Can a distant example move the class center?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Running class center",
+              "alt": "Running class center. One example places the center at two. The mean of two and four is three, exactly on the query. Adding twelve brings the sum to eighteen. Dividing by three moves the center to six.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.2–2.3 · Equations 1–6",
+          "source": "https://arxiv.org/pdf/1703.05175v2#page=3"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "gcn",
@@ -5927,10 +6417,24 @@
           ],
           "ref": "§6.3–7.2 · Figure 2 · Appendix B",
           "source": "https://arxiv.org/pdf/1609.02907v4#page=8"
+        },
+        {
+          "heading": "How quickly can a clue travel down a chain?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Reach of the original clue",
+              "alt": "Reach of the original clue. At the input only A knows the clue. After one layer B can read A, but C read the earlier version of B. After two layers C can read the updated B. The clue has a route to all three nodes.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.1–2.2 · Equations 3–8",
+          "source": "https://arxiv.org/pdf/1609.02907v4#page=2"
         }
       ],
-      "figures": 15,
-      "controls": 13
+      "figures": 16,
+      "controls": 14
     },
     {
       "id": "sage",
@@ -6054,10 +6558,24 @@
           ],
           "ref": "§4.3–5 · Figure 2 · Theorem 1",
           "source": "https://arxiv.org/pdf/1706.02216v4#page=8"
+        },
+        {
+          "heading": "How many people does a two-hop sample reach?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Sample size by distance",
+              "alt": "Sample size by distance. The starting user takes one place. Sampling two friends adds two different people. Two lists of three give six slots but only five different contacts because one appears twice.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.1 · Algorithm 1 · Appendix A, Algorithm 2",
+          "source": "https://arxiv.org/pdf/1706.02216v4#page=12"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 13
     },
     {
       "id": "gat",
@@ -6169,10 +6687,24 @@
           ],
           "ref": "§3.4 · Figure 2 · §4",
           "source": "https://arxiv.org/pdf/1710.10903v3#page=9"
+        },
+        {
+          "heading": "Can an unchanged neighbor lose attention?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Relative message weights",
+              "alt": "Relative message weights. A gets three of four parts, or 75% of the mix. C is absent. With C present, A gets three of six parts. Its share falls to 50%. Raise C to eight parts and A gets only three of twelve, or 25%.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.1–2.2 · Equations 2, 4–6 · Figure 1",
+          "source": "https://arxiv.org/pdf/1710.10903v3#page=4"
         }
       ],
-      "figures": 14,
-      "controls": 12
+      "figures": 15,
+      "controls": 13
     },
     {
       "id": "dpo",
@@ -6307,10 +6839,24 @@
           ],
           "ref": "§6.4 · Table 2 and Appendix Figure 5",
           "source": "https://arxiv.org/pdf/2305.18290v3#page=10"
+        },
+        {
+          "heading": "Can a preferred reply lose probability and still gain ground?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Comparing two reply probabilities",
+              "alt": "Comparing two reply probabilities. The chosen reply falls from 0.4 to 0.3. That alone cannot settle the comparison. The rejected reply falls faster, from 0.2 to 0.1. Divide chosen by rejected. The ratio rises from two to three.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4 · Equation 7 and the gradient in §4",
+          "source": "https://arxiv.org/pdf/2305.18290v3#page=5"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "alphago",
@@ -6460,10 +7006,24 @@
           ],
           "ref": "Figure 6 and Extended Data Table 1",
           "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=10"
+        },
+        {
+          "heading": "Can search overturn a favorite opening?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Search visits to two moves",
+              "alt": "Search visits to two moves. The first four visits favor A by three to one. After four more visits, both moves have been explored four times. Of the next eight visits, seven go to B. It now leads eleven to five.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Figure 3 · Methods, Search algorithm",
+          "source": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=7"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "alexnet",
@@ -6601,10 +7161,24 @@
           ],
           "ref": "Section 6 · Tables 1–2",
           "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
+        },
+        {
+          "heading": "Can the answer be wrong and still make the shortlist?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Cumulative mistakes",
+              "alt": "Cumulative mistakes. For the first picture the correct label leads. Neither test records an error. The next answer ranks third. Only the stricter top-one count increases. The last answer ranks eighth. Both tests add a mistake.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Section 6 · Tables 1–2",
+          "source": "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "cot",
@@ -6771,10 +7345,24 @@
           ],
           "ref": "Appendices B and D · Figures 9–10 and Tables 8–11",
           "source": "https://arxiv.org/pdf/2201.11903v6#page=16"
+        },
+        {
+          "heading": "Can the right total hide two wrong steps?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Lamps left after each event",
+              "alt": "Lamps left after each event. Both accounts start with eight lamps. The record leaves five, but the solution leaves four. The first error is visible. The extra invented arrival cancels the earlier error. Both totals finish at seven.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Appendices B and D · Figures 9–10 and Tables 8–11",
+          "source": "https://arxiv.org/pdf/2201.11903v6#page=16"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "dartmouth",
@@ -6888,10 +7476,24 @@
           ],
           "ref": "Estimated Expenses · original proposal",
           "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=7"
+        },
+        {
+          "heading": "How could you tell a rule from a memorized list?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Tests of the add-two hypothesis",
+              "alt": "Tests of the add-two hypothesis. The machine supplies 8 for the example used in practice. It also supplies 11 for an unseen starting value. Simple recall of the first list is insufficient. On a descending list it supplies 6 instead of the intended 2. The learned rule has a boundary.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Topics 5–7 · self-improvement, abstractions and randomness",
+          "source": "https://raysolomonoff.com/dartmouth/boxa/dart564props.pdf#page=4"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "gin",
@@ -7021,10 +7623,24 @@
           ],
           "ref": "§4.2, §7–7.1 · Figure 4 · Table 1",
           "source": "https://arxiv.org/pdf/1810.00826v3#page=9"
+        },
+        {
+          "heading": "Can different bags produce the same sum?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Counts by neighbor type",
+              "alt": "Counts by neighbor type. The first counter separates one occurrence of type one from none. The second records both copies of type two in bag B. The last counter completes the two different signatures, (1, 0, 1) and (0, 2, 0).",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.1 · Lemma 5 and Corollary 6 · Appendix D",
+          "source": "https://arxiv.org/pdf/1810.00826v3#page=5"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "flamingo",
@@ -7265,10 +7881,24 @@
           ],
           "ref": "§5–6 · Figures 10–13 · Table 8 · Appendix B",
           "source": "https://arxiv.org/pdf/2204.14198v1#page=34"
+        },
+        {
+          "heading": "Which photo can a question read directly?",
+          "anchor": "paper-9",
+          "animations": [
+            {
+              "anchor": "visual-9-1",
+              "label": "Direct visual access",
+              "alt": "Direct visual access. Before either photo appears, neither is available. The description follows the mug, so its direct visual connection reaches the mug. The question follows the cup. Its direct visual connection now reaches the cup.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Equation 1 · §3.1.3 · Figure 6",
+          "source": "https://arxiv.org/pdf/2204.14198v1#page=13"
         }
       ],
-      "figures": 19,
-      "controls": 18
+      "figures": 20,
+      "controls": 19
     },
     {
       "id": "mythos",
@@ -7380,10 +8010,38 @@
           ],
           "ref": "§4.1–4.3",
           "source": "https://arxiv.org/pdf/1606.03490v3#page=7"
+        },
+        {
+          "heading": "Can a person reproduce the decision?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Running score for one traveler",
+              "alt": "Running score for one traveler. The valid ticket contributes two points. The expired pass removes one point. The total falls to one. The confirmed reservation brings the total to four. The rule accepts the traveler.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.1.1–3.1.3",
+          "source": "https://arxiv.org/pdf/1606.03490v3#page=4"
+        },
+        {
+          "heading": "Could two explanations fit the same predictions?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Predictions from two candidate rules",
+              "alt": "Predictions from two candidate rules. Both rules accept the traveler who has both documents. Both rules reject the traveler who has neither. Agreement still leaves the rule uncertain. With a ticket alone, one rule accepts and the other rejects.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3.2.1–3.2.4 · Figure 2",
+          "source": "https://arxiv.org/pdf/1606.03490v3#page=6"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "lottery",
@@ -7785,10 +8443,24 @@
           ],
           "ref": "Sections 5–6 · Appendix E, Figure 14",
           "source": "https://arxiv.org/pdf/1803.03635v5#page=9"
+        },
+        {
+          "heading": "Which weights survive two pruning rounds?",
+          "anchor": "paper-8",
+          "animations": [
+            {
+              "anchor": "visual-8-1",
+              "label": "Connections still trainable",
+              "alt": "Connections still trainable. All eight connections begin available for learning. Removing two connections leaves six to reset and retrain. Half of those six remain. The final network uses three of the original eight.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Section 2 · Figures 3–4 and Appendices B–D",
+          "source": "https://arxiv.org/pdf/1803.03635v5#page=4"
         }
       ],
-      "figures": 20,
-      "controls": 19
+      "figures": 21,
+      "controls": 20
     },
     {
       "id": "hog",
@@ -7930,10 +8602,24 @@
           ],
           "ref": "§5–6.7 · Figures 3 and 6",
           "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=4"
+        },
+        {
+          "heading": "Can a diagonal edge vote in two directions?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Votes at two orientation centers",
+              "alt": "Votes at two orientation centers. At exactly 20 degrees all eight votes go to the first center. At 25 degrees the edge has moved one quarter of the gap. Two votes move across. At 30 degrees the edge is halfway between centers. Each receives four votes.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §3 · Figure 1",
+          "source": "https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf#page=2"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "gpt2",
@@ -8068,10 +8754,24 @@
           ],
           "ref": "§4 · Table 6 and Appendix A Figure 5",
           "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=13"
+        },
+        {
+          "heading": "Can the words after a gap change the best guess?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Probability of the whole continuation",
+              "alt": "Probability of the whole continuation. Before seeing the ending, bag leads by twenty percentage points. The ending has probability 0.10 after bag and 0.75 after key. Multiply along each path. The key continuation scores 0.30 against 0.06.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§3.2–3.5 · Figures 2–3",
+          "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=6"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "chinchilla",
@@ -8376,10 +9076,24 @@
           ],
           "ref": "§4.2.7, Table 10 · §5 · Appendices H.3 and I",
           "source": "https://arxiv.org/pdf/2203.15556v1#page=15"
+        },
+        {
+          "heading": "What can double when total work stays fixed?",
+          "anchor": "paper-13",
+          "animations": [
+            {
+              "anchor": "visual-13-1",
+              "label": "Equal-work training plans",
+              "alt": "Equal-work training plans. Plan A spends twelve times ten units of work. Halving size allows twice as many tokens. Six times twenty still gives 120. Halve size again. Three times forty buys the same product.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§1–2, Table 1 · Appendix F, Table A4",
+          "source": "https://arxiv.org/pdf/2203.15556v1#page=3"
         }
       ],
-      "figures": 23,
-      "controls": 22
+      "figures": 24,
+      "controls": 23
     },
     {
       "id": "a3c",
@@ -8551,10 +9265,24 @@
           ],
           "ref": "Sections 5.1–5.4 · Table 1 and Figures S6–S8",
           "source": "https://arxiv.org/pdf/1602.01783v2#page=5"
+        },
+        {
+          "heading": "How does tomorrow’s reward reach today’s move?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Return while stepping backward",
+              "alt": "Return while stepping backward. The recording ends before the game does. Start with the critic’s estimate of eight. The second move earns four plus half of eight. That gives eight again. The first move earns zero plus half of eight, giving a return of four.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Section 4 and Supplementary Algorithms S1–S3",
+          "source": "https://arxiv.org/pdf/1602.01783v2#page=14"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "faster-rcnn",
@@ -8703,10 +9431,24 @@
           ],
           "ref": "§4.1–4.3 · Figures 5–6 · Tables 5 and 11",
           "source": "https://arxiv.org/pdf/1506.01497v3#page=8"
+        },
+        {
+          "heading": "Can a better classifier rescue a missing proposal?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Bicycles reached by the detector",
+              "alt": "Bicycles reached by the detector. Of four bicycles, proposals cover three and the classifier recognizes two. Perfect recognition of these proposals raises the count to three. Only after a proposal reaches the last bicycle can recognition reach all four.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.1 · Figure 4 · Tables 2 and 10",
+          "source": "https://arxiv.org/pdf/1506.01497v3#page=10"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "abstraction",
@@ -8806,10 +9548,24 @@
           ],
           "ref": "§2.5, §3.5 and proposed process",
           "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=8"
+        },
+        {
+          "heading": "Who disappears before a waiting-time score is calculated?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "People included in the measure",
+              "alt": "People included in the measure. Start with all twelve people who sought care. The form excludes three before they enter the booking records. Two more receive no appointment. The dashboard describes only seven of the twelve.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §2.1 and §3.1",
+          "source": "https://sorelle.friedler.net/papers/sts_fat2019.pdf#page=2"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "perceptron",
@@ -8988,10 +9744,24 @@
           ],
           "ref": "Bivalent systems · Figure 12 · conclusions on PDF pp. 86–87",
           "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=85"
+        },
+        {
+          "heading": "Can a changed picture reuse a learned response?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Points reaching the response",
+              "alt": "Points reaching the response. The practice drawing triggers both learned connections and brings four points. A dotted stroke keeps one familiar feature. The dot adds no learned points, so two arrive. A dot on its own shares neither reinforced feature and brings zero points.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Fixed thresholds · Equations 1–2 · Figures 4–6",
+          "source": "https://archive.org/download/sim_psychological-review_1958-11_65_6/sim_psychological-review_1958-11_65_6.pdf#page=75"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "l2l",
@@ -9193,10 +9963,24 @@
           ],
           "ref": "Appendices D–E · Figures 14–15",
           "source": "https://arxiv.org/pdf/1606.04474v2#page=16"
+        },
+        {
+          "heading": "Which optimizer would you teach from this run?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Loss after each update",
+              "alt": "Loss after each update. The fast rule cuts the loss to two while the steady rule reaches five. The fast rule stalls. The steady rule continues down to three. The steady rule finishes at one, but its three losses sum to nine against six.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Sections 1–2 · Equations 1–3 and Figure 1",
+          "source": "https://arxiv.org/pdf/1606.04474v2#page=3"
         }
       ],
-      "figures": 14,
-      "controls": 13
+      "figures": 15,
+      "controls": 14
     },
     {
       "id": "react",
@@ -9326,10 +10110,38 @@
           ],
           "ref": "§4 · Tables 3–4 and Appendix Figure 5",
           "source": "https://arxiv.org/pdf/2210.03629v3#page=8"
+        },
+        {
+          "heading": "Which line can actually change the world?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Catalog interaction",
+              "alt": "Catalog interaction. The plan names a useful next step. The catalog has received nothing yet. Search runs and returns Shelf B. The observation reveals where to look. A hold request is the first action intended to reserve a copy. Confirmation is still missing.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§2–3.2 · Figure 1",
+          "source": "https://arxiv.org/pdf/2210.03629v3#page=4"
+        },
+        {
+          "heading": "What survives a failed action?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Verified subgoals",
+              "alt": "Verified subgoals. Finding the title succeeded, but the first reservation failed. A second copy is available. The new hold is pending. A confirmation number arrives for the second hold. The reservation is now supported.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4 · Tables 3–4 and Appendix Figure 5",
+          "source": "https://arxiv.org/pdf/2210.03629v3#page=8"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "scaling",
@@ -9654,10 +10466,24 @@
           ],
           "ref": "§6.3, Equations 6.6–6.8 · §§7–8 · Appendix C",
           "source": "https://arxiv.org/pdf/2001.08361v1#page=17"
+        },
+        {
+          "heading": "How many updates fit under one budget?",
+          "anchor": "paper-10",
+          "animations": [
+            {
+              "anchor": "visual-10-1",
+              "label": "Affordable updates",
+              "alt": "Affordable updates. The small model can take 120 ÷ 2 = 60 updates. Doubling the cost per update leaves the medium model 30 updates. At eight units each, the large model has time for just 15 updates.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §§6.1–6.2 · Appendix B, Equations B.3–B.17",
+          "source": "https://arxiv.org/pdf/2001.08361v1#page=16"
         }
       ],
-      "figures": 21,
-      "controls": 20
+      "figures": 22,
+      "controls": 21
     },
     {
       "id": "illustrated",
@@ -9799,10 +10625,24 @@
           ],
           "ref": "The Loss Function · Go Forth And Transform",
           "source": "https://jalammar.github.io/illustrated-transformer/#the-loss-function"
+        },
+        {
+          "heading": "Which answer words may the decoder see?",
+          "anchor": "paper-9",
+          "animations": [
+            {
+              "anchor": "visual-9-1",
+              "label": "Visible answer positions",
+              "alt": "Visible answer positions. To predict le, the answer side supplies only the start symbol. To predict chat, the decoder may use the start symbol and le. To predict dort, it may now also use chat. No row receives its own answer.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · The Decoder Side · The Final Linear and Softmax Layer",
+          "source": "https://jalammar.github.io/illustrated-transformer/#the-decoder-side"
         }
       ],
-      "figures": 15,
-      "controls": 14
+      "figures": 16,
+      "controls": 15
     },
     {
       "id": "patchy-san",
@@ -9932,10 +10772,38 @@
           ],
           "ref": "§6.2–6.3 · Figure 5 · Tables 1–2",
           "source": "https://arxiv.org/pdf/1605.05273v4#page=7"
+        },
+        {
+          "heading": "What if there are more neighbors than places?",
+          "anchor": "paper-6",
+          "animations": [
+            {
+              "anchor": "visual-6-1",
+              "label": "Three places in a graph patch",
+              "alt": "Three places in a graph patch. Reserve one place for the center. Three neighbors compete for the remaining two. B takes the first free place. C is next in the priority order. C fills the last place. A falls outside this patch.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.1–4.3 · Algorithms 1–4 · Figures 2–3",
+          "source": "https://arxiv.org/pdf/1605.05273v4#page=4"
+        },
+        {
+          "heading": "Why would exchanging two slots change the answer?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Effect of ordering the same neighbors",
+              "alt": "Effect of ordering the same neighbors. The first slot contains either two or five. This is the slot that gets doubled. Place the remaining neighbor in the second slot. Both columns now contain the same values. Two times two plus five gives nine. Two times five plus two gives twelve.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · §4.3 · Theorems 1–2 · Figure 3",
+          "source": "https://arxiv.org/pdf/1605.05273v4#page=5"
         }
       ],
-      "figures": 12,
-      "controls": 11
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "meta-lstm",
@@ -10067,10 +10935,24 @@
           ],
           "ref": "Section 5.2 · Figure 3",
           "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=9"
+        },
+        {
+          "heading": "How much of an old weight should survive?",
+          "anchor": "paper-7",
+          "animations": [
+            {
+              "anchor": "visual-7-1",
+              "label": "Retaining and updating a weight",
+              "alt": "Retaining and updating a weight. Keep all eight units and subtract two. The new weight is six. Retain three quarters of eight. Six minus two gives four. Retain half. Four minus two leaves two.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Section 3.1 · Equations 1–2",
+          "source": "https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll#page=3"
         }
       ],
-      "figures": 13,
-      "controls": 12
+      "figures": 14,
+      "controls": 13
     },
     {
       "id": "esl",
@@ -12266,10 +13148,24 @@
           ],
           "ref": "Chapter 18 · High-Dimensional Problems",
           "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=668"
+        },
+        {
+          "heading": "Could the test answer travel through an average?",
+          "anchor": "paper-19",
+          "animations": [
+            {
+              "anchor": "visual-19-1",
+              "label": "Centering a held-out day",
+              "alt": "Centering a held-out day. Set aside day 3 before estimating the center of the input. The training average is (10 + 14) ÷ 2, or 12 degrees. Carry 12 into the test column. Day 3 sits 18 degrees above that center.",
+              "refs": []
+            }
+          ],
+          "ref": "Method · Chapter 7 · Model Assessment and Selection",
+          "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS#page=238"
         }
       ],
-      "figures": 89,
-      "controls": 88
+      "figures": 90,
+      "controls": 89
     },
     {
       "id": "gpt1",
