@@ -1,0 +1,22 @@
+{
+  "start": "Your library asks for a notice with three bullet points. It must end with “Registration opens Friday.” A writer sends a clear notice with the right ending and four bullet points.",
+  "change": "Count the bullet points on your fingers. You reach four, so the first instruction fails. Read the last sentence. It matches, so the second passes. You can tell the writer exactly what needs fixing.",
+  "idea": "A language model is a program that writes a reply to a request. IFEval tests how well it follows directions by choosing instructions a computer can check consistently.",
+  "question": "If the writer removes a bullet and adds “See you there!” after the required ending, is the notice ready?",
+  "answer": "No. The list now has three points, but the last sentence has changed. Both directions have to hold at the same time.",
+  "visual": [
+    "Ask for 3 bullets",
+    "Count 4",
+    "Check the ending"
+  ],
+  "why": "A reply can read beautifully and still be unusable because it breaks one rule. How often does that happen when an AI gets several instructions at once?",
+  "finding": "The IFEval authors chose rules a computer could check. With strict marking, the GPT-4 version they tested in November 2023 passed about 84% of individual rules. Only about 77% of whole requests passed every rule.",
+  "limit": "A computer can count bullet points. Passing those checks tells us little about whether the notice is accurate or welcoming.",
+  "evidence": "paper-3",
+  "cues": [
+    "What can you check without judging the style?",
+    "What happens if just one rule fails?",
+    "Count the yeses, then count the passing replies.",
+    "Remove the farewell. What’s still extra?"
+  ]
+}

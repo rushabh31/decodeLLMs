@@ -4,13 +4,13 @@
   "title": "The Prompt Report: A Systematic Survey of Prompt Engineering Techniques",
   "authors": "Sander Schulhoff et al.",
   "concept": "Prompt design",
-  "headline": "Which parts of a prompt can you change?",
-  "intro": "A library receives “The ramp door is stuck” and must route the message to facilities. You could give the model a rule, show it sample tickets, ask it to explain, or repeat the classification. These change different parts of its job.\nFollow one ticket through the choices in this survey. The library needs a consistent routing decision that a person or a program can actually use.",
+  "headline": "What changes when a prompt starts routing tickets better?",
+  "intro": "The Prompt Report organizes the choices you make when asking a model to do a task. In a library inbox, word choice, examples and the way the reply is graded can all change what gets counted as success.",
   "sections": [
     [
       "Turn an instruction into a reusable form",
-      "A prompt is the input sent to the model. A template stores an instruction and a space for a new message. For the library, define two labels, facilities and borrowing, then insert one incoming ticket into the blank. Ask for one label. This gives each model call the same instructions while the actual ticket varies from one call to another.\nImagine a form with a box that says “Insert new ticket here.” The person designing the form writes the policy above it once. A borrowing ticket is about a library account or a loan. A facilities ticket is about a physical feature of the building. Those definitions, the request to return just one name, and the new complaint together are the input for one call.\nIf the next message says “My card has expired,” only the contents of the ticket box change. The designer can then compare replies and ask whether the same rule works for two different cases.",
-      "A template can include literal text, examples and formatting constraints. A completed prompt includes the concrete instance.",
+      "Write an instruction that defines the labels Borrowing and Facilities, and ask for exactly one of them. Leave a blank spot to insert the next ticket. The reusable instruction is a template. The completed text after you place a report into it is the prompt the model receives.",
+      "A fixed form can take a different ticket each time.",
       "flow",
       [
         "Template",
@@ -18,15 +18,15 @@
         "Facilities"
       ],
       [
-        "Write the routing question once and leave room for each new ticket.",
-        "Insert the reader’s actual description of a blocked or damaged door.",
-        "Extract the department label using the output format requested in the template."
+        "Start with the rules for both library labels.",
+        "Place the new ramp-door request into the form.",
+        "Return the label Facilities for the physical fault."
       ]
     ],
     [
       "Show the model the boundary",
-      "An example pair can say “My card has expired” goes to borrowing and “A stair light is out” goes to facilities. These examples supply context at prediction time, a method called few-shot prompting. If the model has confused returning books with a broken return slot, include an example that isolates the physical fault and a second one about an ordinary return.\nA shot is one worked example included in the prompt. In this setting the example contains both a ticket and the department it should reach. A prompt with only the instruction is zero-shot. The model works from its existing training and the context provided for that call. Examples can reveal a boundary that is hard to capture with department names alone.\nThe broken hatch and ordinary late return both mention returning a book. The different labels show that a property fault goes to facilities even when the item in the message is a book. Put test tickets aside before deciding which examples to show.",
-      "The survey identifies example selection, order, label distribution and format as choices in their own right. None updates the model’s weights.",
+      "Use an expired card and a broken stair light as the first two examples. Those teach the usual cases. To show a harder boundary, compare a jammed return hatch with a question about a late return. Both mention books or returning them, but only the first needs building repair.",
+      "Examples help when they show the boundary between two similar cases.",
       "merge",
       [
         "Broken slot",
@@ -34,15 +34,15 @@
         "New ticket"
       ],
       [
-        "Show a damaged slot as a physical facilities problem despite its location.",
-        "Show an ordinary late return as a borrowing problem with no fault.",
-        "Use the contrasting examples to guide the model on an ambiguous ticket."
+        "A broken return slot needs a repair.",
+        "A late return is about a loan.",
+        "Compare the new ticket with both examples to decide which rule fits."
       ]
     ],
     [
       "Change what is returned",
-      "A prompt can ask for a short reason and then a department. The model might produce “The reported problem prevents use of a door. Facilities.” An answer extractor can keep the final department. If you sample several such responses and choose the most common extracted label, you are changing the selection procedure as well as the prompt. Keep those design choices separate when measuring improvements.\nThe answer has a shape as well as a meaning. A request to return one name tells the model how to write the decision. A rule about facilities and borrowing tells it what decision to make. If a person reviews every message, a sentence containing the right department can be entirely usable. A program matching the entire reply against the two labels can reject that same sentence.\nOne experiment could hold the routing instructions fixed and vary only the response format. Another could keep the format fixed and vary the rules. This helps isolate a better classifier from one that simply follows the label format more reliably.",
-      "A verbose answer may help a reviewer diagnose confusion but complicate automated routing if the label is buried or phrased inconsistently.",
+      "One instruction can request just a label. Another can ask for a reason and then a label. A small rule can read a longer reply and extract only the label used for scoring. If you generate several replies and vote on their extracted labels, that adds a second change. Keep track of which part of the method moved the result.",
+      "The scoring step may read only part of whatever the model wrote.",
       "flow",
       [
         "Give reason",
@@ -50,15 +50,15 @@
         "Compare"
       ],
       [
-        "Ask the model to describe what makes the door a physical fault.",
-        "Read the department from a designated field using a stable extraction rule.",
-        "Measure routing accuracy on held-out tickets using outputs extracted the same way."
+        "One version includes an explanation.",
+        "Take the label from its longer reply.",
+        "Grade that label with the same rule as the short reply."
       ]
     ],
     [
       "How the taxonomy separates design choices",
-      "Figure 2.2 arranges techniques into six categories, including zero-shot, few-shot, thought generation, ensembling, self-criticism and decomposition. These names refer to different interventions. Adding two examples affects the prompt. Asking the model to split a ticket into symptoms and user goals changes the reasoning task. Voting across sampled labels changes how outputs become decisions.\nThese categories can act at different moments. Zero-shot and few-shot approaches change what the model reads before answering. Thought generation asks it to write intermediate material. Decomposition divides the job into smaller decisions. Ensembling combines multiple outputs, and self-criticism asks for a judgment about a previous response. A library could run one prompt that asks for decomposition, then vote on several resulting labels. The two design choices still have separate costs and separate possible failure modes.",
-      "A system can combine categories. The taxonomy gives the pieces names so that an experiment can isolate which component helped.",
+      "The taxonomy groups text techniques into zero-shot, few-shot, thought generation, ensembling, self-criticism and decomposition. The same example can use several categories at once: examples cue a Facilities label, decomposition separates object and fault, and ensembling samples several outputs. Name the affected part of your procedure when describing the test.",
+      "Figure 2.2 categorizes technique families, not expected performance rankings.",
       "fork",
       [
         "One ticket",
@@ -66,17 +66,17 @@
         "Decompose"
       ],
       [
-        "Keep one task and one target output fixed while comparing interventions.",
-        "Add examples whose labels clarify the boundary between the two departments.",
-        "Split a mixed message into symptoms and requests before choosing its route."
+        "Keep one ticket as the target task.",
+        "Few-shot examples give the classifier a pattern for class boundaries.",
+        "Decomposition splits the ticket into an object and a reported fault."
       ],
       9,
       "§2.2, Figure 2.2"
     ],
     [
       "Why answer engineering has its own name",
-      "The authors distinguish the desired answer shape, the set of accepted answers and the extraction procedure. For our library, the shape is one label, the space contains two department names, and an extractor might accept a line exactly equal to one label. Adding a fallback for empty or ambiguous outputs changes the measured system. Two model outputs with the same meaning can score differently under different extraction rules.\nA response such as “Facilities should investigate this stuck door” contains the target department but exceeds one label. An extractor could accept a standalone label only, or locate a department name in a designated field. If the message says “Borrowing usually handles returns, but Facilities should repair the hatch,” picking the first department name gives the wrong result. Specify how to handle both names, no names and formatting mistakes before evaluating the examples.",
-      "Document those rules with the prompt. Otherwise a formatting change can be mistaken for better classification.",
+      "The desired shape is one label. The answer space is {Facilities, Borrowing}. The extraction rule says how a reply becomes one such label. A full sentence can name the correct department but fail an exact-field parser. The survey’s distinction lets the library test that failure independently from misclassification.",
+      "Figure 2.13 separates desired format, allowed values and extraction.",
       "filter",
       [
         "Full text",
@@ -84,17 +84,17 @@
         "Check set"
       ],
       [
-        "Start with the entire response, which may contain reasoning and a label.",
-        "Read the requested answer location using one predeclared extraction rule.",
-        "Reject or route separately when the result falls outside the valid labels."
+        "Start with the full generated reply.",
+        "Extract the department label from its text.",
+        "Check that label against the accepted answer set."
       ],
       18,
       "§2.5, Figure 2.13"
     ],
     [
       "What the systematic review measures",
-      "The authors use a systematic screening pipeline to assemble their source corpus. Figure 2.1 reports 4,247 unique records and 1,565 included records. For the screening classifier operating point reported in §2.1, precision was 89% and recall 75%. The review catalogues 58 text techniques. These are counts and screening metrics. They do not say which prompt would best route tickets.\nPrecision and recall here describe literature screening. A precision of 89 percent means that of 100 records marked relevant at that operating point, about 89 would actually be relevant under the reviewers’ definition. Recall of 75 percent means that of 100 relevant records, about 75 would be retrieved by that screening step. The denominators differ. Neither figure measures the success rate of a technique from the taxonomy, and there is no single performance estimate across all the studies.\nSubtracting 1,565 included from 4,247 unique records gives 2,682 unique records outside the final corpus. The difference measures scope and screening, rather than which prompt performed best.",
-      "Some papers can be missed and techniques can be classified differently. Comparisons across models, tasks, examples and scoring rules need care.",
+      "The review records 4,247 unique papers and retains 1,565 under its screening pipeline. It reports 89% precision and 75% recall for the screening classifier at the given setting. The review finds 58 text prompting techniques. These quantities describe the literature search and ontology, so they cannot grade your book-drop prompt.",
+      "The screening classifier assesses paper relevance. The library task is a separate example.",
       "filter",
       [
         "Records",
@@ -102,17 +102,17 @@
         "Included"
       ],
       [
-        "The systematic review accumulates four thousand two hundred forty-seven unique records.",
-        "Human and model screening identify records relevant to the literature review question.",
-        "One thousand five hundred sixty-five records enter the reported final corpus."
+        "Start from the deduplicated search records.",
+        "Apply the reported screening procedure.",
+        "Catalogue techniques in the included papers."
       ],
       8,
       "§2.1, Figure 2.1"
     ],
     [
       "Tune on one set and measure on another",
-      "The prompt engineering process includes trying changes, checking outputs and revising. A library could develop prompts on tickets with known routing labels, then leave another group untouched until comparison. “Broken return slot” is a good development example. Reporting the final prompt alongside the inference settings and extraction rule lets another team reproduce the decision procedure.\nA development set is a group of examples the designer may inspect and use to revise the procedure. A test set is a separate group held back until those choices are finished. Select formats, label definitions and fallback rules using the development tickets. If you correct “book drop” because you saw it failing in the test batch, that batch helped design the prompt. Use later arrivals or another untouched sample to see whether the revised boundary generalizes.",
-      "Any prompt revision after seeing test failures uses information from that test. Fresh test tickets then give a clearer measure of generalization.",
+      "Try examples and wording on one set of labeled tickets. Freeze the selected template, model and decoding settings, then measure them on new tickets. If several variants were tuned to one unusual book-drop report, the held-out results show how well that choice generalizes.",
+      "The tuning workflow in Figure 1.4 iterates and checks output. The same process can overfit a small development set.",
       "loop",
       [
         "Draft",
@@ -120,19 +120,19 @@
         "Revise"
       ],
       [
-        "Try one revised boundary description on a set of labeled development tickets.",
-        "Compare answers after extraction and inspect recurring errors or formatting failures.",
-        "Revise on the development set before assessing the chosen procedure on new tickets."
+        "Draft a template on the development tickets.",
+        "Evaluate its decisions against known development labels.",
+        "Revise the prompt, then freeze it for the held-out evaluation."
       ],
       7,
-      "§1.3, Figure 1.4"
+      "Figure 1.4"
     ]
   ],
   "aside": [
-    "What makes an example relevant?",
-    "The ordinary late return anchors the Borrowing label. The jammed return slot anchors Facilities. Putting the contrast in the prompt gives the model a reason to look for the reported fault instead of matching the word “book.”"
+    "What makes two examples a useful contrast?",
+    "An ordinary late return belongs to Borrowing, and a jammed return slot belongs to Facilities. Pairing those examples keeps the books in view while exposing the difference between an account issue and a physical fault."
   ],
-  "takeaway": "The Prompt Report organizes prompting into separately testable choices about instructions, examples, reasoning and answer extraction.",
+  "takeaway": "The Prompt Report gives separate names to the instructions, examples and answer handling. That helps you tell which change moved your score.",
   "evidence": [
     [
       "Measure",
@@ -156,9 +156,9 @@
     ]
   ],
   "everyday": [
-    "How do two clerks use the same script?",
-    "They share a form with a blank for the complaint. One clerk adds worked examples and they both return a department name.",
-    "The script is the template, the filled form is the prompt and the department line is the extracted answer."
+    "How can the library reuse a routing form?",
+    "The form gives the same department rules and includes one new reader complaint.",
+    "The routing desk records the returned department in its ticket system, while keeping track of replies that use the wrong format."
   ],
   "tile": [
     "flow",
@@ -168,13 +168,13 @@
       "Route"
     ],
     [
-      "Keep the standard wording",
-      "Insert this reader’s issue",
-      "Return a department name"
+      "Read the standard routing form",
+      "Insert one reader’s complaint",
+      "Extract the department name"
     ]
   ],
   "check": [
-    "One prompt asks for a paragraph and another for a label. Scores favor the latter when the grader requires an exact label. What changed?",
-    "The paragraph may contain the correct department without matching exactly. Compare both with a documented extraction rule that can recognize the requested label in each format.\nIf the deployment accepts explanations with a named department, use a scoring rule that recognizes the department in both outputs and report how often the format is usable. If the deployment requires a bare label, count wrong format as an operational error and track it separately from incorrect routing."
+    "The same set of replies gets a worse score after you make the answer reader stricter. Did the model get worse?",
+    "Its words did not change. The reader gave less credit to those words under the stricter rule. Test new replies under one fixed rule to compare the model itself."
   ]
 }

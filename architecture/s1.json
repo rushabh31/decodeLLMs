@@ -1,0 +1,25 @@
+{
+  "title": "What happens when a model tries to stop too early?",
+  "kind": "loop",
+  "labels": [
+    "Route question",
+    "Current reasoning",
+    "Early stop",
+    "Final answer"
+  ],
+  "details": [
+    "Shortest path puzzle",
+    "Bridge not checked",
+    "Insert Wait and resume",
+    "Route after check"
+  ],
+  "caption": "The invented route shows the lower-budget operation. A suppressed delimiter sends generation back to the current trace, while the actual stopping rule eventually hands off to the answer.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 3,
+  "bridge": "resume after Wait"
+}

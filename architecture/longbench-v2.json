@@ -1,0 +1,24 @@
+{
+  "title": "Which evidence turns a $25 claim into a $20 payment?",
+  "kind": "join",
+  "labels": [
+    "Trip record",
+    "Expense rules",
+    "Apply exception",
+    "Select choice"
+  ],
+  "details": [
+    "Same-day return",
+    "$30 general; $20 day",
+    "min($25, $20)",
+    "Reimburse $20"
+  ],
+  "caption": "The invented claim requires both the scope of the exception and evidence that it applies. Following the first number in the file can produce the wrong choice.",
+  "steps": [
+    1,
+    3,
+    2,
+    2
+  ],
+  "page": 4
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try spending submissions on distinct behaviors',
-  text:"Three clusters contain invented programs that all pass the public example. Within a cluster, programs agree on an additional set of inputs. Spend up to three submission slots taking one program from each cluster, largest first.\nMove from one allowed submission to three and track the cluster labels rather than the number of program dots left in a group. Each new upward arrow consumes one slot and covers one more observed output pattern.",
+  heading:"How many different solutions make the final cut?",
+  text:"Each draft passed the public example. Extra trials reveal three groups of programs with different behavior. If you can submit only two, what do you gain by choosing from two groups?",
   figure:{
     label:'Submission slots',min:1,max:3,step:1,value:2,h:246,
-    alt:'One program dot rises from each successive output cluster to a submission rail.',
-    note:'Cluster membership comes from observed behavior on chosen inputs. It cannot establish correctness on hidden tests.',
+    alt:"Each extra submission covers another cluster instead of another spelling of an already selected behavior.",
+    note:"Here we group programs by the answers they give on a few extra tests. They can still disagree on other tests.",
     draw(v,g){
       const counts=[5,3,2], centers=[122,320,518], palette=['#7b5bc8','#378fbd','#269680'];
       let svg=g.text(320,33,'Programs grouped by output pattern',24)
@@ -24,5 +24,5 @@ export default {
       return ['Slot 1 takes a program from cluster A, which has five members.','Slot 2 takes a program from cluster B, covering two observed behaviors in total.','Slot 3 takes a program from cluster C, so all three behaviors are represented once.'][v-1];
     }
   },
-  after:"The first three submissions now explore three behaviors instead of several copies of the most common behavior. AlphaCode uses observed agreement to spend a limited submission budget.\nThe largest cluster can be a reasonable first place to choose because many programs agreed. The remaining slots are an opportunity to hedge that choice. A very small cluster can still contain an answer that handles an important unseen case."
+  after:"Two different groups give you two kinds of behaviour on the trials. Hidden tests could still surprise both groups."
 };

@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Distinguish budget control from score improvement",
-      "text": "In an invented experiment, a short budget requires fewer than 100 tokens, a medium budget requires 100 to 199, and a long one starts at 200. The model averages 80, 220, and 240 tokens in the three settings. Move between settings and compare compliance with the corresponding benchmark accuracy.\nAt the middle setting, 220 lies outside the 100–199 interval even though the resulting score is high. To inspect control, compare the marker to the green band instead of to the accuracy badge. If the execution must finish inside the band, a numerical score alone cannot make the run acceptable.",
+      "text": "The toy short, medium, and long settings use 80, 220, and 240 thinking tokens. The medium target is 100–199, so 220 misses it despite scoring 48%, the best accuracy shown. The short run scores 34% and fits. The long run scores 47% and also fits.",
       "page": 4,
       "ref": "§3.2 · Control, Scaling and Performance",
       "figure": {
         "label": "Requested budget",
         "alt": "A marker tracks actual thinking tokens against a highlighted permitted range.",
-        "note": "Token counts and accuracies in this exercise are invented.",
+        "note": "The token counts, ranges, and scores are invented.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -34,11 +34,11 @@ export default {
           return ['80 tokens fit the short budget. Accuracy is 34%.','220 tokens exceed the medium budget. Accuracy is 48%.','240 tokens fit the long budget. Accuracy is 47%.'][v-1]
         }
       },
-      "after": "The medium run can score well while missing its budget. A controllable decoder can also meet every budget without improving its answers. The boundaries in this exercise are hypothetical. In the paper’s definition, a run supplies a pre-specified minimum and maximum and is counted as controlled when its token use lies inside that interval."
+      "after": "Decoding control and answer quality are different measurements. A report can improve one and make the other worse."
     },
     {
       "heading": "Why a token-bound instruction can miss",
-      "text": "The paper compares methods that ask for a length inside the prompt with interventions that actually control when thinking ends. In a toy 300-token target, an instruction may be ignored and produce 420 tokens. An explicit delimiter forced at the cap hands off to the answer stage at 300. Suppressing a delimiter at token 180 can extend a run that would have stopped early.\nA cap and a minimum act at different times. The cap forces a transition if it has not happened. The minimum suppresses a transition the model attempts too soon. A request written in natural language can express both, while the decoder mechanism actually enforces the chosen boundary.",
+      "text": "A prompt can say ‘think for 300 tokens’ and still let the toy run emit 420. A hard cap inserts the delimiter exactly at 300 thinking tokens. For a lower target, catch an end marker at 180, suppress it, and extend the prefix.",
       "page": 4,
       "ref": "§3.1 · Budget forcing and conditional baselines",
       "figure": {
@@ -67,17 +67,17 @@ export default {
           ]
         ],
         "captions": [
-          "An illustrative prompt-only run exceeds its target by 120 tokens.",
-          "A hard cap explicitly switches the decoder out of thinking at 300 tokens.",
-          "At an early delimiter, the 180-token prefix can be continued to meet a minimum."
+          "The soft instruction allows 420 tokens.",
+          "The hard cap stops thinking at 300.",
+          "Suppressing the early delimiter continues a prefix of 180 tokens."
         ],
-        "note": "Thinking and answer tokens are distinct. The numbers are invented."
+        "note": "These token counts are invented to compare the two controls."
       },
-      "after": "Length control changes the generated trajectory. A model can still spend its extra tokens on unhelpful reasoning."
+      "after": "Instruction-based length control relies on model compliance. The decoding operation acts on the boundary token itself."
     },
     {
       "heading": "Read the three outcomes of a scaling comparison",
-      "text": "On AIME24 the paper reports 100% control for both budget forcing and rejection sampling, yet scaling scores of 15 and −35 respectively. Prompting with a token limit alone gets 40% control and a maximum measured accuracy of 40%. Read across the methods while keeping estimation and achieved accuracy separate.\nControl checks membership in the intended budget range. Peak accuracy reads the highest tested point. Scaling measures average slope over budget comparisons. The same method can have perfect control but a negative slope if accuracy typically goes downward as it spends more tokens.",
+      "text": "Budget forcing and rejection sampling achieve 100% control in the table, yet their scaling statistics are 15 and −35. Prompting with a token limit gives 40% control. Their best measured accuracies are 56.7%, 40%, and 40% respectively. The paper’s scaling metric summarizes the trend across tested budgets rather than giving the peak.",
       "page": 6,
       "ref": "§5.2 · Table 3",
       "figure": {
@@ -106,17 +106,17 @@ export default {
           ]
         ],
         "captions": [
-          "Control is the share of tested runs within the specified budget tolerance, in percent.",
-          "Peak measured accuracy is 56.7%, 40%, and 40%.",
-          "The scaling statistic differs sharply across methods even for complete control."
+          "Read the share of compliant runs first.",
+          "Then compare peak accuracy at 56.7%, 40%, and 40%.",
+          "Read the signed scaling statistic separately."
         ],
-        "note": "Each frame shows one different metric. Compare methods within a frame."
+        "note": "The three measurements describe the reported AIME24 setup."
       },
-      "after": "Matching capacity constraints does not imply the same curve of accuracy versus computation. Rejection sampling here conditions on length and can take repeated draws."
+      "after": "A method can keep the lengths inside tolerance and still become less accurate at larger sizes."
     },
     {
       "heading": "Use a small test set when interpreting uncertainty",
-      "text": "In the data ablation, 59K-full scores 53.3% on AIME2024 and curated s1K scores 50.0%. With 30 problems that is 16 versus 15 correct. The reported paired bootstrap interval for their difference spans −13.3 to +20.0 points. A one-item advantage does not establish that the larger training set is reliably better in this setting.\nThe interval includes both a loss and a gain for the larger data recipe. Interpret that as unresolved evidence about which training condition is better on that benchmark. The curated set can still be attractive because it uses fewer examples, a separate outcome from the uncertainty in accuracy.",
+      "text": "The 59K-full training run gets 16 AIME2024 problems correct, and s1K gets 15. That is 53.3% versus 50.0% on 30 questions. The paired bootstrap interval spans −13.3 to +20.0 percentage points. It includes sizable differences in either direction.",
       "page": 6,
       "ref": "§5.1 · Table 2, paired bootstrap intervals",
       "figure": {
@@ -141,17 +141,17 @@ export default {
           ]
         ],
         "captions": [
-          "The curated sample answers 15 of the 30 paper problems correctly.",
-          "The larger trained model gets 16 correct in the reported run.",
-          "A hypothetical single-item change shows how easily the difference can move."
+          "Curated s1K gets 15 of 30.",
+          "59K-full gets 16 of 30.",
+          "Changing one answer can readily shift this small gap."
         ],
-        "note": "The final frame is a sensitivity example, not a new result from the paper."
+        "note": "The first two frames are measured counts. The last is a toy one-item change."
       },
-      "after": "The pairs preserve which questions each model answered correctly while resampling them. This is a comparison of uncertainty about the difference."
+      "after": "With this test size, changing one item moves the displayed accuracy by about 3.3 points. Strong claims about the data recipe need evidence beyond that single observed gap."
     },
     {
       "heading": "Compute what more same-model votes can and cannot fix",
-      "text": "The paper contrasts sequential budget forcing with parallel methods in which sampled answers are aggregated. Three toy independent completions answer 18, 18, and 21. A majority vote selects 18. If the correct answer is 21, one continued trace that finds and fixes the mistake behaves differently from three starts that repeat it.\nThe parallel exercise displays three finished proposals. Its vote follows matching final answers, even if the two identical guesses came from the same error. Sequential revision instead needs an observation that genuinely contradicts the current answer, such as noticing the closed bridge.",
+      "text": "Three sampled solutions conclude 18, 18, and 21 for a puzzle whose true answer is 21. The vote picks 18, while a single trace that notices its own mistake may reach 21. A longer trace can also keep its mistake, so neither compute layout determines the answer by itself.",
       "page": 5,
       "ref": "§4 · Figure 4, sequential and parallel scaling",
       "figure": {
@@ -184,13 +184,13 @@ export default {
           ]
         ],
         "captions": [
-          "The parallel run starts three fresh solutions from the same question.",
-          "Two wrong responses agree and outvote the right answer.",
-          "The toy sequential trace revises its first answer before committing."
+          "Start three candidate solutions from the prompt.",
+          "Two wrong samples outvote the correct one.",
+          "A successful continuous revision would preserve the corrected answer."
         ],
-        "note": "The outputs are invented to show why voting and revision behave differently."
+        "note": "The numbers and traces are invented."
       },
-      "after": "Which strategy helps depends on error correlation and the usefulness of revision. Matching overall token use makes their comparison more informative."
+      "after": "Selection quality matters after independent sampling. Revision quality matters when continuing a trace."
     }
   ]
 }

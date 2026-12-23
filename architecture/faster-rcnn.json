@@ -1,0 +1,24 @@
+{
+  "title": "When does a proposed box get its class?",
+  "kind": "chain",
+  "labels": [
+    "Shared grid",
+    "Adjust anchor",
+    "Pool proposal",
+    "Name and refine"
+  ],
+  "details": [
+    "Whole street image",
+    "80 px × 0.25 → 20 px",
+    "Fixed-size RoI grid",
+    "Bicycle + new box"
+  ],
+  "caption": "The invented bicycle receives a class-agnostic anchor correction before recognition. Both proposal generation and region pooling read the shared image features.",
+  "steps": [
+    1,
+    3,
+    5,
+    5
+  ],
+  "page": 3
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Where do extra visits go in the effective-data fit?",
+  "kind": "chain",
+  "labels": [
+    "Unique corpus",
+    "Reread corpus",
+    "Discount repeats",
+    "Effective data"
+  ],
+  "details": [
+    "100M tokens",
+    "4 epochs, 400M visits",
+    "Later passes add less",
+    "About 372M tokens"
+  ],
+  "caption": "All 400M visits happen in the invented four-epoch run. Equation 5 gives them about 372M effective tokens under a rounded fitted scale of 15, while the number of unique positions stays 100M.",
+  "steps": [
+    1,
+    2,
+    4,
+    4
+  ],
+  "page": 4
+}

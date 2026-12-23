@@ -1,0 +1,22 @@
+{
+  "why": "A model can spend a lot of memory keeping several different records of the same past words. Grouped-query attention asks how many records its readers really need.",
+  "start": "Four pupils ask questions about one class schedule. One needs the date, another needs the room, and two want other details. Printing four complete copies would use more paper.",
+  "change": "Give pupils one and two a shared copy. They can point to different lines as they read. Let pupils three and four use a second copy. There are still four questions and only two copies of the schedule.",
+  "idea": "Grouped-query attention lets several questions use the same stored information in a model. A query is the set of numbers that expresses what one reader is looking for. The readers can compare the shared information differently even when they read the same record.",
+  "question": "If two pupils share one copy, must both answer with the same piece of information?",
+  "answer": "No. One can look up Friday and the other can look up room six. The shared copy supplies both clues.",
+  "visual": [
+    "Four questions",
+    "Share two schedules",
+    "Date and room"
+  ],
+  "finding": "The authors let several readers share each stored pair and gave the adapted models a short training run. With eight groups, one tested model took 0.28 seconds per sample per chip instead of 1.51, while its average task score moved from 47.2 to 47.1.",
+  "limit": "The speed was measured with a particular model, chip and workload. Sharing records also changes the model, so the authors trained it to adjust.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which records get saved for later?",
+    "Count how many readers share each pair.",
+    "Where do the two old settings meet?",
+    "Add a group and count its new numbers."
+  ]
+}

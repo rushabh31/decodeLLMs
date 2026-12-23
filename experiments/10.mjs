@@ -1,9 +1,9 @@
 export default {
-  heading:'Try checking a confidence bin',
-  text:"A toy exam model gave ten answers about which it was 80 percent confident. Adjust how many of those answers were actually right. In a reliability plot, agreement means a point sits on the diagonal.\n\nMove the count to eight and look at where the green marker meets the diagonal. The horizontal position stays fixed at 80 percent because that is the model’s stated confidence. Changing the count moves the point vertically because you are changing the fraction actually right. Try six and nine to see which side of the line corresponds to confidence that is too strong.",
+  heading:"Place ten answers on a calibration plot",
+  text:"A toy model says it is 80% sure about each of ten answers. Change how many answers are right. Seven correct means observed accuracy is 70%, though the stated confidence stays 80%. Find where both numbers agree on the diagonal. That agreement between stated confidence and observed accuracy is called calibration.",
   figure:{
     label:'Answers correct of 10',min:4,max:10,step:1,value:7,h:239,
-    alt:'A point of fixed stated confidence moves above or below the diagonal as observed accuracy changes.',
+    alt:"At a fixed confidence of 80%, the marker moves vertically as the actual fraction correct changes.",
     draw(v,g){
       const {text,circle,rect,line}=g
       const x=87+0.8*248,y=175-v*14
@@ -15,8 +15,8 @@ export default {
         +text(500,132,v*10+'% accurate',24,'#6746ce')
         +text(500,181,v===8?'On the diagonal':v<8?'Too confident':'Too cautious',23,'#00796e')
     },
-    note:'One small group can vary by chance. A calibration study uses many examples and several confidence bins.',
+    note:"These ten answers form one invented confidence bin. A reliability study measures many bins with a larger sample.",
     readout:v=>`At 80% confidence, ${v} of 10 answers were right. Accuracy is ${v*10}% and the gap is ${Math.abs(v*10-80)} percentage points.`
   },
-  after:"Eight correct answers would put this group on the diagonal. Seven correct answers put it below the diagonal even though the model gets most examples right.\n\nA single bin is easy to draw, but ten answers are a small sample. Getting seven instead of eight can simply reflect chance. A more informative calibration plot groups many responses under specific conditions and shows where the average results routinely fall above or below the confidence the model reports."
+  after:"Eight correct answers out of ten matches the stated 80% confidence. At seven correct, the gap is ten percentage points. One reply changes the result by that much in this toy group, so a real study uses many answers."
 }

@@ -1,0 +1,24 @@
+{
+  "title": "How does a sentence teach the vector for “chase”?",
+  "kind": "fork",
+  "labels": [
+    "Look up “chase”",
+    "Predict left word",
+    "Predict right word",
+    "Update embeddings"
+  ],
+  "details": [
+    "One shared input row",
+    "Target: dogs",
+    "Target: red",
+    "Both errors reach row"
+  ],
+  "caption": "The invented skip-gram window supplies both neighbors as separate targets. The same center vector must support both predictions over the course of training.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 4
+}

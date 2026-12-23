@@ -1,0 +1,24 @@
+{
+  "start": "You sort beach shells into fan and spiral groups. One fan shell is unusually wide. A new shell looks close to that one, and you want a rule that uses the whole collection.",
+  "change": "Compare the new shell with the middle size of each group. Fan widths 2, 4 and 6 give an average of 4. Spiral widths 7, 8 and 9 give 8. A new shell of width 6.5 is closer to 8.",
+  "idea": "Prototypical Networks learn how to measure examples, then average the labeled examples in each group. The group’s average description is called its prototype. The new item gets the label of the closest prototype.",
+  "question": "If a new shell has width 4.5, which group’s average lies closer?",
+  "answer": "Fan. It is 0.5 away from 4 and 3.5 away from 8.",
+  "visual": [
+    "Measure the shells",
+    "Find group averages",
+    "Choose nearer center"
+  ],
+  "why": "A picture sorter may need to learn a new label from one or two pictures. Comparing with every old picture can also give an unusual example too much say.",
+  "finding": "The authors built a sorter that makes a center for each group and checks which center is closest. On a five-choice picture test with five labeled examples per group, it got about 68 in 100 new pictures right. A comparison program got about 55 in 100.",
+  "limit": "The program learns the measurements it uses ahead of time. A center made from an arbitrary measurement, like shell width alone, can be misleading.",
+  "evidence": "step-6",
+  "cues": [
+    "Watch the diamond as you add shell examples.",
+    "Add a wide fan and see the average shift.",
+    "Move the new shell between the two diamonds.",
+    "Compare the two squared distances.",
+    "Change the measurements and track the diamonds.",
+    "Give the sorter five pictures per group."
+  ]
+}

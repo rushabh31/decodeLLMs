@@ -1,0 +1,25 @@
+{
+  "title": "What survives when the target rejects a draft token?",
+  "kind": "update",
+  "labels": [
+    "Committed prefix",
+    "Draft three tokens",
+    "Target verifies",
+    "Commit prefix"
+  ],
+  "details": [
+    "the train",
+    "arrives at noon",
+    "Keep arrives · drop at",
+    "arrives + correction"
+  ],
+  "caption": "The invented edit rejects ‘at,’ so ‘noon’ loses its original context. Continue drafting only after appending the corrected token to the accepted prefix.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 3,
+  "bridge": "resume after edit"
+}

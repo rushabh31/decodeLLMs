@@ -1,0 +1,23 @@
+{
+  "start": "You are teaching a friend to sort leaves from two unfamiliar trees. You only have one labeled leaf from each tree. You want those two examples to help them name the next leaf.",
+  "change": "Show the two examples and point to a clue such as a jagged edge. Have your friend practice using that clue. Hand them a different leaf to see if the adjustment helps.",
+  "idea": "Ravi and Larochelle train the rule that makes such adjustments. That rule is called an optimizer. It practices on many small tasks and gets feedback from fresh examples after it changes the leaf sorter.",
+  "question": "Why check the change on another leaf rather than the exact one you just used to practice?",
+  "answer": "Doing well on the same leaf can come from remembering it. A fresh leaf tells you whether the change learned a clue that carries over.",
+  "visual": [
+    "Two labeled leaves",
+    "Adjust the sorter",
+    "Check a fresh leaf"
+  ],
+  "why": "Learning to name a new kind of object can take hundreds of labeled pictures. The authors wanted a program to get useful practice from the first one or two examples.",
+  "finding": "The authors taught one program how to adjust a second one after it saw a few labeled pictures. In a test with five possible labels, it got about 43 in 100 right with one example for each label and about 61 with five examples for each label.",
+  "limit": "The two versions were trained for different numbers of examples. The gap includes those training choices and the extra pictures.",
+  "evidence": "paper-5",
+  "cues": [
+    "Find when feedback changes the leaf sorter.",
+    "Make the fixed adjustment larger.",
+    "Change how much of the old number stays.",
+    "Find which pictures teach and which grade.",
+    "Compare one and five examples per label."
+  ]
+}

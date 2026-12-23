@@ -1,0 +1,23 @@
+{
+  "start": "You spot a promising move in a board game. A friend asks what you would do if the other player made their strongest reply.",
+  "change": "Place the move on a spare board. Try one possible reply and see if your plan still works. Repeat for a less obvious first move. It may hold up better.",
+  "idea": "AlphaGo uses a learned move suggestion and looks ahead at possible replies. This looking ahead is called search. The program uses what it learns about later positions when choosing the current move.",
+  "question": "Could a move that looked second-best at the start become the final choice?",
+  "answer": "Yes. It can have better outcomes once you check what the other player could do.",
+  "visual": [
+    "Try a promising move",
+    "Check possible replies",
+    "Choose after looking"
+  ],
+  "why": "Go has so many legal moves that a computer cannot follow every possible game. A useful program has to decide which branches are worth checking first.",
+  "finding": "The team taught AlphaGo to suggest promising moves and estimate who was ahead. It used both guesses to decide which branches to explore. Against European champion Fan Hui, it won all five formal games and three of five shorter informal games.",
+  "limit": "Those wins belong to the whole system and those matches. The results give no separate win rate for its move suggestions alone.",
+  "evidence": "paper-6",
+  "cues": [
+    "Switch between the move hint and the win estimate.",
+    "Follow training from human games to self-play.",
+    "Give B more visits and see when A comes first.",
+    "Mix the two estimates of who is ahead.",
+    "Switch between formal and shorter games."
+  ]
+}

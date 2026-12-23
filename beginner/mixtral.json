@@ -1,0 +1,22 @@
+{
+  "why": "Using all of a large model on every piece of text can cost more than necessary. Mixtral explores keeping many parts available and using only a few for any one piece.",
+  "start": "A repair desk handles shoes, bikes, and radios. Every worker can read a ticket, but only a few people need to do the specialist work for any one ticket.",
+  "change": "Read ‘replace a bike tire’ and send it to two workers who handle wheels. Read ‘replace a radio battery’ and keep one of them while calling a different worker. Everyone stays on the roster, though only the selected workers touch each ticket.",
+  "idea": "Mixtral has several alternative parts that can change how a model represents a piece of text. Each alternative is called an expert. A small selector chooses two of eight for each piece in these layers and blends their results.",
+  "question": "If a worker sits out one bike ticket, should the desk remove them from the roster?",
+  "answer": "No. A later ticket can call for different expertise. Keeping everyone available and asking everyone to work each time are different costs.",
+  "visual": [
+    "Open a repair ticket",
+    "Pick two workers",
+    "Keep the whole roster"
+  ],
+  "finding": "The authors gave each relevant layer eight alternatives and let the model pick two per piece of text. On HumanEval’s programming exercises, Mixtral reached 40.2% compared with 29.3% for Llama 2 70B.",
+  "limit": "All eight alternatives still take space in storage. Picking two at a time does not mean a busy batch of requests will only use two.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow one word to the selected two.",
+    "How do two experts’ outputs become one?",
+    "How many experts sit this one out?",
+    "Raise C until it takes B’s place."
+  ]
+}

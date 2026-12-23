@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"How many accepted explanations can be guesses?",
       page:7,ref:"§4.4 · Natural language reasoning and Table 1",
-      text:"Imagine 100 multiple-choice attempts. Thirty have reliable reasoning and all thirty reach the correct answer. The other seventy guess uniformly across five options, so about fourteen reach that same finish by chance. Vary the guessers’ correctness probability to represent an easier or harder way to eliminate options. STaR’s answer-key filter accepts successful guesses alongside sound traces.\nAt 20 percent guess accuracy, fourteen of the seventy guessing attempts pass. Add thirty sound solutions and the accepted pile contains forty-four examples. Thirty of those forty-four, about 68 percent, are sound under the example’s assumptions. Filtering improves the pool without making it clean.",
+      text:"Thirty of a hundred toy solutions use sound reasoning. The other seventy guess among five answers, so at 20% guess accuracy fourteen pass. The filter accepts 44 examples, of which 30 are sound.",
       figure:{
  label:'Guess accuracy (%)',min:0,max:40,step:5,value:20,h:250,
  alt:'A fixed column of accepted sound traces and a growing column of lucky correct guesses feed an answer filter.',
- note:'Expected counts for an invented 100-attempt batch. The true proportion of sound explanations is not measured by an answer key.',
+ note:"The numbers assume all sound traces are correct and guess rates are fixed independently.",
  draw(v,g){
   const good=30,lucky=.7*v;
   return g.text(320,30,'Why the passing set can contain bad reasoning',23)
@@ -17,11 +17,11 @@ export default {
  },
  readout(v){const q=.7*v;return 'At '+v+'% guess accuracy, expect '+q.toFixed(1)+' guesses to pass. About '+(100*30/(30+q)).toFixed(1)+'% of the accepted examples contain sound reasoning.';}
 },
-      after:"The paper flags this weakness in CommonsenseQA. More examples can make a stronger training set, but it matters how many surviving rationales contain useful intermediate steps."
+      after:"The accepted pool is about 68% sound rather than the original 30%. If guessing becomes easier, that improvement shrinks even though the verifier is still exact on the final answer."
     },
     {heading:"Discover which example families enter the next round",
-      page:4,ref:"§3.3 · Algorithm 1",
-      text:"Suppose a training batch has seven simple addition problems and three with a carry across two columns. The latest model gets six simple problems right and misses every hard one. Without hints, its training pool contains examples only of the easy type. If rationalization repairs two of the three hard cases, both join the final pool in the same input format as the other six.\nThe right-hand bar tracks the difficult group. It can remain empty for the first unhinted pass even though questions of that type exist in the original dataset. A repair changes what the model practices, not merely how many rows of a familiar exercise it sees.",
+      page:4,ref:"§3.2 · Algorithm 1",
+      text:"In a toy batch of seven easier sums and three hard ones, the model gets six of the easy ones through the unhinted filter and none of the hard. When two hinted proposals for those hard items pass, the next learner receives six easy and two hard rationales. Algorithm 1 line 4 draws hinted proposals for all items; line 6 selects them only for initial failures.",
       figure:{
   "kind": "bars",
   "label": "Accepted examples",
@@ -44,17 +44,17 @@ export default {
     ]
   ],
   "captions": [
-    "Only the unhinted easy examples pass the initial sweep in this toy.",
-    "A successful hinted repair contributes the first difficult example.",
-    "Another repair contributes a second difficult example to the combined dataset."
+    "The first selected set contains six easier problems.",
+    "One passing hinted proposal adds a difficult case.",
+    "A second passing hinted proposal puts two difficult examples into the pool."
   ],
-  "note": "The hint is an input for rationale generation. In the target used for fine-tuning the input is the unhinted question."
+  "note": "The two bars count retained examples of each difficulty."
 },
-      after:"The rationalized set only takes successful repairs for failures in the unhinted pass. Keeping those classes of examples separate makes the training distribution change observable."
+      after:"This changes both the quantity and the mix of training targets. The learner receives the original prompt format for both groups."
     },
     {heading:"Which model generates examples and which gets trained?",
       page:3,ref:"§3.1 · Rationale Generation Bootstrapping",
-      text:"Start from M₀. It generates the first selected set, which you use to fine-tune a copy of M₀ into M₁. Next M₁ generates a new selected dataset. Fine-tune another copy of M₀ to produce M₂. The carried information is the new demonstrations created by the latest model. The fine-tuning weights themselves always start from the base checkpoint in this algorithm.\nM₁ serves as a teacher for the next round and M₀ supplies the weights that get copied before its next student trains. Following these roles separately helps explain how the training loop can improve without accumulating each round of optimizer updates on the same checkpoint.",
+      text:"M₀ proposes the first dataset. Fine-tune a fresh M₀ to produce M₁, which proposes different accepted examples next. Fine-tune another fresh M₀ on those to get M₂.",
       figure:{
   "kind": "tokens",
   "label": "Follow both paths",
@@ -89,17 +89,17 @@ export default {
     ]
   ],
   "captions": [
-    "The original base generates the initial selected rationale dataset.",
-    "The first fine-tuned model supplies better candidates for the next dataset.",
-    "Return to the base checkpoint and use the latest dataset to train the next model."
+    "M₀ generates the earliest rationales.",
+    "M₁ is trained from the base and proposes a new set.",
+    "M₂ trains from the base again with the newly selected data."
   ],
-  "note": "The two loops have different jobs. Current weights generate data, while original weights initialize fine-tuning."
+  "note": "The checkpoint sequence illustrates Algorithm 1’s roles."
 },
-      after:"The authors use resetting to help avoid overfitting. A continuously fine-tuned variant can retain changes from poor early supervision and would be a different training recipe."
+      after:"Following the datasets between rounds shows how improvement carries forward without continuing from M₁’s fine-tuning weights. M₁ is still essential as the next proposer."
     },
     {heading:"When one extra digit blocks the curriculum",
       page:6,ref:"§4.3 · Figure 4",
-      text:"Add 99 + 47. After 9 + 7 = 16, the next column must handle 9 + 4 + 1 = 14, producing another carry. A model that reliably handles the first column but fails the second can get every long example wrong. The unhinted dataset would omit that class. A hint of 146 can help it reconstruct both carries and produce a candidate to check.\nThe first carry marks a ten added to the next column. Calculating 9 + 4 alone gives 13, which would write the wrong tens digit. The observed answer 146 supplies a clue that the missing extra one should have affected that column.",
+      text:"For 99 + 47, 9 + 7 gives 16 and creates a carry. Then 9 + 4 + 1 gives 14, creating a second carry. The final answer is 146. Merely knowing the first carry leaves room to fail on the next column.",
       figure:{
   "kind": "tokens",
   "label": "Follow the carries",
@@ -134,17 +134,17 @@ export default {
     ]
   ],
   "captions": [
-    "Add the ones and send a carry into the tens column.",
-    "Include the carry before adding nine and four in the tens column.",
-    "Send another carry to the hundreds and read the completed answer to check it."
+    "Work out the ones column and record its carry.",
+    "Add it to the tens, carrying again.",
+    "Place the second carry to recover 146."
   ],
-  "note": "Longer problems can combine familiar operations into a state the current model cannot yet finish reliably."
+  "note": "The displayed two-carry sum illustrates a difficulty family that can be missing in unhinted selections."
 },
-      after:"Figure 4 shows different accuracy trajectories depending on digit length and whether rationalization is included. The digit sequence here is invented."
+      after:"The answer hint can nudge a rationale toward the extra hundred. The learner still needs a coherent explanation to turn that hint into useful supervision."
     },
     {heading:"The test measures accuracy and data coverage separately",
       page:7,ref:"§4.4 · Table 1",
-      text:"On CommonsenseQA the version without rationalization reaches 68.8 percent development accuracy, with rationales covering 69.7 percent of the training dataset. The final variant with rationalization reaches 72.5 percent, with 86.7 percent total coverage. Its 86.7 consists of 78.2 percent unhinted accepted examples and another 8.5 percent rationalized examples. These proportions describe different trained variants and their resulting datasets.\nRead the rows horizontally. Direct training used the correct final answers available for all examples. A STaR row uses only the problems with surviving explanations, which can be fewer in number. Its gain says that those chosen traces changed the useful training supervision.",
+      text:"Direct fine-tuning can use correct final answers for every item and reaches 60.0%. The unhinted STaR variant gets 68.8% with 69.7% coverage. The final variant gets 72.5% with 86.7% coverage, composed of 78.2% unhinted passes and 8.5% rationalized cases.",
       figure:{
   "kind": "bars",
   "label": "Development and coverage",
@@ -167,13 +167,13 @@ export default {
     ]
   ],
   "captions": [
-    "Direct fine-tuning uses all training answers and scores 60.0 percent on development questions.",
-    "The rationale-only STaR variant uses 69.7 percent of examples and scores 68.8 percent.",
-    "The final version with repairs uses 86.7 percent of examples and scores 72.5 percent."
+    "The direct baseline uses every training answer and scores 60.0%.",
+    "Unhinted STaR covers 69.7% and scores 68.8%.",
+    "Rationalization raises accepted coverage to 86.7% and accuracy to 72.5%."
   ],
-  "note": "Values reported in Table 1. Coverage counts accepted training questions while accuracy grades development predictions."
+  "note": "The study’s development accuracy and training coverage are paired by recipe."
 },
-      after:"The difference is not an isolated comparison of adding 8.5 percentage points of hinted records to the first model unchanged. The training and generation feedback loops evolve across rounds."
+      after:"The two percentages in a frame measure different populations and should not be subtracted from each other. More selective supervision can give the larger score with fewer training questions represented."
     }
   ]
 };

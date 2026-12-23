@@ -1,0 +1,23 @@
+{
+  "start": "A warehouse buys a tool that flags dented boxes. Its brochure says it works well. Your warehouse has a dim corner where boxes can be hard to see.",
+  "change": "Ask for the results from that kind of lighting. Put two flagged boxes aside for an inspector to check, then also inspect several boxes it let through. You need both kinds of result.",
+  "idea": "Mitchell and colleagues propose a model card, a short record of what the system was built for and how it performed. Good test details help another team decide whether the same rule fits its situation.",
+  "question": "Would perfect results under bright lights settle whether the tool works in a dim corner?",
+  "answer": "No. You would need tests with lighting like that corner. The card shows where the original evidence came from.",
+  "visual": [
+    "Flag a parcel",
+    "Inspect actual dents",
+    "Record test conditions"
+  ],
+  "why": "A team buying an automated tool needs to know where it works and where it fails. A single test score gives them little to go on.",
+  "finding": "The authors proposed a short report to ship with a program that has learned from examples. They demonstrated it with two versions of a tool for flagging abusive comments. Tests with comments mentioning different groups showed that version five did better for several of the terms that version one struggled with.",
+  "limit": "The test used scripted comments. Real messages can have meanings those templates never covered.",
+  "evidence": "paper-4",
+  "cues": [
+    "Slide under 50% to stop sending this box to review.",
+    "Find the boxes that were flagged by mistake.",
+    "Match each count to its square.",
+    "Look for the missed dents in dim light.",
+    "Follow the tested templates into version 5."
+  ]
+}

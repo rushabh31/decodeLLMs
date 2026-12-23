@@ -1,0 +1,24 @@
+{
+  "start": "Someone mixed up three photo captions before printing a school display. You need to put each one back under the right picture.",
+  "change": "Read “a kite in the sky” and look at the choices. The sailboat has a triangle too, but the sky, string and tail together make the kite photo a better match.",
+  "idea": "CLIP practices matching pictures with their own captions. It learns to describe pictures and words with numbers that can be compared. A close match gets a higher similarity score.",
+  "question": "If you add a balloon photo, does the kite caption stop giving useful clues?",
+  "answer": "No. It has another picture to compete with, but the string and tail can still make the kite a better match.",
+  "visual": [
+    "Mixed photo captions",
+    "Compare visible clues",
+    "Pair kite with caption"
+  ],
+  "why": "Labeling every object in millions of pictures by hand gets expensive. Radford and colleagues wanted to learn from pictures that already came with some words.",
+  "finding": "They trained a program with 400 million picture and text pairs to choose which description matched each image. Using written labels on the ImageNet test and no training on that set’s labeled pictures, CLIP named about 76% of photos correctly.",
+  "limit": "Its answer depends on the label descriptions offered, and the training captions do not always describe the visible objects.",
+  "evidence": "paper-4",
+  "cues": [
+    "Switch images and check which caption goes with it.",
+    "Turn the photo arrow toward one description.",
+    "Watch the picture arrow align with its caption.",
+    "Find the matching pairs in the score table.",
+    "Make the lead sharper without changing the order.",
+    "Compare the two programs on the same test."
+  ]
+}

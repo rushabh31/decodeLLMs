@@ -6,14 +6,14 @@ export default {
   },
   "sections": [
     {
-      "heading": "Find the exact token that completes a repeated span",
-      "text": "An invented reasoning trace contains the phrase “divide both sides” twice. Start with the first occurrence and advance until the same three words appear again. The paper’s n-gram penalty targets the token that completes a repeated span, so a long answer can contain many useful steps before one local penalty appears.\nThe penalty is triggered by the completion of the repeated sequence, not by each word that ever appeared before. In arithmetic, a necessary quantity may legitimately recur. A useful diagnostic compares repeated spans with the intermediate purpose of the repetition, such as restating a subtotal in a final check.",
+      "heading": "See when a completed repeat penalizes an entire span",
+      "text": "The trace reads ‘divide both sides, then divide both sides.’ At the second ‘both,’ the active span is still different from the original phrase. The following ‘sides’ completes the repeated three-word span. Algorithm 1 assigns the penalty to all three tokens of that newer occurrence.",
       "page": 6,
       "ref": "§4.5 · Repetition penalty, Algorithm 1 on page 18",
       "figure": {
         "label": "Trace position",
-        "alt": "The active three-token span shifts and the repeated completion is flagged.",
-        "note": "Three-word spans are an invented, easily readable stand-in for token n-grams.",
+        "alt": "The active three-token span shifts. Once a repeat is detected, all three tokens in that second occurrence are highlighted.",
+        "note": "Three words stand in for model-token n-grams. The sketch marks the full span that receives the penalty on repeat detection.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -27,25 +27,25 @@ export default {
           words.forEach((w,i)=>{
             const x=54+i*88
             const active=i>=end-2&&i<=end
-            const fill=i===6&&v===3 ? '#f4d8e4':active ? '#e4d8fa' : i<=end ? '#e9f4ef' : '#f1eef6'
+            const fill=active&&v===3 ? '#f4d8e4':active ? '#e4d8fa' : i<=end ? '#e9f4ef' : '#f1eef6'
             svg+=PI.tag(x,99,w,fill,'#403070',82,48,21)
           })
           svg+=PI.line(54+(end-2)*88,134,54+end*88,134,'#7152dc',4)
-          return svg+PI.text(320,192,v===3?'Repeated span completed':'No repeated span at this position',24)
+          return svg+PI.text(320,192,v===3?'Repeated span gets the penalty':'No repeated span at this position',24)
         },
         readout(v) {
-          return ['“Divide both sides” occurs for the first time.','“Then divide both” is a new span.','The final “sides” completes a previously seen span and gets the penalty.'][v-1]
+          return ['“Divide both sides” occurs for the first time.','“Then divide both” is a new span.','The final “sides” completes a previously seen span. All three words in the repeated occurrence receive the penalty.'][v-1]
         }
       },
-      "after": "An automatic n-gram penalty can locate obvious loops, yet legitimate reuse of notation or a necessary reminder can also match. The authors combine it with correctness feedback. At the second move, the ending “both” has appeared before, yet the three-word window has changed. The penalty waits for the complete window to recur."
+      "after": "A number or phrase can recur in a legitimate check. Separate repetition counts from the purpose of the repeated content when diagnosing a trace."
     },
     {
       "heading": "Keep the repetition signal local",
-      "text": "Assume a toy one-point penalty lands on the token that completes the loop. If future rewards are discounted by 0.5 per earlier position, the previous two tokens receive contributions of −0.5 and −0.25. With discount 1, the same penalty reaches those positions at full strength. The paper explores different discounts for repetition and correctness.\nWith discount .5, the potential effect of a future repetition on an earlier action falls by half per step. This lets a penalty speak most directly about the nearby tokens while a final-answer judgment can still reach back to earlier decisions. The toy numbers illustrate useful credit assignment, not a universal discount.",
+      "text": "Isolate the contribution from a −1 penalty attached to the repeated span’s last token. With discount 0.5, that one signal contributes −0.5 to the previous token and −0.25 to the one before it. With discount 1, both contributions are −1. The full reward calculation also includes penalties assigned directly to every token of the repeated span.",
       "page": 6,
       "ref": "§4.6 · Discount factors",
       "figure": {
-        "label": "Penalty assignment",
+        "label": "One penalty’s contribution",
         "kind": "trace",
         "names": [
           "Two back",
@@ -70,17 +70,17 @@ export default {
           ]
         ],
         "captions": [
-          "A strictly local penalty applies only at repetition completion.",
-          "At discount 0.5, positions one and two tokens earlier receive −0.5 and −0.25.",
-          "An undiscounted signal reaches both earlier positions at −1."
+          "Isolate the −1 contribution from the span’s last token.",
+          "A 0.5 discount propagates −0.5 and −0.25.",
+          "With discount 1, both older positions receive −1."
         ],
-        "note": "These values illustrate discounted credit assignment, separate from measured scores."
+        "note": "Values are invented. The plot isolates one contribution; the algorithm assigns direct penalties to the entire repeated span."
       },
-      "after": "A penalty can focus on the local repetition while an answer-level correctness signal remains relevant to reasoning steps much earlier in a trace."
+      "after": "Outcome credit need not have the same propagation as repetition credit. The settings determine how far backward each signal influences earlier actions."
     },
     {
       "heading": "Read the cold-start comparison before and after RL",
-      "text": "The paper compares Llama-3.1-8B fine-tuned on constructed long traces and distilled emergent traces on the same MATH training prompts. On MATH500, constructed starts at 48.2% and reaches 52.4% after RL. Emergent starts at 54.1% and reaches 59.4%. The prespecified trace source changes the starting point and the resulting gain.\nRead the grouped bars after supervised training and again after reinforcement. The first gap shows that the initialization conditions were already unequal before receiving rewards. The second stage shows how much those starting traces can matter in a later training phase under the reported conditions.",
+      "text": "Keep the MATH training prompts and Llama-3.1-8B backbone fixed. Change the constructed versus emergent supervised examples and compare MATH500 at 48.2% versus 54.1%. The matching reinforcement stage lifts them by 4.2 and 5.3 points to 52.4% and 59.4%.",
       "page": 4,
       "ref": "§3.3 · Table 1",
       "figure": {
@@ -105,18 +105,18 @@ export default {
           ]
         ],
         "captions": [
-          "After supervised fine-tuning, MATH500 is 48.2% versus 54.1%.",
-          "After RL the two conditions reach 52.4% and 59.4%.",
-          "Subtract each baseline to get gains of 4.2 and 5.3 percentage points."
+          "Constructed and emergent start at 48.2% and 54.1%.",
+          "They reach 52.4% and 59.4% after RL.",
+          "The improvements are 4.2 and 5.3 percentage points."
         ],
-        "note": "The last frame reports percentage-point change rather than accuracy."
+        "note": "The bars show measured accuracy and differences calculated from it."
       },
-      "after": "The comparison keeps the base model and prompt set fixed. Trace source can also change quality, length, and other properties together."
+      "after": "This matched comparison helps isolate the trace source under the tested conditions. Different tasks may reward different demonstration styles."
     },
     {
       "heading": "Watch how short-form verification selects prompts",
-      "text": "The authors first extract short reference answers for WebInstruct and then sample two responses. They discard a prompt when neither response matches the extracted answer. Imagine one prompt whose verified answer is 21, another needing an informal proof, and a third with an ambiguous answer extraction. Only the one with a recognized matching sample enters the short-form subset.\nA rule-based verifier needs an answer it can compare to an extracted target. A free-form explanation may be entirely valid but hard to parse. Removing those prompts changes the training distribution, so comparing two verifier choices also requires knowing which prompts each one saw.",
-      "page": 8,
+      "text": "The short-answer subset starts from a reference answer extraction and samples two responses. When neither matches the extracted answer, drop that prompt. A simple numeric question with answer 21 can pass. A proof or ambiguous extraction can fail the filter without being an invalid problem.",
+      "page": 7,
       "ref": "§5.2 · WebInstruct filtering and verifiers",
       "figure": {
         "label": "Verification path",
@@ -144,17 +144,17 @@ export default {
           ]
         ],
         "captions": [
-          "The three invented prompts initially have equal eligibility.",
-          "The first gets a usable exact answer. The others need more interpretation.",
-          "Only the prompt with a recognized valid sample survives this toy rule."
+          "Three prompts enter the example with equal eligibility.",
+          "Only one has a short answer usable by the exact checker.",
+          "Keep the question that also yields a recognized correct sample."
         ],
-        "note": "The exercise mirrors the short-form extraction and rejection stages."
+        "note": "The three prompts are invented. The filter follows the report’s WebInstruct procedure."
       },
-      "after": "The process yields roughly 189,000 responses across 115,000 prompts. Its rule-based verifier has an easier job at the cost of changing which question types survive."
+      "after": "The data filter and the answer verifier jointly change the training distribution. Check that the intended reasoning tasks still appear afterward."
     },
     {
       "heading": "See why a context limit can act like a penalty",
-      "text": "A classic outcome reward grants one point to a correct final answer. In a toy batch, one trace ends at token 8 and answers correctly, one reaches token 12 at the limit without answering, and one ends at token 10 with a wrong answer. The first earns the reward. The later responses get no correctness credit even without an added length term.\nAt the cap, a trajectory may still be in the middle of arithmetic. For correctness scoring it looks like any failed attempt if it never produces the answer. A model can learn to finish sooner from that pattern without being given an explicit extra penalty for reaching the limit.",
+      "text": "A toy trace finishes at token 8 with a correct answer. Another reaches the 12-token limit without finishing, and a third gives an incorrect answer at token 10. Normal outcome reward assigns 1 to the first and zero to the other two, so the cap can remove reward even without a special length penalty.",
       "page": 4,
       "ref": "§4.1 · Context-window stability, Figure 2",
       "figure": {
@@ -209,18 +209,18 @@ export default {
           ]
         ],
         "captions": [
-          "The short correct answer earns one point.",
-          "The truncated trace uses the full budget and produces no correct ending.",
-          "Finishing within the budget also gives zero when the answer is incorrect."
+          "The early correct completion earns 1.",
+          "The truncated completion has no final answer and receives zero.",
+          "The wrong answer fits the limit but still receives zero."
         ],
-        "note": "Numbers are invented to isolate an implicit penalty from the context cap.",
+        "note": "The lengths and rewards are invented. The paper discusses the implicit length pressure from the context cap.",
         "rows": [
           "Correct",
           "Capped",
           "Wrong"
         ]
       },
-      "after": "The paper reports some long-CoT runs drifting to their 16K window and losing training accuracy. Clipping constrains the available endings and can affect the learned length distribution."
+      "after": "A context limit can pressure a model toward ending sooner because a truncated solution has no correct output to score."
     }
   ]
 }

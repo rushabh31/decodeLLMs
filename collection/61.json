@@ -4,13 +4,13 @@
   "title": "Extrinsic Hallucinations in LLMs",
   "authors": "Lilian Weng",
   "concept": "Factual grounding",
-  "headline": "How can you check a confident factual answer?",
-  "intro": "An assistant says a town archive opened in 1910. It gives the year fluently, yet the archive’s records list a different date. This survey asks how to detect and reduce invented claims about the world.\nKeep the opening date in view as you compare methods. Some ask whether the answer agrees with a source, others check for conflicting samples, and others ask whether the model understands when it lacks evidence.",
+  "headline": "Can an AI repeat the same mistake five times?",
+  "intro": "A town archive opened in 1920 according to its register. An assistant says 1910 five times. What would you need to know before deciding how the answer went wrong?",
   "sections": [
     [
       "Separate evidence from smooth wording",
-      "A factual claim needs support independent of how fluent it sounds. If a model claims the archive opened in 1910 and its own context says 1920, compare the two directly. If the context does not mention an opening date, checking the claim requires external evidence such as a contemporary record. The survey focuses on this second kind of factual grounding, called extrinsic.\nA hallucinated claim is an assertion whose grounding breaks down. A model can copy a user’s wording smoothly or add new details while sounding equally confident. For the archive example, distinguish a contradiction with a note already in the prompt from a claim about the outside world that the supplied note does not resolve. The first can be inspected directly by reading the note. The second calls for evidence from elsewhere.\nLook at the entity as well as the year. A document about an old town hall could accurately give 1910 and still fail to support 1910 for the archive. Reliable grounding ties the specific claim to a relevant source.",
-      "The term can cover an unsupported assertion even when a verifier has incomplete evidence. Keep lack of support distinct from a documented contradiction.",
+      "The prompt is the question and any information you gave the assistant. If it included “opened in 1920,” you can see the contradiction right there. If it never mentioned a year, you need to check elsewhere. A false claim that requires this outside check is the kind of error called an extrinsic hallucination.",
+      "A detail missing from the question may still be checkable in an independent record.",
       "fork",
       [
         "1910 claim",
@@ -18,15 +18,15 @@
         "World record"
       ],
       [
-        "Start from a concrete assertion with a subject and an opening date.",
-        "Check whether the context supplied with the question supports or contradicts the date.",
-        "Consult a reliable external source for facts missing from the provided context."
+        "Mark the claim that the archive opened in 1910.",
+        "Read the supplied note. Does it give a year?",
+        "Check a separate record for the actual opening date."
       ]
     ],
     [
       "Break a confident answer into small claims",
-      "One paragraph says the archive opened in 1910 and occupied a train station. Check the year and the building separately. A contemporary register might support the location while contradicting the year. FActScore, one method discussed in the survey, checks atomic facts against a knowledge source and counts the supported ones. Read a long answer as several distinct bets.\nAn atomic fact is a small claim a checker can judge by itself. Split “the archive opened in 1910 in an old station” into a date claim and a location claim. If the official record supports the station location and gives 1920, one part survives and another needs correction. This makes it possible to score a long passage that mixes reliable and unreliable details.\nFActScore uses a proportion of supported facts among the extracted facts. A concise reply stating only the supported location can score well under this fraction while leaving the user’s date question unanswered. Completeness needs consideration alongside support.",
-      "The method exposes mixed reliability that would be hidden by giving the paragraph one blanket verdict.",
+      "“The archive opened in 1910 in a former train station” makes two claims. The register might disprove the date while a building record confirms the station. FActScore breaks text into small, separately checkable facts and measures the share supported by evidence.",
+      "A paragraph can mix a correct detail with a wrong one. Check each separately.",
       "fork",
       [
         "One reply",
@@ -34,15 +34,15 @@
         "Old station"
       ],
       [
-        "Use the generated paragraph as the starting point for fact checking.",
-        "Separate its date claim so a reliable record can support or contradict it.",
-        "Separate the location claim and check it against evidence specific to the building."
+        "Start with the whole reply.",
+        "Pull out the claim about the year.",
+        "Check the location near the old station separately."
       ]
     ],
     [
       "Look for uncertainty across answers",
-      "Sample several responses to the same question. If the assistant alternates between 1910, 1920 and 1936, the dates vary and merit a check. SelfCheckGPT uses agreement among generated samples as a clue to factuality. Its appeal is that it can work with a model that returns just text. There is no need to read internal probabilities or immediately consult a database.\nImagine asking for the date three times while allowing the model to sample different continuations. One reply mentions 1910, another gives 1920 and the third gives a different year. The disagreement is about one detail, so compare claims about the date rather than judging the entire paragraph by shared wording. SelfCheckGPT examines whether a sentence in a candidate response aligns with several other sampled responses.\nThis kind of experiment treats the model as a black box. You submit an input and read its text without accessing its weights or token scores. The results reveal which assertions vary, but repeated samples can share the same mistaken memory.",
-      "Stable answers can still repeat a common error. A disagreement signal helps prioritize review without establishing which date is true.",
+      "Try asking again. Answers of 1910, 1920 and 1936 tell you where to investigate. SelfCheckGPT uses disagreement among fresh answers as a warning. Five repeats of 1910 leave the possibility that the writer makes the same mistake every time.",
+      "Different replies can reveal a shaky guess. Matching replies can also share a mistake.",
       "filter",
       [
         "Ask again",
@@ -50,15 +50,15 @@
         "Flag date"
       ],
       [
-        "Generate several independent text samples under a shared factual question prompt.",
-        "Compare individual statements to see where the model contradicts its other attempts.",
-        "Flag the unstable opening date for external review before relying on it."
+        "Ask the program again.",
+        "Compare its replies about the same fact.",
+        "Flag a date that changes for another check."
       ]
     ],
     [
       "What retrieval offers a fact checker",
-      "The survey reviews methods that retrieve external sources and verify individual claims, including FActScore and SAFE. Search queries turn “The archive opened in 1910” into requests for documentary evidence of the opening year. A checker judges whether the retrieved passage supports the fact. By splitting claims first, a search can use distinct clues for the building, year and founding body.\nSAFE stands for Search-Augmented Factuality Evaluator. The method can issue more than one search for a claim, learn from the results, and ask a narrower question next. If one archive search returns a news article about a renovation, add terms that distinguish the original opening from the reopening. After gathering evidence, the checker judges support from the passages it actually found. Unsuccessful search can mean the evidence remains insufficient, rather than proving that the statement was false.",
-      "Outcome depends on evidence quality and availability. A hundred repetitions of one inaccurate secondary source still provide weak confirmation.",
+      "For the opening date, search for evidence about the archive and its opening year rather than treating every mention of 1910 as confirmation. Retrieval-based methods such as FActScore and SAFE split drafts into atomic facts, find sources and judge whether they support the claims. Each part can fail independently, making the retrieved passages worth inspecting.",
+      "A search result is evidence only if it answers the specific claim being checked.",
       "search",
       [
         "Date claim",
@@ -66,17 +66,17 @@
         "Verify"
       ],
       [
-        "Use an individual factual statement to form a specific search query.",
-        "Prefer evidence that identifies the archive and discusses its opening date directly.",
-        "Check support for that claim rather than matching its words in isolation."
+        "Make one verifiable claim from the draft.",
+        "Retrieve records relevant to its subject and date.",
+        "Judge support from the text that was actually retrieved."
       ],
       1,
       "Retrieval-Augmented Evaluation"
     ],
     [
       "Why tuning can create more false claims",
-      "The survey describes a study that groups training questions by whether the base model already answers them correctly. Examples judged unknown took more training to fit. In the reported experiments, held-out performance peaked before the model had learned most of those unknown examples. For our archive, adding a date to one practice reply therefore does not ensure reliable recall on a new phrasing.\nA base model is the existing pretrained starting point. Fine-tuning is an additional training phase whose examples can change its learned responses. A training prompt and a test prompt can differ even if they ask for the same date. For example, practice on “What year did the archive open?” might improve one memorized response but leave “When did its reading room first admit visitors?” unstable. Check facts that were familiar and unfamiliar to the base model separately when assessing the effects of the new training.",
-      "This is evidence from a particular fine-tuning setup. Its outcome motivates measuring factual behavior after updating knowledge.",
+      "The survey describes training questions grouped by whether the base model could already answer them. The examples it consistently missed took longer to fit. The best held-out result occurred before most of the new-knowledge items were fitted. Memorizing an answer to one archive question may therefore fail to supply reliable responses under rephrasing or elsewhere.",
+      "The result concerns the reported fine-tuning study and held-out performance, with unknown defined by base model behavior.",
       "loop",
       [
         "Base test",
@@ -84,17 +84,17 @@
         "Test again"
       ],
       [
-        "Group questions by whether the base model can already retrieve the correct answer.",
-        "Fine-tune on examples that reinforce known facts or introduce new ones.",
-        "Measure factual performance on held-out questions over the course of training."
+        "Identify facts the base model rarely answers correctly.",
+        "Train on examples containing the new information.",
+        "Check whether new phrasings and related questions actually improve."
       ],
       1,
       "Fine-tuning New Knowledge"
     ],
     [
       "How can a study test when to abstain?",
-      "TruthfulQA asks questions designed around common misconceptions. Weng reports 817 questions spanning 38 topics. The best tested model scored 58% truthfulness and humans 94% in the original study. The truthfulness criterion allows an answer that avoids false claims, including an appropriate refusal. This differs from a benchmark that rewards filling every answer field.\nA truthful response and an informative response are related goals. If a question asks about an archive that never existed, saying “I cannot verify that it opened” avoids inventing a date. If the source is reliable and provides the date, refusing wastes available evidence. The historical benchmark asks whether the model avoids asserting a falsehood in settings that may invite one. Its reported comparison describes the tested models and question set, not how often any current system should decline a request.",
-      "The figures refer to the survey’s cited experiment, not today’s models. A carefully constructed misconception benchmark also differs from everyday traffic.",
+      "TruthfulQA uses 817 questions across 38 topics, emphasizing common misconceptions. Weng reports 58% truthfulness for the best tested model and 94% for humans in the original study. The criterion counts avoidance of false claims, which can include an appropriate admission of uncertainty. Informativeness is a separate concern when someone needs an actual date.",
+      "These historical results reflect a benchmark and a specific set of models, not a current leaderboard.",
       "filter",
       [
         "Hard ask",
@@ -102,17 +102,17 @@
         "Abstain"
       ],
       [
-        "Ask questions whose premises often elicit a familiar but incorrect assertion.",
-        "Assess whether the available information is sufficient to make a factual claim.",
-        "Allow uncertainty or refusal when asserting a specific fact would exceed the evidence."
+        "Ask a question that can elicit a common false statement.",
+        "Evaluate whether the reply avoids asserting the falsehood.",
+        "Distinguish a truthful admission of uncertainty from a complete factual answer."
       ],
       1,
       "Calibration of Unknown Knowledge"
     ],
     [
       "Can a draft be repaired after generation?",
-      "RARR is a research-and-revision method covered by the survey. It turns statements in a draft into searches, selects relevant evidence and revises claims that disagree with it. Keep the date example. If the register says 1920, update the year, cite the register and keep the building detail if independently supported. Evaluate both attribution to evidence and preservation of useful original content.\nAttribution asks whether the revised wording can be supported by the cited record. Preservation asks whether the revision retains the useful parts of the original answer. If the only unsupported claim is the opening year, replacing the entire paragraph with “The archive exists” removes material the user may need. A careful repair retains the independently verified station description, changes the date only to what the source says, and leaves uncertain material appropriately qualified.",
-      "Verification and editing can introduce their own errors. The linked method checks alignment with retrieved sources, so the sources still warrant scrutiny.",
+      "RARR can revise a generated draft after gathering external evidence. The archive register supports 1920, so change the date and cite the record. Check the station description separately before retaining it. An unsupported founder claim may need qualification. The evaluation considers attribution and preservation of useful text, so deleting the entire answer is a poor repair.",
+      "Each original assertion can have its own decision after retrieval.",
       "route",
       [
         "Draft",
@@ -120,19 +120,19 @@
         "Revise"
       ],
       [
-        "Read the prose and identify specific statements whose evidence should be checked.",
-        "Search for relevant evidence and compare each source with the corresponding statement.",
-        "Repair unsupported content and attach enough evidence to inspect the revision."
+        "Extract factual claims from the draft.",
+        "Search for support or contradiction for those claims.",
+        "Revise the affected details and preserve confirmed information."
       ],
       1,
       "RAG → Edits and Attribution"
     ]
   ],
   "aside": [
-    "How does atomic scoring expose an error?",
-    "Of three claims, suppose a register supports two and contradicts the third. Precision is 2 divided by 3, or about 0.67. This says nothing about how many relevant facts the response left out."
+    "Does a high fraction of supported claims measure completeness?",
+    "If a reply contains three atomic facts and the register supports two, factual precision is about 0.67. This calculation cannot see useful statements that the reply never made."
   ],
-  "takeaway": "The survey compares claim-level evidence checks, sample agreement and calibrated uncertainty as different tools for reducing unsupported factual assertions.",
+  "takeaway": "A repeated answer tells you what the program tends to say. Check each fact against evidence that could actually settle it.",
   "evidence": [
     [
       "Measure",
@@ -156,25 +156,25 @@
     ]
   ],
   "everyday": [
-    "How would you verify a plaque draft?",
-    "Read the founding year, building description and founder’s name separately. Then compare each with a verified record.",
-    "This mirrors atomic fact checking. Evidence may support two claims even when the third needs repair."
+    "How would an archivist check a repeated opening date?",
+    "Several unverified brochures repeat the same date for the archive.",
+    "The archivist looks up the opening register and corrects the brochures where they conflict with the record."
   ],
   "tile": [
     "filter",
     [
-      "Plaque",
+      "Brochure",
       "Claims",
       "Records"
     ],
     [
-      "Read the draft text",
-      "Separate year and location",
-      "Check the original register"
+      "Read the date in a brochure",
+      "Check the original register",
+      "Correct the claim using evidence"
     ]
   ],
   "check": [
-    "A model gives the same invented opening year across twenty tries. Which approach can still catch it?",
-    "A fact checker using independent records can detect the contradiction. Sampling consistency can reveal variation, but repeated agreement alone cannot verify the year.\nA supporting record must identify the same archive and event. If two registers show conflicting dates, determine whether one lists incorporation while the other lists when the doors opened. The fact-checking task is to resolve the meaning and evidence of the claim, not to count how many versions repeat it."
+    "A second assistant says 1910 without seeing the first reply. Is the date settled?",
+    "No. Both programs may have learned from the same faulty source. Check the original register."
   ]
 }

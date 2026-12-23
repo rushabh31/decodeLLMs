@@ -16,7 +16,7 @@ export default [
         +text(320,225,['20 minutes','20 + 3 = 23 minutes','20 + 3 − 1 = 22 minutes'][v],25,'#00796e')
     },
     readout(v) {return ['Initial estimate 20 minutes.','The bridge tree adds three minutes, for 23.','The quiet-time tree takes off one minute, for 22.'][v]},
-    note:'Figure 1 adapted with toy delivery times. The leaf scores add rather than vote. Derivatives of the loss tell the next tree how to correct the current total.'
+    note:"Figure 1 retold with invented forecast minutes. Observe the leaf corrections accumulate into one estimate. The loss derivatives are computed from that cumulative prediction at the start of the next round."
   },
   {
     section:2,refs:[['2',3]],label:'Regularization strength λ',min:0,max:6,step:1,value:1,h:238,
@@ -36,7 +36,7 @@ export default [
         +text(320,227,'Gain before leaf charge: '+gain.toFixed(2),22,'#6746ce')
     },
     readout(v) {const gain=.5*(196/(3+v)+36/(2+v)-64/(5+v));return 'At λ '+v+', the left score is '+(14/(3+v)).toFixed(2)+', the right score '+(-6/(2+v)).toFixed(2)+', and gain '+gain.toFixed(2)+' before the leaf charge.'},
-    note:'Figure 2 redrawn using the bridge-example gradient totals. This node routes the missing example left. The score is −G divided by H plus λ.'
+    note:"Invented bridge split for Equations 4–7. Increasing λ changes the child scores and the parent score. Watch the resulting gain after comparing them."
   },
   {
     section:3,refs:[],label:'Shrinkage (tenths)',min:1,max:10,step:1,value:1,h:216,
@@ -53,7 +53,7 @@ export default [
         +text(320,198,'20 minutes becomes '+(20+n).toFixed(2)+' minutes',23)
     },
     readout(v) {return 'At shrinkage '+(v/10).toFixed(1)+', the fitted correction of 3.50 adds '+(v*.35).toFixed(2)+' minutes.'},
-    note:'A toy calculation from Section 2.3. Shrinkage is applied after fitting the leaf scores.'
+    note:"Section 2.3 with an invented leaf score of +3.50. At rate 0.1 only +0.35 minutes reaches the running prediction."
   },
   {
     section:4,refs:[['3',4]],label:'Show a split proposal strategy',min:1,max:4,step:1,value:1,h:272,
@@ -76,7 +76,7 @@ export default [
         +text(86,242,'0',21)+text(594,242,'90',21)+text(353,261,'Boosting iterations',22)
     },
     readout(v) {return ['Exact greedy gives the reference curve.','A coarse global sketch trails the other strategies.','A coarse local sketch stays near exact by updating candidates in smaller nodes.','With more candidate cutoffs, the global strategy also stays near exact.'][v-1]},
-    note:'Figure 3 redrawn from approximate plot readings. Smaller ε keeps more cutoffs. Global chooses once per tree and local recalculates after splits.'
+    note:"Approximate values from Figure 3. Smaller ε offers more cutoffs. Compare candidates chosen globally per tree with locally recomputed cutoffs after splitting."
   },
   {
     section:5,refs:[['4',4],['5',5]],label:'Inspect the sparsity-aware approach',min:1,max:4,step:1,value:2,h:242,
@@ -96,7 +96,7 @@ export default [
         +[98,297,520].map((x,i)=>tag(x,204,'Leaf '+(i+1),v===i+1?'#c8f2e6':'#f3f1f7',v===i+1?'#00796e':'#686982',116,45,22)).join('')
     },
     readout(v) {return ['X1 has missing age, takes the learned default to the left, and follows the male branch.','X2 has age 15 and a missing second feature, so it follows that split’s learned default.','X3 has age 25, so it reaches the right leaf without consulting the second feature.','On sparse Allstate-10K, the report gives a speedup of more than 50 times over the basic scan.'][v-1]},
-    note:'Figure 4’s default directions and Figure 5’s reported speed relationship. The speed bars are schematic, since runtime varied with thread count.'
+    note:"Figure 4’s missing-value directions and a schematic of Figure 5. Follow absent rows both ways before choosing the default. Timing depends on the thread count."
   },
   {
     section:5,refs:[['6',5],['8',6]],label:'Sorted rows scanned',min:1,max:4,step:1,value:2,h:256,
@@ -112,7 +112,7 @@ export default [
         +text(24,241,'Sorted values with links back to their gradients',22,'#202238',650,'start')
     },
     readout(v) {return 'The sorted scan has visited original rows '+[2,4,1,3].slice(0,v).join(', ')+'. The gradient arrays can still be stored in original row order.'},
-    note:'Figures 6 and 8 redrawn with the illustrated values 5, 1, 8, 3. Sorted feature reads and original-row gradient reads follow different orders. That mismatch motivates prefetching.'
+    note:"Figures 6 and 8 redrawn with values 5, 1, 8, 3. Reading a sorted feature column jumps among original gradient rows, which motivates filling a buffer first."
   },
   {
     section:5,refs:[['7',6],['9',6]],label:'Cache and block comparison',min:1,max:3,step:1,value:1,h:246,
@@ -135,7 +135,7 @@ export default [
         +text(325,227,'More threads →',23)
     },
     readout(v) {return ['On larger data, cache-aware prefetching lowers runtime noticeably.','At one million examples, the methods have similar running times in those tests.','Tiny blocks give each thread too little work. Very large blocks can increase cache misses.'][v-1]},
-    note:'Qualitative redrawing of Figures 7 and 9, without measured time values. Block-size tradeoffs are schematic. The original plots compare separate settings over thread counts.'
+    note:"Schematic trends in Figures 7 and 9. The original plots compare separate settings over multiple thread counts."
   },
   {
     section:6,refs:[['10',8]],label:'Thread-count setting',min:0,max:4,step:1,value:4,h:252,
@@ -153,7 +153,7 @@ export default [
         +[1,2,4,8,16].map((n,i)=>text(x(i),239,n,21)).join('')
     },
     readout(v) {return 'At '+[1,2,4,8,16][v]+' thread(s), XGBoost’s runtime marker is below pGBRT in this ranking benchmark.'},
-    note:'Approximate readings of Figure 10’s Yahoo LTRC scaling curves. The slider selects an actual thread count shown as a tick.'
+    note:"Approximate readings from Figure 10 on Yahoo LTRC. Change the thread count and follow the change in seconds per tree for the compared approaches."
   },
   {
     section:6,refs:[['11',9],['12',9],['13',10]],label:'Large-data scaling experiment',min:1,max:3,step:1,value:1,h:264,
@@ -178,11 +178,11 @@ export default [
         +text(320,234,v===1?'More of the click logs can be processed':'Run on 32 machines with data at several sizes',22,'#202238')
     },
     readout(v) {return ['Basic processing handled roughly 200 million examples. Compression and two disks enabled the full 1.7 billion.','In the authors’ distributed setup, Spark and H2O reached only subsets. XGBoost switched to disk when needed and reached the full dataset.','The full dataset ran on four machines or more. The paper reports faster iteration as nodes and aggregate file cache increased.'][v-1]},
-    note:'Figures 11–13 retold. Subset bars are schematic. Figure 13’s scaling curve uses approximate visual readings on a logarithmic time scale. This is a historical benchmark on the authors’ hardware.'
+    note:"Figures 11–13 redrawn. Subset bars are schematic, and Figure 13 uses approximate readings of the logarithmic time axis. Results describe the authors’ benchmark hardware."
   },
   {section:4,refs:[],label:'Weight of the reading at 3',min:1,max:8,step:1,value:5,h:210,
    alt:'Changing the cover at reading three makes its block absorb more of the cumulative weight, moving the halfway marker into a different reading.',
-   note:'A toy weighted median for four ordered readings. The displayed widths are proportional to Hessian weight, as in the paper’s weighted rank. Real candidate generation approximates weighted ranks across far larger data.',
+   note:"Invented weighted ranks. The third reading can absorb the halfway point because its span is proportional to its Hessian. A real split search uses a shortlist of ranks across many readings.",
    readout:v=>`Total cover ${3+v}, halfway ${(3+v)/2}. First cumulative block reaching halfway: reading ${v===1?2:3}.`,
    draw:(v,g)=>{
      const {text,rect,line}=g

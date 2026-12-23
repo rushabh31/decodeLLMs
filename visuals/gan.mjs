@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[],label:'Fake card’s real probability (%)',min:5,max:95,step:5,value:25,h:220,
     alt:'Positive loss bars show how the discriminator penalty changes when it rates a fake card as real.',
-    note:'Toy loss calculation for one fake card and one fixed real card. The plotted loss is the negative of the discriminator’s maximization term.',
+    note:"Invented loss for a real card and a generated card. As D calls the generated card more clearly fake, its negative log loss falls.",
     draw(v,g){
       const {text,rect}=g;
       let out=text(319,30,'Discriminator’s penalty',25);
@@ -16,7 +16,7 @@ export default [
   {
     section:2,refs:[],label:'Discriminator score for a fake (%)',min:1,max:99,step:1,value:10,h:220,
     alt:'Two bars compare the magnitude of the generator gradient signals as the discriminator’s score for a fake changes.',
-    note:'Toy calculation from Section 3. It shows slope magnitudes with respect to the discriminator logit, before feedback travels through either network.',
+    note:"Invented discriminator scores open the generator objectives in §3. Compare their gradient magnitudes as a fake’s probability approaches zero.",
     draw(v,g){
       const {text,rect}=g;
       let out=text(320,31,'Size of the generator signal',25);
@@ -30,7 +30,7 @@ export default [
   {
     section:3,refs:[['1',3]],label:'Adversarial training phase',min:1,max:4,step:1,value:1,h:300,
     alt:'Real and generated densities, discriminator scores, and transformed seeds move through four alternating phases.',
-    note:'Figure 1, adapted with two toy bell-shaped densities. Uniform seeds are mapped to a changing generated density. Neither the axes nor the update magnitudes are measured.',
+    note:"Figure 1 redrawn with invented densities. Follow the generator’s distribution move as the discriminator’s feedback changes. Axes and update sizes are schematic.",
     draw(v,g){
       const {text,path,line,arrow,circle}=g;
       const center=[247,247,308,355][v-1], phase=['Starting pair','Discriminator update','Generator update','Ideal match'][v-1];
@@ -56,7 +56,7 @@ export default [
   {
     section:4,refs:[['2',6]],label:'Dataset panel',min:1,max:4,step:1,value:1,h:222,
     alt:'A schematic generated sample sits beside a similar training image, with selectable dataset panels.',
-    note:'Figure 2 showed randomly drawn samples and nearest training examples. These original line drawings mark what the reader should compare and do not reproduce the model’s output.',
+    note:"Original sketches of the sample and nearest-training-example format in Figure 2. Use the pairs to see what a local check for copying compares.",
     draw(v,g){
       const {text,rect,circle,path,arrow}=g;
       const title=['MNIST','Toronto Faces','CIFAR-10 · fully connected','CIFAR-10 · convolutional'][v-1];
@@ -75,7 +75,7 @@ export default [
   {
     section:4,refs:[['3',7]],label:'Position between two seeds',min:0,max:8,step:1,value:3,h:215,
     alt:'A schematic digit changes as the seed moves along a line between two endpoints.',
-    note:'Figure 3, schematic. The paper computes the images from interpolated noise seeds with a fixed generator. Here the curve is hand drawn to show a change in stroke shape.',
+    note:"Hand-drawn illustration of Figure 3. A fixed generator receives different interpolated seeds, and the output shape changes with them.",
     draw(v,g){
       const {text,rect,line,circle,path}=g;const x=95+56*v;
       return rect(258,22,122,106,'#e6ddff',13)+path('M'+(308-4*v)+' '+(59-v)+' Q'+(317+2*v)+' 39 '+(323+4*v)+' 54 L'+(324-v)+' 105','#6746ce',8)+
@@ -87,7 +87,7 @@ export default [
   {
     section:5,refs:[],label:'Fraction of generated 1s (%)',min:0,max:50,step:5,value:15,h:205,
     alt:'Two stacks visualize missing digit variety as the generator produces too many sevens.',
-    note:'Toy distribution. Real cards remain evenly split. Varying the generated 1s helps distinguish a plausible individual image from a matching distribution.',
+    note:"Invented draws, with equal true proportions. Increase the generator’s ones and compare how the frequencies come together across decks.",
     draw(v,g){
       const {text,rect}=g;
       let out=text(103,75,'Real',23,'#00796e')+text(103,145,'Generated',22,'#6746ce');
@@ -103,7 +103,7 @@ export default [
   },
   {section:4,refs:[],label:'Width of the Gaussian bumps',min:1,max:9,step:1,value:3,h:245,
    alt:'Changing kernel width stretches three Gaussian bumps over generated samples and changes the resulting density at the test point.',
-   note:'A one-dimensional toy for the density estimate in the GAN paper’s evaluation. Real images are high-dimensional. Both the chosen width and the generated samples affect the estimate.',
+   note:"A one-dimensional teaching example of the Parzen density measure. Widen the bumps and track how much estimated density reaches the area between generated points.",
    readout:v=>{
      const s=v/3
      const p=[2,4,8].reduce((a,z)=>a+Math.exp(-.5*((6-z)/s)**2)/(s*Math.sqrt(2*Math.PI)),0)/3

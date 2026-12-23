@@ -1,0 +1,22 @@
+{
+  "start": "Your friend sends the last line of a meeting record. “Meeting ended at 5:10.” Can you tell when the meeting finished? Can you tell why the vote changed?",
+  "change": "Answer the time from that one line. To explain the vote, ask for the full record and look for the earlier disagreement. Reading everything costs time, so it helps to recognize when the short note falls short.",
+  "idea": "Self-Route gives a text model a similar choice. It first reads selected passages and can signal that they lack the answer. Only those cases go on to a full reading.",
+  "question": "What happens if the first reader confidently guesses a reason instead?",
+  "answer": "That guess can go straight to the user. The second reader never gets a chance to check the missing evidence.",
+  "visual": [
+    "Check a short note",
+    "Reason missing",
+    "Read the full record"
+  ],
+  "why": "Reading every page for every question costs time and money. Reading just a few lines can hide the one sentence that changes the answer.",
+  "finding": "Self-Route lets an AI try short excerpts and ask for the full text if needed. Across nine tasks with one version of Gemini, the average score rose from 37.33 with excerpts alone to 46.41. Reading everything every time scored 49.70.",
+  "limit": "A reader can be confident and still miss a correction. The saving depends on how often it asks for the full document.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which part supplies the end time?",
+    "Which later decision cancels the earlier one?",
+    "Follow the path when the clues fall short.",
+    "How many retries erase the saving?"
+  ]
+}

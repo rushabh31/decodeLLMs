@@ -1,0 +1,24 @@
+{
+  "title": "What earns the next context extension?",
+  "kind": "fork",
+  "labels": [
+    "Expand context",
+    "Short-context test",
+    "Distant needle",
+    "Proceed if both"
+  ],
+  "details": [
+    "8K toward 128K",
+    "Recover old scores",
+    "Find a late clause",
+    "Pass both checks"
+  ],
+  "caption": "In the invented archive example, a longer window earns its place only after the model recovers short-context performance and can retrieve information at the new limit.",
+  "steps": [
+    2,
+    "paper-7",
+    "paper-7",
+    "paper-7"
+  ],
+  "page": 14
+}

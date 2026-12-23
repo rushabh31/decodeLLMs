@@ -1,0 +1,24 @@
+{
+  "title": "Where does the distance penalty enter attention?",
+  "kind": "chain",
+  "labels": [
+    "Raw match",
+    "Distance bias",
+    "Adjusted logits",
+    "Softmax weights"
+  ],
+  "details": [
+    "Near 2 · far 4",
+    "Far −0.5 × 4",
+    "2 and 2",
+    "50% each"
+  ],
+  "caption": "The invented older key starts ahead in content similarity. At four tokens the linear penalty uses that lead up before the two-way softmax.",
+  "steps": [
+    1,
+    2,
+    4,
+    "paper-1"
+  ],
+  "page": 5
+}

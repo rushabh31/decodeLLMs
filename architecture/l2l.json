@@ -1,0 +1,24 @@
+{
+  "title": "How can the same gradient give different steps?",
+  "kind": "join",
+  "labels": [
+    "Current gradient",
+    "Coordinate history",
+    "Apply learned rule",
+    "Propose the step"
+  ],
+  "details": [
+    "Gradient −2",
+    "Steady or reversed",
+    "Shared LSTM weights",
+    "Toy +0.90 or +0.20"
+  ],
+  "caption": "The invented updates differ because the inputs include separate recent histories. The optimizer uses the same learned rule for both coordinates.",
+  "steps": [
+    1,
+    3,
+    3,
+    3
+  ],
+  "page": 4
+}

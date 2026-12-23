@@ -1,0 +1,22 @@
+{
+  "why": "Training a whole new copy of a large model for each task takes space. Prefix-tuning asks if a small learned cue at the front can let one shared model do different jobs.",
+  "start": "A café lists its address and lunch special in one record. One newspaper wants a short listing and another wants a friendly introduction. The same clerk writes both.",
+  "change": "Keep the café record the same. Clip a note saying ‘write one short line’ ahead of it for the first newspaper. For the second clip on ‘describe what visitors can order.’ The note changes how the clerk approaches the same information.",
+  "idea": "Prefix-tuning teaches a model a small set of starter clues for a task. The clues are stored as learned numbers at the front of what the model can consult. This learned context is called a prefix.",
+  "question": "When you switch from one note to the other, does the café move to a new address?",
+  "answer": "No. The record supplies the same facts. The note changes what kind of writing you expect from them.",
+  "visual": [
+    "One café record",
+    "Clip on listing note",
+    "Swap in longer note"
+  ],
+  "finding": "The authors adjusted a set of starter numbers and kept the original model unchanged. On the E2E test of short restaurant descriptions, they got 69.7 on the test’s text-overlap score, compared with 68.2 when adjusting the whole model.",
+  "limit": "That score only describes the tested restaurant task and grading rule. The prefix is read as numbers inside the model, not as a plain note a person could write.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the starter information before the record.",
+    "Which part changes during practice?",
+    "What changes when you swap tasks?",
+    "Count how many positions belong to the prefix."
+  ]
+}

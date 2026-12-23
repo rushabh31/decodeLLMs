@@ -1,10 +1,10 @@
 export default {
-  heading:'Try placing dependencies before the code that uses them',
-  text:"An invented mini repository has three files. scale.py uses config.py, and report.py uses scale.py. Move the slider to reveal a valid dependency order for a cross-file training sequence.\nRead the arrows as prerequisites for training order. A user of a module comes later in this toy chain. Reveal each file and ask which earlier definition it can now use as evidence for its own lines.",
+  heading:"Which file comes first in the training sequence?",
+  text:"Read the filenames as a trail of dependencies. The report needs a rule from scale.py. That rule uses settings from config.py. Which file would you want to read first to understand the other two?",
   figure:{
     label:'Files ordered',min:1,max:3,step:1,value:2,h:245,
-    alt:'A dependency chain accumulates active edges and the training strip gains one file tile at each step.',
-    note:'The paper uses repository-level dependency analysis. Real repositories can have separate components and import cycles.',
+    alt:"The visual shows the dependency prerequisites before their users.",
+    note:"In this example each file uses an earlier one. In a real project two files may depend on each other.",
     draw(v,g){
       const files=['config.py','scale.py','report.py'], xs=[116,320,524];
       let svg=g.text(320,32,'Dependency must appear first',25);
@@ -21,5 +21,5 @@ export default {
       return ['config.py is first because it has no prerequisite here.','scale.py comes next and can see its configuration dependency earlier in the sequence.','report.py follows scale.py, so both dependencies are available in this order.'][v-1];
     }
   },
-  after:"Neighboring files in the training sequence can illustrate real API use across a repository. A dependency order helps make those examples visible to a causal model.\nWhen the report file is added last, both modules it relies on indirectly have already appeared. An unusual call in the report can be explained by the earlier files. A pair of files that import one another would require an additional ordering decision."
+  after:"Read config.py for the settings and scale.py for the rule that uses them. Now you can make sense of the report. A new project may store its settings somewhere else."
 };

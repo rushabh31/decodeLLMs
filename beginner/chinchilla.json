@@ -1,0 +1,23 @@
+{
+  "start": "You have one hour to help a team practice a school quiz. A larger practice group takes longer to discuss each question. A smaller group has time to read more questions.",
+  "change": "If a large group spends four minutes per question, it covers 15 in an hour. A group that spends one minute each can cover 60. Compare their scores on fresh questions before deciding which plan works better.",
+  "idea": "Hoffmann and colleagues compare training budgets for language models. Their budget counts calculation work. A model with more adjustable numbers spends more work on each piece of text, so it can read fewer pieces under the same budget.",
+  "question": "If you double the work the team spends on each question, how many questions fit in the same hour?",
+  "answer": "Half as many. The paper compares which balance of model size and text gives better predictions at the same training work.",
+  "visual": [
+    "One hour to practice",
+    "15 or 60 questions",
+    "Test on fresh questions"
+  ],
+  "why": "Building a larger text program costs more per page it reads. The researchers asked how to spend the same computer time more wisely.",
+  "finding": "The team trained a smaller program on more text for about as much computing work as a larger program called Gopher. Chinchilla had 70 billion adjustable numbers, compared with Gopher’s 280 billion, and read about four times as much text. On a set of exams it averaged about 68% correct, compared with 60% for Gopher.",
+  "limit": "The two programs also used different choices about what to read and how to update. The test cannot assign all the gain to extra reading.",
+  "evidence": "step-5",
+  "cues": [
+    "Trade the program’s size for more text.",
+    "Find what changes when the run is meant to end.",
+    "Move across runs to find the lowest penalty.",
+    "Double the budget and compare the two plans.",
+    "Compare Chinchilla and Gopher on the same exams."
+  ]
+}

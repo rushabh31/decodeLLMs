@@ -2,7 +2,7 @@ export default [
   {
     section: 1, refs: [['1',2]], label: 'Pipeline step', min: 1, max: 3, step: 1, value: 1, h: 246,
     alt: 'A query matches stored Wikipedia vectors, then a generator reads a selected passage together with the question.',
-    note: 'An original schematic of Figure 1. Wikipedia passages are embedded ahead of time; the generator runs once per selected passage while scoring text.',
+    note: "Figure 1 redrawn. Passage vectors go into the index once, then a live query searches them. Follow one returned passage into the generator before the scores combine.",
     readout: v => ['Encode query · make a search vector','Search index · rank the stored passage vectors','Generate · condition each score on one passage'][v-1],
     draw: (v,g) => {
       const {text,tag,flow,line}=g;
@@ -49,7 +49,7 @@ export default [
   {
     section: 4, refs: [['4',17]], label: 'Factuality judgment', min: 1, max: 5, step: 1, value: 1, h: 245,
     alt: 'A toy pair shows how a blinded human reviewer can choose between two clues or record that the pair is tied or unclear.',
-    note: 'Original teaching example of Figure 4’s blind annotation. The study randomized the ordering and gauged factuality and specificity separately.',
+    note: "Invented clue pair following the paper’s blind procedure in Figure 4. Read both clues before revealing identities. Factuality and specificity get separate judgments.",
     readout: v => ['A better · only A fits Titan','B better · only B fits Titan','Both good · both facts fit','Both poor · both claims fail','No majority · raters disagree'][v-1],
     draw: (v,g) => {
       const {text,tag,rect}=g;
@@ -65,7 +65,7 @@ export default [
   {
     section: 5, refs: [['3',8]], label: 'Test-time retrieval measure', min: 1, max: 3, step: 1, value: 1, h: 252,
     alt: 'Switch between answer accuracy, retrieval recall, and answer overlap as the number of retrieved passages grows.',
-    note: 'Schematic redraw of Figure 3’s three panels. The curves illustrate measured directions of change; they do not give digitized scores.',
+    note: "Schematic of Figure 3’s measured trends, without digitized scores. Compare exact match within the Natural Questions panel. The other panels measure different aspects of a prediction.",
     readout: v => ['Exact match · Sequence rises and Token peaks at ten in the plotted sweep','Passage recall · more chances to include evidence','Answer overlap · ROUGE-L can rise as BLEU-1 falls'][v-1],
     draw: (v,g) => {
       const {text,line,path,circle}=g;
@@ -80,7 +80,7 @@ export default [
   {
     section: 6, refs: [], label: 'Wikipedia snapshot', min: 2016, max: 2018, step: 2, value: 2016, h: 224,
     alt: 'Swapping indices changes how often the same model answers leadership questions for the two historical years.',
-    note: 'Exact percentages from Section 4.5 on 82 leadership positions. The question model and generator remain fixed.',
+    note: "Exact percentages from Section 4.5 for 82 offices with changed leadership. Swapping the index reverses which year’s answers the fixed model matches more often.",
     readout: v => v===2016?'2016 index · 70% match 2016, 4% match 2018':'2018 index · 12% match 2016, 68% match 2018',
     draw: (v,g) => {
       const {text,rect}=g;
@@ -102,7 +102,7 @@ export default [
     value:1,
     h:262,
     alt:"Two answers start with their winning passage contributions. Adding previously missing passage scores reverses their ranking.",
-    note:"Toy RAG-Sequence beam rescoring. Passage weights are 0.60 and 0.40. A is proposed only by the first beam and B only by the second.",
+    note:"Invented beams for RAG-Sequence. Candidate A comes from the first passage and B comes from the second. Thorough rescoring considers whether the other passage would also put probability on each complete candidate.",
     draw(v,g){
     const {text,rect}=g,thorough=v===2;
     let svg=text(320,30,thorough?'Rescore with both passages':'Use scores that the beams found',24);

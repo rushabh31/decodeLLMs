@@ -1,0 +1,22 @@
+{
+  "why": "It is hard to turn ‘be helpful and avoid harm’ into a simple score. The authors asked whether people’s choices between drafts could teach a system what those goals look like.",
+  "start": "A town desk wants to write useful replies about its public meetings. One draft says ‘see you Thursday.’ Another says ‘Thursday at seven, in the library.’",
+  "change": "Give both drafts to a reader who saw the same request. The reader chooses the one that says where to go. Collect more pairs for other questions. After enough choices, a new reviewer can learn what people usually prefer and grade fresh drafts.",
+  "idea": "The authors teach a second system to score replies using choices people made between two options. A score used to guide the writer’s future replies is called a reward. The study collects helpfulness and harmfulness choices in different settings.",
+  "question": "Would it help the reviewer to see which question the drafts answered?",
+  "answer": "Yes. The same short reply could answer one question well and leave out the key detail for another.",
+  "visual": [
+    "Two meeting drafts",
+    "Reader chooses venue",
+    "Scorer learns choice"
+  ],
+  "finding": "They asked people to choose between replies, trained a scorer to predict the choices, then used it to guide the writer. The scorer matched about 74% of choices in one earlier collection and 67% in the comparisons collected only from the changing writer.",
+  "limit": "The scoring rates measure agreement with sampled reviewers. A model can improve its training score without improving according to another grader or to people.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which reply gives enough information?",
+    "What does the scorer compare?",
+    "Trace the score back to the writer.",
+    "Find the first place the curves disagree."
+  ]
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try budgeting the shape of a low-rank update',
-  text:'One hypothetical layer has a 1,000 by 1,000 weight matrix. Vary the rank of the correction to see the shape of its two trainable factors. The condensed drawing scales the small internal dimension and keeps the outer dimensions fixed.\nLook at the shared inner dimension of both matrices. At rank one, the correction sends the input through one intermediate coordinate. At rank eight, it sends it through eight. Predict what happens to the trainable number if rank doubles before dragging the control higher.',
+  heading:"How do the factor shapes make a small update?",
+  text:"A large correction has a thousand rows and a thousand columns. Make it from two smaller tables that meet in the middle. The rank sets the first table’s number of columns and the second table’s number of rows. Double it. The large result stays the same shape, so count how many more settings the small tables need.",
   figure:{
     label:'Correction rank',min:1,max:16,step:1,value:8,h:270,
-    alt:'Factor matrices grow in their common inner dimension as rank and trainable parameter count increase.',
-    note:'These numbers cover a single matrix update. Its dense frozen weights and activation memory remain separate costs.',
+    alt:"The common inner dimension grows while the full-sized update stays the same shape.",
+    note:"Only trainable factor parameters for the toy matrix are counted. The frozen matrix and working tensors have separate costs.",
     draw(v,g){
       const s=9*v;
       return g.text(320,30,'Two factors for a one-million-entry layer',24)
@@ -15,5 +15,5 @@ export default {
     },
     readout(v){return 'Rank '+v+' uses '+(2000*v).toLocaleString('en-US')+' factor entries, '+(v*.2).toFixed(1)+'% of this dense matrix.';}
   },
-  after:'Matching an adapter’s parameter count and its effective layer update are different tests. Rank spends those parameters on particular shared directions.\nThe rank counter does not alter either outside dimension. Multiplying the factors still produces a correction with the same height and width as the original weight matrix. What changes is how many shared intermediate directions the small factors can express and how many trainable values describe those directions.'
+  after:"Doubling the middle size doubles the number of learned values in both small tables. The resulting correction still has a thousand rows and a thousand columns. Saving fewer numbers describes the training method, not every cost of running it."
 };

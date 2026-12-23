@@ -1,0 +1,24 @@
+{
+  "title": "How does final correctness change the length incentive?",
+  "kind": "fork",
+  "labels": [
+    "Completed trace",
+    "Correct outcome",
+    "Wrong outcome",
+    "Training reward"
+  ],
+  "details": [
+    "One warehouse tally",
+    "Toy 4 → 2",
+    "Toy −8 → −2",
+    "Add repeat penalty"
+  ],
+  "caption": "For the invented 1,000-token schedule, longer correct answers score lower and longer wrong answers score less negatively. Unproductive repeated spans can incur a separate local penalty.",
+  "steps": [
+    1,
+    4,
+    4,
+    "paper-6"
+  ],
+  "page": 5
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try letting each word pick its best visual match',
-  text:"Increase the invented similarity between 2024 and the heading patch. Travel has fixed similarities 0.8 to the label and 0.2 to the heading. The 2024 token compares its adjustable heading score with 0.4 at the label.\nAt low values, the date already has a stronger match on the label patch, so improving the heading does not immediately affect the total. Move the slider over the equality point and follow the line for 2024 as it changes destinations.",
+  heading:"When does the year switch to the heading?",
+  text:"Hold the match for “travel” at 0.8. The year matches the row label with a score of 0.4. Start with a weaker match at the heading, then raise it. When does the heading beat the label for “2024”?",
   figure:{
     label:'Heading similarity %',min:10,max:90,step:10,value:60,h:245,
-    alt:'Paths from each query word shift to their best patch, and separate bars show heading similarity and the page score.',
-    note:'The percentage label is a display scale for invented dot products. ColPali does not require its dot products to be probabilities.',
+    alt:"The travel link stays fixed. The year link ties at 0.4 and favors the heading above it.",
+    note:"The scores tell us how closely things match. A score of 0.8 does not mean an 80% chance of being right.",
     draw(v,g){
       const want=v/100, sum=.8+Math.max(.4,want), heading=want>=.4;
       let svg=g.tag(119,67,'travel','#eadffc','#4935a0',137,44,23)
@@ -23,5 +23,5 @@ export default {
       return 'Heading similarity '+s.toFixed(2)+'. 2024 '+(s>.4?'chooses the heading':s===.4?'ties between both patches':'chooses the label')+'. Page score '+(.8+Math.max(.4,s)).toFixed(2)+'.';
     }
   },
-  after:"Below 0.4, improving the heading match leaves the page score flat. Once it beats the label, it becomes the maximum for 2024, and further improvements affect the ranking.\nThe travel term always contributes its own best match in the toy setup. The total rises only when the heading beats the existing date match. This helps explain why improving a patch that never wins can leave the page score flat."
+  after:"At 40% the two matches for the year tie. The total is 0.8 + 0.4 = 1.2. At 60% the heading wins and the total rises to 1.4."
 };

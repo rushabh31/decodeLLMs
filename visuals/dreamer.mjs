@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['3',3]],label:'Dreamer loop phase',min:1,max:3,step:1,value:2,h:231,
     alt:'A three-part loop distinguishes fitting a model from real experience, training in imagination, and acting in the real environment.',
-    note:'Original adaptation of Figure 3 and Algorithm 1. Camera input is used to infer the starting latent state. Imagined transitions do not require fresh images.',
+    note:"Figure 3 and Algorithm 1. The camera gives the state from which imagination begins, and actions advance it internally during the rollout.",
     draw:(v,g)=>{
       const {text,rect,circle,flow,path}=g;
       const cards=[['Experience','Image + action','Train state model'],['Imagination','State + policy','Train behavior'],['Environment','State + actor','Make a real move']];
@@ -20,7 +20,7 @@ export default [
   {
     section:1,refs:[['5',5]],label:'Observation or predicted step',min:1,max:10,step:1,value:6,h:226,
     alt:'Five context camera frames are followed by five checkpoints during 45 predicted steps.',
-    note:'Figure 5 compares decoded predictions with held-out sequences after five context images and predicts 45 steps from only recorded actions. This invented cup path shows the protocol. Offsets illustrate possible accumulating error, with no measured positions.',
+    note:"Figure 5 gives five context images before predicting on recorded actions for 45 steps. The invented cup path illustrates how to judge a forecast after context ends.",
     draw:(v,g)=>{
       const {text,rect,path,circle}=g;
       const step=v<=5?v:(v-5)*9+5;
@@ -54,7 +54,7 @@ export default [
   {
     section:3,refs:[['1',1]],label:'Steps for credit to travel back',min:1,max:4,step:1,value:3,h:224,
     alt:'A reward forecast at the end of imagined states sends a gradient back to an early action.',
-    note:'Original adaptation of Figure 1. The backward arrows represent derivatives through predicted states, while forward arrows represent imagined transitions.',
+    note:"Invented tray rewards and value estimates show which later quantities affect the gradient for an early push.",
     draw:(v,g)=>{
       const {text,circle,arrow,flow,path}=g;
       let svg=text(320,32,'Imagination runs forward',24);
@@ -74,7 +74,7 @@ export default [
   {
     section:4,refs:[['7',7],['10',17]],label:'Which control problem?',min:1,max:2,step:1,value:1,h:226,
     alt:'Toggle between a delayed-reward hop and a steady walk to compare the information available to a short planning horizon.',
-    note:'Figures 7 and 10 compare learning curves with and without a value model. This original reward strip illustrates the long-horizon credit problem in the hopping examples and the more reactive walking example.',
+    note:"Figures 7 and 10 compare value-model ablations. The schematic reward timings illustrate why a short rollout can be enough in one task and leave out a key reward in another.",
     draw:(v,g)=>{
       const {text,rect,circle,line,path}=g;
       let svg=text(320,32,v===1?'Delayed reward · hopping':'Frequent feedback · walking',25)+rect(40,58,291,104,'#e6ddff',10)
@@ -91,7 +91,7 @@ export default [
   {
     section:5,refs:[['2',2]],label:'Control scene',min:1,max:5,step:1,value:2,h:223,
     alt:'Five original icons represent the Cup, Acrobot, Hopper, Walker and Quadruped visual benchmarks.',
-    note:'Original schematic icons for the five examples in Figure 2. The agent received camera images, not these sketches.',
+    note:"Original schematic icons for Figure 2’s five example tasks. The tested agent works from camera observations.",
     draw:(v,g)=>{
       const {text,path,line,circle,rect}=g;
       const c='#6746ce',name=['Cup','Acrobot','Hopper','Walker','Quadruped'][v-1];
@@ -111,7 +111,7 @@ export default [
   {
     section:5,refs:[['6',6]],label:'Compare suite mean or select a task',min:1,max:5,step:1,value:1,h:231,
     alt:'Compare exact reported values of Dreamer, PlaNet and D4PG for the aggregate and four individual control tasks.',
-    note:'Figure 6 compares task scores at different data budgets. This view uses Appendix G values. Dreamer and PlaNet used 5M steps. D4PG used 100M.',
+    note:"Figure 6 paired with Appendix G scores. Dreamer and PlaNet use five million environment steps, and D4PG uses 100 million.",
     draw:(v,g)=>{
       const {text,rect}=g;
       const [name,...scores]=[['Suite average',823.39,332.97,786.32],['Cup Catch',962.48,455.98,980.50],['Cheetah Run',894.56,496.12,523.80],['Hopper Hop',368.97,.37,242],['Walker Walk',961.67,944.70,968.30]][v-1];
@@ -128,7 +128,7 @@ export default [
   {
     section:5,refs:[['8',8],['11',18]],label:'Training signal',min:1,max:3,step:1,value:1,h:221,
     alt:'See which training targets the state model is asked to preserve under reconstruction, contrastive learning and reward-only training.',
-    note:'Figures 8 and 11 compare representation losses across tasks. This schematic highlights which signals differ. Reconstruction performed best on most measured tasks.',
+    note:"Figures 8 and 11 compare how reconstruction, contrastive prediction and reward prediction train the state representation. The illustrations are schematic.",
     draw:(v,g)=>{
       const {text,rect,path,flow}=g;
       const rows=[['Reconstruction','Predict the camera image','Predict reward'],['Contrastive','Match the correct image','Predict reward'],['Reward only','No image-based target','Predict reward']];
@@ -144,7 +144,7 @@ export default [
   {
     section:5,refs:[['9',16]],label:'Still active at this imagined step (%)',min:0,max:100,step:5,value:40,h:218,
     alt:'A toy continuation probability changes how much a late predicted score counts in a discrete action task.',
-    note:'Figure 9 extends Dreamer to selected discrete tasks. The plot here illustrates how predicted episode termination weighs imagined future rewards, not a game score.',
+    note:"Teaching continuation prediction after Figure 9’s discrete extension. A smaller probability of remaining active leaves less weight on later rewards.",
     draw:(v,g)=>{
       const {text,rect,flow,circle}=g;
       return text(320,31,'Does the imagined episode continue?',24)
@@ -157,7 +157,7 @@ export default [
   {
     section:5,refs:[['12',19]],label:'Action-repeat setting',min:1,max:3,step:1,value:2,h:218,
     alt:'Eight simulator steps show decisions held for one, two or four steps at a time.',
-    note:'Original diagram of the action-repeat variable compared in Figure 12. The paper used two random seeds in these tests and found that repeat 2 worked best across tasks.',
+    note:"Schematic illustrating Figure 12. The reported two-seed comparisons favor repeating the action twice.",
     draw:(v,g)=>{
       const {text,rect}=g;
       const repeat=[1,2,4][v-1],palette=['#e6ddff','#c8f2e6','#dceaff','#ffe1bd'];

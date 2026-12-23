@@ -1,10 +1,10 @@
 export default {
-  heading: "Spend extra attempts on one problem",
-  text: "A toy generator independently solves a particular problem on one quarter of its attempts. Change the number of attempts to see the chance that at least one succeeds.\nImagine each attempt searches for a meeting time in a different way. At the first setting there is one independent chance. Increase to two and think about the chance both attempts fail. Each fails three quarters of the time, so multiplying gives nine sixteenths jointly. The control draws the complementary event, at least one success. Predict the bar before moving to three attempts. Watch it grow without simply adding another 25 percentage points.",
+  heading: "How often does at least one attempt succeed?",
+  text: "Each try has a 1 in 4 chance of working. Imagine picking a winning ticket from four, then putting it back and shaking the bag before trying again. Change the number of tries. How often will you draw at least one winner?",
   figure: {
     label: "Independent attempts",
-    alt: "More attempts fill the display and raise the cumulative success bar.",
-    note: "The independent, constant success probability is a toy assumption.",
+    alt: "After three attempts the chance of at least one success is about 57.8%.",
+    note: "The calculation assumes independent attempts with the same success probability.",
     min: 1, max: 5, step: 1, value: 3, h: 248,
     draw(v, PI) {
 const success = 1 - 0.75 ** v
@@ -20,8 +20,8 @@ const success = 1 - 0.75 ** v
       return svg
     },
     readout(v) {
-return `${v} attempts give ${(100 * (1 - 0.75 ** v)).toFixed(1)}% chance of any correct answer.`
+return `${v} ${v===1?'attempt gives':'attempts give'} ${(100 * (1 - 0.75 ** v)).toFixed(1)}% chance of any correct answer.`
     }
   },
-  after: "The biggest marginal gain comes early. A verifier must still identify the successful candidate for search to turn that opportunity into a delivered answer.\nWith three attempts the failure probability is 0.75 × 0.75 × 0.75, about 42.2%, so success is about 57.8%. Independence means the outcome of one attempt tells you nothing about the next. Near-identical attempts can repeat the same error, in which case this toy curve overstates the attainable benefit."
+  after: "Two draws give 16 equally likely pairs. Three losing choices each time give 3 × 3 = 9 losing pairs. The other seven include a win. That’s 7 out of 16, or 43.75%. You still have to recognize the winning answer."
 }

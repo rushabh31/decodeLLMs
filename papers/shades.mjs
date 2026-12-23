@@ -4,11 +4,11 @@ export default {
   authors:'Joy Buolamwini and Timnit Gebru',
   source:'https://proceedings.mlr.press/v81/buolamwini18a.html',
   year:2018,
-  intro:'A scanner passes most tests and still fails on one kind of label. How did an audit use that same insight to uncover large error gaps in commercial facial analysis?',
+  intro:"Begin with bar codes and a scanner so the counting is visible. Then follow how Buolamwini and Gebru use the same distinction to audit commercial programs that give a face one of two labels.",
   sections:[
     {
-      heading:'The average depends on what you test',
-      text:'A library tests a checkout scanner on 100 stickers. Most are easy to scan. The scanner misreads 5% of those stickers and 40% of the glossy ones with narrow stripes. If only 10 of the 100 stickers are glossy and narrow, we expect 4 misses among those 10 and about 4.5 among the other 90. Together that is an expected 8.5 misses per 100.\n\nTry doubling the share of glossy narrow stickers. The overall error goes up because the test spends more time on difficult cases. Both error rates stay fixed.\nAt 20 glossy narrow stickers, the expected misses are 20 × .40 = 8 in that group and 80 × .05 = 4 elsewhere. Together that is 12 per 100. The slider changed the mixture, so comparing the two overall numbers would give a misleading picture of whether the scanner itself changed.',
+      heading:"What can change while every group’s error stays fixed?",
+      text:"Suppose the scanner misses 40 of 100 glossy narrow labels and 5 of 100 others. Include 10 glossy narrow labels and 90 others in a test. The expected misses are 4 plus 4.5, or 8.5 per hundred on average. Include 20 glossy narrow ones and 80 others and the expected total becomes 8 plus 4, or 12. Neither individual failure rate moved. Only the kind of label you tested more often changed.",
       figure:{
         alt:'Example book stickers feed into a scanner. Their proportions determine the overall error rate.',
         label:'Glossy narrow stickers in the test (%)',min:5,max:50,step:5,value:10,h:224,
@@ -27,18 +27,18 @@ export default {
           svg+=rect(20,158,304,20,'#dceaff',6)+rect(324-3.04*v,158,3.04*v,20,'#b52e62',5);
           return svg+text(172,206,v+'% glossy narrow',23,'#b52e62',700);
         },
-        note:'Fictional scanner and error rates. The pink part is the share of test stickers in the highest-error group.',
+        note:"Give glossy narrow labels a bigger share of the test. The scanner misses them at the same rate as before, but they now count for more in the total.",
         readout:v=>v+'% glossy narrow stickers gives '+(5+.35*v).toFixed(1)+'% overall error.'
       },
       aside:{
         title:'How the average is weighted',
         formula:'Overall error = Σ(group share × group error)',
-        body:'Multiply the fraction of test cases in each mutually exclusive group by its error rate, then add the products. For 10% glossy narrow stickers, the calculation is 0.10 × 40% + 0.90 × 5% = 8.5%.'
+        body:"Within each mutually exclusive group, multiply the group fraction by its error rate. Add the products for the pooled rate. At 10% glossy narrow, 0.10 × 40% + 0.90 × 5% = 8.5%."
       }
     },
     {
-      heading:'Count each combination',
-      text:'For the next test, the library sets out 100 stickers of each kind. Each test either reads the right code or fails. The four groups produce 55 misses out of 400 scans, so overall error is 13.75%. Here is where those 55 misses came from.\nEach block of 100 creates a within-group denominator. Count the misses in the highest-error box, then count all misses. Forty of 100 describes the error rate for one combination. Forty of 55 describes how much that group contributes to the error total. Both are computable from the same test.',
+      heading:"Which denominator identifies a failure rate?",
+      text:"Give the scanner 100 labels from each of four combinations of finish and width. Suppose it misses 55 of 400, for a combined rate of 13.75%. Now highlight glossy narrow. The group gets 100 tries and 40 misses, so its own error rate is 40%. If you divide the same 40 misses by 55, you learn that it made about 73% of all the mistakes.\nThe number you divide by is the **denominator**. Using all glossy narrow trials answers how risky one of those labels is. Using all mistakes answers where the mistakes in this test came from.",
       figure:{
         alt:'A grid of four sticker groups shows five misses for each of three combinations and forty misses for glossy narrow stickers.',
         label:'Intersection to inspect',min:1,max:4,step:1,value:4,
@@ -59,14 +59,14 @@ export default {
           }
           return svg+text(317,226,'Misses / stickers scanned',22,'#686982',600);
         },
-        note:'Fictional scan counts. Forty of the 55 misses come from just one of the four groups.',
+        note:"Invented balanced groups and scan counts. Follow the 40 misses in group through the two denominators.",
         readout:v=>['Matte wide','Matte narrow','Glossy wide','Glossy narrow'][v-1]+' has '+(v===4?40:5)+' misses per 100 tests. The four cells still add to 55 misses.'
       },
-      after:'For 100 glossy narrow stickers there are 40 misses. For 100 glossy wide stickers there are five. If the library tested only glossy stickers and skipped the width breakdown, the count would be 45 misses out of 200, or 22.5%.'
+      after:"If you report both glossy groups together, add 40 narrow-label misses and 5 wide-label misses. That gives 45 misses in 200 tries, or 22.5%. The reported rate hides which width was harder to scan."
     },
     {
-      heading:'Look where conditions overlap',
-      text:'The same calculation gives narrow stickers a 22.5% error rate when you pool both finishes. Slide between views to see what each report lets you conclude. The wide-glossy and narrow-matte results suggest that neither feature on its own is enough to explain where failures concentrate. An **intersectional audit** applies this idea to groups defined by more than one characteristic at a time.\nThe glossy-wide and narrow-matte stickers both have only five misses. An analysis that groups by finish alone will add shiny-wide and shiny-narrow cases. Grouping by stripe width alone does something similar. Break out two conditions together and a figure can show exactly where the high rate sits.',
+      heading:"Which combination gets hidden by pooling?",
+      text:"Combine all narrow stripes and you get 45 misses in 200 tests. Combine all glossy stickers and that group also has a 22.5% error rate. Either summary blends the difficult glossy narrow case with an easier group. Both narrow matte and glossy wide miss only five of their own 100.\nShowing the combination of conditions exposes where the mistakes occur. An **intersectional audit** breaks out groups defined by multiple dimensions at once. These counts establish a pattern, while explaining its cause would require further evidence.",
       figure:{
         alt:'The same toy sticker test shown pooled, separated by finish, separated by stripe width, or separated by both.',
         label:'Reporting view',min:1,max:4,step:1,value:4,h:256,
@@ -86,13 +86,13 @@ export default {
           }
           return svg+line(214,218,534,218,'#686982',1.5)+text(214,245,'0%',21,'#686982')+text(534,245,'40%',21,'#686982');
         },
-        note:'Fictional test with 400 stickers. A change in reporting groups reveals a pattern in the same errors.',
+        note:"Invented four-group test. Switching the summary redistributes the same misses into different denominators.",
         readout:v=>['All stickers, 13.75% error.','Matte 5%, glossy 22.5%.','Wide 5%, narrow 22.5%.','Glossy narrow stickers have 40% error. The other three groups each have 5%.'][v-1]
       }
     },
     {
-      heading:'Build a test with room for each group',
-      text:'A test set needs enough examples in each group to measure its error rate. Buolamwini and Gebru examined two existing face datasets. Lighter skin types made up nearly four-fifths of one and more than four-fifths of the other. The researchers assembled the **Pilot Parliaments Benchmark** (PPB) using official photos of 1,270 parliamentarians from six countries.\n\nThe audit grouped Fitzpatrick skin types I–III as lighter and IV–VI as darker, with dermatologist-confirmed labels for PPB. Its binary female and male labels reflected perceived gender, matching the two categories offered by the systems at the time. Pairing the two dimensions gave four groups for the error comparisons.\nInspect the transitions between the earlier benchmarks and the audit benchmark. The audit seeks substantial coverage of each combination so the high-error groups are visible. Its sample of official photographs was designed for comparison. It cannot determine how common each group is in an arbitrary service’s deployment setting.',
+      heading:"Who was included in the face benchmark?",
+      text:"The researchers inspected two existing test sets for face software. They labeled 79.6% of the faces in IJB-A and 86.2% in Adience as lighter-skinned. The researchers assembled the **Pilot Parliaments Benchmark** (PPB) from official portraits of 1,270 parliamentarians in six countries to provide stronger coverage of the combinations they planned to examine.\nThey grouped Fitzpatrick types I–III and IV–VI as lighter and darker. PPB skin-type labels were dermatologist-confirmed. The binary female and male labels describe perceived gender within the products’ two available choices. These are the audit’s categories and sample, so their composition should not be assumed to match a deployed service’s population.",
       figure:{
         alt:'Lighter and darker skin type shares on three face datasets, from Table 3.',
         label:'Benchmark in focus',min:1,max:3,step:1,value:3,
@@ -108,14 +108,14 @@ export default {
           }
           return svg;
         },
-        note:'Published dataset composition from Table 3. PPB had more even coverage by these two skin-type groups.',
+        note:"Published compositions in Table 3. PPB was selected for comparison and has more even coverage by the two skin-type groups.",
         readout:v=>['Adience reports 302 darker-skin-group examples out of the 2,194 examined.','IJB-A reports 102 darker-skin-group examples out of 500.','PPB reports 589 darker-skin-group examples out of 1,270.'][v-1]
       }
     },
     {
-      heading:'The gap that the average hid',
-      text:'The researchers sent the benchmark photographs to Microsoft, Face++ and IBM. They compared each returned label with the study label. On PPB, IBM’s overall error was 12.1%. Its error was 34.7% for participants labeled darker-skinned female and 0.3% for those labeled lighter-skinned male. Subtract those rates to get a gap of 34.4 percentage points.\n\nThe darker-skinned female group made up 21.3% of the benchmark and had the highest error on all three services. That finding concerns errors within a group, with the number of classified faces in that group as the denominator.\nRead the labels and the denominator together. This reported difference compares classification errors for two labeled groups in the study’s sample. It does not tell you which individual images will be misclassified, how the services were trained, or how a current version would perform under new conditions.',
-      after:'Table 5 repeats the analysis for the South African photos, which had more comparable image conditions. The same group had the highest error there too. The study lacked access to the vendors’ training data, so it could measure the gap without identifying what produced it. The findings cover the systems tested in April and May 2017, official photographs and the paper’s limited labels. A photograph and these categories cannot establish a person’s gender identity.',
+      heading:"Which product errors did the average hide?",
+      text:"The authors sent the PPB images to Microsoft, Face++ and IBM in 2017. IBM’s overall error was 12.1%. Within the group labeled darker-skinned female it missed 34.7%, versus 0.3% within the lighter-skinned male group. The group-rate gap is 34.4 percentage points. The darker-skinned female group was 21.3% of PPB and had the highest error on all three evaluated services.\nTable 5 rechecks South African portraits with more comparable image conditions and finds the same group has the highest error. The study quantifies differences on its labels and photos. It lacks the vendors’ training data and cannot identify which modeling or collection choices produced the differences.",
+      after:"The measured gap applies to official portraits and the service versions evaluated in April and May 2017. A photograph with a binary label does not establish a person’s gender identity.",
       figure:{
         alt:'Table 4 error rates for the darker-skinned female and lighter-skinned male groups across three services.',
         label:'Service to compare',min:1,max:3,step:1,value:3,
@@ -135,14 +135,14 @@ export default {
           }
           return svg;
         },
-        note:'Two of the four paired groups in Table 4. The darker-skinned female group had the highest error on each service.',
+        note:"Reported Table 4 errors against the audit’s perceived labels. The selector compares two of the four intersections.",
         readout:v=>['Microsoft: 20.8 percentage points separate the two groups.','Face++: the gap between these groups is 33.7 percentage points.','IBM: the gap between these groups is 34.4 percentage points.'][v-1]
       }
     }
   ],
-  takeaway:'Choose a test that gives each group enough coverage, then report the error rates at the intersections that matter.',
+  takeaway:"Count errors separately within each combination of conditions. The overall rate also depends on how many examples the test gives each group.",
   check:{
-    question:'Your kiosk’s overall error fell after you removed most glossy narrow stickers. What would you check before claiming it improved?',
-    answer:'Retest the same four sticker groups and divide misses by scans within each group. If those rates stayed fixed, the reported improvement can come entirely from testing fewer stickers in the hardest group.\nMake the comparison two ways. First, compute misses divided by scans in each of the four groups using the same conditions. Then recompute the overall rates under a fixed test mix, such as one hundred examples per group. If the two fixed-mix results tie, a changing sample share explains the apparent gain.'
+    question:"A kiosk’s overall error falls after removing most glossy narrow stickers. How could you tell whether the underlying scanner improved?",
+    answer:"Compare the before and after miss rates within each original group under the same conditions. Then recompute both overall rates with the same chosen mix, such as 100 stickers of each combination. If each group’s miss rate is unchanged, the lower published rate came from testing fewer of the difficult cases. A tie in the fixed-weight means alone can hide offsetting changes within groups."
   }
 };

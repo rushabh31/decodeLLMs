@@ -1,0 +1,24 @@
+{
+  "title": "How can scaling protect a weight at the same bit width?",
+  "kind": "chain",
+  "labels": [
+    "Measure activation",
+    "Reciprocal scale",
+    "Quantize weights",
+    "Check output"
+  ],
+  "details": [
+    "Activation 5",
+    "0.64→1.28 · 5→2.5",
+    "1.28→1.5 on grid",
+    "3.75 vs exact 3.20"
+  ],
+  "caption": "The toy 0.5-spaced ruler gives a smaller error at scale two than direct rounding. AWQ repeats the comparison over layer outputs using activation statistics and grouped grids.",
+  "steps": [
+    1,
+    2,
+    4,
+    4
+  ],
+  "page": 4
+}

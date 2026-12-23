@@ -1,9 +1,9 @@
 export default {
-  heading:'Try putting a new token in the rolling cache',
-  text:"This toy buffer has four slots numbered zero through three. Add tokens one at a time. The current token goes in the slot given by its position modulo four, so slots start to be reused at token four.\n\nSet the newest position to three. All four slots are full without having overwritten anything. Then advance to position four. The arrow swings back to slot zero and the tile there changes from token zero to token four. Use the modulo rule as simple division with remainders. Dividing five by four leaves one, so token five belongs in slot one.",
+  heading:"Which slot does the next token reuse?",
+  text:"Fill the four reusable places with records for text positions 0 through 3. At position 4 the pointer wraps back to slot 0. At 5 it wraps to slot 1. Divide a position by four and use the leftover number as the slot.",
   figure:{
     label:'Newest token position',min:0,max:9,step:1,value:5,h:218,
-    alt:'The highlighted destination loops around four cache slots as recent token positions overwrite older ones.',
+    alt:"As tokens arrive, the highlighted slot wraps to the start once all four positions have been used.",
     draw(v,g){
       const {text,rect,arrow}=g
       const slot=v%4
@@ -17,8 +17,8 @@ export default {
         +arrow(106+145*slot,179,106+145*slot,149,'#00796e',3)
         +text(320,207,`${v} mod 4 = slot ${slot}`,23,'#00796e')
     },
-    note:'The cache stores key and value records, rather than the token strings displayed here.',
+    note:"Each drawn token stands for the key and value cache records at a layer.",
     readout:v=>v<4?`Token ${v} uses empty slot ${v%4}.`:`Token ${v} uses slot ${v%4}, replacing token ${v-4}.`
   },
-  after:"At token five, the cache stores tokens two through five. It no longer needs token one’s record for this layer’s direct attention window.\n\nNotice that overwriting a cache entry is allowed only once the old entry is outside the layer’s future direct window. Older tokens can still influence representations that already included their clues. The cache stores what the next local calculation needs, while the stack of layers determines whether an earlier detail has already been relayed."
+  after:"At position five the cache still holds positions two through five. The original record for position zero is gone, but a later word can still carry information picked up from position zero."
 }

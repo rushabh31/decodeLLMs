@@ -4,13 +4,13 @@
   "title": "Emergent Abilities of Large Language Models",
   "authors": "Jason Wei et al.",
   "concept": "Scaling and capability measurement",
-  "headline": "When does a skill appear at scale?",
-  "intro": "Several language models try the same arithmetic puzzle. The smaller ones rarely give the exact answer, while a larger model answers many correctly. Is that jump predictable from the earlier models?\n\nThe paper calls this an emergent ability when the observed change is hard to predict from the smaller systems. What counts as an ability depends on the task, the prompt and how the answers get scored.",
+  "headline": "When does a skill look as though it appeared all at once?",
+  "intro": "Try the same language task with models of several sizes. If the smaller models score near guessing and a larger one does much better, can you see the change coming from their scores? This paper treats that as a question about what the test measures and what the earlier runs reveal.",
   "sections": [
     [
       "Show examples before asking a new question",
-      "Write two solved arithmetic examples in the prompt and then end it with an unsolved problem. A language model can respond to the pattern in the examples without changing its weights. This is few-shot prompting, where “shot” counts an example provided in the prompt. Keep those examples fixed when comparing smaller and larger models.\n\nA language model generates a continuation of the text it is given. If the prompt ends with “5 + 7 =”, the model can continue with “12” because both the arithmetic and answer format fit.\n\nShowing “2 + 3 = 5” and “6 + 1 = 7” first makes the intended pattern more explicit. These two worked examples make the prompt two-shot. The model reads them when answering the question, without a training update to its learned weights.\n\nTry changing the demonstration format from digits to written-out words. The calculation stays the same, but what counts as a well-formed response can change. For comparisons across model sizes, keep the examples and scoring rules fixed.",
-      "If you change the worked examples between models, you have changed what the test provides as well as the model.",
+      "Write two solved addition problems above ‘13 + 8 =’. Each example, called a shot, shows what the task looks like and how a reply should be written. For this question the expected sum is 21. The model reads them before answering. It does not change its learned settings during this test.\n\nKeep those examples and the grader fixed when comparing model sizes. Otherwise a result could move because one model got a clearer question rather than because it had more capacity.",
+      "The examples show what to do without further training the model.",
       "tokens",
       [
         "worked sum",
@@ -18,15 +18,15 @@
         "new sum"
       ],
       [
-        "The first worked answer shows what a completion should look like.",
-        "A second example reinforces the format and intended calculation.",
-        "An unseen problem tests the model using the same prompt pattern."
+        "Read the first solved sum.",
+        "Read a second sum written the same way.",
+        "Now try the new sum using that pattern."
       ]
     ],
     [
       "Compare a measured score with a baseline",
-      "Imagine the arithmetic benchmark scores only exact answers. In a toy comparison, three smaller models get near-zero scores and the larger one solves half the problems. The paper calls an ability emergent when it is absent in smaller models and present in larger ones, with the smaller-scale trend failing to predict the larger result.\n\nA benchmark is a collection of test questions and a scoring rule. A baseline is the comparison you use to decide whether a result is noteworthy. In a balanced task with four labeled choices, guessing uniformly would get about one quarter right over many questions. In a free-response arithmetic task, matching the whole number by guessing can be far rarer.\n\nTo interpret the plotted change, identify the expected score from the relevant guessing process and look at the distance from that score. A low result can be above chance on one task and close to chance on another. A rise also looks sharper if the two models that bracket it are far apart.",
-      "A below-threshold answer can still be partly right. The paper discusses how the metric chosen affects what readers observe.",
+      "Grade each answer right or wrong and plot the fraction correct for each model size. Compare that score with a starting point such as guessing. This starting point is called a baseline. If several sizes score near it and a much larger one scores clearly above it, the paper calls the skill emergent at that larger scale.\n\nThe definition relies on what you measure. A score that only counts a fully correct answer can stay low even when a model is starting to give the right answer a higher chance.",
+      "Every size gets the same questions and grading rule.",
       "grid",
       [
         "small model",
@@ -34,15 +34,15 @@
         "large model"
       ],
       [
-        "Test the small model using the same examples and answer rules.",
-        "Keep the baseline fixed when moving to the medium model.",
-        "A large score increase may become apparent at the final scale."
+        "Compare the small model’s results with guessing.",
+        "Record the same score for an intermediate size.",
+        "See whether the biggest tested model rises well above the earlier results."
       ]
     ],
     [
       "Distinguish a task from a technique that helps it",
-      "One question is whether a model can carry out the arithmetic at all. Another is whether adding worked reasoning steps to the prompt boosts its score. The researchers also study techniques whose benefits appear only at enough scale. On a small model, the added material can offer little gain even if a stronger one benefits from the cue.\n\nA worked prompt might show a larger problem split into smaller calculations. For example, to find how many seats remain after two groups board, subtract the first group and then the second. A direct prompt can ask for the same final number with no intermediate example. Give both to each model and compare their outcomes. The extra example can supply structure that one model uses well and another struggles to imitate.\n\nThis kind of evaluation asks whether a prompting technique becomes useful at scale. To see the benefit, subtract a model’s direct-prompt score from its worked-prompt score before comparing that difference with the gains at other model sizes.",
-      "The second result compares two prompting methods within a model before comparing the gain across sizes.",
+      "With one model size fixed, first ask for just the sum. Then supply an example showing how to add in two steps. Compare those two results before moving to a different size. A reader can copy the form of the added steps and still do the arithmetic incorrectly.\n\nThe study separates doing well on a task from the amount of help supplied by a prompt technique. Those two results can change at different points as models get larger.",
+      "Compare the two instructions on the same problem at each size.",
       "fork",
       [
         "one problem",
@@ -50,15 +50,15 @@
         "worked steps"
       ],
       [
-        "Keep the target question identical in both prompting conditions.",
-        "The short prompt asks directly for the answer format.",
-        "The other prompt demonstrates intermediate steps before asking the question."
+        "Keep the target sum unchanged.",
+        "Ask first for just the answer.",
+        "Then give an example showing intermediate steps."
       ]
     ],
     [
       "Choose an axis for the comparison",
-      "A model can be larger in number of parameters or in the training compute it consumed. Size alone omits how many tokens it processed, while compute mixes architecture, data and training duration. The paper also explores perplexity, a measure of next-token prediction quality. Under different choices of axis, models with different training recipes can move relative to one another.\n\nA parameter is one learned number inside the network. Count them to compare model size. Training compute instead counts the arithmetic spent learning those numbers. A larger network trained on fewer documents can have more parameters and use less compute than a smaller one trained longer.\n\nPerplexity asks how predictable the model finds a piece of held-out text, offering a third lens. If a task appears to improve at a particular point, ask whether that point holds across all three comparisons or only one family and axis.",
-      "The figures combine several named model families. Within-family trajectories are easier to interpret than a single size threshold across all systems.",
+      "Two models can exchange order when you switch from parameter count to compute. One may have more learned weights while the other made more passes over text. Perplexity shifts the question again, toward how surprised a model is by the data. The paper compares these axes because the first visible improvement across model families depends on what the horizontal label measures.",
+      "Figure 4 shows model and task relationships against perplexity. Size and compute are alternative scale descriptions.",
       "fork",
       [
         "model runs",
@@ -66,17 +66,17 @@
         "compute"
       ],
       [
-        "Gather the performance scores for each trained model variant.",
-        "Plot them against the number of adjustable parameters in each model.",
-        "Replot scores against the amount of computation used for training."
+        "Each point belongs to an identified training run.",
+        "Parameter count records the number of learned weights.",
+        "Compute also reflects how much training work was done."
       ],
       9,
       "§5, Figure 4"
     ],
     [
       "Read several task curves as separate observations",
-      "Figure 2 includes modified arithmetic, word unscrambling and other benchmark tasks. A point represents a model variant, not another attempt by the same network. The authors observe some tasks where several variants are near the baseline and a larger variant improves sharply. Other tasks still show little success at the largest scales tested.\n\nLook at a curve from left to right and notice where the authors actually measured it. Early points can all sit near the floor even if the models are making different kinds of partial progress. An unseen intermediate size might show a gradual transition.\n\nAlso, if one graph is a two-shot arithmetic task and the next is a vocabulary task, their baselines and score scales can differ. Multiple graphs strengthen a claim about a recurring pattern, provided the differences in tests and model families stay in view.",
-      "Success depends on the selected task and the evaluation protocol. The arrangement of points can also depend on which models researchers trained.",
+      "In Figure 2, select a task such as modified arithmetic and follow one model family’s points from lower to higher compute. Restart with word unscrambling. Its baseline, format and difficulty differ. Some larger models improve on their task, while others still struggle at the largest measured checkpoints. Each plot stands as an observation about the task and model together.",
+      "Compare along a curve before connecting patterns across tasks.",
       "grid",
       [
         "one task",
@@ -84,17 +84,17 @@
         "task types"
       ],
       [
-        "Compare variants on modified arithmetic with the same two examples.",
-        "Change to word unscrambling while keeping the measurement setup labeled.",
-        "Look for where the observed curve starts rising on each task."
+        "Choose one task and its baseline.",
+        "Switch tasks and check the grade used there.",
+        "Keep improvements attached to their specific task and model series."
       ],
       4,
       "§3, Figure 2"
     ],
     [
       "Use measured scales without turning them into laws",
-      "Table 1 reports examples of the first observed scales for selected abilities. In GPT-3, three-digit addition and subtraction appear at 13 billion parameters in the listed runs. Four- to five-digit arithmetic and the reported MMLU result appear at 175 billion. Other model families can improve on MMLU at different sizes and with different training budgets.\n\nThe listed parameter thresholds are sizes where the authors observed the change with the available checkpoints. If a lab tested only 13B and 175B, a transition recorded at 175B could actually fall anywhere between those sizes. Training history matters too.\n\nA model might learn a task at a lower parameter count if it receives other examples or practices longer. Use the table to locate which tested models first showed the reported result, and use the accompanying protocol to decide whether another model’s score is comparable.",
-      "These are reported locations within tested runs and protocols. Finer sampling around a jump could reveal a more gradual shape.",
+      "In the listed GPT-3 runs, Table 1 places the first observed three-digit arithmetic improvement at 13B parameters. Four- and five-digit arithmetic and the GPT-3 MMLU result appear at 175B. The table also records a 70B Chinchilla result on 30 MMLU topics. The parameter counts identify measurements in their own families. They do not give a common threshold for every model trained with different data or compute.",
+      "The three bars record reported GPT-3 model sizes in billions of parameters.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "GPT-3 MMLU"
       ],
       [
-        "Three digit addition and subtraction are listed at 13 billion parameters.",
-        "Four to five digit arithmetic is listed at 175 billion parameters.",
-        "The selected GPT-3 MMLU result is listed at 175 billion parameters."
+        "Three-digit addition and subtraction appear at 13B in the listed runs.",
+        "The four- and five-digit arithmetic result occurs at 175B.",
+        "The GPT-3 MMLU result uses the 175B run."
       ],
       6,
       "Table 1"
     ],
     [
       "Check what exact answers hide",
-      "If the correct number is 427 and the model writes 426, exact match assigns zero. A smoother measure gives some credit for matching two of three digits. The paper examines cross-entropy and alternative scores for selected tasks in Appendix A. In some cases prediction quality improves earlier despite little downstream exact success, and the paper also highlights cases that remain harder to predict.\n\nFor an exact answer of 427, a model might make “426” more likely at first, then gradually shift probability to “427.” A log-loss measure, which reflects the probability assigned to the observed answer, can improve before the selected output changes.\n\nThe paper’s alternative-score analysis observes such hidden improvements in selected cases. Compare those curves before ascribing the jump to a sudden internal shift. If the final use requires all digits right, keep reporting exact success as well because partial improvement may still leave the answer unusable.",
-      "For applications where any wrong digit matters, exact correctness remains operationally useful. For explaining learning it helps to report a smoother signal as well.",
+      "If the target is 427 and the model writes 426, exact grading treats the candidate as incorrect. A count of matching digits sees two correct digits. Appendix A looks at measures such as cross-entropy and alternative downstream scores. In some cases the probability of a correct answer improves before it becomes the selected answer, though the paper also finds cases in which the larger result is harder to predict.",
+      "A response can supply evidence of progress before it crosses the benchmark’s exact grade.",
       "fork",
       [
         "same answer",
@@ -127,17 +127,17 @@
         "partial gain"
       ],
       [
-        "Save the model’s exact output before computing any scores.",
-        "Exact matching gives every partly right number a score of zero.",
-        "A graded measure can reveal progress hidden by that threshold."
+        "Take the same model output under two scores.",
+        "The exact rule gives no credit for 426 versus 427.",
+        "A graded view sees which parts are already right."
       ],
       20,
       "Appendix A, Figure 5"
     ]
   ],
   "aside": [
-    "Why a cutoff hides progress",
-    "A model that predicts two independent digits correctly 70 percent of the time gets both right only 49 percent of the time. Three digits bring it down to about 34 percent."
+    "How does exact success depend on length?",
+    "In an invented independent-digit example, each digit is correct with probability 0.7. Two must both be right, giving 0.7² = 0.49. Three give 0.7³ ≈ 0.34. Partial progress on individual digits can matter before full answers become common."
   ],
   "evidence": [
     [
@@ -161,11 +161,11 @@
       "70B parameters"
     ]
   ],
-  "takeaway": "The paper documented task and prompting scores that rose abruptly at observed scales and investigated why the smaller runs offered little warning.",
+  "takeaway": "The authors call a skill emergent when larger models do much better than the smaller ones suggested. The judgment depends on which sizes and scores were measured.",
   "everyday": [
-    "When does a violin student pass the whole piece?",
-    "The student gradually improves individual measures but must play all of them without a slip to pass.",
-    "A full-piece pass can arrive suddenly even while the weekly practice recordings show steady progress."
+    "When does a pianist pass the whole piece?",
+    "A student can play several individual measures fluently while still making one mistake in a full run.",
+    "A recital test that requires every measure gives the first pass only after the last recurring mistake is fixed."
   ],
   "tile": [
     "grid",
@@ -175,13 +175,13 @@
       "pass"
     ],
     [
-      "Practice short passages",
-      "Play the whole piece",
-      "Pass once every measure works"
+      "Practice the difficult measures",
+      "Play the full piece in order",
+      "Pass when every measure works"
     ]
   ],
   "check": [
-    "If a new intermediate model lands halfway between two scores, what changes about the apparent jump?",
-    "The observed rise is less abrupt at the finer scale. A sparse set of checkpoints can overstate how sudden it was.\n\nYou would now say the biggest two-point gap overstated how fast the behavior changed between the sizes tested. That does not settle the form of the full curve. You would still check more points against the same baseline with the same prompt."
+    "A new model size scores halfway between two earlier points. What does that tell you?",
+    "Some improvement happened before the largest size. The original points alone left open whether much of the rise was sudden or spread across several sizes."
   ]
 }

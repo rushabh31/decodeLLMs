@@ -1,0 +1,22 @@
+{
+  "start": "You’re arranging lunch for three friends. Ana can come Tuesday or Wednesday. Ben can come either day too. Cleo can only come Wednesday.",
+  "change": "You pencil in Tuesday after reading two replies. Now check Cleo’s message. Cross out Tuesday and circle Wednesday. You can see exactly where you went wrong.",
+  "idea": "A language model is a program that writes a reply one piece at a time. What would help it plan lunch better? The survey compares ways to give it more chances, check its work and teach it from feedback.",
+  "question": "If someone just says “Tuesday is wrong,” do you know whose reply you missed?",
+  "answer": "No. You know to try again. Pointing to Cleo’s reply tells you which part of the plan to fix.",
+  "visual": [
+    "Try Tuesday",
+    "Check all three",
+    "Pick Wednesday"
+  ],
+  "why": "You can spend an extra minute solving a problem again or checking the answer you have. Researchers face the same choice when a computer gets stuck.",
+  "finding": "This survey compares ways to teach a program and ways to spend extra effort while it answers. A final check can tell you a solution failed. Checking individual steps can also show where it first went wrong.",
+  "limit": "A checker built for sums can miss a scheduling conflict. The survey gives a way to compare designs across jobs, with no single winner for every job.",
+  "evidence": "paper-7",
+  "cues": [
+    "Whose calendar rules out Tuesday?",
+    "Which check tells you where to look?",
+    "Where could two plans share work?",
+    "Try twice. How often does at least one work?"
+  ]
+}

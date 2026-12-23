@@ -1,0 +1,24 @@
+{
+  "title": "Why did the release show fewer dim photos?",
+  "kind": "chain",
+  "labels": [
+    "Camera captures",
+    "Apply filter",
+    "Release folder",
+    "Record selection"
+  ],
+  "details": [
+    "4 dim of 10",
+    "Drop 2 dim images",
+    "2 dim of 8 remain",
+    "Note hours and rejects"
+  ],
+  "caption": "The invented park keeps clearer photos for identification. To reuse the data for a dusk survey, record the excluded frames and how long each camera operated.",
+  "steps": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "page": 5
+}

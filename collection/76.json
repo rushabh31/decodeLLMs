@@ -4,12 +4,12 @@
   "title": "Gemini: A Family of Highly Capable Multimodal Models",
   "authors": "Gemini Team, Google",
   "concept": "Native multimodality",
-  "headline": "How Can One Model Read Mixed Media?",
+  "headline": "Can you answer a question using both words and a drawing?",
   "sections": [
     [
-      "Follow the order of mixed evidence",
-      "A multimodal model receives more than one kind of signal. In a lesson about a rolling cart, the first message may name a force, an image may show its direction, and a final sentence may ask whether a sign is wrong. Keeping those pieces in order gives the model a chance to connect the final reference to the diagram between the two lines.\nA modality is a kind of input, such as text, a picture, a sound recording, or a video. In a mixed prompt, the placement of those inputs can carry meaning. The phrase “the arrow in this figure” points to the diagram included with the question. A second picture arriving in a later turn can change which arrow the student means.\nSeparate the evidence you need for the answer. The diagram shows a direction. The written problem says which direction is positive. The model needs both to check a sign, and it needs to link the last question to the appropriate figure rather than a nearby image of a different cart.",
-      "Putting several inputs in one prompt supplies context. The model can still link the words to the wrong arrow or overlook a mark.",
+      "Which clue comes first?",
+      "Read “right is positive,” then look at the force arrow on the cart. It points left. When the student asks “Should that be negative?” you can now tell what “that” refers to. Swap just the drawing for one with the opposite arrow and the answer changes.",
+      "The first arrow sets the rule. The force points the opposite way, so the sign is negative.",
       "tokens",
       [
         "Question",
@@ -17,15 +17,15 @@
         "Follow-up"
       ],
       [
-        "Read the prompt that identifies the force or quantity at issue.",
-        "Inspect the diagram attached immediately after that first question.",
-        "Use both pieces to respond to the student's final follow-up."
+        "See which direction counts as positive.",
+        "Compare it with the arrow on the cart.",
+        "Use the rule to choose a sign."
       ]
     ],
     [
-      "Treat a modality as part of a sequence",
-      "A photograph and a sentence have different raw formats. A multimodal system represents each in a form its model can process, then places their representations in the same context. A physics prompt can link a label in writing to a visible arrow. In a video prompt, nearby frame representations can help tie a question about motion to the depicted segment.\nA sequence is a stream of positions the model processes in order. A text token can be all or part of a written word. Visual representations can occupy positions in the same context, so the model can compute relationships between material from both inputs.\nFor the rolling cart, a question token can refer to a visible arrow even if nobody wrote “left” in the surrounding text. For a sequence of video frames, the ordering gives the model clues about change over time. The paper does not reveal every representation detail, so reason from the system’s disclosed input behavior and the evaluation rather than assuming an exact encoding recipe.",
-      "The report describes an interleaved representation. It leaves several exact encoding and training details unspecified.",
+      "How do words and pictures fit in one list?",
+      "Text, images, audio and video arrive in different formats. Gemini turns them into numerical information that it can read together in order. Interleaved simply means they can take turns in the same input, as in words, picture, more words. We call the material available for the reply its context.",
+      "Keeping the words and pictures in order helps tell which instruction goes with which image.",
       "merge",
       [
         "Media",
@@ -33,15 +33,15 @@
         "Shared input"
       ],
       [
-        "Provide visual or audio information from the study material.",
-        "Wrap it with the related question and earlier conversation turns.",
-        "Use the ordered sequence as context for producing an answer."
+        "Start with a picture or another kind of media.",
+        "Add the words that explain how to read it.",
+        "Give both to the program together."
       ]
     ],
     [
-      "Separate available context from good reasoning",
-      "A long context window gives a model more room for inputs. Imagine the worksheet starts by defining rightward velocity as positive, with a question about signs several pages later. Retaining both passages makes the sign convention available. The model still has to retrieve it and apply it when reading the diagram. An evaluation can test those two abilities in different ways.\nA context window limits how much material one model invocation can read. If the opening sign convention is too far back to appear in the current prompt, the model must work without that evidence unless another mechanism brings it back. Keeping it in the input solves the availability problem.\nTo test what happens next, ask the model to quote the convention first. Then show the same diagram and ask for the sign of the left-pointing force. A correct quotation and a wrong calculation demonstrate that locating a fact and applying it are distinguishable skills. A long input window makes the former possible without promising the latter.",
-      "A supported maximum input size is a capacity claim. Shorter or particularly clear prompts can still yield more dependable results.",
+      "Can you remember a rule and still get it wrong?",
+      "A student might recite the rule perfectly and still misread the arrow. Separate the checks. Ask the model to repeat the rule, identify the direction, then give the sign. If it succeeds at the first two and misses the third, try checking how it combines the clues.",
+      "Finding the sign rule and applying it correctly are two different achievements.",
       "route",
       [
         "Earlier clue",
@@ -49,15 +49,15 @@
         "Check answer"
       ],
       [
-        "Keep the earlier definition of positive motion inside the input window.",
-        "Introduce a later question that depends on this exact sign convention.",
-        "Check whether the reply both finds and correctly uses the convention."
+        "Remember the direction chosen earlier.",
+        "Read the new question.",
+        "Check whether the answer uses the original rule."
       ]
     ],
     [
       "Choose among the family sizes and purposes",
-      "The report presents Ultra for its most demanding tasks, Pro for broad deployment, and Nano variants for devices with tighter resource budgets. Figure 2 explains the shared approach through an interleaving of text and other modalities. A smaller family member can fit a restricted deployment budget, while relative quality depends on the particular task and input configuration being compared.\nA device with limited memory and power can need a different model variant from a service with more resources. The report treats Nano as a device-oriented option, while comparing larger variants on their own benchmarks. Availability and cost are relevant constraints when a model must answer quickly in a shared product or on a handheld device.\nThe shared multimodal approach tells you what kinds of evidence the family aims to handle. It does not make performance interchangeable across the family. For a task involving tiny axis labels, read the image-understanding results for the relevant variant and the format of its inputs.",
-      "These are labels for distinct variants. A result for Ultra cannot be substituted for one measured on Nano.",
+      "The report places Ultra at the high-capability end, Pro in broad deployment, and Nano on devices with tighter limits. Figure 2 gives the family’s shared input concept. When choosing a variant for reading tiny axis labels, inspect that variant’s evaluated input settings, result, and deployment requirements. A screenshot that stays legible in one configuration might lose detail in another.",
+      "Each model variant has its own measurements even though the family shares an approach to mixed input.",
       "tree",
       [
         "Gemini",
@@ -65,17 +65,17 @@
         "Nano"
       ],
       [
-        "Identify the family concept shared by the three broad capability tiers.",
-        "Use the reported Ultra and Pro results for those separate model variants.",
-        "Read Nano results with the intended on-device resource constraints in mind."
+        "The Gemini family accepts ordered mixed inputs.",
+        "Ultra and Pro cover larger-scale deployment settings.",
+        "Nano targets resource-limited devices."
       ],
       4,
       "§2, Table 1, Figure 2"
     ],
     [
       "Contrast a long-input loss with a retrieval test",
-      "The report plots per-token negative log likelihood as context length increases up to 32,768 tokens. This loss goes down when the model assigns more probability to the observed next tokens. Access to earlier writing can improve that score by helping with names or repeated subjects. A targeted retrieval task asks a different question, whether one specific fact can be recovered from a chosen place in the larger input.\nNegative log likelihood increases when an observed next token is assigned a low probability. If a worksheet repeatedly names a cart, making the name available earlier can help the model predict that name again. A long-context loss curve can summarize benefits like this across many tokens in many examples.\nA retrieval challenge can plant a single unusual clue at a chosen position and ask for that exact clue. Good average next-token prediction does not establish good retrieval for every clue, and finding an unusual fact does not by itself show that the model uses it correctly.",
-      "A lower average prediction loss can coexist with misses on individual obscure clues. The two evaluations give complementary evidence.",
+      "A loss plot over held-out long documents asks whether next-token prediction degrades at later positions. The report also asks whether a model can find a planted detail. A worksheet can be easy to continue sentence by sentence while the distance to one critical diagram makes it hard to answer a single later query. Both evaluations are needed to tell how longer input helps.",
+      "Figure 4 reports token prediction over long text. The adjacent retrieval experiment asks for a particular piece of information.",
       "route",
       [
         "More context",
@@ -83,17 +83,17 @@
         "Recall clue"
       ],
       [
-        "Supply more previous tokens to help predict what follows in the sequence.",
-        "Measure prediction loss averaged over tokens from the test material.",
-        "Use a distinct challenge to see if one planted detail can be found."
+        "Give the model a longer sequence with some old and some recent evidence.",
+        "Measure negative log-likelihood for the next token at different positions.",
+        "Test whether the model can recover a chosen clue from that context."
       ],
       11,
       "§5.1.5, Figure 4"
     ],
     [
       "Compare models under a shared chart protocol",
-      "In the report's ChartQA test rows, Nano 2 scores 51.9%, Pro 74.1%, and Ultra 80.8%. The corresponding DocVQA test scores are 74.3%, 88.1%, and 90.9%. Both benchmarks involve answering questions from images, but they ask for different combinations of reading and interpretation. Charts often require comparing plotted values, while documents can require scanning a page to recover a small piece of text.\nChartQA asks for answers from charts. To compare spending in two years, the model can need to find legend colors, read the axis, and maybe subtract values. DocVQA instead draws questions from document images, where the hard part may be finding a small date on a multipage-looking layout and transcribing it.\nThe percentages count correct answers for the reported benchmark and setup. They support within-task comparisons among the three listed variants. A difference between datasets can reflect difficulty, sample composition, and expected answer formats rather than one model’s general preference for documents over charts.",
-      "The reported Gemini rows use the paper's prompting setup. Some outside comparisons in the same table use different prompting methods.",
+      "Table 7 reports ChartQA accuracy of 51.9% for Nano 2, 74.1% for Pro, and 80.8% for Ultra in the study’s evaluation setting. DocVQA scores for those same variants are 74.3%, 88.1%, and 90.9%. Reading a plotted value and answering a question from a document have different visual demands, so keep each comparison inside its own benchmark.",
+      "These bars isolate the published ChartQA results; the evidence table also gives DocVQA.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "Ultra"
       ],
       [
-        "Nano 2 scores 51.9% on ChartQA test under the reported setup.",
-        "Pro scores 74.1% on the same chart question answering dataset.",
-        "Ultra scores 80.8% on the same reported ChartQA test set."
+        "Nano 2 reaches 51.9% on ChartQA.",
+        "Pro reaches 74.1% under the reported ChartQA setup.",
+        "Ultra reaches 80.8% under the reported ChartQA setup."
       ],
       13,
       "§5.2.1, Table 7"
     ],
     [
       "Interrogate an appealing qualitative example",
-      "Figure 1 illustrates a student submitting a handwritten or visually presented physics solution and asking for guidance. The model's response identifies apparent problems in the work and explains corrections. A practical check is to change the question while keeping the diagram, then independently work through the sign convention. This separates an answer that successfully reads the sketch from one that only sounds instructional.\nA qualitative example is a detailed case you can inspect rather than an average over many cases. The student’s actual diagram and work help you see what information the model should use. To verify the feedback, trace one equation and check whether the model named the correct arrow and applied the written convention.\nThen try a small variation, such as reversing the arrow while keeping the written rule. A response that changes appropriately offers stronger evidence for visual grounding in that case. For an overall picture, also examine evaluation tasks with systematically selected examples.",
-      "A qualitative demonstration shows a possible exchange. Aggregate benchmark tables offer a different kind of evidence about typical performance.",
+      "One report demonstration supplies an image of a student’s handwritten work and asks the model to inspect it. When an explanation flows naturally, audit the step where it reads the physical evidence. In the invented cart case, point at the arrow, quote the rule, and derive the sign. One trace can show how a specific interaction succeeds while a test set is needed for a frequency estimate.",
+      "Figure 1 is a qualitative example. The sign-check sequence is an invented way to audit similar replies.",
       "search",
       [
         "Solution",
@@ -126,9 +126,9 @@
         "Verify"
       ],
       [
-        "Inspect the written steps and drawing as a combined student submission.",
-        "Ask about one claimed mistake and locate the relevant reasoning step.",
-        "Recalculate independently to check that the visual feedback applies to the diagram."
+        "Locate the student’s step that depends on a visual observation.",
+        "Compare the observation with the definition of positive direction.",
+        "Recalculate the sign and check the explanation against the image."
       ],
       3,
       "§1, Figure 1"
@@ -138,7 +138,7 @@
     [
       "Test set",
       "Model",
-      "Reported accuracy"
+      "Reported score"
     ],
     [
       "ChartQA",
@@ -171,32 +171,32 @@
       "90.9%"
     ]
   ],
-  "intro": "A student emails a mechanics solution with a question, a photo of a diagram, and a follow-up line about an odd result. The order matters. Gemini's report studies a model family designed to take these signals together.\nThe sketch might show a leftward arrow even though the student wrote a positive number. The sign can only be checked after finding the written convention and linking it to that arrow. Reading the two pieces independently leaves the correction unfinished.",
+  "intro": "A student sends a worksheet rule, a drawing of a cart and a question about the force on it. How can the last message refer to something in the middle one?",
   "aside": [
-    "Read an average token loss",
-    "In a toy example a model gives the observed next token probability 0.5, so its negative natural log is about 0.69. Raising that probability to 0.8 lowers the loss to about 0.22."
+    "Read a sign from two sources",
+    "If the figure gives a force magnitude of 2 N pointing left and the text makes right positive, combine magnitude 2 with sign −1 to obtain −2 N. The image and text supply different operands."
   ],
-  "takeaway": "Gemini's report studies a family of models built to reason over ordered mixtures of media and text, with capability measured per variant and task.",
+  "takeaway": "Gemini can combine clues from different kinds of material. Ask what each clue contributes to the answer.",
   "everyday": [
-    "How do you answer a workshop group chat?",
-    "A colleague asks about a wobbly shelf, sends a photo of a bracket, then describes the sound it makes when loaded.",
-    "The pieces work together. Their order explains which bracket and which symptom the final question refers to."
+    "Which reading can the lab partner submit?",
+    "One partner photographs a scale while another sends a message naming the unit and calibration.",
+    "Putting the files in one exchange keeps the reading beside the details that determine how to report it."
   ],
   "tile": [
     "tokens",
     [
-      "Message",
       "Photo",
-      "Sound"
+      "Message",
+      "Reading"
     ],
     [
-      "Read the question about the shelf",
-      "Find the pictured bracket",
-      "Link the symptom to that bracket"
+      "A photo of the reading",
+      "A message with the units",
+      "A value backed by both"
     ]
   ],
   "check": [
-    "A model remembers a sign convention from page one but uses it backward on page ten. Which ability did it demonstrate?",
-    "It retrieved the earlier definition. Applying that fact to the depicted direction is another reasoning step, and the incorrect sign exposes the gap.\nAsk a follow-up that holds the quoted rule constant and flips the direction in the image. A reliable application should flip the answer, while simply repeating the printed convention would leave the underlying calculation untested."
+    "The assistant quotes “right means positive” and labels a leftward force positive. Which part did it get right?",
+    "It found the instruction. It still needs to compare the arrows and apply the rule."
   ]
 }

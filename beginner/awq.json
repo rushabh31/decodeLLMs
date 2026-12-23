@@ -1,0 +1,22 @@
+{
+  "start": "A cashier rounds a ticket price up by 10 cents. A customer buying one ticket pays 10 cents extra. What happens to someone buying ten?",
+  "change": "The same 10 cents gets counted ten times. The bill is now a whole dollar too high. If you had to pick one price to record more carefully, you’d want to know how many tickets people usually buy.",
+  "idea": "A language model is a program that makes predictions by multiplying and adding numbers. It can save space by rounding the numbers it stores, called weights. AWQ looks at what each weight gets multiplied by to see where rounding could hurt most.",
+  "question": "If a price is off by just 2 cents, could it cause a bigger mistake than a 10-cent error on one ticket?",
+  "answer": "Yes. Across ten tickets the smaller mistake adds up to 20 cents. The size of the multiplier matters.",
+  "visual": [
+    "10¢ too much",
+    "Sell 10 tickets",
+    "A $1 difference"
+  ],
+  "why": "To fit an AI on a small device, we can store its numbers less precisely. Which numbers most need protection?",
+  "finding": "The AWQ team tried sample text to find where a small rounding error could have a big effect. They changed the scale of those numbers before rounding. On a small computer called a Jetson Orin, their TinyChat software ran a Llama model 1.2 to 3 times as fast as the systems they compared it with.",
+  "limit": "The speed test includes changes to the software that reads the numbers, so it cannot tell us how much speed came from rounding alone.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the same mistake in both rows.",
+    "Why change two numbers before rounding one?",
+    "Which step uses the sample text?",
+    "Try 2 and 3. Which gets closer to 3.20?"
+  ]
+}

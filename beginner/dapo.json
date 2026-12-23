@@ -1,0 +1,22 @@
+{
+  "why": "If every attempt at a problem gets the same grade, their scores cannot tell the model which attempt to favor. DAPO changes which groups are kept and how long replies are handled.",
+  "start": "You are helping four children solve a shelf problem. All four write the same correct answer. You want to find a problem that reveals which steps still cause difficulty.",
+  "change": "Try another division question with the same group. If two finish correctly and two miss it, look at what the successful ones did. Keep this set of four because it gives you both useful approaches and mistakes to compare.",
+  "idea": "DAPO keeps groups where a model’s attempts disagree in correctness. Choosing groups during training this way is called dynamic sampling. The procedure collects more groups until it has enough with informative contrasts.",
+  "question": "Why might a group of four wrong answers also give little help for comparing successes with failures?",
+  "answer": "Every answer receives the same correctness grade, so the group has no success to compare with its failures. A mixed group supplies both.",
+  "visual": [
+    "Four tries · same score",
+    "Try another question",
+    "Two right · two wrong"
+  ],
+  "finding": "The authors kept whole groups with a mix of successes and failures and added other changes to the training rule. On AIME 2024, the full method averaged 50% correct across repeated draws, compared with 30% for its starting setup.",
+  "limit": "The score reflects several changes together. It does not tell you how large a gain would come from keeping mixed groups alone.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which group contains both kinds of answer?",
+    "Compare the new upper limit with the old.",
+    "Where does the length penalty begin?",
+    "Move halfway into the extra space."
+  ]
+}

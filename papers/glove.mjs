@@ -4,17 +4,17 @@ export default {
   authors: 'Jeffrey Pennington et al.',
   source: 'https://aclanthology.org/D14-1162/',
   year: 2014,
-  intro: '“Ice” and “steam” both turn up near “water.” Which neighboring words tell the two apart, and how can the answer fit inside a short list of numbers?',
+  intro: "“Solid” is a better clue for ice than for steam. GloVe starts with the numbers behind that claim. Follow how nearby words fill two rows in a table, then why the model compares the two rows.",
   sections: [
     {
-      heading: 'Compare clues, word by word',
-      text: "If a sentence mentions “water,” it might be about ice or steam. “Solid” is a better clue for ice. The paper found “solid” was nearly nine times as likely around ice as around steam. “Gas” had the opposite pattern. Before learning any vectors, we can see those differences by comparing the fraction of each word’s neighbors that are “solid,” “gas,” or “water.”\n**GloVe** turns a large table of neighboring-word counts into a short list of numbers for each word. The goal is to keep differences like these while fitting thousands of relationships into each learned list.\n\nThink of “ice” and “steam” as two rows of a large notebook. If you choose a random neighbor from each row, “solid” turns up much more often from the ice row. The useful measurement is the difference between the two chances, not whether the word ever appears near steam. “Water” can turn up near both and therefore tells you less about which row you picked.",
+      heading: "Which neighbor distinguishes ice from steam?",
+      text: "Put words seen around “ice” in one tally and words seen around “steam” in another. To compare one clue, count how much of each tally it takes up. In a separate set of observations from the paper, “solid” takes a share in the ice row nearly nine times as large as it does in the steam row. “Gas” favors steam, and “water” is common in both. Dividing one share by the other gives a **ratio**, which tells us how much a clue favors one word.",
       figure: {
         alt: 'Four real probability ratios from GloVe Table 1 on a logarithmic scale. Solid favors ice, gas favors steam, and water and fashion are near one.',
         label: 'Context word', min: 1, max: 4, step: 1, value: 1,
         h: 237,
         readout: v => ['solid · 8.9', 'gas · 0.085', 'water · 1.36', 'fashion · 0.96'][v - 1],
-        note: 'Ratios from Table 1, measured across six billion words and punctuation tokens. Equal distances from 1 mean equal advantages in opposite directions.',
+        note: "Compare how often the same word appears near ice and steam. One means equally often. The authors measured these rates in six billion pieces of text, each a word or another item the program counted.",
         draw: (v, g) => {
           const {text, rect, circle, line, tag} = g;
           const [word, ratio, printed] = [['solid', 8.9, '8.9'], ['gas', 0.085, '0.085'], ['water', 1.36, '1.36'], ['fashion', 0.96, '0.96']][v - 1];
@@ -30,12 +30,12 @@ export default {
       }
     },
     {
-      heading: 'Make a tally across the whole text',
-      text: "Put a small **context window** around “ice” in the phrase “solid ice crystals.” Give the ice/solid and ice/crystals cells one mark each. Walk the window across the corpus, the collection of texts used for training. Every time “solid” turns up beside “ice,” that same cell grows. In the authors’ implementation, an adjacent word adds one and a word two positions away adds half.\nSuppose we count four ice/solid observations out of eight total observations near ice, and one steam/solid observation out of eight near steam. The two probabilities are 4/8 and 1/8. Dividing them gives four. That tells us “solid” favors ice four to one. The fractions account for unequal neighborhood sizes.\n\nIf extra examples add unrelated words to the ice row, its total grows. Then four observations of “solid” represent a smaller fraction of its row even though the visible count stays four. Take a moment to distinguish the cell value from the row total. GloVe’s ratio argument starts with these normalized probabilities. The model it trains later works with the raw positive counts after taking their logarithms.",
+      heading: "Which observations count as neighbors?",
+      text: "Read “solid ice crystals.” For “ice,” add one mark for “solid” and one for “crystals.” A word two places away adds only half a mark under the authors’ rule. Repeat across the text and let each pair add to the same slot every time it appears.\nIn another invented example, the table gives “solid” four of eight marks for ice and one of eight for steam. Divide 4/8 by 1/8 to get 4. Add a different word to the ice row and its total changes, even though its solid count stays at four.",
       figure: {
         alt: 'An extra mention of solid changes the ice cell and the total for the ice row. The effect varies with the distance in the window.',
         label:'One extra “solid” near “ice”',min:0,max:2,step:1,value:0,h:291,
-        note: 'Invented counts. The extra pair adds 0.5 from two positions away or 1 when adjacent. All other context counts stay fixed.',
+        note: "Invented co-occurrences. A new “solid” contributes 0.5 at distance two or 1 when adjacent. The extra weight enters the pair’s count and its row total.",
         readout:v=>{const add=[0,0.5,1][v];return `P(solid | ice) = ${4+add}/${8+add} · prior count for steam stays 1/8`;},
         draw: (v, g) => {
           const {text, line, tag,flow} = g, add=[0,0.5,1][v];
@@ -56,12 +56,12 @@ export default {
       }
     },
     {
-      heading: 'Fit small vectors to a big table',
-      text: "GloVe trains two vectors, or lists of adjustable numbers, for each word. One describes “ice” as a target. The other describes “solid” as a neighbor. Multiply matching entries and add the products, then add two learned offsets that can account for overall word frequency.\nThe result should predict the **log count**. A logarithm squeezes the range of values. Counts 1, 4, and 100 become approximately 0, 1.39, and 4.61. Suppose the ice target vector is [1, 0.5], the solid neighbor vector is [0.5, 1], and both offsets are zero. Their prediction is 1, short of the desired 1.39 by about 0.39.\n\nIn the toy calculation the two products are 1 × 0.5 and 0.5 × 1, giving 1 before the offsets. This is a **dot product**. If the second coordinate for “ice” rises by 0.1, its neighbor’s second coordinate is 1, so that change raises the score by 0.1. The same ice coordinate also affects comparisons with other neighbors.",
+      heading: "What makes a good prediction for one cell?",
+      text: "To predict an ice/solid count of 4, look up one row of numbers for “ice” in its role as a target and one for “solid” in its role as a neighbor. Such rows are also called vectors. They are two different sets of learned numbers. In the toy cell, take [1, 0.5] and [0.5, 1]. Multiply and sum entrywise: 1 × 0.5 + 0.5 × 1 = 1. Add the two learned offsets, set to zero here.\nGloVe makes large counts easier to compare by taking the natural logarithm, written ln. For instance, multiplying a count by two always adds the same amount to its logarithm. For a count of 4, the **log count** is ln(4) ≈ 1.386 and the score is short by about 0.386. Change the second ice coordinate to 0.6. This cell gets another 0.1, while other cells using that same ice coordinate can also change.",
       figure: {
         alt: 'Change one vector coordinate so its dot-product prediction moves toward or away from the observed log count.',
         label:'Second coordinate of “ice” in tenths',min:0,max:15,step:1,value:5,h:247,
-        note: 'Toy arithmetic for one cell with observed count 4. The other three vector entries and both offsets stay fixed.',
+        note: "Toy dot product and offsets for one observed pair. Only the second ice coordinate moves.",
         readout:v=>`Predicted ${(0.5+v/10).toFixed(2)} · target ln(4) ≈ 1.39 · squared miss ${((0.5+v/10-Math.log(4))**2).toFixed(3)}`,
         draw: (v, g) => {
           const {text, tag, line, circle} = g, pred=0.5+v/10, x=n=>71+242*n, target=Math.log(4);
@@ -73,13 +73,13 @@ export default {
       },
     },
     {
-      heading: 'Give repeated observations more weight',
-      text: "A word can appear near “ice” by chance. GloVe gives pairs with few observations less weight in training. For our ice/solid count of 4, the weight is about 0.09. Square the miss of about 0.39 and multiply by 0.09. That pair adds roughly 0.014 to the training error. Training updates shared word vectors to reduce errors across the table.\nSlide up to 100 observations and the weight reaches 1. It stays there for larger counts, and the model leaves zero-count cells out of the sum. The log scale controls what the model must predict. The weight curve controls how much to care about a miss.\n\nThe two transformations do different jobs. Taking the log of a large count makes the required score grow slowly, while assigning the pair a high weight still makes a miss matter. A rare pair can have a large difference between its fitted and observed values. Its low weight means a single rare event has less influence on the shared vectors.",
+      heading: "Does a rare pair deserve the same correction?",
+      text: "With count 4, Equation 9 gives weight (4/100) raised to 0.75, about 0.089. Multiply by the squared miss (1.386 − 1)² to get about 0.01335 from the toy pair. A higher count receives more weight up to 100 occurrences, where the weight becomes 1. A zero-count cell is omitted.\nThe log controls how far the target moves as the count grows, from 1.386 at count 4 to 4.605 at count 100. The separate weight decides how strongly a given miss changes training.",
       figure: {
         alt: 'The original GloVe weighting function rises as count increases up to 100 and stays flat after that. A dot marks the selected count.',
         label: 'Observed pair count', min: 1, max: 150, step: 1, value: 20,
         h: 260,
-        note: 'Recreated from Equation 9 and Figure 1. This curve sets the importance of an error, separately from the log count the model predicts.',
+        note: "The weighting curve is from Equation 9 and Figure 1. The count changes the fitted target and the importance of its error separately.",
         readout: v => `Error weight ${Math.min(1, (v / 100) ** 0.75).toFixed(2)}`,
         draw: (v, g) => {
           const {text, line, path, circle} = g;
@@ -96,19 +96,19 @@ export default {
       aside: {
         title: 'From a count to an error',
         formula: 'f(Xᵢⱼ) × (wᵢ · w̃ⱼ + bᵢ + b̃ⱼ − ln Xᵢⱼ)²',
-        body: 'Xᵢⱼ is the observed count for target i and context j. The dot product multiplies corresponding entries of the two vectors and adds them. The offsets bᵢ and b̃ⱼ can account for overall frequency. Training adds this weighted squared error for observed cells and leaves zero-count cells out.',
+        body: "The loss for a positive cell Xᵢⱼ subtracts log Xᵢⱼ from the target–context dot product plus its two biases, then squares and weights that miss. A target vector serves an entire row. A context vector serves its column.",
         ref: 'Equations 8–9'
       }
     },
     {
-      heading: 'Put the count table away and try an analogy',
-      text: "After training, the authors add each word’s two vectors to get one final vector for lookup. If the two lists for “ice” were [1, 0.5] and [0.2, 0.4], their sum would be [1.2, 0.9]. The count table helped train those numbers. To use the vector later, simply look it up.\nThe authors tested whether a move from one word to another carries across pairs. Take the vector difference from “Italy” to “Rome,” then add that change to “France.” If a search near the new point returns “Paris,” the analogy scores a point.\n\nWhen retrieving a candidate for the analogy, compare its direction with the direction of the calculated point. This is a useful check on whether country and capital offsets are similar across places. It is not a new count from the training corpus. A correct answer means the expected target was nearest under this particular vector calculation.",
-      after: 'In Table 2, with 300 entries per vector and training collections of six billion tokens, GloVe answered 71.7% of the analogy questions and the authors’ skip-gram answered 69.1%. The benchmark measures selected relationships with one-word answers. Each new occurrence of “ice” still gets the same vector even when it means adding frosting.',
+      heading: "How do the authors use the learned table?",
+      text: "Add a word’s target and context vectors to make one lookup row. If “ice” came out as [1, 0.5] and [0.2, 0.4], store [1.2, 0.9]. To test a relationship, calculate the direction from “Italy” to “Rome” and add it to “France.” Rank the nearby words in angle. The benchmark gives credit if the expected “Paris” wins.\nAt six billion tokens and 300 dimensions, Table 2 reports 71.7% overall on the analogy set for GloVe versus 69.1% for the authors’ skip-gram run. That score measures these chosen relationships. Looking up “ice” still returns the same row when the word describes frosting.",
+      after: "To answer the word puzzle, the program needs just the rows it learned. The original table of nearby word counts can stay closed.",
       figure: {
         alt: 'Compare accuracy on semantic and syntactic analogies, or view the combined accuracy, for three embedding methods.',
         label:'Analogy question type',min:1,max:3,step:1,value:1,h:245,
         readout:v=>['Combined · GloVe leads at 71.7%.','Meaning and facts · GloVe leads at 77.4%.','Grammar · CBOW leads narrowly at 67.4%, with GloVe at 67.0%.'][v-1],
-        note: 'Three reported results from Table 2 with the same corpus size and vector length. Bar lengths share a 0–100% scale.',
+        note: "Reported analogy accuracy for the matching corpus size and vector width in Table 2.",
         draw: (v, g) => {
           const {text, rect} = g;
           let svg = text(22, 28, ['All analogies','Meaning and facts','Grammar'][v-1], 25, '#202238', 700, 'start');
@@ -123,8 +123,8 @@ export default {
     }
   ],
   check: {
-    question: '“Cloud” appears 20 times near “ice” out of 100 total observations and 40 times near “steam” out of 200. Which target does it favor? What if a different pair has just one observation?',
-    answer: "It favors neither. Both probabilities are 20%, for a ratio of one. A once-observed pair has a small training weight because that count gives little evidence.\n\nThe arithmetic is 20 ÷ 100 = 0.2 and 40 ÷ 200 = 0.2. The raw counts differ because the two rows contain different amounts of context. Dividing the two equal rates gives one, and taking the log of that ratio gives zero. For a separate pair observed once, its count affects both its log target and its small training weight."
+    question: "“Cloud” occurs near “ice” 20 times out of 100 weighted observations, and near “steam” 40 out of 200. Does it distinguish them? If steam’s row grew to 400 while its cloud count stayed 40, which way would the clue point?",
+    answer: "At first both rates are 20%, giving a ratio of one. In the larger steam row its rate is 10%, while ice remains at 20%. The ratio ice to steam becomes two. The raw steam count is still greater, but the normalized clue now favors ice."
   },
-  takeaway: 'GloVe learns compact word vectors by fitting pair counts collected across an entire corpus.'
+  takeaway: "GloVe counts nearby words, then learns compact rows that fit the logarithms of those counts, giving some word pairs more weight. A useful clue has a different frequency around one word than around another."
 };

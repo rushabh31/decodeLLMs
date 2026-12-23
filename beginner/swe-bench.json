@@ -1,0 +1,22 @@
+{
+  "start": "A doorbell works only if you press hard. A repairer makes it ring at the lightest touch. Is the repair finished?",
+  "change": "Try a gentle tap. It rings. Then press firmly as before. Suppose the bell now jams and keeps ringing. The repair solved the original complaint but broke something that used to work.",
+  "idea": "SWE-bench grades software repairs with two groups of tests. One checks the reported problem. The other checks behavior the change was supposed to preserve.",
+  "question": "What if the old firm press still works but the gentle tap stays silent?",
+  "answer": "The old behavior survived, but the reported problem remains. A successful repair needs both groups to pass.",
+  "visual": [
+    "Press hard to ring",
+    "Test a light tap",
+    "Test a firm press"
+  ],
+  "why": "An AI can suggest a change to a program that looks sensible and still leaves it broken. How do you check the repair?",
+  "finding": "The team recreated 2,294 real software problems. In one comparison, the computer could insert Claude 3 Opus’s proposed edits on 46.56% of tasks. Only 3.79% of tasks passed the required tests.",
+  "limit": "These were selected problems from twelve projects using the Python programming language. The scores describe the systems tested at that time.",
+  "evidence": "paper-3",
+  "cues": [
+    "Start with the version that still breaks.",
+    "Check both rows after the change.",
+    "Which words might lead to the right file?",
+    "Find a repair that breaks an old test."
+  ]
+}

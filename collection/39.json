@@ -4,13 +4,13 @@
   "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
   "authors": "ByteDance Seed, Tsinghua AIR, The University of Hong Kong and SIA-Lab",
   "concept": "Reasoning policy optimization",
-  "headline": "How do you keep a model exploring?",
-  "intro": "A math tutor sees six practice answers to one puzzle. Sometimes all six succeed, or all six miss. Neither set shows which answer a model should prefer. DAPO changes how reasoning practice is sampled and scored so training gets more meaningful comparisons.",
+  "headline": "Which sampled math answers are worth turning into a training update?",
+  "intro": "DAPO trains from groups of answers to one question. It keeps groups with both successes and failures, gives some successful changes more room, and treats a response that hits the length limit separately.",
   "sections": [
     [
       "Keep the questions that yield mixed results",
-      "Start with a toy problem about splitting 24 books among six shelves. A model samples four attempts. A group with rewards [1, 1, 0, 0] distinguishes successful replies from unsuccessful ones, while [1, 1, 1, 1] provides no relative ranking. Decoupled Clip and Dynamic Sampling Policy Optimization, or DAPO, keeps questions whose rollouts include at least one correct and one incorrect answer, and keeps collecting until the training buffer is full.\n\nA model begins from the same shelf question and samples several **rollouts**, or complete attempts. Some use division and report four books per shelf. Others arrive at a different total through an arithmetic slip. The group-relative method compares the reward for each attempt with the others for that question. The invented rewards of one and zero make the contrast easy to draw. The report uses a pass-or-fail correctness rule with positive and negative outcomes.\n\nIf every sample succeeds, every reward is equal. Generating four more correct explanations can use time while giving the policy no relative reason to favor any of them. A **training buffer** holds groups while enough useful comparisons are collected. DAPO sidesteps the tied group and continues sampling until the buffer has the targeted number of groups with mixed outcomes.",
-      "The rule filters groups rather than keeping only successful answers. The unsuccessful attempts are the useful contrast inside a retained group.",
+      "Try four solutions to putting 24 books on six shelves. Two say four books per shelf and two miss. Mark correctness [1, 1, 0, 0]. These are yes-or-no flags. The paper’s reward rule instead gives +1 to a correct reply and −1 to an incorrect one. A group with identical rewards gives no relative contrast. DAPO gathers extra prompts and keeps whole mixed groups to fill the training batch.",
+      "A mixed group lets the trainer compare better and worse answers to the same question.",
       "filter",
       [
         "All correct",
@@ -18,15 +18,15 @@
         "Mixed group"
       ],
       [
-        "A uniformly correct answer group gives no useful relative ranking signal.",
-        "An entirely wrong group also lacks an answer that earns a stronger reward.",
-        "Save a group with both correct and incorrect attempts for training."
+        "An all-right group has equal grades.",
+        "An all-wrong group also has equal grades.",
+        "Keep a group that contains successful and unsuccessful tries."
       ]
     ],
     [
       "Give a promising rare token room to grow",
-      "A probability ratio compares the current policy with the older model that generated an attempt. Original symmetric clipping restricts the gain for sufficiently large increases and decreases by equal amounts. DAPO lets the upper cutoff rise while keeping the lower cutoff fixed. This gives a rare token in a strong answer more room to become probable before the objective stops rewarding further growth.\n\nA **policy** is the model’s probability rule for choosing which piece of text to write next. During one update, retain the old probability of the sampled token so it can be compared with the new probability at the same place in the reply. If an uncommon but useful “divide” increases from 20% to 25%, the current-to-old ratio is 1.25.\n\n**Clipping** limits how much some changes to the ratio improve the number the learner is optimizing. With the old upper limit of 1.20 in the example, a positively scored token already stopped earning more credit by 1.25. The new upper limit of 1.28 can still credit that increase. The lower side stays at 0.80 in the reported setup, so this change is designed to make profitable upward moves more available without loosening both sides.",
-      "The reported lower and upper clipping offsets are 0.20 and 0.28. A positively advantaged ratio of 1.25 is beyond the old symmetric upper limit but within the new one.",
+      "The model may learn to use a rare piece of text, called a token, more often when it appears in a successful answer. Divide its chance under the changing model by its chance under the model that supplied the sample. The resulting ratio measures the size of the change. DAPO raises the upper ratio where a useful increase can still help the training score while leaving the lower bound fixed.",
+      "A higher upper boundary gives a useful increase more room.",
       "route",
       [
         "Ratio 1.00",
@@ -34,15 +34,15 @@
         "New 1.28"
       ],
       [
-        "Start from a token with the same probability in both policy snapshots.",
-        "A symmetric offset of 0.20 clips the reward gain above 1.20.",
-        "Moving the upper limit to 1.28 preserves the gain from further growth."
+        "At ratio 1.00 the piece has the same chance in both model versions.",
+        "The earlier rule rewards an increase only up to 1.20.",
+        "The new example gives room up to 1.28."
       ]
     ],
     [
       "Tell a long response from a cut-off one",
-      "If the generator has a hard token limit, a promising solution can end before stating its answer. Treating it as an ordinary error can teach the wrong lesson. DAPO experiments first with discarding the loss of truncated replies, then with a gradual negative reward near the length limit. This makes excessive length part of the feedback before the hard cutoff arrives.\n\nOne **token** is a small piece of text generated by the model. An answer can run out of allowed tokens halfway through spelling out the final result. A checker that looks for a complete number cannot credit a correct number that the model never got to state. If a model repeatedly receives a failure label in that situation, the training signal can blur the difference between a bad mathematical choice and an unfinished response.\n\nA soft length penalty introduces another clue. The learner can see a gradually lower reward as it uses more of the tail of the generation budget. Shorten a needless repetition and it can avoid some of that penalty without changing its result. The paper first isolates the effect of skipping truncated samples before introducing the softer length-aware rule.",
-      "The reward still checks the final answer. A long but correct response can lose some reward if it enters the soft penalty interval.",
+      "A solution can reach the final allowable token before it writes its answer. That is different from finishing with a mistaken number. The loss is the error score training tries to make smaller. The authors test leaving cut-off replies out of that score. They also test a penalty that grows as replies pass a normal length. The hard cutoff still sets the limit, while the increasing penalty gives feedback before it is reached.",
+      "A long reply can lose points before hitting the absolute writing limit.",
       "route",
       [
         "Safe length",
@@ -50,15 +50,15 @@
         "Hard cutoff"
       ],
       [
-        "A reply ending below the soft interval receives no extra length penalty.",
-        "The penalty rises gradually as the answer uses more of its reserved buffer.",
-        "At the maximum generation length, an unfinished response can be cut off."
+        "Inside the normal length there is no extra penalty.",
+        "Past the normal length the penalty grows.",
+        "At the hard limit, the system cuts off generation."
       ]
     ],
     [
       "Average over tokens rather than whole answers",
-      "Suppose one retained reply has two tokens and another has eight. If you average each reply first and then average the replies, one token in the short reply has four times the weight of a token in the long reply. DAPO averages the loss over all ten tokens, so each gets the same weight before its advantage and clip terms.\n\nStart by giving each reply half the weight. Within that half, a token in the two-piece response receives one quarter of the group total, while a token in the eight-piece reply receives one sixteenth. The longer reply uses four times as much text but cannot contribute more total weight. Under the new method, divide the sum of all the token contributions by ten. Now each token occupies one tenth of the group before the objective accounts for whether the response was better or worse than its peers.",
-      "The longer answer now contributes more total weight. This lets repetitive tokens in a long weak response affect training instead of having their impact diluted by the per-answer mean.",
+      "A two-token and eight-token answer have ten tokens between them. Averaging per reply gives each response 50%, so the two tokens get 25% each and the eight only 6.25% each. A single mean across ten tokens gives each one 10%. The content and length of the longer answer now influence more of the loss.",
+      "Equation 12 averages over tokens. Their advantages and clipped ratio terms can still differ.",
       "merge",
       [
         "2 tokens",
@@ -66,17 +66,17 @@
         "One mean"
       ],
       [
-        "The short reply contributes two token losses with their individual policy terms.",
-        "The longer reply contributes eight token losses to the same group pool.",
-        "Divide the combined sum by ten rather than giving the replies equal weight."
+        "Start with two retained replies of different lengths.",
+        "Compare response-wise averages with one mean over all tokens.",
+        "Apply the token-level update to the resulting weights."
       ],
       6,
       "§3.3, Equation 12 and Figure 4"
     ],
     [
       "Match the reward implementation to the math data",
-      "The paper uses a curated math training set with answers converted into integer form so checking is straightforward. A generated reply is sampled with a fixed budget, and its final answer is checked for equivalence. The training setup uses 512 prompts and 16 replies per prompt, with additional sampling if filtering leaves too few usefully mixed groups.\n\nAn integer is a whole number, such as the answer four for the toy shelves. Checking whether two extracted integers match is easier than deciding if two handwritten-looking algebraic expressions are mathematically equivalent. The training set reformulates some problems so the solution yields an integer even when getting there involves several operations. The easier answer comparison gives a more reliable automatic reward. It still needs a careful extraction procedure so that a number in the middle of the derivation is not mistaken for the answer.",
-      "The max generation length in the reported setup is 20,480 tokens, including a 4,096-token soft penalty buffer. The length process is specific to the training setting.",
+      "DAPO-Math-17K reformulates problems so integer final answers can be checked reliably. The reported rollout samples 16 answers per prompt and seeks a batch of 512 usable prompts. Dynamic sampling continues generating when filtering leaves fewer mixed groups. Training relies on the checker clearly identifying both correct and incorrect outcomes.",
+      "A standardized answer convention helps the automatic reward align with the problem’s intended solution.",
       "flow",
       [
         "Math prompt",
@@ -84,17 +84,17 @@
         "Fill buffer"
       ],
       [
-        "Present the policy with a math question paired with a verifiable integer answer.",
-        "Generate multiple attempts to expose differences in outcome for this question.",
-        "Check replies and keep rolling out groups until the buffer is filled."
+        "Use a prompt with a checkable integer answer.",
+        "Generate and grade multiple attempts.",
+        "Use filtering to populate the group buffer."
       ],
       8,
       "§§3.5, 4.1, training details"
     ],
     [
       "Follow the successive changes on AIME",
-      "Table 1 starts with 30% accuracy on the 2024 American Invitational Mathematics Examination, or AIME. That run applies the basic Group Relative Policy Optimization (GRPO) method to the Qwen2.5-32B base model. Adding overlong filtering reaches 36. After including the clipping change, soft length punishment and token-level loss, the score is 42. The final configuration adds dynamic sampling and reaches 50 when performance is averaged across 32 evaluations.\n\nTable 1 is a **cumulative ablation**, a series of comparisons where each row adds another design choice on top of the preceding ones. The rise after adding the buffer depends on the clipping, loss and length settings already in force. It would take another experiment to isolate its effect alone. Averaging over 32 evaluations reduces sensitivity to one round of sampled answers. It is different from taking 32 generated solutions and voting for the most frequent on each problem.",
-      "The table adds changes cumulatively, so the increase after each step is tied to the earlier settings and order. The reported DeepSeek comparison scores 47.",
+      "The AIME 2024 avg-at-32 table begins at 30 for naive GRPO on Qwen2.5-32B Base. Overlong filtering lifts it to 36. The cumulative setting through clipping, soft length shaping and token-level loss reaches 42. Adding dynamic sampling rounds out the full setup at 50. The results measure combined stages of the recipe.",
+      "Read the cumulative row labels and keep avg-at-32 distinct from a vote or a test with one draw.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Full DAPO"
       ],
       [
-        "Naive GRPO scored 30 on the reported AIME 2024 evaluation.",
-        "The cumulative configuration including token-level loss scored 42 using the same metric.",
-        "Adding dynamic sampling brought the final run to 50 averaged over 32 evaluations."
+        "The reported naive GRPO baseline gets 30.",
+        "The run through token-level loss gets 42.",
+        "Full DAPO with dynamic sampling gets 50."
       ],
       9,
       "§4.2, Table 1"
     ],
     [
       "Check exploration with training traces",
-      "Entropy measures spread in the model’s token probabilities. The paper examines what happens when distributions become very peaked behaviorally, leaving fewer varied responses and fewer useful group comparisons. Figures 2 and 3 track entropy and clipping during training. Giving promising tokens more room to gain can help exploration, while aggressive reward shaping and unhealthy long outputs can push the trace in different directions.\n\nA distribution is peaked when most of its probability is concentrated on one outcome. If the model almost always writes the same beginning to the bookshelf answer, sample groups resemble one another and can stop revealing better alternatives. Higher **entropy** spreads chance across more continuations. That can encourage useful alternatives, but an excessively spread distribution can also produce disorganized answers. Track whether changing entropy helps the actual accuracy and reply quality before treating the trace as a measure of progress.",
-      "Higher entropy alone does not signal better reasoning. The study tracks accuracy, lengths and reward together to judge whether variation is productive.",
+      "Low token entropy means most probability is crowded into a few options. Groups with nearly identical completions can leave little useful variation. The paper follows entropy and clipping traces during training to understand that failure mode. Added exploration can help find more varied answers, while poor long generations can also waste much of the budget.",
+      "The trace shows how probability spread changes during optimization rather than answer accuracy by itself.",
       "route",
       [
         "Token spread",
@@ -127,19 +127,19 @@
         "Test trend"
       ],
       [
-        "Monitor how concentrated the policy’s token choices become while the model learns.",
-        "Check whether the sampled groups still contain both successful and unsuccessful answers.",
-        "Compare those training signals with benchmark accuracy before interpreting exploration as progress."
+        "Observe the baseline’s probability spread during training.",
+        "Compare how the clip change affects exploration.",
+        "Check the resulting behavior alongside response length and task score."
       ],
       5,
-      "§§3.1–3.2, Figure 3"
+      "§§3.1–3.3, entropy analysis and Figure 3"
     ]
   ],
   "aside": [
-    "Calculate a soft length penalty",
-    "With a nominal limit of 16,384 tokens and a 4,096-token buffer, a reply of 18,432 tokens is halfway through the buffer. Equation 13 adds a penalty of −0.5 at that length."
+    "What penalty applies halfway through the length buffer?",
+    "The nominal limit is 16,384 generated tokens and the buffer is 4,096. A response of 18,432 uses 2,048 extra tokens, half the buffer, adding −0.5 to the toy reward under Equation 13."
   ],
-  "takeaway": "DAPO stabilizes long-answer reinforcement learning by preserving mixed comparisons, allowing more upward probability movement, and adjusting token and length weighting.",
+  "takeaway": "DAPO keeps comparisons that give the model a choice to learn from. It also changes how the trainer handles useful probability increases and answers that run long.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "Which practice drills give a useful comparison?",
-    "The coach sets aside drills everyone passed or everyone missed, and studies a drill where different approaches succeeded and failed.",
-    "Mixed results provide a comparison. DAPO uses it to decide how the current model should change."
+    "When do several practice replies show a teacher something new?",
+    "If every response is right or every response is wrong, comparing them gives little information about which solution worked.",
+    "Keep the questions with a mix of outcomes and inspect successful steps beside the failed attempts."
   ],
   "tile": [
     "filter",
@@ -175,13 +175,13 @@
       "Mixed"
     ],
     [
-      "Set aside universal success",
-      "Set aside universal failure",
-      "Practice with useful contrasts"
+      "Set aside the all-right group",
+      "Set aside the all-wrong group",
+      "Keep the mixed practice answers"
     ]
   ],
   "check": [
-    "Does dropping an all-correct group mean those replies were bad?",
-    "No. Every reply passed. They are dropped because group-relative feedback has no basis for favoring one reply over another in that group.\n\nThe whole group can be valuable evidence that the model already handles the question, even when it contains no contrast for a relative update. Once many easy prompts reach that point, sampling more mixed prompts can give the optimizer fresher comparisons without calling the correct replies failures."
+    "A group has one correct and three wrong answers. Should the trainer throw away the wrong answers?",
+    "No. The three failures give the successful answer something to compare with. DAPO keeps the whole mixed group, including its useful differences."
   ]
 }

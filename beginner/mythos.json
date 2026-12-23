@@ -1,0 +1,23 @@
+{
+  "start": "A greenhouse alert says “check tonight.” You want to know whether to cover the plants or fix the sensor.",
+  "change": "Read the displayed temperature and check it against another thermometer. Try the alert rule by hand. Then ask what would happen to the plants if you actually warmed the greenhouse.",
+  "idea": "Lipton asks what people want when they call a model interpretable, meaning they can make useful sense of its behavior. Checking how a score was calculated is one goal. Knowing what action would change an outcome is another.",
+  "question": "Suppose you can add the numbers and reproduce the alert. Does that tell you that the sensor reading is true?",
+  "answer": "No. It shows that the rule produced that score from the recorded number. You still need to check the measurement.",
+  "visual": [
+    "Check tonight alert",
+    "Test the thermometer",
+    "Replay the alert rule"
+  ],
+  "why": "A hospital or farm may ask what a prediction means before anyone takes action. People use the word “explanation” for answers to several different questions.",
+  "finding": "Lipton compared ways people explain automated predictions. His examples show why being able to repeat a score, finding a clue about one prediction, and knowing what will happen if you intervene are different goals.",
+  "limit": "The paper analyzes goals and methods. It provides no winning explanation from a controlled test.",
+  "evidence": "paper-1",
+  "cues": [
+    "Compare what goes into each greenhouse alert.",
+    "Move the temperature across the alert threshold.",
+    "Try two regions and compare the score change.",
+    "Separate the heater log from actual heat.",
+    "Choose a question and inspect the evidence."
+  ]
+}

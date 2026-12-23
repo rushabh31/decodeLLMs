@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Build a search score from the best match for each query token",
-      "text": "Suppose the query is “stuck valve” and two short manuals provide token representations. A ColBERT-style retriever compares each query token against every document token, selects the maximum similarity in that row and then adds the selected maxima. In manual A, “stuck” matches “jammed” at 0.90 and “valve” matches “pipe” at 0.35. In manual B, the best scores are 0.55 and 0.85. Predict which manual wins before adding.\n\nThe higher match for “stuck” in manual A cannot settle the ranking by itself. The query also asks about a valve. Manual B’s much stronger match for the valve makes its two-term sum come out ahead.",
+      "text": "For “stuck valve,” the best matches in toy manual A are 0.90 for “stuck” and 0.35 for “valve.” Their sum is 1.25. Manual B gets 0.55 and 0.85, giving 1.40.",
       "page": 5,
       "ref": "§3.1.2 · Multi-vector retrieval and MaxSim",
       "figure": {
         "label": "Which match to score",
         "alt": "Two manuals’ per-token matches are highlighted one query row at a time, then the totals are compared.",
-        "note": "Invented similarity scores. The method’s sum weights these two query tokens equally.",
+        "note": "The two query terms and similarity values are invented.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -35,11 +35,11 @@ export default {
         },
         readout(v){return ['Manual A has the stronger stuck match, 0.90 versus 0.55.','Manual B has the stronger valve match, 0.85 versus 0.35.','The sums are 1.25 and 1.40. Manual B is the stronger match overall.'][v-1];}
       },
-      "after": "A single-vector retriever instead compares one summary for each query and document. ModernBERT’s encoder supplies token features to either setting, while the downstream ranking rule determines how those features are used."
+      "after": "A has the strongest individual match to the symptom. B wins because its pair of best matches also covers the part. ColBERT-style retrieval sums one maximum per query token."
     },
     {
       "heading": "Keep three documents separate after removing padding",
-      "text": "A batch with three manuals of lengths two, three and four would have twelve slots if padded to the longest. An unpadded batch packs nine real tokens and retains boundaries at offsets 0, 2, 5 and 9. Variable-length attention uses those offsets so the last token of the first manual cannot read the first token of the next, despite sharing a contiguous buffer.\n\nAn offset records how many real pieces come before a boundary. The second manual starts at offset two and ends just before offset five. Those three places are the only keys its queries are allowed in this packed example.",
+      "text": "Three manuals have two, three and four tokens. A padded batch uses 12 slots. Pack their nine real tokens at offsets starting 0, 2 and 5 with a closing offset of 9. A query at index 3 reads keys at offsets 2 through 4 of the same manual.",
       "page": 3,
       "ref": "§2.1.2 · Unpadding and variable-length attention",
       "figure": {
@@ -68,17 +68,17 @@ export default {
           ]
         ],
         "captions": [
-          "A rectangular batch processes four slots per document if padding is kept.",
-          "Packing removes three blanks while preserving each document’s span.",
-          "When processing the first document, the offsets restrict its attention to its own two positions."
+          "Each document gets four slots in the padded batch.",
+          "Pack only the nine real tokens.",
+          "Queries from the first manual read its two slots only."
         ],
-        "note": "Invented lengths. The third frame highlights one mask region, rather than deleting the other documents."
+        "note": "The boxes count slots before and after packing and illustrate that one document’s queries stay local to its range."
       },
-      "after": "Padding removal happens before the embedding layer and can optionally be reversed when returning outputs. This saves token work through the stack rather than repeatedly packing and unpacking only around attention."
+      "after": "Offsets allow neighbors in the buffer to remain unrelated for attention. The final frame highlights only the first document’s eligible region."
     },
     {
       "heading": "Count pretraining time spent on long sequences",
-      "text": "The report says ModernBERT trains on 1.7 trillion tokens with a 1,024-token sequence length before extending its context. The next 250 billion tokens use 8,192-token sequences at a lower learning rate. A final 50 billion tokens use a decay schedule and a higher-quality mixture. This is sustained training at the long length, following much more earlier training at shorter length.\n\nThe learning rate controls the size of an update to the current weights. Lowering that rate during context extension lets new longer examples adjust the encoder without having to train a new one from scratch.",
+      "text": "Begin at 1,024-token inputs for 1.7T training tokens. The context extension uses 250B tokens at length 8,192 and a lower learning rate. A final 50B phase uses decay and a higher-quality mix.",
       "page": 4,
       "ref": "§2.2.3 · Context Length Extension",
       "figure": {
@@ -107,17 +107,17 @@ export default {
           ]
         ],
         "captions": [
-          "First train on 1.7 trillion tokens at length 1,024.",
-          "Increase the global RoPE distance scale and train on 250 billion long-context tokens.",
-          "Finish with 50 billion more tokens under the decay schedule."
+          "The shorter-context phase uses 1,700B tokens.",
+          "The extension phase adds 250B.",
+          "The final decay phase adds 50B."
         ],
-        "note": "Reported token counts in billions. This is a training allocation rather than a context ability score."
+        "note": "Bars count billions of pretraining tokens in each reported phase."
       },
-      "after": "Context extension changes the usable positional scale in global layers. It is paired with actual long examples, which lets those layers practice using distant clues."
+      "after": "Long inputs arrived late but still account for a substantial training stage. The different rates and sources make the parts of the recipe distinguishable as well as their sequence lengths."
     },
     {
       "heading": "Compare retrieval scores without changing the question",
-      "text": "On the Multilingual Long-Document Retrieval benchmark, or MLDR, ModernBERT-base scores 27.4 with single-vector retrieval after short-context training, 44.0 after tuning on the long retrieval task, and 80.2 in the separate multi-vector setup. GTE-en-MLM-base scores 34.3, 44.4 and 69.3 in the same three rows. Interpret each frame as an experiment with the same retrieval representation for both models rather than treating changes between tasks as a single tuning gain.\n\nNDCG@10 gives more credit when relevant documents appear near the top of the first ten results. The table can therefore favor a system that retrieves a similar set but places the truly relevant manuals higher on the list.",
+      "text": "MLDR reports ModernBERT-base and GTE-en-MLM-base at 27.4 and 34.3 under the short-trained single-vector condition. The long-tuned single-vector condition gives 44.0 and 44.4. Under multi-vector retrieval, the two get 80.2 and 69.3.",
       "page": 6,
       "ref": "§3.1.3 · Table 1",
       "figure": {
@@ -142,17 +142,17 @@ export default {
           ]
         ],
         "captions": [
-          "In single-vector out-of-domain retrieval, GTE leads on this benchmark.",
-          "Long-context retrieval tuning narrows the single-vector performance gap.",
-          "Using multi-vector retrieval changes the ordering, with ModernBERT leading."
+          "Short-trained single-vector retrieval gives 27.4 and 34.3.",
+          "Long-tuned single-vector retrieval gives 44.0 and 44.4.",
+          "The multi-vector comparison gives 80.2 and 69.3."
         ],
-        "note": "English MLDR NDCG@10 for the base models. The test ranks how well relevant documents are placed in the top ten."
+        "note": "Each frame keeps the ranking metric and the same retrieval setup for both models."
       },
-      "after": "The multi-vector setup costs more index storage and matching work. This is an evaluation of representation and ranking together, so its improvement does not follow solely from the encoder’s context length."
+      "after": "NDCG@10 rewards relevant manuals ranked near the top. The retrieval architecture changes between the single- and multi-vector conditions. Compare model choices within a row before discussing the effect of representation."
     },
     {
       "heading": "Explain why a variable-length batch is a different benchmark",
-      "text": "Table 2 measures fixed and variable input lengths on one RTX 4090. In the short fixed-length condition, original BERT-base reaches 180.4 thousand tokens per second against ModernBERT-base’s 148.1. In the short variable-length set, BERT gives 90.2 vs ModernBERT’s 147.3. Removing padding helps the latter retain much of its throughput when the batch includes many shorter documents.\n\nThe short variable-length benchmark is where unused rows can consume a larger fraction of the input work. The difference does not tell us exactly how much unpadding alone contributes because the models also have different layouts and kernels.",
+      "text": "Fixed short inputs give BERT-base 180.4 thousand tokens/s and ModernBERT-base 148.1. Variable short inputs give 90.2 and 147.3. Many shorter documents make rectangular padding comparatively expensive. A packed kernel saves work when the sequence lengths vary.",
       "page": 7,
       "ref": "§4.2 · Table 2",
       "figure": {
@@ -177,13 +177,13 @@ export default {
           ]
         ],
         "captions": [
-          "On fixed 512-token input, original BERT is faster in this test.",
-          "On variable short input, ModernBERT processes more real tokens per second.",
-          "In the large-model short variable-length runs, ModernBERT retains the same direction of advantage."
+          "BERT leads in the short fixed-length case.",
+          "ModernBERT retains almost its fixed throughput on the short variable input.",
+          "The short variable-input Large models give 27.2 for BERT and 52.9 for ModernBERT, in thousand tokens per second."
         ],
-        "note": "Reported thousands of tokens per second. The first two frames use base models and the last uses large models, all on short inputs."
+        "note": "Table 2 reports measured rates on an RTX 4090 with different input distributions."
       },
-      "after": "The supported maximum batch size differs across models. Published throughput combines the attention pattern, low-level kernels and the size of the batch that fits."
+      "after": "The layouts and kernels differ in other ways, so the fixed-to-variable change does not isolate exactly how much unpadding alone contributes."
     }
   ]
 };

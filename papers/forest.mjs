@@ -4,11 +4,11 @@ export default {
   authors: 'Leo Breiman',
   source: 'https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf',
   year: 2001,
-  intro: 'One decision tree sends a speckled apple to the reject bin. Another keeps it. How can pooling many such decisions make an apple sorter more reliable?',
+  intro: "One apple can look good by one rule and bad by another. Imagine using Breiman’s method to train several rules on different mixes of apples and combine their votes. Follow the training and vote for a firm apple with dry speckles.",
   sections: [
     {
-      heading: 'Ask several trees about one apple',
-      text: 'A **decision tree** asks a series of questions, such as whether an apple has a soft patch. Each answer sends the apple down a branch. When it reaches a leaf, the tree predicts a class such as keep or reject. Breiman’s **random forest** grows many trees and gives each one vote.\nA tree’s decision depends on which questions it was trained to ask and what examples reached its leaves. Take the apple with dry speckles, firm skin and a healthy weight. Two trees keep it and one rejects it. The forest keeps it.\n\nSet the vote control to show two trees. Firmness has voted to keep and speckles have voted to reject. Adding the weight-based tree breaks the tie. Each vote represents a complete walk through its own tree, so the forest can combine three sorts of evidence without demanding that they all ask the same first question.',
+      heading: "What sends this apple to the keep bin?",
+      text: "Ask the first rule whether the apple is firm. Yes sends it to keep. A rule built from yes-or-no questions, with a decision at the end of each route, is a **decision tree**. The second tree follows a different question. Dry speckles send it to reject. The third follows a weight question and votes keep, making the count 2 to 1.\nA real tree often follows several questions before its answer. The drawing gives each tree just one question so you can see where its vote came from.",
       figure: {
         alt: 'Three decision trees route the same apple to keep, reject and keep. The keep majority wins.',
         h: 262,label:'Votes cast so far',min:1,max:3,step:1,value:3,
@@ -33,12 +33,12 @@ export default {
             + text(320, 253, ['Keep leads 1 to 0','Tied 1 to 1','Keep wins 2 to 1'][v-1],22,v===2?'#6746ce':'#00796e')
         },
         readout:v=>['The firmness tree votes keep.','The speckles tree votes reject. The running vote is tied.','The weight tree votes keep. The final vote is two keep, one reject.'][v-1],
-        note: 'Toy trees shown with one question each. The bold branch marks the route taken by this apple.'
+        note: "Invented apple sorter. A bold branch follows the same apple through three separate trees."
       }
     },
     {
-      heading: 'Give the trees different practice sets',
-      text: 'Each tree draws a fresh set of training apples, putting the chosen apple back after every draw. This **bootstrap sample** can repeat one apple and skip another. At each split, the tree also gets a random shortlist of measurements and picks the best split from that list. A different shortlist at the next split gives other measurements a chance to help.\n\nCompare the draw lists for the first two trees. An apple drawn twice occupies two entries in that tree’s training sample, so its label can count twice in the score for a split. A skipped apple counts zero. Drawing anew for each tree changes where the training evidence accumulates, even if all trees start with access to the same original basket.',
+      heading: "Why doesn’t every tree learn the same questions?",
+      text: "Label five training apples A through E. To choose practice apples for the first tree, draw one and name it, then put it back before the next draw. The list A, A, C, B, E lets A count twice and leaves D out. A list made with a full round of replacement draws is a **bootstrap sample**. Change the tree in the diagram to see how the list changes.\nBreiman also limits the choice of questions at each fork. The tree gets a new short list of properties to try there, such as weight or firmness. Two trees can see different apples and have different questions available.",
       figure: {
         alt: 'For each toy tree, five draws are connected to the original apples by color. Apples never drawn are highlighted as out of bag.',
         label: 'Tree to inspect', min: 1, max: 4, step: 1, value: 1,
@@ -63,19 +63,19 @@ export default {
             + text(404, 225, 'Outlined apples are out of bag', 22)
         },
         readout: v => 'Out of bag · ' + ['D', 'A and E', 'B', 'D'][v - 1],
-        note: 'Toy bootstrap samples. Change the tree to see which of the five apples it missed.'
+        note: "Invented draws. A repeated letter counts toward training each time it appears. A letter missing from the list is out of bag for that tree."
       },
-      after: 'Tree 1 never saw apple D, so we can ask it to classify D and compare its vote with D’s known label. Tree 2 did see D, so its vote does not count for that check. Repeating this rule over the whole forest gives each training apple a small test committee.',
+      after: "For D, keep the predictions of the trees that missed it and compare them with D’s recorded label. This **out-of-bag** test lets the forest assess a case using the trees that never saw it.",
       aside: {
         title: 'Why do trees miss about a third?',
         formula: 'P(out of bag) = (1 − 1/n)ⁿ ≈ 0.368',
-        body: 'With n training apples and n draws, one apple is missed on a given draw with probability 1 − 1/n. Multiply that probability across the draws. For large n, the result is about 37%. The forest can test each training apple using only the trees that missed it, then count how often those votes are wrong.',
+        body: "An apple has a chance of 1 − 1/n of being skipped on one draw. Because we replace each draw, the chance it is skipped n times is (1 − 1/n)ⁿ. It approaches 36.8% as the number of apples grows.",
         ref: 'Section 3.1'
       }
     },
     {
-      heading: 'Follow one bootstrap sample through a split',
-      text: 'Follow tree 1’s five draws, A, A, C, B and E. A and C are firm, and both have keep labels. B and E are soft, with reject labels. Firmness divides the sample into two groups with no mixed labels. Speckles divide it differently. A is clean, so the clean group has two keep votes. C, B and E have speckles, giving that group one keep and two reject votes.\n\nTrace the new apple through the firmness branch and then the speckles branch. It reaches leaves with different histories: all keep training examples in one, and a reject majority in the other. Both leaves are formed from the same bootstrap sample. It was the candidate question that changed, showing why random feature choice matters alongside random sampling.',
+      heading: "Why would a tree split on speckles?",
+      text: "Read tree 1’s bootstrap sample as five counted labels. A appears twice, C once, B once and E once. Firmness sends A, A and C to one side, all keep, and B and E to the other, both reject. Speckles send the two copies of A to a clean, keep leaf. C, B and E land together on the speckled side with one keep and two rejects.\nOur new apple is firm and speckled. Click through both questions before you look at the votes. Firmness takes it to three keep examples. Speckles takes it to the mixed leaf where reject wins.",
       figure: {
         alt: 'The same five training draws are sorted by firmness or speckles. Each leaf’s practice labels determine its vote for the new apple.',
         label: 'Split to try', min: 1, max: 2, step: 1, value: 1,
@@ -102,13 +102,13 @@ export default {
             + text(320, 255, v === 1 ? 'Firm, speckled apple → keep' : 'Firm, speckled apple → reject', 23, '#6746ce')
         },
         readout: v => v === 1 ? 'By firmness, the firm leaf has three keep labels.' : 'By speckles, the speckled leaf has one keep and two reject labels.',
-        note: 'A toy one-question tree. Green circles are known keep labels and pink circles are reject labels. Bold marks the new apple’s route.'
+        note: "Toy training data. Green marks keep and pink marks reject. The heavy branch shows where the new apple lands in each split."
       },
-      after: 'If both options are available, the cleaner split is firmness. If only speckles is offered, that split can win instead. Our firm, speckled apple therefore gets different votes. In a deeper tree, a leaf can keep splitting while useful choices remain.'
+      after: "Click firmness again and count the mixed groups. There are none. If the tree is allowed to try both questions, it can choose firmness because each group agrees on an answer. If it can try only speckles, it learns a different rule from the same apples."
     },
     {
-      heading: 'A majority helps when errors differ',
-      text: 'If every tree mistakes speckles for bruising, a larger forest will repeat the mistake. Trees trained with different data and split options can make different errors. An ensemble improves most when individual trees are reasonably good and their errors do not line up.\nBreiman links test error to both the strength of the trees and **correlation**, a measure of how their votes tend to move together. His sonar experiment in Figure 1 shows strength leveling off while correlation keeps rising as more measurements are allowed at each split.\n\nMove from three votes to five. The two incoming votes both say reject, so a two-to-one keep lead becomes a two-to-three loss. Move again to seven and the extra keep votes restore that label. More trees stabilize voting over time under the sampling assumptions, but each finite addition can still move a close result in either direction.',
+      heading: "When does another vote help?",
+      text: "At three votes keep leads 2 to 1. Count the next two trees. Both reject, flipping the decision to 2 to 3. At seven, two more keep votes put keep ahead again. As more trees vote, one more vote makes a smaller difference to the overall share. The paper builds each new tree with a fresh random draw. A particular close vote can still change with the next draw.\nIf all the trees rely on the same misleading cue, their errors move together. Figure 1 shows the trade-off on sonar: giving each node more candidate features initially builds stronger trees, then strength levels off while correlation continues rising.",
       figure: {
         alt: 'As votes are added for a toy apple, the keep and reject totals change and the majority can switch.',
         label: 'Number of trees voting', min: 1, max: 7, step: 2, value: 3,
@@ -138,12 +138,12 @@ export default {
           const keep = [1, 0, 1, 0, 0, 1, 1].slice(0, v).reduce((total, vote) => total + vote, 0)
           return keep + ' keep and ' + (v - keep) + ' reject. ' + (keep > v / 2 ? 'Keep wins.' : 'Reject wins.')
         },
-        note: 'Illustrative votes for one apple. The winner can switch as you add trees.'
+        note: "Invented votes for one apple. Follow which votes change the leader. Figure 1 reports the feature-budget trade-off separately."
       }
     },
     {
-      heading: 'How did the forest do on real data?',
-      text: 'Table 2 reports 3.4% test error for the selected forest on vowel recognition and 15.9% on sonar classification. The comparison method AdaBoost, which builds trees by emphasizing earlier mistakes, reached 4.1% on vowels and 15.6% on sonar.\nBreiman averaged results over 100 runs with fresh 10% test sets for these data. Which method did better depended on the task. The forest compared two shortlist sizes and used its out-of-bag measurements to choose between them, leaving the held-out test sets for evaluation.\n\nTranslate the vowel comparison into an expected error count for the same sample size. A reduction of 0.7 percentage points is about seven fewer errors per thousand predictions. On sonar the direction reverses, though the change is only three per thousand. Those are useful interpretations of the averages, while the datasets and repeated-split procedure still determine what counts as a comparable result.',
+      heading: "Which errors fell on test data?",
+      text: "On the vowel data in Table 2, the selected Forest-RI variant missed 3.4% of held-out cases on average, compared with AdaBoost’s 4.1%. Think of 34 versus 41 errors per thousand predictions at those rates. On sonar the corresponding rates were 15.9% and 15.6%, a three-per-thousand gap in the other direction.\nBreiman averaged 100 runs with fresh 10% test sets for these smaller datasets. The forest used out-of-bag votes on the training cases to choose between two feature shortlist sizes. The held-out test sets then gave a separate comparison.",
       figure: {
         alt: 'A dot plot compares lower-is-better test errors for forests and AdaBoost on vowels and sonar.',
         h: 252,label:'Dataset to compare',min:1,max:2,step:1,value:1,
@@ -165,13 +165,13 @@ export default {
             }).join('')
         },
         readout:v=>v===1?'Vowel recognition: forest 3.4%, AdaBoost 4.1%. Forest is lower by 0.7 percentage points.':'Sonar: forest 15.9%, AdaBoost 15.6%. AdaBoost is lower by 0.3 percentage points.',
-        note: 'Test error on two datasets from Table 2. The paper used 100 trees for Forest-RI and 50 for AdaBoost in these comparisons.'
+        note: "Reported Table 2 test error. Forest-RI uses 100 trees and AdaBoost uses 50 in these runs. Points farther left mean fewer errors."
       }
     }
   ],
-  takeaway: 'A random forest makes one prediction from trees that see different examples and try different questions.',
+  takeaway: "A forest combines the votes of many question trees. Giving them different practice samples and different choices of questions helps them make different mistakes.",
   check: {
-    question: 'Which trees can make a prediction for apple D without having trained on it?',
-    answer: 'Use only the trees that missed D in their bootstrap draws. Their majority vote gives its out-of-bag prediction.\n\nIn the illustrated draws, trees 1 and 4 skipped D, so their votes form its test committee. A tree can skip D and still train on many other apples from the same basket. Leave out the trees that did see D when you check its answer against the known label.'
+    question: "Trees 1 and 4 skipped D, and vote keep and reject respectively. Trees 2 and 3 both trained on D and vote keep. What can the forest report about D’s out-of-bag prediction?",
+    answer: "Only trees 1 and 4 qualify. Their votes tie, so an out-of-bag prediction for D needs a tie rule or more eligible votes. Counting trees 2 and 3 would break the tie using trees that saw D’s label in training. The full forest’s prediction and this internal test are two different uses of the votes."
   }
 }

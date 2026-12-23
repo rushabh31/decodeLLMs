@@ -1,0 +1,24 @@
+{
+  "title": "Which readings move the common start?",
+  "kind": "chain",
+  "labels": [
+    "Copy shared start",
+    "Adapt to harbor",
+    "Score new peak",
+    "Update shared"
+  ],
+  "details": [
+    "Toy amplitude 2",
+    "Harbor B: 2 → 2.5",
+    "Squared miss 2.25",
+    "2 → 2.5625 from both"
+  ],
+  "caption": "Each harbor first changes its own copy using practice readings. The shared update uses the held-out errors of both copies and differentiates through how their inner steps depended on the start.",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page": 2
+}

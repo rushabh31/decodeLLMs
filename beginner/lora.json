@@ -1,0 +1,23 @@
+{
+  "start": "Your class shares one map. The lunch crew needs a route to the kitchen, and the sports team needs a route to the field.",
+  "change": "Keep the map on the wall and draw each new route on a small clear sheet. Clip on the sheet for the job you are doing. Swap sheets to get the other route.",
+  "idea": "LoRA keeps the original learned numbers and adds a small correction for each job. This small add-on is called an adapter. The correction passes through a narrow middle so it uses fewer adjustable numbers.",
+  "question": "If you take off the kitchen sheet, do its markings still affect the map?",
+  "answer": "No. The original is available without that sheet. The field crew can add its own route.",
+  "visual": [
+    "One shared map",
+    "Clip on lunch route",
+    "Swap for field route"
+  ],
+  "why": "Teaching a large text model a new job can mean updating billions of numbers and keeping a new copy for each job. That makes it expensive to serve several jobs with the same starting model.",
+  "finding": "Hu and colleagues tested small add-on corrections while holding the original model fixed. In one GPT-3 comparison, training needed about 350 GB of working memory with their method versus 1.2 TB when changing the whole model.",
+  "limit": "The add-on still needs the original model to run, and a very small correction cannot represent every change a task might need.",
+  "evidence": "paper-3",
+  "cues": [
+    "See the original path and the added path.",
+    "Change the second number. What flips sign?",
+    "Count the adjustable numbers on each side.",
+    "Switch jobs and check which branch changes.",
+    "Compare how many numbers each setup trains."
+  ]
+}

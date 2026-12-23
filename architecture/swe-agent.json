@@ -1,0 +1,25 @@
+{
+  "title": "How does an edit become the next observation?",
+  "kind": "update",
+  "labels": [
+    "Repository issue",
+    "Search and view",
+    "Edit and check",
+    "Tool observation"
+  ],
+  "details": [
+    "Meters labeled as km",
+    "Find formatter call",
+    "Lint or roll back",
+    "Show touched lines"
+  ],
+  "caption": "The invented formatting repair cycles through actions and scoped feedback. A syntax problem can restore the previous file before another attempt, while a behavioral test still determines whether the edit fixed the bug.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 4,
+  "bridge": "append tool observation"
+}

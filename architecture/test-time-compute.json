@@ -1,0 +1,24 @@
+{
+  "title": "Where can one fixed inference budget go?",
+  "kind": "choice",
+  "labels": [
+    "Frame problem",
+    "Revise a draft",
+    "Start new drafts",
+    "Verify and select"
+  ],
+  "details": [
+    "Same input and budget",
+    "Repair a sign error",
+    "Try another setup",
+    "Check both constraints"
+  ],
+  "caption": "The invented frame problem can receive more revisions or more independent starts. The first option needs useful work to build on, while the second relies on a verifier that can find a good result in the pool.",
+  "steps": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "page": 2
+}

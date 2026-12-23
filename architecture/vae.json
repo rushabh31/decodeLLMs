@@ -1,0 +1,24 @@
+{
+  "title": "Where does a VAE pick the address for a zero?",
+  "kind": "chain",
+  "labels": [
+    "Input drawing",
+    "Encode a cloud",
+    "Sample address",
+    "Decode and score"
+  ],
+  "details": [
+    "Handwritten zero",
+    "μ = 0.5 · σ = 0.5",
+    "ε = 1 → z = 1",
+    "Ink chance 0.80"
+  ],
+  "caption": "The toy draw enters the training decoder, where reconstruction gives one loss term. A separate cost compares the encoded cloud with the prior, which supplies addresses during fresh generation.",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page": 4
+}

@@ -1,3 +1,4 @@
+import {readings,staticStyle} from './static-reading.mjs'
 import {closerLook} from './clarify.mjs'
 import {visualReading} from './visual-reading.mjs'
 import {links} from './visuals.mjs'
@@ -43,7 +44,7 @@ export function illustrations(p) {
   if(dynamic)functions.push(`{draw:${fn(f.draw)},readout:${f.readout?fn(f.readout):'null'}}`)
   return `<figure class="lesson-figure"${f.tour?' data-tour="'+esc(JSON.stringify(f.tour))+'"':''}${anchor?' id="'+anchor+'"':''}${dynamic?' data-widget="'+id+'"':''}><svg viewBox="0 0 640 ${f.h}" role="img" aria-label="${esc(f.alt)}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>
   ${dynamic?`<div class="control"><label for="knob${id}">${esc(f.label)}</label><input id="knob${id}" type="range" step="${f.step??1}" min="${f.min}" max="${f.max}" value="${f.value}"><output for="knob${id}">${f.value}</output></div>${f.readout?`<div class="result">${esc(f.readout(f.value))}</div>`:''}`:''}
-  ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}${links(p,f)}</figure>${reference?visualReading(p.reading):''}`
+  ${f.note?`<figcaption>${inline(f.note)}</figcaption>`:''}${links(p,f)}${readings(f)}</figure>${reference?visualReading(p.reading):''}`
  }
  return {figure,scripts:()=>`<script src="../assets/graphics.js"></script><script>window.widgets=[${functions.join(',\n')}]</script><script src="../assets/reader.js"></script>`}
 }
@@ -93,5 +94,5 @@ export function addOutline(html) {
  const example=html.includes('id="everyday"')?'<a href="#everyday">Everyday example ↓</a>':''
  const jump=index===-1?'':'<a href="#inside">Inside the '+type+' ↓</a>'+example+'<a href="#check">Test yourself ↓</a>'
  const outline=`<div class="guide-nav" id="contents"><details class="outline"><summary>In this guide</summary><ol>${chapters}</ol></details>${jump}</div>`
- return html.replace('<html ', '<html id="top" ').replace('</head>',themeHead+'</head>').replace(/(?:<p class="intro">.*?<\/p>)+/s, intro=>intro+outline)
+ return html.replace('<html ', '<html id="top" ').replace('</head>',themeHead+staticStyle+'</head>').replace(/(?:<p class="intro">.*?<\/p>)+/s, intro=>intro+outline)
 }

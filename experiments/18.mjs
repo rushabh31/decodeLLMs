@@ -1,9 +1,9 @@
 export default {
-  heading:'Try putting query heads into groups',
-  text:"A toy decoder has eight query heads. Set how many of those heads share one stored key and value stream. Count the distinct streams at each setting. This isolates the cache effect used in grouped-query attention.\n\nCount the top row with one query per group, then set the control to two. Follow the lines down to see that all eight queries are still present. What shrinks is the number of stored streams above them. At three per group the last group is smaller. Dividing eight by three leaves a remainder, so round up to three groups to include every query.",
+  heading:"How many streams can a group of queries share?",
+  text:"The eight toy readers, called query heads, stay on the bottom row. Each reads a key to find relevant past text and a value to bring information back. Pair the readers and count four shared sets of keys and values. Now allow three readers per pair of records. The groups are three, three and two, so there are only three stored sets.",
   figure:{
     label:'Query heads per group',min:1,max:4,step:1,value:2,h:248,
-    alt:'Eight query heads fan out from a changing number of cached key and value groups.',
+    alt:"All eight query heads remain while the number of stored key and value streams falls.",
     draw(v,g){
       const {text,tag,line,circle}=g
       const count=Math.ceil(8/v), x=i=>71+71*i
@@ -14,8 +14,8 @@ export default {
         +Array.from({length:8},(_,i)=>circle(x(i),146,16,'#c8f2e6')+text(x(i),153,i+1,20,'#00796e')).join('')
         +text(320,209,'Eight query heads',23,'#00796e')
     },
-    note:'The three-head toy setting puts the remaining two query heads in the final group. Implementations commonly use equally sized groups.',
+    note:"The uneven three-head option is illustrative. Real implementations commonly use equally sized groups.",
     readout:v=>`Grouping up to ${v} query heads per stream leaves ${Math.ceil(8/v)} stored key and value streams for the eight queries.`
   },
-  after:"When two queries share each stream, this part of the cache has four streams instead of eight. Each query head still makes its own comparison.\n\nIn a live model, count cache memory by multiplying stored vectors by their coordinate width, the number of past positions, the number of layers and the bytes for each coordinate. Sharing a stream reduces one factor in that total. A longer conversation still increases another, so cache savings have to be read together with the context being served."
+  after:"If eight readers each store their own pair of records, there are eight pairs. Grouping them two to a pair cuts that to four. Each reader can still make its own comparison using the pair it shares."
 }

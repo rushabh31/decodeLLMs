@@ -4,13 +4,13 @@
   "title": "Training language models to follow instructions with human feedback",
   "authors": "Long Ouyang et al.",
   "concept": "Learning from preferences",
-  "headline": "How does a text predictor learn instructions?",
-  "intro": "You ask an assistant to turn a busy meeting note into three brief bullets. A model that knows meeting vocabulary can still continue the notes in their original style. How can practice shift it toward an answer?\n\nInstructGPT studies what happens after a model has learned to continue text. The new target is whether a reply serves the request, including constraints and details that a natural-looking continuation can miss.",
+  "headline": "How does a model learn to answer the request instead of continuing it?",
+  "intro": "A model trained to continue text can imitate a meeting transcript when the user wants three summary bullets. InstructGPT gives it examples of answering that kind of request. Later the researchers use human choices to guide how it writes new replies.",
   "sections": [
     [
       "Show a direct reply to the request",
-      "A person reads the meeting note and writes an example response with three concise bullets. The model is trained to predict the tokens of that response given the prompt. This first stage is supervised fine-tuning. It starts from the GPT-3 weights and teaches the model what an answer to an instruction usually looks like.\n\nA token is a piece of text, often a word or part of a word. Pretrained GPT-3 learned to predict tokens that come next in documents. For the meeting example, a plausible continuation might be another paragraph of minutes. A person supplies a reply that extracts three action items instead, with each item on its own line.\n\nA demonstration pairs the original request with the response the person wants. The model starts from the weights, or learned numbers, it already uses to predict text. It then adjusts them to raise the probability of the example response. After many demonstrations, direct replies become a more common continuation of instruction-shaped prompts.",
-      "A demonstration is one acceptable answer, so it gives limited information about how to rank other possible answers.",
+      "For the meeting request, a person reads the note and writes three bullets from the actual decisions. A grounded summary uses facts present in that note. Save the note and request as the example’s input, and the written bullets as its expected reply. The model practices predicting each piece of that reply after reading the input and the pieces that came before.\n\nAdapting an already trained model with examples and expected replies is called supervised fine-tuning. It offers the model one useful way to respond to this request. Other grounded three-bullet summaries could work too.",
+      "A person supplies the first complete example answer.",
       "flow",
       [
         "meeting note",
@@ -18,15 +18,15 @@
         "copy target"
       ],
       [
-        "The original request asks for three short action bullets.",
-        "A human writes an answer that follows those stated constraints.",
-        "The model practices predicting the demonstrated text one token at a time."
+        "Read the meeting notes and the request for three bullets.",
+        "Write three bullets using only the recorded decisions.",
+        "Practice writing that kind of reply from the original request."
       ]
     ],
     [
       "Compare replies that are both plausible",
-      "Give a reviewer several answers the model has sampled. One repeats the meeting transcript, one gives useful bullets, and one invents a deadline. The reviewer ranks them. A reward model learns a single score for each prompt and candidate, with the better-ranked answer getting a higher score in training.\n\nAsk the reviewer to compare two replies for the same meeting request. One lists “send the revised agenda” as an action. Another adds “by Friday,” though the note never says when it is due. The reviewer can prefer the first answer even when the second feels more complete. Ranking also lets them compare two sensible responses without specifying a single official wording.\n\nThe reward model learns what these choices have in common. It turns the combination of request and reply into one number, so its learned score can compare new replies. It can still pick up the wrong feature, such as equating any clear-sounding deadline with usefulness after seeing many examples where real deadlines matter.",
-      "The reward model generalizes the reviewer’s comparisons to outputs that the reviewer has not seen.",
+      "Ask the model for several summaries of the same meeting. One respects the three-bullet request and stays with the recorded decisions. Another looks tidy and invents a Friday deadline. A reviewer can prefer the first even if both read smoothly.\n\nThose comparisons train another system. It reads the request and one draft at a time and produces a quality score. The authors call it a reward model. Practice teaches it to give higher scores to replies people placed above their rivals.",
+      "Readers compare different replies to the same notes.",
       "fork",
       [
         "same prompt",
@@ -34,15 +34,15 @@
         "extra detail"
       ],
       [
-        "The example prompt remains fixed when collecting answer comparisons.",
-        "The reviewer can favor a concise answer that stays grounded.",
-        "A fluent answer with an invented deadline ranks lower."
+        "Keep the request and notes fixed.",
+        "One draft gives only the decisions recorded.",
+        "The other adds Friday, which the meeting never agreed to."
       ]
     ],
     [
       "Practice with the learned scorer",
-      "The instruction-following model now generates a fresh meeting summary and the reward model scores it. Reinforcement learning increases the chance of outputs that receive better reward. The process can favor a clear list even without a person in the loop for each update. A separate constraint keeps the model from drifting too far from its demonstrated starting behavior.\n\nThink of the generator as having a policy, the probabilities it uses to decide which token to write next. It tries a new summary under that policy and then receives feedback from the scorer. Raising the probability of a well-grounded summary can make a similar choice more common next time, even though a person did not write that exact summary as a demonstration.\n\nThe scorer sits still during this inner update. That lets it serve as a consistent yardstick while the generator moves, although the yardstick is imperfect. If the generator finds a strange format that gets a high rating, that format still needs evaluation against actual reader preferences.",
-      "The procedure learns from a proxy for human judgments. It still needs human evaluation afterward.",
+      "Send a new meeting request to the writing model. Score its draft with the learned reward model and adjust the writer so that higher-scoring kinds of replies become more likely. The paper uses an update rule called PPO to change the chances its writer gives to different replies.\n\nThe update also compares the changing writer with the supervised version it started from. The training rule adds a cost for drifting far from that starting point while seeking higher scores. For example, a scorer might learn to like specific dates even in drafts where the note never confirms one.",
+      "The scorer estimates which replies people would favor.",
       "loop",
       [
         "sample",
@@ -50,15 +50,15 @@
         "update"
       ],
       [
-        "Sample a new answer from the current instruction-following model.",
-        "Use the fixed reward model to assign that answer a score.",
-        "Update the generator so that better-scoring answers become more likely."
+        "Ask the writing model for a fresh reply.",
+        "The trained grader scores that reply beside the request.",
+        "Use the score to improve future replies without drifting too far from the starting writer."
       ]
     ],
     [
       "Turn a ranked list into training comparisons",
-      "A single ranking of three answers gives three pairwise comparisons. The preference model learns from the difference between the scores of each preferred and dispreferred response. If the two scores are equal, the modeled chance of either winning is one half. Larger differences imply more confident predictions of the observed order.\n\nWith three replies ranked first, second and third, make the pairs first versus second, first versus third, and second versus third. They are three useful comparisons about the same situation. If the first reply was favored because it names a task owner, that same evidence may drive two comparisons.\n\nThis is why the sampling design matters. An experiment with many pairs from a few prompts still says less about variation across prompts than a new sample of users and requests.",
-      "The researchers bundle pairs from the same prompt during training. Comparisons made from one ranking share information.",
+      "Rank three invented drafts A above B above C. You can read off A > B, A > C and B > C. The reward model compares the score of each preferred reply with the score of its rival. If A scores 2 and B scores 1, their difference feeds a sigmoid, which gives A about a 73% predicted chance of winning.\n\nA shared offset of 10 points leaves all the differences unchanged. The ranking can teach relative preference without identifying an absolute zero for the reward score. A whole ranking yields several comparisons about the same replies, which are grouped in training.",
+      "A higher reward difference means a larger predicted probability of that observed preference under the model.",
       "tree",
       [
         "one ranking",
@@ -66,17 +66,17 @@
         "score gap"
       ],
       [
-        "Order all candidate summaries from most to least useful.",
-        "Each pair tells the scorer which candidate ranked better.",
-        "The score difference determines how confidently it predicts that ordering."
+        "One reviewer supplies a ranking for one prompt.",
+        "Extract the ordered reply pairs from that ranking.",
+        "Fit a higher score for each winner relative to its rival."
       ],
       9,
       "§3.5, Reward Modeling"
     ],
     [
       "Constrain updates and preserve other skills",
-      "The policy update uses proximal policy optimization, a method for changing a generator in small steps using estimated rewards. A token-level penalty also compares the new policy with the supervised model. The PPO-ptx variant mixes in gradients from the original language modeling objective. This helps recover some ability on public tasks that could fall when optimizing preference reward alone.\n\nA gradient is a direction and size of change estimated from the recent training examples. The reinforcement step computes a gradient that tends to raise the expected reward. A penalty for moving away from the supervised starting policy makes very different token choices costly.\n\nThe added pretraining component supplies a second kind of practice, predicting ordinary text again. Keeping that original task present can preserve useful language behavior on other examples that the meeting-summary reward never examines.",
-      "The two additions address different problems. The penalty controls departure from the supervised policy and the pretraining objective keeps practicing text prediction.",
+      "PPO takes steps that adjust the generator under the reward and a penalty for departing from the supervised reference. For one sampled “Friday” token, if the new model doubles its probability relative to the reference, the log ratio is ln 2. That token contributes more to the penalty before the update. Across samples the expected log ratio is a divergence between the two policies.\n\nPPO-ptx adds another source of updates: take samples from the original pretraining mix and practice the next-token objective on those. The paper uses that term to recover some public task performance lost during preference optimization. The reference term uses the instruction sample itself, while the pretraining term uses separate text.",
+      "Equation 2 combines the learned reply score, a reference penalty and, for PPO-ptx, a pretraining term.",
       "merge",
       [
         "reward",
@@ -84,17 +84,17 @@
         "PPO-ptx"
       ],
       [
-        "The reward objective favors preferred responses to sampled instructions.",
-        "A divergence penalty compares token predictions with the supervised reference.",
-        "Some updates also practice the original language modeling task."
+        "The reward enters through the sampled instruction reply.",
+        "The reference discourages a large change in the policy’s probabilities.",
+        "PPO-ptx also learns to predict tokens on older training text."
       ],
       9,
       "§3.5, Equation 2"
     ],
     [
       "Compare the small model against a much larger one",
-      "On prompts drawn from the researchers’ API distribution, reviewers preferred outputs from a 1.3 billion parameter PPO-ptx model to those from 175 billion parameter GPT-3. InstructGPT also produced truthful and informative TruthfulQA answers about twice as often as GPT-3 in the authors’ comparison. These results concern the prompt samples, labeler judgments and scoring setup used in the study.\n\nAPI stands for application programming interface. In this study it is the service through which users gave the models prompts. Human judges compared answers to requests like the sampled API requests. A smaller model can do better on this outcome if its training better matches the desired style and constraints.\n\nTruthfulQA probes a different problem with questions that can prompt common but unreliable answers. Reporting ability to satisfy a request and tendency to answer truthfully separately helps reveal which benefit a preference result supports.",
-      "Preference is an outcome on a defined distribution. A larger model retains advantages on some tasks and later evaluation is still needed.",
+      "On the paper’s API prompt distribution, human reviewers prefer the 1.3B PPO-ptx outputs to outputs from base GPT-3 with 175B parameters. Figure 1 plots each model against a common 175B supervised model with its own win rate. The comparison illustrates how much an instruction-focused training procedure can change judgments on that prompt distribution.\n\nThe study’s TruthfulQA evaluation also reports about twice as many truthful and informative answers from InstructGPT as from GPT-3. That result is a separate benchmark. It asks about the truth and informativeness of the replies rather than matching the API evaluation’s comparison rule.",
+      "Read the evaluation prompts, comparison model and reviewers along with the parameter count.",
       "fork",
       [
         "API prompts",
@@ -102,17 +102,17 @@
         "175B base"
       ],
       [
-        "Sample user requests under the study’s defined API evaluation distribution.",
-        "Human reviewers often prefer replies from the small tuned system.",
-        "The larger base model can follow learned text patterns without tuning."
+        "The evaluation uses held-out API prompts.",
+        "The smaller PPO-ptx model has instruction and preference training.",
+        "The 175B base model supplies a comparison with very different post-training."
       ],
       2,
       "Figure 1 and §1"
     ],
     [
       "Ask whose feedback becomes the target",
-      "The researchers gathered demonstrations and comparisons with a screened pool of labelers and written instructions. They checked preferences with held-out labelers, which helps detect dependence on individual reviewers. It still leaves the question of how judgments transfer to communities or situations the study did not sample. Small changes to the meeting prompt can also expose residual mistakes.\n\nA labeler is a paid reviewer who supplies example answers or judges candidate replies. Their written instructions and the kinds of requests in the pool influence the preferences that are collected. For a meeting summary, a team using minutes to assign responsibility may demand explicit owners.\n\nAnother team may prefer a short statement of decisions. Held-out labelers are new reviewers from the study’s recruitment process, so their approval is a check against memorizing specific people’s judgments. It cannot represent every workplace’s priorities.",
-      "Labelers can disagree about what makes an answer useful. A preference score is a measurement gathered under the study’s instructions.",
+      "The reward model learns what the study’s screened reviewers selected under their instructions. For a meeting summary, one reader may emphasize brevity and another may be unwilling to omit action owners. The prompt and review instructions make such judgments more consistent, but there is still variation in how people value those details.\n\nThe study also checks reviewers held out of training. People recruited with the same process can reveal sensitivity to which individual supplied the feedback. A new workplace or a community with different needs could prefer different tradeoffs, even when each answer is grounded in the note.",
+      "Figure 3 compares evaluation settings. Teaching the scorer on one pool leaves open how another readership would rank the same replies.",
       "fork",
       [
         "prompt",
@@ -120,17 +120,17 @@
         "new group"
       ],
       [
-        "Gather demonstrations and rankings using the study’s labeler instructions.",
-        "Train on the preferences provided by the selected group.",
-        "Compare outcomes with people whose feedback was held out of training."
+        "Hold the evaluation prompt and alternatives fixed.",
+        "Ask labelers from the original process to judge the replies.",
+        "Use held-out reviewers to see how far the preference pattern transfers."
       ],
       11,
       "Figure 3 and §4.1"
     ]
   ],
   "aside": [
-    "How the score gap works",
-    "If the reward scores are 2 and 1, the preference model uses the sigmoid of their difference, giving the higher score roughly a 73 percent modeled chance of winning."
+    "Why does a score gap of one give roughly 73%?",
+    "For the toy scores 2 and 1, compute the gap 2 − 1 = 1. The preference model maps it to 1 ÷ (1 + exp(−1)) ≈ 0.731. The result is its predicted probability of a preferred reply in this comparison."
   ],
   "evidence": [
     [
@@ -149,11 +149,11 @@
       "About twice as frequent"
     ]
   ],
-  "takeaway": "InstructGPT combined examples, ranked replies and reinforcement learning to make GPT-3 models better follow instructions in the evaluated setting.",
+  "takeaway": "InstructGPT practices answering requests with human examples, then uses a grader trained on people’s choices to improve new replies.",
   "everyday": [
-    "How would you coach a colleague to write minutes?",
-    "Give them a sample summary, then compare three versions they draft from a new meeting.",
-    "Examples show the format. Ranking shows which compromises readers prefer when answers vary."
+    "How does a new note-taker learn what the team wants?",
+    "A colleague shows them one good three-bullet summary to try on future meetings.",
+    "They compare fresh drafts side by side and keep the one that names the actions without adding deadlines no one agreed to."
   ],
   "tile": [
     "loop",
@@ -163,13 +163,13 @@
       "rank"
     ],
     [
-      "Show an example set of minutes",
-      "Compare several new drafts",
-      "Prefer the clearest useful draft"
+      "Read a demonstrated set of minutes",
+      "Draft a few replies to the same note",
+      "Rank the grounded summary highest"
     ]
   ],
   "check": [
-    "If reviewers always prefer shorter summaries, what mistake could the reward model encourage?",
-    "It could reward dropping important details. Labeled comparisons need examples where concision and completeness pull in different directions.\n\nA useful comparison set might include one summary that is shorter because it omits a deadline and one that is more useful because it retains the date. Such cases teach the scorer what brevity is worth when it competes with a requirement."
+    "What could go wrong if every shorter summary always wins?",
+    "The writer could omit a deadline or owner and still gain points. Comparing two summaries of equal length can test whether the right details are present."
   ]
 }

@@ -1,9 +1,9 @@
 // Three-state diagrams. Positions are in the standard 640-unit illustration space.
 ;(()=>{
  const {rect:R,circle:C,text:T,path:P,line:L,arrow:A}=PI
- const ink='#30294d',violet='#7051da',mint='#17a98f',coral='#ff8758',gold='#ffce61',sky='#5997ec'
- const white='#fffefa',paper='#faf9ff',lav='#e4dbff',green='#cbf3e9',peach='#ffe0ce'
- const colors=[violet,coral,mint],wash=[lav,peach,green]
+ const ink='#202437',violet='#4f40b8',mint='#17a98f',coral='#ff8758',gold='#ffce61',sky='#5997ec'
+ const white='#ffffff',paper='#ffffff',lav='#e4dbff',green='#cbf3e9',peach='#ffe0ce'
+ const colors=[violet,coral,mint],wash=['#DCEBFF','#FFEBB8','#C9F1E6']
  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
  const place=(art,x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+art+'</g>'
  const size=(s,width,max=26)=>Math.min(max,Math.floor(width/(Array.from(s).reduce((n,c)=>n+(/[MW%@]/.test(c)?.98:/[ilI1., ]/.test(c)?.34:/[A-Z0-9]/.test(c)?.72:.61),0)||1)))
@@ -59,52 +59,77 @@
    ['score',/goal|target|aim/],['puzzle',/game|puzzle|task|grid/],['star',/reward|gold|best|star/],['map',/map|trip|travel|place|position/],['science',/trial|lab|experiment/]
  ]
  PI.symbol=(s,fallback)=>lexicon.find(([,re])=>re.test(s.toLowerCase()))?.[0]||fallback
- const defaults=[
-   ['page','network','message'],['book','model','pen'],['stack','chip','plot'],['book','model','answer'],
-   ['stack','network','layers'],['message','weights','lock'],['question','pen','answer'],['model','weights','layers'],
-   ['question','search','page'],['message','code','answer'],['page','code','answer'],['photo','network','message'],
-   ['book','map','search'],['question','network','answer'],['layers','chip','clock'],['page','science','plot']
- ]
- PI.story=(step,{type,names,values,topic,slide})=>{
+ PI.story=(step,{type,names,values,slide})=>{
    const s=step-1,x=[105,320,535]
    const sum=draw=>repeat(3,draw)
    const on=i=>i<=s?colors[i]:'#ccc6dc'
    const bg=i=>i<=s?wash[i]:'#efedf7'
    const active=(i,art)=>i===s?'<g class="checkpoint">'+art+'</g>':art
    const label=(i,X,Y,w=190)=>active(i,tag(X,Y,w,names[i],i===s?ink:bg(i),i===s?white:ink))
-   const symbol=(i,X,Y,k)=>PI.icon(PI.symbol(names[i],defaults[topic-1][i]),X,Y,k)
-   const node=(i,X,Y)=>C(X,Y,58,bg(i),on(i),i===s?5:2)+symbol(i,X,Y,.82)
-   const arc=(d,i)=>P(d,on(i),5)
    let art=R(0,0,640,280,paper,20)
-   if(slide==='44-6'){type='bars';values=[17.9,7.6,4.6]}
+   const detail=PI.mechanism?.(slide,s)
+   if(detail)return art+detail
    if(slide==='5-5'){type='bars';values=[256,2000,8000]}
    if(slide==='98-4'){type='bars';values=[546,448,198]}
    if(slide==='15-6'){type='bars';values=[39,4,2]}
-   if(slide==='90-3')type='merge'
+   if(['24-3','30-7','31-1','32-4','61-5','64-2','78-5','82-5','88-1'].includes(slide))type='flow'
+   if(['53-1','54-2','60-5','66-7','67-2','70-7','83-8','85-3','86-1','95-2','95-7'].includes(slide))type='fork'
+   if(slide==='76-4')type='stack'
    if(slide==='48-7')type='loop'
    if(slide==='85-6'||slide==='56-7'||slide==='53-7'||slide==='59-7')type='stack'
    if(slide==='14-2'||slide==='14-5'||slide==='62-7')type='route'
-   if(slide==='77-4')type='maxima'
    if(slide==='100-1'||slide==='100-2')type='reflection'
    if(slide==='10-5')type='confidence'
+   // Text and vectors occupy fixed positions. Opening a checkpoint reveals
+   // only the labels or edges that belong to that stage.
+   const block=(i,X,Y,w=184,h=72,str=names[i])=>active(i,
+     R(X-w/2,Y-h/2,w,h,bg(i),5,i===s?violet:ink,i===s?3.5:1.7)+
+     T(X,Y+7,str,size(str,w-14,22),ink,700))
+   const link=(x,y,X,Y,i)=>i>s?'':A(x,y,X,Y,ink,2.2)
+   const row=(y,items,focus,caption)=>{
+     const units=items.map(a=>a.length+3)
+     const scale=602/units.reduce((a,b)=>a+b,0)
+     let x=19
+     return T(19,y-18,caption,19,'#555f75',600,'start')+items.map((word,j)=>{
+       const w=units[j]*scale
+       const fill=focus.includes(j)?'#ffebb8':'#dcebff'
+       const cell=R(x,y,w-5,50,fill,5,ink,1.65)+T(x+(w-5)/2,y+32,word,size(word,w-11,21),ink,700)
+       x+=w
+       return cell
+     }).join('')
+   }
+   if(slide==='16-1'){
+     const cells=(n,y)=>repeat(n,i=>R(32+i*146,y,138,50,i?'#ffebb8':'#dcebff',5,ink,1.7)+T(101+i*146,y+32,'100M',22))
+     return art+T(32,45,'Distinct positions · 100M',23,ink,700,'start')+cells(1,62)+
+       T(32,164,'Token visits · '+[0,100,400][s]+'M',23,ink,700,'start')+cells([0,1,4][s],181)+
+       (s===2?T(395,262,'Three repeated passes · 300M',20):'')
+   }
+   if(slide==='3-1'){
+     const words=['the','train','left','before','noon']
+     return art+row(58,words.map((w,i)=>i>[1,3,4][s]?'…':w),s===2?[4]:[], 'Available text')+
+       link([175,406,556][s],110,[175,406,556][s],155,0)+
+       block(s,320,197,570,72,['Read the subject','Predict the word after “before”','Observed next word → noon'][s])
+   }
+   if(slide==='3-2')return art+
+     row(58,['Start','Before noon','Sep',s>0?'Morning':'…','End'],[[1],[3],[4]][s],'Premise and hypothesis · shortened')+
+     (s===2?link(563,108,563,164,2)+block(2,416,201,395,72,'Classifier → entails'):'')
+   if(slide==='3-4')return art+block(0,156,44,205,50,'Token vector')+block(0,478,44,227,50,'Position vector')+
+     P('M156 69V92H478V69',ink,2)+C(320,92,16,white,ink,2)+T(320,99,'+',24)+link(320,108,320,133,1)+
+     block(1,320,160,318,52,'12 masked decoder blocks')+link(320,186,320,214,2)+block(2,320,240,270,50,'End marker state')
+   if(slide==='4-2')return art+
+     row(55,s===0?['the','A','arrives','at','platform','five']:['the','A','arrives','at','B'],s===0?[1]:[1,4],'Encoder input · replace the spans')+
+     (s===2?row(187,['A','morning','train','B','platform','five','C'],[0,3,6],'Decoder target · recover the spans'):row(187,['morning','train','platform','five'],s===0?[0,1]:[0,1,2,3],'Words at the two locations'))
+   if(slide==='5-1')return art+
+     row(51,['the',s===2?'[MASK]':'ferry','leaves','from','the',s===1?'[MASK]':'north','pier'],s===0?[]:[s===2?1:5],['Original notice','Visit A','Visit B'][s])+
+     (s?link(s===1?486:124,101,s===1?486:124,164,1)+block(s,320,200,480,70,s===1?'Training target · north':'Training target · ferry'):T(320,193,'Choose a position to hide',24))
    switch(type){
    case 'confidence':
      art+=repeat(10,j=>C(77+54*j,94,21,j<8?colors[s]:white,ink,3))+
        T(320,164,['Proposed confidence · 80%','Example · 8 of 10 correct','8 ÷ 10 = 80%'][s],26,ink,700)+sum(i=>label(i,x[i],226))
      break
-   case 'maxima':
-     art+=repeat(8,j=>{
-       const row=j>>2,col=j%4
-       const X=73+col*84,Y=39+row*75
-       const best=j===1||j===6
-       return R(X,Y,77,67,row>s?lav:best?colors[row]:white,9)+
-         (row>s?'':T(X+38,Y+42,[.3,.9,.2,.1,.4,.1,.8,.6][j],26,best&&row===0?white:ink))
-     })+T(508,74,'Toy scores',22)+T(508,116,s===2?'0.9 + 0.8':s===1?'max 0.8':'max 0.9',25)+
-       (s===2?T(508,158,'= 1.7',27,violet):'')+sum(i=>label(i,x[i],234))
-     break
    case 'reflection':{
      const training=slide==='100-1'
-     const cells=training?s===0?[1]:[3,7]:[1,3,6]
+     const cells=training?s===0?[2]:[3,7]:[7,10]
      const c=training?s===0?'#d94956':sky:mint
      const board=(X,result)=>repeat(16,j=>{
        const r=j>>2,k=j%4,copy=cells.includes(4*k+r)
@@ -112,7 +137,7 @@
        return R(X+k*42,21+r*42,39,39,filled?c:r===k?lav:'#e7e9f1',5)
      })
      art+=board(78,false)+board(398,true)+A(272,102,365,102,ink,4)+
-       (s===2?P('M399 22l164 164',ink,3):'')+sum(i=>label(i,x[i],233))
+       (s===2?P('M399 22l164 164',ink,2):'')+sum(i=>label(i,x[i],233))
      break
    }
    case 'clockwork':
@@ -153,31 +178,13 @@
      })
      break
    }
-   case 'filter':
-     art+=sum(i=>{
-       const w=350-90*i,y=20+83*i
-       return P('M'+(212-w/2)+' '+y+'h'+w+'l-37 68h-'+(w-74)+'Z',on(i),3,bg(i))+
-         (i<=s?active(i,symbol(i,212,y+33,.6)):'')+
-         L(212+w/2,y+33,415,y+33,on(i),3)+label(i,516,y+33,202)
-     })
-     break
-   case 'stack':
-     art+=sum(i=>{
-       const y=215-i*76
-       return P('M66 '+(y-25)+'h277l-28 47H38Z',on(i),3,bg(i))+P('M38 '+(y+22)+'h277v14H38Z','none',0,on(i))+
-        (i<=s?active(i,symbol(i,196,y,.48)):'')+
-        A(352,y,404,y,on(i),3)+label(i,515,y,198)
-     })
-     break
    case 'grid':{
      const masks={
-      '4-4':(i,j)=>s===0||s===1&&i>=j||s===2&&j<4,
+      '4-4':(i,j)=>s===0||s===1&&i>=j||s===2&&(j<3||i>=j),
       '20-1':(i,j)=>s===0?i===3&&j===1:i===s+2&&j<=i&&j>i-3,
       '20-4':(i,j)=>s===0?j<2:s===1?i>=2&&j>=2&&j<=i:i>=2&&j<=i&&j>i-3,
       '28-2':(i,j)=>s===0||s===1&&i<2||s===2&&i>=2,
       '28-4':(i,j)=>s===0?i<2:s===1?j<2:i===1,
-      '21-5':(i,j)=>i<=s+2&&j===[1,1,3,4,0][i],
-      '19-5':(i,j)=>s===0?i<3&&j<3:s===1?i<3:i===j||i+j===4,
       '16-5':(i,j)=>s===0?i===j&&j===2:s===1?j===2:true
      }
      const mask=masks[slide]
@@ -186,52 +193,45 @@
          const j=i%5,r=Math.floor(i/5)
          return R(74+j*48,21+r*48,42,42,mask(r,j)?colors[s]:'#e7e4f4',8)
        })+sum(i=>label(i,480,60+80*i,234))
-     }else{
-       art+=sum(i=>R(65,19+i*85,510,72,bg(i),18)+symbol(i,142,55+i*85,.65)+label(i,358,55+i*85,264)+
-         (i<=s?PI.icon('answer',532,55+i*85,.45):''))
+       break
      }
+   }
+   case 'stack':
+   {
+     // These panels compare three named settings. A link between rows
+     // would imply that one produces the next.
+     art+=sum(i=>block(i,340,52+i*88,470,64)+T(58,59+i*88,'0'+(i+1),22,i===s?violet:ink,600))
      break
    }
-   case 'tokens':
-     art+=sum(i=>{
-       const y=158
-       return (i>0?arc('M'+x[i-1]+' 128Q'+(x[i]-108)+' 5 '+x[i]+' 128',i)+
-        arc('M'+(x[i]-19)+' 125l19 3-2-19',i):'')+
-        label(i,x[i],y)+repeat(5,j=>R(x[i]-74+j*31,204,23,19+((j*3+i*5)%7)*5,i<=s?[lav,on(i),bg(i)][j%3]:'#eeebf6',4))
-     })
-     break
    case 'fork':
-   case 'tree':
    case 'merge':{
-     const m=type==='merge',a=m?488:152,b=640-a,mid=320
-     art+=sum(i=>{
-       const hub=i===(m?2:0),Y=i===(m?0:1)?67:213
-       if(hub)return ''
-       const c=on(m?2:i)
-       return P('M210 '+(m?Y:140)+'H'+mid+'V'+(m?140:Y)+'H430',c,5)+A(401,m?140:Y,428,m?140:Y,c,5)
-     })
-     art+=sum(i=>{
-       const hub=i===(m?2:0),Y=hub?140:i===(m?0:1)?67:213,X=hub?a:b
-       return R(X-119,Y-62,238,124,white,20,on(i),i===s?5:2)+symbol(i,X,Y-27,.57)+label(i,X,Y+29,209)
-     })
+     const merge=type==='merge',hub=merge?2:0
+     const cx=merge?490:150,other=640-cx
+     art+=block(hub,cx,140,256,82)
+     for(const [j,i] of (merge?[0,1]:[1,2]).entries()){
+       const y=70+j*140
+       art+=block(i,other,y,256,82)
+       if((merge?2:i)<=s)art+=P(merge?'M278 '+y+'H320V140':'M278 140H320V'+y,ink,2)+link(320,merge?140:y,360,merge?140:y,0)
+     }
+     if(s>=(merge?2:1))art+=C(320,140,4,ink)
      break
    }
    case 'loop':
-     art+=A(174,110,252,63,on(1),5)+A(388,63,466,110,on(2),5)+arc('M520 210Q320 314 120 210',2)+arc('M127 231L120 210L142 206',2)
-     art+=sum(i=>{const y=i===1?48:111;return symbol(i,x[i],y,.76)+label(i,x[i],y+68)})
+     art+=link(194,114,229,114,1)+link(410,114,445,114,2)
+     art+=sum(i=>block(i,x[i],114,178,76))
+     if(s===2)art+=P('M535 152V218H105',ink,2)+link(105,218,105,154,2)
      break
-   case 'route':
-     art+=arc('M105 74C200 0 240 155 320 155',1)+arc('M320 155C400 155 440 0 535 74',2)
-     art+=sum(i=>{const y=i===1?155:74;return C(x[i],y,38,bg(i),on(i),4)+symbol(i,x[i],y,.6)+label(i,x[i],y+74)})
-     break
+   case 'tokens':
+   case 'tree':
+   case 'filter':
    case 'search':
-     art+=PI.icon('search',102,97,.94)+A(172,93,222,93,on(1),4)
-     art+=repeat(3,i=>place(PI.icon('page',0,0,1),267+i*49,96+(s>0&&i===1?-28:8)))
-     art+=s>0?C(319,64,56,'none',violet,5):''
-     art+=A(418,93,466,93,on(2),4)+node(2,536,96)+sum(i=>label(i,x[i],220))
-     break
+   case 'route':
    case 'flow':
-     art+=A(175,106,246,106,on(1),5)+A(389,106,462,106,on(2),5)+sum(i=>node(i,x[i],106)+label(i,x[i],218))
+     art+=sum(i=>{
+       const y=46+i*94
+       return T(68,y+7,'0'+(i+1),22,i===s?violet:ink)+block(i,340,y,432,62)+
+        (i===2?'':link(340,y+31,340,y+61,i+1))
+     })
      break
    default:throw Error('Unknown illustration '+type)
    }

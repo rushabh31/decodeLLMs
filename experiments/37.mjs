@@ -1,8 +1,8 @@
 export default {
-  heading:'Try rewarding a correct reply in easier groups',
-  text:"Four toy area answers each earn one or zero. One reply is always correct. Change the total number of correct replies, then check the advantage assigned to that same successful attempt.\n\nFind the first green reply and keep following it through the states. Its checker result never changes. What changes is how many neighbors also receive one. At one success out of four, the mean is 0.25. Raise the number of successes to three and see how much less the first reply stands out.",
+  heading:"How much does one correct answer stand out?",
+  text:"Follow the first green card. It stays correct and gets one point in every group. Change how many of the other answers are correct. The checker’s reward for this card stays fixed. The group average and its final advantage can still change.",
   figure:{
-    label:'Correct replies',alt:'As other replies also succeed, the fixed correct reply gets a smaller normalized advantage.',note:'The exercise uses population standard deviation. It excludes the all-tied group because its spread is zero.',
+    label:'Correct replies',alt:"The same successful reply receives a smaller normalized advantage when more peers succeed.",note:"The toy group uses population standard deviation and avoids the all-tied case.",
     min:1,max:3,step:1,value:2,h:253,
     draw(v,{text,rect,tag}){
       const p=v/4,a=(1-p)/Math.sqrt(p*(1-p));
@@ -13,5 +13,5 @@ export default {
     },
     readout(v){const p=v/4;return 'The mean is '+p.toFixed(2)+'. Standardizing its reward of 1 gives the same correct reply advantage +'+((1-p)/Math.sqrt(p*(1-p))).toFixed(2)+'.';}
   },
-  after:"A success stands out more when most sampled answers failed. The raw reward stays one at every setting, while the relative learning signal changes.\n\nWhen there are three successes, the good attempt is only 0.25 above the mean. The standardized result also accounts for the standard deviation of that group. If all four tied, the mean alone would not favor any response, and dividing by a zero spread would require a safeguard."
+  after:"The chosen green card never loses its point. With more correct peers, the average goes up and that one point is less unusual. This is why its training advantage changes even with the same checker reward."
 };

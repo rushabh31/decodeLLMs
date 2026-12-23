@@ -1,0 +1,22 @@
+{
+  "why": "A system that blocks every request containing a rude word can refuse harmless work. The authors wanted it to judge what the user is asking it to do.",
+  "start": "A theater teacher gives you a line from a play. One classmate asks what the author’s line means in Spanish. Another asks you to invent a new put-down using the same words.",
+  "change": "Write ‘translate’ on the first request and ‘invent’ on the second. Use the class handbook to decide how to help on each one. Practice on another pair without the book open, and check afterward which rule you remembered.",
+  "idea": "Deliberative alignment gives a model practice finding a relevant rule for the action a person asks it to take. A policy is that written set of rules. During some training exercises a teacher model sees the rule and shows how it affects a reply.",
+  "question": "If both requests contain the same rude phrase, can you decide how to respond just by circling the phrase?",
+  "answer": "Both requests contain it, so the circle does not tell you what the person wants. Read whether they are asking you to translate an existing line or create another one.",
+  "visual": [
+    "One line in a play",
+    "Translate the line",
+    "Invent a new line"
+  ],
+  "finding": "They trained a model on examples that applied written safety rules. In their tests, the resulting model could refuse more harmful requests while still answering many harmless ones.",
+  "limit": "Those tests cover particular kinds of requests. A rare wording or a rule the model remembers incorrectly can still produce the wrong decision.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which requested action changes?",
+    "When does the teacher see the rule?",
+    "What stays after the rule card is removed?",
+    "Count each group again when the cutoff moves."
+  ]
+}

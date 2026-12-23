@@ -1,0 +1,24 @@
+{
+  "title": "How much orange reaches the camera?",
+  "kind": "chain",
+  "labels": [
+    "Choose pixel ray",
+    "Blend front wall",
+    "Blend rear handle",
+    "Blend ray color"
+  ],
+  "details": [
+    "Camera A",
+    "Blue takes 55%",
+    "0.75 × 45% ≈ 34%",
+    "Red ≈ 134 of 255"
+  ],
+  "caption": "Query points along the invented ray, then accumulate their colors in distance order. Only 45% of the light can get past the front wall. The background receives the last 11.25% of weight. For this setup the model can compare the rendered red channel with the photographed 114.",
+  "steps": [
+    3,
+    2,
+    2,
+    4
+  ],
+  "page": 6
+}

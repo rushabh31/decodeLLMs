@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Copy only the shared page that is about to change",
-      "text": "Two completions share a six-token prompt. With four slots per page, both reference a full first page and a second page holding two tokens. Advance from the shared state to the first generated token of A, then the first of B. A gets a copied tail page because the old tail has two owners. B can update the original after A leaves it.\nAt the first write, branch A leaves the shared tail, so its old reference count drops. B can then write into the remaining original page without making another copy. This explains why the new page count is three in the pictured case and why copying the whole prompt would be wasteful.",
+      "text": "A prompt of six tokens occupies one full page and two slots of a second page. Branches A and B initially share both. A’s first write copies only the second page. B now owns the original tail and writes there. The example ends with three physical pages for both branches.",
       "page": 7,
       "ref": "§4.4 · Figure 8, parallel sampling",
       "figure": {
         "label": "Branch progress",
         "alt": "A copied tail page appears and the two branches append distinct tokens.",
-        "note": "The simplified pages show token identifiers in place of full key and value tensors.",
+        "note": "Tokens stand in for corresponding key and value tensors.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -36,11 +36,11 @@ export default {
           return ['Two physical pages. Each has two references.','A copies the shared tail and writes A. Three physical pages.','B uniquely owns the old tail and appends B. Still three physical pages.'][v-1]
         }
       },
-      "after": "The immutable first page stays shared. Copy-on-write spends memory only where continuations actually need different content. When branch B begins to generate, it sees its own two prompt entries before appending B. The copy made by A is invisible to B’s cache lookup."
+      "after": "The full prefix page can remain shared after the tails diverge. The second copy is unnecessary once the original tail has one owner."
     },
     {
       "heading": "Recover an evicted sequence with a different resource",
-      "text": "In an invented memory shortage a request has stored keys and values for eight tokens and needs to pause. One approach transfers its pages to CPU memory and copies them back when it resumes. Another discards the tensors and recomputes them by passing the preserved token sequence as a prompt. The source describes both recovery routes.\nStarting with eight occupied slots, a swap out moves eight token-equivalent records. Bringing them back moves eight again. The token sequence has not changed. Recomputing from that text instead avoids transferring the cache, but it repeats computations on the GPU when the request resumes.",
+      "text": "Cache eight past tokens on GPU. Swapping an interrupted request copies the eight-token-equivalent tensors to host memory and later brings them back, costing 16 token-equivalent slots of transfer. Recompute instead retains the token sequence and reconstructs the KV features on GPU without transferring those same tensors.",
       "page": 8,
       "ref": "§4.5 · Swapping and recomputation",
       "figure": {
@@ -69,17 +69,17 @@ export default {
           ]
         ],
         "captions": [
-          "On GPU, all eight token slots have stored key and value tensors.",
-          "Swapping to CPU frees GPU cache space and moves eight token-equivalent slots.",
-          "Copying back restores GPU residency and makes 16 token-equivalent slots of total transfer."
+          "The GPU holds eight token records.",
+          "Swapping moves eight records to CPU memory.",
+          "Resuming copies them back for 16 total records transferred."
         ],
-        "note": "The alternative recompute route retains token IDs and recreates tensors instead of storing CPU copies."
+        "note": "The eight-slot trace illustrates swapping. The paper also evaluates recomputation."
       },
-      "after": "The recomputation route preserves the text already generated. Its cost depends on GPU compute, while swapping depends on transport bandwidth and memory."
+      "after": "Swapping uses interconnect bandwidth and host memory. Recomputation spends GPU work, and either can be preferable under different load."
     },
     {
       "heading": "Try the smallest page that covers a request",
-      "text": "For a six-token request, four slots per page require two pages and leave two vacant slots. Eight slots also leave two vacant slots in one page. With sixteen slots the same request leaves ten empty. The paper’s block-size ablation shows why granular packing is only one part of the speed decision.\nSix useful slots fit in two pages of size four and one page of size eight, both leaving two vacancies. The larger page changes the number of address translations. A page of size sixteen gives fewer pages with much more unused space under this request length.",
+      "text": "Six tokens use two pages and two empty slots at block size four. At block size eight they also leave two slots, this time with one page table entry. At size sixteen they leave ten slots. Compare overhead from more blocks with waste inside larger blocks.",
       "page": 12,
       "ref": "§7.2 · Figure 18b, block size",
       "figure": {
@@ -108,17 +108,17 @@ export default {
           ]
         ],
         "captions": [
-          "Four slots per page require two pages for six tokens.",
-          "Eight slots fit one page with two slots unused.",
-          "Sixteen slots fit one page and leave ten vacant."
+          "At four slots per page, the request needs two pages.",
+          "At eight slots per page, all six tokens fit in one page, with two slots unused.",
+          "At sixteen slots per page, ten slots stay unused."
         ],
-        "note": "The bars mix counts of slots and pages, both displayed directly."
+        "note": "These are invented page sizes and request occupancy counts."
       },
-      "after": "Smaller pages reduce internal waste in many workloads, while larger pages can make GPU access more efficient. Request lengths determine the trade-off."
+      "after": "The best block size is a system choice. One prompt’s unused-slot count describes only one part of the tradeoff."
     },
     {
       "heading": "Share prompts across parallel samples before counting capacity",
-      "text": "A toy request uses a ten-token prompt and returns three alternatives, each adding one token. With four slots per page, storing each independently requires nine pages. Sharing the two full prompt pages and copying the third once per branch requires five, including the original tail one branch keeps.\nCompare the independent case by counting six full pages plus three tails. Sharing leaves two immutable full pages, which all three branches read. The separate tails remain because each continuation must write its own records. If a prompt ends precisely at a page boundary, the new tail pages can start empty.",
+      "text": "Three completions of a ten-token prompt each use three four-slot pages after one new token. Fully separate storage uses nine pages. Sharing the first two and keeping one tail per branch uses five after the writes, while before any divergence only three shared pages are needed.",
       "page": 7,
       "ref": "§4.4 · Figure 8",
       "figure": {
@@ -143,17 +143,17 @@ export default {
           ]
         ],
         "captions": [
-          "Three independent samples would allocate six full prefix pages and three tail pages.",
-          "Shared prefix allocation cuts the six full pages to two and keeps three tails after writing.",
-          "Before any branch writes, one shared tail is sufficient."
+          "Without sharing, store six full prefix pages and three tails.",
+          "Share two full pages and keep three tails after the writes.",
+          "Before writing, the prompt needs only one shared tail."
         ],
-        "note": "This arithmetic counts only the prompt and first generated token in an invented request."
+        "note": "These numbers omit page-table storage and count the physical pages for the invented sample."
       },
-      "after": "The savings are largest for a long shared prefix and a small divergence. The kernel still reads the appropriate pages for each branch’s attention."
+      "after": "For this allocation, each writing branch needs its own tail after it diverges. The first two full pages can stay shared through all three branches."
     },
     {
       "heading": "Compare kernel time with end-to-end service",
-      "text": "The paper reports attention-kernel latency 20–26% above FasterTransformer in its microbenchmark. Suppose a toy request spends one quarter of its time on attention and the rest elsewhere. A 24% slower attention kernel increases total work on that request from 100 to 106 time units. Paging can still win system-wide if it enables bigger efficient batches.\nThe toy attention example adds six units to a hundred-unit request when only attention slows by 24%. Flexible allocation can still improve service throughput if more active requests fit on the GPU. That is why a faster service and a locally slower kernel can coexist.",
+      "text": "The reported PagedAttention kernel takes about 20–26% longer than FasterTransformer’s in the microbenchmark. In a toy 100-unit job with 25 units of attention work, a 24% higher attention time gives 31 plus the other 75 for 106. A busy server can still achieve higher throughput when the memory design lets more requests run together.",
       "page": 12,
       "ref": "§7.1 · Figure 18a, kernel microbenchmark",
       "figure": {
@@ -178,13 +178,13 @@ export default {
           ]
         ],
         "captions": [
-          "Baseline attention accounts for 25 of 100 toy time units.",
-          "A 24% rise in the attention component adds six total time units.",
-          "Even a modest change elsewhere shifts the final comparison again."
+          "Start with attention using 25 of 100 units.",
+          "The 24% kernel overhead adds six work units.",
+          "Other components can change the combined result again."
         ],
-        "note": "The paper’s measured range motivates the toy 24%. The request breakdown is invented."
+        "note": "The component overhead range is reported. Total-unit computations describe the toy request."
       },
-      "after": "A microbenchmark identifies a local cost. System comparisons also include concurrent requests, KV-cache capacity, and how many tokens the server can process together."
+      "after": "Component latency does not determine end-to-end system throughput without the number and type of requests served."
     }
   ]
 }

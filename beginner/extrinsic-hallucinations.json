@@ -1,0 +1,22 @@
+{
+  "start": "Five classmates give the same date for the school’s first concert. They all read the same old poster. Does five-way agreement make the date certain?",
+  "change": "The poster announced a Friday show. A storm delayed it until Saturday. All five copied Friday correctly, yet a dated recording shows the concert happened a day later. To check what happened, you needed another source.",
+  "idea": "An AI assistant writes by predicting likely text. It can repeatedly produce a plausible detail that the question never supplied. Lilian Weng’s essay examines how to check such details against outside evidence.",
+  "question": "Would asking a sixth classmate who read the same poster settle the date?",
+  "answer": "No. The sixth person has the same blind spot. A record of the actual performance could resolve it.",
+  "visual": [
+    "Five say Friday",
+    "Check the recording",
+    "Played on Saturday"
+  ],
+  "why": "A program can sound confident about a fact it made up. If you ask again and get the very same answer, what have you actually learned?",
+  "finding": "Lilian Weng reviews ways to spot invented facts. One study she describes asked questions about common misconceptions. People gave truthful replies 94% of the time, compared with 58% for the best program in that study.",
+  "limit": "A truthful reply could be “I don’t know.” These numbers describe that particular test and its original participants.",
+  "evidence": "paper-3",
+  "cues": [
+    "Compare 1910 with the record.",
+    "Separate the date from the location.",
+    "What do repeated guesses tell you?",
+    "Read all five. Now check the register."
+  ]
+}

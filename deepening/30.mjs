@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Use two clocks to tell a short gap from a long one",
-      "text": "Let two four-entry vectors each have coordinates [1,0,1,0]. RoPE treats them as two independent arrows. Give the first plane a turn of 90 degrees per position and the second a turn of 30 degrees. When the gap is four positions, the first arrow makes a full circle and points right again. On the second plane the arrow still points 120 degrees away. Add the two dot-product contributions to see why the query can distinguish four steps from zero.\n\nAt zero displacement both unit contributions equal one, giving two. At four steps they give one plus cosine 120 degrees, or one minus one half. That total of 0.5 distinguishes two situations the fast plane alone confuses.",
+      "text": "Two four-coordinate vectors [1, 0, 1, 0] make two pairs. Turn one pair 90° per position and the other 30°. At a distance of four the fast pair makes a complete turn, contributing 1. The slow pair turns 120°, contributing −0.5. Their sum is 0.5 rather than the 2 at zero distance.",
       "page": 5,
       "ref": "§3.2.2 · Equation 15 and Figure 1",
       "figure": {
         "label": "Gap between words",
         "alt": "The two independently rotating arrows contribute differently to a summed dot product.",
-        "note": "Invented rotation rates, chosen to make the return of the first phase visible.",
+        "note": "The two frequencies are invented to make wraparound easy to reproduce.",
         "min": 0,
         "max": 4,
         "step": 1,
@@ -32,11 +32,11 @@ export default {
         },
         readout(v){const a=Math.cos(v*Math.PI/2),b=Math.cos(v*Math.PI/6);return 'Gap '+v+' gives '+a.toFixed(2)+' from the fast plane and '+b.toFixed(2)+' from the slow plane. Their sum is '+(a+b).toFixed(2)+'.';}
       },
-      "after": "Many frequencies can contribute useful distance information without turning the attention score into a simple monotonic distance function. Figure 2 analyzes a bound summed across planes, a different quantity from a particular token pair’s score."
+      "after": "The earlier key can rotate clockwise relative to the later query. The example uses the angle magnitude for the cosine, which gives the same contribution for either sign. An individual plane repeats before the complete bank of planes does."
     },
     {
       "heading": "Compute a rotated four-entry vector without a large matrix",
-      "text": "Figure 1 depicts a rotation acting on each pair separately. At 90 degrees, the rule is [x,y] → [−y,x]. For a toy query with entries [2,1,3,0], let the first pair rotate 90 degrees and the second 30 degrees. The first outcome is [−1,2]. The second is approximately [2.60,1.50], from multiplying its original x coordinate by cosine and sine.\n\nRotation mixes the two coordinates without changing the arrow’s length. A 90-degree counterclockwise turn moves the original x contribution into y and moves the original y contribution into negative x.",
+      "text": "Rotate [2, 1] by 90° using [x, y] → [−y, x]. The result is [−1, 2]. Rotate the remaining [3, 0] by 30° to get roughly [2.60, 1.50]. Joining the pairs gives the four-coordinate result.",
       "page": 7,
       "ref": "§3.4.2 · Equation 34",
       "figure": {
@@ -69,17 +69,17 @@ export default {
           ]
         ],
         "captions": [
-          "Begin with two pairs cut from the original four-entry query.",
-          "Rotate the first pair by 90 degrees. Its squared length is still 5.",
-          "Rotate the second pair by 30 degrees. The squared length of the full vector remains 14 before rounding."
+          "Start with the vector [2, 1, 3, 0].",
+          "Rotate the first pair to [−1, 2].",
+          "Rotate the second pair to approximately [2.60, 1.50]."
         ],
-        "note": "Two toy angles and two coordinate pairs. Values printed to two significant decimals where necessary."
+        "note": "The two independent rotations use invented angles."
       },
-      "after": "An implementation can apply precomputed sine and cosine values pairwise. It avoids constructing an entire dense rotation matrix and still preserves each pair’s length."
+      "after": "The first plane preserves squared length 5. The second preserves squared length 9, up to rounding. Neither operation mixes numbers from different planes."
     },
     {
       "heading": "Shift an entire phrase without changing an offset",
-      "text": "The identity works even when the two content vectors already point in different directions. Begin with the query content at 0 degrees and the key content at 60 degrees. A toy rate of 30 degrees per position puts their directions at 30 and 150 degrees for positions 1 and 3. If both positions move forward by two, the directions become 90 and 210 degrees. Their gap is still 120.\n\nThe initial 60-degree content gap still contributes after repositioning. Add 30 degrees per position for the query and key separately, then subtract their two resulting directions to recover 120.",
+      "text": "At toy positions 1 and 3 give two content arrows initial angles 0° and 60°. Their output angles are 30° and 150° because each position contributes 30° per step. Shift both positions twice and they become 90° and 210°. The 120° gap remains.",
       "page": 5,
       "ref": "§3.2.2 · Equation 16",
       "figure": {
@@ -108,17 +108,17 @@ export default {
           ]
         ],
         "captions": [
-          "Positions 1 and 3 give a gap of 120 degrees including their content directions.",
-          "Shifting both positions by one adds 30 degrees to each direction.",
-          "Shifting again changes both absolute angles while preserving the same dot product."
+          "The arrows end at 30° and 150° for positions 1 and 3.",
+          "After a joint shift they end at 60° and 180°.",
+          "One more joint shift gives 90° and 210°, with the 120° gap still fixed."
         ],
-        "note": "Toy degrees. The content angles and two-position offset stay fixed across frames."
+        "note": "The content angles differ on purpose to show that cancellation does not require identical arrows."
       },
-      "after": "The content contribution remains part of the comparison. Relative position controls how much extra rotation sits between the two arrows."
+      "after": "Part of that gap comes from content and part from position: 60° + 2 × 30° = 120°. Both terms survive the shared shift."
     },
     {
       "heading": "Read the long-context training schedule as a changing experiment",
-      "text": "The Chinese RoFormer alternates maximum sequence lengths rather than extending them in one uninterrupted progression. For the first three stages in Table 4, it moves from 512 to 1,536, then back to 256. Their training steps are 200,000, 12,500 and 120,000. The later stages move through 128, 1,536 and 512. Samples, batch settings and stage lengths need to be considered when comparing the reported training accuracy across stages.\n\nTraining steps count how often the model updates its weights. A phase can use a larger maximum input but fewer updates. Read those settings together before comparing accuracies across the six stages.",
+      "text": "The Chinese RoFormer schedule starts at length 512 for 200,000 steps, extends to 1,536 for 12,500, then returns to 256 for 120,000. Later stages use 128, 1,536 and 512. The maximum allowed input length and the number of training updates are separate schedule settings.",
       "page": 11,
       "ref": "§4.5.2 · Table 4",
       "figure": {
@@ -159,17 +159,17 @@ export default {
           ]
         ],
         "captions": [
-          "After training with a 512 cutoff, the model practices at 1,536.",
-          "The third and fourth stages temporarily use shorter cutoffs to reduce cost.",
-          "The last two stages return to longer inputs and then 512."
+          "The first two stages use 512 then 1,536 tokens.",
+          "The next ones fall to 256 and 128.",
+          "The schedule then returns to 1,536 and finishes at 512."
         ],
-        "note": "Maximum input length in tokens for each phase in Table 4."
+        "note": "The trace reproduces the maximum lengths in Table 4, in tokens."
       },
-      "after": "More position capacity is not the only setting being changed. On the legal-case task, the 512 and 1,024 test cutoffs also change how much document evidence the model can see."
+      "after": "A later stage can return to a shorter length after exposing the model to longer input. Compare stage quality together with the step count and batching, rather than reading length as an ever-increasing axis."
     },
     {
       "heading": "Trace what the translation comparison actually holds fixed",
-      "text": "The English–German experiment trains both the replicated Transformer and RoFormer using the same evaluation style, then averages the last five checkpoints and decodes with beam size four. BLEU aggregates overlap against reference translations. Under the shared setup, the baseline scores 27.3 and RoFormer scores 27.5. The difference is 0.2 BLEU, a measured improvement rather than a change in decoding method.\n\nKeeping the beam size fixed means each system searches over the same number of surviving partial translations at each step. That helps focus this comparison on the architecture under the reported training and decoding setup.",
+      "text": "For English–German translation the experiment averages the last five checkpoints and uses beam width four for both systems. The reproduced Transformer gets 27.3 BLEU and RoFormer 27.5, a gain of 0.2. BLEU measures reference overlap under that evaluation protocol.",
       "page": 9,
       "ref": "§4.1 · Table 1",
       "figure": {
@@ -202,13 +202,13 @@ export default {
           ]
         ],
         "captions": [
-          "Train both models on the same translation task and joint vocabulary.",
-          "Average the final five checkpoints for each model and use the same beam size.",
-          "The test scores are 27.3 BLEU for the baseline and 27.5 for RoFormer."
+          "Begin from the reproduced Transformer setup.",
+          "Use the same checkpoint averaging and beam protocol for both systems.",
+          "Read the resulting 27.3 and 27.5 BLEU scores."
         ],
-        "note": "Reported evaluation settings and test scores in Section 4.1."
+        "note": "The snapshots trace the comparison setup rather than representing a numerical BLEU axis."
       },
-      "after": "Matching the main settings makes this a direct comparison for that translation setup. It leaves the separate questions of long-context extrapolation and robustness to larger architecture changes open."
+      "after": "Beam width controls how many partial translations survive at each decoding step. Matching it makes the comparison clearer, while the magnitude remains specific to the reported experiment."
     }
   ]
 };

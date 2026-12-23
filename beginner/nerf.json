@@ -1,0 +1,24 @@
+{
+  "start": "You have photos of a shiny mug from several sides. You want a picture from a spot where nobody stood.",
+  "change": "Use the photos to see which parts of the handle show from the side. Imagine looking from the new spot along a straight line. If the mug wall is in front of the handle on that line, see the wall first.",
+  "idea": "NeRF learns a description of a scene using photographs and where they were taken. A ray is the line from the new camera through one tiny square of the picture. NeRF samples points along that line and combines what would be visible.",
+  "question": "If the front wall were completely opaque, how much of a handle behind it could contribute on the same ray?",
+  "answer": "None. Once the wall blocks that line completely, there is no light from the handle reaching the camera along that line.",
+  "visual": [
+    "Photos around a mug",
+    "Trace a new sightline",
+    "Near wall hides handle"
+  ],
+  "why": "A few photos show some views of a scene, but a filmmaker or designer may want to see it from another angle. A convincing view has to show what is visible and what is hidden.",
+  "finding": "Mildenhall and colleagues learned how points in a scene block light and what color they show from different angles. On their realistic computer-made scenes, the new views matched withheld images more closely in pixel color than earlier methods in the test.",
+  "limit": "A view far behind the photographed object can reveal a surface none of the source cameras saw. A plausible view there is weaker evidence of recovered geometry.",
+  "evidence": "step-6",
+  "cues": [
+    "Move the camera. Watch the reflection shift.",
+    "Make the wall denser. Watch the handle fade.",
+    "Trace a sightline from a different photo.",
+    "Compare the predicted red with the photo.",
+    "Watch where the second pass adds more samples.",
+    "Switch from simulated scenes to real photos."
+  ]
+}

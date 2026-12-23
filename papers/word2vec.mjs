@@ -4,16 +4,16 @@ export default {
   authors: 'Tomas Mikolov et al.',
   source: 'https://arxiv.org/abs/1301.3781v3',
   year: 2013,
-  intro: '“Dogs chase balls” and “cats chase mice” have something in common. Can a computer learn that dogs and cats are related just by practicing guesses about nearby words?',
+  intro: "Use one short sentence to generate several tiny guessing games. The text itself tells us which guess is right. After playing across a large collection of sentences, the model’s numbers can reflect which words appear in similar company.",
   sections: [
     {
-      heading: 'A small exercise hidden in a sentence',
-      text: "Take the sentence “the dogs chase red balls.” Put a small **context window** around “chase” and use the words inside it as an answer key. At one step on either side, the model sees “chase” and practices two guesses, “dogs” and “red.” The target on the right is as valid as the one on the left.\nNow slide the window one word over. “Dogs” becomes the input, and “the” and “chase” become the answers. Ordinary text supplies the input and the answer on every pass. At the start, the model only knows which word is which. Training gives it reasons to represent similar words in similar ways.\n\nThe original sentence never labels a word as a noun or says that two words are related. Those patterns must come from seeing many windows. With a window of two, “the” and “balls” become additional targets for “chase”. Each is a separate observation. At a sentence boundary there may be fewer available words.",
+      heading: "Where does the correct answer come from?",
+      text: "Read “the dogs chase red balls.” Start with “chase” and count one word each way. “Dogs” and “red” each give a correct example of a nearby word. Take two words each way and “the” and “balls” enter too. The distance you allow defines the **window**. Center it on “dogs” instead and at distance one you get “the” and “chase.” Repeat this game over many sentences and the model can discover which words often share neighbors.",
       figure: {
         alt: 'Five words from a sentence with chase in the center. A wider window adds the outer two words as prediction targets.',
         label: 'Words on each side', min: 1, max: 2, step: 1, value: 1,
         h: 207,
-        note: 'A toy skip-gram example based on Figure 1. Enlarge the window to give “chase” two more words to predict.',
+        note: "In this exercise, one word on either side gives two answers. Widen the window to two words on each side and get two more.",
         readout: v => v === 1 ? 'Predict “dogs” and “red”' : 'Also predict “the” and “balls”',
         draw: (v, g) => {
           const {text, path, flow, tag} = g;
@@ -32,13 +32,13 @@ export default {
       }
     },
     {
-      heading: 'Try the exercise in both directions',
-      text: "With **skip-gram**, “chase” is the input to two exercises. In one, the observed answer is “dogs.” In the other, it is “red.” The input is identical for both, so the goal is to give good scores to words that often share a window with “chase.”\nWith **CBOW**, short for continuous bag of words, the input is “dogs” plus “red.” Look up each word’s list of numbers and average matching entries. For example, [2, 0] and [0, 2] average to [1, 1]. Use that average to score possible center words. Swapping the two inputs leaves the average unchanged.\n\nCompare two windows with the same words arranged in different orders. CBOW gives them the very same input vector and therefore the same guesses for the center. Skip-gram instead asks what neighbors are likely for a center word. Neither exercise gives an individual neighbor a label saying whether it occurred before or after the center.",
+      heading: "Why can the training pair run both ways?",
+      text: "One training game, **skip-gram**, gives you “chase” and asks for a neighbor like “dogs” or “red.” The other game, **continuous bag of words** or CBOW, hands you both sides and asks for the missing center. For that game, give the two neighbors example rows [2, 0] and [0, 2]. Average the first entries to get 1 and the second entries to get 1. The row [1, 1] helps guess “chase.” Switching the order of the neighbors leaves that average unchanged.",
       figure: {
         alt: 'The same pair of training targets can either be predicted individually from chase or averaged to predict chase.',
         label: 'Prediction direction', min: 0, max: 1, step: 1, value: 0,
         h: 260,
-        note: 'Two ways to set up the practice problem in Figure 1. These diagrams use the same toy sentence.',
+        note: "Invented sentence for Figure 1. Read whether context vectors are averaged before prediction or whether one center appears in multiple pairs.",
         readout: v => v === 0 ? 'Skip-gram predicts the neighbors' : 'CBOW predicts the center',
         draw: (v, g) => {
           const {text, line, arrow, circle, tag} = g;
@@ -57,13 +57,13 @@ export default {
       }
     },
     {
-      heading: 'Watch one guess move a word vector',
-      text: "Move the center to “dogs” and look up its input **vector**, a trainable list of numbers. In this simplified scoring example, give each candidate neighbor a separate output vector. To score a candidate, multiply matching entries from the two lists and add the products. This is a **dot product**. A larger score makes the candidate more probable under the same input.\n“Chase” and “sleep” both start with score 0.40. The observed neighbor is “chase.” If the second entry of “dogs” rises from 0 to 0.4, its contribution to “chase” becomes +0.20 and its contribution to “sleep” becomes −0.20. The observed neighbor now leads.\n\nYou can see where the difference comes from. The first entries add the same 0.40 to both candidates. The second entries add 0.4 × 0.5 to “chase” and 0.4 × −0.5 to “sleep”. Their new scores are 0.60 and 0.20. The score 0.60 here is a raw number. It only becomes a probability after the model compares candidates.",
+      heading: "How can one neighbor move a vector?",
+      text: "Use “dogs” as the input and “chase” as the observed neighbor. In a small direct scoring example, one input vector meets separate output vectors for “chase” and “sleep.” A **dot product** multiplies matching entries and adds them. Both scores start at 0.40. The second coordinate of “dogs” starts at zero, so it contributes nothing.\nMove it to 0.4. The second “chase” coordinate multiplies it by +0.5, adding 0.20. “Sleep” multiplies it by −0.5, subtracting 0.20. The new scores are 0.60 and 0.20. That favors the observed neighbor when the model compares candidates.",
       figure: {
         alt: 'A toy skip-gram example shows dog input vector [1, 0] or [1, 0.4] against two output vectors. Chase rises from 0.40 to 0.60 and sleep falls from 0.40 to 0.20.',
         label: 'Second entry for “dogs”', min: 0, max: 4, step: 1, value: 0,
         h: 302,
-        note: 'A simplified direct scoring example. The slider changes the input entry by tenths and holds both output vectors fixed.',
+        note: "Invented coordinates. The slider isolates a change to one input entry and leaves both output vectors fixed.",
         readout: v => v===0?'Both candidates begin at 0.40.':`The second entry adds ${(v*.05).toFixed(2)} to “chase” and subtracts it from “sleep.”`,
         draw: (v, g) => {
           const {text, tag, rect, arrow} = g;
@@ -78,15 +78,15 @@ export default {
           return svg + text(320, 282, 'Dot-product scores', 22, '#686982');
         }
       },
-      after: 'That slider illustrates one useful change with the other numbers held still. Real training updates the input and output weights across many sentences. Section 2.1 of the paper describes a shortcut for a large vocabulary. It predicts a series of left-or-right decisions in a tree that ends at the observed word, so each exercise needs only the scores on that path.',
+      after: "The real program changes its numbers across many word pairs. To handle a large list of words, the authors put the possible answers at the ends of a tree. Finding the chance of “dogs” then takes a series of two-way choices along just its route.",
     },
     {
-      heading: 'Keep the numbers and compare new words',
-      text: "Suppose the next sentence says “cats chase mice.” Here “cats” needs some of the same high-scoring neighbors as “dogs.” If this happens over and over, their input vectors can end up pointing in similar directions. After training, keep the word vectors as a lookup table. To compare “dogs” with “cats,” look up both rows and measure the angle between them. The rest of the sentence is unnecessary for this lookup.\nEach spelling gets one input row, so “bat” uses the same vector in a baseball report and in a cave guide. The geometry captures patterns that recur in the training text, including its skewed associations.\n\nThe magnitude of a vector is its distance from the origin. The **cosine similarity** ignores that length and measures the direction. Doubling every entry of a candidate leaves the angle unchanged. Two words can therefore be close by this test even when the numbers stored for them differ substantially.",
+      heading: "Why can “cats” point the same way?",
+      text: "In “cats chase mice,” the “cats” vector must also give “chase” a good score. If many useful targets are similar, the input rows for cats and dogs can become similar. After training, read the stored rows from a lookup table. To compare their directions, use **cosine similarity**, the dot product divided by both lengths. At an angle of 0° it is 1 and at 90° it is 0. Scaling one row by a positive factor leaves its direction fixed.\nThe lookup gives one row per spelling. “Bat” gets the same row at a baseball game or in a cave. The learned geometry mixes the associations from the training text.",
       figure: {
         alt: 'Rotate a candidate vector without changing its length. Its cosine similarity to the fixed dogs vector varies with the angle.',
         label:'Angle between vectors in degrees',min:0,max:150,step:15,value:30,h:258,
-        note: 'Invented two-dimensional coordinates. Only the candidate’s direction changes. Cosine is one at 0°, zero at 90° and negative past 90°.',
+        note: "Invented angular comparison. Move the second vector from parallel, past a right angle, to see a negative cosine.",
         readout:v=>`${v}° · cosine similarity ${Math.cos(v*Math.PI/180).toFixed(2)}`,
         draw: (v, g) => {
           const {text, path, line, arrow, circle} = g, angle=v*Math.PI/180;
@@ -100,17 +100,17 @@ export default {
       aside: {
         title: 'What counts as a similar direction?',
         formula: 'cos(a, b) = (a · b) / (‖a‖ ‖b‖)',
-        body: 'Multiply matching numbers in vectors a and b, add the products, then divide by both vector lengths. Arrows pointing the same way score 1. A right angle scores 0. Section 4 uses this measure to find the closest candidate to an analogy vector.',
+        body: "Two nonzero vectors’ cosine is their dot product divided by the product of their lengths. Section 4 uses cosine to rank candidate word vectors after an analogy calculation.",
         ref: 'Section 4'
       }
     },
     {
-      heading: 'Reuse the move from “dog” to “dogs”',
-      text: "If “dog” sits at [1, 1] and “dogs” at [1, 3], their difference is [0, 2]. Add that same change to “cat” at [4, 1] and you get [4, 3]. If the learned “cats” vector points close to this result, the analogy succeeds. The paper uses this kind of arithmetic for grammar and for relationships such as country and capital.\n\nSubtract the first coordinates to get 1 − 1 = 0. Subtract the second coordinates to get 3 − 1 = 2. Then add those changes one coordinate at a time to [4, 1]. The destination [4, 3] is a query for a nearby learned word. The model never adds “cats” to its vocabulary during this exercise.",
+      heading: "Can one plural change help with another?",
+      text: "In a two-coordinate sketch “dog” lies at [1, 1] and “dogs” at [1, 3]. Subtract coordinate by coordinate to get [0, 2]. Add that change to “cat” at [4, 1] and predict [4, 3]. Then find a learned word vector close in angle to that destination. The arithmetic builds a query for the existing table.\nA result is counted correct if the retrieved word is the expected “cats.” The paper tests this analogy procedure on grammar and on semantic relations such as countries and capitals.",
       figure: {
         alt: 'On a toy grid, dog moves two units up to dogs. The same upward move goes from cat to the predicted cats position.',
         label:'Reuse the plural move',min:0,max:2,step:1,value:2,h:246,
-        note: 'Invented coordinates show the operation. The paper finds the candidate that points in the closest direction to the result.',
+        note: "Invented coordinates for the plural move. The benchmark uses cosine of vectors learned from text.",
         readout:v=>`Cat [4, 1] + [0, ${v}] = [4, ${1+v}]${v===2?' · copy the full dog-to-dogs move':''}`,
         draw: (v, g) => {
           const {text, arrow, circle, line} = g;
@@ -125,14 +125,14 @@ export default {
       }
     },
     {
-      heading: 'Two exercises learned different strengths',
-      text: "Table 3 compares skip-gram and CBOW on the same training text with 640 entries per vector. In this comparison, skip-gram found the expected word for 55% of the meaning questions. CBOW found it for 24%. On grammar questions, CBOW led by five percentage points. Matching training data and vector length helps isolate the change in the exercise each model practiced.\n\nThe two question types saw different results even with these controls. A model can therefore make better meaning analogies while making worse grammatical ones. Compare the category scores before drawing a conclusion from the combined number. Different choices of categories change how much each strength counts.",
-      after: 'The benchmark accepted only the expected word and used single-word answers. A synonym was counted wrong, and the percentages say little about how well two senses of “bat” are handled.',
+      heading: "Which analogies did each objective solve?",
+      text: "The Table 3 comparison trains skip-gram and CBOW on the same text with 640 coordinates per word. Skip-gram solves 55% of semantic questions, versus 24% for CBOW. On syntactic questions, which test grammar, CBOW leads by five percentage points. Read the two rows separately before combining them. An overall result is influenced by how many questions the benchmark has in each category.",
+      after: "The expected word is the only accepted answer. This measures a particular nearest-neighbor analogy test. A single vector per spelling still blends different senses of “bat.”",
       figure: {
         alt: 'Table 3 shows CBOW at 24 percent on semantic questions and 64 on syntactic questions. Skip-gram scored 55 and 59 percent respectively.',
         label:'Analogy question type',min:1,max:2,step:1,value:1,h:214,
         readout:v=>v===1?'Meaning and facts · skip-gram leads by 31 percentage points.':'Grammar · CBOW leads by five percentage points.',
-        note: 'Accuracy in Table 3 on the Semantic–Syntactic Word Relationship test. Bar lengths share a 0–100% scale.',
+        note: "Reported accuracy on the Semantic–Syntactic Word Relationship task in Table 3. Bars use the same 0–100% scale.",
         draw: (v, g) => {
           const {text, rect} = g;
           let svg = text(22, 30, v===1?'Meaning and facts':'Grammar', 25, '#202238', 700, 'start');
@@ -146,8 +146,8 @@ export default {
     }
   ],
   check: {
-    question: 'A skip-gram model reads “a kitten chased yarn” with “kitten” in the center and a window of one. What are its two training answers? Why might “puppy” later have a similar vector?',
-    answer: "The observed neighbors are “a” and “chased.” If “puppy” regularly shares these and other neighbors with “kitten,” training rewards similar output scores and can bring their input vectors into similar directions.\n\nTry sketching both rows if the two animals often appear with the same verbs. Small differences in other neighbors can keep the rows distinct even when they point in similar directions. Sharing only “a” would be weak evidence because many kinds of word follow it."
+    question: "A skip-gram window of size one centers on “kitten” in “a kitten chased yarn.” What would changing to radius two add? Which clue would help more in comparing “kitten” with “puppy,” seeing both after “a” or seeing both near the same verbs?",
+    answer: "Radius one gives “a” and “chased.” Radius two adds “yarn” on the right, with nothing else to the left of “a.” The article “a” occurs with many nouns. Sharing several characteristic verbs along with other recurring neighbors is stronger evidence for similar predictions and potentially similar vector directions."
   },
-  takeaway: 'Predicting nearby words teaches Word2Vec a reusable lookup table of word vectors.'
+  takeaway: "Predicting neighbors teaches rows of numbers for words. Words with similar surroundings can have rows that point in similar directions."
 };

@@ -1,0 +1,24 @@
+{
+  "title": "Who sees the policy during training?",
+  "kind": "chain",
+  "labels": [
+    "Teacher input",
+    "Filtered example",
+    "Learner input",
+    "Learned response"
+  ],
+  "details": [
+    "Request + rule",
+    "Reasoning and reply",
+    "Translate this quote",
+    "Grounded translation"
+  ],
+  "caption": "In this invented translation case the teacher sees the policy. Supervised training removes the excerpt from the learner’s request while keeping the reasoning and response as targets.",
+  "steps": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "page": 5
+}

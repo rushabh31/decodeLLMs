@@ -1,0 +1,22 @@
+{
+  "start": "You’re typing a station announcement. You’ve written “The train” when a helper suggests the next three words, “arrives at noon.”",
+  "change": "You like “arrives” but want “early” next. Keep the first word, replace “at” and set “noon” aside. The helper’s last guess depended on a phrase you’ve just changed.",
+  "idea": "A language model is a program that predicts what text could come next. Speculative decoding gives a fast model the helper’s job. A slower model checks several guesses together. A correction rule keeps the slower model’s usual chances of choosing each word.",
+  "question": "If “arrives” itself gets replaced by “leaves,” can you just keep “at noon”?",
+  "answer": "It might still sound right, but the helper guessed it after “arrives.” The program needs fresh predictions that take “leaves” into account.",
+  "visual": [
+    "Draft three words",
+    "Keep “arrives”",
+    "Replace “at”"
+  ],
+  "why": "An AI writer normally chooses one piece of text at a time. Could it check several suggestions together and still make the same choices just as often?",
+  "finding": "The researchers used a small program to draft text and a larger one to check it. When the larger program always chose its favourite next piece, the pair summarised text 3.1 times as fast as the larger program alone. When it picked among likely options, the speedup was 2.3 times.",
+  "limit": "The helper costs time too. If many suggestions need replacing, the pair can lose its advantage.",
+  "evidence": "paper-3",
+  "cues": [
+    "What three words does the helper suggest?",
+    "What comes before each word being checked?",
+    "If “at” changes, can you still keep “noon”?",
+    "How many choices have to switch sides?"
+  ]
+}

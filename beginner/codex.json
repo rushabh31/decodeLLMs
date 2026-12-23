@@ -1,0 +1,22 @@
+{
+  "why": "A program can look convincing and still produce the wrong number. The Codex team wanted to measure how often a model could write code that actually worked.",
+  "start": "The class shop needs a calculator that totals sales and refunds. Two classmates write different instructions for it, and both say theirs works.",
+  "change": "Try sales of 7 and 4 and a refund of 2. The correct total is 7 minus 2 plus 4, which is 9. If one calculator says 11, give it a list with only a refund and see whether it ever subtracts.",
+  "idea": "Codex writes computer instructions from a written description. A test case is one input paired with the result the program should return. Checking several cases lets the researchers count programs that meet the task even when their instructions are written differently.",
+  "question": "If both calculators give 11 when the list is just two sales, what new input could expose a refund mistake?",
+  "answer": "Include a refund, such as the list 7, −2, and 4. A correct calculator gives 9, while one that skips the refund gives 11.",
+  "visual": [
+    "Sales 7 and 4",
+    "Refund −2",
+    "Correct total 9"
+  ],
+  "finding": "The authors asked Codex to complete short Python functions, then ran tests against each result. For their largest tested version, they estimated about a 29% chance of solving a task in one try and about a 72% chance of finding a pass among a hundred tries.",
+  "limit": "Having a pass somewhere among a hundred drafts does not tell you which draft to show a programmer. A test can also miss inputs it never tries.",
+  "evidence": "paper-3",
+  "cues": [
+    "Where do the receipt rules go in?",
+    "Which draft can handle an empty list?",
+    "Where does a program have to pass every test?",
+    "Raise the sample count and watch the chance."
+  ]
+}

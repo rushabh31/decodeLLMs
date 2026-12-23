@@ -1,11 +1,11 @@
 export default {
   id:'chinchilla',title:'Training Compute-Optimal Large Language Models',authors:'Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al.',year:2022,
   source:'https://arxiv.org/abs/2203.15556v1',
-  intro:'Gopher had 280 billion parameters. Chinchilla had 70 billion. Given the same reported training budget, how did the smaller model end up answering more exam questions correctly?',
+  intro:"A larger model gets fewer chances to read under the same budget. Hoffmann and colleagues compare the options, then train Chinchilla to test what they learned from smaller runs.",
   sections:[
     {
-      heading:'Count how many times the model gets to read',
-      text:"A language model learns by predicting the next **token**, a piece of text. Each prediction uses learned numbers called **parameters**. Using a bigger set of parameters for every prediction leaves less room in the budget for more predictions.\nThink of a training run as a rectangle. Its width counts the parameters. Its height counts the tokens processed. In a dense Transformer the area roughly tracks the arithmetic needed. Shrink the width to a quarter. How much taller can the rectangle get?\n\nFor every token, training predicts a next token, measures the error and adjusts the model. The shortcut counts about six operations per parameter per token for these runs. A 70B-parameter model reading 1.4T tokens and a 280B-parameter model reading 350B tokens have the same product. This calculation approximately matches cost in the diagram.",
+      heading:"What can fit inside the same compute rectangle?",
+      text:"Count the approximate work of training as six operations for each pairing of an adjustable model number and a piece of text processed. Write that as 6ND, with N numbers to learn and D text pieces read. Increase the model size fourfold and only a quarter as many pieces fit. The toy 70-billion-number model reading 1.4 trillion pieces and the 280-billion-number model reading 350 billion have the same product. The actual Gopher run uses about 300 billion pieces after more detailed accounting.",
       figure:{
         h:283,label:'Parameters in billions',min:70,max:280,step:35,value:140,
         alt:'The same rectangular area can be wide and short or narrow and tall. A thinner model can process more tokens.',
@@ -18,13 +18,13 @@ export default {
             +text(81,230-h/2+21,'tokens',22)+text(369,268,v+'B parameters',24,'#4935a0')
         },
         readout:v=>v+' billion parameters × '+(98/v).toFixed(2)+' trillion token presentations is about 5.88 × 10²³ operations under the simple cost estimate.',
-        note:'An exercise anchored on 70B × 1.4T. The 280B endpoint gives 350B tokens by construction. The actual Gopher run used about 300B tokens. Exact cost accounting is more detailed.'
+        note:"These made-up plans compare a bigger program with more reading. They start from Chinchilla’s 70 billion adjustable numbers and 1.4 trillion pieces of text."
       },
-      aside:{title:'Where does the budget estimate come from?',formula:'Compute C ≈ 6 × parameters N × tokens D',body:'Each weight typically contributes a multiplication and an addition per token in a forward pass. Calculating gradients costs roughly twice that forward work. The paper’s full calculation includes attention over positions, embeddings and the final vocabulary projection.',ref:'Appendix F'}
+      aside:{title:'Where does the budget estimate come from?',formula:'Compute C ≈ 6 × parameters N × tokens D',body:"Each forward weight operation generally includes a multiply and an add. Backpropagation costs roughly twice the forward computation. The paper also accounts for embeddings and attention separately.",ref:'Appendix F'}
     },
     {
-      heading:'Score the last prediction fairly',
-      text:"Imagine the next word after “Please close the …” is “door”. A model that assigned 50% probability to “door” earns a smaller penalty than one that assigned 10%. The penalty is minus the natural logarithm of the probability. Average these penalties across predictions to obtain **loss**. Smaller is better.\nNow ask when to measure that loss. A training schedule reduces the size of the last weight updates to help the model settle. At the halfway point of a long schedule, the model may still be making large adjustments. Compare that checkpoint with the end of a shorter schedule.\n\nAt the claimed probabilities the penalties are about 0.69 and 2.30, respectively. An unfinished schedule could change those probabilities before it ends. Comparing one run after a gentle finish and another at a checkpoint with a higher learning rate therefore changes more than their size or token allowances.",
+      heading:"When should we measure the loss?",
+      text:"Imagine the next piece of text is “door.” A program giving it chance 0.50 has made it less surprising than one giving it chance 0.10. The penalty uses minus the natural logarithm of the chance. It is about 0.69 for 0.50 and 2.30 for 0.10. The average penalty across text is the **loss**.\nCompare this loss after training runs with similar schedules. A program halfway through a long schedule may still make fairly large changes, while one finishing its planned run makes small changes. The toy shows one at 55% of its peak step size and the other at 10%.",
       figure:{
         h:241,label:'Share of the shorter run completed (%)',min:0,max:100,step:5,value:100,
         alt:'Two learning-rate curves start at the same level. At the end of the shorter run only its rate has reached the intended low value.',
@@ -40,13 +40,13 @@ export default {
           return s+text(320,226,'Progress to the same stopping point',22)
         },
         readout:v=>'Remaining fraction of the peak update rate, '+(.55+.45*Math.cos(Math.PI*v/100)).toFixed(2)+' with the matched plan and '+(.55+.45*Math.cos(Math.PI*v/200)).toFixed(2)+' with the longer plan.',
-        note:'A cosine schedule after warmup. The vertical axis shows relative learning rate. The paper measured the resulting losses separately.'
+        note:"Illustrative cosine learning rates after warmup. The source estimates losses from completed schedules across budgets."
       },
-      after:'At the same stopping point the two schedules leave 10% and 55% of their peak rates. Hoffmann and colleagues trained runs of different planned lengths. This let short runs finish with small updates too.'
+      after:"The team set the end of each practice run ahead of time. The shorter run could then take smaller and smaller steps before it finished."
     },
     {
-      heading:'Try five ways to spend one budget',
-      text:"Go back to our rectangle. A very small model can read plenty but may lack the capacity to represent the patterns. A very large model has room to learn them but may see too few examples.\nTry five toy runs at the same cost. The vertical coordinate shows the penalty after training. If you can find higher losses on both sides of a low point, you have evidence for a useful size range.\n\nCalculate two equal-cost allocations with the rounded formula. One billion parameters with 20 billion tokens costs about 1.2 × 10²⁰ operations. Two billion parameters with ten billion tokens costs the same. Only measuring prediction loss tells you whether the extra capacity was worth the ten billion examples it displaced.",
+      heading:"Which allocation does best at a fixed cost?",
+      text:"Compare one billion weights and 20 billion token presentations with two billion weights and ten billion tokens. Either costs about 6 × 20 × 10¹⁸ = 1.2 × 10²⁰ operations. Under the toy losses, the first scores 2.65 and the second 2.75. The smallest configuration loses capacity, while a very large model does not get to see enough text.\nMove across the five candidate sizes. Finding higher losses either side of a good point constrains which allocations you would explore next.",
       figure:{
         h:252,label:'Run in order of increasing model size',min:1,max:5,step:1,value:3,
         alt:'Five hypothetical models form a shallow valley in final loss. The middle one has the lowest value.',
@@ -64,13 +64,13 @@ export default {
           return s
         },
         readout:v=>[.25,.5,1,2,4][v-1]+'B parameters, '+[80,40,20,10,5][v-1]+'B tokens and a toy loss of '+[3.1,2.8,2.65,2.75,3][v-1]+'.',
-        note:'Five invented outcomes illustrate an equal-compute or IsoFLOP comparison. Every pair costs about 1.2 × 10²⁰ floating-point operations.'
+        note:"Five invented runs on the same compute budget. The paper’s three estimates draw on more than 400 real training runs."
       },
-      after:'The team ran over 400 models across many budgets. Three analyses of those runs pointed to a similar way to grow the two sides of the rectangle.'
+      after:"The best allocation is learned from losses, while the compute formula only tells us that the trial budgets are comparable."
     },
     {
-      heading:'How does the best rectangle grow?',
-      text:"Start at one billion parameters and 20 billion tokens. The first analysis predicts that multiplying compute by four lets you double both sides. Multiply by nine and you can triple them. The square root appears because both sides consume the budget together.\nCompare this with the earlier Kaplan estimate, which puts a larger share of extra work into the model. Keep both rules anchored to the same invented starting point.\n\nIn the toy baseline there are 20 token presentations for every parameter. Three billion parameters and 60 billion presentations still give 20 per parameter. A rule that grows model size faster lets that ratio fall. Even if the two rules match today, they can disagree sharply farther from the starting budget.",
+      heading:"How does a good allocation grow?",
+      text:"Start with 1B weights and 20B token presentations. At four times the compute, double each quantity, giving 2B and 40B. At nine times, triple each, giving 3B and 60B. Since compute tracks the product, √9 × √9 = 9. The toy ratio stays at 20 token presentations per parameter along this rule.\nThe older Kaplan fit scales model size faster than tokens. The two rules can start at the same point and diverge as you increase budget.",
       figure:{
         h:265,label:'Multiple of the starting compute budget',min:1,max:16,step:1,value:4,
         alt:'Two equal-area rectangles grow with the budget. One scales both sides equally while the earlier estimate grows wider faster.',
@@ -88,13 +88,13 @@ export default {
           return s
         },
         readout:v=>'Equal growth gives '+Math.sqrt(v).toFixed(2)+'B parameters and '+(20*Math.sqrt(v)).toFixed(1)+'B tokens. The older fit gives '+(v**.73).toFixed(2)+'B and '+(20*v**.27).toFixed(1)+'B respectively.',
-        note:'Table 2 exponents on a shared example. White squares mark the starting allocation. Width encodes parameter count and height encodes tokens, each relative to its own starting value.'
+        note:"Table 2 scaling exponents drawn on one invented starting allocation. Width and height are relative to their separate starting counts."
       },
-      after:'This rule describes how the optimum moves with extra compute. The starting ratio matters too. Equal growth alone cannot tell you the initial number of tokens per parameter.'
+      after:"A pair of scaling exponents tells how an optimum grows. The constant of proportionality still needs evidence from an existing training scale."
     },
     {
-      heading:'Put the prediction to a large-scale test',
-      text:"The three estimates placed the best model for Gopher’s budget somewhere around 40–70 billion parameters. The team chose the high end and trained Chinchilla on 1.4 trillion tokens. It has one quarter as many parameters as Gopher.\nWould an advantage in next-token training carry over to exam questions? Compare five-example prompts across 57 subjects on the Massive Multitask Language Understanding benchmark, or MMLU. Then switch to a subject where the pattern reverses.\n\nThe five demonstration questions provide examples in text. They do not retrain the model. If taking one exam subject as evidence, name it and compare both models under the same setup. The subject where Gopher does better is a reminder that a better aggregate does not imply a win on all 57.",
+      heading:"Did the small, heavily trained model transfer?",
+      text:"Three ways of fitting the study’s results suggest that the best model size for the given training work is 40–70 billion adjustable numbers at Gopher’s budget. The authors train Chinchilla with 70 billion adjustable numbers on 1.4 trillion tokens. With five examples in each test prompt on MMLU, Table 6 reports 67.6% for Chinchilla and 60.0% for Gopher, a 7.6-point difference. The demos do not update either model.\nTable A6 shows that Chinchilla wins 51 subjects, ties two and loses four. On college mathematics it gets 32% versus Gopher’s 37%. On anatomy it gets 70.4% versus 56.3%. The training also changes the tokenizer, optimizer and data mixture, which complicates attributing the full benchmark gap to one choice.",
       figure:{
         h:212,label:'Exam comparison',min:1,max:3,step:1,value:1,
         alt:'A pair of accuracy bars switches from the reported overall mean to college mathematics and anatomy.',
@@ -108,11 +108,11 @@ export default {
           return s+text(320,202,'Five-shot accuracy',21)
         },
         readout:v=>['Chinchilla leads by 7.6 percentage points on the reported average.','Gopher leads by 5 points on college mathematics.','Chinchilla leads by 14.1 points on anatomy.'][v-1],
-        note:'Table 6 reports the aggregate. Table A6 supplies the two individual subjects. The full width of a bar is 100%.'
+        note:"Reported five-shot MMLU from Table 6 and subject scores in Table A6. The figure uses a 0–100 scale."
       },
-      after:'Chinchilla led on 51 subjects, tied on two and trailed on four. The run shows the value of revisiting how a budget is spent. The optimizer, data mixture and tokenizer changed too, so we cannot assign every point of improvement to size and token count alone.'
+      after:"The result supports reconsidering how to split a fixed budget. A larger average does not guarantee an advantage for each subject."
     }
   ],
-  takeaway:'Across the tested training budgets, growing model size and token count together gave better use of extra computation than directing most of it toward parameters.',
-  check:{question:'A one-billion-parameter model has a good allocation at 20 billion tokens. You now have nine times the compute but only twice the usable text. Can you follow equal growth in one pass?',answer:"Tripling both sides would need three billion parameters and 60 billion tokens. You have only 40 billion distinct tokens. Repeating text changes the experiment. The scaling runs did not establish that another pass is worth the same as fresh data.\n\nUnder the simplified cost rule, pairing 40 billion tokens with 4.5 billion parameters would spend the ninefold budget without repeats. That is a feasible allocation under the example’s cap. The paper’s unconstrained recipe does not establish that this is the best constrained allocation."}
+  takeaway:"For the tested training runs, giving a larger budget to both model size and more text improved prediction more than putting most of it into size alone.",
+  check:{question:"The toy optimum starts with 1B weights and 20B tokens. You now have nine times the compute but at most 40B distinct usable tokens. Can the equal-growth rule fit one pass? Give one feasible allocation under the simple compute formula.",answer:"Tripling both calls for 3B weights and 60B tokens, beyond the one-pass cap. Spending all nine times the budget with 40B tokens requires 4.5B weights, since 4.5 × 40 = 9 × 20. That is a feasible product under the cap. The paper’s unconstrained scaling fit does not establish that this allocation is optimal or that repeating text makes up the difference."}
 }

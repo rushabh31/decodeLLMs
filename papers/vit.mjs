@@ -4,11 +4,11 @@ export default {
   authors:'Alexey Dosovitskiy et al.',
   source:'https://arxiv.org/abs/2010.11929v2',
   year:2020,
-  intro:'A language Transformer reads a row of tokens. What would that row look like if the input were a photograph of a bird?',
+  intro:"A square of the bird’s wing gives one entry in a list. The Vision Transformer reads such squares, keeps track of where they came from and gathers cues to name the picture.",
   sections:[
     {
-      heading:'Cut the photograph into a row',
-      text:"Draw a grid over a bird photograph, then read each row from left to right. A patch might contain the beak, part of a wing or only sky. ViT flattens the pixels in each square into a list and uses a learned conversion to make a **patch embedding**, a new list of numbers for the Transformer to process.\nViT applies the same conversion to every patch. The conversion gives the beak and wing numeric descriptions with the same length, even though their pixel contents differ. A 224 × 224 image yields 196 patch tokens when each patch is 16 × 16 pixels.\nA color patch contains a list of red, green, and blue values. A projection learns how to combine those values into coordinates useful for recognizing patterns. At 224 pixels across, dividing by 16 gives 14 patches on a side, so the 196-tile result is counting positions before the extra class token.",
+      heading:"How many tokens does one picture supply?",
+      text:"Take a picture 224 tiny squares, called pixels, across and 224 down. Cut it into patches of 16 pixels on each side. Fourteen fit across and fourteen fit down, so the picture gives 196 patches. Read them row by row. Turn the color values of each patch into a list and use the same learned mixing rule on each list to give it a new row of numbers. This row is a **patch embedding**. It is one entry in the list the program reads, also called a token.\nHalve the width and height of each patch and twice as many fit across and down. The comparison step now has four times as many patches to read.",
       figure:{
         alt:'A bird illustration is divided into patches, with an adjustable grid and three example crops on the right.',
         label:'Patch size setting',min:1,max:3,step:1,value:2,h:286,
@@ -41,7 +41,7 @@ export default {
           return out+text(479,210,`${n} × ${n} = ${n*n} patches`,23,'#6746ce')+
             text(126,273,`${p} × ${p} px patches`,22);
         },
-        note:'Teaching illustration. The three sample crops are shown before conversion to number lists.',
+        note:"Change the size of each square and count how many fit into the bird picture. There will be one more row later for the final label.",
         readout:v=>{
           const p=[32,16,8][v-1],n=224/p;
           return `${p} × ${p} pixels per patch · ${n*n} patch tokens`;
@@ -50,17 +50,17 @@ export default {
       aside:{
         title:'What does cutting the patch size in half cost?',
         formula:'N = H × W / P²',
-        body:'H and W are image dimensions and P is patch width in pixels, assuming the dimensions divide evenly. Halving P makes four times as many tokens. Full attention compares pairs of positions, so the number of patch-to-patch comparisons grows by a factor of sixteen.',
+        body:"For height H, width W and patch side P, count (H/P)(W/P) patches when the divisions are exact. Halving P multiplies the patch-only score grid by sixteen, because both its query and key axes grow by four.",
         ref:'Section 3.1, Equation 1'
       }
     },
     {
-      heading:'Follow four pixels into one token',
-      text:"Zoom in on a tiny grayscale patch near the bird’s wing. Its four pixels read 9, 2, 7, 1, row by row. For this toy model, take the difference between the two pixels in each row. That turns four intensities into two numbers, [7, 6]. The model now has a compact description of the patch’s horizontal changes.\nOnly the first difference changes when you move the brightness of the top-right pixel. The calculation in the other row still uses 7 − 1 = 6. This projection emphasizes one kind of contrast in each row. A real learned projection can combine pixels in both rows and across colors.",
+      heading:"What does the projection do with a wing?",
+      text:"Use a small black-and-white patch with brightness numbers [9, 2] on top and [7, 1] below. Write the four numbers in order. Our made-up mixing rule, called a **projection**, subtracts the right number from the left number in each row. It gives [9 − 2, 7 − 1] = [7, 6]. Raising the top-right brightness reduces only the first result.\nThe real projection can use many kinds of features at once. A 16-by-16 patch with red, green and blue has 16 × 16 × 3 = 768 input numbers.",
       figure:{
         h:244,label:'Top-right pixel brightness',min:0,max:9,step:1,value:2,
         alt:'Changing the top-right pixel updates the flattened list and the first coordinate of the projected wing token.',
-        note:'Toy linear projection. The first output is the top-left value minus top-right. The second output is the bottom-left minus bottom-right.',
+        note:"Four invented grayscale pixels and a two-coordinate projection. ViT uses learned projection weights.",
         draw(v,g){
           const {text,rect,flow}=g,vals=[9,v,7,1];
           let out=text(98,35,'Wing crop',24)+text(317,35,'Pixel list',24)+text(545,35,'Patch vector',24);
@@ -75,15 +75,15 @@ export default {
         },
         readout(v){return 'The pixel list is [9, '+v+', 7, 1]. Subtracting within each row gives ['+(9-v)+', 6]. Only the first coordinate moves.';}
       },
-      after:'A 16 × 16 RGB crop starts with 768 numbers, three per pixel. The paper’s ViT-Base maps that list to a 768-number embedding. The embedding can have the same length as the pixel list because the conversion’s job is to create a useful representation.'
+      after:"ViT-Base can map 768 patch inputs to 768 output coordinates. The point of that step is to change the representation, even when the number of coordinates is the same."
     },
     {
-      heading:'Tell the tokens where they came from',
-      text:"A wing patch may look the same wherever it sits. To keep the layout available, ViT adds a learned **position embedding** to each patch embedding. For our wing, adding a toy position vector of [1, −2] to [7, 6] gives [8, 4]. Move identical pixels to another square and the patch description stays the same before the sum. A different position vector can change the numbers the Transformer receives.\n\nThe sequence also begins with a learned **class token**, an extra entry that can collect information about the entire image.\nThe added vectors let the first attention layer compute different scores for identical pixel content in different places. The numbers [8, 4] contain both the content and the first position in one representation. They can interact later when the model needs to distinguish a wing near a beak from a similar pattern lower in the picture.",
+      heading:"How do identical wing pixels keep their location?",
+      text:"For our wing embedding [7, 6], add a learned row representing its grid square. At the illustrated position, take [1, −2], giving [8, 4]. Copy identical pixels elsewhere and the projection still returns [7, 6]. The position row can change and send a different sum into the first block.\nBefore all 196 patch entries comes an extra **class token**. It starts as a learned row with no pixels of its own. The encoder can update that row using the picture.",
       figure:{
         h:260,label:'Position of the same wing patch',min:1,max:4,step:1,value:3,
         alt:'An identical wing patch moves across a two-by-two grid, and a different position vector changes its input token.',
-        note:'Toy position vectors. The wing patch projection stays [7, 6] in this separate example. ViT adds learned position vectors and includes a separate class token.',
+        note:"Invented position rows added coordinate by coordinate. The projected wing contents stay fixed.",
         draw(v,g){
           const {text,rect,path,flow}=g;const [a,b]=[[0,2],[-2,1],[1,-2],[2,0]][v-1];
           let out=text(125,33,'Move the wing',24)+text(438,33,'What the encoder receives',24);
@@ -100,8 +100,8 @@ export default {
       }
     },
     {
-      heading:'Connect a wing to a distant clue',
-      text:"A wing alone might be hard to identify. Through **self-attention**, a patch can draw information from distant patches, such as a beak across the image. Each patch can use different weights for the other positions.\nAttention turns those weights into a mixture of information from the patches. The model computes new weights for each image from the current token vectors. If the next photo has the beak on the other side, the beak may influence the wing from a different grid position.\nAttention links depend on the contents of the patches. A query from the wing can give a strong score to a compatible beak, and another query from a sky patch can produce different weights for the same positions. The model uses a mixture of feature vectors, so mixed clues can go beyond recognizing either patch independently.",
+      heading:"When can the wing read the beak?",
+      text:"The model makes a **query**, a row describing what clue a patch is looking for. It compares that query with **keys**, rows describing possible clues at all the patch positions, including its own. The query for the wing can weight a beak located far away in the image. A request from the sky can put weight elsewhere. Apply those shares to the value rows and add them, giving each position an image-dependent mixture.\nSwap which patch supplies the query. The scene hasn’t changed, but the receiving row and its pattern of weights change. The drawings illustrate possible links rather than recording a particular head.",
       figure:{
         alt:'Select a patch in a small bird scene to see illustrative attention links from that patch to other patches.',
         label:'Patch to inspect',min:1,max:3,step:1,value:1,h:264,
@@ -135,17 +135,17 @@ export default {
           });
           return out+text(472,251,'Thicker lines carry more',22);
         },
-        note:'Hand-set weights to show that a patch can use distant information. The real model also lets each patch attend to itself.',
+        note:"Invented connection strengths. A square can compare clues with any other square in the picture, including itself.",
         readout:v=>`Reading from the ${['beak','wing','branch'][v-1]} patch`
       }
     },
     {
-      heading:'Read the image from the class token',
-      text:"The class token starts as a learned list of numbers, with no pixels of its own. It goes through attention alongside the patches. In a toy update, give the wing a weight of 0.75 and the branch 0.25. If their value vectors are [4, 0] and [0, 2], the weighted mixture is [3, 0.5]. Think of those entries as bird-like and branch-like clues.\nApply the two weights by coordinate. The wing contributes three in the first coordinate. The branch contributes half in the second. In the complete model the class token receives an update in each block and gradually changes according to the image. The final head reads its resulting numbers to produce category scores.",
+      heading:"What goes into the category scores?",
+      text:"Follow the class token through one invented mixture. It gives the wing 0.75 and the branch 0.25. Multiply the wing value [4, 0] by 0.75 to get [3, 0]. The branch value [0, 2] contributes [0, 0.5]. The sum [3, 0.5] enters the class update as one head’s result. Later blocks can mix and refine the evidence again.\nThe classifier reads the final class row to give a score to each image category. In training the label’s loss updates the projection, encoder and classifier. The paper transfers the encoder to other tasks by fine-tuning it with a new head.",
       figure:{
         h:244,label:'Attention share on the wing (%)',min:0,max:100,step:5,value:75,
         alt:'Shifting attention between the wing and branch changes their contributions to the vector sent to the class token.',
-        note:'Toy two-patch calculation. The branch receives any share the wing does not use. Real ViT also has learned projections, multiple heads, and residual updates.',
+        note:"Invented two-patch mixture. Real ViT passes it through projections and adds residual updates inside its encoder blocks.",
         draw(v,g){
           const {text,rect,arrow}=g,w=v/100,a=(4*w).toFixed(1),b=(2*(1-w)).toFixed(1);
           let out=text(126,34,'Fixed patch values',23)+text(475,34,'Weighted contributions',23);
@@ -157,15 +157,15 @@ export default {
         },
         readout(v){return v+'% wing and '+(100-v)+'% branch produce a mixture of ['+(.04*v).toFixed(1)+', '+(2-.02*v).toFixed(1)+'].';}
       },
-      after:'A final classifier converts the updated class token into one score for each label. If “bird” scores highest, the model predicts bird. During pre-training, labeled images teach the patch conversion, attention layers and classifier together. To transfer to a new labeling task, the authors fine-tune the encoder with a new classifier. When someone submits a new image, those learned weights stay fixed.'
+      after:"A fresh photo supplies fresh squares and different clues about which squares belong together. The rules for finding clues and choosing a label stay the same."
     },
     {
-      heading:'Scale changed the comparison',
-      text:"In **Table 2**, ViT-L/16 reached 87.76% top-1 ImageNet accuracy after pre-training on JFT-300M. BiT-L, a convolutional model pre-trained on the same dataset, reached 87.54%. ViT-L/16 pre-trained on the smaller public ImageNet-21k dataset reached 85.30%. Figure 3 shows that after pre-training on the standard, smaller ImageNet dataset, larger ViTs trailed smaller ViTs.\nIn these experiments, model size paid off with enough training data. The paper also reports that the two JFT runs in this comparison used different amounts of pre-training compute. ViT-L/16 used about 680 TPUv3 core-days, and BiT-L used about 9,900. A core-day is one TPU core running for a day.\nSeparate the ViT checkpoint trained on ImageNet-21k from the ViT checkpoint trained on JFT. That comparison changes how much and what kind of data the model saw before adapting to the final task. Then compare the ViT and BiT models trained on JFT, where model design and training compute both differ.",
+      heading:"When did scale pay off?",
+      text:"Table 2 reports ImageNet top-1 accuracy of 87.76% for ViT-L/16 pretrained on JFT-300M, versus 87.54% for BiT-L pretrained on the same data. ViT-L/16 after pretraining on ImageNet-21k reaches 85.30%. Figure 3 shows larger ViTs trailing smaller ones when pretrained on the standard smaller ImageNet collection.\nThe two JFT architectures differ in more than accuracy. ViT-L/16 uses about 680 TPUv3 core-days and BiT-L about 9,900 for pretraining. A core-day measures one TPU core running for a day. These results compare the chosen models and training budgets, including different data size in the comparison between ViT checkpoints.",
       figure:{
         h:274,label:'Training comparison to highlight',min:1,max:3,step:1,value:3,
         alt:'A dot plot highlights the result for ViT-L/16 trained on ImageNet-21k or JFT-300M, or the BiT-L comparison.',
-        note:'Table 2, means over three fine-tuning runs. I21k means ImageNet-21k. The horizontal scale focuses on 85% to 89%.',
+        note:"Reported Table 2 mean classification accuracy over three fine-tuning runs. The horizontal range is 85–89%.",
         draw(v,g){
           const {text,line,circle}=g,x=q=>242+(q-85)*85;
           let out=text(331,32,'ImageNet top-1 accuracy',25);
@@ -180,9 +180,9 @@ export default {
       }
     }
   ],
-  takeaway:'ViT treats image patches as tokens and lets a class token gather evidence from across the image before choosing a label.',
+  takeaway:"ViT turns small picture squares into a list that still records their positions. It compares the pieces and gathers useful clues into an entry for the final picture label.",
   check:{
-    question:'If you move identical wing pixels to another grid square, can ViT receive a different token vector for them?',
-    answer:"Yes. The pixel conversion gives them the same patch embedding. The new square contributes a different position embedding, so the summed input can change.\nIf one location adds [1, −2] to [7, 6], it sends [8, 4]. Another location can add a different position vector to the same [7, 6]. Moving a patch can therefore change attention scores even though the projected pixels before that addition are identical."
+    question:"The same wing patch, projected as [7, 6], goes from a square with position row [1, −2] to one with [−1, 1]. What changes? Could a new attention score differ even though every wing pixel stayed the same?",
+    answer:"The projection remains [7, 6]. The combined rows change from [8, 4] to [6, 7]. The query and key projections see that different input, so a match involving the wing can change."
   }
 }

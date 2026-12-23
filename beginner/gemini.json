@@ -1,0 +1,22 @@
+{
+  "start": "You draw an arrow pointing left and ask a friend, “Should I write a minus sign?” Your friend asks which direction you decided to call positive.",
+  "change": "Say that right is positive. The arrow points the other way, so use a minus sign. Change the rule to “left is positive” and the very same arrow now needs a plus sign.",
+  "idea": "Gemini can read a sequence that mixes words and pictures. Each kind of information is called a modality. Here the words supply the rule and the picture supplies the direction.",
+  "question": "If right is positive and you flip the arrow so it points right, what sign do you use?",
+  "answer": "A plus sign. The direction now agrees with the rule.",
+  "visual": [
+    "Arrow points left",
+    "Right means positive",
+    "Use a minus sign"
+  ],
+  "why": "Some homework questions make no sense if you lose the diagram. Could an AI follow the words and the picture together?",
+  "finding": "The researchers tested several versions of Gemini on questions about charts. Under the same scoring rules, Nano 2 answered 51.9% correctly, Pro 74.1% and Ultra 80.8%.",
+  "limit": "That comparison tells us about the chart test. It can’t tell us which part of a particular drawing the system used.",
+  "evidence": "paper-3",
+  "cues": [
+    "Do the two arrows point the same way?",
+    "Find where the two kinds of clues meet.",
+    "Which earlier clue does the question need?",
+    "How many pages bring back the diagram?"
+  ]
+}

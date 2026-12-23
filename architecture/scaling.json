@@ -1,0 +1,24 @@
+{
+  "title": "Which model fits the same compute budget?",
+  "kind": "compare",
+  "labels": [
+    "More reading",
+    "Estimate compute",
+    "Larger model",
+    "Estimate compute"
+  ],
+  "details": [
+    "100M × 1B tokens",
+    "6 × 10¹⁷ operations",
+    "200M × 500M tokens",
+    "6 × 10¹⁷ operations"
+  ],
+  "caption": "The invented allocations have the same approximate bill. Their losses still depend on the amount of usable data, capacity and how the training finishes.",
+  "steps": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "page": 5
+}

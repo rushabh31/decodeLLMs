@@ -1,0 +1,25 @@
+{
+  "title": "What travels around the answer-checking loop?",
+  "kind": "loop",
+  "labels": [
+    "Theater problem",
+    "Sample solutions",
+    "Score and update",
+    "Tuned policy"
+  ],
+  "details": [
+    "6 rows × 8 seats",
+    "48, 48, 42",
+    "Rewards 1, 1, 0",
+    "Favors better replies"
+  ],
+  "caption": "In the invented RL example the verifier supplies scores for answers to the same request. GRPO uses their differences to update the policy, then the updated policy supplies new samples.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 6,
+  "bridge": "updated policy"
+}

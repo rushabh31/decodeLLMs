@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"How candidate pruning can miss the highest sum",
       page:6,ref:"§3.6 · End-to-End Retrieval",
-      text:"For two invented query vectors, document A has MaxSim scores 0.95 and 0.10, B has 0.10 and 0.95, and C has 0.81 and 0.82. Full scoring ranks C first at 1.63. Suppose each vector’s global search gets only its best document token. It selects A and B, so C cannot be recovered later. Increase how many hits each vector contributes and watch the refinement stage gain access to C.\nThe first search compares document tokens from the whole collection one query vector at a time. C never supplies the single best token in either row. Its advantage appears only when the two good matches are added together, which the second stage can do once C enters the candidate list.",
+      text:"Two invented query vectors give A [0.95, 0.10], B [0.10, 0.95] and C [0.81, 0.82]. Full scores are 1.05, 1.05 and 1.63. Take only one token hit from each query and the pool contains A and B, losing C despite its larger sum.",
       figure:{
  label:'Hits per query vector',min:1,max:3,step:1,value:2,h:276,
  alt:'Bars for three document MaxSim totals become available as more nearest token hits enter the candidate pool.',
- note:'The toy assumes one pertinent top hit per document and token. Real candidate union deduplicates passage IDs after collecting token hits.',
+ note:"The toy scores make a candidate-recall failure explicit.",
  draw(v,g){
   const names=['Passage A','Passage B','Passage C'], vals=[1.05,1.05,1.63];
   let svg=g.text(320,29,'Which documents can refinement score?',25);
@@ -21,11 +21,11 @@ export default {
  },
  readout(v){return ['Top one selects A for one vector and B for the other. C is missing.','Top two admits C. Its summed 1.63 beats both 1.05 competitors.','Top three keeps all three. Extra token hits repeat IDs but do not change the full-score winner.'][v-1];}
 },
-      after:"The real first-stage search uses an approximate index over token embeddings. The toy uses exact top hits to isolate candidate truncation from approximation error."
+      after:"Increasing the lookup depth can include C and let full scoring reveal its broader coverage. Re-ranking still cannot score a document omitted from the retrieval stage."
     },
     {heading:"Why cosine becomes an ordinary dot product",
       page:4,ref:"§3.2 · Query and Document Encoders",
-      text:"Take two invented token vectors [3, 4] and [0, 2]. Their dot product is 8, but their lengths are 5 and 2. Divide each vector by its own length and the dot product becomes 0.8, the cosine similarity. This makes differently scaled raw features comparable. If a document vector doubles in length without changing its direction, its normalized vector still has the same angle.\nThe dot product multiplies corresponding coordinates and adds the products. For [3, 4] and [0, 2] that is 3 × 0 + 4 × 2. Normalizing makes the second list [0, 1] and the first [0.6, 0.8], so the same rule returns 0.8.",
+      text:"Raw vectors [3, 4] and [0, 2] have dot product 8. Divide them by lengths five and two to get [0.6, 0.8] and [0, 1]. The normalized dot product is 0.8. Doubling the second vector raises the raw comparison but leaves the normalized score unchanged.",
       figure:{
   "kind": "grid",
   "label": "Two ways to compare vectors",
@@ -66,27 +66,27 @@ export default {
     ]
   ],
   "captions": [
-    "The unnormalized dot product for the small document vector is eight.",
-    "Doubling that document vector doubles the raw value without altering its direction.",
-    "Once both token vectors are normalized, each dot product is the same cosine similarity."
+    "The raw dot product is 8.",
+    "Unit-normalizing the original vectors gives 0.8.",
+    "Doubling one raw vector raises the raw score to 16 but still gives cosine 0.8."
   ],
-  "note": "Toy two-dimensional vectors. Real token vectors contain many projected coordinates.",
+  "note": "The coordinates are invented and illustrate normalization without a separate scale.",
   "rows": [
     "Small doc",
     "Scaled"
   ]
 },
-      after:"ColBERT projects into a smaller dimension and normalizes its output embeddings. Both decisions change what is stored and how quickly similarities can be computed."
+      after:"Unit normalization makes dot products compare direction rather than overall scale. This is why a cosine implementation can use ordinary dot products on stored normalized features."
     },
     {heading:"Why the query’s mask slots are useful",
       page:4,ref:"§3.2 · Query augmentation",
-      text:"The query encoder pads its input with masked positions to a fixed length. Those masked positions still receive contextual representations from the query. A model might learn a soft extra clue for “waterproof hiking boots,” for example something correlated with mud or rain. That vector can score against passage tokens without ever appearing as an explicit search word. The document encoder does not add these same slots.\nA mask slot is a reserved input position for which the model still emits a contextual vector. The diagram’s extra clues therefore enter the same matching procedure as typed query terms. A displayed tag such as “Mask one” does not assert which concept the learned vector actually represents.",
+      text:"Masked query positions also produce contextual vectors. For hiking boots, a learned vector could capture an extra clue related to rain, without typing that word. Once encoded, those slots use the same MaxSim procedure as ordinary query tokens. Documents do not add those augmentation slots.",
       figure:{
   "kind": "tokens",
   "label": "Contextual query slots",
   "names": [
     "Q",
-    "Sealed",
+    "Waterproof",
     "Hiking",
     "Boots",
     "Mask one",
@@ -119,23 +119,23 @@ export default {
     ]
   ],
   "captions": [
-    "Read the actual query text after a marker that identifies its role.",
-    "Add masked positions to the encoder input and let self-attention contextualize them.",
-    "Include resulting vectors when finding a strongest matching passage token for each query position."
+    "Mark the positions for the typed tokens and query marker.",
+    "Add both mask positions before BERT encodes the query.",
+    "Encode all query positions and use the mask vectors in the MaxSim rows too."
   ],
-  "note": "The clue paraphrase is schematic. Learned augmentation does not have to correspond to literal vocabulary terms."
+  "note": "The suggested rain clue is invented. Contextual features supply the actual matches."
 },
-      after:"This is query augmentation through learned features. It is flexible enough to help or hurt depending on what the extra vector emphasizes and what candidates the first stage retrieves."
+      after:"The diagram marks locations where learned expansion vectors appear. It does not identify an exact natural language meaning for any one mask."
     },
     {heading:"Why indexing cost grows with vectors and dimensions",
       page:9,ref:"§4.5 · Table 4 and Figure 6",
-      text:"For a toy document containing 100 included token positions, storing 128 float32 coordinates per token needs 51,200 bytes for raw vectors. Using 24 coordinates at 2 bytes needs 4,800 bytes. Extra metadata and index structures cost more. Table 4 compares reported footprints of 286 GiB and 27 GiB for corresponding cosine reranking settings, with MRR@10 changing from 34.9 to 33.9.\nThe 2-byte representation saves storage for every coordinate, while the projection to 24 coordinates saves by storing fewer of them. Both can affect quality before the final ranking. The index comparison matters because the savings multiply across all included tokens in a large collection.",
+      text:"With 100 token vectors and 128 float32 coordinates each, store 51,200 raw bytes. With 24 coordinates and two bytes each, store 4,800. The compact alternative is 9.38% of the larger example. Reported ColBERT settings use 286 and 27 GiB and get 34.9 and 33.9 MRR@10.",
       figure:{
   "kind": "bars",
   "label": "Percent of larger setting",
   "names": [
-    "128 × 4b",
-    "24 × 2b"
+    "128 × 4B",
+    "24 × 2B"
   ],
   "frames": [
     [
@@ -152,17 +152,17 @@ export default {
     ]
   ],
   "captions": [
-    "One hundred stored token vectors need 51,200 or 4,800 bytes in the toy calculation.",
-    "The paper reports footprints of 286 and 27 GiB for the MS MARCO index.",
-    "The corresponding cosine reranking MRR@10 scores are 34.9 and 33.9."
+    "The toy raw vectors use 51,200 and 4,800 bytes.",
+    "The reported footprint comparison is 286 and 27 GiB.",
+    "The corresponding cosine MRR@10 scores are 34.9 and 33.9."
   ],
-  "note": "The compact configuration’s values are normalized to the larger configuration in each frame."
+  "note": "Each frame normalizes the compact value to the larger configuration for the corresponding measure."
 },
-      after:"Compute both dimensions of the trade-off. Footprint shrinks substantially, while the relevance metric drops one reported point in that setup."
+      after:"Lower dimensionality and fewer bytes per number affect memory at every stored token. The service also needs metadata and index structures. Relevance changes under the selected configuration."
     },
     {heading:"The training pairs turn matching into a distinction",
-      page:5,ref:"§3.3 · Training ColBERT",
-      text:"Train on a query, a relevant passage and a negative passage. In a toy pairing, the good passage totals 1.6 and the bad one totals 1.1. A two-way softmax gives the positive probability exp(1.6)/(exp(1.6)+exp(1.1)), about 0.62. If the good score rises to 2.1 while the other stays fixed, the probability rises to about 0.73. The loss favors that larger gap.\nA relevant training passage might describe hiking boots in rain, while the negative candidate only describes ordinary walking shoes. The loss compares their full match scores. Raising a useful token similarity can lower the loss if it raises the relevant passage relative to the distractor.",
+      page:5,ref:"§3.3 · Late interaction and ranking loss",
+      text:"Pair the footwear query with a relevant rainy-hike passage and an ordinary shoe page. Give their scores 1.6 and 1.1. A two-way softmax gives the relevant passage about 0.62; raise its score to 2.1 and the probability grows to about 0.73.",
       figure:{
   "kind": "bars",
   "label": "Positive vs negative",
@@ -185,13 +185,13 @@ export default {
     ]
   ],
   "captions": [
-    "At equal scores the pairwise comparison gives each passage half the probability.",
-    "The relevant passage opens a half-point lead and receives about 62 percent.",
-    "A one-point lead raises the relevant passage’s comparison probability to about 73 percent."
+    "At equal scores each passage gets half of the pair probability.",
+    "The toy positive leads by 0.5 and gets about 0.62 probability.",
+    "A one-point gap gives the positive about 0.73."
   ],
-  "note": "Invented scores demonstrate the pairwise softmax used to fine-tune the encoders."
+  "note": "The scores illustrate training with a relevant and negative passage."
 },
-      after:"These are relevance training scores rather than calibrated probabilities over a production index. The training objective changes the encoders before they are used to create the cached document vectors."
+      after:"The loss favors ranking the relevant passage above the negative. Its score is built from useful token matches rather than from the presence of exactly the same typed words."
     }
   ]
 };

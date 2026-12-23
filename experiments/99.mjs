@@ -1,10 +1,10 @@
 export default {
-  heading: "Repair the ending a checker reads",
-  text: "An invented response has a greeting, the requested ending in bold, and a stray farewell. Move through three candidate forms to see what a literal exact-ending check reads.\nLook at the bottom line the checker receives, which is initially the farewell. Before moving the slider, decide whether removing that line should be sufficient. The next view stops after the required phrase but still shows the literal bold markers. At the last setting, notice that only the formatting characters have disappeared from that line. Predict each pass badge from what the checker now reads.",
+  heading: "Which edit makes an exact ending pass?",
+  text: "This time the required ending is “Doors open at nine.” Start at version 1. Then remove the farewell after it. Look for the stars around the sentence that make it appear bold. Now remove those too. When do the last characters match exactly?",
   figure: {
     label: "Response variant",
-    alt: "The farewell row disappears, then bold markers vanish and the ending check passes.",
-    note: "The omitted greeting variant is another of the paper’s eight options.",
+    alt: "Three versions show the bottom line with a farewell, bold markers or plain required text.",
+    note: "These are three invented versions of the notice. The more forgiving check can try eight ways of reading a reply.",
     min: 1, max: 3, step: 1, value: 2, h: 248,
     draw(v, PI) {
 const lines = ['Here is the notice.', v < 3 ? '**Doors open at nine.**' : 'Doors open at nine.']
@@ -22,5 +22,5 @@ const lines = ['Here is the notice.', v < 3 ? '**Doors open at nine.**' : 'Doors
 return ['Raw text ends with “See you there!” The ending check fails.', 'After dropping the farewell, bold asterisks still prevent an exact match.', 'Removing both the farewell and the asterisks makes the exact ending pass.'][v - 1]
     }
   },
-  after: "The loose metric tests multiple edits. Removing the last line and the asterisks exposes the expected text on this example. An actual request that forbade that farewell would need its own explicit check.\nThe raw notice ends in “See you there!” so a literal test fails. Once that line is removed the final visible prose is correct, but the asterisks still need to be handled. This illustrates a permissive way to count instruction following. If a service must submit unmodified plain text, the original two failures still affect the delivered notice."
+  after: "The stars that make the sentence look bold are still in the written reply. Removing them too gives an exact match. A more forgiving check can ignore those marks."
 }

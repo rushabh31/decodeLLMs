@@ -2,7 +2,7 @@ export default [
   {
     section: 1, refs: [], label: 'Encoding step', min: 1, max: 3, step: 1, value: 1, h: 235,
     alt: 'Trace the spelling of play through character features and then the forward and backward recurrent states.',
-    note: 'Schematic of Sections 3.1 and 3.4. The highlight follows spelling features, first contextual states, then second contextual states.',
+    note: "Sections 3.1 and 3.4 redrawn. Follow the spelling row through two levels of left and right context.",
     readout: v => ['Spelling · one context-free feature vector','First recurrent layer · left and right context','Second recurrent layer · reads the first layer'][v-1],
     draw: (v,g) => {
       const {rect,text,tag,flow}=g;
@@ -32,7 +32,7 @@ export default [
   {
     section: 3, refs: [], label: 'Probe', min: 1, max: 2, step: 1, value: 1, h: 215,
     alt: 'A selector compares first and second recurrent layers on word senses and parts of speech.',
-    note: 'ELMo biLM rows from Tables 5 and 6. Scores use the probe-specific metric, and tracks run from 0 to 100.',
+    note: "Reported Tables 5 and 6 scores. The upper layer leads on the word-sense probe and the lower on part of speech. Each panel uses its own metric.",
     readout: v => v===1?'Word sense F1: second layer leads by 1.6':'Part of speech: first layer leads by 0.5 points',
     draw: (v,g) => {
       const {text,rect}=g;
@@ -47,7 +47,7 @@ export default [
   {
     section: 4, refs: [['1',8]], label: 'Training set share', min: 1, max: 4, step: 1, value: 2, h: 257,
     alt: 'A schematic mark moves through log-spaced labeled data shares, where ELMo helps most with limited labels.',
-    note: 'Schematic trajectories from Figure 1. The paper describes semantic role labeling with ELMo at 1% as reaching about the same F1 as the baseline at 10%.',
+    note: "Schematic Figure 1 trajectories. Compare the supervised labeler with ELMo at 1% of the labels with the baseline at 10%, after language-model pretraining.",
     readout: v => ['0.1% of training data','1% · ELMo approaches the baseline at 10%','10% · baseline catches up to that ELMo score','100% · smaller gap at full data'][v-1],
     draw: (v,g) => {
       const {text,line,path,circle}=g;
@@ -61,7 +61,7 @@ export default [
   {
     section: 5, refs: [], label: 'Downstream task', min: 1, max: 6, step: 1, value: 1, h: 198,
     alt: 'Selecting a downstream task shows the original baseline and its test score with ELMo.',
-    note: 'Table 1 results. The dots compare models on the selected task only and use a score scale of 0–100.',
+    note: "Exact Table 1 results. The dots compare systems within the selected task because each task’s score has its own meaning.",
     readout: v => ['SQuAD · F1','SNLI · accuracy','Role labeling · F1','Coreference · average F1','Named entities · F1','Sentiment · accuracy'][v-1],
     draw: (v,g) => {
       const {text,line,rect,circle}=g;
@@ -83,7 +83,7 @@ export default [
     value:5,
     h:233,
     alt:"Three colored weighted layer contributions join in one ELMo coordinate. The slider expands or contracts all three together.",
-    note:"Toy coordinate for “play.” The layer entries are 0.50, 0.70 and 0.90, and the learned layer weights are 0.20, 0.30 and 0.50.",
+    note:"Toy feature after the layers are already mixed. Turn γ up to amplify the combined row without redistributing the shares among layers.",
     draw(v,g){
     const {text,rect,flow}=g;
     const pieces=[[.10,'#2458ac'],[.21,'#6141c8'],[.45,'#00796e']];

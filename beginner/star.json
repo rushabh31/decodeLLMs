@@ -1,0 +1,22 @@
+{
+  "why": "Answer keys are easier to find than detailed explanations. STaR asks whether a model can turn known answers into worked examples that help its next round of learning.",
+  "start": "An answer key tells you 27 + 36 is 63. A pupil gets 53 and leaves no clue about which part went wrong. You want a worked answer to show the class.",
+  "change": "Ask them to try again with 63 visible. They may notice that 7 plus 6 is 13, so a ten must carry into the next column. Save an explanation that ends correctly. Hand the next pupil the original sum and ask them to produce their own work.",
+  "idea": "STaR trains a model on explanations selected from its own attempts. A written path that connects a problem to its answer is called a rationale. A known answer can help the model generate a possible rationale before that hint is removed from the learner’s question.",
+  "question": "If an explanation ends at 63, does that certify its earlier arithmetic?",
+  "answer": "No. The answer filter sees that the ending is right. Check the carry line if you want to know whether the work is valid.",
+  "visual": [
+    "27 + 36 gives 53?",
+    "Try again with 63",
+    "Save working for 63"
+  ],
+  "finding": "The authors kept generated explanations that ended correctly and used the known answer as a temporary hint on other attempts. On their CommonsenseQA development questions, accuracy rose from 60.0% for direct training to 72.5% with the final STaR method.",
+  "limit": "The check sees the answer at the end. A wrong explanation can pass by luck.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow the carry into the tens column.",
+    "Which finishing number matches the key?",
+    "Find where 63 is supplied as a hint.",
+    "Can a wrong calculation still pass?"
+  ]
+}

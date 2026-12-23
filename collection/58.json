@@ -4,29 +4,29 @@
   "title": "From Local to Global: A GraphRAG Approach to Query-Focused Summarization",
   "authors": "Darren Edge et al.",
   "concept": "Corpus-wide retrieval",
-  "headline": "How can search summarize a whole collection?",
-  "intro": "You ask what problems recur across years of neighborhood meeting notes. A plain search may return the loudest three discussions. GraphRAG builds a map of recurring people, places and issues before you ask.\nThe archive question is about a pattern across several years. Follow how individual mentions become connections, how connections become reports, and which pieces remain when a final answer must fit a limited space.",
+  "headline": "How can a graph answer a question about an entire archive?",
+  "intro": "GraphRAG prepares an archive for questions that need a view of many notes at once. It creates a map of connections, summarizes groups of related material and combines relevant findings when a question arrives.",
   "sections": [
     [
       "Turn scattered mentions into a map",
-      "Read a note about a flooded park and another mentioning a bus stop closure. Both mention a bridge that connects the sites. From each text chunk a language model extracts entities, such as the bridge, and relationships, such as a closure affecting a particular route. The system combines repeated entities and relationships across notes so they can link information that lived on different pages.\nA graph represents objects as nodes and links between them as edges. The bridge, bus stop and park can each be a node. A note about a detour creates a link between the bridge and the bus route. Another note about runoff can link the bridge to the park. The bridge becomes a meeting point for evidence that was written by different people at different times.\nExtraction means using a language model to read a short chunk and name the objects and links it sees. Several references to the same bridge can be grouped together so that their descriptions inform one node.",
-      "An extracted relationship is a model judgment. Ambiguous names, omissions and mistaken merges can alter the resulting map.",
+      "Ask a model to read one piece of meeting notes at a time and name the things mentioned. One gives the bridge and a bus detour. Another gives that bridge and a closed park path. Each named thing becomes a point in a map called a graph. Join repeated references to the same bridge and keep both links so later searches can follow them.",
+      "Two notes can refer to the same bridge without being written together.",
       "merge",
       [
-        "Park note",
-        "Bus note",
-        "Bridge link"
+        "Two notes",
+        "Find entities",
+        "Join bridge"
       ],
       [
-        "Extract the park and nearby bridge from one chunk of meeting notes.",
-        "Extract the bus stop and same named bridge from a separate chunk.",
-        "Combine recurring entities so their associated relationships form a shared structure."
+        "Start with the road and park notes.",
+        "Find the named objects and the events linked to them.",
+        "Join the bridge mentions so both links reach the same point."
       ]
     ],
     [
       "Write a summary of each neighborhood",
-      "A graph community is a group of nodes connected more strongly inside the group than to the rest of the graph. One group could be about transport disruptions, another about parks. The system constructs a hierarchy of groups and uses their descriptions and relationships to generate a summary for each. Larger groups give broader coverage. Smaller ones can preserve distinctions and local detail.\nAn edge can represent repeated links between the same places or issues. A cluster of bus routes and closures may have many internal links, with the bridge supplying a link out to parks. Hierarchical grouping first makes broad collections and then splits them into smaller communities where the graph supports that structure. A group report can compress “stop east closed,” “bridge repair began,” and “route 3 detoured” into a description of disruptions.\nThe smaller records are valuable when a reader needs the route number or timeline. The broad summary helps a reader see the common problem without reading every meeting note one by one.",
-      "The summaries let a reader consider much more than a short list of chunks whose wording resembles the question.",
+      "Find groups whose points connect often and give each a report. One could describe transit, while another covers trails and parks. A larger report can combine shorter reports about both. These groups, called communities, give the reader a choice between detailed context and a compact overview.",
+      "Groups help the system summarize related material at different levels of detail.",
       "stack",
       [
         "Entities",
@@ -34,15 +34,15 @@
         "Summaries"
       ],
       [
-        "Start with extracted entities and relationships that connect neighborhoods and their issues.",
-        "Group closely related entities into communities at several levels of detail.",
-        "Generate a reusable account of the important relationships in each group."
+        "Start with items and links from the notes.",
+        "Collect groups of closely linked items.",
+        "Make short reports that describe what matters in each group."
       ]
     ],
     [
       "Answer in pieces and combine them",
-      "Ask how road disruptions affected public spaces. The system reads batches of community summaries and generates a partial answer from each batch, with a score for how useful it is. A final model call reads the most useful partial answers that fit its context window and assembles one response. This is a map step followed by a reduce step.\nAt question time, the search system uses those prewritten reports as source material. One batch could produce a partial answer about detours that move riders away from nearby parks. Another could identify flooding near the bridge that makes a trail inaccessible. Each local call summarizes its batch with the question in view. The final response assembles the strongest partial answers into a larger account.\nThe model’s context window is how much material it can read in one call. Giving a helpfulness score to batches helps decide which partial answers should occupy that limited space, while leaving some material outside it.",
-      "An irrelevant group can receive a low score and stay out of the final answer. The method can assemble themes across groups, including some with different vocabulary.",
+      "For a question about years of disruptions, divide the reports into groups small enough for the model to read at once. Each group can produce a partial answer and a score for how useful it may be. The last model call reads as many of the promising results as fit and combines them into a response covering the archive.",
+      "Combine useful findings across more than one group.",
       "merge",
       [
         "Road issues",
@@ -50,15 +50,15 @@
         "Final answer"
       ],
       [
-        "Write one partial answer from communities covering roads and temporary transport changes.",
-        "Write another from communities describing park access and shared public facilities.",
-        "Combine useful partial answers into a response that draws on both perspectives."
+        "Read a partial answer about road issues.",
+        "Read another about access to the park.",
+        "Bring both into the final response when they help answer the question."
       ]
     ],
     [
       "Where the community graph comes from",
-      "Figure 1 separates text splitting, extraction, graph partitioning, community summaries and query-time answering. Entity and relationship descriptions are merged before graph partitioning. The method uses hierarchical Leiden community detection, which groups graph nodes using connectivity. It then constructs reports from elements of each group, sometimes using lower-level summaries to fit larger communities into the context budget.\nRead the paper’s pipeline from left to right first. The extraction phase creates descriptions. The graph phase combines named items and connects them. Clustering partitions the graph and the reporting phase condenses the resulting communities. These happen before a user submits the global question. Leiden is the name of the algorithm used to form groups from graph connectivity. Repeating it inside broad groups builds the hierarchy that later allows the system to choose different levels of detail.",
-      "The organization reflects the graph the extractor produced. A badly missed entity can disappear from every subsequent level of the hierarchy.",
+      "Figure 1 puts extraction, graph construction, community detection and report creation before the user query. Hierarchical Leiden groups nodes using their connections. A high-weight repeated edge can shape community assignment; the original extraction and naming decisions thus change what the reports can connect.",
+      "The graph is a model-produced index with its own extraction and aggregation assumptions.",
       "route",
       [
         "Chunks",
@@ -66,17 +66,17 @@
         "Hierarchy"
       ],
       [
-        "Split source documents and extract entities, relations and optional claims from their text.",
-        "Aggregate descriptions across repeated graph elements and connect the extracted relationships.",
-        "Partition the graph into nested communities with a report for each level."
+        "Extract entities and descriptions from the source chunks.",
+        "Merge repeated relationships, then detect nested groups.",
+        "Prepare a report for each community."
       ],
       4,
       "§3.1, Figure 1"
     ],
     [
       "Pick the granularity for the question",
-      "Root-level groups are few and their summaries are relatively compact. Deeper groups have more detailed reports and take more tokens to consider. If the question asks broad themes, start from wider groups. If it asks how two bridges differed, a local search or deeper summaries can supply details that broad consolidation removed. The study evaluates levels separately and compares summarizing raw chunks directly.\nImagine writing a one-sentence agenda title for fifteen separate park meetings. It may mention recurring runoff but skip exactly when a bridge inspection happened. A set of reports from lower-level groups can preserve the small event, though reading all of them can take more text. Choose a level according to the task. A wide analysis of how roads and parks interact can tolerate compression of dates. A question about the last closure needs the record that contains it.",
-      "Query-time context savings are gained after building the index. Extraction and precomputed summaries themselves cost model calls.",
+      "Root reports can cover transit and parks compactly. Deeper reports may retain which exact bridge connects the two issues or which stop closed. More detailed reports consume more input when the question is global. The paper compares community levels and a text-only summarization route to test that tradeoff.",
+      "Use one hierarchy level at a time in the paper’s controlled global comparisons.",
       "fork",
       [
         "One corpus",
@@ -84,17 +84,17 @@
         "Fine map"
       ],
       [
-        "Use the same note collection while choosing a level in the community hierarchy.",
-        "Read a few root-level reports that summarize broad changes in the corpus.",
-        "Read detailed community reports when the question needs distinctions compressed at higher levels."
+        "Start with broader communities and fewer reports.",
+        "Use deeper groups when local details matter.",
+        "Compare to a map–reduce pass over raw chunks."
       ],
       6,
       "§3.1, Community Summaries and Global Answer"
     ],
     [
       "What did the head-to-head study find?",
-      "Figure 2 compares answers on 125 generated questions per dataset using a language-model judge. Each comparison is repeated five times and averaged. Graph conditions win on comprehensiveness against semantic-search RAG at 72–83% for podcast transcripts and 72–80% for news articles. In the Table 2 news comparison, root-level community summaries use 39,770 context tokens per query versus 1,707,694 for global summarization over source-text chunks.\nComprehensiveness in the paired study asks which answer addresses more aspects of the question. A 72 percent win rate means a judge preferred one approach in about 72 out of a hundred comparable comparisons, rather than finding 72 percent of all facts in the archive. The context token counts describe how much material is used at query time after preprocessing. For a deployment team, indexing cost and the accuracy of the extracted links are additional factors beyond those two results.",
-      "Those are judged preferences on global questions. The pipeline pays for index generation, and the same gains need not apply to narrowly scoped questions.",
+      "On 125 generated questions per dataset, the model judge’s comprehensiveness preference against semantic search is approximately 72–79% across graph levels C0–C3 on both the podcast and news data. Each comparison was repeated five times and averaged. Text summarization, a separate baseline, wins 83.12% of podcast and 79.60% of news comprehensiveness judgments against semantic search. The news root-summary setup consumes 39,770 context tokens per query against 1,707,694 for summarizing across source chunks.",
+      "The reported wins are pairwise model judgments on a generated question set. Context counts are a separate comparison.",
       "filter",
       [
         "125 prompts",
@@ -102,17 +102,17 @@
         "Win rates"
       ],
       [
-        "Ask the same collection-level questions of each candidate answering configuration.",
-        "Have a model compare which of two answers offers more comprehensive coverage.",
-        "Aggregate judged wins separately for podcasts, news and each tested community level."
+        "Read the podcast comprehensiveness win range.",
+        "Read the news range under the same judging procedure.",
+        "Compare the context used per global news query."
       ],
       10,
-      "§4, Figure 2 and Table 2"
+      "§5.1, Figure 2 and Table 2"
     ],
     [
       "What do the baselines separate?",
-      "The semantic-search baseline retrieves relevant text chunks and uses them within one context window. The text summarization baseline maps across chunks and reduces partial answers without a graph. Comparing GraphRAG with both helps distinguish global coverage from benefits attributable to organizing the index around communities. A broad question that asks for themes can reward coverage even if some details get less precise.\nA vector-search baseline ranks individual text chunks by similarity to the question and keeps some number near the top. A global source-text baseline also spreads the question across the collection, but maps and reduces over chunks of original text without graph grouping. Comparing both helps answer whether a gain comes from considering the corpus widely and whether the smaller, structured reports add anything beyond that broader coverage. The comparison naturally depends on the nature of the user’s question.",
-      "The paper also reports diversity, empowerment and directness. Those evaluation definitions can move in different directions.",
+      "The semantic-search baseline answers from chunks selected by similarity within one context window. The text-summarization baseline does global map–reduce directly over chunks. GraphRAG also does a global reduction, but community reports change the organization and reading volume. Keep both baselines so coverage and community structure are both represented in the comparison.",
+      "Broad overview and local lookup pose different retrieval demands.",
       "fork",
       [
         "Global ask",
@@ -120,19 +120,19 @@
         "All groups"
       ],
       [
-        "Keep one corpus-wide question and compare how each system collects material.",
-        "Use a similarity search to select source chunks within the available context.",
-        "Spread a global answer across community summaries and combine the useful parts."
+        "Semantic search selects a small set of relevant chunks.",
+        "Global chunk summarization covers more of the corpus without a graph.",
+        "GraphRAG uses prebuilt community reports for a global answer."
       ],
       9,
-      "§4.3, Results"
+      "§5.1, Global methods outperform naive RAG"
     ]
   ],
   "aside": [
-    "How wide is the context budget gap?",
-    "For the news comparison, 1,707,694 divided by 39,770 is about 43. This compares source-text and root-summary context tokens per query after the graph index exists."
+    "How many times more context does the raw global pass read?",
+    "For the paper’s news condition, dividing 1,707,694 by 39,770 gives about 43. This compares context tokens per query after the report index has already been built."
   ],
-  "takeaway": "GraphRAG organizes extracted entities into communities whose summaries can be searched together for corpus-wide questions.",
+  "takeaway": "GraphRAG prepares a map and reports ahead of time so a broad question can combine evidence spread across many notes.",
   "evidence": [
     [
       "Measure",
@@ -142,12 +142,12 @@
     [
       "Comprehensiveness preference",
       "GraphRAG versus semantic search, podcast questions",
-      "72–83% wins across levels"
+      "72–79% wins across C0–C3"
     ],
     [
       "Comprehensiveness preference",
       "GraphRAG versus semantic search, news questions",
-      "72–80% wins across levels"
+      "72–79% wins across C0–C3"
     ],
     [
       "Context tokens",
@@ -156,9 +156,9 @@
     ]
   ],
   "everyday": [
-    "How do you brief a new neighborhood volunteer?",
-    "The volunteer reads separate short reports on transit, parks and flooding, then compares repeated issues across them.",
-    "The reports correspond to community summaries. Combining them exposes connections that reading just the most recent meeting could miss."
+    "Can an office summarize years of neighborhood issues before the public hearing?",
+    "A clerk links different reports about the same bridge and summarizes nearby topics together.",
+    "The hearing can begin from those summaries and return to the original notes when it needs a precise example."
   ],
   "tile": [
     "merge",
@@ -168,13 +168,13 @@
       "Briefing"
     ],
     [
-      "Read the transit report",
-      "Read the park report",
-      "Combine the shared themes"
+      "Link notes about one bridge",
+      "Report the recurring topics",
+      "Combine them for the hearing"
     ]
   ],
   "check": [
-    "A root summary omits the date of a single bridge closure. Will adding more broad summaries always recover it?",
-    "The date can be omitted from every broad report. Use deeper reports or retrieve source passages to answer a question that needs precise local detail.\nAll coarse reports may summarize closures generically. Start from the bridge’s name and search its source notes or lower-level report for a dated entry. If that entry is absent, the fact remains unverified by the archive, regardless of how many broad summaries you add."
+    "Would a broad neighborhood summary be the best place to look for the exact bus stop that closed?",
+    "It might omit a stop name while retaining the larger issue. Search a more detailed group or the original notes when that specific name is the goal."
   ]
 }

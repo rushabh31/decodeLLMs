@@ -1,0 +1,22 @@
+{
+  "start": "Two students each get 12 out of 20 on a quiz. There are ten history questions and ten physics questions. Would you ask either student for the same kind of help?",
+  "change": "Ana gets 8 history questions and 4 physics questions right. Ben gets 6 in each subject. Both totals are 12. The subject scores give you a reason to ask Ana about history and Ben about physics.",
+  "idea": "A language model is a program that can answer questions by predicting what text should follow them. MMLU tests models with multiple-choice questions in 57 subjects. We can inspect the subject scores as well as the total.",
+  "question": "If tomorrow’s quiz is all physics and both students keep their usual accuracy, who will do better?",
+  "answer": "Ben. He gets about 6 out of 10 physics questions right. Ana gets about 4 out of 10.",
+  "visual": [
+    "Two subjects",
+    "Same total",
+    "Different strengths"
+  ],
+  "why": "You might trust a student with your history homework but ask someone else for help with physics. Can one test score tell you when an AI is likely to help?",
+  "finding": "The MMLU authors tested programs on multiple-choice questions across 57 subjects. After seeing a few solved examples, the largest GPT-3 program they tested answered 43.9% correctly. Picking randomly from four choices would average 25%.",
+  "limit": "That overall result doesn’t tell you the chance of a right answer in any one subject.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which letter has the highest score?",
+    "Which question still needs a letter?",
+    "Which subject gets more say in the total?",
+    "Change the exam. Did the student improve?"
+  ]
+}

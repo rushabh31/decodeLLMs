@@ -4,13 +4,13 @@
   "title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
   "authors": "Vladislav Lialin et al.",
   "concept": "Adaptation methods",
-  "headline": "Where should a small training budget go?",
-  "intro": "You want one model to label repair forms and summarize inspection notes. Copies of the whole model would be expensive. A small trainable change can help, but buying a small file and buying a small training run are different goals.\nCompare the changes a team can take with it for each task, the working memory needed to learn them, and the operations the finished model still performs when someone submits a form.",
+  "headline": "What does a small adapter save during training and deployment?",
+  "intro": "Parameter-efficient fine-tuning adapts a large model for a new job by learning a small change. The guide compares what gets trained, what training still needs, and what the model has to do when it runs.",
   "sections": [
     [
       "Choose the knobs you will train",
-      "Imagine the base model keeps a large matrix of fixed numbers. To change its behavior on repair forms, you could add a small trainable module beside it, allow some of its existing entries to change, or train a compact representation for its overall correction. The guide sorts methods by this basic choice. Each way changes the function seen by the next layer.\nA parameter is a number the model can use to transform its input. Fine-tuning changes some of those numbers using task examples. With parameter-efficient fine-tuning, usually shortened to PEFT, the aim is to train far fewer than would be adjusted in a full training pass. For a repair tagger, decide where the useful variation lives. One design attaches a new adapter beside the existing layer. Another adjusts only particular existing weights.\nA third lets the optimizer learn a small set of numbers that describe a larger change after calculation. The model’s final behavior can differ even though only a modest separate file gets saved for each new task.",
-      "The families can overlap when a method combines components. Choosing a family helps anticipate costs without determining them fully.",
+      "A model stores learned numbers called parameters. For a new repair labeler, you could train only some of the existing numbers. You could insert a small new part, called an adapter. You could also store a large correction as two smaller tables that multiply together. Each choice changes which calculations the model can learn during adaptation.",
+      "Each approach trains a different small part of the system.",
       "tree",
       [
         "Base model",
@@ -18,15 +18,15 @@
         "Tune subset"
       ],
       [
-        "Begin with a single set of pretrained weights shared by several tasks.",
-        "Attach a compact task-trained component at a selected place in the network.",
-        "Let only chosen parameters in the original network move during training."
+        "Start with the same model that already knows language.",
+        "One choice adds a small new part to train.",
+        "Another changes only selected numbers already in the model."
       ]
     ],
     [
       "Count more than the saved weights",
-      "If the adaptation stores a million weights, the task-specific file can be far smaller than a billion-weight backbone. During training, however, the full model may compute every layer and retain activations for gradients. An adapter near the input needs gradient information from almost all later layers. The training memory bill reflects where the trainable pieces sit.\nThink of a training run as having several piles of numbers in memory. There are fixed pretrained weights, the weights you are updating, intermediate activations produced while reading examples, and the training algorithm’s bookkeeping. Backpropagation uses some of those intermediate values to trace how the loss depends on the weights. Even a frozen calculation can transmit that signal to an adapter earlier in the network.\nA saved checkpoint is a file containing learned values at a point in training. Its size answers a question about storage and sharing. The peak memory you need to complete a training batch answers a separate question about whether the method can run on a given device.",
-      "A small trainable fraction helps optimizer state and checkpoint size. It cannot tell you peak memory on its own.",
+      "A small task file may hold a million learned values while the original model holds billions. All the regular layers still have to run to make the answer. For a small trainable part near the start, the training error also has to pass back through later layers to reach it. Fewer changes can reduce the number of update records without removing all the memory and work used by training.",
+      "A small saved file is only one part of the training budget.",
       "stack",
       [
         "Task file",
@@ -34,15 +34,15 @@
         "Compute"
       ],
       [
-        "Count the task-specific parameters that will be stored or transferred per job.",
-        "Account for intermediate values needed to send gradients to early trainable components.",
-        "Measure the training work done by both fixed layers and trainable layers."
+        "Count the numbers in the new task file.",
+        "Count intermediate results that are stored or rebuilt.",
+        "Count the work of running the remaining layers too."
       ]
     ],
     [
       "Choose whether the extra path remains",
-      "A low-rank correction to a matrix can be multiplied out and added before deployment. A small nonlinear adapter between layers usually has to run as its own operation. A learned prefix adds positions that attention can read and that inference may need to cache. These choices affect runtime independently of the number of trainable values.\nPicture an ordinary layer that multiplies a matrix by its input. If an adaptation adds another matrix product in parallel, you may combine the two weight matrices once after training and use a single multiplication on new tickets. If the extra component takes an intermediate value and passes it through a nonlinear rule, the same simplification generally does not apply.\nInference means applying the trained model to new inputs. A training method that saves memory may produce slower inference if its new component runs on every token. When one machine serves many tasks, keeping compact interchangeable adapters can still be valuable.",
-      "Task adapters can also be hot-swapped with a common base. Materializing a merged matrix per task trades switching flexibility for simpler execution.",
+      "A compact correction made of two small tables can often be multiplied out and combined with the original weights before the model answers user requests. An adapter that performs a separate operation between layers still runs each time. A learned prefix gives the model a small group of extra positions at the start, which it can read for task clues. Check run time with the method actually in use, as each of those approaches can have a different cost even at the same file size.",
+      "Some changes become part of a normal calculation. Others stay separate.",
       "fork",
       [
         "Task delta",
@@ -50,15 +50,15 @@
         "Run beside"
       ],
       [
-        "Pick an adaptation mechanism after choosing the task and deployment budget.",
-        "Fold a compatible additive matrix correction into the frozen layer for execution.",
-        "Run separate adapter operations when they cannot be collapsed into one matrix."
+        "Train a small task correction.",
+        "Multiply it out and fold it into the original numbers when the method allows.",
+        "If it uses a separate operation, run that operation during each answer."
       ]
     ],
     [
       "Three families and a hybrid",
-      "Figure 2 organizes additive methods such as adapters and soft prompts, selective methods such as bias or layer updates, and reparameterization methods such as LoRA. A hybrid can combine a prefix, adapter and rank-constrained update. For the same repair classifier, bold differences in where learning happens can be more consequential than differences between two nearby ranks.\nAdditive methods create extra trainable elements. A learned prefix adds context that attention can read, and a layer adapter adds a path through a small network. Selective methods keep the same basic computation and unfreeze a chosen subset of pretrained parameters. Reparameterization changes how the adjustment is described, for example a product of two short matrices standing in for a wide one. A hybrid recipe makes more than one of those moves at once.",
-      "The authors compare methods on what is stored, which gradients are needed and whether extra operations persist at inference.",
+      "Figure 2 groups additive methods, such as soft prompts and adapters; selective methods, such as training biases or selected layers; and reparameterizations, such as LoRA. Hybrid recipes can use several at once. Choose the family based on what the repair task needs to change before narrowing in on one rank or layer choice.",
+      "The branches describe where task-specific learning enters the model.",
       "tree",
       [
         "PEFT",
@@ -66,35 +66,35 @@
         "Compact map"
       ],
       [
-        "Group methods by how they modify the pretrained model during adaptation.",
-        "Add new trainable modules or additional context to influence the fixed backbone.",
-        "Express a large effective change with a smaller set of trainable parameters."
+        "Add new trainable parts in an additive method.",
+        "Release selected existing parameters in a selective method.",
+        "Describe larger updates with compact factors in a reparameterized method."
       ],
       4,
       "§3, Figure 2"
     ],
     [
       "Count an actual rank budget",
-      "For a square matrix 1,000 by 1,000, an unconstrained update has a million values. A rank-eight correction can use a 1,000 by 8 factor and an 8 by 1,000 factor, for 16,000 values. This limits which corrections are expressible. A selective method that updates 16,000 existing entries reaches the same trainable count with a different set of possible effective matrices.\nThe rank-eight example has two rectangular factors. The first reduces 1,000 input coordinates to eight intermediate coordinates. The second makes each of the 1,000 outputs a mixture of those eight. This creates a restriction on the correction’s possible patterns rather than a restriction on which individual weight entries can move. With a selective update, chosen entries move individually and unrelated entries stay fixed. If you inspect only the number 16,000, that essential difference disappears.",
-      "Equal counts hide different memory access and computation. Both approaches still depend on which backbone layers receive those changes.",
+      "A 1,000 × 1,000 matrix has one million entries. A rank-eight product uses a 1,000 × 8 factor and an 8 × 1,000 factor, totaling 16,000 parameters. A mask that selects 16,000 ordinary entries has an equally small count but can express different corrections. Rank constrains the whole effective matrix.",
+      "The shape restriction says how the trainable values can change the resulting matrix.",
       "merge",
       [
-        "1000 × 8",
-        "8 × 1000",
-        "Rank eight"
+        "Full update",
+        "Two factors",
+        "Budget"
       ],
       [
-        "Use a first small factor that compresses the width to eight coordinates.",
-        "Use a second factor to map those eight coordinates to the output width.",
-        "Multiply the factors to recover a matrix correction of rank at most eight."
+        "Start with the full square update shape.",
+        "Send changes through a shared inner dimension of eight.",
+        "Add the two factor sizes for the trainable budget."
       ],
       16,
       "§9.2, LoRA"
     ],
     [
       "What did the survey's own comparison find?",
-      "The authors evaluated selected PEFT methods with three T5 model sizes and a set of text tasks. In Table 4, the 3B model scores 74.83 with full fine-tuning, 75.49 ± 1.71 with LoRA on query and value projections, and 74.66 ± 1.68 with Houlsby adapters. Those are aggregate scores across the study’s datasets. Differences near the measured spread deserve caution.\nThe aggregate combines different tasks, so a small gap between means may hide larger improvements or regressions on individual datasets. The reported variation gives some evidence of uncertainty in the measured adapter scores. A team adapting to repair tickets should inspect that task’s validation quality and working memory in its own setup. The study’s three base sizes and shared comparison design help show how choices behave under a controlled experiment rather than predicting one universal winner.",
-      "A fixed optimization budget can favor fast-learning methods. Hardware, metrics and hyperparameter choices affect which comparisons transfer.",
+      "In the guide’s T5-3B evaluation, full tuning averages 74.83. Query/value LoRA averages 75.49 ± 1.71 and Houlsby adapters 74.66 ± 1.68. Those are results on the tested set of tasks, not a general order across models or hardware. A small difference relative to the reported spread deserves careful interpretation.",
+      "Tables 3–4 identify the evaluated models, methods and task averages.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Adapters"
       ],
       [
-        "The T5-3B full fine-tuning baseline scored seventy-four point eight three on average.",
-        "LoRA on query and value projections scored seventy-five point four nine on average.",
-        "Houlsby adapters scored seventy-four point six six in the same model column."
+        "Full tuning gives 74.83.",
+        "Query/value LoRA gives 75.49 with the reported spread.",
+        "Houlsby adapters give 74.66 with the reported spread."
       ],
       29,
       "§11, Tables 3–4"
     ],
     [
       "Why combining components changes the budget",
-      "A hybrid can put small operations in several places. One component handles a task prompt, another modifies a projection and another changes representations between layers. This can add flexibility at a modest trainable count, yet produce interactions that require more tuning. Their comparison table includes disk, RAM and compute columns because each method moves costs between resources rather than removing all of them.\nA hybrid that combines virtual context and an extra layer modifies both the input stream and the intermediate representations. Its components may help on different records. If it improves performance, a useful follow-up is to remove each component in turn with training and evaluation held as constant as practical. That reveals whether the combined recipe is worth its added tuning and runtime. The cost accounting in the survey gives separate dimensions to use in that comparison.",
-      "For a deployed shared model, compare which costs recur per task, per batch and per generated answer.",
+      "A hybrid could use a prefix to select repair-form output, a low-rank correction in attention, and an adapter between layers. More control can improve fit for a task but leaves extra settings and operations to tune. The guide compares disk, RAM and compute because methods can move costs from one resource to another.",
+      "A hybrid combines adaptation paths whose working costs can add or interact.",
       "grid",
       [
         "Disk",
@@ -127,19 +127,19 @@
         "Runtime"
       ],
       [
-        "Check how many task-specific weights you need to store alongside a shared backbone.",
-        "Estimate peak training memory with activations, gradients and optimizer state included.",
-        "Check which modules and extra positions survive into the deployed inference graph."
+        "Assign task context with one component.",
+        "Adapt attention or between-layer features with another.",
+        "Measure the combined system’s quality and resource use."
       ],
       7,
       "§4, Table 1"
     ]
   ],
   "aside": [
-    "What does the rank calculation omit?",
-    "The 16,000 factor entries are 1.6% of one million. This is a trainable-weight comparison for one layer. It leaves out the original dense matrix and the rest of the training graph."
+    "What does the 16,000-parameter count leave out?",
+    "A rank-eight correction to one million weights has 16,000 trainable numbers, 1.6% of the dense matrix. The original matrix still stores one million weights, and gradient computations and activations remain outside this count."
   ],
-  "takeaway": "The guide compares ways to adapt models with fewer trainable parameters and distinguishes that savings from memory and compute costs.",
+  "takeaway": "Small updates let one large model learn several new jobs. Compare what changes, what training needs to store, and what must be calculated on each new request.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "How would you tailor a shared form for different desks?",
-    "One office adds a sticky note, another edits selected boxes, and a third keeps a compact overlay of corrections.",
-    "Every office begins with the same form but applies its adjustment in a different place, like the three adaptation families."
+    "Can one form serve two repair offices?",
+    "Each office keeps its own small set of additions or amended fields while sharing the printed master.",
+    "The size of the edits does not tell the office whether a clerk must perform additional steps while processing the form."
   ],
   "tile": [
     "fork",
@@ -175,13 +175,13 @@
       "Edit box"
     ],
     [
-      "Start with a shared form",
-      "Attach a small instruction",
-      "Change selected entries"
+      "Start with the shared form",
+      "Attach task-specific instructions",
+      "Update selected fields for one job"
     ]
   ],
   "check": [
-    "Two methods store equally small checkpoints. One adds a separate nonlinear layer at every block. Which might run more slowly after deployment?",
-    "The separate layers can add execution and memory access even when their weights are small. Compare their actual graph to a method whose updates can be directly merged.\nIf the other method folds an additive correction into existing weights, its deployment can keep a single ordinary layer calculation. The adapter with separate nonlinear operations may need additional steps at each layer. Switchable adapters and time to load a new task can still matter, so compare throughput on the actual deployment setup."
+    "Would a smaller file of changed settings necessarily make the model answer faster?",
+    "No. A separate added operation can take extra time on every reply. A correction merged into the original calculation can keep the same amount of work."
   ]
 }

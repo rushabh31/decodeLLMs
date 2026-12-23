@@ -1,0 +1,25 @@
+{
+  "title": "What reaches the next token in Mamba?",
+  "kind": "loop",
+  "labels": [
+    "Input token",
+    "Read old state",
+    "Selective update",
+    "Readout"
+  ],
+  "details": [
+    "Weather filler",
+    "Gate feature: 7",
+    "High retention",
+    "Gate clue survives"
+  ],
+  "caption": "In the toy announcement the current input chooses how much of the old gate feature survives. The updated state travels along the return path, while the readout supplies features for the current output.",
+  "steps": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "page": 6,
+  "bridge": "updated state"
+}

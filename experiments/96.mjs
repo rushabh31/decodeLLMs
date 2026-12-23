@@ -1,10 +1,10 @@
 export default {
-  heading: "Change the educational cutoff",
-  text: "Five invented bicycle pages carry educational scores and different token counts. Change the minimum passing score to see which text enters the teaching corpus.\nStart with all five bike pages in view. Before raising the cutoff from two to three, predict which title disappears and how many tokens that removes. The strips mark token counts rather than equal pieces per page. The small checklist costs less than the long repair guide. Raise the cutoff once more and compare both how many pages remain and which kinds of explanation still survive.",
+  heading: "Which pages does a score of three keep?",
+  text: "FineWeb-Edu is the part of FineWeb selected for educational content. Each of five invented pages has a score for how much it teaches. Start by keeping scores of 3 and up. Count the small pieces of text, or tokens, you keep. Raise the minimum score to 4. Which page disappears?",
   figure: {
     label: "Minimum score",
-    alt: "The retained document strips disappear one by one and the corpus width shrinks.",
-    note: "The paper’s chosen FineWeb-Edu threshold is three. The five documents here are invented.",
+    alt: "Rows show five educational labels, filtered document titles and the total retained text in tokens.",
+    note: "FineWeb-Edu uses a threshold of three. These scores and page sizes are invented.",
     min: 1, max: 5, step: 1, value: 3, h: 248,
     draw(v, PI) {
 const docs = [
@@ -26,8 +26,8 @@ const docs = [
     },
     readout(v) {
 const remaining = [180, 140, 80, 240, 300].slice(v - 1)
-      return `Score ≥ ${v} keeps ${remaining.length} documents and ${remaining.reduce((a, b) => a + b, 0)} of 940 tokens.`
+      return `Score ≥ ${v} keeps ${remaining.length} ${remaining.length===1 ? 'document' : 'documents'} and ${remaining.reduce((a, b) => a + b, 0)} of 940 tokens.`
     }
   },
-  after: "Thresholds remove entire documents. A stricter rule can remove many tokens at once or preferentially keep one style of writing, even when every score is internally consistent.\nAt threshold three the checklist, repair guide, and training manual stay. Their token counts sum to 80 + 240 + 300 = 620. Threshold four removes one document and 80 tokens. Earlier removing a forum transcript can change linguistic coverage much more than that token subtotal suggests. The values illustrate selection, without predicting the actual topic shares of FineWeb-Edu."
+  after: "At 3 you keep a checklist, a repair guide and a manual. Their lengths add up to 80 + 240 + 300 = 620 pieces of text. At 4 the checklist goes, leaving 540 pieces. You lose its instructions too."
 }

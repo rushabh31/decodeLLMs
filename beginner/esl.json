@@ -1,0 +1,24 @@
+{
+  "start": "You work at a bike rental shop. Tomorrow is forecast at 15°C, a little warmer than last week, and you need to decide how many bikes to set out.",
+  "change": "Find two recent Saturdays close to the forecast temperature. One had 14 rentals and the other 23. Average them to get 18.5 as a starting forecast, then ask how costly it would be to have too few bikes.",
+  "idea": "Hastie, Tibshirani and Friedman describe ways to learn from recorded examples. A feature is an input we can use, such as temperature. A response is the outcome we want to predict, here the number of rentals.",
+  "question": "If running out of bikes is much worse than leaving a few unused, might you set out more than the forecast?",
+  "answer": "Yes. The forecast and the best action answer different questions. Your choice also depends on the cost of each kind of mistake.",
+  "visual": [
+    "Forecast 15°C",
+    "Find 14 and 23 rentals",
+    "Average to 18.5"
+  ],
+  "why": "Using past observations to make a prediction sounds easy until two reasonable rules give different answers. The textbook asks how to compare those answers and decide what to do with them.",
+  "finding": "The authors show how a straight line pools clues from all past measurements, while one common local rule averages only nearby measurements. They also show why the best average prediction can lead to the wrong decision if an underestimate costs more than an overestimate.",
+  "limit": "The bike shop example depends on its assumed costs and demand. Changing either can change the best number of bikes to stock.",
+  "evidence": "paper-4",
+  "cues": [
+    "Read the rentals for two warmer days.",
+    "Add a neighbor and watch the estimate move.",
+    "Tilt the line and compare the squared gaps.",
+    "Move the bend and compare the curves at 15°C.",
+    "Check which week grades the fitted rule.",
+    "Add a bike and compare the two costs."
+  ]
+}

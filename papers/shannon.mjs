@@ -4,11 +4,11 @@ export default {
   authors: 'Claude E. Shannon',
   source: 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf',
   year: 1948,
-  intro: 'A weather station sends one of four reports every hour. How few bits can it use, and what happens when the radio flips a bit?',
+  intro: "One weather report leaves the station and two reach the town. A single change in the radio signal is enough. Follow how the reader knows where to break the signal and where extra information can help catch a mistake.",
   sections: [
     {
-      heading: 'A message takes a trip',
-      text: 'The station picks a report such as “rain.” An **encoder** turns the report into bits, digits that can be 0 or 1. The rule that assigns a bit string to each report is a **code**. A radio sends them to town, where a decoder reconstructs the report.\nShannon’s Figure 1 separates the message, the coding rule and the channel that carries the bits. That makes two questions possible. How many bits does the report need, and how many can the radio get through reliably? Try a single flip with no extra message boundaries. Can it turn one report into two?\n\nCompare the “Sent” and “Received” rows at the second flip setting. The two versions are 110 and 100. The last row shows how the town follows the same coding rule the station used and still obtains cloudy, then clear. The wrong bits can form perfectly legal reports. This is why the receiver needs a way to tell whether the stream was altered.',
+      heading: "When does one report become two?",
+      text: "The station uses 110 for “rain.” The **encoder** chooses the string for the word, and the **channel**, here the radio link, carries it to town. If the middle bit flips from 1 to 0, the reader sees 100. It starts at 1, which is too short for any report. It reads one more bit and gets 10 for cloudy, then reads the last 0 as clear. There is only one way to split those bits into the allowed codes. The corrupted transmission still makes sense to the receiver.\nFigure 1 gives a place to each of those jobs. First we design codes as if the line carried the bits perfectly.",
       figure: {
         alt: 'A station sends rain as 110. Choosing a bit to flip changes the received pattern and the way it breaks into reports.',
         h: 306,
@@ -42,13 +42,13 @@ export default {
             + text(394,259,['110  →  rain','0 | 10  →  clear, cloudy','10 | 0  →  cloudy, clear','111  →  snow'][v],24,v?'#ad2656':'#00796e')
         },
         readout:v=>['All three bits arrive intact. The town reads rain.','010 breaks into 0 and 10. The town reads clear, then cloudy.','100 breaks into 10 and 0. The town reads cloudy, then clear.','111 is another complete report. The town reads snow.'][v],
-        note: 'Our weather code uses 0 for clear, 10 for cloudy, 110 for rain and 111 for snow. The underlined bit changes. A vertical divider marks a decoded boundary in the stream.'
+        note: "Toy weather reports using the four binary strings associated with §10’s probability example. The underlined bit flips in transit. Vertical dividers mark decoded boundaries."
 
       }
     },
     {
-      heading: 'Give everyday reports shorter codes',
-      text: 'Suppose the toy station draws each report independently. It gets clear half the time, cloudy a quarter, and rain or snow an eighth each. A fixed code costs two bits per report because it needs four different patterns. If a report is common, a shorter code saves a bit many times over.\nGive clear the code 0, cloudy 10, rain 110 and snow 111. The receiver can spot the end of each code because no code begins with another whole code. A long stream now averages 1.75 bits per report. For these probabilities, that hits the source’s **entropy**, the average uncertainty per report.\n\nFor eight representative reports, count four clear bits, four cloudy bits and six bits for the two rare reports. Fourteen bits divided by eight gives 1.75. The fixed two-bit code would need sixteen. The probabilities describe how often the savings recur. Slide clear above 50 percent to see how the same lengths perform after the report mix changes.',
+      heading: "Which report earns a shorter code?",
+      text: "Four reports could all take two bits. For eight reports that always costs 16 bits. Now try 0 for clear, 10 for cloudy, 110 for rain and 111 for snow. If four reports are clear and two are cloudy, those six reports cost 4 + 4 bits. The one rain report and one snow report cost 6 more. The average is 14 ÷ 8 = 1.75 bits per report. The code lets the receiver stop as soon as it has a complete word because no whole code is the start of another.\nOne halving gives a chance of 1/2 and three give 1/8. The negative base-two logarithm, written −log₂, counts those halvings. For these particular chances we gave each report a code length equal to that count. The mean length then gives the source’s **entropy**, which measures uncertainty in bits per report. If the mix changes but the code stays fixed, its average cost can change too.",
       figure: {
         alt: 'A fixed weather code shows probabilities as colored bars and the bit strings 0, 10, 110 and 111.',
         label: 'Chance of clear skies', min: 25, max: 75, step: 5, value: 50,
@@ -76,18 +76,18 @@ export default {
           const entropy = -p * Math.log2(p) - (1 - p) * Math.log2(1 - p) + 1.5 * (1 - p)
           return (p + 2.5 * (1 - p)).toFixed(2) + ' bits per report with this code · ' + entropy.toFixed(2) + ' bits of entropy'
         },
-        note: 'Slide to change the forecast mix while holding the bit strings fixed. The 50% setting uses the probabilities in Section 10.'
+        note: "The probabilities at 50% clear follow §10. Move away from 50% to see the saved bit strings and the source entropy change at different rates."
       },
       aside: {
         title: 'What does a rare report contribute?',
         formula: 'H = −Σ p log₂ p',
-        body: 'For each report, take its probability p and multiply by −log₂ p, its information in bits. Add these contributions. Receiving a clear report at probability 1/2 resolves one bit of uncertainty. Receiving snow at probability 1/8 resolves three. The entropy averages these amounts over all possible reports. A probability of one gives zero bits of uncertainty. If you know in advance every forecast will be clear, the station has nothing new to tell you.',
+        body: "A clear report with probability 1/2 contributes 1 bit when it occurs. A snow report with probability 1/8 contributes 3 bits. Multiply each amount by the chance of the corresponding report and add. A predetermined message contributes zero uncertainty.",
         ref: 'Section 6'
       }
     },
     {
-      heading: 'Decode a stream without spaces',
-      text: 'Suppose three reports arrive as 011010. Read the first bit, 0. That is a whole code for clear, so start again at the next bit. The next 1 could start several codes. After 11 there is still a choice. The third bit of that code gives 110, which means rain. The final 10 means cloudy. The receiver never needs to guess where a code ends.\n\nWhen you reach a single 1 at the start of a code, wait for another bit. If it is 0, cloudy is complete. If it is 1, both rain and snow remain possible until one more bit arrives. Notice that the receiver decides as soon as it has a complete code. It has no reason to wait past that boundary.',
+      heading: "How does the town know where to pause?",
+      text: "Read 011010 from left to right. At the first 0 we have clear. Start again at the next bit. A 1 is incomplete, and 11 still leaves a choice. With 110, rain is complete. Start again to recognize the final 10, cloudy.\nAt each boundary you know the word has ended because no complete code is the start of a longer code. That **prefix** property makes the three reports decodable without separators.",
       figure: {
         alt: 'The bitstream 011010 is decoded in order as clear, rain, and cloudy as more bits are read.',
         label: 'Bits read', min: 0, max: 6, step: 1, value: 4,
@@ -116,13 +116,13 @@ export default {
             + text(320, 207, 'A report appears when its code is complete', 21)
         },
         readout: v => ['Waiting for the first bit', 'Clear', 'Clear · reading 1', 'Clear · reading 11', 'Clear, rain', 'Clear, rain · reading 1', 'Clear, rain, cloudy'][v],
-        note: 'An invented stream using the four-symbol code from Section 10. The slider lets the decoder see each bit in order.'
+        note: "Invented stream read one bit at a time. The decoder can finish 0 immediately but must wait through 11."
       },
-      after: 'This is why the station can send reports back to back. It is also why a flip is dangerous. If rain’s 110 arrives as 100, the receiver sees 10 and 0, two valid codes for cloudy and clear. A code that saves space needs help on a noisy channel.'
+      after: "That same decoder has no fault to report on 100. Its legitimate reading of cloudy and clear shows why recognizing codewords and recovering what was sent are separate jobs."
     },
     {
-      heading: 'Spend some bits on protection',
-      text: 'A single flip can scramble a report. As a simple defense, send each bit three times and let the receiver pick the majority. With one flip, 111 can become 101 and still decode as 1. With two flips, the vote fails. Repetition makes individual bits easier to recover on a channel where flips are rare and independent, at the cost of three transmissions for each bit.\n\nAt one flip, the majority vote repairs which bit the station meant. At two flips, the two wrong copies agree and outvote the original. Slide between those settings and compare the repaired output. If disturbances often affect neighboring copies together, the benefit can be smaller than an analysis based on independent flips suggests.',
+      heading: "What does repeating one bit buy?",
+      text: "Send a 1 as 111, and have the receiver vote across three copies. An isolated flip may yield 101. Two copies still vote for 1. At two flips the copies vote wrongly. If flips occur independently, the extra copies make a single wrong transmission less important. If disturbances take out several adjacent copies at once, the benefit can shrink.\nFor each original bit you spend three radio uses, so this construction carries one third of a bit per use before source coding.",
       figure: {
         alt: 'Three copies of a bit arrive at a receiver and flow into a majority vote. Pink tiles mark flipped bits.',
         label: 'Flips among three copies', min: 0, max: 3, step: 1, value: 1,
@@ -146,13 +146,13 @@ export default {
             + text(548, 201, vote ? 'Recovered' : 'Wrong bit', 22, vote ? '#00796e' : '#b52e62')
         },
         readout: v => 'The receiver sees ' + ['111', '101', '001', '000'][v] + ' and votes ' + (v < 2 ? '1, recovering the bit.' : '0, getting the bit wrong.'),
-        note: 'An illustrative repetition code. Try two flips and watch the majority switch.'
+        note: "Invented three-copy repetition code. The result changes when the second copy flips."
       }
     },
     {
-      heading: 'Find the radio’s speed limit',
-      text: 'In Section 12, Shannon studies a link that sends 1,000 bits per second, with 0 and 1 equally likely at the input. Each bit flips independently with probability 1%. The missing information is about 81 bits per second.\n\nKnowing that about ten bits flipped tells the receiver far less than knowing their positions. There are many ways to scatter ten flips through a second’s worth of bits, and the decoder needs information to tell those patterns apart. The channel’s capacity is about 919 bits per second.\n\nThe raw bit rate counts every use of the radio, including uses needed to protect a message. The capacity counts how much new information those uses can jointly carry under the noise assumptions. Increasing the flip probability leaves the raw 1,000 uses per second unchanged but makes the receiver less certain which inputs produced its observations.',
-      after: 'Theorem 11 shows that suitable long codes can make the error probability arbitrarily small at rates below capacity. To see why a long code helps, imagine putting legal messages far apart among all possible bit strings.\nA few flips then tend to land a received string close to the intended legal message. The theorem gives an achievable rate in the limit of long codes. A short weather packet can still arrive wrong, and sending every bit three times spends two thirds of the radio’s transmissions on copies.',
+      heading: "How many new bits can the radio carry?",
+      text: "In Shannon’s §12 example the radio sends 1,000 zeros or ones each second. Each one has a 1% chance of flipping, regardless of what happens to the neighboring ones. A flip is rare, so it takes less than one bit on average to describe whether one happened. The entropy of that yes-or-no outcome is −0.01 log₂(0.01) − 0.99 log₂(0.99) ≈ 0.0808 bits. That uncertainty costs about 81 bits per second, leaving about 919 of **capacity** for this channel. The rate counts recoverable information while the signal still makes 1,000 raw transmissions a second.\nDoubling the flip probability does more than change the expected flip count. The receiver faces different patterns of positions where the flips could have occurred.",
+      after: "Theorem 11 says that if we send new information at less than this limit, suitable longer codes can bring the chance of a mistake as close to zero as we like. The three-copy rule is one short code we can compare with that limit. A short packet still has a chance of arriving incorrectly.",
       figure: {
         alt: 'A capacity curve falls from 1000 bits per second with no flips to zero when bits flip half the time.',
         label: 'Chance a bit flips (%)', min: 0, max: 50, step: 1, value: 1,
@@ -184,13 +184,13 @@ export default {
           const h = p === 0 ? 0 : -p * Math.log2(p) - (1 - p) * Math.log2(1 - p)
           return Math.round(1000 * (1 - h)) + ' bits per second of capacity'
         },
-        note: 'Calculated from Section 12’s independent bit-flip example. At 50%, the received bits are independent of the sent bits.'
+        note: "Derived capacity for Shannon’s §12 channel. At a 50% flip probability, the observed symbol gives no information about the sent one."
       }
     }
   ],
-  takeaway: 'A source’s entropy sets the compression limit, and a noisy channel’s capacity sets the reliable transmission limit.',
+  takeaway: "Giving frequent reports shorter codes saves bits. Spending some bits on clues about transmission mistakes can help a receiver recover the reports.",
   check: {
-    question: 'The station starts reporting snow much more often. Why might its current code use more bits than necessary?',
-    answer: 'Snow still takes three bits each time. The best code lengths depend on the new probabilities, so a shorter snow code may lower the average.\n\nCompare the average bit count across all the reports the station expects to send. Giving snow a one-bit code could make sense if it becomes the common case. Some other reports would then need longer codes so the receiver could still identify the boundaries.'
+    question: "The station now sees snow half the time and clear only an eighth. If it exchanges their codes, how many bits does it save over eight representative reports?",
+    answer: "Snow occurs four times, so changing it from 111 to 0 saves eight bits. Clear occurs once, so changing it from 0 to 111 costs two. Together that saves six bits over eight reports, or 0.75 bits per report. Exchanging the two strings preserves the prefix property. If the radio flips a bit, the code still needs separate protection."
   }
 }

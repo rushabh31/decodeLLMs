@@ -1,0 +1,22 @@
+{
+  "why": "A chat system can follow an instruction for one reply and lose track of it on the next. Llama 2’s authors wanted useful replies that could keep following a rule over several exchanges.",
+  "start": "You are running a book club chat. At the start you ask for one-sentence book reasons. After a few exchanges your friend starts sending paragraphs.",
+  "change": "Practice a three-turn conversation with the rule beside each turn. Make sure the last reply is still one sentence. Then make a practice copy with the later reminders removed. Check whether a new volunteer can use the rule from the opening message.",
+  "idea": "Llama 2’s Ghost Attention uses earlier reminders to make examples of replies that follow a standing instruction. A standing instruction is a request that still applies during later turns. The learner practices using the instruction from the start of the conversation.",
+  "question": "If you remove the reminder beside the final turn, must the last answer become longer?",
+  "answer": "No. The original instruction still applies. A good example keeps the final answer to one sentence so the learner can practice remembering it.",
+  "visual": [
+    "Ask for one sentence",
+    "Practice with reminders",
+    "Keep the rule later"
+  ],
+  "finding": "The authors first taught the model on text and then adapted it for dialogue with human feedback. For Ghost Attention they repeated a rule when a teacher wrote a chat, then removed the later reminders from the learner’s copy. The model kept following the instructions for at least 20 turns on the tested requests.",
+  "limit": "The study’s demonstrations check particular instructions and conversations. A high score on a general knowledge quiz would not establish that it follows a rule across turns.",
+  "evidence": "paper-2",
+  "cues": [
+    "Distinguish learning from text and chat.",
+    "Which grader measures helpfulness?",
+    "Why keep just the strongest reply?",
+    "Pair readers and count the stored records."
+  ]
+}

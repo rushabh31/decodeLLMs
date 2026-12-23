@@ -70,7 +70,7 @@ export default [
   value: 1,
   h: 206,
   alt: "Compare base-four codes for the bags A,A,B and A,B,B.",
-  note: "Teaching instance of the bounded-count construction in Lemma 5. At most three inputs fit each bag, so no base-four position carries.",
+  note: "Invented counts for the positional encoding in Appendix D. Read each place as a feature’s count. A large enough base prevents a repeated type from carrying into the next place.",
   draw: (v,g)=>{
  const {text,rect,circle}=g;
  const a=v===1?2:1,b=3-a;

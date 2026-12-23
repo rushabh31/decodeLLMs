@@ -1,0 +1,23 @@
+{
+  "start": "A checkout scanner struggles with glossy narrow labels. The next test has fewer of those labels and reports fewer mistakes. You want to know if the scanner improved.",
+  "change": "Within each test, check ten glossy narrow labels separately. Suppose four fail before and four fail afterward. The scanner still misses four in ten of that kind, even if the final total fell.",
+  "idea": "Buolamwini and Gebru check error rates separately for groups in a face-classification test. A group’s error rate is its mistakes divided by the number tested in that group. The overall number can hide the experience of a group tested less often.",
+  "question": "Could the total improve simply because the second test had more easy-to-scan labels?",
+  "answer": "Yes. The test can count fewer mistakes even when the scanner behaves the same on each kind.",
+  "visual": [
+    "Count glossy labels",
+    "Four of ten fail",
+    "Group rate stays 40%"
+  ],
+  "why": "Face analysis companies published overall accuracy scores. A good average could hide whose photos the systems got wrong.",
+  "finding": "The researchers tested three services that assigned male or female labels to photos. One service, IBM, mislabeled about 35 in 100 photos in the darker-skinned female group and fewer than one in 100 in the lighter-skinned male group.",
+  "limit": "Those rates describe the versions and photos the researchers tested in 2017.",
+  "evidence": "paper-3",
+  "cues": [
+    "Change how many glossy labels are in the test.",
+    "Find 40 misses in the glossy narrow square.",
+    "Switch to the error rate for each label group.",
+    "Compare the darker-skin shares across sets.",
+    "Read the two group error rates for IBM."
+  ]
+}

@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['2',5]],label:'Input position',min:1,max:7,step:1,value:3,h:266,
     alt:'A selected token gets its own word-piece, segment, and position embedding.',
-    note:'Figure 2, using a shortened pair of text spans. The three learned vectors are added element by element.',
+    note:"Figure 2’s packing rule illustrated with Mira’s question and passage. Each highlighted input adds three embedding vectors. Segment membership does not block the other segment from attention.",
     draw(v,g){
       const {text,rect,arrow,line}=g;const words=['[CLS]','Mira','waited','[SEP]','By','water','[SEP]'];
       let out=text(321,32,'[CLS] A [SEP] B [SEP]',24);
@@ -23,7 +23,7 @@ export default [
   {
     section:2,refs:[['1',3]],label:'Training phase',min:1,max:3,step:1,value:1,h:245,
     alt:'The same BERT encoder is followed by different pre-training or fine-tuning output heads.',
-    note:'Figure 1. Masked-token prediction and next-sentence prediction are trained together. The switch highlights each output separately.',
+    note:"Figure 1 redrawn. Switch between the shared encoder’s selected-token predictions and its next-sentence decision. Both losses train the encoder.",
     draw(v,g){
       const {text,rect,flow}=g;
       const tokens=[['Mira','waits','by','[MASK]'],['[CLS]','First','[SEP]','Second'],['Who?','[SEP]','Mira','waits']][v-1];
@@ -43,7 +43,7 @@ export default [
   {
     section:3,refs:[['3',13]],label:'Context architecture',min:1,max:3,step:1,value:1,h:220,
     alt:'The center token receives information from both directions in BERT or from differently restricted paths in GPT and ELMo.',
-    note:'Figure 3, schematic. Purple and teal routes trace the available context for the center word.',
+    note:"Schematic routes after Figure 3. Follow which surrounding words can contribute to the highlighted position in each model.",
     draw(v,g){
       const {text,rect,path,arrow}=g;
       const words=['Mira','passed','bank','by','water'];
@@ -67,7 +67,7 @@ export default [
   {
     section:4,refs:[],label:'Null answer score × 10',min:20,max:40,step:1,value:34,h:207,
     alt:'A span score of 3.7 is compared with the null score plus a threshold of 0.5.',
-    note:'Toy example of Section 4.3. The model chooses text only if its span score beats the null score plus the development-set threshold.',
+    note:"Invented span scores for Section 4.3. Move the null score across 3.2 to see which side of the 0.5 decision gap the best text lands.",
     draw(v,g){
       const {text,rect}=g;const b=v/10;
       let out=text(320,32,3.7>b+.5?'Return the span':'Return no answer',25);
@@ -81,7 +81,7 @@ export default [
   {
     section:5,refs:[['4',15]],label:'Downstream task panel',min:1,max:4,step:1,value:3,h:237,
     alt:'Choose between sentence-pair classification, single-sentence classification, question answering, and token tagging.',
-    note:'Figure 4, redrawn using shorter input examples. Purple dots mark encoder outputs used by each head.',
+    note:"Figure 4 with short teaching inputs. The colored positions identify the encoder outputs read by the head for each task.",
     draw(v,g){
       const {text,rect,line,circle,arrow}=g;
       const cases=[
@@ -104,7 +104,7 @@ export default [
   {
     section:6,refs:[['5',16]],label:'Pre-training steps (thousands)',min:200,max:1000,step:200,value:600,h:241,
     alt:'Schematic curves show downstream MNLI accuracy for masked and left-to-right BERT over pre-training checkpoints.',
-    note:'Figure 5, schematic tracing of the published trends. Each checkpoint is fine-tuned on MNLI. The heights are not precise digitized scores.',
+    note:"Schematic curves from Figure 5. Each checkpoint is fine-tuned on MNLI, turning pretraining duration into a downstream comparison.",
     draw(v,g){
       const {text,line,path,circle}=g;const i=(v-200)/200, x=98+119*i;
       const yA=[103,86,75,68,66],yB=[149,134,122,114,109];

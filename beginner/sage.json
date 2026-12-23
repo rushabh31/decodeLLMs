@@ -1,0 +1,23 @@
+{
+  "start": "A new message says “Hills after rain.” You want to tell whether it belongs in a running group or a gardening group, and nobody has sorted it before.",
+  "change": "Look at two posts that share a commenter. One describes wet shoes and one mentions a hill run. Those clues make the running group more likely.",
+  "idea": "GraphSAGE learns how to describe an item by sampling some of its neighbors. Sampling means picking a small part of the available examples to inspect. The same learned recipe can run when an item arrives after training.",
+  "question": "Why might you check two neighbors instead of all the comments under a very popular post?",
+  "answer": "It limits the amount of reading each new post needs. You may miss a useful clue, so the number of neighbors also affects the answer.",
+  "visual": [
+    "New post after rain",
+    "Sample nearby posts",
+    "Find running clues"
+  ],
+  "why": "Social sites get new posts every minute. A program that has learned a separate set of numbers for each old post has no ready answer for a new one.",
+  "finding": "The team taught a program to blend clues from a new post with clues from a sample of nearby posts. On later Reddit posts it scored 95 out of 100 on a measure that counts right labels and penalizes missed and wrong ones. A version using clues from the post alone scored about 59.",
+  "limit": "The program still needs clues from the new post and any links it has. A post with no links gives it less to work with.",
+  "evidence": "paper-4",
+  "cues": [
+    "Open a nearby post and find its clue.",
+    "Add one choice per post and count the slots.",
+    "Change the sample and see the running clue move.",
+    "Compare the post’s share with its neighbors’ share.",
+    "Compare scores with and without nearby clues."
+  ]
+}

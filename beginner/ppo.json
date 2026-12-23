@@ -1,0 +1,24 @@
+{
+  "start": "You are teaching a cart to catch parcels. It usually waits or rolls a little. One lucky roll to the right catches a parcel.",
+  "change": "The cart used to try right on four out of ten attempts. Suppose a revised rule tries right five out of ten times. Keep practicing moves like waiting, because one success is too little evidence to give up the other options.",
+  "idea": "The cart’s rule for choosing moves is its policy. PPO learns changes to that rule from a batch of attempts. It puts a ceiling on the extra credit one good attempt can give for making its move much more likely.",
+  "question": "If the cart sees several new attempts where waiting works best, could it still make waiting more likely?",
+  "answer": "Yes. Those new attempts supply evidence of their own. One good catch on the right need not settle how the cart should act later.",
+  "visual": [
+    "Right 4 in 10",
+    "One right move works",
+    "Try 5 in 10 instead"
+  ],
+  "why": "A machine learning to act can get a good result by luck. If one batch of attempts changes its move rule too much, useful actions can become rare before the machine has checked them properly.",
+  "finding": "Schulman and colleagues limited the extra credit the training calculation gives a move when its chance changes a lot. On seven simulated motion tasks, the version with that limit scored better on average than the tested version that left changes unchecked.",
+  "limit": "The limit applies to each recorded move’s contribution to training. It does not make every change to the move rule small.",
+  "evidence": "step-6",
+  "cues": [
+    "Move from 60 to 61. Which action changes?",
+    "Find the reward where the move earns zero credit.",
+    "Compare the two right-move chances.",
+    "Find where extra credit stops rising.",
+    "Watch when the old policy’s 0.40 changes.",
+    "Switch settings and compare their mean scores."
+  ]
+}

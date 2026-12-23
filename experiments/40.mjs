@@ -1,8 +1,8 @@
 export default {
-  heading:'Try rescuing one weak step',
-  text:"The toy sticker solution first multiplies the packs and then subtracts five. Keep the second step’s estimated correctness at 0.95 and vary the first step’s score.\n\nFirst hold the subtraction score steady and slide the multiplication rating down. The final written number can stay seven at all settings. Predict what the product should be when the first score is 10% and the second is 95%. Then compare that case with the value when both steps have strong ratings.",
+  heading:"Can a strong second step rescue a weak first step?",
+  text:"The second calculation has a fixed grade of 0.95. Start the first grade at 0.10 and multiply the two to get 0.095 overall. The last number on the page can still be seven. Now raise the first grade and see how much the product changes.",
   figure:{
-    label:'First step score (%)',alt:'One weak step lowers the product even though the second score stays high.',note:'The illustrated PRM score multiplies the two step probabilities, following the paper’s main ranking rule.',
+    label:'First step score (%)',alt:"The first step changes the product while the second step’s probability stays fixed.",note:"The figure uses the paper’s product-ranking idea with two invented step probabilities.",
     min:10,max:90,step:20,value:50,h:247,
     draw(v,{text,rect,flow}){
       const first=v/100,product=.95*first;
@@ -15,5 +15,5 @@ export default {
     },
     readout(v){return 'Multiply '+(v/100).toFixed(2)+' by 0.95. The entire trace scores '+(v*.0095).toFixed(3)+', even when its final answer matches.';}
   },
-  after:"The weak step can dominate the ranking. A final-answer checker might give the same score to two traces that this grader orders very differently.\n\nAt a first-step score of 0.10, the product is 0.095. Even a very strong second step contributes little to the whole-trace ranking if the work begins on a bad foundation. The dial stands for the grader’s estimate, not an instruction to change a correct multiplication."
+  after:"A low first-step rating pulls down the total even when the last number looks right. The toy product changes because the grader gets to measure the work before the ending."
 };

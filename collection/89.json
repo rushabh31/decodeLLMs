@@ -4,13 +4,13 @@
   "title": "LIMO: Less is More for Reasoning",
   "authors": "Yixin Ye et al.",
   "concept": "Curated reasoning demonstrations",
-  "headline": "Which examples make the best practice set?",
-  "intro": "A model has already studied years of math problems. What would a carefully chosen set of 800 worked examples teach it?\nImagine a tutor designing one geometry class for a student who already knows the Pythagorean theorem. Repeating its definition is an easy exercise to grade, but a diagram that makes the student decide where to apply it can teach a more useful habit. LIMO tests this intuition with carefully selected training examples.",
+  "headline": "What can an AI learn from just 800 maths lessons?",
+  "intro": "How would you choose 800 lessons from a huge pile of maths questions? Look for problems that make the learner decide which tools to use.",
   "sections": [
     [
       "Pick a problem that reveals a gap",
-      "A practice sheet of easy substitutions can make a learner look busy without exercising difficult reasoning. Suppose the final goal is a geometry problem with several plausible constructions. A stronger example asks the learner to choose a construction, follow it through and test whether it satisfies the original constraints. LIMO investigates whether a small set of carefully chosen challenges can effectively fine-tune a capable pretrained model.\nSuppose a right triangle appears inside a larger irregular shape. A basic problem can label both legs and ask for the hypotenuse. A harder problem hides the right triangle until you draw one auxiliary line. The second challenge tests problem construction as well as arithmetic. It may uncover a gap even in a learner who has memorized the theorem.\nLIMO looks for questions with that kind of challenge. Pretraining means the model spent a much earlier stage learning patterns from a large corpus. Fine-tuning with a small set then focuses behavior on the kinds of problem and explanation the curator selects.",
-      "The contribution depends on both problem difficulty and trace quality.",
+      "The shortcut rule is called the Pythagorean theorem. Asking for the missing side of a triangle tells the learner which shape to use. Asking about the park leaves the learner to find that shape. The researchers looked for problems that were hard to solve in a quick attempt.",
+      "A helpful challenge is hard enough to make the learner choose a strategy but still has a solution worth studying.",
       "filter",
       [
         "Math bank",
@@ -18,15 +18,15 @@
         "Demonstrate"
       ],
       [
-        "Start with a large collection spanning many different math topics.",
-        "Keep problems likely to exercise sustained reasoning and checking.",
-        "Attach a worked solution that makes the useful steps visible."
+        "Gather many maths questions.",
+        "Look for difficult ones with good worked answers.",
+        "Choose solutions that show how a decision was made."
       ]
     ],
     [
       "Choose a solution worth imitating",
-      "Two correct geometry solutions can differ substantially as demonstrations. One jumps straight to a formula, and another explains the construction, explores a competing route and verifies the result with the original diagram. The paper prefers traces with elaboration, self-verification, exploration and appropriate detail. It builds rules to approximate those qualities, because reading every generated trace manually would be expensive.\nCompare “by Pythagoras, the answer is 5” with a solution that identifies lengths three and four, shows that they meet at a right angle, and then computes the square root of 9 + 16. The first may be correct. The second exposes the assumption that makes the formula usable and suggests a check when the diagram changes.\nThe trace is the written route from question to answer. Good traces can also explain why a tempting different route fails. Length is one clue that a route is explained, but a long string of “let us check” might contain no real check. This motivates separating an automatic score from substantive validity.",
-      "The scoring rules are proxies for reasoning quality.",
+      "Compare a slip that says “5” with a sketch and calculation showing why the diagonal is 5. A written record of the steps is a reasoning trace. The team looked for traces that show decisions, checks and changes of direction.",
+      "A record of the steps can teach the trick that made the problem solvable.",
       "fork",
       [
         "One problem",
@@ -34,15 +34,15 @@
         "Worked trace"
       ],
       [
-        "Give candidate models the same challenging geometry problem to solve.",
-        "A correct number can omit the reasoning that produced it.",
-        "A fuller trace can demonstrate a choice and its verification."
+        "Start with one question.",
+        "Read the result alone.",
+        "Compare it with the steps explaining how to get there."
       ]
     ],
     [
-      "Use prior knowledge rather than starting over",
-      "Fine-tuning adjusts an already trained model using examples that include the desired output. A teacher can demonstrate how to apply a geometric fact, but a tiny dataset may be insufficient to teach the fact itself to a model that has never encountered it. LIMO tests this distinction by varying the pretrained starting model. The authors find that the source of its prior knowledge matters to later scores.\nA model has to know something about geometry before one solved diagram can show it how to use that knowledge. Supervised fine-tuning treats each validated solution as a target continuation. At a point where it writes “first draw a perpendicular,” the learning procedure encourages the corresponding words in similar contexts. That gives a model practice organizing knowledge it already represents.\nA beginner model could copy the phrase “draw a perpendicular” into situations where it is useless. Comparing base models makes that failure mode visible. If a more capable model learns more from the same number of targets, example selection and prior capability are both ingredients of the result.",
-      "The small sample count refers to supervised fine-tuning, after pretraining.",
+      "What did the learner already know?",
+      "The learner here is a language model, a program that learns patterns from examples. Its first broad period of study is pretraining. Giving it focused practice afterwards is fine-tuning. How much 800 lessons help can depend on how much maths the program learned earlier.",
+      "A small set of challenging lessons can build on years of earlier practice.",
       "stack",
       [
         "Pretrain",
@@ -50,15 +50,15 @@
         "Solve"
       ],
       [
-        "A mature base model brings knowledge from its original training.",
-        "A small practice set demonstrates how to use those capabilities.",
-        "The adapted model tries new problems with the learned reasoning format."
+        "Start with broad training in maths.",
+        "Study the selected worked solutions.",
+        "Try new problems with no solution shown."
       ]
     ],
     [
       "Calibrate challenge with actual attempts",
-      "The builders first discard problems that a short-reasoning Qwen model solves within four attempts. A stronger reasoning model then makes 32 attempts per remaining problem. The authors retain problems it solves only one to three times, retaining some chance of obtaining correct demonstrations while concentrating on hard cases. The pipeline yields 2,125 candidate problems before selection, using n-gram matching to check for evaluation overlap.\nRead the two filters as experiments with a particular solver. A prompt answered by the first short-trace model already yields a correct result without needing the later hard-case filter. A prompt with zero verified successes from the stronger model does not produce a usable worked solution through this route. One to three successes put it in a small but nonzero band. In 32 attempts, three successes is 9.375%. It is an observed frequency under the given sampler, not a universal difficulty label for people or future model releases.",
-      "Difficulty here is defined relative to particular models and sampled attempts.",
+      "First sample Qwen2.5-Math-7B-Instruct four times and drop any problem it solves correctly. On the survivors sample DeepSeek-R1-Distill-Qwen-32B 32 times. Keep those solved one, two, or three times. This yields an intermediate pool of 2,125 problems. The authors use n-gram matching to check overlap with evaluation examples.",
+      "The passing band selects observed difficulty under two specific models and sampling setups.",
       "filter",
       [
         "Initial pool",
@@ -66,17 +66,17 @@
         "32 tries"
       ],
       [
-        "Gather candidate problems from several competition and exercise collections.",
-        "Remove problems solved readily by a short-reasoning reference model.",
-        "Keep difficult problems that a stronger model occasionally solves correctly."
+        "Start with the combined candidate problem pool.",
+        "Remove problems solved in four short-reasoning attempts.",
+        "Keep problems with one to three verified strong-model successes in 32 draws."
       ],
       4,
       "§3.1.1, Figure 2"
     ],
     [
       "Rank candidate traces before fine-tuning",
-      "Three reasoning models produce candidate demonstrations. The authors screen them and choose the highest-scoring trace per problem, then rank pairs and keep the top 800. Their hand-designed score weights length at 30%, verification-related words at 20%, tentative language at 25% and explanatory connectives at 25%. Keyword counts are normalized by text length, but an indicator like verify can still appear with no real check.\nA proxy is a measurable stand-in for something difficult to judge directly. Counting words like “check” is a proxy for verification. Normalizing the count by length keeps a 2,000-token trace from outranking a 200-token trace just because it has many more opportunities to repeat a keyword. The length term can still favor elaboration separately. The highest-scoring candidates therefore need enough checks to establish that the preferred construction is valid, the numbers follow, and the explanation carries useful habits into examples outside the training set.",
-      "The quality recipe is an empirical design choice, rather than proof each word supports the answer.",
+      "Three reasoning models supply candidate traces. Filter them and select the best-scoring trace for each shortlisted problem. Then rank those pairs and keep 800. The rule gives length 30%, verification words 20%, tentative language 25%, and explanatory connections 25%. Keyword rates are normalized by length so an extra paragraph does not automatically improve every component.",
+      "The four terms are measurable indicators of style and structure. A separate correctness check still matters.",
       "route",
       [
         "Sample",
@@ -84,17 +84,17 @@
         "Select 800"
       ],
       [
-        "Generate several expressions of possible solutions from the teacher models.",
-        "Score traces for proxies of detail, verification and exploration.",
-        "Retain the best problem-and-solution pairs for supervised fine-tuning."
+        "Collect multiple trace candidates per difficult prompt.",
+        "Score and rank passing traces using the four weighted indicators.",
+        "Keep 800 selected question-and-trace pairs."
       ],
       5,
       "§3.1.2"
     ],
     [
       "Compare the held-out math scores",
-      "Table 1 reports LIMO at 63.3% pass at one on AIME24 and 95.6% on MATH500. The listed NuminaMath 100K comparator reaches 6.5% and 59.2%, while QwQ-32B Preview is listed at 50.0% and 89.8%. Small contest sets have high variance. The comparison mixes model and data recipes, so it is evidence for a viable approach rather than a causal proof that reducing sample count drives each gain.\nHeld-out questions are the ones reserved for evaluation. Pass at one asks whether a sampled response solves a problem. Repeating samples can help estimate this rate across runs, but the rate is not best-of-many accuracy. To read the table, compare the benchmark, model backbone, training set, and evaluation protocol for each row. A large gap shows this recipe performs well under these tests. Models in those rows were trained and selected differently, so the table alone cannot isolate sample count as the single driver of the change.",
-      "The report samples several completions for smaller benchmarks and averages pass at one.",
+      "Table 1 reports AIME24 6.5% and MATH500 59.2% for NuminaMath 100K, 50.0% and 89.8% for QwQ-32B Preview, and 63.3% and 95.6% for LIMO. The plotted scores compare AIME24 under the reported setups. Since data, base checkpoints, and training methods differ, the bars establish a viable recipe without isolating the effect of dataset size.",
+      "Read each series within the same test and with its full training recipe attached.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "LIMO"
       ],
       [
-        "The listed NuminaMath result is 6.5 percent on AIME24.",
-        "The QwQ-32B Preview comparator reaches 50 percent on AIME24.",
-        "LIMO reaches 63.3 percent pass at one on AIME24."
+        "NuminaMath 100K scores 6.5% on AIME24.",
+        "QwQ-32B Preview scores 50.0%.",
+        "LIMO scores 63.3% with its selected 800 examples."
       ],
       7,
       "Table 1"
     ],
     [
       "Look for the failure of a small-set slogan",
-      "The ablations compare base models and training-set sizes. The paper finds stronger results from a suitable pretrained starting point and diminishing returns around some early increments in sample size. Later increases can still help. For a school curriculum the right lesson is to measure the learner’s background, verify that examples address hard problems and test whether another batch supplies coverage the current set lacks.\nA practical ablation changes a specific part of the recipe, then observes the result under as similar a comparison as possible. If one experiment changes only the starting model and another varies training-set size, the two help separate distinct contributions. A tiny set may cover many common geometry tricks and still leave algebraic constructions untouched. Imagine adding forty examples concentrated on that missing family. They can help even when the same forty examples from familiar geometry problems would do little. Dataset shape and size must be read together.",
-      "The number 800 describes the main recipe, not a general optimum.",
+      "With the demonstrations fixed, changing the starting model alters the result. With a fixed starter, more useful examples can still improve coverage, though the observed gains vary by size in the paper’s ablations. A transfer to another math domain needs a measurement of what the base model can already solve and what the new examples teach it to combine.",
+      "Figure 8 studies dataset size. The paper separately compares pretrained backbones.",
       "fork",
       [
         "Same recipe",
@@ -127,19 +127,19 @@
         "More data"
       ],
       [
-        "Hold the teaching approach constant to isolate a particular change.",
-        "Switch the starting model and remeasure what the demonstrations unlock.",
-        "Add data and check where later examples still improve the results."
+        "Hold the demonstration recipe in view.",
+        "Test whether changing the base model moves performance.",
+        "Measure whether additional examples improve the harder parts of the target task."
       ],
       10,
-      "§5, Figure 8"
+      "§6.3.5, Figure 8"
     ]
   ],
   "aside": [
-    "Toy empirical difficulty",
-    "A model that solves a candidate 2 times in 32 attempts has an observed success rate of 6.25%. Under the paper’s selection rule that candidate stays in the difficult pool."
+    "Calculate the toy pass fraction",
+    "Two verified answers in 32 attempts give 2/32 = 6.25%. Because the reported band includes one through three, that observed difficulty passes after the first filter."
   ],
-  "takeaway": "LIMO shows that a capable pretrained math model can learn useful reasoning behavior from a small, deliberately curated set of demonstrations.",
+  "takeaway": "LIMO shows what carefully selected examples can do when the learner already has a strong foundation.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "What belongs in a chess practice book?",
-    "You can reprint a hundred easy checkmates or choose a handful of positions where the decisive variation is hard to spot.",
-    "Worked tactical examples matter most when the reader already understands how the pieces move."
+    "What should an already prepared student practice next?",
+    "Offer a geometry diagram that requires choosing a triangle and checking that the lengths are consistent.",
+    "A worked example can teach when to use known facts instead of repeating their definitions."
   ],
   "tile": [
     "filter",
@@ -175,13 +175,13 @@
       "Review"
     ],
     [
-      "Open the puzzle collection",
-      "Keep challenging positions",
-      "Read and check worked moves"
+      "Find a difficult geometry task",
+      "Check a worked approach",
+      "Teach the strongest example"
     ]
   ],
   "check": [
-    "A stronger reference model solves a candidate zero times out of 32. Why might the rule reject it?",
-    "A very difficult problem may offer no verified demonstration from the available teacher. The threshold aims to keep difficult but at least occasionally solvable cases.\nNo verified answer means the reference model did not produce a usable target in those 32 draws. That might reflect a very hard problem, an ambiguous prompt, or a checker that rejected equivalent answers. A tutor could investigate it separately and keep it if a reliable solution becomes available."
+    "If a different AI struggles with basic arithmetic, should we expect the same result from the same 800 solutions?",
+    "No. A solution about drawing the right triangle can assume the learner already knows how to multiply and add. Earlier training matters."
   ]
 }

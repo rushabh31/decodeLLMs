@@ -1,0 +1,23 @@
+{
+  "start": "You see a blurry photo from a wildlife camera. A few dark spots look like they could belong to a big cat, but the spots alone do not tell you which kind.",
+  "change": "Look for other clues nearby, such as two rounded ears or an outline of a head. Use the same spot check on the left and on the right. Put the clues together before listing your best guesses.",
+  "idea": "AlexNet uses little tests called filters to find marks in pictures. The same filter checks many locations. Later stages combine the resulting clues to give each possible label a score.",
+  "question": "If a spot moves to the other side of the image, would the model need to learn a new spot test just for that location?",
+  "answer": "No. It applies the same test across the picture, so that check can still find it.",
+  "visual": [
+    "Find a dark spot",
+    "Check the next patch",
+    "Combine spots and ears"
+  ],
+  "why": "A few colors and edges can help us recognize an animal, but writing rules by hand for thousands of animals and objects would take ages. The team wanted a program to learn its own useful clues from photos.",
+  "finding": "The authors trained a program to combine small patterns into larger ones and rank the possible names. On the 2010 test the right label was absent from its first five guesses 17 times in 100. An earlier image method missed nearly 26 times in 100.",
+  "limit": "Those rates count whether the right name appears anywhere in the first five. They allow the first guess to be wrong.",
+  "evidence": "step-5",
+  "cues": [
+    "Follow colored squares into the list of guesses.",
+    "Move the small window and read its response.",
+    "Move the strongest response across the pool edge.",
+    "Find leopard among the top five guesses.",
+    "Turn crop averaging off and compare the errors."
+  ]
+}

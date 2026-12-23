@@ -4,12 +4,12 @@
   "title": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
   "authors": "Matt Deitke et al.",
   "concept": "Grounded visual pointing",
-  "headline": "How Can a Model Show What It Counts?",
+  "headline": "Can you check a count by seeing where the AI points?",
   "sections": [
     [
       "Teach visual detail through richer descriptions",
-      "PixMo includes image descriptions collected by asking people to speak about what they see. A quick caption might say “a grocery shelf.” A longer spoken account can mention the red cartons in a small row, the edge of a price tag, and another row behind them. The transcripts become training examples connecting richer written descriptions with visual evidence.\nA caption describes an image in words. A short caption can name the subject and omit details that someone would need for a more specific question. Asking people to speak gives them room to mention the smaller rows, which cartons are partly hidden, and where the price tag sits.\nThose recordings are transcribed into text for training. One version of a shelf description might emphasize packaging and a different person might describe the arrangement. The picture grounds both accounts. The goal is to teach the model how details and relationships can be described, while recognizing that any individual description may leave some visible objects unmentioned.",
-      "People can describe visible details at length when spared the typing. Any one description still reflects which details that person noticed.",
+      "Ask someone to describe the shelf aloud. With time to look, they might mention the small price tag between boxes or the row of taller white cartons. Write down what they say. That transcript gives the model a detailed example of words that go with this picture.",
+      "A transcript is a written copy of what someone said about a picture.",
       "flow",
       [
         "Shelf photo",
@@ -17,15 +17,15 @@
         "Transcript"
       ],
       [
-        "Show a human annotator the shelf photo and invite a detailed description.",
-        "Record their spoken account of small objects, shapes, and spatial relationships.",
-        "Transcribe the speech to create an image and text training pair."
+        "Show someone the shelf.",
+        "Ask them to describe what they see aloud.",
+        "Turn the recording into written practice material."
       ]
     ],
     [
       "Look at the whole scene and its smaller parts",
-      "A small image of the whole shelf shows where the cartons stand relative to signs and other rows. Closer crops preserve visual detail that can be lost in downsampling the full view. Molmo uses both a global image and overlapping crops. The full view helps with arrangement, while a crop can show an object or lettering that would otherwise occupy only a few pixels.\nA crop is a rectangular part taken from a larger picture. If the whole shelf is reduced to a small image, the price tag can become too few pixels to read. A local crop expands that area in the features available to the model. The whole image still helps distinguish which row of the shelf the tag belongs to.\nNeighboring crops can share an overlap near the cut. That can preserve the full width of text near a boundary in at least one view. This does not increase the information originally captured by the camera. It helps keep the information that could disappear if one detailed view ended inside the word.",
-      "The extra images cost visual tokens. Overlapping crops can retain a complete view of an object crossing a crop boundary.",
+      "Start with a smaller copy showing the whole shelf. Zoom in on parts of the original to read small labels. These close views, called crops, overlap so an object near a cut can still appear in full. The system turns both kinds of view into lists of numbers that the writing program can read.",
+      "A crop shows part of a picture at a larger scale. The wider view helps locate that part.",
       "merge",
       [
         "Whole shelf",
@@ -33,15 +33,15 @@
         "Image tokens"
       ],
       [
-        "Use a global view to orient the model within the shelf layout.",
-        "Inspect crops that preserve more of the lettering and small objects.",
-        "Pass visual tokens from the global and local views to the decoder."
+        "See the entire shelf.",
+        "Examine smaller regions up close.",
+        "Pass clues from both views to the writer."
       ]
     ],
     [
       "Point to the objects that support a count",
-      "Molmo can generate point locations as part of its text output. For the shelf image, ask it to mark each red carton. Five reported locations can be checked against the photo, and two locations on the same carton reveal a potential double count. Pointing connects a word to positions a reader can inspect and gives the system another way to answer visual questions.\nGrounding connects an answer to a specific part of the source image. For the carton question, a point on a white cereal box is evidence of a mismatch even if the total sounds plausible. Overlaying the proposed coordinates lets a reader inspect those decisions directly.\nCheck both coverage and duplication. Four points can be wrong because there is a fifth target hidden behind another package. Five points can also be wrong because two land on the same carton. A grounded result gives an extra check on the count by revealing which objects were included and which were left out.",
-      "One point marks a place in the image. It does not describe an object's full boundary or prove why the model chose it.",
+      "For “Where are the red cartons?” the writer can give pairs of numbers that say how far across and down to place each point. Check the marks on the picture. Each red carton should get exactly one. Only then compare the number of marks with the reported count.",
+      "Each point gives a location you can check against the picture.",
       "route",
       [
         "Red cartons",
@@ -49,15 +49,15 @@
         "Count"
       ],
       [
-        "Name the kind of item that the model should identify in the image.",
-        "Generate locations corresponding to visible instances of the requested object.",
-        "Check that separate points land on separate cartons matching the request."
+        "Find the red cartons.",
+        "Mark where each carton is.",
+        "Check that each one has just one mark."
       ]
     ],
     [
       "Keep nearby content visible at crop boundaries",
-      "The architecture connects a vision encoder to a language model through a connector. Its changing crop layout adapts to the figure's shape and adds a small overlap. If a carton touches the cut between two crops, a little shared margin can put its label and body together in one local view. The global view preserves where each local region belongs in the scene.\nThe vision encoder transforms each processed crop into features for image patches. The connector changes those features into a representation the language model can read alongside the written question. The small crop gives detailed features, while the global crop supplies additional information about where objects appear relative to the scene.\nThere is a cost to adding more detailed views. Their visual features use part of the model’s input and take computation to process. The crop layout therefore has two jobs, preserving details near cuts and fitting useful global and local information into a practical input size.",
-      "The overlap is a design choice with computation costs. Higher detail can help even when different crops carry redundant information.",
+      "Suppose a label crosses the border between two close crops. Give both crops a shared margin so a feature near that seam can see the text on either side while being encoded. The implementation drops overlapping patches before the connector to avoid sending duplicates to the language model. The whole image view still supplies the scene’s global arrangement.",
+      "Overlap adds context in the vision encoder. The repeated margins are removed before passing retained features downstream.",
       "grid",
       [
         "Full view",
@@ -65,17 +65,17 @@
         "Overlap"
       ],
       [
-        "Inspect the whole photo to establish the relationship between the rows.",
-        "See how a crop edge can split both lettering and object parts.",
-        "Add overlap so a local view can retain more of the same object."
+        "The full view locates the label on the shelf.",
+        "A hard crop boundary can cut through the label.",
+        "Shared context helps the encoder see neighboring pixels at the boundary."
       ],
       3,
       "§3, Figures 2–3"
     ],
     [
       "Build a human supervision mixture for grounding",
-      "PixMo includes several newly released datasets. PixMo-Cap supplies long natural descriptions, collected for about 712,000 distinct images. Pointing data asks where a named object or region appears, while a counting dataset addresses how many instances are visible. The model can be exposed to description and spatial supervision even when neither source gives both forms of annotation for every picture.\nSupervision means supplying examples of what a model should produce. A long caption gives language that describes many visible details. Pointing annotations answer another kind of question, such as marking the center of every carton matching a short phrase. Together they give the model practice reporting a fact and exposing where in an image it comes from.\nThe examples need not all include captions, points, and counts together. The training mixture connects these skills across items. Check the difficulty of each type separately, because correctly describing a shelf does not establish that the model can point precisely to every package.",
-      "The training recipe also includes other and synthetic sources. Keep claims about data transparency separate from claims about any individual label.",
+      "PixMo-Cap contains about 712,000 distinct images with long spoken descriptions. PixMo-Points associates named objects with locations, and PixMo-Count adds examples focused on instances and counts. The same model can learn conversational descriptions and grounded positions using different annotations from a mixture of datasets.",
+      "The data sources supply different targets. The named points are a direct spatial teaching signal.",
       "fork",
       [
         "PixMo",
@@ -83,17 +83,17 @@
         "Pointing"
       ],
       [
-        "Gather image and language examples covering different types of supervision.",
-        "Use long captions to teach detailed language about visible content.",
-        "Use grounding examples to teach what requested objects look like at specific locations."
+        "PixMo brings several kinds of visual supervision together.",
+        "The caption data describes scenes in detail.",
+        "The pointing data ties referring phrases to positions."
       ],
       2,
       "§2, Figure 1"
     ],
     [
       "Compare benchmark and human preference results",
-      "Table 1 gives an average across eleven academic datasets plus a separate human preference evaluation. Molmo-7B-D averages 77.3 on that benchmark table, GPT-4o-0513 averages 78.5, and Molmo-72B averages 81.2. In the paper's human preference experiment, GPT-4o-0513 receives 1079 Elo and Molmo-72B receives 1077. Ranking by a suite average answers a different question from asking people which conversational reply they prefer.\nAn academic benchmark average summarizes the reported results across the included tasks. The paper separately collects comparisons in which human judges decide which model reply they prefer. Elo summarizes those paired preferences on a rating scale, so the score has a different interpretation from an average task accuracy.\nOn the shelf, a model can give the right count and an awkward explanation. A conversational comparison might favor a different answer for clarity, while an objective counting benchmark credits the right number. Keeping both results visible helps explain why the same two models can trade places when the evaluation changes.",
-      "The paper combines scores from documented and sometimes varied evaluation sources. Its authors note that results can change with prompts or preprocessing.",
+      "Across eleven benchmark columns, Table 1 gives 77.3 for Molmo-7B-D, 78.5 for GPT-4o-0513, and 81.2 for Molmo-72B. The same table separately gives human preference Elo 1056, 1079, and 1077. The benchmark mean favors Molmo-72B among these three; the nearly tied preference values describe a different evaluation.",
+      "The plotted values are benchmark means. The evidence table lists preference Elo separately.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "Molmo 72B"
       ],
       [
-        "Molmo-7B-D averages 77.3 across the academic benchmark columns in Table 1.",
-        "GPT-4o-0513 averages 78.5 across the same set of reported benchmark columns.",
-        "Molmo-72B reaches a corresponding table average of 81.2 in the report."
+        "Molmo-7B-D averages 77.3.",
+        "GPT-4o-0513 averages 78.5.",
+        "Molmo-72B averages 81.2."
       ],
       6,
       "§5, Table 1"
     ],
     [
       "Interpret points as a position protocol",
-      "Pointing supervision pairs a request with marked positions. Molmo expresses locations using coordinates scaled to the dimensions of the image, so the same relative point can be represented when the display size changes. For a shelf, a point 25% from the left and 50% from the top stays at that relative position when the display is doubled. A viewer translates the coordinates back to screen locations.\nNormalized coordinates express a fraction of the image width and height. If the image is 400 pixels wide, one quarter across is 100 pixels. At 800 pixels wide, the same fraction is 200 pixels. The normalized value stays the same when the displayed dimensions change.\nThe viewer translates the coordinate pair into a marker. A point locates a position rather than tracing a full outline. To verify a count, check whether each point lands on a separate carton and whether the pointing description refers to the correct category.",
-      "A point can be accurate enough to mark a carton without specifying its extent. Precision and count remain separate things to verify.",
+      "Pointing responses store locations as normalized coordinates relative to the full image. A point at 25% of width and 50% of height identifies the same carton after resizing. A viewer multiplies by the displayed dimensions to put the mark back on the image. Inspect both the normalization and the rendered point when diagnosing a mismatch.",
+      "A displayed position is a conversion of the model’s text output.",
       "route",
       [
         "Target name",
@@ -126,9 +126,9 @@
         "Render"
       ],
       [
-        "Ask the model for occurrences of a described object in the photograph.",
-        "Generate possible positions in a form that can be rendered separately.",
-        "Translate image-relative positions so a user can inspect the proposed objects."
+        "Name the item to find.",
+        "Generate a coordinate pair on the normalized image scale.",
+        "Map that position back onto the displayed photograph."
       ],
       5,
       "§4, PixMo-Points"
@@ -156,16 +156,16 @@
       "1077"
     ]
   ],
-  "intro": "A grocery shelf has five red cartons mixed among taller white boxes. A model says there are five. Asking it to point to the five cartons lets you see whether that answer came from the right objects.\nThe count becomes auditable when each mark can be compared with the image. A duplicate point and a missed carton can even cancel in the final number, leaving a plausible answer that a list of visible locations would expose.",
+  "intro": "Look at five red cartons on a shop shelf. Can a computer show which cartons it counted? Molmo learns from descriptions of scenes and from examples of people pointing at objects.",
   "aside": [
-    "Map a normalized point",
-    "In a toy 800 by 400 display, x 25 and y 50 on a zero-to-100 coordinate scale correspond to 200 pixels from the left and 200 from the top."
+    "Render a normalized location",
+    "Display the image at 800 × 400 pixels. A point at (25, 50) on the 0-to-100 scale appears at (200, 200) pixels because 0.25 × 800 and 0.50 × 400 have the same value."
   ],
-  "takeaway": "Molmo and PixMo connect detailed visual language with human supervision that teaches a model to ground responses in inspectable image locations.",
+  "takeaway": "Molmo can show locations along with an answer. Those marks let you check what went into a count.",
   "everyday": [
-    "How could you check a friend's grocery count?",
-    "They mark five red cartons in a photo before telling you how many they think are on the shelf.",
-    "Checking the visible marks helps catch a missed carton or a duplicate even if the final number originally sounded plausible."
+    "How would you check a stockroom count?",
+    "Ask a coworker to mark the red cartons on a shelf photo before reporting a total.",
+    "Check for a point on each eligible item and remove duplicate marks before adding."
   ],
   "tile": [
     "route",
@@ -175,13 +175,13 @@
       "Verify"
     ],
     [
-      "Name the red cartons",
-      "Mark each visible carton",
-      "Check for duplicate locations"
+      "One shelf with mixed cartons",
+      "Mark each red carton once",
+      "Count the distinct marks"
     ]
   ],
   "check": [
-    "The model lists four red cartons and marks one twice. What did the point output add?",
-    "It exposed a grounding error in the count. There are only three distinct marked locations, so four emitted points provide poorer evidence than four correctly separated marks.\nYou can compare the red cartons against the overlay and ask which one never got a distinct point. Matching the reported count to the number of marks is only the first check, because the marks must also land on the right items."
+    "You see five marks, but two land on the same box. Has the program shown you five boxes?",
+    "No. Its marks identify at most four different boxes. There might be a fifth elsewhere, but the marks don’t establish that."
   ]
 }

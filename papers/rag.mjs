@@ -4,17 +4,17 @@ export default {
   authors: 'Patrick Lewis et al.',
   source: 'https://arxiv.org/abs/2005.11401v4',
   year: 2020,
-  intro: 'Which world has methane lakes, and what does it orbit? A model could guess from memory. What if it could first look up a few short passages about the question?',
+  intro: "A question about Titan needs two facts. One short passage names the world with methane lakes, and another tells us what it orbits. Follow how both passages contribute to the words in the answer.",
   sections: [
     {
-      heading: 'Let the model open a book',
-      text: 'We want the answer “Titan orbits Saturn.” A **retriever** searches for passages related to the question. One passage mentions Titan’s methane lakes. Another describes Titan as a moon of Saturn. A **generator** reads the question with each passage in turn and scores possible answer text. The system combines those scores to decide what to write.\nThat is **retrieval-augmented generation**, or RAG. The paper used an index of short Wikipedia passages, a pretrained retriever called DPR, and a pretrained generator called BART. The index supplies text the trained model can consult while it is answering.\nSeparate finding a passage from writing the answer. A result can discuss Titan and still leave out Saturn. The generator uses the words in the supplied passage plus the question and what it has written so far.',
+      heading: "Where does each clue enter?",
+      text: "Ask “Which world has methane lakes, and what does it orbit?” The **retriever** is the search part. It picks a short list of passages and gives each a share based on how useful it looks for the question. The **generator** is the writing part. It reads the question with the lakes passage and scores possible words, then does the same with the moon passage. Each passage gets its own reading.\nThe paper uses a search system named DPR over Wikipedia and a writer named BART. Giving the writer searched passages alongside what it learned earlier is **retrieval-augmented generation**, or RAG.",
       figure: {
         alt: 'Follow the question into the search, then add the Saturn passage and use the evidence together to answer.',
         label:'From question to supported answer',min:1,max:3,step:1,value:1,
         h: 306,
         readout:v=>['The first passage names Titan and gives the lake clue.','The second passage gives the missing orbit clue.','Together the passages support Titan as the world and Saturn as what it orbits.'][v-1],
-        note: 'This toy question follows the retriever and generator roles in Figure 1. The passages are short paraphrases for this guide.',
+        note: "Invented Titan question and paraphrased passages. The separate retriever and generator roles follow Figure 1.",
         draw: (v, g) => {
           const {text, rect, flow, path, tag} = g;
           let svg = text(320, 30, 'Which world has methane lakes?', 26, '#202238', 700)
@@ -34,14 +34,14 @@ export default {
       }
     },
     {
-      heading: 'Give each passage a relevance score',
-      text: 'Before anyone asks a question, one encoder turns each passage into a vector, a list of numbers, and stores it for search. A separate encoder converts the new question into the same kind of list. To score a match, multiply matching entries and add them. With question [2, 1] and lakes passage [3, 2], the score is 2 × 3 + 1 × 2 = 8.\nThe **top k** is the shortlist of the k highest scores. Within it, **softmax** turns scores into weights by exponentiating and dividing by the sum. For toy scores of 8.0 and 7.6, the two weights are about 0.60 and 0.40. With k set to one, the second passage disappears before the generator reads it.\nRepeat the operation for each competing vector. Ranking by a dot product places passages in order. Softmax measures their share of retrieval weight after selection, so changing which passages are included can also change the other weights.',
+      heading: "What earns a spot on the shortlist?",
+      text: "Set up the library before a question arrives. A program called the document encoder turns each passage into a row of numbers. Another encoder does the same for the question. In the toy search the question gets [2, 1] and the lakes passage gets [3, 2]. Multiply matching positions and add. Match the first entries for 2 × 3 = 6. Match the second for 1 × 2 = 2. Add them to get 8. The moon passage scores 7.6 in this example.\n**Top k** means keeping the k highest scores. With two hits, we turn the scores 8 and 7.6 into positive weights of about 2,981 and 1,998 by raising e (about 2.72) to each score. The exact numbers matter only in relation to one another. Divide each weight by their sum to get shares of about 0.60 and 0.40. With one slot the lake passage gets the entire share. The moon passage needs at least two slots to make it into the shortlist.",
       figure: {
         alt: 'Four toy results are ordered from highest to lowest score. Raising the retrieval limit includes additional passages.',
         label: 'Passages retrieved', min: 1, max: 4, step: 1, value: 2,
         h: 272,
         readout: v => ['Only the methane-lakes clue', 'Both useful clues', 'Both clues and one distraction', 'Both clues and two distractions'][v - 1],
-        note: 'These illustrative scores set the order of the shortlist. With two passages, softmax gives weights of about 0.60 and 0.40.',
+        note: "Start with one search slot. Add a second to see when the moon passage can help. The scores and number rows are made up for this example.",
         draw: (v, g) => {
           const {text, rect, circle, path} = g;
           let svg = text(34, 32, 'Ranked passages', 25, '#202238', 700, 'start') + text(570, 32, 'Score', 23, '#686982');
@@ -60,14 +60,14 @@ export default {
       }
     },
     {
-      heading: 'Mix the scores for the next piece of text',
-      text: 'Keep two passages. Give BART the question plus the lakes passage and ask for the probability of starting the answer with “Titan.” Imagine it gives 0.90. Repeat with the moon passage and imagine it gives 0.20. Multiply each by its retrieval weight, then add the products. That gives 0.60 × 0.90 + 0.40 × 0.20 = 0.62.\n**RAG-Token** repeats the mixture at every token, a word or word piece. Once the answer prefix is “Titan orbits,” suppose the same passages give “Saturn” probabilities of 0.20 and 0.90. Now the mixture is 0.48. The shortlist and weights stay fixed even as the generator’s predictions change with the growing answer.\nRead the two contribution lines before adding. On “Titan,” the lakes passage contributes .54 and the moon passage .08. On “Saturn,” the moon passage contributes .36 and the lakes passage .12. The original retrieval ranking has not reversed.',
+      heading: "Why can the second hit matter more?",
+      text: "Use both passages. For the first piece of text, or **token**, suppose BART gives “Titan” a chance of 0.90 when it reads the lakes passage and 0.20 when it reads the moon passage. Multiply by the retrieval weights. The first contributes 0.60 × 0.90 = 0.54 and the second contributes 0.40 × 0.20 = 0.08. Their sum is 0.62.\nBy the time the prefix is “Titan orbits,” suppose BART gives “Saturn” chances of 0.20 and 0.90. Now the mixture is 0.12 + 0.36 = 0.48, and the second hit carries most of it. **RAG-Token** makes a separate mixture at each answer position. The retrieved weights have stayed fixed.",
       figure: {
         alt: 'Two passage-conditioned models supply next-word probabilities. The larger contribution changes from the lakes passage for Titan to the Saturn passage for Saturn.',
         label: 'Answer position', min: 1, max: 2, step: 1, value: 1,
         h: 242,
         readout: v => v === 1 ? '“Titan” has a mixed probability of 0.62' : '“Saturn” has a mixed probability of 0.48',
-        note: 'A toy RAG-Token calculation using the rounded weights for the two highest-ranked passages. Each line multiplies the passage’s probability of the highlighted word by its retrieval weight.',
+        note: "Invented token probabilities using rounded retrieval weights. Compare the path supplying the larger contribution at each position. The connector “orbits” is omitted from the comparison.",
         draw: (v, g) => {
           const {text, tag, rect, flow} = g;
           const first = v === 1;
@@ -87,17 +87,17 @@ export default {
       aside: {
         title: 'Calculate one token’s probability',
         formula: 'p(next | question, prefix) ≈ Σₚ weight(p) × p(next | question, p, prefix)',
-        body: 'For one candidate next token, run the generator separately with each retained passage p. Multiply each prediction by its retrieval weight and add the products. The prefix is the answer text already written. The toy diagram skips “orbits” to focus on the two evidence-bearing positions.',
+        body: "For a proposed token y and prefix, evaluate BART’s probability of y separately on each passage. Sum those probabilities after multiplying each by its retrieval weight. When training evaluates a reference token, these are the same contributions that determine which passage gets more credit.",
         ref: 'Section 2.1'
       }
     },
     {
-      heading: 'Choose when to mix the scores',
-      text: '**RAG-Sequence** waits until after the generator scores a whole candidate answer with each passage. For a simplified exercise, give the model the connector “orbits” and score only the “Titan” and “Saturn” positions. The lakes passage scores them at 0.90 × 0.20 = 0.18. The moon passage scores them at 0.20 × 0.90 = 0.18. The weighted average across passages stays 0.18.\nRAG-Token mixes earlier. Its score for those choices is 0.62 × 0.48, or about 0.30. A different passage can provide most of the support at each position. When decoding real answers, both methods account for all tokens, including “orbits.”\nAt the middle setting, each passage can favor a different answer position. With only one passage, both formulas reduce to its product of probabilities. The difference therefore comes from how scores for several passages are combined.',
+      heading: "What if one passage must support the whole answer?",
+      text: "Now score “Titan” and “Saturn” together. We supply “orbits” in the toy and hold all passage probabilities fixed. **RAG-Sequence** multiplies within each passage first. For the lakes passage that is 0.90 × 0.20 = 0.18. The moon passage gives 0.20 × 0.90 = 0.18. Adding the two weighted sequence scores yields 0.18.\n**RAG-Token** adds passage contributions first, separately for each position. Then its two mixtures multiply to 0.62 × 0.48 = 0.2976. One passage can be the stronger source for the first word and the other for the last. Slide all the way left or right so the writer can use only one passage. Both rules then multiply the same two chances from that passage.",
       figure: {
         alt: 'Move the retrieval weights toward a single passage and compare sequence-level and token-level mixtures.',
         label:'Retrieval weight for the lakes passage (%)',min:0,max:100,step:5,value:60,h:253,
-        note: 'The generator’s toy predictions stay fixed. Scores cover the two selected positions with “orbits” supplied. At either endpoint, a single passage supplies both positions, and the methods agree.',
+        note: "We supply “orbits” so you can compare the two names alone. The program in the paper would have to score that word as well.",
         readout:v=>`Sequence 0.180 · Token ${((0.2+0.7*v/100)*(0.9-0.7*v/100)).toFixed(3)}`,
         draw: (v, g) => {
           const {text, rect, line} = g;
@@ -114,12 +114,12 @@ export default {
       },
     },
     {
-      heading: 'Train on known answers, then retrieve for a new question',
-      text: 'In the paper, a fine-tuning example contains a question and its known answer. The generator trains to assign that answer a high combined probability. The same signal updates the question encoder so it can favor useful passages. The authors keep the passage encoder and index fixed, which avoids rebuilding the stored vectors after every update.\nFor a new question, the learned scoring rules retrieve passages and generate an answer before anyone supplies a reference. If a helpful clue is missing from the index, search cannot recover it. If the clue is present, the generator can still favor a bad completion.\nKeep track of which component is updated. The question encoder learns to place useful stored passages near new queries. The passage embeddings themselves remain a fixed search collection during this fine-tuning.',
+      heading: "Which part learns from “Saturn”?",
+      text: "During **fine-tuning**, the model practices on the question-answer task using examples with known answers. For “Saturn” the model can divide a passage’s contribution by the total probability of the word. The moon passage supplies 0.36 of 0.48, corresponding to three quarters of the credit in this toy calculation. The training penalty, called the loss, is larger when the correct answer gets a low chance. The writer and the program that describes the search question adjust their numbers to reduce that penalty. The saved rows for documents, called embeddings, stay fixed so the search list can be reused.\nWhen you ask a new question, the program has no answer key. Replacing its searchable passage list can give it information it never saw in practice. Its writing part can still ignore that passage or give an answer that clashes with it. Inspect the actual passages to see whether they support the result.",
       figure:{
         alt:'Training uses Saturn as the known target and shifts credit toward the passage that predicts it. During use the generator reads what is in the selected index.',
         label:'Training or use',min:1,max:3,step:1,value:1,h:261,
-        note:'Toy credit for one RAG-Token position. Saturn gets 0.12 from the lakes passage and 0.36 from the moon passage. Credit divides each contribution by 0.48. The use cases illustrate a changed index with fixed weights.',
+        note:"Invented RAG-Token training credit for “Saturn.” The training target is supplied by the example. Changing the index at inference leaves the model weights fixed.",
         readout:v=>['Known token “Saturn” · moon passage gets 75% of the credit','Old index · the orbit clue is unavailable','Updated index · the orbit clue is available with the same model'][v-1],
         draw:(v,g)=>{
           const {text,tag,flow,rect}=g;
@@ -137,15 +137,15 @@ export default {
       },
     },
     {
-      heading: 'How much did retrieval help?',
-      text: 'On the Natural Questions test, the model had to produce short answers to real search questions. Table 1 counts an answer when it matches a reference after simple text normalization. RAG-Sequence scored 44.5%, compared with 36.6% for T5+SSM, a text generator working from its trained weights alone. The paper also compared against DPR, a system that searched passages and extracted an answer.\nExact-match scoring asks whether the returned answer matches a reference after normalization. It does not check whether the retrieved paragraph supports the answer or whether an equally true differently phrased response was rejected.',
-      after: 'DPR scored 41.5%. RAG-Sequence missed more than half the answers. The authors also report 11.8% accuracy for RAG in cases where the retrieved text lacked the exact answer. A generator can draw on its own learned knowledge, and it can also write a claim its passages fail to support.',
+      heading: "How many answers matched?",
+      text: "Natural Questions asks for short answers to real search queries. In Table 1, RAG-Sequence matches an accepted answer on 44.5% of the test questions. The comparison system T5+SSM answers from what it learned earlier and reaches 36.6%, and DPR’s retrieval-and-extraction system reaches 41.5%. This comparison scores final text after putting it in a standard form, for example by ignoring some punctuation, so it checks an answer against a reference rather than checking how the model got it.\nThink about Titan. A system could write “Saturn” from something learned in training even without the moon passage. The paper reports 11.8% accuracy in the cases where none of the retrieved text contained the exact answer. On a new question, an answer match and a passage that supports it are distinct outcomes.",
+      after: "In the comparison, retrieval with generation raised exact match on Natural Questions. Even the highest score leaves most questions without a match.",
       figure: {
         alt: 'Switch between Natural Questions and WebQuestions test results to compare three ways to answer a search question.',
         label:'Open-domain question benchmark',min:1,max:2,step:1,value:1,
         readout:v=>v===1?'Natural Questions · RAG-Sequence leads T5+SSM by 7.9 points and DPR by 3.0.':'WebQuestions · RAG-Sequence leads T5+SSM by 0.5 points and DPR by 4.1.',
         h: 218,
-        note: 'Exact match on the held-out benchmarks in Table 1. Bar lengths share a 0–100% scale.',
+        note: "Reported test exact match on Natural Questions and WebQuestions from Table 1. Each bar uses the same 0–100% scale.",
         draw: (v, g) => {
           const {text, rect} = g;
           let svg = text(22, 31, v===1?'Natural Questions':'WebQuestions', 25, '#202238', 700, 'start');
@@ -160,8 +160,8 @@ export default {
     }
   ],
   check: {
-    question: 'The first result tells you Titan has methane lakes, and the second says what Titan orbits. What changes when k goes from one to two, and where can RAG-Token benefit?',
-    answer: 'Both passages can now influence every next-token prediction. When the answer reaches “Titan orbits,” the second passage can contribute more support for “Saturn” even if it received a lower retrieval weight.\nAt k = 1 the second passage is outside the shortlist and contributes zero at every position. At k = 2 it can supply 0.40 × 0.90 = 0.36 of the toy probability of “Saturn,” versus 0.60 × 0.20 = 0.12 from the top result. That is the point at which the weaker retrieval rank can nevertheless supply stronger evidence for the selected word.'
+    question: "Set k to one. The lakes passage ranks first and the moon passage disappears. If you restore k = 2, why might “Saturn” become more probable even though the newly added passage ranks lower?",
+    answer: "With one passage, its full weight multiplies its 0.20 probability for “Saturn.” With two, the lakes contribution becomes 0.60 × 0.20 = 0.12, while the moon passage adds 0.40 × 0.90 = 0.36. The mixture rises to 0.48. Retrieval rank describes how the passage matches the question, while BART can favor a particular next token after reading the passage."
   },
-  takeaway: 'RAG searches for passages first and uses passage-conditioned predictions to score what to write.'
+  takeaway: "RAG scores words with each selected passage in turn and combines those predictions. RAG-Token can rely most on a different passage for each new piece of the answer."
 };

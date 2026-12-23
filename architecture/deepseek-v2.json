@@ -1,0 +1,24 @@
+{
+  "title": "Which pieces of an old token stay in the cache?",
+  "kind": "fork",
+  "labels": [
+    "Old token state",
+    "Content latent",
+    "Rotary key",
+    "Attention score"
+  ],
+  "details": [
+    "One past clause token",
+    "512 elements",
+    "64 elements",
+    "Content + position"
+  ],
+  "caption": "An old token stores a shared content latent and a smaller positional key in the reported V2 layout. Each query head can compare against the cached content using its transformed query, with the positional comparison added separately.",
+  "steps": [
+    1,
+    "paper-5",
+    2,
+    2
+  ],
+  "page": 7
+}

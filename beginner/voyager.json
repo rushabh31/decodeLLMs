@@ -1,0 +1,22 @@
+{
+  "start": "You want to hang a shelf. You have screws, a drill and a packet of bits (the removable tips), but no idea how to fit a bit. “Hang the shelf” is too big a first instruction.",
+  "change": "Start by fitting a bit. If it slips, tighten the holder and try again. When the bit stays put, write down what worked. The next time you need to drill a hole, that little recipe is ready.",
+  "idea": "Voyager is a program that explores a game. It chooses a reachable goal, tries instructions and checks what changed. A successful set of instructions becomes a reusable skill.",
+  "question": "Is writing down “the bit is fitted” enough to help you fit the next one?",
+  "answer": "No. That records the result. A reusable recipe needs the actions that produced it.",
+  "visual": [
+    "Loose drill bit",
+    "Tighten and test",
+    "Save the recipe"
+  ],
+  "why": "Imagine a game character that forgets how to make a tool every time it starts a new job. Could it keep a notebook of moves that worked?",
+  "finding": "Voyager saved little programs for skills it had tried in Minecraft. Across three runs it reached iron tools after 21 rounds of asking its AI helper on average. Another explorer, AutoGPT, needed 135.",
+  "limit": "Harder goals still caused trouble. Voyager reached diamond tools in just one of its three runs.",
+  "evidence": "paper-3",
+  "cues": [
+    "What must you have before you can mine stone?",
+    "What can a failed attempt teach?",
+    "Find the part you can reuse.",
+    "When does a torch actually appear?"
+  ]
+}

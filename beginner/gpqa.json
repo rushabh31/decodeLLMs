@@ -1,0 +1,22 @@
+{
+  "start": "You find wet shoe prints in the hall and a dry umbrella by the door. Someone says it must be raining. Someone else says a person just walked through a puddle on a sunny day.",
+  "change": "The first story explains the wet shoes. The second also gives a reason the umbrella stayed dry. You still can’t be certain. Maybe the walker never opened the umbrella. A good quiz question needs enough clues to rule out competing answers.",
+  "idea": "GPQA is a science quiz written by specialists to test reasoning. Its authors also tested the questions themselves. Could other specialists agree on the answer? Could someone outside the field work it out with a web search?",
+  "question": "If every specialist picks a different answer, have you proved that the question is especially good?",
+  "answer": "No. A missing clue or an error could make several answers reasonable. Someone should inspect the question and the explanations.",
+  "visual": [
+    "Two clues",
+    "Test each answer",
+    "Check with experts"
+  ],
+  "why": "If almost everyone misses a science question, it might take years of study to answer. Or the person who wrote it might have left out a clue.",
+  "finding": "The GPQA team asked specialists to write and review science questions. On the extended set, specialists got about 65% right and people from other fields with web access got about 34%. A version of GPT-4 shown worked examples scored about 39%.",
+  "limit": "Even specialists disagreed with some answer keys. It takes a closer look to tell a hard problem from an unclear one.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which clue could rule out a tempting answer?",
+    "Who gets to try the revised question?",
+    "What’s still missing after a search?",
+    "Find two specialists and one outsider agreeing."
+  ]
+}

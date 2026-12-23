@@ -1,0 +1,29 @@
+{
+  "title": "Which trees keep the speckled apple?",
+  "kind": "fork",
+  "labels": [
+    "New apple",
+    "Firmness tree",
+    "Speckles tree",
+    "Count votes"
+  ],
+  "details": [
+    "Firm and speckled",
+    "Firm → keep",
+    "Speckled → reject",
+    "2 keep, 1 reject"
+  ],
+  "caption": "The three trees receive the same invented apple. Each takes its own path and casts one vote. The weight tree breaks the 1–1 tie between the first two.",
+  "steps": [
+    1,
+    3,
+    3,
+    4
+  ],
+  "page": 9,
+  "extra": {
+    "label": "Weight tree",
+    "detail": "Heavy → keep",
+    "step": 1
+  }
+}

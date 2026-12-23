@@ -1,8 +1,8 @@
 export default {
-  heading:'Try finishing an exchange before the math',
-  text:"A toy ring stage exchanges a block in six milliseconds. Move the amount of local computation and check whether the next block is ready when the arithmetic finishes.\n\nLook for the point where the arithmetic bar ends. With four milliseconds of computation and six of exchange, the starting time is shared, and the exposed waiting interval should run from four to six. Turn the compute time up past six and predict which bar determines when the next round can start.",
+  heading:"Will the next block arrive before computation finishes?",
+  text:"Set the exchange time to six milliseconds. At four milliseconds of calculation, the next source is still two milliseconds away. At eight milliseconds of calculation, that source arrives two milliseconds before the device needs it. Move between those settings and find the point where neither finishes ahead of the other.",
   figure:{
-    label:'Block compute (ms)',alt:'The compute timeline extends until it matches or outlasts the data exchange, and the idle segment disappears.',note:'The two operations start together. The exercise isolates one steady-state round and ignores setup costs.',
+    label:'Block compute (ms)',alt:"The next step waits for whichever of computation and transfer finishes later.",note:"The timeline illustrates one steady-state round and omits setup and shutdown costs.",
     min:2,max:10,step:2,value:6,h:257,
     draw(v,{text,rect,line}){
       const unit=37,x=172;
@@ -17,5 +17,5 @@ export default {
     },
     readout(v){return 'Local work takes '+v+' ms. The exchange takes 6 ms. The round takes '+Math.max(v,6)+' ms, with '+Math.max(0,6-v)+' ms of exposed transfer time.';}
   },
-  after:"Overlapping the tasks replaces their sum with the longer duration. A slow interconnect leaves a gap even though devices still pass only one block at a time.\n\nIf the arithmetic already takes eight milliseconds, finishing the exchange in six makes it ready two milliseconds early. Faster transfer would not shorten this toy round. It could still affect other rounds or devices where there is less computation to overlap."
+  after:"When the calculation finishes before the handoff, the chip waits for the new source. With both taking six milliseconds, that wait disappears. A slower calculation still finishes last, even though the handoff time is the same."
 };

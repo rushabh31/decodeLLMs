@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Recreate a probability after throwing its tile away",
-      "text": "Think of one query comparing two toy keys with values 2 and 6. Their scores are 0 and ln 3, the score whose exponential equals 3. That gives unnormalized weights of 1 and 3. The forward pass needs weights 0.25 and 0.75, so the result is 5.\n\nIn training the backward pass receives an upstream gradient, which tells it how much output changes matter. Set that incoming gradient to 1. The derivative sent directly to each scalar value equals its saved-or-rebuilt weight. Choose what to inspect before and after the kernel discards the tile.\n\nWith both value vectors scalar here, you can check a value derivative by adding one to just that value. The attention output rises by that value’s probability. The derivative follows directly from the weighted sum.",
+      "text": "Two keys have toy scores 0 and ln 3 and values 2 and 6. Their unnormalized weights are 1 and 3, giving probabilities 0.25 and 0.75 and a mix of 5. Save enough row statistics, drop the score tile and then regenerate those same probabilities in backward.",
       "page": 21,
       "ref": "Appendix B · Algorithm 4",
       "figure": {
         "label": "Inspect stored state",
         "alt": "A two-key score tile appears in forward, disappears from saved state, and reappears as reconstructed gradient weights.",
-        "note": "Toy scalar values. The original algorithm retains the running maximum and normalization sum per query.",
+        "note": "The two values and scores are constructed to make the saved-or-rebuilt probabilities easy to check.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -35,11 +35,11 @@ export default {
         },
         readout(v){return ['Forward computes 0.25 × 2 + 0.75 × 6 = 5.','Save max ln 3 and scaled sum 4/3. These replace the stored probability tile.','Rebuild each weight on that scale and pass it to the matching value as its gradient.'][v-1];}
       },
-      "after": "The tile can be reconstructed from the input scores and the saved statistics. Carrying a short row summary between forward and backward instead of every probability is what makes this memory saving possible."
+      "after": "With an upstream gradient of one, increasing the second value by one adds 0.75 to the output. That is its value derivative. The derivative with respect to a score affects both probabilities and appears in the next exercise."
     },
     {
       "heading": "Work out why the two score gradients cancel",
-      "text": "Using the same two-key row, imagine tweaking only the first score. Increasing it gives the value 2 a bigger share at the expense of value 6, so the output falls. The formula for a unit upstream gradient is the key’s probability times its value minus the full output. In the toy row, the two score gradients are 0.25 × (2 − 5) = −0.75 and 0.75 × (6 − 5) = +0.75.\n\nThese are derivatives with respect to scores, which change the allocation of weight. They differ from the value derivatives in the previous figure because increasing a score also reduces the other value’s share.",
+      "text": "For a unit upstream gradient, the score derivative equals weight times (value minus output). The first term is 0.25 × (2 − 5) = −0.75 and the second is 0.75 × (6 − 5) = +0.75.",
       "page": 21,
       "ref": "Appendix B · Algorithm 4",
       "figure": {
@@ -68,17 +68,17 @@ export default {
           ]
         ],
         "captions": [
-          "Giving the smaller value more mass drives the output down.",
-          "The second key’s score derivative is positive and equal in magnitude.",
-          "Moving both scores equally would only add a common offset, so their derivatives sum to zero."
+          "Raising the first score shifts weight toward 2, giving −0.75.",
+          "Raising the second score shifts weight toward 6, giving +0.75.",
+          "The two gradients cancel for a common score shift."
         ],
-        "note": "Invented two-key attention row. The derivative values are signed."
+        "note": "The output is 5 and the incoming gradient is fixed at one in these toy steps."
       },
-      "after": "The same output and row-dependent scalar can support a whole tile of gradient work. No separate saved probability matrix is necessary to apply this identity."
+      "after": "Add the gradients to get zero. Increasing both scores equally leaves the softmax unchanged, so the net directional derivative for that change must vanish."
     },
     {
       "heading": "Count intermediate traffic before counting arithmetic",
-      "text": "Imagine 4,096 sequence positions and one attention head. A single square grid contains 16,777,216 entries. At two bytes per entry that is 32 MiB. A baseline that writes and reads both the score and probability grids transfers 128 MiB for those four operations alone. FlashAttention avoids materializing the grids, though it still loads the queries, keys and values and writes output.\n\nA mebibyte is 1,048,576 bytes. The two full intermediates in the toy calculation are equally large. The diagram counts reads as well as writes because moving a temporary out and back uses bandwidth twice.",
+      "text": "A 4,096 × 4,096 grid has 16,777,216 entries. At two bytes each it occupies 32 MiB. Writing and then reading the score matrix moves 64 MiB. Repeating that for probabilities makes 128 MiB of temporary traffic for one head.",
       "page": 6,
       "ref": "§3.2 · Theorem 2 and Figure 2",
       "figure": {
@@ -103,17 +103,17 @@ export default {
           ]
         ],
         "captions": [
-          "Writing and reading the score grid transfers 64 MiB in this example.",
-          "Writing and reading the probabilities doubles the temporary-grid traffic to 128 MiB.",
-          "The tiled method never sends those full intermediate grids through the same memory path."
+          "A write plus a read of the score grid moves 64 MiB.",
+          "The probability matrix adds another 64 MiB.",
+          "No complete score or probability grid is materialized in the tiled case."
         ],
-        "note": "Toy subtotal in MiB for two temporary matrices. It excludes every other memory read and write."
+        "note": "One MiB is 1,048,576 bytes. The numbers track the four toy memory transfers."
       },
-      "after": "Dense attention still calculates all eligible score pairs. This ledger explains why doing some arithmetic again may save elapsed time when the bottleneck is memory movement."
+      "after": "The tiled kernel still moves queries, keys, values and results. The zero bars in the final frame describe only the two full intermediates that it never materializes."
     },
     {
       "heading": "See what a sparse mask gives up",
-      "text": "The paper separately tests a block-sparse variant. Suppose a row has three eligible two-key tiles under ordinary dense attention. Restricting it to two tiles skips one third of its six pair calculations. The missing tile contributes no mass and the four remaining keys are normalized against each other. The final mixture may therefore differ from that of dense attention, even though every retained computation is exact.\n\nThe real mask operates on blocks of keys and queries, so one omission can affect many output rows at once. The example isolates one row so you can see how the remaining denominator has to change.",
+      "text": "Give one row three eligible tiles of two keys apiece. A sparse block mask keeping the first two computes four of the six allowed dense pairs. The four kept weights span the entire output after normalization.",
       "page": 6,
       "ref": "§3.3 · Block-sparse FlashAttention and Figure 2",
       "figure": {
@@ -142,17 +142,17 @@ export default {
           ]
         ],
         "captions": [
-          "Dense attention processes all six eligible pairs.",
-          "A mask clears the two keys in the far tile.",
-          "A stricter mask leaves only the two nearest keys for the same query."
+          "Dense attention sees six keys.",
+          "The first sparse mask drops the last tile, leaving four.",
+          "A stricter mask leaves only two."
         ],
-        "note": "Toy layout. The lit tiles show eligible pairs rather than their attention weights."
+        "note": "Each bar counts eligible keys in one tile for an invented row."
       },
-      "after": "Choose a sparse pattern only if losing its direct links is appropriate for the task. Merely streaming dense tiles reduces memory traffic without making that modeling decision."
+      "after": "An omitted block affects both its own contribution and the relative share of the retained keys. Even exact arithmetic over the kept tiles gives the sparse result."
     },
     {
       "heading": "Read which speedup uses which baseline",
-      "text": "The paper reports different speedups for the same method because the benchmark boundaries differ. The BERT-large training test times an end-to-end run to a target masked-word accuracy. Its 20.0 and 17.4 minute means give about 1.15×. The long-range Arena speed comparison reports 2.4× for FlashAttention versus standard attention. These numbers measure different workloads rather than contradicting each other.\n\nIf attention is only a small fraction of the total workload, making it faster cannot speed up the other layers. Look for which parts of the system are inside the stopwatch before applying a reported ratio to another model.",
+      "text": "BERT-large runs to a training accuracy target in reported means of 20.0 and 17.4 minutes, giving 1.15×. The Long Range Arena comparison reaches 2.4× against standard attention and its sparse variant reaches 2.8×. The name of each workload stays with the ratio.",
       "page": 7,
       "ref": "§4.1 · Table 1 and Long-Range Arena discussion",
       "figure": {
@@ -181,13 +181,13 @@ export default {
           ]
         ],
         "captions": [
-          "Training BERT-large to the same target took 20.0 versus 17.4 minutes.",
-          "The Long-Range Arena table reports 2.4 times the standard attention speed.",
-          "Its block-sparse variant reports 2.8 times the speed with a changed attention pattern."
+          "BERT-large’s time-to-target ratio is about 1.15×.",
+          "The Long Range Arena dense comparison reports 2.4×.",
+          "Its block-sparse variant reports 2.8×."
         ],
-        "note": "Speed ratios from the paper’s tests. BERT’s ratio is calculated from the reported means."
+        "note": "The BERT ratio is calculated from the reported mean times. The Arena ratios are reported directly."
       },
-      "after": "The 2.8× sparse result includes allowed-pair changes, while the dense version keeps the same attention function. A hardware timing result always needs its workload and comparator."
+      "after": "A small gain at the complete-model level can coexist with a larger gain in an attention-heavy run. Sparse results also change which pairs the model computes."
     }
   ]
 };

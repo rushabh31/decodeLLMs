@@ -1,0 +1,24 @@
+{
+  "title": "Why would a forecast of 18.5 lead to 23 bikes?",
+  "kind": "compare",
+  "labels": [
+    "Predict demand",
+    "Use squared error",
+    "Plan stock",
+    "Price consequences"
+  ],
+  "details": [
+    "14 or 23 bikes",
+    "Mean: 18.5",
+    "Idle $1 · missed $3",
+    "23 bikes ready"
+  ],
+  "caption": "The two invented demand outcomes are equally likely. Squared error gives a forecast at the mean. The stocking decision weighs the two different consequences of having too many or too few bikes.",
+  "steps": [
+    2,
+    2,
+    6,
+    6
+  ],
+  "page": 37
+}

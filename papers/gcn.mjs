@@ -4,12 +4,12 @@ export default {
   authors:'Thomas N. Kipf and Max Welling',
   source:'https://arxiv.org/abs/1609.02907v4',
   year:2016,
-  intro:'One paper mentions “sensors” in its abstract. Its citations include papers about roots and soil. Could those links help you file it under the right research topic?',
+  intro:"A paper titled Sensors might study soil or light. Its links can help answer that question. Watch how a clue passes from a paper about clay through a paper about roots.",
   sections:[
     {
-      heading:'A library with only a few labels',
-      text:'A librarian wants to file the Sensors paper. The word “sensors” could fit soil science or optics, and the librarian has assigned topics to only a few papers. We can also see the reference lists. Draw each paper as a **node** and add an **edge** if either paper cites the other. The GCN in this paper lets information flow both ways along those edges.\n\nGive each node a list of numbers called **features**. A simple feature is 1 if its abstract includes a word, such as “moisture,” and 0 if it does not. Which topic to assign is a separate answer, the **label**. The model uses the words and links to learn how to guess that answer.',
-      after:'Imagine a second abstract with exactly the same word list as Sensors. A classifier that uses just those lists has to give both the same answer. Now let the second paper cite only work on lenses. A graph convolutional network, or **GCN**, can distinguish the two papers if the words in their neighborhoods differ.',
+      heading:"Which clues can a citation supply?",
+      text:"Make one dot, or **node**, for each paper. Join two with a line if either cites the other. The diagram lets messages travel along that line in both directions. Each paper gets a row of numbers for its words, such as 1 if “moisture” appears and 0 if “lens” does not. Bring in its neighbors’ rows as clues. Papers with known topics such as Clay and Light provide examples for training the topic rule.",
+      after:'Switch from the word-only view to the graph. Sensors gains links to Roots and Lenses. Clay and Light’s known topics can supervise the shared model later, while the neighbor messages are based on features.',
       figure:{
         alt:'An unlabeled paper sits in a citation graph between soil and optics papers, with two known topic labels.',
         label:'Evidence visible to Sensors',min:1,max:2,step:1,value:2,
@@ -29,14 +29,14 @@ export default {
           svg+=text(73,205,'Soil science',22,'#00796e',700)+text(352,205,'Topic unknown',22,'#4935a0',700)+text(567,205,'Optics',22,'#285db5',700);
           return svg;
         },
-        note:'Toy citation graph. The words illustrate input features. The topic labels below the graph are available for two papers.',
-        readout:v=>v===1?'A text-only model sees the word features of Sensors.':'A graph model also sees its links to Roots and Lenses. The topics on Clay and Light are training labels, not direct inputs to Sensors.'
+        note:"This map links papers whenever one cites the other. Words from their summaries supply clues, and the marked topics supply practice answers.",
+        readout:v=>v===1?'With links hidden, only words in the Sensors article supply clues.':'Show the links. Now Roots and Lenses can give Sensors clues. Clay and Light have marked topics the program can learn from in practice.'
       }
     },
     {
-      heading:'One layer reaches one link',
-      text:'One **layer** updates each paper’s feature list once. Sensors has direct links to Roots and Lenses, so it gets a piece of each of their feature lists. It also keeps part of its own list by adding a link to itself, a **self-loop**. Every other paper does the same update at the same time.\n\nIn the second layer, Sensors uses the updated lists. Roots now carries clues from Soil and Clay, so both can influence Sensors over two links. Drag the slider to see which papers can contribute after zero, one and two updates.',
-      after:'Try tracing Clay’s contribution with a finger. On the first update, Clay can reach Roots. Sensors still reads the old copy of Roots, because the new copies are being prepared together. Only when everyone has finished can Sensors read the new copy. This timing explains why a single layer cannot collect features from the entire connected library.',
+      heading:"How many exchanges take Clay to Sensors?",
+      text:"In the first round Sensors reads Roots and Lenses. It also reads its own row, which the drawing shows with a line back to itself, called a **self-loop**. Clay can reach Roots at the same time. Sensors reads the old Roots row in that round. In the second round it can finally receive the newer Roots row with Clay’s clue.\nEach round finishes writing its new rows before the next round starts reading them. That limits how fast the clue travels.",
+      after:"The second layer can also carry clues from Soil through Roots. Extra layers change how far evidence can travel.",
       figure:{
         alt:'Successive layers expand the set of papers whose features can influence the Sensors paper.',
         label:'Message-passing layers',min:0,max:2,step:1,value:1,h:215,
@@ -57,14 +57,14 @@ export default {
           }
           return svg+text(320,29,['Own text only','Own text and nearby citations','Clues can travel two links'][v],23,'#4935a0',700);
         },
-        note:'Toy graph showing which features can reach Sensors. Each layer combines features from the previous layer.',
+        note:"Toy two-hop library. Track Clay to Roots first, then use the updated Roots row at Sensors.",
         readout:v=>['Just the Sensors paper.','Sensors, Roots and Lenses.','Soil, Clay and Light can now contribute too.'][v]
       }
     },
     {
-      heading:'Scale a link by how busy both ends are',
-      text:'If every neighbor sent its full feature list, a heavily cited paper could add many more terms to its sum than a sparsely cited one. To scale those messages, count each node’s links, including its self-loop. This count is its **degree**. The edge multiplier is one divided by the square root of the product of the two degrees.\n\nSensors has degree 3. Roots starts with one direct link in the demo, plus its self-loop. Give it two more links to match the earlier graph. Its degree rises to 4, and the contribution along its link to Sensors is multiplied by 1/√12, about 0.289.',
-      after:'At zero extra citations, the same calculation gives 1/√6, about 0.408. Doubling the number of links at Roots reduces its influence on this route even though Sensors has the same neighbors. The direction of the citation played no part in this calculation.',
+      heading:"What scales a message from a busy paper?",
+      text:"Count how many links each paper has, including its self-loop. This is its **degree**. The factor on an edge is one divided by the square root of the product of its two degrees. Sensors has degree 3. When Roots has just one other link and its loop, its degree is 2 and the weight is 1/√6 ≈ 0.408. Add two links to Roots, making degree 4 and weight 1/√12 ≈ 0.289. Sensors keeps its original three connections.",
+      after:"A new link elsewhere in the graph can change the scaling of an existing message without creating a new direct connection to Sensors.",
       figure:{
         alt:'Adding citations to Roots flips on more edges and lowers its individual edge weight into Sensors.',
         label:'Extra citations attached to Roots',min:0,max:4,step:1,value:2,h:212,
@@ -83,19 +83,19 @@ export default {
           svg+=text(252,77,'Weight '+weight.toFixed(3),24,'#4935a0',700)+text(112,198,'Roots',24,'#00796e',700);
           return svg+text(386,172,'Sensors',24,'#4935a0',700)+text(550,172,'Lenses',24,'#285db5',700);
         },
-        note:'The numbers inside Roots and Sensors count neighbors plus the self-loop, which is omitted from this drawing.',
+        note:"Invented degrees. The degree totals include self-loops even where the drawing omits them.",
         readout:v=>'Roots degree '+(v+2)+' · Sensors degree 3 · edge multiplier '+(1/Math.sqrt(3*(v+2))).toFixed(3)+'.'
       },
       aside:{
         title:'The symmetric edge multiplier',
         formula:'Weight from j to i = 1 / √(dᵢ × dⱼ)',
-        body:'For a connected pair in this unweighted graph, dᵢ and dⱼ are the degrees after adding self-loops. Sum the scaled features for each node, then apply a learned transformation shared across nodes. The learned weights mix feature types.',
+        body:"After adding self-loops, scale each message from node j to i by 1/√(dᵢdⱼ). A learned, shared linear projection mixes feature coordinates in the aggregated row.",
         ref:'Equation 8'
       }
     },
     {
-      heading:'Add the actual clues for Sensors',
-      text:'Let each paper carry two features. The first says whether “moisture” appears and the second says whether “lens” appears. Sensors and Roots have [1, 0]. Lenses has [0, 1]. With Roots at degree 4 and both Sensors and Lenses at degree 3, Sensors receives these three messages.',
+      heading:"What are the two entries at Sensors now?",
+      text:"At this stage, read [1, 0] at both Sensors and Roots, and [0, 1] at Lenses. With degrees 3, 4 and 3 respectively, the self-message has weight 1/3, Roots has 1/√12 and Lenses has 1/3. Hence the moisture coordinate becomes 0.333 + 0.289 ≈ 0.622 and the lens coordinate becomes 0.333.\nThe original Sensors row had no lens signal. Its new row holds one through the edge to Lenses. These two coordinates are summed features, so they have no requirement to total one.",
       figure:{
         alt:'A worked graph convolution shows the contributions from Sensors itself, Roots and Lenses, and their two-feature sum.',
         label:'Roots degree including self-loop',min:2,max:6,step:1,value:4,
@@ -116,15 +116,15 @@ export default {
           svg+=line(454,181,622,181,'#686982',2);
           return svg+text(415,218,'Sum',23,'#202238',700)+rect(458,192,164,39,'#e6ddff',6)+text(540,219,'['+(1/3+w).toFixed(3)+', 0.333]',23,'#4935a0',700);
         },
-        note:'Toy first-layer calculation, rounded. The node’s own link uses the same degree rule as its other links.',
+        note:"Toy normalized messages. A self-loop with degree 3 uses 1/√(3 × 3) = 1/3.",
         readout:v=>{const w=1/Math.sqrt(3*v);return 'Roots sends '+w.toFixed(3)+' in the moisture coordinate. Sensors receives ['+(1/3+w).toFixed(3)+', 0.333].';}
       },
-      after:'Sensors started with no lens clue. After one exchange its feature list carries a little of the word “lens” and a stronger signal for “moisture.” The layer uses shared learned weights to turn the combined numbers into new features. The next layer can use those features to distinguish related subjects, even if a particular word appears across them.\nRead down the two columns separately. The first adds 0.333 from Sensors and 0.289 from Roots to make about 0.622. The second gets 0.333 from Lenses alone. Their sum is about 0.955. That is fine for two word signals. There is no requirement for the two entries to add up to a probability of one.'
+      after:"The shared learned weights can give different importance to these word clues for different topics."
     },
     {
-      heading:'Train from a few answers',
-      text:'At the end of the second layer, a score for each topic becomes a prediction. Compare those predictions with the training labels for Clay and Light, and update the shared weights to make their predictions more accurate. The same weights give a prediction for Sensors even though its correct label stayed hidden.\n\nThis is **semi-supervised** learning. Every paper has text and can pass along features. Only papers with a training label tell the model whether its prediction was right.\nThink of a learned weight as a dial that changes how much a word signal matters for a topic. The librarian never sets a separate dial for Sensors. Turning the moisture dial to correct a mistake on Clay also changes how the model treats moisture in an unfamiliar abstract.',
-      after:'On the real Cora citation network, Table 2 reports 81.5% test accuracy for this GCN and 75.7% for the Planetoid baseline on the same fixed split. There were 2,708 papers across seven topics, with just 20 training labels per topic. The GCN averaged 80.1% on random splits.\nThe citation network and features of the test papers were present during training, so the result measures how well the model predicts unknown labels inside a known graph. A link can also connect very different topics, so its contribution needs to be interpreted in context.',
+      heading:"How do a few labels supervise the whole graph?",
+      text:"Train with Clay and Light’s known topic labels. A wrong guess adds a penalty, called a loss. Move the numbers shared by these calculations so the known labels get better scores. Sensors uses those weights when we predict its hidden label. This is **semi-supervised**: the graph and node features are available, while only selected nodes supply training answers.\nOn the fixed Cora split, Table 2 reports 81.5% test accuracy versus 75.7% for Planetoid. The 2,708 papers cover seven topics with 20 training labels per topic. Across random splits the GCN averaged 80.1 ± 0.5%.",
+      after:"The test papers’ text and graph links were present during training. The evaluation asks for unknown labels in a known network of documents.",
       figure:{
         alt:'Cora classification accuracy from Table 2: Planetoid 75.7%, GCN 81.5%, GCN on random splits 80.1%.',
         label:'Which comparison uses the same split?',min:1,max:2,step:1,value:1,
@@ -140,14 +140,14 @@ export default {
           }
           return svg+line(229,41,229,170,'#686982',1.5);
         },
-        note:'Published Table 2. The random-split GCN result was 80.1 ± 0.5%. Bars begin at zero.',
+        note:"Reported Table 2 results. The fixed-split comparison and the random-split result use different splits.",
         readout:v=>v===1?'On the shared fixed split, 81.5% minus 75.7% is 5.8 percentage points.':'GCN averages 80.1% on random splits, with a reported standard error of 0.5 percentage points.'
       }
     }
   ],
-  takeaway:'A GCN uses normalized messages from connected nodes to learn topic predictions from a small set of labels.',
+  takeaway:"Each paper gathers clues from itself and its links. Training with known topics teaches it to combine those clues.",
   check:{
-    question:'Lenses gets three new citations while Sensors keeps the same links. Which direct message into Sensors changes, and what happens to the self-message?',
-    answer:'The Lenses message gets a smaller multiplier because its degree increased. The self-message keeps the same multiplier of 1/3 since the degree of Sensors stayed at 3.\nStarting from degree 3, Lenses now has degree 6. Its multiplier falls from 1/3 to 1/√18, about 0.236. Roots has kept all its links, so its direct multiplier stays near 0.289. Later layers could also carry new word signals from the three added papers through Lenses.'
+    question:"Lenses gets three new links, bringing its degree to 6. Sensors still has the same degree 3. Which first-layer factor changes? Can the new papers reach Sensors two layers later?",
+    answer:"The Lenses factor falls from 1/3 to 1/√18 ≈ 0.236. Sensors’ self-message and the Roots multiplier do not change if their degrees stay the same. New papers can first influence Lenses, then influence Sensors through its updated row in the next layer."
   }
 };

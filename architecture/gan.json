@@ -1,0 +1,25 @@
+{
+  "title": "How does a judge teach the generator?",
+  "kind": "adversarial",
+  "labels": [
+    "Noise seed",
+    "Generator",
+    "Discriminator",
+    "Fresh sample"
+  ],
+  "details": [
+    "Invented random vector",
+    "Draw a 7",
+    "0.18 → 0.62",
+    "New seed after training"
+  ],
+  "caption": "On the judge’s turn, it learns from real and generated cards. On the generator’s turn the judge stays fixed. In this invented run its score for a drawing from the same seed rises from 0.18 to 0.62. At sampling time only the generator runs.",
+  "steps": [
+    1,
+    3,
+    2,
+    4
+  ],
+  "page": 3,
+  "bridge": "Update generator"
+}

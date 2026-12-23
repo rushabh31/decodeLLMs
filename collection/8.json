@@ -4,13 +4,13 @@
   "title": "Evaluating Large Language Models Trained on Code",
   "authors": "Mark Chen et al.",
   "concept": "Code generation evaluation",
-  "headline": "What counts as solving a programming task?",
-  "intro": "A prompt asks for a function that adds the units from a list of receipts. Two programs look very different. How can an evaluation give both credit when their behavior agrees?\n\nThe important difference is between writing plausible source code and producing the behavior the caller asked for. This study measures the second by running the proposed functions.",
+  "headline": "How do you count a coding task as solved?",
+  "intro": "Codex turns a written task into a possible program. The paper then runs that program on examples to see whether it works. Repeating the request lets the researchers ask how often a second or later program solves a task the first one missed.",
   "sections": [
     [
       "Turn a function description into code",
-      "A task supplies a function signature and a short description of its behavior. Codex continues that text into Python. For a receipt-total function, one completion might loop through amounts, while another calls a built-in aggregation. Either can solve the task if, when called on the supplied examples and edge cases, it returns the intended totals.\n\nA function is a reusable operation with named inputs. Its signature tells you what to call it and what inputs to supply. The accompanying description is often written in a docstring, a short piece of text stored with the function. For this task the model gets the same starting text a programmer might get. It must fill in the Python statements that do the work.\n\nA token is a piece of code or prose, and Codex assigns probabilities to possible next tokens. Once it writes one, that piece becomes part of the context for the next prediction. Training on source code helps it learn patterns like how a loop is indented and how a total is returned. The generated text still has to run.",
-      "The model proposes source text. Executing tests is a separate step in the evaluation.",
+      "Name the job total_receipts(amounts) and write that it should add every sale and refund. This short description of what code should do is called a docstring. Codex reads the name and description and fills in the instructions that perform the calculation.\n\nA separate testing program runs it on [7, −2, 4] and compares its return value with 9. Give it an empty list too, where the expected answer is zero. HumanEval counts a generated program as a pass only when it meets every supplied test.",
+      "The model gets the task description. The checker keeps the expected answers.",
       "flow",
       [
         "description",
@@ -18,15 +18,15 @@
         "test output"
       ],
       [
-        "The prompt states what the function should return for receipts.",
-        "A model completion fills in the missing body of the function.",
-        "Unit tests check the behavior using actual inputs and expected outputs."
+        "Start with the name and written description of the receipt task.",
+        "Read the generated instructions for adding amounts.",
+        "Run them and compare the number returned with the correct one."
       ]
     ],
     [
       "Let a second attempt try a different idea",
-      "Sampling means drawing a completion from the model’s predicted probabilities, so repeated attempts can differ. Imagine the first receipt solution mishandles an empty list. A later one may use a different algorithm and return zero correctly. For pass at two, the task counts as solved when either of two sampled candidates passes every supplied test.\n\nPicture a first program that begins with the first receipt’s amount and adds the rest. It gets the right answer for a nonempty list but has nothing to start with when the list is empty. A different sample begins with zero and can return zero even if the loop never runs. Both came from the same prompt because sampling can make different choices early in the generation.\n\nThe term candidate means one complete proposed solution. When tests can identify the valid candidate, trying two increases the opportunities to find one. Sending the first candidate without looking at the rest gives the user a single attempt even if the machine made additional attempts.",
-      "This measure gives credit for producing a correct option somewhere in the set. A user still needs tests or another reliable way to pick it.",
+      "Ask Codex again with the same description. The first program might start from the first list item, so it fails on an empty list. The second might start the sum at zero and handle that case. The two versions can differ because each generation draws from several possible continuations.\n\nPass at two measures whether at least one of two attempts solves the task. The first program can fail while the pair still counts as a success. Delivering only the first program would be a different use of the system.",
+      "Both tries have to meet the same rules.",
       "fork",
       [
         "receipt task",
@@ -34,15 +34,15 @@
         "next try"
       ],
       [
-        "Keep the prompt fixed while drawing multiple program continuations.",
-        "The first program can fail even if its explanation looks right.",
-        "A later sample may pass through a different approach."
+        "Ask the same receipt question again.",
+        "The first draft can get stuck when the list is empty.",
+        "Check the second draft on every test too."
       ]
     ],
     [
       "Check behavior before rewarding resemblance",
-      "Suppose one receipt solution reads amounts with a loop while the reference uses a sum. Their words differ even if both pass every test. Conversely, a model might resemble the reference but skip a boundary case. HumanEval uses executable unit tests so the score tracks more of the intended behavior than textual overlap alone.\n\nA unit test runs a small piece of code on an input with a known expected answer. For the toy receipt task, use an empty list, a list with one amount and a list with several amounts. If signed adjustments are allowed, include a negative amount to check whether it is subtracted correctly. Run the same cases for each generated program.\n\nCompare a function that totals all amounts with one that silently ignores refunds. They may have identical results on the positive examples. A carefully chosen input reveals the difference. That is why the quality and scope of the tests affect what passing tells you about the proposed solution.",
-      "A passing test suite still samples only some behaviors. It cannot prove correctness on every possible input.",
+      "One program returns 11 and shares many of the example solution’s words. Another uses a differently named helper and returns 9. Running both exposes a difference that a text comparison would miss.\n\nCheck what the tests actually cover. A list containing only sales can let both programs pass. A negative adjustment gives the second kind of input a chance to expose the error. Even passing every supplied test leaves behavior on untested inputs open.",
+      "Each program must pass the tests it is given.",
       "filter",
       [
         "completion",
@@ -50,15 +50,15 @@
         "all pass"
       ],
       [
-        "Collect candidates without requiring them to use one exact implementation.",
-        "Run each completion against task-specific, predefined test cases.",
-        "Count a candidate only if every supplied test passes."
+        "Take one complete program.",
+        "Try normal sales, an empty list and a refund.",
+        "Count it as passing only if all the supplied checks pass."
       ]
     ],
     [
       "Estimate pass at k from a larger batch",
-      "Suppose four of ten sampled completions pass. The study’s estimator asks how often a uniformly chosen subset of k from those ten contains at least one passing completion. For k equal to two, both choices fail in 15 of the 45 possible pairs. The resulting estimate is 30 out of 45, or roughly 67 percent.\n\nA combination counts a set of distinct candidates without caring about their order. There are ten ways to choose the first item and nine ways to choose the second, but that counts each pair twice.\n\nDivide by two to get 45 pairs. The same reasoning gives six times five divided by two, or 15 all-failing pairs. This approach uses the whole group of sampled solutions. A single randomly chosen pair would give only one pass-or-fail observation.",
-      "Figure 3 gives a stable evaluation of that combinatorial expression. Averaging over tasks produces the benchmark score.",
+      "Four out of ten sampled programs passed in the toy pool. Ask how many groups of two chosen without replacement contain a pass. There are 45 unordered pairs in all and 15 made entirely from the six failures. Subtract to get 30 pairs with a pass, or 30 ÷ 45 ≈ 66.7%.\n\nUse the complement when a group can have more than one pass. Counting one pass next to any other candidate would count a pair of passes twice. Each all-failure pair has an unambiguous place in the count, and one minus its fraction gives the result. Figure 3 applies the same idea to estimate pass at k from a larger collection of outcomes.",
+      "Choices in the subset are distinct sample positions. Two separately sampled programs can contain identical code.",
       "filter",
       [
         "ten samples",
@@ -66,17 +66,17 @@
         "any pass"
       ],
       [
-        "Record which of ten generated programs pass the complete suite.",
-        "A failing pair must choose both candidates from the six failures.",
-        "Subtract the all failure rate from one to estimate success."
+        "The toy pool has ten draws and six failing outcomes.",
+        "Among 45 pairs, 15 consist entirely of failures.",
+        "The remaining 30 pairs contain at least one passing program."
       ],
       3,
       "§2.1, Figure 3"
     ],
     [
       "Adjust how varied the sampled programs are",
-      "Temperature changes how strongly the sampler favors high-probability tokens. Lower temperature concentrates on familiar-looking code. Raising it can produce more varied programs, including unusual correct options and plenty of bad ones. The paper finds that a temperature near 0.2 works well for pass at one and around 0.8 works better for pass at one hundred.\n\nSuppose the first token could begin a common loop or a less common call to a Python helper. A low temperature makes the most probable continuation more likely to be drawn. A higher one spreads probability to alternatives.\n\nThat can be wasteful for a single attempt, but with many attempts it gives the test suite more varied programs to evaluate. On one problem the alternatives might all repeat the same flawed assumption. A sampling change helps when it adds genuinely different potential solutions.",
-      "These are observed choices in the reported HumanEval setup. Different budgets or models can call for different temperatures.",
+      "At lower temperature the sampler concentrates more probability on tokens the model already favors. A larger temperature allows a wider range of continuations, which can uncover an alternative solution and also produce more incorrect programs. That tradeoff depends on how many attempts the evaluation accepts and whether it can recognize a passing one.\n\nFigures 5 and 6 compare tested sampling settings. The paper reports low temperature near 0.2 for one-sample performance and around 0.8 for finding a pass among 100. Read the result as a choice for those models and budgets. A change that improves the odds of finding an unusual pass can be a poor choice when just one sample is used.",
+      "The authors vary sampler temperature at the same task. Interpret results together with the sample count.",
       "fork",
       [
         "same prompt",
@@ -84,17 +84,17 @@
         "varied draws"
       ],
       [
-        "Begin each experiment with exactly the same HumanEval function prompt.",
-        "Low temperature favors the model’s strongest candidate tokens more heavily.",
-        "Higher temperature spreads the sample budget across more possible completions."
+        "Both branches begin from the same function specification.",
+        "Lower temperature puts more mass on favored continuations.",
+        "Higher temperature explores a wider set of possible programs."
       ],
       5,
-      "§4, Figures 5–6"
+      "§3.3, Figures 5–6"
     ],
     [
       "Keep the model variant and sample count visible",
-      "Table 1 puts Codex-12B at 28.81 percent pass at one and 72.31 percent pass at one hundred. A separate model trained further on standalone functions, Codex-S, gives stronger pass-at-one results. The test set contains 164 handwritten Python problems. It measures synthesis of small functions under unit tests, so broader software work is outside the benchmark’s direct scope.\n\n“12B” identifies the model with about twelve billion learned parameters. Pass at one estimates the chance that a lone completion solves a test problem. Pass at one hundred estimates the chance that at least one member of a hundred-member set solves it.\n\nThe difference between those two numbers includes the benefit of having more chances and recognizing a successful one. Compare models under the same sampling, temperature and testing setup before attributing the gap to a better understanding of Python.",
-      "The abstract’s around 70 percent statement and Table 1’s exact value should be read in their reported contexts.",
+      "HumanEval has 164 handwritten Python tasks. For Codex-12B the paper reports pass at one of 28.81%, pass at ten of 46.81% and pass at 100 of 72.31%. Codex-S is a variant further trained on standalone functions, and its stronger pass-at-one number belongs to that distinct row.\n\nRead the sampling budget beside the model name. The number with 100 tries describes finding a passing member of a set under the benchmark’s tests. A team deploying one suggestion per prompt faces a different selection procedure, and real repository work can demand much more than synthesizing an isolated function.",
+      "Table 1 identifies the model and the sample budget behind each reported estimate.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "100 samples"
       ],
       [
-        "Codex-12B reaches 28.81 percent with a single sampled completion.",
-        "With ten samples it reaches 46.81 percent on HumanEval.",
-        "The estimated score reaches 72.31 percent with one hundred samples."
+        "With one sample, Codex-12B reaches 28.81%.",
+        "At ten samples the reported estimate is 46.81%.",
+        "At 100 samples it reaches 72.31%."
       ],
       7,
       "Table 1"
     ],
     [
       "Inspect which specifications are hard for the model",
-      "The researchers add increasing numbers of natural-language instructions to prompts. Figure 11 shows that performance worsens as a prompt chains more operations together. For a receipt task, the added operations might be filtering returns, grouping by currency, and combining results. A reasonable local step can still be misplaced when several steps depend on each other.\n\nOrder the receipt operations explicitly. Removing a return before grouping can differ from grouping first and subtracting the return in each group. A code generator may know how to group and how to subtract while still choosing the wrong order.\n\nThis is why a passing test for each component is weaker than a passing test for their composition. Keep separate tests for individual rules and include examples where the operations interact, since that is where a misread dependency becomes visible.",
-      "The evaluation isolates generated toy compositions. A reviewer can reuse the idea by testing individual operations and then their combinations.",
+      "Ask the model to sum receipts. Then extend the request to filter returns, group the remaining entries by currency and compute each total. Each new clause refers to the result of a different operation. A program could group correctly while filtering too late, making the final totals wrong.\n\nFigure 11 increases the number of operations spelled out in synthetic docstrings and observes lower success as they accumulate. The evidence concerns these constructed prompts. A new task may get easier when extra detail removes ambiguity. The practical question is whether the tests can identify an order error rather than just check whether the code has the right functions.",
+      "Each box illustrates an operation in a composed toy task. The benchmark varies the number of instructions before measuring correct implementation.",
       "stack",
       [
         "filter",
@@ -127,17 +127,17 @@
         "total rows"
       ],
       [
-        "A first request asks the function to remove refunds.",
-        "The next request adds a constraint about each currency group.",
-        "The final total depends on both earlier operations being correct."
+        "Decide which receipts belong in the calculation.",
+        "Group the retained receipts by currency.",
+        "Total each group using the results of the earlier steps."
       ],
       10,
-      "§7, Figure 11"
+      "§6, Figure 11"
     ]
   ],
   "aside": [
-    "Why the denominator matters",
-    "Ten distinct sampled candidates make 10 times 9 divided by 2, or 45 unordered pairs. The six failures alone make 15 pairs."
+    "Count pairs without counting them twice",
+    "Ten sample positions yield 10 × 9 ordered choices. Switching the order describes the same subset, so divide by two to get 45 pairs. The six failing positions contribute 6 × 5 ÷ 2 = 15 pairs made only from failures."
   ],
   "evidence": [
     [
@@ -156,11 +156,11 @@
       "72.31%"
     ]
   ],
-  "takeaway": "Codex helped establish executable tests and sample-aware scoring as ways to measure generated code.",
+  "takeaway": "Codex is graded by running its code. Taking more tries can uncover a working draft, and choosing it is a separate job.",
   "everyday": [
-    "Could two clerks sort receipts differently and both succeed?",
-    "One clerk totals the pile directly. A second sorts it first and then totals each group.",
-    "Check both totals against known cases. A different procedure can satisfy the same specification."
+    "How many ways can a clerk add the same receipts?",
+    "Two clerks receive the same pile, one adding in order and the other sorting purchases and returns first.",
+    "Hand both methods a receipt marked as a refund. The reconciliation catches a method that drops the negative amount even if its worksheet resembles last month’s."
   ],
   "tile": [
     "fork",
@@ -170,13 +170,13 @@
       "check"
     ],
     [
-      "Give both the same job",
-      "Allow different approaches",
-      "Check the final totals"
+      "Give two clerks the same receipts",
+      "Let both choose how to total them",
+      "Check both totals with a refund"
     ]
   ],
   "check": [
-    "If more samples raise pass at one hundred but you ship the first sample, which score describes your procedure?",
-    "Pass at one. The larger score assumes there is a way to inspect a set of candidates and find any passing one.\n\nIf you want the larger sampling budget to benefit a caller, the process must actually inspect the other samples and select one. A trusted test suite is one way to do that. A plausibility score is only a proxy for a passing test."
+    "An editor shows only the first draft, with no checks. Should you expect the reported hundred-draft result?",
+    "Use the one-draft result as the closer comparison. The larger result only asks whether there is a passing draft in the set. Finding and showing that draft takes another step."
   ]
 }

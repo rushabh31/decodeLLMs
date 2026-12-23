@@ -1,8 +1,8 @@
 export default {
-  heading:'Try sharing a 12-head cache',
-  text:"Each toy query head has 64 numbers in its key and 64 in its value. Change how many groups share those arrays and count how many numbers the cache keeps per token.\n\nAt two groups, trace the first six colored query boxes to one key and value pair and the remaining six to the other pair. Each pair still holds 128 numbers in the toy layer. Predict whether the cache grows by 64, 128 or 256 numbers when you add another group before moving the control.",
+  heading:"Count the cache when twelve queries share fewer streams",
+  text:"The toy model always asks twelve questions. Each key and each value contains 64 numbers. At two groups, six questions read each pair of stored records. Add one group and count the new numbers. Each extra group has one key and one value’s worth of storage.",
   figure:{
-    label:'KV groups',alt:'The shared cache grows as more groups need their own key and value pair.',note:'Each query head remains independent. The slider uses group counts that divide 12.',
+    label:'KV groups',alt:"Every additional group adds a key–value pair and leaves all twelve queries present.",note:"The chosen group counts divide twelve evenly. Each pair contains 128 numbers.",
     min:1,max:3,step:1,value:2,h:245,
     draw(v,{text,rect,tag}){
       const colors=['#235cb4','#6141c8','#00796e'];
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return v+' '+(v===1?'group shares':'groups each share')+' one KV pair across '+(12/v)+' queries. The cache holds '+(v*128)+' numbers per token.';}
   },
-  after:"Full multi-head attention would keep twelve pairs, or 1,536 numbers. The three-group case keeps 384 numbers while the layer still forms twelve query heads.\n\nAdding a group introduces one key and one value vector, or 128 numbers here. It divides the existing queries into smaller sharing sets and does not add query heads. To estimate a full cache, repeat this per-token calculation across every stored position and every layer with the same dimensions."
+  after:"Three groups store 384 numbers for each past text position instead of 1,536 for twelve separate sets. A full memory estimate also counts how many positions there are, how many layers store these numbers, and how much space one number takes."
 };

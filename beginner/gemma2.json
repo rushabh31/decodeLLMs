@@ -1,0 +1,22 @@
+{
+  "why": "A book gives one next word, even when several choices might fit. Gemma 2 asks whether a small model learns more from seeing the chances a larger teacher gives all those choices.",
+  "start": "A writing teacher covers the last word of ‘We open at ___.’ The real sign says ‘noon,’ but a pupil thinks ‘nine’ could make sense too.",
+  "change": "Write 65 counters beside ‘noon,’ 25 beside ‘nine’ and 10 beside ‘ten.’ The largest stack shows the teacher’s best guess. The other stacks show which guesses are plausible enough to keep some weight.",
+  "idea": "Smaller Gemma 2 models learn from a larger teacher’s chances for many possible next words. Learning from another model’s answers or chances is called distillation. Here the pupil sees how the teacher divided its chances across all the words.",
+  "question": "If a pupil gives ‘noon’ all 100 counters, have they copied the teacher exactly?",
+  "answer": "No. The teacher also used 35 counters to show that other times could fit. A perfect copy would match all three stacks.",
+  "visual": [
+    "We open at …",
+    "65 noon · 25 nine",
+    "10 ten"
+  ],
+  "finding": "The authors trained two same-size models using the same amount of text, with one learning from a larger teacher. Across three tests, the teacher-trained model averaged 67.7 instead of 60.3.",
+  "limit": "These results describe the authors’ chosen teacher, students and material. A teacher can supply bad guidance too.",
+  "evidence": "paper-3",
+  "cues": [
+    "Compare noon’s share with the other times.",
+    "Which chances does the student give back?",
+    "When can the layer see the distant note?",
+    "Find the best student score near 70%."
+  ]
+}

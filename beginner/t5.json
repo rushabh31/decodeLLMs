@@ -1,0 +1,22 @@
+{
+  "why": "Translation, summaries and sorting reviews look like different jobs. The T5 team asked whether one model could learn them all through the same simple format.",
+  "start": "A pupil is making one stack of practice cards for filling blanks and translating. Both exercises can start with the same sentence, so a reader needs a way to tell which answer each card expects.",
+  "change": "On one card write “translate to French” above “the train is late.” On another write “replace the missing word” above “the A is late.” On the answer side put “A train B.” Here A names the gap and B shows that the missing stretch has ended.",
+  "idea": "T5 gives every task a piece of text to read and a piece of text to write. The instruction at the front is called a task prefix. It lets the same system do several jobs through the same input and output format.",
+  "question": "If you put ‘the train is late’ on the front of a card by itself, will the pupil know to translate it?",
+  "answer": "The words give the subject of the exercise. Adding ‘translate to French’ specifies what the answer should do.",
+  "visual": [
+    "Two exercises",
+    "Mark missing word A",
+    "A train B"
+  ],
+  "finding": "The authors compared ways to train a reader and settled on exercises that remove whole stretches of words, followed by training on named tasks. Their largest tested version scored 88.9 on the SuperGLUE language tests, compared with the earlier best of 84.6.",
+  "limit": "The large model’s score reflects a combination of training choices and its size. It does not isolate what changing the task format alone would achieve.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the instruction before the sentence.",
+    "Track A from the blank to its answer.",
+    "Watch the exercise change to translation.",
+    "Count the hidden words and the markers."
+  ]
+}

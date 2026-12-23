@@ -1,0 +1,24 @@
+{
+  "title": "How does the upper turn change the shared policy?",
+  "kind": "chain",
+  "labels": [
+    "Sample a route",
+    "Build short return",
+    "Estimate advantage",
+    "Apply update"
+  ],
+  "details": [
+    "Upper · reward 0",
+    "0 + 0.9 × 2.8 = 2.52",
+    "2.52 − 2 = +0.52",
+    "Other workers continue"
+  ],
+  "caption": "Follow one invented worker. A critic value after the short segment contributes to the return. The worker uses its local copy to derive the update and applies it to shared weights.",
+  "steps": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "page": 14
+}

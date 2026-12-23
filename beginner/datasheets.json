@@ -1,0 +1,23 @@
+{
+  "start": "A school shares a selection of photos from a birdwatching week. Another class wants to know what time birds visit the playground. Several dark photos are missing.",
+  "change": "Before picking the ten, write down when the camera ran and why dark photos were set aside. A later class can see that fewer photos at dusk might come from the selection rule.",
+  "idea": "Gebru and colleagues propose a datasheet, a record of how a collection of examples was made. It helps someone deciding whether those examples can answer a new question.",
+  "question": "If the camera was off after 5 p.m., what can no evening photos tell you about evening birds?",
+  "answer": "They tell you the collection has no photos from then. The camera had no chance to see the birds, so it gives no count of their evening visits.",
+  "visual": [
+    "Capture bird photos",
+    "Set dark photos aside",
+    "Record the filter"
+  ],
+  "why": "People often share data without saying how they collected or filtered it. The next team can draw the wrong conclusion because it only sees what was kept.",
+  "finding": "The authors proposed a list of questions for people who publish data. In one worked example, they showed that a movie-review collection kept strongly positive and negative reviews while leaving out reviews with three stars out of five.",
+  "limit": "A written record can show where examples are missing. Filling those gaps takes additional work.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow a photo from camera to shared folder.",
+    "Count the dim photos left after filtering.",
+    "Reveal who checked the label.",
+    "Open the questions about collection.",
+    "Choose three stars and see where it goes."
+  ]
+}

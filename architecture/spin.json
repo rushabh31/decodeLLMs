@@ -1,0 +1,25 @@
+{
+  "title": "How does the next round get its training rival?",
+  "kind": "update",
+  "labels": [
+    "Saved example",
+    "Frozen opponent",
+    "Compare pair",
+    "New checkpoint"
+  ],
+  "details": [
+    "Correct ebook steps",
+    "Draft for same prompt",
+    "Compare log ratios",
+    "Generate next rivals"
+  ],
+  "caption": "The invented ebook target stays fixed. Each updated checkpoint supplies the next round’s frozen opponent and generates a new alternative for the same prompt.",
+  "steps": [
+    1,
+    2,
+    "paper-1",
+    3
+  ],
+  "page": 6,
+  "bridge": "freeze next opponent"
+}

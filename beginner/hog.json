@@ -1,0 +1,24 @@
+{
+  "start": "You are looking for people in a noisy street photo. A lamp post has a tall edge like a person does, so height alone is a weak clue.",
+  "change": "Check where the edges run. Near the top a head and shoulders may make edges at several angles. Lower down a person can have two legs. A straight pole gives many edges in one direction.",
+  "idea": "Dalal and Triggs group nearby edges by direction and count their strengths. The resulting tally is called a histogram. Keeping those tallies by location helps a detector compare a window with known images of people.",
+  "question": "Would a list that only says “many vertical edges” tell you whether there were shoulders near the top?",
+  "answer": "No. It loses both the location and the direction patterns of those shoulder edges.",
+  "visual": [
+    "Slide a tall window",
+    "Find edge directions",
+    "Compare shapes"
+  ],
+  "why": "In a busy street photo a sign, a lamp post and a person can all stand upright. A detector needs a better clue than height.",
+  "finding": "The team counted which way brightness changes across small parts of an image. At similar rates of missed pedestrians, its detector raised at most one tenth as many false alarms per scanned rectangle as the compared methods on one varied set of street photos.",
+  "limit": "The count is for every rectangle the detector scans. The number of false alarms per whole photo can be higher.",
+  "evidence": "step-6",
+  "cues": [
+    "Slide the window over the person.",
+    "Change the brighter patch and read the arrow.",
+    "Turn the arrow between the two angle bars.",
+    "Multiply both counts and check the final shares.",
+    "Raise the contour clue until the score passes zero.",
+    "Switch on blur and count the extra misses."
+  ]
+}

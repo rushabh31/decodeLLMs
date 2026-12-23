@@ -1,0 +1,24 @@
+{
+  "start": "You have a drawing of a bicycle with two good wheels and no spokes. You want to add the spokes without making the wheels wobbly.",
+  "change": "Put tracing paper over the picture and mark just the spokes. Line the new page up with the original. Wherever the new page is clear, you can still see the wheel that was already there.",
+  "idea": "He and colleagues give a model a direct path for the description it already has. That path is called a shortcut. A second path learns changes to add to the old description.",
+  "question": "What happens to the wheel if the tracing paper has no new marks?",
+  "answer": "The wheel is still there. A layer with this kind of shortcut can keep a useful description when its correction is zero.",
+  "visual": [
+    "Keep both wheels",
+    "Add spokes on a sheet",
+    "Lay the sheet on top"
+  ],
+  "why": "Adding more stages to a picture reader should let it build on what an earlier stage learned. Some deeper networks actually made more mistakes, even on their practice pictures.",
+  "finding": "The authors gave useful clues a route around the new calculations. Their ordinary model missed more ImageNet labels at 34 stages than at 18, while the versions with shortcuts improved from 27.88% error to 25.03% at the same depths.",
+  "limit": "Shortcuts helped on ImageNet. On a separate test using much smaller pictures, a 1,202-layer model still made more mistakes on fresh pictures than a 110-layer one.",
+  "evidence": "step-6",
+  "cues": [
+    "Follow the wheel down both paths.",
+    "Set the change to zero and check the sum.",
+    "Find where a negative result becomes zero.",
+    "Carry the clue through more blocks.",
+    "Check which path supplies a third value.",
+    "Compare error at 18 and 34 layers."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "why": "A model learning to solve math needs feedback on which attempts to repeat. GRPO asks if its answers to the same question give a useful comparison without training a separate model to estimate an expected score.",
+  "start": "Four pupils answer the same multiplication question. Two get it right and two get it wrong. You want a way to compare how each did with the others on that exact question.",
+  "change": "Give the correct answers one point each. The group’s average is half a point. A right answer sits half a point above the average, and a wrong one sits half below. Both comparisons come from the same four attempts.",
+  "idea": "GRPO compares each model answer with other answers to the same question. An advantage is a score showing how far a reply’s reward is above or below its group’s result after adjusting for the group’s spread.",
+  "question": "If three of the four answers are right, is each correct answer still half a point above average?",
+  "answer": "No. The group now averages three quarters of a point. A one-point success is only one quarter above that average before any adjustment for spread.",
+  "visual": [
+    "Four area answers",
+    "Two right · two wrong",
+    "Compare to mean 0.5"
+  ],
+  "finding": "The DeepSeekMath authors scored several answers per problem and compared each with its group. After that additional training, the model’s score on their MATH test rose from 46.8% to 51.7%.",
+  "limit": "The before-and-after result includes the training setup around the update rule. Comparing a reply with its peers also does not tell you which part of its working was right.",
+  "evidence": "paper-3",
+  "cues": [
+    "Count two successes and two failures.",
+    "Which score sits above the group average?",
+    "Find the increase past the illustrated limit.",
+    "Follow the same green card as peers change."
+  ]
+}

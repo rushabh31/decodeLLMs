@@ -1,0 +1,22 @@
+{
+  "why": "A first move can look promising and still make a puzzle impossible. Tree of Thoughts asks whether a model can keep alternatives and choose which to test next.",
+  "start": "You have the four number cards 2, 3, 4, and 9. You want to make 24 using each card once, and your first move can leave you with awkward numbers.",
+  "change": "Try 9 + 2 and set the resulting 11 beside the 3 and 4. Keep a second arrangement after 9 + 3, with 12 beside 2 and 4. In that second arrangement 4 − 2 makes 2, so 12 × 2 reaches 24.",
+  "idea": "Tree of Thoughts compares several partial solutions before it chooses which to extend. Each possible next sequence of moves is a branch. A grader can decide which branches are worth trying next, although its early judgment can be wrong.",
+  "question": "Why could it help to keep both the 11 and the 12 arrangements at first?",
+  "answer": "You may be unsure which remaining cards form a useful pair. Keeping both leaves the route to 24 available even if you initially prefer 11.",
+  "visual": [
+    "Try 9 + 2 or 9 + 3",
+    "Keep 12 with 4 and 2",
+    "12 × (4 − 2) = 24"
+  ],
+  "finding": "The authors used GPT-4 to propose, rate and extend several partial solutions. On their make-24 puzzles, keeping up to five paths reached 74% success, versus 45% when keeping just one.",
+  "limit": "A wider search costs more work. Its graders can still discard the very branch needed to finish a puzzle.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which numbers remain after each move?",
+    "See what the search keeps for the next move.",
+    "Check that each card is used once.",
+    "Keep two paths and find the hidden solution."
+  ]
+}

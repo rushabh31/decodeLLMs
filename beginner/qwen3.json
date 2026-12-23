@@ -1,0 +1,22 @@
+{
+  "why": "Some questions need a quick answer, while others benefit from stopping to check alternatives. The Qwen3 team wanted both behaviors in one model.",
+  "start": "At a library desk, one visitor wants the map shelf. Another wants a volunteer schedule where nobody works during class. You know both parts of the library’s routine.",
+  "change": "Point the first visitor straight to floor two. On the schedule, write Mia beside Tuesday, notice she has class, and replace her with Jo. The longer answer is useful here because the schedule needs a check before you hand it over.",
+  "idea": "Qwen3 lets one model answer directly or write out some working steps before it answers. A limit on how many pieces of working text it can generate is called a thinking budget.",
+  "question": "If the schedule work stops as soon as you notice Mia’s class, which part of the solution is still missing?",
+  "answer": "You have found the problem but have not written down a replacement. Another step could record Jo before you answer.",
+  "visual": [
+    "Choose the rota",
+    "Mia has class",
+    "Try Jo instead"
+  ],
+  "finding": "They trained the same model to answer directly or to write working first, and tested changing how much working it was allowed. Across the math, coding and science tests they showed, larger thinking budgets generally improved scores.",
+  "limit": "More working gives an answer a chance to improve. One reply can still spend that space exploring an unhelpful idea.",
+  "evidence": "paper-4",
+  "cues": [
+    "Which branch writes working first?",
+    "Watch where the model is asked to finish.",
+    "Which specialists work on this word?",
+    "Does Jo appear before the timer ends?"
+  ]
+}

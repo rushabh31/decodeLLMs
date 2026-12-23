@@ -4,13 +4,13 @@
   "title": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks",
   "authors": "Yushi Bai et al.",
   "concept": "LongBench v2",
-  "headline": "Can a reader connect clues across a whole archive?",
-  "intro": "A travel policy allows dinner claims up to $30. A separate memo cuts that limit to $20 for day trips. A traveler claims $25. Finding the line that says “$30” is easy. What would a reader need to know before approving the claim?",
+  "headline": "Can an AI find the one rule that changes your refund?",
+  "intro": "That expense claim is a made-up example of a long reading problem. Imagine receiving the policy, the exception and the itinerary in different parts of one large file. Which clues do you need?",
   "sections": [
     [
       "Start with a question that needs two clues",
-      "Imagine you handle expenses for a company. Your job is to decide how much to reimburse, meaning how much money to give back to the traveler. Let the company pay the smaller of the actual bill and the limit that applies to this trip. The file on your desk holds the receipt, a policy, a memo with an exception and the itinerary showing when the traveler left and returned.\nOur traveler returns on the same evening. Combine that fact with the memo to select the day-trip rule. This is the kind of distinction a long-context test should probe. The context is the material supplied with a question. It might contain documents, code or the history of a conversation.\nTry answering with only the receipt and the general policy. You would pay $25, since the dinner costs less than $30. Add the memo and you have two possible limits. The itinerary tells you which one to use. The first two documents looked sufficient until a third changed the question you had to ask.",
-      "The day-trip cap applies, so the full $25 cannot be approved. This expense example is invented for practice.",
+      "Use the itinerary to choose the rule. A same-day return means the $20 limit applies. Now compare that limit with the $25 receipt. Take the smaller amount for reimbursement. The $5 difference answers a different question, how much the traveler owes.",
+      "A special limit for day trips takes priority over the usual dinner allowance.",
       "merge",
       [
         "Day trip",
@@ -18,31 +18,31 @@
         "Over by $5"
       ],
       [
-        "The itinerary says the traveler came back that evening.",
-        "A separate memo sets the day-trip ceiling at twenty dollars.",
-        "The twenty-five dollar dinner exceeds the applicable cap by five dollars."
+        "Check whether the traveller stayed overnight.",
+        "Use the $20 day-trip limit.",
+        "The $25 bill goes $5 over that limit."
       ]
     ],
     [
-      "Make plausible mistakes visible",
-      "Imagine four choices. Approve the whole claim, pay $20, pay $5 or reject all meals. Each wrong answer can represent a specific mistake. One ignores the exception. One confuses the excess with the allowed amount. Another turns a partial restriction into a total ban. LongBench v2 uses four choices with one correct answer.\nMatch each amount to a question. “What did the meal cost?” gives $25. “How much did the traveler spend above the limit?” gives $25 minus $20, or $5. “How much will the company pay?” gives $20. You can read every number correctly and still answer the wrong question.\nResearchers call a fixed set of questions and scoring rules a **benchmark**. Everyone has to solve the same problems, so the results are comparable under the same conditions. Here the score is accuracy, the fraction of questions for which the reader selected the correct option. No extra points are awarded for a persuasive explanation attached to a wrong choice.",
-      "A fixed answer key simplifies scoring. It cannot reveal which reasoning path produced a lucky guess.",
+      "What makes a wrong answer tempting?",
+      "The exam asks readers to choose among four answers. Our choices are $25, $20, $5 and $0. The first misses the exception, the third gives the excess and the last assumes the meal is banned. A plausible-looking choice can come from getting just one step wrong.",
+      "The $5 is the part the traveller pays. The question asks for the part the company pays.",
       "filter",
       [
         "4 choices",
         "Apply cap",
-        "Pay $20"
+        "Get $20 back"
       ],
       [
-        "Begin with four choices and a single correct answer.",
-        "Eliminate any answer that violates the day-trip restriction.",
-        "The permitted amount is twenty dollars, even though the excess is five."
+        "Consider all four choices.",
+        "Apply the smaller limit to the bill.",
+        "Choose the $20 refund."
       ]
     ],
     [
-      "Separate reading space from reasoning",
-      "A model reads text in small pieces called **tokens**. A short word might be one token. A longer word, a date or a number can take several. The context window sets a budget for how many of those pieces the model can consider together.\nSuppose the travel policy fills the first page and the itinerary fills the last. An input window is the number of tokens a model can receive at once. When the text exceeds the window, the evaluation removes a middle span. What if that is exactly where the exception appeared?\nThe file still exists in full on the evaluator’s computer. What changes is the copy sent to the model. If the exception disappears, even a reader that follows every visible rule perfectly could approve all $25. When the exception is present and the reader still pays $25, you have a different problem to investigate. The model might have overlooked the sentence, misunderstood “day trip” or applied the wrong rule.",
-      "The same wrong answer could come from a lost passage or a mistaken inference. Check what reached the reader before diagnosing a reasoning failure.",
+      "Is there room for both clues?",
+      "A program can read only a limited amount of material at once. That capacity is its context window, measured in pieces of text called tokens. Keeping the beginning and end can leave out the exception in the middle. Even when the whole file fits, the model must still find and apply that exception.",
+      "Without the itinerary, the reader can know both rules and still be unable to choose.",
       "truncate",
       [
         "Policy",
@@ -50,15 +50,15 @@
         "Itinerary"
       ],
       [
-        "The policy and itinerary sit at opposite ends of the file.",
-        "The decisive exception is buried between those two ends.",
-        "Removing the middle preserves the endpoints but loses the crucial evidence."
+        "Read the general dinner policy.",
+        "Find the exception for a day trip.",
+        "Check the travel dates to decide which rule applies."
       ]
     ],
     [
       "What goes into the benchmark?",
-      "The authors gathered 503 English questions across six task families. Alongside single-document and multi-document questions, readers must learn from examples, follow conversations, inspect code repositories and use structured data. A repository can require tracing a dependency through several files. A dialogue can require tracking which preference the user changed last.\nThe bars compare how much material a reader typically receives for three of the tasks. To find a **median**, sort the files by length and look at the center of the list. In a group of three files containing 8,000, 25,000 and 90,000 words, the median is 25,000. One exceptionally long file can pull the average up while leaving the median alone.\nThe paper describes the source documents here in words. Model input limits use tokens. The same number of words in code and ordinary prose can occupy very different amounts of the window.",
-      "These three examples use median lengths in thousands of words. Task mix varies with length. Comparing short and long groups alone cannot isolate a length effect.",
+      "The dataset contains 503 English questions across single- and multi-document QA, long in-context learning, dialogue, code repositories, and structured data. A long dialogue may require noticing a late change to a preference. A repository task can require following a definition to another file. Table 1 gives counts and median context lengths. Its dialogue, structured-data and code-repository categories contain 39, 33 and 50 items, respectively, despite having very different median lengths.",
+      "Bars give median context length in thousands of words for three of the six task families.",
       [
         "bars",
         [
@@ -73,17 +73,17 @@
         "Code"
       ],
       [
-        "The median dialogue-history context contains about 25 thousand words.",
-        "For structured data the reported median is 49 thousand words.",
-        "Repository questions reach a median of 167 thousand words."
+        "Dialogue-history contexts have a median of 25,000 words.",
+        "Structured-data contexts have a median of 49,000 words.",
+        "Code-repository contexts have a median of 167,000 words."
       ],
       4,
       "Table 1, task statistics"
     ],
     [
       "Follow a question through review",
-      "The contributor supplies a source, a question and candidate answers. Three screening models attempt the question. If all three succeed the contributor must make it harder. A human expert then reviews the question for quality, difficulty and correctness. Failed submissions can return for revision.\nThe human reviewer gets a chance to solve the problem before seeing the supplied answer and supporting passages. That order matters. Once you know the author expects $20, it becomes easy to hunt for a line that justifies $20. Solving it first may expose a second interpretation the author missed.\nSuppose the itinerary includes a hotel booking but no return date. Now the reviewer cannot tell which limit applies. A good revision would supply that missing evidence. Adding another hundred pages of unrelated receipts would make the file longer while leaving the ambiguity intact.",
-      "This screening process changes the population being tested. A high error rate on this deliberately challenging collection does not estimate the error rate on everyday reading.",
+      "A contributor drafts a question with source material and four choices. Three models attempt it in screening. If all answer correctly the contributor revises it to make it harder. A human expert then checks grounding, the answer key, and challenge; feedback can send the question back for revision.",
+      "Screening aims to filter easy items. Human review checks whether the remaining difficulty is legitimate.",
       "loop",
       [
         "Submit",
@@ -91,17 +91,17 @@
         "Review"
       ],
       [
-        "An annotator proposes a question and supplies the answer key.",
-        "Three correct screening responses send the item back for revision.",
-        "A human reviewer can flag ambiguity or an incorrect key."
+        "Submit the materials, question, and candidate answers.",
+        "Run three model attempts to check difficulty.",
+        "Review the evidence and options and revise when needed."
       ],
       5,
       "Figure 2, review process"
     ],
     [
       "Read the scores with the time limit attached",
-      "A **prompt** is the message sent to a model, including the instructions and the question. In the direct setting the evaluator asks for a choice. In the reasoning setting it first asks for a solution in steps, then uses that text to request the final choice. The paper calls this chain-of-thought prompting.\nThe table separates prompts that ask for a direct answer from prompts that explicitly ask the model to reason first. GPT-4o improves with the second prompt in this experiment. The o1-preview entry uses its own reasoning mechanism. The human reviewers could answer “I don’t know” after fifteen minutes.\nHold the November version of GPT-4o fixed. The score moves from 46.0% to 51.4%, a difference of 5.4 percentage points. Imagine two scorecards covering a hundred questions each. That gap is roughly five more correct answers per hundred. Comparing GPT-4o directly with o1-preview changes the model too, so it cannot isolate the benefit of asking for steps.",
-      "The 57.7 and 53.7 scores differ by four percentage points. They describe particular systems, prompts, and time limits. The comparison cannot establish a general advantage over human readers.",
+      "GPT-4o’s November evaluation gives 46.0% on the direct prompt and 51.4% when prompted to produce reasoning before choosing. o1-preview scores 57.7%, and human experts under a 15-minute limit score 53.7%. Conditions differ in how they allocate time and model work; attach those settings to any comparison.",
+      "The three bars show overall model accuracy. The evidence table gives the separate timed human result.",
       [
         "bars",
         [
@@ -116,17 +116,17 @@
         "o1-preview"
       ],
       [
-        "GPT-4o answers 46.0 percent correctly with the direct prompt.",
-        "The same model reaches 51.4 percent with explicit reasoning.",
-        "The separately evaluated o1-preview reaches 57.7 percent overall."
+        "Direct GPT-4o gives 46.0%.",
+        "Reasoning-prompt GPT-4o gives 51.4%.",
+        "o1-preview gives 57.7% in its direct-prompt setting."
       ],
       7,
       "Table 2, overall accuracy"
     ],
     [
       "What happens if we retrieve a subset?",
-      "One alternative to discarding the middle is to retrieve likely evidence. The authors embed the question with its choices and rank 512-token chunks. They restore the original order of the selected chunks before asking for an answer. A bigger selection can recover a missing exception, but it also adds distractors.\nAn **embedding** is a list of numbers designed to put related pieces of text near one another. Suppose the question says “refund” and the memo says “reimbursement”. A search for identical words could miss the memo. The two phrases might still have similar embeddings, allowing the memo into the selected group.\nWhy put the passages back in file order? If a policy is followed by a correction, similarity alone might rank the correction first. Restoring the order gives the reader a chance to understand which instruction superseded the other. It does not help if the search omitted the correction entirely.",
-      "In our claim, check whether the memo actually survives retrieval. If it does, try changing only the trip type to test whether the answer follows the evidence.",
+      "The retrieval experiment encodes the question and answer choices, ranks 512-token chunks, and restores the selected chunks to their original order before asking the reader to choose. A search can bring back a middle exception omitted by truncation. It might still miss the itinerary unless the retrieval query ranks both clues well.",
+      "Retrieval order and presentation order are different. The answer depends on whether all necessary evidence survives selection.",
       "search",
       [
         "Query",
@@ -134,19 +134,19 @@
         "Reorder"
       ],
       [
-        "Combine the question and all candidate answers into one search request.",
-        "Rank passages by how close their representations are to the request.",
-        "Read the selected passages in their original order."
+        "Include the choices when encoding the query.",
+        "Rank source chunks by retrieval relevance.",
+        "Present retained chunks in their original document order."
       ],
       8,
       "§4.2, Figure 4"
     ]
   ],
   "aside": [
-    "What would random guessing achieve?",
-    "A reader who picks uniformly at random gives each choice the same one-in-four chance, regardless of how often each letter appears in the answer key. Over 503 questions this gives 503 ÷ 4 = 125.75 expected correct answers. A real score must be a whole number of correct choices. Imagine repeating the exam many times and averaging the totals to see where the fraction comes from."
+    "What is the chance baseline?",
+    "Uniformly picking among four choices gives 25% expected accuracy independent of the distribution of gold letters. Across 503 questions that is 125.75 correct on average over repeated samples."
   ],
-  "takeaway": "A long input window makes evidence available. LongBench v2 tests whether readers can also select and combine it.",
+  "takeaway": "The hard part can be connecting a rule, an exception and the fact that tells you which to use.",
   "evidence": [
     [
       "Reader",
@@ -175,25 +175,25 @@
     ]
   ],
   "everyday": [
-    "Can the birthday cake be served to everyone?",
-    "A cookbook says the frosting contains almond paste. A message from one parent says their child cannot eat almonds. The invitation lists that child among the guests.",
-    "The frosting needs a safe substitute. Each document supplies a different part of the answer. A useful long-context question tests whether you joined those parts."
+    "Which line of a policy decides a travel claim?",
+    "Check a receipt against a general policy and a separate same-day travel memo, with the itinerary in hand.",
+    "The itinerary tells you which limit applies. Then the receipt determines how much of that limit is used."
   ],
   "tile": [
     "merge",
     [
-      "Recipe",
-      "Guests",
-      "Change"
+      "Trip",
+      "Limit",
+      "Pay"
     ],
     [
-      "Read the frosting ingredients",
-      "Check the guest messages",
-      "Find a safe alternative"
+      "Confirm it was a day trip",
+      "Read the $20 exception",
+      "Approve $20 of the $25"
     ]
   ],
   "check": [
-    "A model answers the expense question correctly even when you remove the memo. What should you check next?",
-    "Replace the cap with a different amount that changes the correct choice. If the answer never moves, a guess or a clue in the options could explain the original success.\nFor a stronger test, keep the same four choices and switch the return date to the next morning. The original limit now applies. Paying the full $25 becomes correct. Ask the reader to point to the updated itinerary as well as pick an amount, then repeat with several receipts."
+    "If the same traveller spent $15 on a day trip, would they receive $20?",
+    "No. The limit is a maximum. The company pays back the $15 actually spent."
   ]
 }

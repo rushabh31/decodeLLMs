@@ -1,0 +1,24 @@
+{
+  "start": "A friend hands you two answered leaf cards. Each has a photo, a question about the leaf and one word as the answer. The third card leaves the answer empty.",
+  "change": "Read the earlier answers to learn what kind of detail matters. Look at the new leaf’s outline. Give one short word in the same style.",
+  "idea": "Flamingo reads pictures and text in the same prompt, the whole request it receives. An example with an answer is called a shot. The model uses those examples to see what task the new picture belongs to.",
+  "question": "If the two examples answered with colors, would the last card be more likely to ask for a color or a shape?",
+  "answer": "A color, if the last question follows the same pattern. The examples show what kind of clue to pay attention to.",
+  "visual": [
+    "First answered card",
+    "Second leaf example",
+    "Name the new shape"
+  ],
+  "why": "People can show someone a photo and a few examples of how to talk about it. Programs used to need a fresh round of training for each new kind of picture question.",
+  "finding": "The authors joined a program that recognizes image details with one that writes text. On a test of photo questions, getting four answered photo examples raised Flamingo’s score from 50.6 to 57.4 out of 100. Adding another 28 examples nudged it to 57.8.",
+  "limit": "This test score describes a set of photo questions. An answer to a new photo can still get the visible details wrong.",
+  "evidence": "step-6",
+  "cues": [
+    "Reveal the answered leaf cards before the quiz.",
+    "Add frames and check the number of image clues.",
+    "Change how much the photo shifts the text clue.",
+    "Find the photo directly linked to question 3.",
+    "Compare the scores of the complete answers.",
+    "Give four examples and check both scores."
+  ]
+}

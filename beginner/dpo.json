@@ -1,0 +1,23 @@
+{
+  "start": "Two volunteers write summaries of a library notice. One says “Opens Saturday at noon.” The other only says “Hours change.”",
+  "change": "Circle the summary that preserves the time. Save both drafts with the original notice. The pair shows which reply a reader preferred to the other for that notice.",
+  "idea": "Direct Preference Optimization trains a writing model from many pairs ordered by a reviewer. It compares the newer model’s choices with a fixed starting model, called the reference. It rewards a shift toward the preferred reply relative to the other one.",
+  "question": "If a revised writer makes both replies twice as likely, did it learn to favor one over the other?",
+  "answer": "No. Both replies improved by the same factor, so their preference relative to one another stayed the same.",
+  "visual": [
+    "Two notice drafts",
+    "Circle the clear reply",
+    "Compare new and old"
+  ],
+  "why": "People can usually tell which of two replies is more useful. Turning those choices into instructions a writing program can learn from used to take several separate tools.",
+  "finding": "The authors taught a writing program directly from pairs marked better and worse. When another program compared its Reddit summaries with reference examples, DPO won about 61% of those comparisons. The earlier training method reached about 57% at the same setting, where both programs chose the highest-scoring next word every time.",
+  "limit": "The numbers measure that judge’s choices for those summaries. They give no score for checking factual accuracy by hand.",
+  "evidence": "step-5",
+  "cues": [
+    "Find the sentence that keeps the opening time.",
+    "Raise the preferred chance and check the ratio.",
+    "Slide the margin and watch the preferred chance.",
+    "See which uncertain pair gets the bigger correction.",
+    "Switch judges and compare the two tests."
+  ]
+}

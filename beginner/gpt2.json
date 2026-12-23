@@ -1,0 +1,23 @@
+{
+  "start": "Your club gets a long library announcement. One reader wants a short summary and another just needs to know when the doors open.",
+  "change": "Put “In short” beneath the first reader’s copy. On the other, put “What time? Answer”. The same notice can now lead to different replies.",
+  "idea": "GPT-2 learns to continue pieces of text by practicing on writing from the web. The text supplied before its answer is the prefix. A cue in that prefix can make it continue in a format it has seen before.",
+  "question": "If the announcement and learned numbers stay the same, what causes the two replies to differ?",
+  "answer": "The last words you added. They change the text the model reads before deciding what comes next.",
+  "visual": [
+    "One library notice",
+    "Add a reply cue",
+    "Predict next text"
+  ],
+  "why": "Ordinarily a new writing job, such as summarizing a news story, calls for examples labeled for that job. The authors asked what a program could do after learning only to continue text.",
+  "finding": "The team gave its program a news article followed by “TL;DR:” to hint that a summary should come next. The hint improved word overlap with human summaries, from 15.03 to 21.40. Simply copying the first three sentences of the article scored 31.55.",
+  "limit": "Counting matching words and phrases can miss a correct summary that uses different wording.",
+  "evidence": "step-5",
+  "cues": [
+    "Switch the ending cue to request a summary.",
+    "Follow the next word after “will open”.",
+    "Find which letters join into one piece.",
+    "Limit the eligible words and check their chances.",
+    "Compare the cue with copying the opening lines."
+  ]
+}

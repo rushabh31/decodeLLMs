@@ -4,13 +4,13 @@
   "title": "Gemma 2: Improving Open Language Models at a Practical Size",
   "authors": "Gemma Team, Google DeepMind",
   "concept": "Compact language models",
-  "headline": "Can a small model learn from richer guesses?",
-  "intro": "If a tutor sees “The library will open at,” they might predict “noon” while also allowing “nine” or “ten.” Gemma 2’s smaller models train from a large teacher’s full set of probabilities, which conveys those alternatives.",
+  "headline": "What does a teacher tell a small model beyond the right word?",
+  "intro": "Gemma 2 gives a smaller model more guidance than the next word printed in a sentence. It trains the student to match how a teacher model divides its chances across possible next pieces of text.",
   "sections": [
     [
       "Make a target with room for other answers",
-      "A standard next-token example marks the observed next token as the target. If the training text says “noon,” it gets the entire target weight. A teacher model instead assigns scores to possible tokens. Suppose in a toy example it puts 0.65 on “noon,” 0.25 on “nine” and 0.10 on “ten.” Those choices all influence what the smaller model learns.\n\nA **token** is one selectable piece of text. Some short words fit in one token and other strings are split into several. The toy example treats each hour as one token so the choices are easy to compare. The text the model has already read, “The library opens at,” is its **prefix**. Training uses the same prefix with two different ways of saying what a good prediction looks like.\n\nA standard lesson put all the target weight on “noon,” because that is what occurred in the example. The teacher in the diagram assigns noon the strongest weight but puts another 35% across two alternatives. These smaller weights can convey that “nine” and “ten” make sense in this position even if the particular announcement happened to say noon.",
-      "The actual teacher distribution covers the vocabulary. Distillation makes the learner imitate that distribution for the given prefix.",
+      "Start with ‘the library will open at noon.’ In ordinary next-word practice, the printed ‘noon’ receives all the grading weight. An invented teacher instead gives noon 65%, nine 25% and ten 10%. Those other shares tell the student which alternatives the teacher finds plausible in this context.",
+      "The teacher can signal that several words fit the same sentence.",
       "fork",
       [
         "Open at",
@@ -18,15 +18,15 @@
         "Other times"
       ],
       [
-        "Give the teacher and the student the same prefix ending in “at.”",
-        "The teacher makes noon its most probable continuation for this toy example.",
-        "Still preserve some evidence for other plausible words in the target distribution."
+        "Read up to ‘the library will open at.’",
+        "The teacher gives noon 65 of 100 chances.",
+        "The remaining 35 chances are divided between nine and ten."
       ]
     ],
     [
       "Teach one smaller student with these targets",
-      "The student gives its own probabilities to each next token. Training penalizes it when it gives little probability to words the teacher thinks are likely. A student predicting “noon” with 0.5 and “nine” with 0.4 can learn to favor “noon” more strongly while retaining some probability for “nine.” After pretraining, the student produces text on its own.\n\nThe student starts with a full set of probabilities that must add up to one. In the toy example, 50% on noon and 40% on nine leave 10% on ten. To match the teacher, the most natural first correction is to transfer 15 percentage points from nine to noon while leaving ten alone. A training update moves the student’s stored numbers so its predictions get closer across many such prefixes. It does not literally move probability from one bar to another by hand.\n\nPeople call this approach **knowledge distillation** because the larger model’s predictions supply a richer target for the smaller model to learn from. The teacher is needed for those training targets. When you later ask the student about the library, the deployed student makes its own prediction.",
-      "The Gemma 2 models labeled 2B and 9B use distillation for pretraining. The 27B model is trained from scratch.",
+      "Suppose the student gives noon 50%, nine 40%, and ten the remaining 10%. To score the whole distribution, take the student’s surprise for each possible word and give it the importance shown by the teacher. Surprise gets bigger as the student gives a word a smaller chance. The weighted sum is called cross-entropy. Practice encourages closer matching across the possible words, leaving the finished student to generate using its own learned settings.",
+      "Give more importance to mistakes on words the teacher favored.",
       "flow",
       [
         "Teacher odds",
@@ -34,15 +34,15 @@
         "Update"
       ],
       [
-        "Read teacher probabilities for the same prefix the student is trying to continue.",
-        "Compare the two distributions rather than checking just the top predicted word.",
-        "Update the student so its next-token preferences move closer to the teacher’s."
+        "Start from all the chances supplied by the teacher.",
+        "Check the student’s chances for the same words.",
+        "Adjust the student to reduce the differences."
       ]
     ],
     [
       "Mix nearby attention with long lookbacks",
-      "Gemma 2 is a decoder that reads the already given part of each sequence. Its local attention layers keep a window of 4,096 tokens, while alternate global layers can reach across the 8,192-token context. A local layer can pair “open at” with what comes next nearby, and a global layer can connect a mention of holiday hours from much earlier.\n\nInside the decoder, **attention** is a way of matching the current token’s representation against representations of earlier tokens and mixing in useful information. A local layer has fewer earlier positions to compare. Imagine reading the end of a long flyer where the last lines mention new opening hours. A holiday announcement near the start of the flyer may fall outside the local layer’s range.\n\nA global layer can make that long-distance comparison directly, as long as the older clue fits within the full supplied context. It can pass a clue-rich representation to another layer, even if that later layer only looks nearby. Alternating the two patterns keeps occasional opportunities to use distant details while reducing the reach of every other layer.",
-      "The model uses grouped-query attention too. Several query heads can share keys and values, reducing the size of those stored vectors.",
+      "Text predictions can use information from earlier positions through an operation called attention. Gemma 2 alternates layers that look back through a nearby window of 4,096 text pieces with layers that can use its full 8,192-piece context. A global layer can pick up an old holiday notice. A later local layer can read recent positions whose working information already includes that notice.",
+      "Some passes see only nearby words, and others look farther away.",
       "stack",
       [
         "Local layer",
@@ -50,15 +50,15 @@
         "Local layer"
       ],
       [
-        "Nearby words provide a cheap source of context in the local layer.",
-        "A global layer connects to earlier eligible tokens farther back in the prefix.",
-        "The next local layer works with representations that already carry distant clues."
+        "One local pass reads a short stretch.",
+        "A global pass can read a distant notice.",
+        "A later local pass can use the information brought forward."
       ]
     ],
     [
       "Limit extreme scores smoothly",
-      "A logit is a score used before converting alternatives to probabilities. Gemma 2 maps scores through a scaled hyperbolic tangent to keep them within a range. The bound is 50 for attention and 30 for the final next-token scores. A final score of 60 becomes about 28.9 after applying 30 times tanh of 60 divided by 30.\n\nBefore the probability conversion, the difference between two logits controls how much one candidate outweighs the other. If an extremely high score grows even larger, it can drive almost all the probability to one choice. A smooth cap compresses these extremes while keeping small differences near zero more intact. For a vocabulary prediction, a raw 60 and raw 90 both approach the cap of 30, but the larger score still ranks first. The later worked example shows how the same ranking can come with different odds.",
-      "Scores near zero change little. Scores far from zero are compressed toward the bound without a sharp cutoff. The architecture also normalizes inputs and outputs of sublayers.",
+      "A raw logit is a number that the model turns into probabilities. Gemma 2 applies cap × tanh(logit / cap). Use 30 for the final vocabulary scores and 50 for attention scores. A final score of 60 maps to 30 × tanh(2), about 28.9. The smooth curve keeps the relative order and compresses large gaps.",
+      "The assignment of the cap depends on whether the logits are for attention or output tokens.",
       "route",
       [
         "Raw score",
@@ -66,17 +66,17 @@
         "Probability"
       ],
       [
-        "Start from the layer’s original score before any probability is assigned.",
-        "A smooth function compresses very large positive or negative scores toward a bound.",
-        "Feed the bounded scores into the model’s usual distribution calculation."
+        "Begin with a raw score of 60 in the toy example.",
+        "With cap 30 the result is about 28.9.",
+        "Softmax converts the transformed scores into probabilities."
       ],
       2,
       "§2, Table 1 and logit soft-capping"
     ],
     [
       "Train the published sizes from different amounts of text",
-      "The report describes 2 trillion tokens for the 2B size, 8 trillion for 9B, and 13 trillion for 27B. The mixture is primarily English and includes web text, code and science articles. The tokenizer splits digits and preserves whitespace and can represent unusual strings as bytes. It uses roughly 256,000 entries shared with Gemma 1 and Gemini.\n\nA **tokenizer** selects the reusable pieces from which a text string is built. A time such as “10:30” illustrates why preserving digits and spaces can be useful. The smaller units help keep the representation available when a whole string was rare in training. The vocabulary count is the size of the model’s menu of token types, while the trillion-token totals count visits to pieces throughout the training data. Reusing a frequent token many times increases the latter count without expanding the former.",
-      "The labels 2B, 9B and 27B are shorthand. Table 2 distinguishes embedding weights from the rest, a meaningful difference with a large vocabulary.",
+      "The published recipe uses two trillion training tokens for 2B, eight trillion for 9B and thirteen trillion for 27B. The predominantly English mixture also includes code and scientific text. Its roughly 256,000-entry tokenizer preserves whitespace, splits digits and can fall back to bytes to represent unusual strings.",
+      "Tokenizer rules determine how original text contributes to these token totals.",
       "stack",
       [
         "2T tokens",
@@ -84,17 +84,17 @@
         "13T tokens"
       ],
       [
-        "The smallest reported size trains on two trillion tokens with distillation.",
-        "The middle model uses eight trillion tokens and also learns from a teacher.",
-        "The largest model trains from scratch on thirteen trillion tokens of data."
+        "The 2B run uses 2T tokens.",
+        "The 9B run uses 8T tokens.",
+        "The 27B run uses 13T tokens."
       ],
       3,
-      "§§3.1–3.2, Table 3"
+      "§3.1"
     ],
     [
       "Compare a student trained with and without a teacher",
-      "Table 6 compares two 2B models trained on 500 billion tokens. The score averaged over three benchmarks is 60.3 for training from scratch and 67.7 for distillation from a 7B model. Table 7 checks a different measure for smaller students. For a one-billion-parameter student, validation perplexity falls from 17 to 15 with the teacher.\n\nA fair teaching comparison starts by holding the budget and the student size fixed, then changing the target. Giving both 2B students 500 billion training pieces makes it harder to explain the gain just by saying that one saw more examples. **Perplexity** asks how surprising held-out text is under a model’s probabilities. Lower perplexity means the model tended to place more weight on the pieces that actually followed. The benchmark average asks a different question about tested tasks.",
-      "Perplexity measures average surprise about true text. Its result is separate from the benchmark average, and both are reported ablations rather than the final public 2B model’s scores.",
+      "Compare two 2B models after 500B tokens. From-scratch training reaches 60.3 averaged across three benchmarks. Distillation from 7B reaches 67.7. Table 7 uses validation perplexity instead for a smaller comparison, with a 1B from-scratch model at 17 and its distilled counterpart at 15. Read each pair against the metric used there.",
+      "Distillation and ordinary next-token training can be compared at matched student size and text budget.",
       "fork",
       [
         "500B tokens",
@@ -102,17 +102,17 @@
         "Score 67.7"
       ],
       [
-        "Hold the 2B model size and amount of training text fixed.",
-        "Using ordinary next-token targets from scratch yields a three-benchmark average of 60.3.",
-        "Using probabilities from a 7B teacher raises the reported average to 67.7."
+        "Hold the 2B training budget at 500B tokens.",
+        "The from-scratch model averages 60.3.",
+        "The distilled student averages 67.7."
       ],
       5,
       "§5, Tables 6–7"
     ],
     [
       "Turn a base predictor into a chat model",
-      "The report describes a separate post-training pipeline. Supervised fine-tuning teaches the model to follow conversational examples. A learned reward signal then steers its writing toward preferred behavior. The team also averages weights from several training runs. At use time, special tokens identify who is speaking and tell the model when its turn has ended.\n\nChat training changes what comes after the user asks a question. A raw predictor might continue a dialogue transcript as both speakers. Turn markers teach it to start an assistant response at the right place and end the turn when that response is complete. Fine-tuning uses example replies first, then learned reward preferences help shape candidate replies. In the reported blend of model checkpoints, averaging combines corresponding learned weights, so it differs from letting several assistants each answer and voting on the results.",
-      "A strong base-model score measures a different capability from reliable chat behavior. For example, a correct short completion may still need formatting for a multi-turn exchange.",
+      "A predictive base model can learn from demonstration replies during supervised fine-tuning. Preference-related training can then favor more helpful output, and the report also averages weights from different runs. During use, role and end-of-turn tokens mark who is speaking. Those additions give a chat model a specific response protocol.",
+      "Table 5 describes a separate post-training stage after language pretraining.",
       "flow",
       [
         "Base model",
@@ -120,19 +120,19 @@
         "Chat turns"
       ],
       [
-        "Start with a model that has already learned a distribution over text.",
-        "Use supervised examples and learned feedback to shape its assistant behavior.",
-        "Mark user and model turns explicitly when packaging the next conversation."
+        "Begin with a pretrained predictor.",
+        "Tune it with conversational targets and learned feedback.",
+        "Use turn markers to delimit chat responses."
       ],
       4,
       "§4, Table 5"
     ]
   ],
   "aside": [
-    "Compare target penalties",
-    "If the teacher puts 0.65, 0.25 and 0.10 on three answers, the student loss weights the negative logs of its corresponding probabilities by those three values. A one-token target puts weight one on only the observed answer."
+    "Which probability does each term grade?",
+    "For a teacher of [0.65, 0.25, 0.10], multiply the negative log of each student probability by the corresponding teacher weight. A one-token target leaves only the term for the observed word."
   ],
-  "takeaway": "Gemma 2 improves practical model sizes with richer teacher targets for smaller models and architectural changes that reduce attention cost.",
+  "takeaway": "Gemma 2 teaches a smaller model with a larger one’s chances for several possible next words. It gives the learner more information than the printed answer alone.",
   "evidence": [
     [
       "Metric",
@@ -156,9 +156,9 @@
     ]
   ],
   "everyday": [
-    "How can a tutor grade a fill-in-the-blank?",
-    "Instead of marking only one answer correct, show which words would be most natural and which alternatives still make sense.",
-    "Those graded alternatives are like teacher probabilities. A learner can copy their relative merits."
+    "Can a tutor explain why an alternative answer almost fits?",
+    "A student hears the opening of a sentence and proposes several ways it might end.",
+    "The tutor orders the choices by plausibility, giving the student more feedback than circling the winning answer alone."
   ],
   "tile": [
     "flow",
@@ -168,13 +168,13 @@
       "Student"
     ],
     [
-      "Read the cue before the blank",
-      "Rate plausible alternatives",
-      "Learn the shape of the ratings"
+      "Read up to the blank",
+      "Rate plausible continuations",
+      "Learn from all the ratings"
     ]
   ],
   "check": [
-    "If two plausible continuations were absent from the original book passage, can they still influence distillation?",
-    "Yes. They can receive positive teacher probability for the same prefix, and the student’s training objective incorporates that probability.\n\nFor instance, the passage might continue with “noon” every time in one small training set, but a teacher could still assign weight to “ten” after the same prefix. If the student gives ten almost no chance, it pays some training loss for that mismatch. The teacher’s uncertainty can therefore survive in the smaller model."
+    "Why could 100% on ‘noon’ score worse even though ‘noon’ is the teacher’s first choice?",
+    "The teacher also gave chances to ‘nine’ and ‘ten.’ Claiming complete certainty gives those alternatives zero and makes the student less like its teacher."
   ]
 }

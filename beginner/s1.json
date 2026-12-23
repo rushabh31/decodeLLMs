@@ -1,0 +1,22 @@
+{
+  "start": "A friend asks for the fastest way home. The bridge takes ten minutes and the hill road takes fifteen. There’s a road sign ahead. You start to say “Take the bridge.”",
+  "change": "Wait. The sign says the bridge is closed today. The extra moment gave you time to check a detail that changes the answer. Now you recommend the hill road.",
+  "idea": "A language model writes text a piece at a time. Some models write working notes before giving an answer. The s1 researchers tried making the model write more notes when it would normally finish.",
+  "question": "Would pausing longer help if the model just repeated “ten is less than fifteen”?",
+  "answer": "No. It has to use the extra room to check something useful, like whether the bridge is open.",
+  "visual": [
+    "Choose short route",
+    "Pause to check",
+    "Find closed bridge"
+  ],
+  "why": "Sometimes you catch a mistake just as you’re about to give your answer. Could a computer make a similar correction by writing a few more lines of working?",
+  "finding": "After practising on 1,000 examples, the s1 program got 15 of 30 maths contest questions right. With extra writing encouraged by the researchers’ “Wait” technique, its best reported setting got 17 right.",
+  "limit": "That’s two extra answers on one small exam. More working can also lead a correct answer astray.",
+  "evidence": "paper-3",
+  "cues": [
+    "Where could the bridge check go?",
+    "What stays on the page after “Wait”?",
+    "When must the writer give its answer?",
+    "Check 116 by starting from 20 × 7."
+  ]
+}

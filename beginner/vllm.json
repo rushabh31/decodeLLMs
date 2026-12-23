@@ -1,0 +1,22 @@
+{
+  "start": "You’re taking notes on loose pages. Each page holds four lines. You fill page 2 and the next blank sheet in the pile happens to be page 0.",
+  "change": "Write the fifth line on page 0. On a separate slip, jot down “2 then 0.” A friend can now read all five lines in order, even if the sheets sit in different drawers.",
+  "idea": "A chat program keeps notes while it writes each reply. vLLM gives these notes space in memory a page at a time. The slip that says which page comes next is called a block table.",
+  "question": "With four spaces on each page, how many pages will nine lines need?",
+  "answer": "Three. The first eight lines fill two pages. The ninth starts a new one, leaving three spaces free on it.",
+  "visual": [
+    "Fill four lines",
+    "Find a free page",
+    "Record page order"
+  ],
+  "why": "A chat program needs space for each reply as it grows. Reserving space for a whole essay wastes room when the reply is just “yes.”",
+  "finding": "The vLLM team gave each conversation small blocks of memory as needed and kept a list of where to find them. In their tests the computer handled roughly two to four times as much work per second as the alternatives while keeping waiting times similar.",
+  "limit": "That measures how much work the computer can handle across conversations. A single person might still wait just as long.",
+  "evidence": "paper-3",
+  "cues": [
+    "What grows each time the reply gets longer?",
+    "Follow piece five onto the next free page.",
+    "What can two possible replies share?",
+    "Stop at four, five and nine pieces."
+  ]
+}

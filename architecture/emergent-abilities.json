@@ -1,0 +1,24 @@
+{
+  "title": "What changes when we measure a new scale?",
+  "kind": "chain",
+  "labels": [
+    "Few-shot prompt",
+    "Model checkpoint",
+    "Score answers",
+    "Read across scale"
+  ],
+  "details": [
+    "Worked sums + 13 + 8",
+    "Small to large runs",
+    "Exact answers only",
+    "Compare with baseline"
+  ],
+  "caption": "Every checkpoint receives the same invented arithmetic setup and scoring rule. An increase near the end is meaningful relative to the same task baseline and needs intermediate points to show its shape.",
+  "steps": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "page": 4
+}

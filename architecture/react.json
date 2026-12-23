@@ -1,0 +1,25 @@
+{
+  "title": "What makes Port Vale the next lookup?",
+  "kind": "loop",
+  "labels": [
+    "Museum question",
+    "Request page",
+    "Append observation",
+    "Finish with source"
+  ],
+  "details": [
+    "Which river?",
+    "Kite Museum",
+    "City: Port Vale",
+    "Lark River after hop 2"
+  ],
+  "caption": "The invented city observation joins the prompt and guides the next lookup. The result of that second lookup supplies the river.",
+  "steps": [
+    1,
+    2,
+    3,
+    1
+  ],
+  "page": 2,
+  "bridge": "new observation"
+}

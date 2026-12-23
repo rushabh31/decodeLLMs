@@ -1,0 +1,24 @@
+{
+  "start": "A robot can turn up or down an aisle. Neither turn gives it a point immediately. Only one aisle leads to the parcel shelf.",
+  "change": "Follow the upper route for several moves and remember the turn that sent you there. When it ends at the shelf and earns points, give earlier turns on the route some credit as well.",
+  "idea": "DQN estimates how much reward each move can lead to. This is called an action value. The robot practices by comparing the result of one move with what it expects from the next situation.",
+  "question": "Would a rule that checks only the immediate points know which way to turn at the fork?",
+  "answer": "No. Both turns give zero at first. The useful difference comes after the robot follows the aisle.",
+  "visual": [
+    "Two turns, zero now",
+    "Upper leads to parcel",
+    "Credit the earlier turn"
+  ],
+  "why": "A game move can help long before any points appear. Mnih and colleagues wanted a program to work out which moves deserve credit using only the game screen and rewards.",
+  "finding": "The authors taught a game player to learn from saved moves and from estimates of what it might earn next. It beat two earlier learning programs on all seven tested games. It also beat the typical score of an expert human player on three.",
+  "limit": "The system used a few recent screens at a time. A strategy that depends on much earlier events can need more information than those screens show.",
+  "evidence": "paper-5",
+  "cues": [
+    "Compare the first reward on both routes.",
+    "Reveal more screens. Which way is it moving?",
+    "Change how much next-step points count.",
+    "Move partway from the old guess to the target.",
+    "Compare nearby records with a replay sample.",
+    "Switch games. Read scores on that game’s scale."
+  ]
+}

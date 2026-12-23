@@ -4,13 +4,13 @@
   "title": "STaR: Self-Taught Reasoner Bootstrapping Reasoning With Reasoning",
   "authors": "Eric Zelikman et al.",
   "concept": "Bootstrapped rationales",
-  "headline": "Can a model learn from its explanations?",
-  "intro": "An answer key tells a student which sum is right but gives no worked steps. STaR asks a model to write steps, checks the final answer, and uses the surviving attempts as practice.\nFollow one sum through three roles. The model proposes a possible worked solution, a training data filter checks its ending, and a new model learns from the examples that survived.",
+  "headline": "Can an answer key help a model write its own training explanations?",
+  "intro": "STaR uses known answers to find worked examples for a model. It generates possible working, keeps some of it after an answer check, and trains the next model to produce the selected explanations.",
   "sections": [
     [
       "Write a rationale before the answer",
-      "A rationale is a written explanation of the route to an answer. For 27 + 36, the model might add 7 and 6, write 3 and carry 1, then add the tens and the carry. That route ends at 63. STaR starts from a few worked examples to cue that format, then uses the model to propose rationales for many training questions with known answers.\nWrite 27 and 36 in two columns. Adding the ones gives 13, so the 3 stays in the ones place and the extra ten is carried into the tens place. The tens calculation is now 2 + 3 + 1 = 6. Combine the two resulting digits to read 63. That is the kind of intermediate work a rationale can provide.\nFor a language model, examples appear as text in its current input. A few carefully chosen solved sums can show it how to put steps before a final answer. The remaining questions are drawn from the training set and have known endings but no requirement for a hand-written explanation each.",
-      "The method can use an answer key already present in a training set, plus a small seed of manually supplied rationales.",
+      "First show the model a few examples that contain both working and an answer. Ask it to write a rationale, the reasoning on the page. For 27 + 36, add the ones to get 13. Write 3 in the ones column and carry 1 ten. The tens then total 6, giving 63.",
+      "The working says how the sum gets to its ending.",
       "flow",
       [
         "27 + 36",
@@ -18,15 +18,15 @@
         "63"
       ],
       [
-        "Supply the problem after examples showing what a worked solution looks like.",
-        "Write the intermediate ones and tens operations as an explicit rationale.",
-        "Generate a final answer the procedure can compare with its answer key."
+        "Start with 27 + 36.",
+        "Adding the ones gives 13, so record a carry.",
+        "Add the tens and the carry to get 63."
       ]
     ],
     [
       "Keep examples with the correct ending",
-      "Suppose the model offers 53 because it forgot the carry. The answer-key check rejects that training attempt. If the answer is 63, the rationale and ending survive together as a potential training target. Each iteration makes many such judgments and fits a new model on the successful pairs. Later iterations can generate valid examples for additional problems as the model improves.\nThe procedure tests a generated ending before it builds the training record. For our sum, keep “7 + 6 = 13, carry 1, tens 6” if it concludes with 63. Throw out “7 + 6 = 13, tens 5” if it concludes with 53. The next model learns to predict the entire kept explanation and the answer given the original problem.\nThis is supervised fine-tuning, a training pass that changes a pretrained model’s learned numerical weights using specific desired outputs. In this case, the answer key helps choose those outputs and the model itself supplies the intermediate text.",
-      "The filter tests the answer. It can accidentally accept a faulty rationale ending in the right answer, especially with multiple choice.",
+      "Compare each candidate’s last number with the answer key. A reply ending at 53 fails the test. A reply ending at 63 can supply its whole text as a practice target. The answer alone cannot tell you whether that reply correctly handled the carry, so a lucky explanation can also pass.",
+      "The quick check grades the ending of an attempt.",
       "filter",
       [
         "Drafts",
@@ -34,31 +34,31 @@
         "Keep 63"
       ],
       [
-        "Generate a reasoning trace and final answer for each attempted training example.",
-        "Compare the returned final value with the training question’s provided correct answer.",
-        "Retain the full trace only when its concluding answer passes the check."
+        "Read the proposed workings and answers.",
+        "Use the known 63 as the answer key.",
+        "Keep passing explanations as practice material."
       ]
     ],
     [
       "Use the answer as a temporary hint",
-      "A model that always fails with carries would never produce passing examples of that kind. STaR can show the correct answer, 63, as a hint and ask the model to explain how to arrive at it. If a returned rationale passes the answer check, it can join the training set. During training on that rationale the input again contains the question without the answer hint.\nGive the failed attempt access to the known ending only while it is being rewritten. The hint supplies a target for the explanation. A useful new rationale can infer that the tens digit is 6 because a carry was missing. A weak one can assert the ending and invent some steps after the fact. The answer filter cannot distinguish those cases on its own.\nNow picture the final training pair. On the input side there is “27 + 36” with its normal demonstration context. On the output side there is the reconstructed explanation and 63. Removing the hint from the input teaches the model to predict the answer on unseen problems where a key is unavailable.",
-      "This variant is called rationalization. It turns some incorrect attempts into supervised practice using known answers from training. Test prompts are given without that help.",
+      "The algorithm also makes a second attempt with 63 supplied as a hint. If the unhinted answer passed, keep it. If it failed and the hinted version passed, the selected rationale can recover that training example. The next learner receives the original question and is taught to write the selected rationale and answer without being given the hint in the input.",
+      "The hint helps create a target, while the learner sees the original question.",
       "flow",
       [
-        "Failed sum",
-        "Hint 63",
-        "Train trace"
+        "Addition",
+        "Both attempts",
+        "Select trace"
       ],
       [
-        "Identify a training problem whose initial generated answer failed the filter.",
-        "Reveal the target only while asking the model to generate a repair.",
-        "Train from the new rationale paired with the original unhinted question."
+        "Make an unaided attempt on the original sum.",
+        "Also generate a try using the known answer as a hint.",
+        "Select a passing hinted attempt only if the unaided one failed."
       ]
     ],
     [
       "Refresh the data every round",
-      "Figure 1 shows two routes feeding examples into the next round. First come rationales found without hints. Then rationalization produces some for the remaining failures. In Algorithm 1, the latest model supplies proposals, while supervised fine-tuning for each round starts again from the original pretrained weights. The current examples therefore teach the next model without accumulating the effects of successive fine-tuning runs.\nThe outer loop creates new data by running the most recent trained model. Inside it, the fine-tuning pass changes weights using that round’s selected data. Imagine that the first pass can solve simple sums and its successor can also handle carries. The second pass generates both types of practice for another copy of the original model. It is the newly acquired examples that carry progress across rounds, while the starting checkpoint still contains the same pretrained weights.",
-      "The recipe alternates inference to create supervision with training to change weights. It relies on enough useful initial reasoning to start bootstrapping.",
+      "At each iteration the newest model proposes the next dataset. Fine-tuning uses a fresh copy of the original pretrained checkpoint. Algorithm 1 generates both kinds of attempts for all items. Its filter accepts unhinted successes and uses the hinted generation only for initial failures where that generation passes. The successful examples carry information from the recent model into training without making the next model simply continue its optimizer history.",
+      "Algorithm 1 separates the proposal model from the starting weights of each fine-tuning round.",
       "loop",
       [
         "Generate",
@@ -66,17 +66,17 @@
         "Fine-tune"
       ],
       [
-        "Use a small pool of demonstrations plus the latest model to generate traces.",
-        "Check answers and optionally repair failed problems using the known target answer.",
-        "Fine-tune a fresh copy of the pretrained model on this round’s examples."
+        "Generate unhinted and hinted rationales with the latest model.",
+        "Keep a valid hinted rationale only for an initial failure.",
+        "Use selected targets to train another copy of the base checkpoint."
       ],
       4,
-      "§3.2–3.3, Algorithm 1"
+      "§3.2, Algorithm 1"
     ],
     [
       "Why a solved problem can still be noisy",
-      "With five possible answers, an uninformed guess is right about one time in five. A plausible explanation could therefore survive by luck. Adding a hint makes it easier to find useful explanations but can also encourage post-hoc justifications. The arithmetic experiments can examine explicit calculation steps, whereas commonsense explanations are harder to verify automatically from their conclusion.\nSuppose every answer has five options. A random guesser can choose the correct option in about 20 of 100 trials on average, even when its explanatory text is useless. Some of its confident explanations therefore survive. Using a checked arithmetic step, a verified claim, or a separate annotation could help distinguish stronger explanations, but each adds a resource that basic STaR does not require. The attraction of this procedure is that correct answers already available in a dataset can still produce a useful training signal.",
-      "STaR’s selection signal can improve end answers while leaving explanation fidelity uncertain. The authors separately consider how people judge the rationales.",
+      "A guess across five choices has one chance in five of matching the key. A response that guessed right can carry an incorrect explanation into the training data. Answer hints also allow a plausible justification written after seeing the result. Arithmetic provides explicit intermediate moves to check. Commonsense tasks are harder to grade at those boundaries.",
+      "Final-answer filtering increases the rate of correct endings. Rationale correctness needs additional evidence.",
       "fork",
       [
         "Correct key",
@@ -84,17 +84,17 @@
         "Lucky trace"
       ],
       [
-        "An answer key accepts one value or chosen option as correct.",
-        "A reliable derivation is one way to produce that accepted conclusion.",
-        "A guess with a polished explanation can pass the same final check."
+        "Compare the final answer with the key.",
+        "Notice when a plausible step could still be false.",
+        "Use a separate check to evaluate the written reasoning."
       ],
       7,
       "§4.4"
     ],
     [
       "Compare the GPT-J training variants",
-      "On the CommonsenseQA development set, directly fine-tuned GPT-J reached 60.0% accuracy. STaR without rationalization reached 68.8%, and with rationalization reached 72.5%. The final model using rationalization trained on examples covering 86.7% of the training set. The result compares complete training procedures that can differ in both example composition and supervision type.\nThe direct baseline learns to output the answer label from the question. The STaR runs learn to output both an explanation and the final label when producing a successful answer. Development accuracy measures a held-aside partition, so it can compare the final behavior of those procedures on questions that were not in the training pairs. The coverage percentages report the fraction of training questions with a passing generated trace. A larger coverage is an opportunity to practice more kinds of problems, rather than another accuracy score.",
-      "The benchmark checks answer choice. Its scores cannot establish that all generated rationales correctly describe their corresponding reasoning.",
+      "On CommonsenseQA development, GPT-J direct fine-tuning gives 60.0%, STaR without rationalization gives 68.8%, and the version with it gives 72.5%. The final rationalizing recipe covers 86.7% of the training items, including accepted rationales with and without hints. Coverage describes which training prompts contributed, while development accuracy grades new answers.",
+      "Table 1 measures complete fine-tuning recipes and records different properties separately.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "With hints"
       ],
       [
-        "Directly fine-tuned GPT-J scored sixty percent on the development set.",
-        "STaR without the extra repair step scored sixty-eight point eight percent.",
-        "STaR including rationalization scored seventy-two point five percent on the same split."
+        "Ordinary fine-tuning reaches 60.0%.",
+        "STaR without hints reaches 68.8%.",
+        "STaR with rationalization reaches 72.5%."
       ],
       7,
       "§4.4, Table 1"
     ],
     [
       "Can practice reach harder sums?",
-      "On n-digit addition the paper tracks accuracy by difficulty across rounds. Easy sums can enter the training data first, while longer sums remain absent when no attempt reaches the right answer. Hinted repairs can supply examples at a difficulty the unhinted model would rarely solve. The training signal can then include carries spanning more positions.\nA curriculum is an order in which examples become available for learning. In this case it can emerge from the filter. Early in training, simple sums are more likely to pass and fill the practice set. If the model keeps missing every multiple-carry example, it can keep training without seeing any valid traces of that kind. Providing the target temporarily can produce some usable examples at the missing difficulty level. The later unhinted test checks whether the model learned to handle that new pattern.",
-      "A checked answer key and tractable target-conditioned explanations help this process. Tasks with ambiguous answers need another filtering criterion.",
+      "An easy one-carry problem may enter a training round before anything with two carries. If longer sums keep failing, the accepted dataset stays skewed toward simpler examples. A temporary answer hint can supply a rationale for some of the harder cases, changing the curriculum the next model actually sees.",
+      "Figure 4 tracks how arithmetic accuracy changes across difficulty levels and rounds.",
       "grid",
       [
         "Small sums",
@@ -127,19 +127,19 @@
         "Retry"
       ],
       [
-        "Start with sums that a model can already solve often enough to learn from.",
-        "Use correct-answer hints to propose additional worked examples at higher difficulty.",
-        "Return to unhinted generation to see whether training improves independent performance."
+        "The easy examples can enter early.",
+        "A longer sum asks for more intermediate carries.",
+        "Rationalization can produce practice examples from previously missing difficulty levels."
       ],
       6,
       "§4.3, Figure 4"
     ]
   ],
   "aside": [
-    "What does the filter save?",
-    "An example that verifies 27 + 36 = 63 supplies input 27 + 36 and a target containing both the rationale and 63. The check selects the whole sample using only its final answer."
+    "What exactly does an accepted record contain?",
+    "The learner’s input is 27 + 36. The target contains the generated rationale and 63. The answer key filters the entire target by checking its final number, without separately grading each line."
   ],
-  "takeaway": "STaR turns answer-checked model rationales into training examples and uses hints on failed training problems to broaden the practice set.",
+  "takeaway": "STaR turns some of a model’s own explanations into teaching material. A checked ending helps choose examples, and a temporary hint can rescue some hard ones.",
   "evidence": [
     [
       "Metric",
@@ -168,9 +168,9 @@
     ]
   ],
   "everyday": [
-    "Can an answer key help build a study sheet?",
-    "A pupil writes a worked answer, checks the ending and adds the passing example to a study sheet. When stuck, they use the key to reconstruct one route.",
-    "The next practice run uses the worked solutions to learn how to solve new problems without any hints."
+    "Could students create a worked-solution bank from an answer key?",
+    "They write their steps, then compare each ending with the key.",
+    "For sums nobody solved, a hint can lead to a new proposed explanation. A teacher still checks the steps before treating them as a model."
   ],
   "tile": [
     "loop",
@@ -180,13 +180,13 @@
       "Practice"
     ],
     [
-      "Write a worked solution",
+      "Try writing the calculation",
       "Check its final answer",
-      "Study the surviving attempts"
+      "Practice on the passing examples"
     ]
   ],
   "check": [
-    "A model explains a correct multiple-choice option using an incorrect fact. Would the basic STaR filter catch it?",
-    "It would accept the sample if the final option matches the key. Checking intermediate claims would require another source of supervision or verification.\nFor instance, the model could pick the correct animal and then justify it using a habitat fact about a different species. That still produces a matching option. If the explanation is going to serve as reliable instructional text, inspect the intermediate factual claims independently, not just the option letter."
+    "If the explanation reaches 63 with an incorrect carry, will the quick check catch it?",
+    "No. It looks at the last number. A check of the work would need to read the carry step as well."
   ]
 }

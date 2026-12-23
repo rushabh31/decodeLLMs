@@ -1,0 +1,22 @@
+{
+  "start": "A travel handbook says dinner costs up to $30 are covered. You spend $25 and come home the same day. How much will you get back?",
+  "change": "A later page says day trips have a $20 limit. Check the itinerary to confirm you came back that night. The special rule applies, so the company pays $20. You cover the remaining $5.",
+  "idea": "LongBench v2 is an exam for programs that read long documents. A useful answer may require joining facts from several pages. Finding a sentence about dinner is only the beginning.",
+  "question": "If you stayed overnight and only the general limit applied, would you get $30?",
+  "answer": "You would get $25. The limit tells you the most the company pays. Your receipt is for less.",
+  "visual": [
+    "Dinner costs $25",
+    "Day-trip limit $20",
+    "Get $20 back"
+  ],
+  "why": "Reading a long policy means more than finding the page that mentions dinner. An exception buried much later can change the answer.",
+  "finding": "The team made a test of questions about long documents. GPT-4o got 46% right when asked for a direct answer. Asking it to work through the problem before choosing raised that score to 51.4% in the reported comparison.",
+  "limit": "The extra work helped on average. Almost half the questions still went wrong.",
+  "evidence": "paper-3",
+  "cues": [
+    "What changes on a day trip?",
+    "Which amount goes back to the traveller?",
+    "Which clue tells you the exception applies?",
+    "Can you see piece seven with ten pieces kept?"
+  ]
+}

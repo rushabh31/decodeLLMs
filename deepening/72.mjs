@@ -7,11 +7,11 @@ export default {
   sections:[
     {
       heading:'Give a cross-file clue an address in the prompt',page:7,ref:'§3.2.2 · Figure 4',
-      text:"Repo-level infilling labels the repository and individual filenames before listing the target file and its gap. In an invented recipe app, two files define portions with different units. The missing line imports one function that returns grams. Follow the formatted prompt to see why the path and the source content together give a better clue than two unlabelled definitions.\nWatch how the labeled files keep the two definitions apart. Before using one of them, read the expected unit at the target call site. The grams helper only resolves the gap when the surrounding code actually needs a mass.",
+      text:"Two recipe modules define portions, one giving serving counts and one returning grams. The repository prompt includes paths and contents before the target gap. The import path lets the model associate the missing call with the right definition rather than treating two similar function names as interchangeable.",
       figure:{
         label:'Prompt stage',min:1,max:4,step:1,value:2,h:236,
         alt:'A repository header opens into a set of labeled files before an arrow links the compatible helper to the missing line.',
-        note:'The figure paraphrases the special-token structure. The real model reads a flat sequence of tokens.',
+        note:"The two recipe modules illustrate Figure 4’s filename-aware formatting.",
         draw(v,g){
           let s=g.tag(320,38,'Repository: recipe app','#e5d9fb','#4935a0',349,47,24);
           [['mass.py','returns grams'],['servings.py','returns count']].forEach(([file,relation],i)=>{
@@ -26,46 +26,62 @@ export default {
           return ['The repository marker names the project whose files will follow.','A file marker labels mass.py. A helper there returns grams.','A different marked file defines portions by serving count.','The target’s surrounding code asks for mass. Use the helper with a source filename and matching units.'][v-1];
         }
       },
-      after:'File separators retain scope when many definitions share similar names. Format can make the evidence available without ensuring the model uses it correctly.'
+      after:"The marker preserves where each declaration lives. The reconstruction still needs to import the appropriate path and use its output convention."
     },
     {
       heading:'Distinguish training length from a later context setting',page:7,ref:'§3.2.2 · Repo-Level Pretraining',
-      text:"The technical report describes 8,192-token file training, 32,768-token repository training, and a YaRN configuration that supports up to 131,072 positions. These numbers refer to different stages and do not imply that every model saw 128K-token training examples. In a toy project where a required helper is 50,000 positions back, only the last window can include it, and retrieval accuracy still has to be evaluated.\nSeparate “saw inputs of this size during training” from “can accept inputs of this size at use time.” A configuration that extends the latter lets a distant helper enter the prompt. It still needs a task-specific check of successful retrieval.",
+      text:"The report uses 8,192 positions for file-level training and 32,768 for repository-level training. A YaRN setting supports up to 131,072 positions later. A toy hint 50,000 positions away cannot fit in the first two windows.\n\nThe context setting is an available input length, not a count of examples originally used at that length. Actual performance depends on whether the model finds a relevant distant clue.",
       figure:{
         label:'Context configuration',kind:'trace',names:['File train','Repo train','YaRN'],
         frames:[[8192,null,null],[8192,32768,null],[8192,32768,131072]],
-        captions:['File-level training uses an 8,192-token context.','Repository pretraining extends the available span to 32,768 tokens.','The YaRN configuration supports up to 131,072 tokens, including the toy distant helper.'],
-        note:'The numbers describe window settings. They are not measurements of how accurately information is used at every distance.'
+        "captions": [
+          "File-level training uses 8,192 tokens.",
+          "Repo training uses 32,768 tokens.",
+          "The later YaRN configuration supports 131,072 positions."
+        ],
+        note:"The three lengths refer to different stages in the report."
       }
     },
     {
       heading:'Reject a syntactically valid but behaviorally wrong answer',page:8,ref:'§4.1 · Multilingual verification sandbox',
-      text:"The post-training pipeline can generate tests, execute a candidate in an appropriate language environment, and compare its output to expected behavior. Suppose an invented function should keep repeated menu items but an answer silently deduplicates them. A syntax check and an ordinary distinct-item test both pass. Executing a duplicate case reveals the error so this candidate need not be selected as a good instruction example.\nCheck why the second case passes. Its distinct items never trigger the behavior the wrong program changes. A duplicate case exercises the gap between parsing the program successfully and satisfying the user’s request for preserving repetitions.",
+      text:"A function should retain repeated menu entries. A candidate passes syntax and a list of distinct items, then silently removes duplicates. An executed duplicate test checks the intended behavior without relying on how plausible the code looks.\n\nPost-training data selection can use this concrete failure to discard the candidate, provided the expected output is sound.",
       figure:{
         label:'Verification stage',kind:'tokens',names:['Syntax','Distinct','Duplicate','Keep'],
         frames:[[2,0,0,0],[2,2,0,0],[2,2,3,3]],
-        captions:['The code parses and is runnable in the language environment.','A distinct-input test happens to agree with the expected output.','The repeated-input test fails and the example requires repair or exclusion.'],
-        note:'Execution provides better behavioral evidence than parsing alone, while the quality of test generation still matters.'
+        "captions": [
+          "The proposed code passes syntax validation.",
+          "A distinct-item test does not distinguish the behavior.",
+          "A duplicate test exposes the wrong deduplication."
+        ],
+        note:"The menu function and tests are invented."
       }
     },
     {
       heading:'Watch a stronger suite expose a near-miss',page:10,ref:'§6.1 · HumanEval+ and MBPP+ setup',
-      text:"The report discusses EvalPlus variants that expand the original test suites. In an invented sort task a program works for the three original examples, all positive integers. A fourth test includes negative entries and reveals that the proposed solution sorted by absolute value. Increasing coverage can reduce measured pass rates because it improves the ability to distinguish a plausible completion from the intended one.\nWhen the fourth test uses negative numbers, the metric changes because the check now probes a condition absent from the first three examples. The source code and original passes are the same. The evaluation is stronger because it measures another behavior.",
+      text:"A sorting candidate handles three positive lists but sorts by absolute value. An expanded test with negative entries breaks it. EvalPlus-style larger suites offer more chances to expose a similar wrong assumption.\n\nA stronger suite can lower measured pass rates while improving the accuracy of the test criterion. Both candidate code and expected behavior stayed the same in the toy case.",
       figure:{
         label:'Tests visible',kind:'tiles',names:['Passed','Failed'],
         frames:[[1,0],[3,0],[3,1]],
-        captions:['One happy-path case accepts the absolute-value sort.','All three basic cases are positive and still pass.','An extra case with negative values reveals the mistaken sort key.'],
-        note:'The invented counts illustrate a stricter evaluation. The report compares original and expanded suites for real benchmark problems.'
+        "captions": [
+          "Start with one passing input.",
+          "Three positive inputs all pass.",
+          "Add a negative input that exposes the resulting failure."
+        ],
+        note:"The positive and negative tests are invented."
       }
     },
     {
       heading:'Test exact match and functionality side by side',page:11,ref:'§6 · Code Completion',
-      text:"The report describes several infill and repository benchmarks that score a completion by exact match, and uses execution accuracy on SAFIM. Imagine a correct call written with a named parameter in one candidate and its positional equivalent in another. They agree when executed for the checked inputs, but the string-based score credits only one. Knowing the metric is necessary before comparing values from two columns.\nFor each candidate, ask which question a metric answers. The static comparison checks its text against a known answer. The execution comparison checks behavior on chosen cases. Both can help diagnose completion quality when interpreted together.",
+      text:"A named-parameter call and a positional call can perform the same operation on the test inputs. Only the reference spelling matches exactly. Another completion can disagree in both form and behavior.\n\nCheck whether a benchmark compares literal output or executes programs. SAFIM in the report uses pass@1 for algorithmic and control-flow infill and exact match for API calls. Read the settings before comparing their measured rates.",
       figure:{
         label:'Candidate checked',kind:'tiles',names:['Literal','Functional'],
         frames:[[0,1],[1,1],[0,0]],
-        captions:['The equivalent positional call differs from the reference string and executes correctly.','The exact reference candidate satisfies both toy checks.','An incorrect argument order fails execution and also differs from the saved reference.'],
-        note:'The diagram compares possible judging methods. Individual benchmarks may include their own normalization and execution rules.'
+        "captions": [
+          "A variant can pass execution while missing exact match.",
+          "The reference spelling passes both checks.",
+          "A wrong call fails both."
+        ],
+        note:"These equivalent-call and wrong-call outcomes are illustrative."
       }
     }
   ]

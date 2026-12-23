@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"Same first answer, different ranking quality",
       page:4,ref:"§3.2 · Retrieval",
-      text:"Both of our invented archive searches return a relevant ramp repair report at rank one. Each should also return a second relevant report. Move that second report down the list. Reciprocal rank remains one because the first relevant result is unchanged. Normalized discounted cumulative gain, the paper’s retrieval headline metric, declines because it gives additional useful results less credit at later ranks.\nReciprocal rank is one divided by the first relevant rank, which is fixed at one here. The discounted gain uses the ranks of both relevant results. That second result is why only one of the displayed bars shrinks when its position changes.",
+      text:"Both toy search lists return a useful document first. Move the second useful result from rank two down the list. Reciprocal rank remains 1 because the first relevant rank does not change. Discounted gain falls because the second relevant result arrives later.",
       figure:{
  label:'Second match rank',min:2,max:6,step:1,value:4,h:271,
  alt:'The second of two relevant documents moves through six ranks while reciprocal rank stays fixed and normalized discounted gain falls.',
- note:'Toy binary relevance. All six positions are within the benchmark’s top-ten cutoff and rank one is always relevant.',
+ note:"The toy uses two binary relevant results and holds the first at rank one.",
  draw(v,g){
   const d=(1+1/Math.log2(1+v))/(1+1/Math.log2(3));
   let svg=g.text(320,28,'Two useful documents in a ranked list',25);
@@ -21,11 +21,11 @@ export default {
  },
  readout(v){const d=(1+1/Math.log2(1+v))/(1+1/Math.log2(3));return 'The second useful result is at position '+v+'. Normalized discounted gain is '+d.toFixed(3)+', while reciprocal rank is still 1.';}
 },
-      after:"With two binary relevant items, the ideal sum is 1 + 1/log₂(3). At ranks one and four, the actual sum is 1 + 1/log₂(5), or about 88 percent of ideal."
+      after:"The first measure rewards the ability to find one useful passage quickly. The other also rewards more relevant passages near the top, which matters when a user needs both reports."
     },
     {heading:"When a neighbor becomes a translated pair",
       page:3,ref:"§3.2 · Bitext mining",
-      text:"For the English “ramp is shut,” consider three foreign notices after encoding. The true translation has cosine similarity 0.80, while a near-topic sentence about repairing a ramp has 0.78. Small model changes can flip those neighbors without changing the qualitative topic cluster. Bitext mining asks whether the model identifies equivalent text across languages. It therefore measures a sharper kind of alignment.\nA topical neighbor may mention the same ramp without translating the closure notice. F1 in the paper combines how many proposed pairs are right and how many of the known right pairs were found. Good topical similarity can improve neither if it selects the wrong counterpart.",
+      text:"Retrieve a translation of “ramp is shut.” Begin with cosine 0.80 for its translation, 0.78 for a repair report and 0.12 for unrelated text. Bring the topically related report to 0.83 and it outranks the actual translation. In the final example the true translation climbs to 0.87 and wins again.",
       figure:{
   "kind": "bars",
   "label": "Toy translation matches",
@@ -52,17 +52,17 @@ export default {
     ]
   ],
   "captions": [
-    "The real translation narrowly ranks first in an invented search across three notices.",
-    "A similar idea about ramp repair overtakes the translation under another embedding.",
-    "Improving translation alignment puts the exact equivalent first again."
+    "The translation leads the topical match by 0.02.",
+    "The topical report overtakes the translation.",
+    "A higher translation score restores the correct match."
   ],
-  "note": "Toy cosine scores. Main benchmark metrics are calculated from matched pairs across complete datasets."
+  "note": "The similarities are invented and show which candidate ranks first."
 },
-      after:"The benchmark reports F1 for bitext mining. That score rewards recovering true translation pairs while also discouraging incorrect matches selected from the candidate pool."
+      after:"Bitext mining grades finding correct pairs, rather than whether the matching text shares the topic. F1 balances restoring known translations with avoiding false proposed pairs."
     },
     {heading:"Why a trained classifier can read a muddled cluster",
       page:3,ref:"§3.2 · Classification and clustering",
-      text:"Imagine red and blue ticket categories form two vertical columns with frequent coordinates at the top and bottom. A linear classifier can learn that the x-coordinate identifies the category. A clustering method driven by distance can instead group all top tickets and all bottom tickets, especially if their vertical separation is large. Both see the same geometric map but have different supervision and objectives.\nThe point positions are unchanged when you switch to the supervised result. What changes is the criterion used to separate the groups. The classifier has private access to examples of the desired category boundary during training, whereas the clustering step only uses the distances.",
+      text:"Place door issues and leaks in two vertical columns. If the top and bottom clusters are far apart, distance-based clustering can group by vertical position. A classifier trained on category labels learns that the horizontal coordinate carries the desired split.",
       figure:{
   "kind": "grid",
   "label": "Inspect the geometry",
@@ -103,21 +103,21 @@ export default {
     ]
   ],
   "captions": [
-    "An unsupervised horizontal partition might group both categories that occur near the top.",
-    "The bottom row of embeddings also contains one category on each side.",
-    "A classifier with category labels can use the left and right columns instead."
+    "Start with a row of neighbors in the fixed geometry.",
+    "Distance can complete a horizontal grouping.",
+    "Labeled examples let the classifier learn the vertical categories."
   ],
-  "note": "Numbers identify group assignments for the same fixed points. Clustering groups by top and bottom in the first two frames. Label-based classification groups by left and right in the last frame.",
+  "note": "The grid stands in for an invented two-dimensional embedding space.",
   "rows": [
     "Top",
     "Bottom"
   ]
 },
-      after:"MTEB fits a lightweight logistic classifier on labeled embeddings for classification and uses minibatch k-means for clustering. The difference tests distinct properties of the same representation."
+      after:"Neither method receives new vectors when the grouping changes. The supervision and objective tell the methods which boundary to choose."
     },
     {heading:"Why task-weighted and dataset-weighted summaries differ",
       page:5,ref:"Table 1 and §4.2 · Aggregation",
-      text:"Suppose a miniature benchmark has three retrieval datasets scoring 40, 50 and 60, plus one summarization dataset scoring 90. A dataset average is (40 + 50 + 60 + 90) ÷ 4 = 60. Averaging the retrieval mean of 50 equally with the summarization mean of 90 gives 70. The benchmark’s average across English datasets is affected by the number of datasets in each group.\nThe summarization score contributes one quarter of the first aggregate because it is one of four datasets. It contributes half of the second because it represents one of two tasks. An average can favor the same model less when that assignment of importance changes.",
+      text:"Three retrieval datasets give 40, 50 and 60. A summarization dataset gives 90. The average of all four values is 60. If each task receives one vote, first average retrieval to 50 and then combine 50 and 90 into 70.",
       figure:{
   "kind": "bars",
   "label": "Two summaries",
@@ -144,17 +144,17 @@ export default {
     ]
   ],
   "captions": [
-    "The retrieval group averages fifty and the single summary dataset scores ninety.",
-    "Treating each of four datasets equally gives the aggregate sixty.",
-    "Treating the two task groups equally instead gives seventy."
+    "Read per-task scores 50 and 90.",
+    "Weighting all four datasets equally gives 60.",
+    "Equal weight for the two tasks gives 70."
   ],
-  "note": "Numbers are invented. The empty aggregate in the first frame is a reveal, not a score of zero."
+  "note": "The four values illustrate dataset- versus task-weighted averages."
 },
-      after:"Compare aggregation rules before using a cross-task average to pick a system. Deployment traffic can make a custom weighted score more informative than either generic average."
+      after:"The summarization number gets one quarter of the dataset average but half of the task average. Choose the aggregation that expresses the relative importance intended for the report."
     },
     {heading:"The best multilingual result can depend on the language pair",
       page:8,ref:"§4.3–4.4 · Figure 5",
-      text:"Figure 5 breaks results into language pairs or languages rather than reducing them to one number. A translated archive search might work well between English and French, while the index for another language returns many topic matches instead of equivalent notices. A multilingual label should prompt you to inspect the relevant directional comparisons, not assume balanced performance. The paper notes strong bitext mining by LaBSE and more mixed results on other tasks.\nIf English–Polish notices are central to the archive, the weaker average model could still be the right choice if it wins on that pair. The relevant comparison becomes clearer when the other language columns disappear in the final stage of this invented figure.",
+      text:"One toy embedding model scores 0.86 for English–French and 0.59 for English–Polish; a second gives 0.78 and 0.71. Keeping only the Polish column changes the preferred model. Figure 5 breaks down multilingual results and the paper reports strong bitext mining for LaBSE.",
       figure:{
   "kind": "grid",
   "label": "Toy language-pair scores",
@@ -202,17 +202,17 @@ export default {
     ]
   ],
   "captions": [
-    "An overall strong model can still be weak on one language pair.",
-    "Compare a second model that raises the lowest score at a cost elsewhere.",
-    "Choose by the pairs the archive actually serves, alongside cost and task coverage."
+    "The first model leads on the first pair.",
+    "The second model improves on the Polish pair.",
+    "Holding only Polish gives 0.59 versus 0.71."
   ],
-  "note": "Invented scores illustrate why Figure 5 reports results by language and pair.",
+  "note": "The pair-level values are invented examples, separate from Figure 5’s measurements.",
   "rows": [
     "Model A",
     "Model B"
   ]
 },
-      after:"Performance by language, throughput and embedding dimension are independent deployment choices. A multilingual reranker can cost more than a direct nearest-neighbor query as well."
+      after:"An average can hide the comparison that actually matches an archive’s language pair. Inspect direction and language coverage before picking an index."
     }
   ]
 };

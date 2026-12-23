@@ -1,0 +1,22 @@
+{
+  "why": "A search result may express your clues in different words, but reading every passage from scratch for every query takes time. ColBERT asks whether it can reuse earlier reading and still match each clue closely.",
+  "start": "You want a pair of waterproof hiking boots. A shop card says ‘sealed boots for the trail.’ It uses different words but might describe the right pair.",
+  "change": "Take one requested clue at a time. Match waterproof to sealed, hiking to trail, and boots to boots. Give each clue credit for its best match. A card about hiking sandals would lose a strong match for the requested footwear.",
+  "idea": "ColBERT scores a document by giving each search clue its best matching piece of the document. This final comparison is called late interaction. The search words and the document words get their own representations before they are compared.",
+  "question": "If one word on a card is a good match for two search clues, must you throw one match away?",
+  "answer": "No. Each clue can choose its best match independently. Both can point to the same document piece.",
+  "visual": [
+    "Waterproof hiking boots",
+    "Sealed · trail · boots",
+    "Add three best matches"
+  ],
+  "finding": "The authors stored separate word records for each document before the search. In their test that re-ordered 1,000 candidate passages, ColBERT took 61 milliseconds versus 10,700 for a model that read each query and passage together, with slightly lower ranking quality.",
+  "limit": "The time comparison starts with a prepared list and a stored index. Storing many word records costs more space than storing one summary per passage.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which text can be prepared before a search?",
+    "Read the strongest match in each row.",
+    "Compare one stored summary with many clues.",
+    "When does ‘sealed’ beat the old match?"
+  ]
+}

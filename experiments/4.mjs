@@ -1,9 +1,9 @@
 export default {
-  heading:'Try writing a span-corruption target',
-  text:"In the invented line below, the final blank always hides “platform five.” Change how many words beginning at “morning” belong to the first blank. Treat each displayed word and each sentinel marker as one token.\n\nMove the first blank from one word to three. Watch which words move from the original row into the target row. The second gap stays fixed, and the recovered words always follow the sentinel that identifies their gap. This lets you check target length without needing to know how a real tokenizer would split “platform.”",
+  heading:"Write the reconstruction as the first gap grows",
+  text:"“Morning train arrives at platform five” has two gaps. The second always hides “platform five.” The first hides one, two or three words. Count the hidden words after A and B in the answer, then add the three markers, including C at the end.",
   figure:{
     label:'First blank length',min:1,max:3,step:1,value:2,h:229,
-    alt:'A mask widens over the first phrase and its missing words appear alongside sentinels in the target row.',
+    alt:"Expanding the first removed span puts more words behind A, with the second span and the closing sentinel unchanged.",
     draw(v,g){
       const {text,rect,tag}=g
       const words=['morning','train','arrives','at','platform','five']
@@ -16,7 +16,7 @@ export default {
         +text(320,208,`${v+5} target tokens including three sentinels`,21)
     },
     readout:v=>`The first sentinel introduces ${v} missing ${v===1?'word':'words'}. The target contains ${v+5} tokens.`,
-    note:'A and B mark missing spans. C marks the end of the target.'
+    note:"A and B identify the first and second spans in this toy row. C closes the final span."
   },
-  after:"Each blank keeps the same identifier even when its length changes. The decoder can predict the missing content without repeating the visible words.\n\nAt length one, the target contains one word from the first span, two from the second and three sentinels. At length three, it has two additional words but still three sentinels. Changing span length and changing the number of spans therefore affect the target differently. That distinction matters when the authors try to save training work without removing the supervision from the missing words."
+  after:"A first gap of one word uses six slots in the answer. A first gap of three words uses eight. The number of markers stays at three. Adding a whole new gap would also need another marker."
 }

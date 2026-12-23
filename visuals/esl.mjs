@@ -153,7 +153,7 @@ const part9 = [
   return text(320,32,labels[v-1],23)+plot+text(320,218,['Partial fit and rug marks','Each split divides one existing region','Mixing both classes raises impurity','The smallest error is not at either end','Remove an extra split','Sweep false- and true-positive rates'][v-1],21)
  },
  readout(v){return ['Rug marks show where the observed predictor lies.','A second split only divides its parent region.','Impurity is low in pure nodes and high near an even mix.','Use held-out cases to choose tree complexity.','A pruned tree drops weak branches and keeps useful partitions.','A cutoff sweep changes both the true-positive and false-positive rates.'][v-1]},
- note:'Schematic views of Figures 9.1–9.6. No original spam-error values or predictor coordinates are encoded.'
+ note:"Schematic of Figures 9.1–9.6. Track what changes as the algorithm splits a region, prunes a subtree or grades it. The point positions and performance plots are illustrative."
 },
 {
  section:9,refs:[["9.7",338],["9.8",338]],h:217,label:'Peels applied to the candidate box',min:0,max:3,step:1,value:1,
@@ -164,7 +164,7 @@ const part9 = [
    +blue.map(([x,y])=>circle(x,y,7,'#285db5')).join('')+pink.map(([x,y])=>circle(x,y,7,'#b52e62')).join('')
    +text(320,201,'A smaller box can improve concentration',22)},
  readout(v){const p=[[73,65],[120,119],[158,139],[432,70],[528,120],[556,148],[349,95],[256,91],[278,105],[310,71],[335,110],[368,128],[301,138],[269,122]],a=p.map(([x,y],i)=>x>=56+48*v&&x<=584-48*v&&y>=47+4*v&&y<=166-4*v?i:-1).filter(i=>i>=0);return 'This toy box retains '+a.length+' cases, with '+a.filter(i=>i>=7).length+' target cases.'},
- note:'Schematic of PRIM peeling and the size-versus-mean tradeoff in Figures 9.7–9.8.'
+ note:"Teaching PRIM search after Figures 9.7–9.8. Compare the count retained after a peel with the new average of the remaining observations."
 },
 {
  section:9,refs:[["9.9",341],["9.10",342],["9.11",343],["9.12",345],["9.13",349]],h:239,label:'Local model operation',min:1,max:5,step:1,value:1,
@@ -178,7 +178,7 @@ const part9 = [
   return s+path('M104 75Q278 222 536 107','#6746ce',4)+text(320,218,'Held-out error can favor an intermediate size',21)
  },
  readout(v){return ['Two components rise on opposite sides of a knot.','MARS searches over existing terms and candidate new knots.','A product of hinges is nonzero only when both factors are nonzero.','Independent test error assesses the number of basis functions.','A gating rule gives more influence to an expert in one part of input space.'][v-1]},
- note:'Teaching views of Figures 9.9–9.13, with invented positions and curve shapes.'
+ note:"Invented positions after Figures 9.9–9.13. See which local slope or mixture contribution becomes active across a modeled boundary."
 },
 {
  section:10,refs:[["10.1",357],["10.2",359],["10.3",364]],h:216,label:'Example currently misclassified',min:1,max:6,step:1,value:2,
@@ -190,7 +190,7 @@ const part9 = [
    +text(320,203,'Later stumps train using revised weights',22)
  },
  readout(v){return 'Case '+v+' gets a larger weight in the next round. Figure 10.3 separates training classification error from the expense of low or negative margins.'},
- note:'Toy reweighting from Figure 10.1. Figures 10.2–10.3 compare stump training curves and distinguish test error, training error and exponential loss.'
+ note:"Figure 10.1 retold with toy weights. Figures 10.2–10.3 follow the training and test errors and the exponential training loss as more stumps are added."
 },
 {
  section:10,refs:[["10.4",366],["10.5",369]],h:242,label:'Signed margin (tenths)',min:-15,max:15,step:1,value:0,
@@ -202,7 +202,7 @@ const part9 = [
    +[a,b].map((f,i)=>path(Array.from({length:51},(_,j)=>{const t=-1.5+j*.06;return(j?'L':'M')+x(t)+' '+y(f(t))}).join(' '),i?'#6746ce':'#b52e62',3)+circle(x(n),y(f(n)),7,i?'#6746ce':'#b52e62','#fff',2)).join('')
    +text(320,216,'Negative margin means the wrong sign',22)},
  readout(v){const n=v/10;return 'Margin '+n.toFixed(1)+'. Exponential loss '+Math.exp(-n).toFixed(2)+', binomial loss '+Math.log1p(Math.exp(-2*n)).toFixed(2)+'. Regression instead compares residuals; Huber is quadratic near zero and linear far away.'},
- note:'Calculated curves for two Figure 10.4 losses. Figure 10.5 compares squared, absolute and Huber penalties for regression rather than sign errors.'
+ note:"Calculated classification penalties after Figure 10.4. Figure 10.5 separately compares regression penalties against the prediction error."
 },
 {
  section:10,refs:[["10.6",373],["10.7",374],["10.8",374],["10.9",382],["10.10",383],["10.11",385],["10.12",386]],h:239,label:'What does the boosted fit reveal?',min:1,max:4,step:1,value:2,
@@ -213,7 +213,7 @@ const part9 = [
   const curves=['','M92 162Q176 151 239 99T561 65','M92 74Q320 204 561 72','M92 60Q140 116 231 136T561 128']
   return s+path(curves[v-1],'#6746ce',4)+text(320,218,['','Average over the other predictors','Stumps can build a sum of such effects','Depth, learning rate and subsampling matter'][v-1],22)},
  readout(v){return ['Relative importance summarizes how often and how strongly predictors improve splits.','Partial dependence averages a fitted prediction over the other observed predictors. It can also use two focal predictors.','A sum of stump effects approximates the additive structure. Larger trees permit interactions.','The simulation curves compare size, loss and sample fraction across training iterations.'][v-1]},
- note:'Unscaled visual motifs for spam-model diagnostics in Figures 10.6–10.8 and simulation controls in Figures 10.9–10.12.'
+ note:"Schematic diagnostics after Figures 10.6–10.12. Change the view to see how different summaries of the fitted predictor expose different aspects of its behavior."
 },
 {
  section:10,refs:[["10.13",391],["10.14",392],["10.15",393],["10.16",393],["10.17",394]],h:238,label:'California housing diagnostic',min:1,max:4,step:1,value:1,
@@ -225,7 +225,7 @@ const part9 = [
   return s+Array.from({length:36},(_,i)=>rect(147+i%9*38,54+Math.floor(i/9)*30,34,26,['#dceaff','#e6ddff','#c8f2e6','#6746ce'][v===3?(Math.floor(i/9)+i%9>8?3:i%3):(i*7+Math.floor(i/9))%4],3)).join('')
     +text(320,218,v===3?'A joint profile can reveal interactions':'Fit a surface across the state',22)},
  readout(v){return ['Compare methods at the same stage using average absolute error.','Influence ranks are distinct from effect sizes.','Two predictors can interact: dependence on one changes with the other.','The paper maps the fitted location effect, holding the model’s dependence definition fixed.'][v-1]},
- note:'Schematic diagnostic types from Figures 10.13–10.17. The colored grid is not a California map or estimated value surface.'
+ note:"Original schematics of the diagnostic types in Figures 10.13–10.17. The grid is an invented surface for comparing visualizations."
 },
 {
  section:10,refs:[["10.18",396],["10.19",397],["10.20",398],["10.21",399]],h:229,label:'Trawl prediction view',min:1,max:4,step:1,value:2,
@@ -238,7 +238,7 @@ const part9 = [
   return s+Array.from({length:22},(_,i)=>circle(127+i*17,66+(i*23)%98,v===1?4:5+(i%4),v===1?'#285db5':['#c8f2e6','#e6ddff','#6746ce'][i%3])).join('')
    +text(320,213,v===1?'Sampling is spatially uneven':'Different responses need different maps',22)},
  readout(v){return ['Map where trawls were observed.','A validation diagnostic compares choices for the number of trees.','Relative influence and dependence describe the logistic fit.','Presence probability and catch size are different outputs.'][v-1]},
- note:'Illustrative workflow for Figures 10.18–10.21. These outlines and dots do not depict actual New Zealand locations or observations.'
+ note:"Invented layout after Figures 10.18–10.21. Switch between records, prediction and comparison stages in the reported workflow."
 },
 {
  section:10,refs:[["10.22",400],["10.23",400],["10.24",401],["10.25",402]],h:227,label:'Multiclass diagnostic view',min:1,max:4,step:1,value:1,
@@ -251,7 +251,7 @@ const part9 = [
   const vals=[[.35,.69,.45,.27,.54],[.84,.62,.5,.32,.22],[.41,.81,.24,.58,.27]][v-1]
   return s+vals.map((n,i)=>rect(127+i*87,175-n*115,64,n*115,v===3?['#6746ce','#285db5','#00796e'][i%3]:'#6746ce',5)).join('')+line(113,175,568,175)+text(320,215,'Different questions can change the ranking',22)},
  readout(v){return ['Accuracy is not uniform across occupations.','An overall importance averages information across outcomes.','Inspecting per-class influence can reveal effects averaged away globally.','Partial dependence relates age to model odds for specific occupations.'][v-1]},
- note:'Illustrative diagnostic shapes for Figures 10.22–10.25. No demographic values or identities are encoded.'
+ note:"Schematic Figures 10.22–10.25. The display compares score diagnostics with invented group and point positions."
 },
 {
  section:11,refs:[["11.1",409],["11.2",412],["11.3",413]],h:239,label:'Projected input to the sigmoid (tenths)',min:-40,max:40,step:2,value:10,
@@ -261,7 +261,7 @@ const part9 = [
    +path(Array.from({length:61},(_,i)=>{const t=-4+8*i/60;return(i?'L':'M')+x(t)+' '+y(t)}).join(' '),'#6746ce',4)+circle(x(n),y(n),9,'#00796e','#fff',2)
    +text(320,217,'σ('+n.toFixed(1)+') = '+f(n).toFixed(2),24,'#00796e')},
  readout(v){return 'The weighted input '+(v/10).toFixed(1)+' gives hidden activation '+(1/(1+Math.exp(-v/10))).toFixed(2)+'. Constant activation follows equal weighted sums.'},
- note:'Teaching exercise for Figures 11.1–11.3. A plane of inputs maps to one weighted direction, and multiple units combine these responses.'},
+ note:"Figures 11.1–11.3 illustrated with a single invented unit. The weighted direction gives the input to the sigmoid, which changes fast near its midpoint."},
 {
  section:11,refs:[["11.4",418],["11.5",419],["11.6",421],["11.7",422],["11.8",422]],h:231,label:'Network fit to inspect',min:1,max:3,step:1,value:2,
  alt:'Compare schematic decisions and weight tiles for a flexible fit and two more constrained alternatives.',
@@ -273,7 +273,7 @@ const part9 = [
    +Array.from({length:16},(_,i)=>rect(471+i%4*24,67+Math.floor(i/4)*24,21,21,v===1?(i%2?'#b52e62':'#6746ce'):(i%2?'#ffdeeb':'#e6ddff'),3)).join('')
    +text(320,214,'Compare boundary shape, weights and test errors',22)},
  readout(v){return ['With little regularization, a boundary can follow training idiosyncrasies.','Weight decay favors smaller weights and can smooth the induced boundary.','The simulations use repeated datasets to distinguish effects of regularization and the chosen activation.'][v-1]},
- note:'Teaching motifs for Figures 11.4–11.8. The labels do not imply that the invented boundary has the reported test error.'
+ note:"Illustrative boundaries after Figures 11.4–11.8. Inspect the modeled complexity separately from the test errors reported for the book’s datasets."
 },
 {
  section:11,refs:[["11.9",423],["11.10",424],["11.11",425],["11.12",432]],h:225,label:'Digit-learning representation',min:1,max:3,step:1,value:1,
@@ -284,7 +284,7 @@ const part9 = [
   if(v===2)return s+[82,185,288,391].map((x,i)=>rect(x,73+i*12,109,83-i*9,i%2?'#e6ddff':'#dceaff',5,'#6746ce',2)).join('')+text(320,200,'Reuse filters across locations',22)
   return s+line(103,179,540,179)+line(103,58,103,179)+path('M103 158Q235 88 540 106','#6746ce',4)+path('M103 168Q305 133 540 83','#285db5',4)+text(320,216,'Read held-out performance, not just fit',22)},
  readout(v){return ['The digit inputs are sixteen-by-sixteen grayscale images. This tile is a small sketch.','The chapter compares fully connected and locally structured digit networks.','The original comparisons track performance with training and also compare learning methods under different feature screens.'][v-1]},
- note:'Schematic views of Figures 11.9–11.12. The digit tile and curves are invented, and the last figure compares multiple tasks, not just ZIP images.'
+ note:"Schematic Figures 11.9–11.12. Follow the shift from local pixel measurements to reusable learned clues. The final comparison in the book spans several tasks."
 },
 {
  section:12,refs:[["12.1",437],["12.2",441],["12.3",444]],h:234,label:'Decision boundary case',min:1,max:3,step:1,value:1,
@@ -295,7 +295,7 @@ const part9 = [
   s+=Array.from({length:16},(_,i)=>circle(i<8?140+i*22+(v>1&&i===7?37:0):369+(i-8)*19-(v>1&&i===8?59:0),y(i),8,i<8?'#285db5':'#b52e62')).join('')
   return s+text(320,221,['Closest points set the margin','Some training examples cross it','A kernel changes the boundary family'][v-1],22)},
  readout(v){return ['A hard margin separates all samples.','A soft margin charges for violations.','Polynomial and radial kernels can create nonlinear contours.'][v-1]},
- note:'Toy point layouts based on the geometry of Figures 12.1–12.3. They do not reproduce the chapter’s fitted boundaries.'
+ note:"Invented points after Figures 12.1–12.3. Find the line and the two margin edges before identifying the points that constrain the fit."
 },
 {
  section:12,refs:[["12.4",445],["12.5",449],["12.6",451],["12.7",452],["12.8",454]],h:240,label:'Prediction setting',min:1,max:4,step:1,value:1,
@@ -307,7 +307,7 @@ const part9 = [
   if(v===3)return s+path('M94 70Q227 92 302 150T554 115','#6746ce',4)+text(320,215,'Test error can favor a middle setting',22)
   return s+rect(95,96,458,45,'#c8f2e6',0)+line(98,118,549,118,'#00796e',3)+text(320,215,'Inside ε, the penalty is zero',22)},
  readout(v){return ['Hinge loss is exactly zero beyond a positive margin. Logistic loss decays smoothly.','Using the same kernel does not make the two loss objectives identical.','The support set changes along the regularization path. Validation helps choose a cost.','Support-vector regression uses a no-penalty band around the fitted values.'][v-1]},
- note:'Concept sketches of Figures 12.4–12.8, with no reported mixture-example errors.'
+ note:"Illustrations after Figures 12.4–12.8. The individual choices show flexibility and tolerance under different losses."
 },
 {
  section:12,refs:[["12.9",461],["12.10",462],["12.11",466],["12.12",467]],h:223,label:'Discriminant geometry',min:1,max:3,step:1,value:2,
@@ -320,7 +320,7 @@ const part9 = [
   return s+Array.from({length:24},(_,i)=>circle(131+(i*99)%393,70+(i*23)%88,6,i%2?'#285db5':'#b52e62')).join('')
    +text(320,206,v===1?'A covariance difference can bend the boundary':'Project onto directions that separate classes',22)},
  readout(v){return ['The example uses Gaussian classes with different covariance, leading to curved separation.','Canonical variates show directions chosen for between-class separation.','Penalty choices alter digit coefficients and the distribution in test projections.'][v-1]},
- note:'Schematic of the roles of Figures 12.9–12.12. The points and coefficient tiles are invented.'
+ note:"Invented points and coefficient tiles after Figures 12.9–12.12. Inspect how the change in space affects the separating directions."
 },
 {
  section:12,refs:[["12.13",471],["12.14",472],["12.15",473]],h:227,label:'Flexible discrimination view',min:1,max:3,step:1,value:2,
@@ -332,7 +332,7 @@ const part9 = [
   return s+(v===1?path('M125 167Q314 93 493 64','#6746ce',3):path('M153 103Q176 58 236 91Q272 155 214 160Q159 161 153 103ZM331 112Q351 69 420 84Q469 127 410 159Q339 166 331 112Z','#00796e',3))
    +text(320,214,v===1?'A fitted transformation may bend the boundary':'One class can contain multiple components',22)},
  readout(v){return ['FDA changes the discriminant features while MDA represents classes as mixtures.','The waveform examples are noisy blends of triangular base functions; this sketch omits noise.','The mixture model can reveal different clusters within a labeled class.'][v-1]},
- note:'Invented layouts following the experiments in Figures 12.13–12.15.'
+ note:"Invented layouts after Figures 12.13–12.15. Compare the locations of separate class clusters and which ones the classifier combines."
 },
 {
  section:13,refs:[["13.1",480],["13.2",483],["13.3",485],["13.4",486],["13.5",488]],h:235,label:'Neighbors to count',min:1,max:7,step:2,value:3,
@@ -343,7 +343,7 @@ const part9 = [
   return text(320,33,'One query · local vote',23)+circle(320,106,r,'#f2effb','#6746ce',2)+points.map(([x,y,b],i)=>circle(x,y,i<v?9:6,b?'#b52e62':'#285db5')).join('')
     +circle(320,106,6,'#202238','#fff',2)+text(320,208,'More neighbors can change the vote',22)},
  readout(v){const pos=[1,0,1,0,0,0,0].slice(0,v).reduce((a,b)=>a+b,0);return pos+' pink and '+(v-pos)+' blue votes. '+(pos>v/2?'Pink wins.':'Blue wins.')},
- note:'Toy neighborhood for Figures 13.1–13.5. The chapter also compares class prototypes and learning vector quantization; the drawing illustrates the local-vote alternative.'
+ note:"Figures 13.1–13.5 motivate this toy query. Adding farther cases changes the count used to estimate the label probability."
 },
 {
  section:13,refs:[["13.6",489],["13.7",490],["13.8",491],["13.9",491],["13.10",492],["13.11",493]],h:226,label:'Image comparison operation',min:1,max:3,step:1,value:1,
@@ -354,7 +354,7 @@ const part9 = [
   if(v===2)return s+[110,265,420].map((x,i)=>rect(x,55,109,111,'#dceaff',5)+'<g transform="rotate('+((i-1)*12)+' '+(x+55)+' 110)">'+path('M'+(x+30)+' 80Q'+(x+88)+' 65 '+(x+55)+' 107Q'+(x+89)+' 130 '+(x+33)+' 140','#285db5',7)+'</g>').join('')+text(320,207,'The digit remains a three',22)
   return s+line(136,135,348,62,'#285db5',4)+line(278,157,524,121,'#00796e',4)+line(338,65,354,145,'#b52e62',3)+circle(191,115,10,'#285db5')+circle(444,133,10,'#00796e')+text(320,207,'Compare nearby transformed representations',22)},
  readout(v){return ['A pixel and eight neighbors supply nine spatial readings in each band.','Rotating a digit slightly does not necessarily change its label.','Tangent distance compares locations available under small transformations rather than just the two original pixel arrays.'][v-1]},
- note:'Schematic of satellite feature construction and digit invariance in Figures 13.6–13.11. Figure 13.8 is the separate measured classifier comparison.'
+ note:"Teaching sketches after Figures 13.6–13.11. Compare which image features resist a change that should preserve the digit label. Figure 13.8 reports measured classifier results."
 },
 {
  section:13,refs:[["13.12",495],["13.13",495],["13.14",497],["13.15",498]],h:217,label:'Neighborhood rule',min:1,max:3,step:1,value:2,
@@ -367,7 +367,7 @@ const part9 = [
   return s+Array.from({length:v===1?9:24},(_,i)=>{const x=112+(i*71)%420;return circle(x,68+(i*27)%90,5,x<321?'#285db5':'#b52e62')}).join('')
    +circle(311,109,6,'#202238','#fff',2)+text(320,202,'Distance choices change which cases are local',22)},
  readout(v){return ['In higher dimensions, a neighborhood can have to reach far to include even one observation.','A fixed distance ball may unnecessarily cross a class boundary.','An adaptive metric stretches along directions of similar class probability and contracts across a boundary.'][v-1]},
- note:'Teaching geometry for Figures 13.12–13.15. It illustrates neighborhood shapes and sparsity rather than reproducing the simulation’s error boxplots.'
+ note:"Invented geometry after Figures 13.12–13.15. Vary which dimensions define closeness and observe how the patch of neighbors changes."
 }
 ]
 
@@ -380,7 +380,7 @@ const part14 = [
   value: 2,
   h: 232,
   alt: "Ten market baskets have fixed marginal frequencies and a variable number containing both items.",
-  note: "Teaching reconstruction of the association-rule material in Figures 14.1–14.2. Ten baskets, five with A and four with B. Counts are fictional.",
+  note: "Figures 14.1–14.2 with invented baskets. Five contain A and four contain B. Vary their overlap to compare the observed co-occurrence with what independence predicts.",
   draw: (v,g)=>{
  const {text,rect,circle}=g;
  const labels=['A only','A + B','B only','Neither'], counts=[5-v,v,4-v,1+v], hues=['#235cb4','#6141c8','#00796e','#61667a'];
@@ -442,7 +442,7 @@ const part14 = [
   value: 2,
   h: 232,
   alt: "Fixed data points move between clusters as two centroids are reassigned and updated.",
-  note: "Schematic K-means and scaling comparison after Figures 14.4–14.6. The book includes three-cluster iterations and a separate example where scaling changes the partition.",
+  note: "Invented K-means views after Figures 14.4–14.6. Assign membership using the current centers, then move each center to the average of its assigned cases.",
   draw: (v,g)=>{
  const {text,rect,circle,line}=g;
  const dots=[[107,141],[141,126],[174,150],[192,111],[220,133],[403,111],[430,146],[468,112],[510,138],[547,118]];
@@ -546,7 +546,7 @@ const part14 = [
   value: 2,
   h: 232,
   alt: "Move a horizontal cut through a schematic dendrogram with a reordered heatmap.",
-  note: "Figures 14.12–14.14 show alternative cluster trees and independent clustering of microarray rows and columns. This is an invented small dendrogram and heatmap.",
+  note: "Invented small tree and heatmap after Figures 14.12–14.14. Move the cut and count how many group assignments remain at that height.",
   draw: (v,g)=>{
  const {text,rect,line,path}=g;
  const xx=[116,198,279,361,443,525],y=58+v*21;
@@ -639,7 +639,7 @@ const part14 = [
   value: 3,
   h: 232,
   alt: "A candidate principal axis rotates through a slanted point cloud and projected residuals change.",
-  note: "Figures 14.20–14.24 develop PCA from perpendicular error to rank-two projections, handwritten three examples and singular values. Toy point cloud and directions.",
+  note: "Toy points for Figures 14.20–14.24. Change the projection and compare variance along the line with residual distance perpendicular to it.",
   draw: (v,g)=>{
  const {text,line,circle}=g;
  const a=(v-3)*.18-.47,u=Math.cos(a),w=Math.sin(a),cx=323,cy=119.111;
@@ -911,7 +911,7 @@ const part14 = [
   value: 2,
   h: 253,
   alt: "Step through PageRank on the four-page network and then the six-page exercise network.",
-  note: "Directed links redrawn from Figures 14.46 and 14.47. Bars show the book’s mean-one ranking convention, computed with damping 0.85; the last stage uses 100 iterations.",
+  note: "Figures 14.46 and 14.47 links redrawn. Follow rank passing from node to node with damping 0.85 and the book’s mean-one normalization.",
   draw: (v,g)=>{
  const {text,rect,circle,arrow,path}=g;
  const first=v<=3, nodes=first?4:6, iter=[0,1,100][(v-1)%3];
@@ -960,7 +960,7 @@ const part15 = [
   {
     section:15,refs:[['15.1',608],['15.2',609],['15.3',610],['15.7',616]],label:'Forest comparison',min:1,max:4,step:1,value:1,h:259,
     alt:'Choose the spam comparison, additive spheres, California housing, or the effect of extra noise variables on split candidates.',
-    note:'Spam errors are reported in the surrounding text. The sphere and housing panels summarize the setups, and the probability panel uses the rounded values printed in Figure 15.7.',
+    note:"Exact reported spam errors and rounded values from Figure 15.7. The sphere and housing selections sketch the corresponding experimental setups.",
     readout:v=>['Spam · bagging 5.4%, random forest 4.88%, boosting 4.5%','Nested spheres · the ideal boundary is additive in squared coordinates','California housing · deeper boosted models show lower test MAE than the tested forests','Noise experiment · relevant-variable coverage falls from about 52% to 15%'][v-1],
     draw:(v,g)=>{
       const {text,line,circle,path,rect}=g;
@@ -975,7 +975,7 @@ const part15 = [
   {
     section:15,refs:[['15.4',611],['15.5',613],['15.6',614]],label:'Forest diagnostic',min:1,max:3,step:1,value:1,h:244,
     alt:'Three distinct forest diagnostics show excluded observations, permutation importance and proximity among training cases.',
-    note:'Toy observations illustrate the diagnostics. Figure 15.4 compares OOB and test error. Figure 15.5 compares Gini and permutation importance, and Figure 15.6 maps cases by shared terminal leaves.',
+    note:"Invented data for the diagnostics in Figures 15.4–15.6. Switch between error assessment, importance and proximity to see which records contribute to each.",
     readout:v=>['OOB · predict a row using trees that omitted it','Importance · measure error change when a feature is shuffled','Proximity · count how often two observations share a leaf'][v-1],
     draw:(v,g)=>{
       const {text,tag,flow,circle,line,rect}=g;
@@ -987,7 +987,7 @@ const part15 = [
   {
     section:15,refs:[['15.8',617],['15.9',618],['15.10',619]],label:'Pairwise tree correlation (%)',min:0,max:90,step:10,value:20,h:218,
     alt:'As tree correlation rises, ensemble variance approaches the variance of an individual tree.',
-    note:'Toy calculation with 100 trees and single-tree variance 2. The book studies correlation as split candidates change and shows separately how node size can change bias.',
+    note:"Toy variance calculation for 100 trees, each with variance 2. Raising shared correlation leaves more variance in the average. Figures 15.8–15.10 discuss feature budgets and node size.",
     readout:v=>`Finite-forest variance ${(2*(v/100+(1-v/100)/100)).toFixed(2)} · single-tree variance 2.00`,
     draw:(v,g)=>{
       const {text,rect}=g;const s=2*(v/100+(1-v/100)/100);let svg=text(320,31,'Averaging helps most when trees differ',25);
@@ -998,7 +998,7 @@ const part15 = [
   {
     section:15,refs:[['15.11',621]],label:'Boundary model',min:1,max:2,step:1,value:1,h:237,
     alt:'Switch a toy classifier boundary between axis-aligned forest steps and an irregular nearest-neighbor border.',
-    note:'Original schematic of Figure 15.11’s geometric comparison. Boundaries share the same toy observations.',
+    note:"Invented geometric comparison after Figure 15.11. Both fits see the same points and trace different classification boundaries.",
     readout:v=>v===1?'Forest · individual splits are parallel to the axes':'3-NN · the shape follows distances to nearby points',
     draw:(v,g)=>{
       const {text,path,circle,rect}=g;
@@ -1011,7 +1011,7 @@ const part15 = [
   {
     section:16,refs:[['16.1',628],['16.2',631],['16.3',633],['16.4',634]],label:'Coefficient path view',min:1,max:4,step:1,value:1,h:243,
     alt:'Switch between sparse paths, dense shrinkage, smoother stagewise paths and their test error comparison.',
-    note:'Schematic counterparts to the path, sparse/dense and error comparisons in Figures 16.1–4. Path values are invented; the observed late-tail overfitting pattern is from Figure 16.4.',
+    note:"Schematic paths after Figures 16.1–16.4. The late overfitting trend comes from Figure 16.4, while the drawn coefficient values are invented.",
     readout:v=>['Lasso · some coefficients stay exactly zero','Ridge · many weak coefficients are shrunk rather than removed','Forward stagewise · builds paths through incremental updates','Similar prediction error over the important part of the path'][v-1],
     draw:(v,g)=>{
       const {text,line,path}=g;let svg=text(320,30,['Lasso path','Ridge path','Forward-stagewise path','Prediction error'][v-1],25)+line(79,180,568,180)+line(79,180,79,51);
@@ -1023,7 +1023,7 @@ const part15 = [
   {
     section:16,refs:[['16.5',635],['16.6',637],['16.7',639],['16.8',640]],label:'Ensemble experiment',min:1,max:3,step:1,value:2,h:238,
     alt:'Compare separating margins with test error, or show how lasso post-processing retains a smaller set of tree terms.',
-    note:'Figure 16.5 separates training margin and test error. Figures 16.6–8 concern lasso reweighting, ISLE and subsampled boosting. The drawn paths and selection patterns are schematic.',
+    note:"Teaching views of Figures 16.5–16.8. The panels separate training margin, held-out error and sparse or subsampled combinations.",
     readout:v=>['More trees can improve training separation beyond the test-error minimum','Post-processing gives zero weight to some fitted trees','Subsampling changes how base trees are generated before reweighting'][v-1],
     draw:(v,g)=>{
       const {text,line,path,rect,flow}=g;
@@ -1037,7 +1037,7 @@ const part15 = [
   {
     section:16,refs:[['16.9',641],['16.10',642]],label:'Follow a tree branch',min:1,max:3,step:1,value:2,h:269,
     alt:'A selected row lights its path through a decision tree, creating a Boolean rule from the visited splits.',
-    note:'Original simplified inputs illustrate the rule construction in Figure 16.9. Figure 16.10 evaluates prediction error after such rules are fitted and selected together.',
+    note:"Simple original paths after Figure 16.9. Each taken branch offers one condition to reuse in a rule. Figure 16.10 compares selected rules on prediction error.",
     readout:v=>['x₁ < 2.1 · the left-hand rule fires','x₁ ≥ 2.1 AND size S · the descendant rule fires','x₁ ≥ 2.1 AND size M/L · the other descendant fires'][v-1],
     draw:(v,g)=>{
       const {text,tag,flow,line}=g;
@@ -1054,7 +1054,7 @@ const part15 = [
   {
     section:17,refs:[['17.1',645],['17.2',646],['17.3',648],['17.8',665]],label:'Graph and conditioning case',min:1,max:3,step:1,value:1,h:253,
     alt:'A chain before and after conditioning is compared to a triangle that can support different orders of dependence.',
-    note:'Toy nodes teach the graph conventions in Figures 17.1–3 and the separation exercise 17.8. The displayed edges do not reconstruct the flow-cytometry graph.',
+    note:"Invented Figure 17.1–3 and 17.8 exercises. Compare which paths remain possible after adding variables to the conditioning set.",
     readout:v=>['A path allows association between endpoints','Given the middle variable, the graph separates the endpoints','A complete graph allows pairwise or higher-order clique potentials'][v-1],
     draw:(v,g)=>{
       const {text,line,circle,tag}=g;
@@ -1071,7 +1071,7 @@ const part15 = [
   {
     section:17,refs:[['17.4',653],['17.5',656]],label:'Precision and penalty view',min:1,max:4,step:1,value:1,h:256,
     alt:'Compare the known-structure four-variable graph with schematic sparse graphs created by larger penalties.',
-    note:'The leftmost setting uses Figure 17.4’s actual missing edges. The later settings illustrate the increasing sparsity of Figure 17.5 and do not reproduce the protein graph.',
+    note:"The first selection uses Figure 17.4’s exact missing edges. Subsequent drawings sketch Figure 17.5’s relation between a stronger penalty and a sparser graph.",
     readout:v=>['Known four-variable structure · precision cross-entries (1,3) and (2,4) are zero','λ = 7 in the book’s sweep · relatively dense','λ = 27 in the book’s sweep · fewer edges','λ = 36 in the book’s sweep · strongest penalty'][v-1],
     draw:(v,g)=>{
       const {text,line,circle,rect}=g;const pts=[[166,79],[467,79],[467,181],[166,181]];
@@ -1085,7 +1085,7 @@ const part15 = [
   {
     section:17,refs:[['17.6',662],['17.7',664]],label:'RBM layer being conditioned on',min:1,max:2,step:1,value:1,h:256,
     alt:'Switch between observing visible units and observing hidden units in a network with only cross-layer edges.',
-    note:'Toy bipartite architecture inspired by Figures 17.6–7. In the digit example the visible units can represent pixels and label indicators. Units on one layer are conditionally independent given the other layer.',
+    note:"Toy Figure 17.6–17.7 architecture. Fix one layer and follow the separate conditional draws on the other layer.",
     readout:v=>v===1?'Condition on visible pixels · infer hidden states independently':'Condition on hidden states · infer visible states independently',
     draw:(v,g)=>{
       const {text,line,circle}=g;const a=[118,250,382,514],b=[182,320,458];
@@ -1099,7 +1099,7 @@ const part15 = [
   {
     section:18,refs:[['18.1',669]],label:'Number of available features',min:1,max:3,step:1,value:2,h:245,
     alt:'Select the simulated feature count and inspect effective ridge degrees of freedom at three penalty settings.',
-    note:'Exact effective degrees of freedom printed in Figure 18.1. Highlight marks the penalty with the lowest reported test error for each feature count. Bar length represents degrees of freedom rather than test error.',
+    note:"Exact effective degrees of freedom from Figure 18.1. Highlight marks the setting with lowest test error for the selected feature count.",
     readout:v=>['20 features · λ 0.001 and about 20 degrees of freedom win','100 features · λ 100 and about 35 degrees of freedom win','1000 features · λ 1000 and about 43 degrees of freedom win'][v-1],
     draw:(v,g)=>{
       const {text,rect}=g;const [p,ns]=[[20,[20,9,2]],[100,[99,35,7]],[1000,[99,87,43]]][v-1];let svg=text(320,32,`${p} features · effective degrees of freedom`,24);
@@ -1110,7 +1110,7 @@ const part15 = [
   {
     section:18,refs:[['18.2',672],['18.3',673],['18.4',674],['18.10',692]],label:'Centroid threshold in tenths',min:0,max:20,step:2,value:8,h:235,
     alt:'Soft-thresholding shortens signed centroid contrasts and discards weak features entirely.',
-    note:'Toy centroid contrasts stand in for genes or words. Figure 18.4 chose ∆ = 4.34 by cross-validation, keeping 43 genes shown in Figure 18.3. Figure 18.10 applies signed contrasts to words.',
+    note:"Invented class contrasts. Stepping up the threshold hides small differences first. In Figure 18.4 the selected threshold is 4.34 and keeps 43 features as shown in Figure 18.3.",
     readout:v=>`${[-1.5,-0.4,0.3,1.2,2.1].filter(n=>Math.abs(n)>v/10).length} of 5 toy features survive · threshold ${(v/10).toFixed(1)}`,
     draw:(v,g)=>{
       const {text,rect,line,circle}=g;const ns=[-1.5,-0.4,0.3,1.2,2.1];let svg=text(320,28,'Shrink signed centroid contrasts',25)+line(320,42,320,209,'#61667a',2);
@@ -1124,7 +1124,7 @@ const part15 = [
   {
     section:18,refs:[['18.5',681],['18.6',682]],label:'Regularized logistic model',min:1,max:2,step:1,value:1,h:222,
     alt:'The number of nonzero leukemia coefficients differs for lasso and elastic net along the reported paths.',
-    note:'Figure 18.5 reports 19 versus 39 nonzero coefficients at the path ends. The tiles summarize those exact counts. Figure 18.6 evaluates the lasso path using held-out and cross-validation errors and deviance.',
+    note:"Exact counts of 19 and 39 nonzero coefficients at the path ends from Figure 18.5. Figure 18.6 compares held-out and validation errors across the path.",
     readout:v=>v===1?'Lasso · 19 nonzero coefficients at the path end':'Elastic net with α = 0.8 · 39 nonzero coefficients at the path end',
     draw:(v,g)=>{
       const {text,rect}=g;const n=v===1?19:39;let svg=text(320,32,v===1?'Lasso':'Elastic net',27);
@@ -1150,7 +1150,7 @@ const part15 = [
   {
     section:18,refs:[['18.11',694],['18.12',694]],label:'Follow-up time',min:0,max:8,step:1,value:6,h:264,
     alt:'Follow four toy patients through events and right censoring, and watch the corresponding Kaplan–Meier survival estimate.',
-    note:'Figure 18.11 distinguishes deaths from censored times. Figure 18.12 plots the lymphoma test-set survival estimate. The four durations and survival calculation here are invented.',
+    note:"Invented durations and survival calculation after Figures 18.11–18.12. Follow what the record reveals when a case is censored before the event.",
     readout:v=>`${[2,4,6,8].filter(t=>t>=v).length} at risk just before time ${v} · estimated survival ${v<2?'100%':v<6?'75%':'37.5%'}`,
     draw:(v,g)=>{
       const {text,line,circle,path}=g;const x=t=>63+60*t;
@@ -1166,7 +1166,7 @@ const part15 = [
   {
     section:18,refs:[['18.13',695],['18.14',696],['18.15',700]],label:'Feature-screening step',min:1,max:3,step:1,value:1,h:251,
     alt:'Move from the outcome and a mixed feature matrix to selecting a feature block for a supervised component.',
-    note:'The heatmap is invented. In Figure 18.14, cross-validation chose 27 genes for a supervised principal component. Figure 18.15 shows how unrelated blocks can vary strongly in the simulation.',
+    note:"Invented heatmap after Figures 18.13–18.15. Screening uses the outcome before the principal component is fitted. Figure 18.14’s validation chose 27 genes.",
     readout:v=>['Outcome and features vary across samples','Screen for features associated with the outcome','Build a principal component from the retained block'][v-1],
     draw:(v,g)=>{
       const {text,rect,line,flow}=g;let svg=text(320,30,'Filter by outcome before finding a component',25);
@@ -1183,7 +1183,7 @@ const part15 = [
   {
     section:18,refs:[['18.16',701]],label:'Number of retained variables',min:1,max:4,step:1,value:2,h:277,
     alt:'Sweep feature counts through a schematic test-error comparison of supervised PCA and thresholded partial least squares.',
-    note:'Schematic trace of Figure 18.16, with no digitized scores or error bars. The underlying simulation contains a block of 50 useful predictors.',
+    note:"Schematic Figure 18.16 trace. The simulation includes a block of 50 useful predictors, while some retained variables can follow other associations by chance.",
     readout:v=>['Below 50 · omit useful features','Around 50 · match the true simulated signal block','Above 50 · admit extra feature blocks','Up to 250 · noise can pull the component away from the outcome'][v-1],
     draw:(v,g)=>{
       const {text,line,path,circle}=g;const x=[109,245,381,517],a=[108,155,143,115],b=[116,142,122,91];
@@ -1196,7 +1196,7 @@ const part15 = [
   {
     section:18,refs:[['18.17',702]],label:'Regression path',min:1,max:3,step:1,value:3,h:241,
     alt:'Switch among schematic lasso, supervised PCA and preconditioned lasso error paths for one simulation.',
-    note:'Fig. 18.17 follows one realization. The schematic paths convey the location and direction of changes, and their heights are illustrative.',
+    note:"Teaching paths for Figure 18.17’s single realization. The heights are invented and show changes along the selected regularization route.",
     readout:v=>['Lasso · path can overfit noisy predictors before the true block is entered','Supervised PCA · minimum near the signal block of 50','Preconditioned lasso · sparse model with the lowest error in this run'][v-1],
     draw:(v,g)=>{
       const {text,path,line,circle}=g;
@@ -1207,7 +1207,7 @@ const part15 = [
   {
     section:18,refs:[['18.18',704],['18.19',707],['18.20',710]],label:'Many-test comparison',min:1,max:3,step:1,value:2,h:259,
     alt:'Switch between permutation histograms, the Benjamini–Hochberg rank threshold, and a SAM comparison band.',
-    note:'Schematic panels adapt the radiation sensitivity example. Figure 18.19 reports 11 discoveries at target FDR 15% among 12,625 tests. Shown point positions are invented.',
+    note:"Schematic after Figures 18.18–18.20. Figure 18.19 reports 11 discoveries at target FDR 15% across 12,625 tests.",
     readout:v=>['Permute labels to estimate the null test-statistic distribution','Find the last rank below the BH line and retain all earlier ranks','In SAM, compare ordered observed statistics against ordered null expectations'][v-1],
     draw:(v,g)=>{
       const {text,line,path,circle,rect}=g;
@@ -1243,6 +1243,6 @@ export default [...basics,...part9,...part14,...part15,
       const w=(16-v)/2
       return 'The equal-weight average is 18.5. Using distance gives '+w+' × 14 + '+(1-w)+' × 23 = '+Number((14*w+23*(1-w)).toFixed(3))+' bikes.'+(v===15?' The two rules agree because each day is one degree away.':'')
     },
-    note:'A two-neighbor comparison for Chapter 6. The square marks the equal average. The circle follows the inverse-distance estimate. At an exact match, the observed response gets all the weight.'
+    note:"Invented bike rentals. Compare a local forecast from nearby business days with a global trend. The choice of prediction rule can be evaluated on held-out dates before pricing mistakes."
   }
 ]

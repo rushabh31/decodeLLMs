@@ -4,12 +4,12 @@
   "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
   "authors": "Ofir Press et al.",
   "concept": "Relative attention bias",
-  "headline": "How Can Short Training Teach Longer Reading?",
+  "headline": "Should a nearby word count more than a distant one?",
   "sections": [
     [
-      "Score the words a token can read",
-      "Attention compares the current token's query, a list of numbers describing what it seeks, with keys from tokens it can read. The match score can favor “locked” near a mention of “gate.” In a causal language model, a token reads only positions up to its own. Increasing the input gives that token more earlier candidates to compare.\nA token is a unit of text, such as a word or part of a word. Attention mixes information from different positions when building the model’s representation of the current token. A query expresses which information that position might need, while keys express features of tokens it can compare with. A high raw score suggests a promising match. A corresponding value vector carries information from that earlier position.\nThis gives a model a way to use a word such as “locked” when processing a later mention of a gate. A causal mask decides which positions are visible before the scores are used. In next-token prediction, a later sentence cannot provide evidence that the model would not have yet.",
-      "The raw match reflects learned content features. Word order influences language too, so the model uses a way to represent position.",
+      "Which earlier words can help?",
+      "A model writes by predicting one piece of text, or token, at a time. For each prediction it can look back at earlier pieces. Future ones are hidden, a rule called a causal mask. A list of numbers describes what it seeks now, the query. Each available piece offers another list, its key. Multiply matching entries and add them to get the initial match score.",
+      "First ask how well the clue fits. Distance changes the score afterward.",
       "search",
       [
         "Current word",
@@ -17,15 +17,15 @@
         "Raw score"
       ],
       [
-        "Form a query from the current token in the reading sequence.",
-        "Compare it with keys from its own and earlier visible positions.",
-        "Give each allowed position a score before turning scores into attention weights."
+        "Pick the word the program is working on.",
+        "Compare it with an earlier word.",
+        "Give the match a starting score."
       ]
     ],
     [
-      "Give earlier positions a distance penalty",
-      "ALiBi subtracts a fixed amount from each score for every step back from the current token. With a toy slope of 0.5, a clue three steps away loses 1.5 points and a clue at the current position loses zero. If both raw scores start at 2, the biased scores are 0.5 and 2. A powerful enough raw match can still give an older clue the larger final score.\nThe name ALiBi stands for attention with linear biases. A bias is an added adjustment to a score. Here an earlier position receives a negative adjustment proportional to the number of steps back. If the distance doubles, the size of that position’s penalty doubles too.\nUse the toy slope as a per-step price in score points. Three steps cost 1.5. A raw score of 2 for the older clue becomes 0.5, but an older clue with a raw score of 4 would instead become 2.5. Content can outweigh the preference for nearby positions when the original match is strong enough.",
-      "The rule uses distance between tokens. It can be applied to distances longer than those seen in training.",
+      "How far back is the clue?",
+      "Imagine two matches both score 2. The current position pays nothing. A clue three places back pays half a point per place. That takes away 1.5 and leaves 0.5. This regular deduction is the linear bias in ALiBi. A score before conversion into a share of attention is called a logit.",
+      "Two identical starting scores can turn into very different shares of attention.",
       "route",
       [
         "Near clue",
@@ -33,15 +33,15 @@
         "Bias"
       ],
       [
-        "Measure the distance from the current token to each allowed position.",
-        "Multiply each distance by the fixed slope for the current head.",
-        "Subtract the resulting penalty before converting scores into attention weights."
+        "Both clues start at 2.",
+        "The clue three steps back loses 1.5.",
+        "Compare the remaining 0.5 with 2."
       ]
     ],
     [
-      "Use several strengths of recency together",
-      "An attention head has its own pattern of comparisons. ALiBi assigns different fixed slopes to different heads, so a steep one quickly favors clues in the nearby phrase. A gentle slope leaves more room for distant matches. When a long passage mentions a gate again, one head can emphasize its immediate grammar and another can still assign weight to an older occurrence.\nA head is one set of attention comparisons within a layer. Heads operate in parallel and may focus on different clues. In ALiBi each uses its own fixed slope. One head can favor nearby grammar strongly while another leaves a wider range of earlier positions competitive.\nFor example, at distance eight a steep slope of one half subtracts four points, while a gentle slope of one over 256 subtracts only about 0.031 points. Both still compare content. The model learns which features matter in each head, and the slopes shape how readily the available older information influences their output.",
-      "Heads can learn different content features alongside the assigned bias. A gentle slope does not ensure that a head retrieves the right older detail.",
+      "Let some comparisons look further back",
+      "The model runs several comparisons side by side. Each is an attention head. One charges a lot per step and favors nearby words. Another charges very little, so an earlier clue can still compete. In the paper’s eight-head example, each charge is half the previous one, from 1/2 down to 1/256.",
+      "A head is one way of comparing words. Different heads can favor nearby clues more or less strongly.",
       "fork",
       [
         "Distances",
@@ -49,15 +49,15 @@
         "Gentle head"
       ],
       [
-        "Compare the same set of allowed token distances from the current token.",
-        "Apply a steeper loss of score per step in one head.",
-        "Apply a gentler penalty per step in another head before combining their outputs."
+        "Measure the same gap twice.",
+        "A steep rule takes away more points.",
+        "A gentler rule lets distant clues compete more easily."
       ]
     ],
     [
       "Put the bias in the score matrix",
-      "ALiBi adds a per-head bias directly to the query-key scores, before softmax, in every attention layer. Each query position gives itself zero bias, the previous position one negative slope, and the position before that twice the negative slope. Future columns stay masked. The paper removes positional embeddings from the input and uses fixed slopes. For eight heads, it uses a geometric sequence from one half to one over 256.\nA score matrix uses rows for queries and columns for visible keys. When a query moves one position later, it now has one more preceding key to compare. The causal mask still blocks future columns. For the allowed keys, the ALiBi part is a straightforward calculation from the head’s slope and each key’s distance.\nSoftmax turns the adjusted scores into weights by exponentiating them and dividing by their sum. The weights therefore add to one. A position’s weight depends on the competing scores too. Removing one unrelated key can change the percentage weight of a fixed older clue without changing that clue’s own score.",
-      "The same rule fills the matrix when more input positions are available. The head's aggressiveness stays fixed regardless of sequence length.",
+      "Compare a word at position i with a clue at position j. Multiply matching pairs of numbers in their two lists and add up those products to get a match score, the dot product. Subtract m times the distance i − j. Each head, or separate comparison, uses its own fixed m. Ignore future words. Softmax turns the remaining scores into shares totaling 100%. Those shares decide how much information to take from each word.",
+      "Figure 3 places the linear bias between query–key comparison and softmax.",
       "grid",
       [
         "Query row",
@@ -65,17 +65,17 @@
         "Softmax"
       ],
       [
-        "Take one row of query-key scores for the current token position.",
-        "Subtract one more slope unit for each extra step into the past.",
-        "Normalize the allowed biased scores so they become relative attention weights."
+        "Find the dot-product row for this query.",
+        "Subtract a multiple of each allowed key’s distance.",
+        "Normalize the biased scores with softmax."
       ],
       5,
       "§3, Figure 3"
     ],
     [
       "Control which predictions receive extra history",
-      "Perplexity summarizes how much probability the model gives observed tokens, with lower values better. At the start of a validation chunk, a model has little preceding text, so those first predictions are especially difficult. Changing the chunk length changes how often those weak predictions occur. The paper examines this early-token effect and uses sliding-window analysis to distinguish having fewer chunk starts from handling truly longer histories.\nA validation chunk is a portion of held-out text used to measure predictions. Tokens near a chunk’s start receive less earlier text, simply because the window begins there. Longer chunks can improve the overall average by placing fewer predictions at those disadvantaged starts.\nA sliding evaluation can score a target while preserving some earlier history from an overlapping window. This gives researchers another comparison when asking whether a longer context actually supplies more useful distant information. Perplexity measures the distribution’s average predictive fit across test tokens, so it benefits from checking what history those tokens were allowed to use.",
-      "A better average can partly reflect a different mixture of easy and hard token positions. Check which predictions enter the score.",
+      "Chunk starts have little history and often give poor predictions. Longer non-overlapping chunks reduce the number of starts, which can improve average perplexity even without better long-distance use. The sliding evaluation scores the same targets with consistent access to earlier tokens. Compare the prediction of ‘then’ with and without the preceding phrase.",
+      "Keep target identity fixed when testing whether extra history changes a prediction.",
       "filter",
       [
         "Chunk start",
@@ -83,17 +83,17 @@
         "Perplexity"
       ],
       [
-        "Start a chunk where the earliest tokens have very little context.",
-        "Vary the available history while tracking comparable positions in the text.",
-        "Compare perplexity while separating longer history from fewer cold starts."
+        "Choose the first scored token after a chunk boundary.",
+        "Score that same token in a window with preceding text.",
+        "Measure how the loss changes as context becomes available."
       ],
       23,
       "Appendix B.1, Figure 10"
     ],
     [
       "Compare shorter training with a longer baseline",
-      "For models with 1.3 billion parameters, the authors compare ALiBi trained on 1,024-token sequences with a sinusoidal baseline trained on 2,048-token sequences. Evaluating both at 2,048, their ALiBi run records perplexity lower by 0.09, uses 3.1 GB less training memory, and reaches matched perplexity values about 11% faster on average across the sampled training checkpoints.\nA sinusoidal baseline is a model that represents positions with patterns based on sine and cosine. In the comparison, that baseline trained on sequences twice as long as the selected ALiBi run. Both were then measured at the same 2,048-token validation setting, which gives the perplexity difference a defined reference point.\nThe memory and timing figures are specific to those training runs, configurations, and checkpoints. They show that training on shorter sequences can reach comparable quality at the longer evaluation length under the study conditions. They do not establish that adding the bias removes the cost of attention for any fixed sequence length.",
-      "These numbers characterize the reported architecture and training comparison. They do not imply a universal speedup or reliable retrieval at arbitrary distances.",
+      "The reported 1.3B comparison trains ALiBi on 1,024-token sequences and the sinusoidal baseline on 2,048. Both are evaluated at 2,048. ALiBi achieves 0.09 lower validation perplexity, uses 3.1 GB less training memory, and reaches the sampled matched perplexity values about 11% faster on average.",
+      "Different training lengths are part of the efficiency comparison in Figure 5.",
       "route",
       [
         "Train 1024",
@@ -101,17 +101,17 @@
         "Measure"
       ],
       [
-        "Train the ALiBi model with sequences of 1,024 tokens per example.",
-        "Evaluate both systems with sequences of 2,048 tokens on validation text.",
-        "Compare perplexity, time to matched perplexity, and reported training memory."
+        "Train the ALiBi model with length 1,024 and the baseline with length 2,048.",
+        "Evaluate both with a 2,048-token validation length.",
+        "Compare perplexity, peak training memory, and time to matched perplexity."
       ],
       8,
       "§4.2, Figure 5"
     ],
     [
       "Ask where additional length stops helping",
-      "Figure 6 compares validation perplexity over progressively longer input sequences. For sinusoidal models in the experimental setting, giving considerably more tokens than the training length eventually hurts the score. ALiBi continues to work for substantially longer inputs, but its curve eventually levels off. Following the bias rule at a new length is easier than exploiting every extra token in that length.\nExtrapolating means running at a length the model did not see during training. The simple penalty can be computed there because it only needs a relative distance and a slope. That is a practical difference from a method whose positions are learned only for entries in a fixed table.\nThe ability to compute the scores does not ensure useful access to every older word. An extreme distance can still assign a large penalty, and many irrelevant keys can compete with the fact that matters. A flattening curve suggests extra input finally brings little average gain in that experimental range.",
-      "Long-range attention remains a learned behavior under a position prior. A model can accept more input while making limited use of the most distant part.",
+      "Figure 6 extends the models beyond training length. In the reported setup sinusoidal baselines eventually worsen, while ALiBi stays useful over a much longer span and eventually levels off. A valid bias value at an unfamiliar distance gives the model a way to score it. Falling or flat aggregate perplexity does not by itself prove the model can retrieve a chosen distant detail.",
+      "Extend the input under a fixed evaluation protocol and compare the shape of the curves.",
       "route",
       [
         "Train length",
@@ -119,9 +119,9 @@
         "Curve bend"
       ],
       [
-        "Mark the sequence length that the model normally saw during training.",
-        "Evaluate the same model on progressively longer contiguous sequences of text.",
-        "Look for where added length improves perplexity, flattens, or degrades it."
+        "Mark the length used during training.",
+        "Increase the length used during validation.",
+        "Observe where a longer window ceases to help, or where validation loss rises."
       ],
       8,
       "§4.2, Figure 6"
@@ -149,16 +149,16 @@
       "11% faster for ALiBi"
     ]
   ],
-  "intro": "An editor asks what “the gate” means near the end of a long story. The last paragraph names two gates, but an older sentence says which one is locked. How can a language model balance relevant older information with a preference for nearby words?\nSuppose a good clue to the gate’s identity lies further back than the model usually read during training. ALiBi gives every earlier position a score adjustment based on the same rule, making it possible to compute that adjustment at unfamiliar distances.",
+  "intro": "In a story the east gate is locked. Many words later, both gates come up again. How can a program give recent clues a head start without forgetting the earlier sentence?",
   "aside": [
-    "Softmax for two toy candidates",
-    "Scores 2 and 0.5 give weight e² divided by e² plus e⁰·⁵ to the closer candidate, about 81.8%. The far candidate gets the remaining 18.2%."
+    "Turn two biased logits into probabilities",
+    "The two-way softmax of scores 2 and 0.5 is e²/(e² + e⁰·⁵) ≈ 81.8% for the first. The other key receives about 18.2%."
   ],
-  "takeaway": "ALiBi encodes token position as a fixed distance penalty inside attention, enabling more stable extension beyond the training sequence length in the paper's experiments.",
+  "takeaway": "ALiBi subtracts points as a clue gets farther away. A strong enough match can still win.",
   "everyday": [
-    "How do you find a useful message in a group chat?",
-    "Recent messages often explain who just said “bring it,” but a much older message may clearly name the folding table.",
-    "Give newer clues a small advantage and still choose the older one if its wording makes it much more relevant."
+    "Which margin note matters when revising a chapter?",
+    "A recent note says ‘gate’. An older note says which gate is locked.",
+    "A reader tends to look at nearby notes first, but the older one can be worth finding when it answers the actual question."
   ],
   "tile": [
     "fork",
@@ -168,13 +168,13 @@
       "Older"
     ],
     [
-      "Look for what to bring",
-      "A vague new message loses less",
-      "An older exact match can win"
+      "Compare nearby references",
+      "Charge more for distance",
+      "Keep strong older evidence"
     ]
   ],
   "check": [
-    "A recent token gets raw score 2. A token four steps back gets 5. With slope 0.5 and the recent token at distance zero, which one leads?",
-    "The older token loses 2 points, leaving 3. It still outranks the recent token's 2, so the bias favors recency without forcing the newest match to win.\nReplace the older raw score with four and the adjusted scores would tie. This gives a threshold you can calculate before looking at percentages. Other available keys would change the weights without changing which of those two scores is larger."
+    "The old clue starts at 4. How far back can it go and still beat 2 if it loses half a point per step?",
+    "Three steps. It still has 2.5 then. At four steps it ties, and at five it loses."
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "start": "A note on a puzzle table says “rain → umbrella” and “sun → hat.” The next card says “snow → ___.” You need to work out what kind of answer belongs there.",
+  "change": "Read the two examples. Each gives one object someone uses in that weather. Try “boots” in the third space and keep the answer to one word like the earlier answers.",
+  "idea": "GPT-3 can use completed examples in its written directions, called a prompt. The authors call each example a shot. They test whether different numbers of examples change how often the program answers correctly.",
+  "question": "If the examples instead say “rain → wet” and “sun → bright,” would “boots” still be the strongest guess?",
+  "answer": "Probably not. The answers now describe each condition. “Cold” follows that pattern better.",
+  "visual": [
+    "Rain → umbrella",
+    "Sun → hat",
+    "Snow → boots"
+  ],
+  "why": "A language model usually needed fresh training work for each new job. Brown and colleagues asked whether a large model could learn what to do just by reading examples in the request.",
+  "finding": "They tested the same model with and without solved examples at the top of its instructions. On a missing-word reading test, the largest model rose from 76.2% to 86.4% with examples, while the smallest model’s score fell.",
+  "limit": "The missing-word comparison changed the format as well as the number of examples. Other tasks responded differently too.",
+  "evidence": "step-4",
+  "cues": [
+    "Add two examples. Leave Noor’s answer blank.",
+    "Move the cutoff. Which word becomes the answer?",
+    "Switch the prompt and compare the word chances.",
+    "Compare the three bars for blank-filling.",
+    "Check which test and score are shown."
+  ]
+}

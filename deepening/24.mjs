@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Can sampling find a correct answer and still deliver the wrong one?",
-      "text": "Suppose a model samples five solutions to the theater problem. The answer key is 48. The samples finish at 42, 42, 48, 48 and 48. **Pass at k** asks whether any of the first k solutions reached 48. It can count a success from the third sample even when the answer a user actually sees is 42. A **consensus vote** instead returns the most frequently generated answer. Inspect how the third, fourth and fifth samples change those two measures.\n\nAt three samples you can truthfully say that sampling found a correct answer and still give a user the wrong count. In a real benchmark the checker can identify the correct sample after the fact. A deployed procedure needs a rule for selecting it before that label arrives.",
+      "text": "Five invented answers arrive in this order: 42, 42, 48, 48, 48. After three, pass at k already finds a correct sample while a vote returns 42. At four the vote ties. At five, 48 finally wins the vote.",
       "page": 60,
       "ref": "§E.4 · Test-time scaling",
       "figure": {
         "label": "Samples considered",
         "alt": "As more ballots arrive, the candidates move from an incorrect lead to a tie to a correct lead.",
-        "note": "Toy samples. A tie has no predetermined winner in this exercise.",
+        "note": "The answer sequence is invented, and the exercise leaves a tie unresolved.",
         "min": 1,
         "max": 5,
         "step": 1,
@@ -31,11 +31,11 @@ export default {
         },
         readout(v){return ['One wrong sample. No correct reply and a vote for 42.','Two wrong samples. The vote still favors 42.','One correct sample exists, but 42 wins the vote two to one.','A correct sample exists, and the vote is tied two to two.','A correct sample exists and 48 wins the vote three to two.'][v-1];}
       },
-      "after": "The R1 report gives 79.8% AIME 2024 pass@1 and 90.0% pass@64. Its majority-vote accuracy is 86.7% in the reported comparison. Pass@64 asks whether a correct solution exists in the set. Consensus asks whether the generation procedure actually selects it."
+      "after": "On AIME 2024, final R1 reports 79.8% pass at one and 90.0% pass at 64. Majority-vote accuracy in the reported comparison is 86.7%. Counting whether a passing answer exists uses a different decision rule from selecting the most frequent result."
     },
     {
       "heading": "Follow correct reasoning samples into the supervised mix",
-      "text": "The first reasoning reinforcement stage produces a checkpoint that can propose demonstrations for another training run. For the theater prompt, generate several explanations, score their answers and keep the correct, readable samples. This **rejection sampling** changes what enters supervised training. The report keeps roughly 600,000 reasoning samples after filtering, then adds approximately 200,000 non-reasoning samples from writing, translation and other skills.\n\nEach accepted theater explanation is a complete response. The ratio describes examples used for imitation, not a fixed fraction of later responses that must contain long reasoning. A simple location query can still be appropriate for a short answer.",
+      "text": "Sample explanations from the reasoning checkpoint and keep ones that meet the filtering criteria. The report retains roughly 600,000 reasoning examples and adds about 200,000 general examples for supervised practice. A correct theater explanation is one complete response in that mix.",
       "page": 26,
       "ref": "Appendix B.3.3 · 800K supervised data",
       "figure": {
@@ -60,17 +60,17 @@ export default {
           ]
         ],
         "captions": [
-          "The reasoning subset contributes about 600,000 retained demonstrations.",
-          "Half of the final general subset is shown here to illustrate how the mix changes.",
-          "The assembled set contains about 200,000 non-reasoning samples as well."
+          "The first view contains 600,000 reasoning examples.",
+          "Add the first 100,000 non-reasoning examples in the illustration.",
+          "The full mix adds about 200,000 general examples."
         ],
-        "note": "Counts in thousands. The middle frame is a teaching checkpoint. The report gives the final approximate counts."
+        "note": "The bars count thousands of collected training examples."
       },
-      "after": "Some expanded reasoning tasks use a model-based judge as well as rule-based checks. A selected demonstration trains the model to imitate the accepted response, a different signal from the reinforcement round that generated it."
+      "after": "Three quarters of this toy display of the reported totals belongs to reasoning samples. The data proportion does not specify how often the completed assistant should produce long reasoning on ordinary requests."
     },
     {
       "heading": "Use a language consistency score without grading the math twice",
-      "text": "In reasoning reinforcement learning for R1, the language-consistency term is the proportion of words in the requested language inside the visible work. In this exercise each trace contains ten counted words and arrives at the same correct number. A trace with six target-language words receives 0.6 for this term. Replacing two foreign-language filler words raises it to 0.8 without changing the answer score.\n\nFor example, adding one more requested-language word to a ten-word trace gives 7/11, about 0.64, rather than 0.70. The denominator grows because the model added a word. The figure instead holds length fixed so you can isolate the effect of replacing a word.",
+      "text": "Hold a ten-word illustrative explanation and its correct answer fixed. Six requested-language words give 6/10 or 0.6. Replace two other words and the value becomes 8/10. If instead you add a seventh word of the desired language, compute 7/11 ≈ 0.64.",
       "page": 7,
       "ref": "§3.2.1 · Equation 7",
       "figure": {
@@ -95,17 +95,17 @@ export default {
           ]
         ],
         "captions": [
-          "Six of ten words are in the target language, for a language reward of 0.6.",
-          "Eight of ten words are in the target language, so the term becomes 0.8.",
-          "All ten words are in the target language. The term reaches 1.0."
+          "Six of ten words match the requested language.",
+          "Eight of ten now match after two replacements.",
+          "All ten words are in the requested language."
         ],
-        "note": "Toy word counts. The score changes even when the verified math answer stays fixed."
+        "note": "The word tallies are invented. The final count stays the same."
       },
-      "after": "The additional term gives the optimizer a reason to prefer more readable single-language work. Appendix B.6 discusses a cost on reasoning performance in one ablation, so this term addresses a separate target rather than making correctness and readability interchangeable."
+      "after": "This reward treats language consistency on its own. The same count can stay mathematically right across both versions. To isolate the effect of replacement, the frames keep the length at ten."
     },
     {
       "heading": "Split a benchmark by difficulty before claiming progress",
-      "text": "On LiveCodeBench the R1 team compares easy, medium and hard items rather than relying only on an overall score. Easy items are already near ceiling for R1-Zero at 98.07%. For the hard tier, only 17.09% of items pass at first with R1-Zero. The final R1 reaches 34.44%. An overall number hides that the hard group had much more room to improve and still contains many failures.\n\nOn easy problems, an improvement of two percentage points may be near the largest increase mathematically possible. On hard problems, a larger increase can still leave the system unfit for unattended use. Read each tier against the number of unsolved problems as well as the gain.",
+      "text": "Read the LiveCodeBench tiers separately in the report. R1-Zero begins at 98.07% on easy problems, 58.78% on medium and 17.09% on hard. Final R1 reaches 100%, 83.45% and 34.44%, respectively.",
       "page": 60,
       "ref": "§E.5 · Table 14",
       "figure": {
@@ -134,19 +134,19 @@ export default {
           ]
         ],
         "captions": [
-          "Easy results crowd the top of the chart because the benchmark is already nearly solved there.",
-          "Medium problems improve substantially from the zero checkpoint to the final model.",
-          "On hard problems the score roughly doubles, and most items are still unsolved."
+          "The easy tier begins at 98.07% and reaches 100%.",
+          "The medium tier rises from 58.78% to 83.45% in final R1.",
+          "The hard tier rises from 17.09% to 34.44%."
         ],
-        "note": "LiveCodeBench percentages by difficulty in Table 14. The chart does not average across different numbers of questions."
+        "note": "The reported rates are broken out by difficulty and checkpoint."
       },
-      "after": "The hard-tier comparison supports progress on complex reasoning. It does not imply the model’s gains are evenly spread across domains, stages or challenge levels."
+      "after": "The hard tier improves by over 17 points while still leaving most difficult items unsolved. The easy tier starts so close to 100% that a similarly large increase is impossible. Compare each gain with the baseline and remaining headroom."
     },
     {
       "heading": "Keep readability rewards and correctness rewards separate",
-      "text": "R1’s reward stages treat types of request differently. For an arithmetic answer the equality checker supplies a correctness signal. In general tasks a learned helpfulness model evaluates the final reply, and a separate safety model considers the entire visible reply, including the preceding reasoning. Suppose a response has a clear final summary but includes an inappropriate disclosure in its explanation. The two learned assessments can react differently.\n\nThe scoring scope matters even when two replies end in exactly the same sentence. If one preceding paragraph exposes a detail that the final sentence omits, a final-summary-only judge would miss that part of the response.",
-      "page": 7,
-      "ref": "§3.1 · Equations 5–6",
+      "text": "The toy theater answer can be checked against a number. For a general reply, a helpfulness judge sees the final response and a safety judge considers the entire visible output. A clear last sentence can coexist with an inappropriate detail earlier in the response.",
+      "page": 6,
+      "ref": "§3.1 · Response scope for helpfulness and safety rewards",
       "figure": {
         "label": "Inspect what each judge reads",
         "kind": "tokens",
@@ -173,13 +173,13 @@ export default {
           ]
         ],
         "captions": [
-          "A verifiable math task can be scored by checking the final answer.",
-          "Helpfulness in the general dataset focuses on the final reply.",
-          "The safety scorer can inspect both the reasoning and the final reply."
+          "The outcome check reads the final answer for a verifiable task.",
+          "The helpfulness model examines the final response in general prompts.",
+          "The safety model evaluates the preceding visible reasoning as well."
         ],
-        "note": "Schematic selection for the original training scheme. Actual general prompts are categorized by dataset."
+        "note": "The tokens mark what is visible to each reward check in a teaching example."
       },
-      "after": "Using a larger inspection scope lets the safety training signal reach content outside the summary. That does not convert helpfulness into a step-by-step correctness judge."
+      "after": "The input scope determines what each judge can observe. Looking at the last line alone would miss anything problematic that appeared during the preceding explanation."
     }
   ]
 };

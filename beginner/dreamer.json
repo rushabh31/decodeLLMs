@@ -1,0 +1,24 @@
+{
+  "start": "A child is learning to slide a cup to the middle of a tray. Practicing every push for real takes time and spills water.",
+  "change": "After a light push, watch the cup travel 6 centimeters. Picture two different pushes you could try next. Choose the more promising one and compare the actual distance with what you pictured.",
+  "idea": "Dreamer learns a world model, a simplified prediction of what actions will do. It practices many moves inside that prediction. Real observations keep teaching the world model what to expect.",
+  "question": "If the real cup repeatedly travels less far than your imagined cup, which part needs a correction?",
+  "answer": "Your prediction about the cup’s motion. Better predictions can make future practice more useful.",
+  "visual": [
+    "Push the real cup",
+    "Observe 6 centimeters",
+    "Practice in imagination"
+  ],
+  "why": "Learning by trial and error can take millions of attempts. Every attempt takes time even if the whole task runs in a computer.",
+  "finding": "The team taught a program to predict what would happen after a move, then used those predictions to practice. On 20 simulated tasks, Dreamer averaged 823 points after five million moves in the simulator. PlaNet, another program that predicted what would happen, averaged 332 after the same number.",
+  "limit": "Both programs spent extra computer time making predictions. The move count leaves that work out.",
+  "evidence": "paper-5",
+  "cues": [
+    "Find the clues the camera keeps about the cup.",
+    "Compare the expected and observed slide.",
+    "Follow the cup over two imagined steps.",
+    "Find the points estimated beyond step 3.",
+    "Find where the next camera image comes in.",
+    "Read the move count beside each team’s score."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "When does the next action depend on a result?",
+  "kind": "compare",
+  "labels": [
+    "Known return",
+    "Fixed workflow",
+    "Special order",
+    "Model picks step"
+  ],
+  "details": [
+    "Receipt and policy",
+    "Lookup then answer",
+    "Edition unavailable",
+    "Ask about substitute"
+  ],
+  "caption": "For a routine imagined return, the program decides the call order. For the special order, supplier feedback determines whether the next decision needs another lookup or the customer’s preference.",
+  "steps": [
+    2,
+    2,
+    3,
+    3
+  ]
+}

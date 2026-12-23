@@ -4,12 +4,12 @@
   "title": "Qwen2.5-Coder Technical Report",
   "authors": "Binyuan Hui et al.",
   "concept": "Code training stages",
-  "headline": "Why Train on Files and Full Projects?",
+  "headline": "Has the discount already been applied?",
   "sections": [
     [
       "Begin with complete files",
-      "Qwen2.5-Coder starts with a general Qwen2.5 model and continues pretraining on data emphasizing code. A complete file teaches ordinary continuation, such as following a function signature with a body. Code-related text and mathematics can provide different sorts of reasoning practice. The authors compare mixtures rather than assuming that adding only source code is always better.\nPretraining is the phase in which a language model learns patterns by predicting text tokens over a large collection. Continued pretraining carries on that process with a data mix selected for a purpose. Here the model sees many complete code files where a function signature is followed by the body that uses its arguments.\nImagine a function starting with a price and a discount rate. The body might perform arithmetic and then round the result. Related text can explain what that expression is trying to achieve, while mathematics examples can exercise the calculation. Combining sources lets the researchers test whether the training mix helps several kinds of reasoning.",
-      "Training on a file gives realistic syntax and local structure. Larger project sequences later add dependencies that span files.",
+      "Start with one file. Read a few instructions and try to predict what comes next, then compare with what the programmer actually wrote. Repeating this on large amounts of text is called pretraining. The authors give an existing model more practice with code, explanations and mathematics.",
+      "A source file is a page of computer instructions. The writer learns by trying to predict the next part.",
       "flow",
       [
         "Source file",
@@ -17,15 +17,15 @@
         "Continue"
       ],
       [
-        "Read a real file with declarations, comments, and implementation together.",
-        "Continue pretraining on source code and other relevant text examples.",
-        "Practice predicting readable code before introducing longer project sequences."
+        "Read the code in a file.",
+        "Look for a pattern in the earlier instructions.",
+        "Use that pattern to suggest what comes next."
       ]
     ],
     [
       "Show the code on both sides of a blank",
-      "A completion assistant often fills a gap between lines already written. The training format can place the prefix and suffix before a marker that asks for the missing code. This keeps the language model's next-token objective while letting it read the text that will come later in the reconstructed file. A return statement can thereby constrain the missing assignment.\nA prefix is the text before the blank, and a suffix is the text after it. In an invented price function, the prefix gives the original price. The suffix says “return rounded_price.” The missing code needs to assign the name expected by that return and do an appropriate calculation.\nA token is a piece of code or text, such as part of a name or an opening parenthesis. The input moves the suffix’s tokens earlier, before a marker that asks the model to write the middle. The prediction still reads from left to right in the presented sequence. An editor can then take the new source tokens and insert them into the gap. The ordering convention exposes the information needed to complete the assignment.",
-      "The file format uses special marker tokens so the model knows which part it is meant to generate.",
+      "Now remove a line from the middle. The instructions before it supply the price. The line after it names the value to return. Read both sides before predicting the missing line. This turns a repair in the middle into the same familiar job of writing what comes next.",
+      "A line further down can reveal what the missing line has to supply.",
       "tokens",
       [
         "Prefix",
@@ -33,15 +33,15 @@
         "Missing"
       ],
       [
-        "Mark the source text that appears before the requested insertion.",
-        "Supply the known text that will follow the missing span.",
-        "Ask the model to generate the hidden code after the markers."
+        "Read the part before the blank.",
+        "Look at what comes after the blank.",
+        "Write a line that fits both."
       ]
     ],
     [
       "Learn where long project clues come from",
-      "The authors later train on repository-level examples. A model can receive multiple related files and the boundaries or paths that distinguish them. A call to a discount function can be completed after reading its declaration elsewhere in the project. Extending the context gives room for those clues, while file structure helps the model decide where information belongs.\nA repository is the collection of files that make up a shared project. In a long sequence of repository text, path markers tell the model which file each declaration belongs to. If discounts.py and receipts.py both define a function with a similar name, those boundaries preserve evidence about which version the caller can import.\nA wide context window lets more of that material fit in one input, but what enters it still matters. The specific helper may live in a file the retriever did not select. A long input full of irrelevant files provides less evidence than a short input that includes the correct declaration and an example call.",
-      "This makes cross-file relationships available during training. In a real completion task, the needed files still have to reach the model.",
+      "The discount calculation lives in another file. A collection of files and their history is called a repository. By showing filenames and where each file begins, the training example lets the writer connect a name in the checkout code to its definition elsewhere. That definition says whether the result is a saving or a price.",
+      "Read what the helper gives back before you decide what the code asking for help should do.",
       "stack",
       [
         "Helper",
@@ -49,33 +49,33 @@
         "Project"
       ],
       [
-        "Read the helper signature in one part of the project.",
-        "Read the caller and its missing lines in another file.",
-        "Use the repository structure to connect the clues across both files."
+        "Look inside the helper.",
+        "Read the part that asks it for a price.",
+        "Check that the two pieces agree on the final amount."
       ]
     ],
     [
       "Change the training unit over time",
-      "Figure 2 separates continued pretraining into a file-level phase followed by a repository-level phase before post-training. The sequence first builds a broad code distribution, then emphasizes project context. Figure 3 marks the pieces of a file-level infill. Figure 4 extends the same idea to an example with several files and information about where each belongs.\nThe training phases correspond to different kinds of input. An individual file teaches local syntax and relationships such as how a loop uses the enclosing function’s arguments. A repository-level sequence can show that one file defines a data class and several neighboring files use it. Its scope expands from one file to connected pieces of a program.\nPost-training uses examples of a developer’s request and an appropriate answer. That changes what the model practices generating. A completion prompt can ask for one missing line, while an instruction prompt might ask for the line and an explanation of why it preserves a discount rule.",
-      "The stages change both what text is seen and how it is ordered. This is more specific than merely increasing the maximum input length.",
+      "Figure 2 presents file-level training, repository-level training and post-training. Figure 3 illustrates a single-file infill. Figure 4 shows assembly with filenames and clues across files. Keeping these stages distinct lets you ask whether a test is primarily about ordinary code generation, infilling or repository structure.",
+      "The two continued-pretraining phases change the unit of examples before instruction training.",
       "route",
       [
-        "General base",
         "File stage",
-        "Repo stage"
+        "Repo stage",
+        "Post-train"
       ],
       [
-        "Start from a model already trained on general language and code.",
-        "Continue with file examples covering ordinary prediction and infilling.",
-        "Introduce longer repository examples that expose dependencies and file identities."
+        "Start on broad file-level code examples.",
+        "Expose a larger, structured repository context.",
+        "Follow with instruction data."
       ],
       6,
       "§3.2, Figures 2–3"
     ],
     [
       "Construct and verify instruction examples",
-      "Post-training teaches the model to respond to requests rather than simply continue a file. The report describes creating instruction data and checking candidate answers through a mixture of execution and model-based validation where appropriate. A task with runnable tests can use its observed output as evidence. Requests that cannot be checked that way need other quality controls.\nAn executable check starts with an expected behavior, a candidate program, and a controlled place to run it. For the price example it might compare the result at 60 with the expected 54. If the candidate returns 50, an observed mismatch provides direct evidence that the procedure is wrong on that input.\nOther instructions call for a judgment rather than one numeric output. A requested explanation can be reviewed for whether it describes the program and follows the requested format. Those checks have different uncertainty. A generated test can also be wrong if its expected result misreads the requirement.",
-      "Filtering can improve the data while introducing its own selection effects. A good verifier is specific to the requested behavior.",
+      "Post-training can ask the model for a response to a described function contract. To validate runnable outputs, execute candidate code with expected results; other examples require suitable model- or data-based validation. Test inputs matter. A function that interprets discount as a fixed amount can look correct for one price and fail on another.",
+      "A syntactically correct candidate can still fail the requested behavior.",
       "filter",
       [
         "Prompt",
@@ -83,17 +83,17 @@
         "Check"
       ],
       [
-        "Collect or synthesize code requests for the instruction-following stage.",
-        "Generate candidate answers that address each request's required behavior.",
-        "Use executable checks or other stated validation methods to screen answers."
+        "Create instruction examples from code tasks.",
+        "Run candidates when executable checks exist.",
+        "Retain examples under the appropriate validation rule."
       ],
       7,
       "§4.1, Instruction data recipe"
     ],
     [
       "Compare exact matches when another file matters",
-      "Table 8 reports averages for cross-file code completion across Python, Java, TypeScript, and C sharp. Qwen2.5-Coder-7B reaches 49.3% average exact match, compared with 45.6% for DeepSeek-Coder-6.7B-Base. The 32B Qwen variant reaches 57.1% in the same table. The input is capped at 8,192 tokens, with up to 2,048 reserved for retrieved cross-file context.\nExact match is a narrow measurement. It asks whether the predicted text matches the benchmark completion under its evaluation procedure. The same discount might be calculated in two ways that differ as characters, while an incorrect import is still a real problem even when the code looks similar.\nThe table reports averages across four languages under the stated input cap. Those numbers show how the compared configurations perform on that benchmark. They do not evaluate all code edits in those languages or establish that a larger model will always give the correct answer on unfamiliar code.",
-      "Different model sizes and training recipes can contribute to the difference. Exact match also rejects behavioral equivalents with different text.",
+      "Across the four CrossCodeEval languages in Table 8, exact match is 45.6% for DeepSeek-Coder-6.7B-Base, 49.3% for Qwen2.5-Coder-7B and 57.1% for 32B. The input is capped at 8,192 tokens and the retrieval portion at 2,048. These details determine which cross-file clues can fit for the comparison.",
+      "The reported exact-match aggregate applies to the benchmark’s retrieval and prompt protocol.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "Qwen 32B"
       ],
       [
-        "DeepSeek-Coder-6.7B-Base reaches 45.6% average exact match in this comparison.",
-        "Qwen2.5-Coder-7B scores 49.3% across the four reported languages.",
-        "Qwen2.5-Coder-32B raises that average exact-match result to 57.1%."
+        "DeepSeek-Coder-6.7B-Base reaches 45.6%.",
+        "Qwen2.5-Coder-7B reaches 49.3%.",
+        "Qwen2.5-Coder-32B reaches 57.1%."
       ],
       14,
       "§6.2, Table 8"
     ],
     [
       "Tell history retrieval from long reasoning",
-      "Needle in the Code places a recoverable fact inside a long sequence and asks the model to find it. The report uses this to inspect whether long inputs remain usable. That task differs from choosing a correct multi-file implementation, which may require joining several statements and predicting program behavior. The interpretation depends on what the benchmark asks the model to do with the found text.\nA planted clue is inserted into a long input so that the test designer knows where the answer sits. Recovering that clue demonstrates that the needed position is not inaccessible for that question. It is useful to test a range of positions because details in the beginning and middle can be harder to recover than a recent line.\nRefactoring puts more demands on the model. It might need to locate imports, examine all callers, preserve an old argument contract, and run tests. Finding one distinctive token does not measure those interactions.",
-      "A correct retrieval answer demonstrates access to a clue, while successful engineering can require checking decisions across the whole system.",
+      "A needle test places a specific recoverable fact in long code context. It can check whether the model finds the helper’s definition. Predicting the amount charged may also require applying units and interpreting the returned value. A strong retrieval result alone leaves those calculations untested.",
+      "Figure 6 measures recall of a planted code clue under a long-input setup.",
       "search",
       [
         "Long code",
@@ -126,9 +126,9 @@
         "Use fact"
       ],
       [
-        "Hide a target item at a chosen location within a long code sequence.",
-        "Ask the model to surface that item from the visible context.",
-        "Use separate tasks to test whether retrieved facts support code reasoning."
+        "Place a recoverable fact far from the query.",
+        "Ask the model to find the fact under different lengths.",
+        "Test use of the recovered information for a separate implementation question."
       ],
       17,
       "§6.6, Figure 6"
@@ -156,16 +156,16 @@
       "86.8%"
     ]
   ],
-  "intro": "You need to fill a missing call in a library file. The explanation sits in a comment, and the helper is defined in another file. How can training prepare a model for those different clues?\nThe comment might say that a price is expressed in cents, while the other file defines whether the helper returns a discount or a final price. Both clues affect the missing call. The model needs to preserve the difference between the amount saved and the amount charged.",
+  "intro": "A short note tells us that a price is in cents. A line at the end asks for the amount due. A different file defines the discount calculation. The paper gives the model practice at each of these scales.",
   "aside": [
-    "Separate input and retrieval budgets",
-    "With an 8,192-token input and up to 2,048 tokens of retrieved code, at least 6,144 tokens remain for the rest of the prompt when the retrieval allotment is full."
+    "How much of the prompt can retrieval occupy?",
+    "Up to 2,048 of 8,192 tokens go to retrieved files. Filling that allowance leaves 6,144 slots for the other prompt pieces in the reported setup."
   ],
-  "takeaway": "Qwen2.5-Coder stages training from individual files to repositories and then instruction following to practice different code tasks.",
+  "takeaway": "A useful code suggestion has to fit the other instructions in the project. Test a case where two possible rules would give different results.",
   "everyday": [
-    "How do you finish an instruction in a binder?",
-    "The note in front of you leaves a step blank, and another tab lists the tools your team uses.",
-    "Read both sides of the gap and consult the other tab, like completing a file with neighboring project context."
+    "Can a kitchen plan use both a recipe and its unit reference?",
+    "The recipe note gives the amounts in grams while a separate card defines the serving-size calculation.",
+    "A cook checks both before filling a missing quantity, preserving the difference between the amount saved and the amount needed."
   ],
   "tile": [
     "stack",
@@ -175,13 +175,13 @@
       "Fill"
     ],
     [
-      "Find the shared tool list",
-      "Read the instructions around the gap",
-      "Finish with the right named tool"
+      "Read the immediate code comment",
+      "Find the helper’s definition",
+      "Complete a unit-consistent call"
     ]
   ],
   "check": [
-    "Does finding a name near the beginning of a very long input prove the model can correctly refactor that repository?",
-    "No. It shows the model can recover a planted fact. A refactor also requires understanding multiple dependencies and preserving behavior, which needs another evaluation.\nFor example, an edit that renames the located helper could still break a call in another file. A more informative refactoring check would run existing tests and targeted cases for the affected callers after the change."
+    "The assistant found the right discount file. Does that prove the final price is correct?",
+    "No. It might read the rule and still apply the discount twice. Check the price that actually reaches the receipt."
   ]
 }

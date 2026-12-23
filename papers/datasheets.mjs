@@ -4,11 +4,11 @@ export default {
   authors:'Timnit Gebru et al.',
   source:'https://arxiv.org/abs/1803.09010v8',
   year:2018,
-  intro:'A folder of trail-camera photos tells you which birds the camera saw. Where can you find out when the cameras ran, what got removed, and whether the photos suit your project?',
+  intro:"A park releases a good collection of photos for identifying birds. A second study wants to count visits by time of day. The park’s notes about the camera and rejected photos can matter more for that study than the labels on the kept photos.",
   sections:[
     {
-      heading:'Follow a photo into the dataset',
-      text:'A park installs cameras along its main trail to make a field guide. A photograph is one **example** in the dataset. A name such as “wren,” added by a reviewer, is its **label**. The released folder contains selected photos and their labels. A **datasheet** gives the folder a record of why, where and how it was made.\n\nMonths later, someone asks whether birds visit the trail more often at dusk. The photos look relevant. To see whether they can answer that question, follow one capture through to the release.\nRead the first image as a record created by a camera in a particular place and time. The label is an interpretation added afterward. A datasheet gives the next reader a way to distinguish those two sources of information.',
+      heading:"What does a released bird photo represent?",
+      text:"Follow a public wren photo back to its camera. The camera produced a picture at a time and place. A reviewer chose the label “wren,” decided how sure they were and kept the image. A **datasheet** records how those decisions happened. It can explain, for example, that the camera only worked during daylight. For a count of visits, the label makes sense alongside the time when a visit could have been observed.",
       figure:{
         alt:'A bird photo travels from a trail camera through human labeling to a published photo collection.',
         label:'Record stage',min:1,max:3,step:1,value:1,
@@ -27,13 +27,13 @@ export default {
           svg+=rect(493,80,92,66,'#ffffff',5,'#6746ce',2)+line(506,101,571,101,'#6746ce',3)+line(506,116,565,116,'#6746ce',3)+line(506,130,550,130,'#6746ce',3);
           return svg+line(active-58,201,active+58,201,'#6141c8',5)+text(112,190,'Capture',24)+text(320,190,'Label',24)+text(544,190,'Release',24);
         },
-        note:'Fictional bird-photo dataset. A record of how it was made helps readers interpret the files.',
+        note:"Follow one trail photo from camera to shared folder. Check when someone adds its label.",
         readout:v=>['Capture one photograph under a particular trail condition.','Name the bird and record who made that judgment.','Release the selected data with the datasheet that describes its preparation.'][v-1]
       }
     },
     {
-      heading:'Document the photos that never made it in',
-      text:'Suppose that on one trial the cameras captured six sunny images and four dim ones. The park removes two dim images too blurry to identify the bird confidently. The release now has eight photos, with just two dim scenes. The field guide gains clearer pictures. Someone counting photos of birds at dusk would see half the recorded dim scenes.\n\nThe slider simulates tightening the brightness rule. Count the retained photos and then ask what the folder cannot tell you about the ones that were dropped.\nAt the starting condition, four of ten recorded images are dim. Removing two makes dim images two of eight, or 25% instead of 40%. The reported share changes even if exactly the same birds used the trail.',
+      heading:"Which photos disappeared before publication?",
+      text:"Start with ten pictures, six bright and four dim. Remove two dim ones because the bird species could not be identified in them. The release now has eight pictures, of which two are dim. The original four out of ten made 40%; the released two out of eight make 25%.\nMove the filter and compare both the dim count and the total. The count of visits on the trail did not change. To study those visits, keep track of camera operating hours and how many photos were skipped.",
       figure:{
         alt:'Ten bird-photo thumbnails, with dim photos removed as the brightness requirement grows.',
         label:'Dim photos removed',min:0,max:4,step:1,value:2,h:197,
@@ -52,13 +52,13 @@ export default {
           }
           return svg+text(320,176,(10-v)+' photos kept · '+(4-v)+' from dim scenes',25,'#202238',700);
         },
-        note:'Fictional brightness filter. The cross marks a photo excluded from the released folder.',
+        note:"Invented brightness filter. Crossed frames stay in the illustrated capture log and disappear from the release.",
         readout:v=>(4-v)+' of 4 dim photos remain. All 6 sunny photos remain.'
       }
     },
     {
-      heading:'Keep the trail from capture to label',
-      text:'One dim frame makes it through the filter. A ranger supports a “wren” label by looking at the bird’s shape. The other dim frames are too faint for an identification. The park leaves out the unidentifiable frames and records that reason. It also records the reviewers’ instructions, who applied the labels and where someone can request a correction. Those details let later users decide whether a label fits their task.\nThe filter decided whether staff would see the frame. The reviewer decided which label to attach once they saw it. Keeping both events in the record helps trace whether an absence arose in collection, filtering, or labeling.',
+      heading:"Who attached the “wren” label?",
+      text:"Follow a dim image that was sharp enough to keep. A ranger calls the bird a wren after comparing its shape. The original image and timestamp come from the camera. The species name comes from a reviewer. Store who assigned labels, which rule they used and where a later user can ask for a correction.\nIn the rejected set, retain the reason for removal even if the frames are not released. Otherwise a later reader can’t distinguish a day with no captures from a day when every capture failed the filter.",
       figure:{
         alt:'A dim trail camera image becomes a labeled wren record, with capture time and who identified the bird.',
         label:'Information revealed',min:1,max:3,step:1,value:3,
@@ -74,17 +74,17 @@ export default {
           if(v===3)svg+=rect(342,115,252,33,'#c8f2e6',5)+text(352,138,'Checked by ranger',22,'#00796e',650,'start');
           return svg+text(473,198,v===1?'Record still empty':'Released record',23,'#4935a0',700);
         },
-        note:'Fictional record. The label, its source and basic collection context travel with this example.',
+        note:"Invented record with separate fields for capture, review and label.",
         readout:v=>['The original image is one observation.','The release records the time and location beside a species label.','Knowing who checked the label helps a later reader interpret it.'][v-1]
       },
-      after:'The time tells us when this picture was taken. To compare activity by time of day, we would also need camera operating hours and the number of unusable frames in each time window. No amount of detail on a single kept photo can restore those counts.'
+      after:"To compare activity by time, you need observation effort and counts of unusable frames in each window. One label record supplies evidence about its own image only."
     },
     {
-      heading:'Make the file useful at each stage',
-      text:'The park opens the datasheet with its motivation, making a field guide, and describes the composition, the photos and labels it contains. The collection and preparation sections document where and when the cameras ran and how staff filtered and labeled the images. The uses, distribution and maintenance sections cover suitable projects, how to get a copy and how changes will be handled. These are the seven groups of questions in Section 3.\n\nThe park could fill the datasheet out as it works. If it expects a future dusk survey, it can keep camera-hours and rejection counts before they are lost.\nOpen the collection excerpt and look for a date range or a statement of missingness. A location map and a label list answer useful questions, but neither tells a surveyor how long each camera was active.',
+      heading:"Which questions belong in the datasheet?",
+      text:"Write down that the goal is an identification field guide, then describe the composition: photos, labels and known exclusions. In the collection and preparation records, document hours, locations, filters and how each label was assigned. In uses, distribution and maintenance, say which tasks the data can support, how to get the release and how to report a problem or find a new version. These are the seven groups of proposed questions in §3.\nLook for the collection hours in the excerpt. If they weren’t saved, mark them unknown. The next team can now collect that record deliberately.",
       aside:{
         title:'Write down the source of each label',
-        body:'Section 3.4 asks about preprocessing, cleaning and labeling, access to raw data, and availability of the software used. A species name checked by a ranger and one copied from an automated tag need different descriptions. A future reader can then judge whether to reuse the labels or check them again.',
+        body:"Section 3.4 asks about preprocessing, cleaning, labeling, software and access to raw data. A ranger judgment and an automatically copied tag need different provenance because they support different reliability checks.",
         ref:'Section 3.4'
       },
       figure:{
@@ -103,14 +103,14 @@ export default {
           svg+=text(110,165,body[0],22,'#202238',600,'start')+text(110,193,body[1],22,'#202238',600,'start');
           return svg;
         },
-        note:'Fictional answers. A public datasheet can show practical limits and point readers to the team responsible for updates.',
+        note:"Invented datasheet excerpts. A reader can distinguish an available record from an unanswered question.",
         readout:v=>['How did the photos get here?','Which proposed uses can these photos support?','Who fixes a wrong label?'][v-1]
       }
     },
     {
-      heading:'A record of real selection choices',
-      text:'In Appendix Figure 3, the authors document Pang and Lee’s movie-review dataset. A review needed a recognizable star rating. For reviews scored out of five, four or more stars became positive and two or fewer became negative. Middle ratings were dropped, and explicit rating text was removed from the reviews used as inputs. A program then had to infer sentiment from the remaining words.\n\nThe rule matters for reuse. If you need a model to distinguish mixed opinions from strongly positive and negative ones, these labels leave out the very examples needed to practice that decision.\nTry three stars, then one and five. Here a neutral opinion is outside the retained extremes, while a one-star review becomes negative and a five-star review becomes positive. That choice defines the classification task downstream.',
-      after:'The datasheet authors could recover the labeling rule from existing documentation. They marked the collection timeframe as unknown to them. These are distinct kinds of evidence. The rule explains a known selection effect, while the unknown timeframe leaves open whether the reviews represent the period your project covers.',
+      heading:"What did the authors recover about movie reviews?",
+      text:"Appendix Figure 3 reconstructs the Pang and Lee movie-review dataset. For reviews rated out of five, at least four stars give a positive label and two or fewer give a negative label. Midrange reviews are dropped. Explicit rating text is also removed so a reader or model uses the review text rather than copying the star rating.\nTry three stars. The resulting dataset offers no training example for this case, which could matter when a new task needs to recognize mixed opinions.",
+      after:"The authors documented the rating rule and recorded the collection timeframe as unknown to them. The first supports a concrete finding about selection. The second marks missing evidence a user would need for period-specific claims.",
       figure:{
         alt:'Five-star review scores split into two labeled groups and an omitted middle, following the appendix.',
         label:'Stars in an incoming review',min:1,max:5,step:1,value:3,
@@ -129,14 +129,14 @@ export default {
           svg+=rect(264,121,112,45,'#eee8ff',8)+text(320,151,'Omit',23,'#4935a0',700);
           return svg+rect(386,121,234,45,'#c8f2e6',8)+text(503,151,'Positive',23,'#00796e',700);
         },
-        note:'Whole-star examples of the five-star rating rule in Appendix Figure 3. The appendix describes a separate rule for reviews scored out of four.',
+        note:"Source rule from Appendix Figure 3, illustrated for whole-star reviews on a five-star scale. The four-star scale has its own rule.",
         readout:v=>v+' out of 5 stars '+(v<=2?'becomes a negative label.':v===3?'is omitted from this dataset.':'becomes a positive label.')
       }
     }
   ],
-  takeaway:'A dataset is fit for a new job only if its documented collection and preparation support the claims you want to make.',
+  takeaway:"A datasheet tells readers why the files were collected, how they were picked and labeled, and who looks after them. A new reader can check whether the files answer their question.",
   check:{
-    question:'A researcher wants to compare how often birds appear during the day and at night. What should they check in the park’s datasheet?',
-    answer:'Check which cameras ran during each period, how long they ran and how many images were removed. If that information is missing, keep using the photos to teach identification and collect additional data to compare activity.\nCompute any activity rate only once you know the observation effort, for example retained bird events per camera-hour in each window. Compare detection conditions and account for repeated frames as well. Counting fewer retained night photos can reflect the brightness filter or fewer operating hours, even if the same number of birds visited.'
+    question:"One camera logged 30 retained bird photos in ten day hours and four in two night hours. What do those counts let you compare, and what would you need to ask about filtering?",
+    answer:"The retained capture rates are three per camera-hour by day and two at night. Compare rejection counts and detection conditions by time of day before inferring bird activity. If repeated frames show the same visit, use an event-counting rule as well. The datasheet should record the pipeline needed to reconstruct those denominators."
   }
 };

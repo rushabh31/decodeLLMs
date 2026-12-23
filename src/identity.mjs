@@ -5,14 +5,14 @@ const fanStyle=fs.readFileSync(new URL('./stack.css',import.meta.url),'utf8')
 const svg='xmlns="http://www.w3.org/2000/svg"'
 const palette=dark=>dark
   ? ['#f3f1fc','#c1adff','#c0adff','#151522']
-  : ['#202238','#6141c8','#8866df','#fff']
+  : ['#202437','#4f40b8','#978cde','#fff']
 
 function stack(dark,motion,surface){
   const [,violet,lilac,bg]=palette(dark)
   return `<g class="token-stack${motion?' fan':''}" stroke="${surface||bg}" stroke-width="3">
-    <rect class="back" x="3" y="14" width="64" height="40" rx="12" fill="${violet}"/>
-    <rect class="middle" x="17" y="27" width="64" height="40" rx="12" fill="${lilac}"/>
-    <rect class="front" x="31" y="40" width="64" height="40" rx="12" fill="#ffc447"/>
+    <rect class="back" x="3" y="14" width="64" height="40" rx="5" fill="${violet}"/>
+    <rect class="middle" x="17" y="27" width="64" height="40" rx="5" fill="${lilac}"/>
+    <rect class="front" x="31" y="40" width="64" height="40" rx="5" fill="#ffebb8"/>
   </g>`
 }
 export function iconSvg(dark=false,motion=false){
@@ -23,7 +23,7 @@ export const icon=iconSvg()
 export function drawing(dark=false,motion=false,surface){
   const [ink,violet]=palette(dark)
   const [,letters]=lettering.decodeLLMs
-  return `<g class="brand-letters" transform="translate(4 97) scale(.1 -.1)">${letters.map(([x,d],i)=>
+  return `<g class="brand-letters" transform="translate(4 97) scale(.051 -.051)">${letters.map(([x,d],i)=>
     `<path transform="translate(${x} 0)" fill="${i>=6?violet:ink}" d="${d}"/>`).join('')}</g>
     <g transform="translate(602 14)">${stack(dark,motion,surface)}</g>`
 }
@@ -39,40 +39,35 @@ export function line(word,x,y,width,fill){
   return `<g fill="${fill}" transform="translate(${x} ${y}) scale(${width/w} ${-width/w})">${letters.map(([dx,d])=>`<path transform="translate(${dx})" d="${d}"/>`).join('')}</g>`
 }
 
-const sparkle=(x,y,r,color)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0 -14Q1 -1 12 0Q1 1 0 14Q-1 1 -12 0Q-1 -1 0 -14" fill="${color}"/>`
-
-export function intro(motion=true){
- const tiles=['The','cat','sat','on','the','mat']
- const end=[[120,87,-12],[172,257,9],[288,415,-8],[932,82,10],[1033,247,-11],[1090,408,13]]
- const accents=['#AD99EF','#ff9f70','#9b83ef','#9f8aee','#54c9b8','#ffbc39']
- const style=tiles.map((_,i)=>{
-   const [x,y,a]=end[i],start=235+i*146
-   return `.piece${i}{animation:piece${i} 4.8s cubic-bezier(.23,.85,.22,1) both}
-   @keyframes piece${i}{
-   0%,${3*i}%{transform:translate(${start}px,235px) scale(.9);opacity:.22}
-   ${3*i+8}%,38%{transform:translate(${start}px,255px);opacity:1}
-   64%,100%{transform:translate(${x}px,${y}px) rotate(${a}deg);opacity:1}}`
- }).join('')
- const token=tiles.map((word,i)=>{
-   const [x,y,a]=end[i],w=lettering[word][0]*.035
-   return `<g class="piece${i}" transform="translate(${x} ${y}) rotate(${a})">
-   <rect x="-55" y="-28" width="110" height="75" rx="17" fill="${accents[i]}"/>
-   <rect x="-55" y="-37" width="110" height="75" rx="17" fill="${i===5?'#ffdb81':'#fff'}" stroke="#352a6224" stroke-width="2"/>
-   <g class="${i===5?'prediction':'given'}">${line(word,-w/2,12,w,'#202238')}</g></g>`
- }).join('')
- const strands=Array.from({length:15},(_,i)=>`<path d="M-24 ${18+i*13}C${234+4*i} -20 ${12-i*7} ${390+i*10} ${367+i*12} 537"/>`).join('')
- const threads=`<g fill="none" stroke="#a88bed" stroke-width="1.5" opacity=".46">${strands}<g transform="translate(1200 500) rotate(180)">${strands}</g></g>`
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="The cat sat on the mat. Six word tiles move aside to reveal decodeLLMs. A gold tile opens into a violet and gold stack. AI papers, illustrated.">
- ${motion?`<style>${fanStyle}.signature .token-stack{--fan-start:2.92s}@media(prefers-reduced-motion:no-preference){${style}
- .prediction{animation:choice 4.8s ease both}.signature{animation:show 4.8s cubic-bezier(.22,.78,.2,1) both}
- .byline{animation:tagline 4.8s ease both}.ribbons{animation:threads 4.8s ease both}
- @keyframes choice{0%,22%{opacity:0;transform:translateY(-18px)}32%,100%{opacity:1;transform:translateY(0)}}
- @keyframes show{0%,48%{opacity:0;transform:translateY(22px)}67%,100%{opacity:1;transform:translateY(0)}}
- @keyframes tagline{0%,61%{opacity:0;transform:translateY(12px)}78%,100%{opacity:1;transform:translateY(0)}}
- @keyframes threads{0%,33%{opacity:.12}65%,100%{opacity:1}}}</style>`:''}
- <rect width="1200" height="500" fill="#f2efff"/><g class="ribbons">${threads}
- ${sparkle(402,110,1.45,'#f9ad23')}${sparkle(828,395,1.1,'#8868ea')}${sparkle(855,375,.62,'#997ee6')}${sparkle(397,380,.75,'#13af98')}${sparkle(829,131,.85,'#27bfad')}</g>
- ${token}
- <g class="signature"><g transform="translate(261 157) scale(${678/704})">${drawing(false,motion,'#f2efff')}</g></g>
- <g class="byline">${line('AI papers, illustrated.',436,353,328,'#514d6c')}</g></svg>`
+// Outline the type so that downloaded SVGs and offline PNG exports match.
+export function invitation(w,h,motion=false){
+ const tall=h>=w
+ const ink='#202437'
+ const block=(x,y,width,value,z,fill,i)=>{
+    const length=lettering[value][0]*z/2000
+    return `<g class="phase p${i}"><rect x="${x}" y="${y}" width="${width}" height="90" rx="8" fill="${fill}" stroke="${ink}" stroke-width="3"/>
+      ${line(value,x+(width-length)/2,y+56,length,ink)}</g>`
+ }
+ const top=tall?Math.round(h*.41):321,second=top+154
+ const bottom=second+155
+ const wire=d=>'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="3.5"/>'
+ const tip=(x,y)=>'<path d="M'+x+' '+y+'l-9-16h18Z" fill="'+ink+'"/>'
+ const cx=tall?w/2:476
+ const target=tall?wire('M'+cx+' '+(second+90)+'V'+bottom)+tip(cx,bottom)+block(cx-166,bottom,332,'Row for “fly”',39,'#C9F1E6',4):
+    wire('M686 520H817')+'<path d="M817 520l-17 -9v18Z" fill="'+ink+'"/>'+block(818,475,304,'Row for “fly”',39,'#C9F1E6',4)
+ const styles=motion?`<style>${fanStyle}@media(prefers-reduced-motion:no-preference){
+ .phase,.signature,.byline,.flow-lines,.question{animation:enter 600ms ease both}
+ .question{animation-delay:.25s}.p1{animation-delay:.6s}.p2{animation-delay:.82s}
+ .flow-lines{animation-delay:1.18s}.p3{animation-delay:1.42s}.p4{animation-delay:1.85s}.byline{animation-delay:2.15s}
+ @keyframes enter{0%,15%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}}</style>`:''
+ const header=tall?102:58
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="decodeLLMs. Which words can fly use? The encoder row for fly can use both Birds and fly.">
+ ${styles}<rect width="${w}" height="${h}" fill="white"/>
+ <g class="signature"><g transform="translate(72 ${header}) scale(.53)">${drawing(false,motion)}</g></g>
+ <g class="byline">${line('decodellms.com',w-315,header+46,243,'#4f40b8')}</g>
+ <g class="question">${line('Which words can “fly” use?',90,tall?Math.round(h*.31):235,w-180,ink)}</g>
+ <g class="flow-lines">${[-1,1].map(i=>wire('M'+(cx+i*144)+' '+(top+90)+'v32H'+(cx+i*32)+'V'+second)+tip(cx+i*32,second)).join('')}</g>
+ ${block(cx-278,top,268,'Birds',40,'#DCEBFF',1)}${block(cx+10,top,268,'fly',40,'#DCEBFF',2)}
+ ${block(cx-210,second,420,'Self-attention',40,'#E6E1FF',3)}${target}</svg>`
 }
+export const intro=(motion=true)=>invitation(1200,630,motion)

@@ -1,0 +1,23 @@
+{
+  "title": "What can overturn a repeated date?",
+  "kind": "join",
+  "labels": [
+    "Draft claim",
+    "External record",
+    "Check support",
+    "Revised answer"
+  ],
+  "details": [
+    "Opened in 1910",
+    "Register says 1920",
+    "Date contradicts claim",
+    "1920 with citation"
+  ],
+  "caption": "The invented register can refute the same year across every sampled response. Check dates and other assertions independently, retaining only the details that the evidence warrants.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ]
+}

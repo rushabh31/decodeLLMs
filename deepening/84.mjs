@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Follow the latent list through harmless edits",
-      "text": "Start with a list containing 4 and 7. The invented transcript first appends 3, reverses twice, then removes 7. Move through it and predict the final list. A pair of reversals changes the intermediate arrangement but contributes no net change to the final query.\nUse a counter to separate the two kinds of change. Appending and removing change which values are present at the end. Reversing twice changes positions during the transcript, then restores their previous order. Predict the sum as well as the last displayed list. You should get 4 + 3 = 7.",
+      "text": "Begin at [4, 7]. Append 3 for [4, 7, 3]. The first reversal gives [3, 7, 4] and the second restores [4, 7, 3]. Removing 7 leaves [4, 3], so the final sum is 7.",
       "page": 5,
       "ref": "§2.1 · Latent List example",
       "figure": {
         "label": "Transcript step",
         "alt": "List values move after reversals and disappear on removal.",
-        "note": "The toy operations illustrate distractors that cancel locally.",
+        "note": "These toy updates use the paper’s Latent List setup.",
         "min": 0,
         "max": 4,
         "step": 1,
@@ -35,11 +35,11 @@ export default {
           return `Step ${v} leaves [${lists[v]}]. ${v===4 ? 'Their sum is 7.' : 'Continue to the final query.'}`
         }
       },
-      "after": "The two reversals consume context and must be interpreted in the right order. The relevant append and remove determine the final state. Compare step one with step three. Both have the same list even though the intervening step has different entries at the ends. Looking only at the last operation before the query can miss this cancellation."
+      "after": "A distractor can change intermediate state even when it cancels out later. The final output still depends on executing the relevant updates in order."
     },
     {
       "heading": "Separate input length from the number of updates",
-      "text": "A longer context can contain more relevant operations, more distractors, or both. Take a toy 20-operation transcript with five relevant updates. First insert 20 canceling operations. Then keep total length at 40 and make 15 operations relevant. The first change tests reading farther for the same computation. The second asks the solver to do more state tracking within the same size of input.\nWhen comparing the first two settings, both readers must carry five meaningful updates forward. The larger transcript only increases the amount of unrelated text to scan. The third setting asks for more updates at the same length. Holding one factor steady makes it easier to tell whether search or state tracking is failing.",
+      "text": "A 20-operation toy transcript has five relevant updates. Add 20 irrelevant operations without adding work to the latent list itself. Then keep the full length at 40 and make 15 of the operations relevant. The second change stresses tracking as well as search.",
       "page": 4,
       "ref": "§2.1 · Relevant operations and distractors",
       "figure": {
@@ -64,17 +64,17 @@ export default {
           ]
         ],
         "captions": [
-          "Five relevant operations are spread through 20 total operations.",
-          "Five relevant operations now compete with 35 distractors.",
-          "A fixed length of 40 operations now contains 15 relevant updates."
+          "Five relevant updates appear among 20 operations.",
+          "Forty total operations retain the same five relevant updates.",
+          "Forty operations now include 15 relevant ones."
         ],
-        "note": "Operation counts in this experiment are invented. The strips show relative proportions."
+        "note": "The operation counts are invented."
       },
-      "after": "Length and reasoning complexity can be adjusted independently. The paper’s predefined levels use 1, 5, and 20 relevant operations."
+      "after": "A longer transcript can become harder even at fixed state updates, and a fixed-length transcript can become harder when it contains more relevant changes."
     },
     {
       "heading": "A missing answer calls for a complete search",
-      "text": "A reading-room transcript names Monday and Wednesday repair slots. The question asks for a Friday slot, and the room’s schedule in this transcript contains no Friday entry. Matching two out of three day names offers no evidence for Friday. In an answerable variant, adding one explicit Friday slot changes the valid response entirely.\nA useful check is to ask what evidence would change your response. Finding a Friday entry would let you quote it. Finding another Monday entry adds no direct evidence. In the absent case the model must resist inventing a plausible time simply because a question presupposes one.",
+      "text": "A reading-room repair schedule names Monday and Wednesday. A Friday query asks for a missing item, so copying Wednesday would supply an unsupported value. Add a named Friday slot and the place to report a specific answer comes into evidence.",
       "page": 10,
       "ref": "§3.1.3 · IDK as a missing key",
       "figure": {
@@ -107,17 +107,17 @@ export default {
           ]
         ],
         "captions": [
-          "The two named slots establish what can be retrieved.",
-          "When Friday is queried and absent, say the transcript gives no Friday slot.",
-          "Add Friday to the schedule and copy its actual value."
+          "Read the existing Monday and Wednesday repair slots.",
+          "With Friday absent, state that the transcript gives no Friday slot.",
+          "With Friday added, copy the newly provided time."
         ],
-        "note": "This toy schedule models IDK’s absent-key case, not a measured benchmark sample."
+        "note": "The repair schedule illustrates the paper’s IDK task."
       },
-      "after": "An error can be over-answering a missing key or abstaining on a real one. Testing both cases exposes different ways to fail."
+      "after": "The negative case requires recognizing absence after inspecting the relevant source, rather than simply failing to find a known string."
     },
     {
       "heading": "Read a numeric near miss differently from a printed list",
-      "text": "Under the paper’s Latent List scoring, a printed list must match exactly. For integer queries, the score instead drops as absolute error grows relative to the true answer, and bottoms out at zero. If a toy list sums to 20, answers 20, 19, and 0 receive approximately 1, 0.95, and 0. The same closeness notion is absent when the requested result is a literal list.\nThe printed-list rule is sensitive to exact reproduction even when the reader recognizes the intended values. The sum rule instead treats a small numerical miss as evidence of partial success. A score of 0.95 does not identify where an earlier update went wrong. It identifies how close the reported result came to this particular target.",
+      "text": "For Latent List, a requested printed list needs an exact match. The paper scores integer answers with a normalized absolute error that approaches zero credit as the error grows. For toy answer 20, predictions 20, 19, and 0 earn approximately 1, 0.95, and 0.",
       "page": 5,
       "ref": "§2.1 · Latent List scoring function",
       "figure": {
@@ -146,17 +146,17 @@ export default {
           ]
         ],
         "captions": [
-          "A sum of 20 exactly matches the result and earns full credit.",
-          "An error of one relative to 20 lowers the score to roughly 95%.",
-          "A prediction of zero misses the target by its full magnitude and scores near zero."
+          "Answer 20 gives full credit.",
+          "Answer 19 gives about 0.95.",
+          "Answer 0 scores near zero."
         ],
-        "note": "Percent-like score bars represent scaled scores. The sums are toy integers."
+        "note": "The example values are invented and the closeness score is rounded."
       },
-      "after": "Performance numbers depend on what the grader rewards. A numerically close sum can conceal a much larger mistake on an individual list element."
+      "after": "A miss of one in an integer and changing one list entry can be scored differently by design. Describe the output type before comparing error rates."
     },
     {
       "heading": "Explain how two matching keys can still be ambiguous",
-      "text": "Imagine an earlier transcript contains a rain poem, a snow poem, a rain recipe, and finally another rain poem. The request asks for the second rain poem. Topic alone leaves three candidates. Adding format leaves two, and rank identifies the later poem. A solver that finds one good-looking match may have skipped the exact condition under test.\nTrace the order of the ruled-out items. The snow poem fails the first key, while the rain recipe passes that key and fails the next one. If you changed the recipe to a rain poem, it would enter the ordered list and potentially shift which candidate receives the rank second.",
+      "text": "Find three rain requests: a poem, a recipe, and a second poem. Remove the recipe by checking the form. Then select the later of the two remaining poems. The snow poem supplies the right form and the wrong topic, so it also drops out.",
       "page": 10,
       "ref": "§3.1.2 · MRCR nested dictionary",
       "figure": {
@@ -189,13 +189,13 @@ export default {
           ]
         ],
         "captions": [
-          "Topic filtering keeps both rain poems and one rain recipe.",
-          "Format removes the recipe and leaves two candidates in original order.",
-          "Ordinal selection chooses the second matching poem."
+          "Rain matches two poems and one recipe.",
+          "Poem form leaves two candidates in order.",
+          "Keep the second poem and copy its reply."
         ],
-        "note": "The four transcript fragments are invented and shortened for display."
+        "note": "The example transcript is invented."
       },
-      "after": "The two keys pick an ordered list of candidates. The final selector refers to a position within that list instead of the exact global turn number."
+      "after": "Both keys are needed before applying the ordinal. Matching one salient phrase can leave several plausible replies."
     }
   ]
 }

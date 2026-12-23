@@ -1,0 +1,24 @@
+{
+  "title": "How does a wing patch reach the classifier?",
+  "kind": "chain",
+  "labels": [
+    "Pixels in a patch",
+    "Project patch",
+    "Add its position",
+    "Class token reads"
+  ],
+  "details": [
+    "9, 2, 7, 1",
+    "[7, 6]",
+    "[7, 6] + [1, −2]",
+    "Mix wing with context"
+  ],
+  "caption": "Follow one invented wing patch. Its pixel content and position form one token. Later the class token can use that row along with other patches to produce category scores.",
+  "steps": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "page": 3
+}

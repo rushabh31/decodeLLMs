@@ -7,11 +7,11 @@ export default {
   sections:[
     {
       heading:'Find the competing page that drives a training update',page:6,ref:'§4.1 · Equation 2',
-      text:"For each training query, ColPali compares the correct page’s score with the strongest other page in the same batch. In this invented batch the correct budget page scores 2.0. One competing page stays at 0.7. Raise the other competitor from 0 to 4 and watch when it becomes the maximum. The loss reacts to the hardest current competitor.\nTrack which competing score sets the negative term. Below 0.7, the first competitor determines the loss. Once the second overtakes it, another small increase makes the correct page harder to distinguish in this example and therefore raises the learning signal.",
+      text:"Hold the correct page score at 2.0 and a decoy at 0.7. Vary the second decoy. The loss is ln(1 + exp(max(0.7, decoy) − 2.0)). Below 0.7, the decoy you move is not the one used. When it beats 0.7, the margin to the correct page shrinks.",
       figure:{
         label:'Competitor score × 10',min:0,max:40,step:5,value:20,h:258,
         alt:'The bar for one competing page changes length, and a dot marks whichever nonmatching page has the higher score.',
-        note:'Scores are invented dot-product sums. Hard negatives depend on which other pages appear in the same training batch.',
+        note:"The page scores are invented. Equation 2 supplies the ranking loss.",
         draw(v,g){
           const values=[2,.7,v/10], winner=v/10>.7?2:1;
           let s=g.text(320,28,'Query: 2024 travel budget',25);
@@ -29,46 +29,62 @@ export default {
           return 'Other B scores '+b.toFixed(1)+'. '+(b>.7?'B':'A')+' is the hard negative at '+h.toFixed(1)+'. The loss for this query is '+loss.toFixed(2)+'.';
         }
       },
-      after:'Below 0.7, the other competitor cannot change which negative score is used. Above that point it drives the loss, and outranking the correct page raises the penalty.'
+      after:"The change at 0.7 comes from choosing a different hard negative. It does not require replacing the ground truth or changing any other score."
     },
     {
       heading:'Add detail only after measuring index size',page:18,ref:'Appendix B.3 · Table 4',
-      text:"A late-interaction index stores hundreds of vectors for each page, while some baselines store only a few text chunk vectors. Table 4 gives ColPali at 257.5 KB per page for float16 embeddings and BGE-M3 at 8.60 KB in the reported comparison. If an invented deployment indexed one million pages with the same per-page costs, the bare vector representation alone could require about 257.5 GB versus 8.6 GB using decimal units.\nPer-page vector storage scales with the number of pages before any extra indexing overhead. A large average difference per page becomes hard to ignore across a million pages. Compression can change the practical requirement and has to be assessed alongside ranking quality.",
+      text:"Table 4 reports 8.60 KB per page for BGE-M3, 3.00 KB for the dense BM25 representation, and 257.5 KB for ColPali float16 embeddings. Under those rates a million pages require about 8.6 GB, 3 GB, and 257.5 GB of raw stored representations using decimal units.\n\nIndex metadata, compression and the mixture of pages change deployment totals. The measured per-page representation gives one input to that estimate.",
       figure:{
         label:'Storage figures',kind:'bars',names:['BGE-M3','BM25 dense','ColPali'],
         frames:[[8.6,0,0],[8.6,3,0],[8.6,3,257.5]],
-        captions:['BGE-M3’s reported embedding size is 8.6 KB per page in this setting.','The dense BM25 storage baseline is 3.0 KB per page.','ColPali float16 vectors occupy 257.5 KB per page for richer matching.'],
-        note:'Additional metadata, indexing structures, and practical compression can change total deployed storage.'
+        "captions": [
+          "BGE-M3 uses 8.60 KB per page.",
+          "Dense BM25 uses 3.00 KB per page.",
+          "ColPali float16 uses 257.5 KB per page."
+        ],
+        note:"The per-page costs are reported. Million-page totals are simple projections."
       }
     },
     {
       heading:'Time indexing separately from searching',page:19,ref:'Appendix B.4 · Table 5',
-      text:"A traditional rich retrieval pipeline may run layout detection, OCR, captioning, and encoding before documents can be searched. The reported per-page total is 7.22 seconds for the Unstructured pipeline in Table 5, compared with 0.39 seconds for ColPali. That gain concerns building the index under the reported hardware and settings. Per-query latency later depends on searching the stored vectors and increases with the volume of candidates.\nThe first bar set contains separate preprocessing costs. The other systems avoid those stages in the reported configuration. A faster time to build the index says nothing by itself about the later search time over a million stored page representations.",
+      text:"For the Unstructured setup the reported per-page stages include 0.81 s for layout, 2.67 s for OCR, 3.71 s for captioning, and 0.03 s for encoding. Those sum to 7.22 s. SigLIP and ColPali encode the rendered page without those preprocessing stages in the reported comparison.\n\nIndexing happens before search. A faster index build says little on its own about response time for a query over a much larger archive.",
       figure:{
         label:'Index pipeline timing',kind:'bars',names:['Layout','OCR','Captioning','Encoding'],
         frames:[[.81,2.67,3.71,.03],[0,0,0,.12],[0,0,0,.39]],
-        captions:['Unstructured spends 7.22 seconds per page across its reported indexing stages.','SigLIP has no listed layout, OCR, or captioning stage and encodes a page in 0.12 seconds.','ColPali also skips those stages and encodes a page in 0.39 seconds.'],
-        note:'The rows are measured seconds per page with specific hardware and batch sizes, not end-to-end question response times.'
+        "captions": [
+          "Unstructured takes 7.22 s per page in total.",
+          "SigLIP encodes a page in 0.12 s.",
+          "ColPali encodes a page in 0.39 s."
+        ],
+        note:"Table 5 times indexing stages under its given hardware and batch settings."
       }
     },
     {
       heading:'See how ranking position affects the metric',page:4,ref:'§3.1 · ViDoRe benchmark',
-      text:"The paper uses nDCG@5, a ranking measure that gives relevant pages more credit when they appear earlier. With one relevant page, normalized gain is 1 at rank one, about 0.631 at rank two, and about 0.387 at rank five. A relevant page at rank six earns zero in this cutoff. Finding a page and placing it before several distractions are both part of what the metric rewards.\nFor one correct page, rank one is the ideal result used for normalization. Moving that page downward reduces its contribution while the same relevant page remains present. Once it falls beyond the cutoff, it gives no credit.",
+      text:"With one relevant page, the ideal rank is 1. Within the top five, divide one by log₂(rank + 1), so second gives about 0.631, third 0.500, and fifth 0.387. When the page is sixth, the cutoff gives it zero.\n\nA rank metric can fall while retrieval still returns the right page somewhere in the list. Multiple graded relevant pages require the full normalized gain calculation.",
       figure:{
         label:'Relevant page rank',kind:'trace',names:['1','2','3','4','5','6'],
         frames:[[1,.631,null,null,null,null],[1,.631,.5,.431,.387,null],[1,.631,.5,.431,.387,0]],
-        captions:['The ideal first position earns 1. Moving it to rank two reduces the gain.','Ranks three to five remain visible and receive progressively less credit.','A relevant page just outside the top five earns zero under the cutoff.'],
-        note:'This is the special case of one equally graded relevant page. The full metric can combine multiple graded pages.'
+        "captions": [
+          "Rank one gives 1. Rank two gives about 0.631.",
+          "Ranks three through five receive smaller positive values.",
+          "Rank six is beyond the cutoff and receives zero."
+        ],
+        note:"The plot is the one-relevant-page special case of nDCG@5."
       }
     },
     {
       heading:'Use a heatmap to inspect a plausible false match',page:9,ref:'§5.3 · Figure 3',
-      text:"A MaxSim heatmap can show which page patch scored highest for each query term. In a toy “hourly output” search, hourly matches a chart axis, while output matches a note about legal requirements below it. Both matched regions may help the page rise in the ranking. Opening that page can still reveal that neither the plotted quantities nor their units answer the intended question.\nThe colors show local similarity. The search term beside the strongest patch can explain part of the page score, but terms matching different areas can still describe unrelated facts. Trace the chart legend or table structure to see whether the proposed answer follows.",
+      text:"A visual match can be inspectable and still misleading. In the ‘hourly output’ example, hourly selects the axis at 0.90 while output selects a footnote at 0.80. Raise the footnote similarity to 0.95 and the invented page score rises from 1.70 to 1.85 despite the clue still referring to the wrong quantity.\n\nUse the heatmap to locate the apparent evidence, then read the actual chart and its units to check the proposed answer.",
       figure:{
         label:'Patch score view',kind:'grid',rows:['Hourly','Output'],names:['Axis','Plot','Footnote'],
         frames:[[[.9,.3,.2],[null,null,null]],[[.9,.3,.2],[.1,.5,.8]],[[.9,.3,.2],[.1,.5,.95]]],
-        captions:['The token hourly strongly prefers the matching time axis.','The other term prefers a footnote that happens to contain the word output.','An even stronger footnote match raises the page score without supplying a useful plotted answer.'],
-        note:'Invented similarities illustrate the difference between a visual matching cue and an answer supported by the page.'
+        "captions": [
+          "Hourly favors the time axis.",
+          "Output favors an unrelated footnote.",
+          "A closer match to that footnote raises the ranking score."
+        ],
+        note:"The patch similarities are invented. Figure 3 illustrates MaxSim activation maps."
       }
     }
   ]

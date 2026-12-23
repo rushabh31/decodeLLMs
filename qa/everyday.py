@@ -105,5 +105,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(dist))) a
     t.wait_for_timeout(400)
     assert toggle.get_attribute('data-action')=='pause' and fig.locator('input[value="1"]').is_checked()
     assert not errors,errors
+    # A browser may report the initial layout and a fragment jump in one
+    # batch. Exercise both orders for the two independent animation players.
+    sample=browser.new_page()
+    sample.add_init_script("""window.observers=new Map()
+      window.IntersectionObserver=class{
+        constructor(report){this.report=report}
+        observe(scene){observers.set(scene,this.report)}
+      }""")
+    sample.goto(root+'forest.html')
+    for selector,button in [('#everyday .preview','.example-toggle'),
+                            ('.lesson-figure .art-scroll','.play-figure')]:
+        actions=sample.evaluate("""([selector,button])=>{
+          const scene=document.querySelector(selector), report=observers.get(scene)
+          return [[0,1],[1,0]].map(ratios=>{
+            report(ratios.map(r=>({target:scene,isIntersecting:r>0,intersectionRatio:r})))
+            return document.querySelector(button).dataset.action
+          })
+        }""",[selector,button])
+        assert actions==['pause','play'],(selector,actions)
     browser.close()
     print('Pause, resume, scroll away, keyboard, touch and reduced motion passed.')

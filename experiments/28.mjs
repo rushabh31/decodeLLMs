@@ -1,8 +1,8 @@
 export default {
-  heading:'Try assigning the forward warps',
-  text:"Four toy warps need to compute four query rows. Compare splitting the keys across warps with splitting the rows. Inspect which intermediates need to meet again.\n\nRead the color of a single row in the split-keys view. Colors change across that row because workers own separate key columns. Its output requires contributions from several warps. Move to the split-query view and do the same check. The row has a single owner across all its columns, so its output can finish without that same intermediate exchange.",
+  heading:"Follow one query row through two warp layouts",
+  text:"Pick one row and see which color owns each column. With a column split, several colors appear in that row and the workers must combine their contributions. Change to a row split. Can you find the one worker who can now finish that same row?",
   figure:{
-    label:'Inspect scheduling',alt:'The comparison matrix switches from column ownership with reductions to row ownership with independent outputs.',note:'This redraw isolates the distinction between split-K and split-Q in Figure 3.',
+    label:'Inspect scheduling',alt:"The matrix moves from per-column ownership to per-row ownership with independent outputs.",note:"The toy grid redraws Figure 3’s split-K and split-Q forward partition.",
     min:1,max:3,step:1,value:2,h:270,
     draw(v,{text,rect,arrow}){
       const colors=['#235cb4','#6141c8','#00796e','#ba3863'];
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){return ['Four warps each score one key column across all queries.','Partial results for each query require communication and combination.','Owning full rows lets a warp finish an output without an inter-warp sum.'][v-1];}
   },
-  after:"FlashAttention-2 reduces shared-memory traffic by changing ownership. The mathematical attention result stays the same.\n\nThis experiment illustrates ownership while the model computes its outputs. The later backward pass needs different gradient totals and has a different partition. Keep those two phases separate when you decide whether workers still need to communicate."
+  after:"Every worker still uses the same input information for each question. A row split puts all its pieces in one group, so fewer subtotals have to be passed around when producing the output."
 };

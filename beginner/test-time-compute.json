@@ -1,0 +1,22 @@
+{
+  "why": "When a model has more time, it can repair a promising answer or start over. This paper wants to find which use of that extra work helps more.",
+  "start": "You get four tries to find a route out of a maze. Your first route is promising, but you take a wrong turn halfway through.",
+  "change": "Use the second try to return to that turn and replace it. On another maze, when the first route starts at a blocked entrance, spend the second try on a new route instead. Look at what you learn from the first attempt before deciding how to spend the rest.",
+  "idea": "The paper compares which attempts to make when a language model answers a problem. Work spent at answer time is called test-time compute. It can go into improving earlier work or starting fresh.",
+  "question": "If every revision keeps leading back to the blocked entrance, what might buy you a different approach?",
+  "answer": "Start again from the original maze. That gives the next attempt a chance to choose another entrance.",
+  "visual": [
+    "Four maze tries",
+    "Fix one wrong turn",
+    "Or try a new start"
+  ],
+  "finding": "The authors tested several ways of spending work on math questions. In one revision comparison, the adaptive plan outscored the many-answers approach even though it used only about a quarter as much work.",
+  "limit": "The useful strategy depends on how often an initial draft has a promising idea and how well a grader finds it. The same savings are not claimed for every task.",
+  "evidence": "paper-3",
+  "cues": [
+    "Can the next try use the previous work?",
+    "Which draft has the highest score?",
+    "Check the sign in the perimeter line.",
+    "Count fresh starts and later revisions."
+  ]
+}

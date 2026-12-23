@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {newGuides} from './collection.mjs'
 import './graphics.js'
+import './mechanisms.js'
 import './story.js'
 
 const directory=new URL('../deepening/',import.meta.url)
@@ -26,7 +27,7 @@ function illustration(row,index,guide){
  assert(lines.every(s=>s.trim()===s)&&new Set(lines).size===3,'Invalid captions for '+key)
  const label=names.join(' · ')
  return {
-   label,value:3,min:1,max:3,h:280,alt:heading+'. '+lines.join(' '),note:lesson,
+   label,value:3,min:1,max:3,h:280,alt:heading.replace(/([^.!?])$/,'$1.')+' '+lines.join(' '),note:lesson,
    // The standard reader serializes each widget as a pair of pure functions.
    draw:Function('step','PI','return PI.story(step,'+encode(args)+')'),
    readout:Function('step','return '+encode(lines)+'[step-1]')

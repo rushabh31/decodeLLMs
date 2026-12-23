@@ -1,0 +1,24 @@
+{
+  "title": "How does a lookup become one supported sentence?",
+  "kind": "fork",
+  "labels": [
+    "Retrieve for query",
+    "Regular schedule",
+    "Holiday schedule",
+    "Select segment"
+  ],
+  "details": [
+    "Last holiday ferry?",
+    "Eight, wrong schedule",
+    "Six, applies today",
+    "Six with support"
+  ],
+  "caption": "Two invented retrieved timetables lead to separate continuations. The decoding rule can favor the answer supported by the schedule that is relevant to the actual holiday question.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 5
+}

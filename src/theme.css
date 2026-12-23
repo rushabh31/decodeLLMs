@@ -6,8 +6,8 @@
 @media screen{
  :root[data-theme=dark]{color-scheme:dark;--bg:#151522;--layer:#212135;--ink:#f3f1fc;--dim:#b9bad1;--purple:#c1adff;--soft:#30284f;--line:#393850;--blue:#a2c6ff;--pink:#ff9fbe;--clean:#73e3ca;--iris:var(--purple);--muted:var(--dim);--paper:var(--soft)}
  [data-theme=dark] :is(body,header,.filters,.skip),[data-theme=dark] .filters:before{background:var(--bg);color:var(--ink)}
- [data-theme=dark] :is(.logo,.mark-stage,#intro) .brand-letters [fill="#202238"]{fill:var(--ink)}
- [data-theme=dark] :is(.logo,.mark-stage,#intro) .brand-letters [fill="#6141c8"]{fill:var(--purple)}
+ [data-theme=dark] :is(.logo,.mark-stage,#intro) .brand-letters [fill="#202437"]{fill:var(--ink)}
+ [data-theme=dark] :is(.logo,.mark-stage,#intro) .brand-letters [fill="#4f40b8"]{fill:var(--purple)}
  [data-theme=dark] :is(.logo,.mark-stage,#intro) .token-stack{stroke:var(--bg)}
  [data-theme=dark] :is(.logo,.mark-stage,#intro) .token-stack .back{fill:var(--purple)}
  [data-theme=dark] :is(.logo,.mark-stage,#intro) .token-stack .middle{fill:#c0adff}
@@ -37,6 +37,8 @@
  [data-theme=dark] body[data-paper=diffusion] :is(.diff,.net,.patch span){color:#202238}
  [data-theme=dark] body[data-paper=diffusion] :is(.meter,.loss>div){background:var(--line)}
  [data-theme=dark] #intro svg>rect{fill:var(--bg)}
+ [data-theme=dark] #intro :is(.question,.flow-lines,.byline){filter:brightness(0) invert(1)}
+ [data-theme=dark] #intro svg>path{stroke:var(--ink);fill:var(--ink)}
  [data-theme=dark] #intro .byline g{fill:var(--dim)}
  [data-theme=dark] :is(.primary,.toggle button[aria-pressed=true]){color:#201737}
  [data-theme=dark] .primary:hover{background:#d6ccff}

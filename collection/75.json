@@ -4,12 +4,12 @@
   "title": "Visual Instruction Tuning",
   "authors": "Haotian Liu et al.",
   "concept": "Visual instruction tuning",
-  "headline": "How Can Pictures Become Instruction Examples?",
+  "headline": "How does an AI answer questions about a photo?",
   "sections": [
     [
       "Give one picture several purposes",
-      "A caption pairs the bicycle photograph with one description. An instruction pair adds a request and a suitable response. Asking what the bike is leaning on calls for a short answer grounded in the window. Asking why it might be there calls for a plausible explanation and room for uncertainty. The requested task changes while the pixels stay the same.\nAn instruction tells the model what kind of work the user wants. If the request is “describe the scene,” a useful response can mention the bike, the window, and the café storefront in one short paragraph. The narrower question “what is the bike leaning on?” calls for just the visible relationship.\nA reason question asks for another sort of response. Someone may have stopped to buy a coffee, but the scene does not establish their intention. Instruction tuning can show examples that distinguish a directly observed detail from a plausible explanation. The image remains the same across these cases, while the task changes with the wording.",
-      "A caption supplies a useful starting point. Multiple instructions teach the model to tailor its response to the question.",
+      "Keep the photograph fixed and change the question. “What supports the bike?” calls for a short answer. “Describe the storefront” needs more details. “Why did the rider stop?” calls for a possibility. This is what following an instruction means here.",
+      "A bicycle by a café is visible. Why the rider stopped is a guess.",
       "fork",
       [
         "Bike photo",
@@ -17,15 +17,15 @@
         "Explain"
       ],
       [
-        "Start with the same bike and café window in every version.",
-        "Request the visible location and answer with a short factual phrase.",
-        "Ask for a plausible reason and distinguish inference from visible evidence."
+        "Start with a bicycle photo.",
+        "Ask for a description of the scene.",
+        "Ask why it happened and look for missing evidence."
       ]
     ],
     [
-      "Ask a text model to propose conversations",
-      "The researchers give GPT-4 a text summary of each training image. Captions describe the scene and boxes specify where named objects appear. GPT-4 uses those clues to invent example questions and answers. If the captions mention a bicycle by a window, the teacher can write a short conversation about where it is parked from that supplied evidence.\nA bounding box is a rectangle marking an object’s approximate location. A text description of boxes and their labels can indicate that the bicycle is nearer the window than the door. The caption can add what the objects look like or what activity is visible. GPT-4 uses this supplied text to write pairs that resemble actual questions and answers.\nThe synthetic teacher is working with only part of the available visual evidence. If neither the caption nor the object list mentions a sign’s hours, the teacher has no basis for a reliable hours answer. Later training attaches the actual image to the written example so the student model reads it directly.",
-      "The teacher sees textual clues during data generation. Fine-tuning later supplies the actual photograph as an input to LLaVA.",
+      "How do you make practice conversations?",
+      "Where do the practice conversations come from? The authors give a second model, GPT-4, written captions and coordinates of boxes drawn around objects. From these notes it writes questions and answers. Its evidence for this job comes from the descriptions and positions. A detail left out of both can be hard to recover.",
+      "A helper can turn a written description into a conversation for the learner to practise.",
       "flow",
       [
         "Scene text",
@@ -33,15 +33,15 @@
         "Replies"
       ],
       [
-        "Summarize the photo with its captions and named object locations.",
-        "Ask a text model to turn those clues into questions.",
-        "Use its generated replies as targets alongside the original image."
+        "Read the description supplied to the helper.",
+        "Ask questions the description could answer.",
+        "Write replies using those details."
       ]
     ],
     [
-      "Translate image features into tokens the decoder can read",
-      "The vision encoder turns the photograph into vectors, or lists of numbers describing different image regions. A learned projection maps those vectors into the width of the language model's word vectors. The projected image and the written question enter the same language decoder. It can then use both to generate an answer about the café window, one token at a time.\nAn encoder turns incoming pixels into features that capture patterns such as edges or nearby objects. A decoder produces the answer as a sequence of tokens, where each token can be a word or piece of a word. LLaVA’s projection connects the two systems by giving the image features the length the language decoder expects for its text features.\nOne region can capture the bicycle’s frame, and another can carry information about the window beside it. The projected features and question tokens appear together in the decoder’s input. The model can use the request to attend to whichever visual details are relevant when choosing the next answer token.",
-      "Giving the two streams matching dimensions lets the existing language model read them together. The projection still has to learn which visual features are useful.",
+      "Turn the picture into clues the writer can read",
+      "Now give LLaVA the photo itself. Its vision component, CLIP, turns parts of the picture into lists of numbers called vectors. A learned conversion, the projection, reshapes each list into the format the writing component, Vicuna, accepts. The writer reads these converted clues alongside the question and predicts the words of the reply.",
+      "The question tells the writer which picture clues matter.",
       "merge",
       [
         "Vision grid",
@@ -49,15 +49,15 @@
         "Answer"
       ],
       [
-        "Encode different regions of the image as a sequence of vectors.",
-        "Project the visual vectors and place them alongside the question tokens.",
-        "Generate the answer using context from both the photograph and question."
+        "Turn parts of the image into numbers.",
+        "Read the words of the question too.",
+        "Use both to write a reply."
       ]
     ],
     [
       "Separate alignment from instruction tuning",
-      "LLaVA pairs a CLIP ViT-L/14 visual encoder with Vicuna. In stage one, 595,000 filtered image-caption pairs teach the projection to connect their representations. Both large backbones remain fixed. In stage two, the projection and language model learn from the image instructions, with the visual encoder still fixed. These phases first establish a usable visual input and then teach responses to different requests.\nA pretrained backbone is a model component that has already learned a broad skill from another dataset. CLIP provides a visual encoder and Vicuna provides a language decoder. Freezing a backbone means keeping its learned parameters fixed while another component changes.\nThe first stage asks the small connector to make visual features useful for caption prediction with both main parts frozen. The second stage presents a broader mix of requests. Updating the decoder then gives the system a way to change which visual details it uses and how it phrases the reply while the same encoder continues to supply the image features.",
-      "Image-caption alignment is a narrower task than conversation. A well-aligned projection still needs examples of how to answer questions.",
+      "The projection has to learn to transmit useful visual features before the model practices conversation. Stage one freezes CLIP and Vicuna and fits the projection using 595,000 filtered CC3M image–caption pairs. Stage two keeps CLIP frozen and updates both the projection and Vicuna. The chatbot variant uses roughly 158,000 visual instruction examples with a wider range of desired replies than captioning alone.",
+      "Track which component receives an update in each stage. The same vision encoder supplies features throughout.",
       "stack",
       [
         "CLIP",
@@ -65,17 +65,17 @@
         "Vicuna"
       ],
       [
-        "Keep the pretrained vision encoder fixed in both phases described for LLaVA.",
-        "First fit the projection so image features help produce matching captions.",
-        "Then update the projection and language model with visual instruction examples."
+        "CLIP supplies fixed visual features in both stages.",
+        "Alignment first trains just the projection to help predict the caption.",
+        "Instruction tuning updates the projection and Vicuna together."
       ],
       4,
       "§4.1–4.2, Figure 1"
     ],
     [
       "Train the model on the assistant side of a conversation",
-      "The conversation is formatted as an image input and turns between the user and assistant. During instruction training, the loss measures errors on assistant answers and associated end markers. Image features and user tokens condition the prediction. For a café-photo conversation, that means the model learns to predict “against the window” after reading the question, and can use the first turn when a later question refers to “it.”\nLoss is a quantity that increases when a model gives the expected token a low probability. The training program can ignore some positions when summing that quantity. If the question asks what holds up the bike, the answer portion is the target. The question is present to help predict those answer tokens.\nPredicting multiple answers in a conversation also exposes reference words such as “it.” The model can use the earlier bike question and answer to interpret the next question. Whether the reply correctly resolves “it” still depends on the examples and evidence it sees.",
-      "Masking a token from the loss leaves it available as context. It does not remove the token from the input.",
+      "In a two-turn exchange the learner reads the picture and ‘Where is the bike?’ before predicting ‘by the window.’ The second question might ask whether ‘it’ blocks the door. Earlier turns help identify the object before the assistant generates its next reply. Only the assistant response and its stop marker are counted as targets. Loss masking leaves the question and image available for conditioning.",
+      "An unscored question token still influences answer prediction through the decoder’s context.",
       "tokens",
       [
         "Image",
@@ -83,17 +83,17 @@
         "Reply loss"
       ],
       [
-        "Provide the image features and existing turns as context for prediction.",
-        "Include the user question without asking the decoder to reconstruct it.",
-        "Apply next-token loss where the assistant's answer should be generated."
+        "The projected image gives the decoder access to the scene.",
+        "The user question specifies the detail to name.",
+        "The expected assistant words and end marker supply target losses."
       ],
       5,
       "§4.2, Table 2"
     ],
     [
       "Read ScienceQA as a particular benchmark",
-      "On ScienceQA, the reported test accuracy is 90.92% for LLaVA and 82.69% for the text-only GPT-4 entry. The best 92.53% result belongs to an ensemble where GPT-4 judges answers from the two models. The experiment measures question answering under these setups. It cannot isolate the gain from one component or guarantee accurate answers to unrestricted questions about photographs.\nScienceQA is a multiple-choice question answering benchmark. Some examples pair the question with a diagram or photograph. A model with image access can use details that the text-only baselines do not directly see. An ensemble uses outputs from more than one model as part of its decision.\nThe 92.53% result describes the combined decision procedure rather than an extra improvement to the standalone LLaVA weights. When comparing entries, check whether each sees the same inputs and whether its answer comes from one model or from coordinating multiple responses.",
-      "The standalone LLaVA entry and the judge ensemble are distinct systems. The test includes questions with different kinds of context.",
+      "Table 7 compares ScienceQA systems that receive different information. Text-only GPT-4 scores 82.69% overall. Standalone LLaVA scores 90.92%. In the 92.53% judge ensemble, GPT-4 helps decide between the model outputs without directly viewing the original picture. Each percentage describes the evaluated decision procedure, so the difference between LLaVA and the ensemble is a change in the system used at test time.",
+      "These bars show overall ScienceQA test accuracy in percent for three different input and decision setups.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "GPT-4 judge"
       ],
       [
-        "The text-only GPT-4 entry scores 82.69% overall on ScienceQA.",
-        "Standalone LLaVA scores 90.92% overall in the reported test evaluation.",
-        "The system using GPT-4 to judge both candidates scores 92.53% overall."
+        "Text-only GPT-4 reaches 82.69%.",
+        "Standalone LLaVA reaches 90.92%.",
+        "LLaVA with GPT-4 judging reaches 92.53%."
       ],
       9,
       "§5.2, Table 7"
     ],
     [
       "Test whether the supplied scene supports an answer",
-      "The paper builds conversation, detailed description, and higher-level reasoning examples from image captions and object locations. The sources constrain what a generated reply can reliably infer. A box near the café door can support a left-right relationship when both objects have boxes. It cannot establish that the café is open or why its visitor left the bike outside. Those distinctions matter when designing or auditing examples.\nScene text preserves some clues and drops others. Two object boxes can support the position of the bicycle relative to the shop entrance. The boxes cannot tell the teacher what a small printed sign says unless its words appear elsewhere in the input the teacher receives.\nThis creates a limit on the supervision. A generated answer may sound specific while relying on information that was never present. When inspecting an instruction example, find the particular input clue that licenses the claim, and mark as uncertain any reason or detail the source only suggests.",
-      "A richer question can still have a short, cautious answer. Generated supervision inherits omissions and mistakes in the scene text.",
+      "To audit a generated instruction, trace its answer back to the teacher input. ‘Is the bicycle left of the café entrance?’ may be verifiable from two boxes. ‘When does the café close?’ requires text that records the hours. ‘Why did the rider park there?’ requires evidence about intention, which a caption usually cannot supply. This check applies to all three generated categories, conversation, detailed description, and complex reasoning.",
+      "A more elaborate student task still needs enough evidence in the material the teacher received.",
       "search",
       [
         "Question",
@@ -126,9 +126,9 @@
         "Uncertainty"
       ],
       [
-        "Choose a question that asks for a specific visible relationship.",
-        "Check whether the provided captions or object boxes supply that relationship.",
-        "Use uncertainty if the teacher's text lacks evidence for the claim."
+        "Pick the claim an answer makes about the scene.",
+        "Find the matching words or object coordinates in the teacher’s input.",
+        "If the input cannot establish the answer, revise the prompt or mark uncertainty."
       ],
       3,
       "§3, Table 1"
@@ -156,16 +156,16 @@
       "92.53%"
     ]
   ],
-  "intro": "You show a model a photograph of a bicycle leaning against a café window. You could ask it to describe the scene, explain where the bike is parked, or discuss why someone stopped there. What teaches a model to tell those requests apart?\nA bicycle and a window in the same scene support a question about what the bike touches. The reason someone stopped is harder to see. The teaching examples have to mark where the answer can be grounded and where it remains a guess.",
+  "intro": "How do you teach a computer to answer a new question about a photograph? You need examples of useful replies and a way for the writer to receive information from the image.",
   "aside": [
-    "What a projection changes",
-    "In a toy version a patch vector can have two entries and the decoder can expect three. A learned matrix with three rows and two columns produces one three-entry vector for that same patch."
+    "Project a single image patch",
+    "In the deeper sketch, a two-entry visual feature [2, 1] meets projection rows [1, 0], [0, 1], and [1, 1]. The three dot products give [2, 1, 3], the invented decoder width. LLaVA learns its own projection matrix."
   ],
-  "takeaway": "LLaVA learns to answer about images by connecting visual features to a language model and training it on varied picture-based instructions.",
+  "takeaway": "LLaVA learns how to use clues from an image and how to choose the ones that answer your question.",
   "everyday": [
-    "How could a cycling instructor quiz a learner?",
-    "The instructor prepares several prompts for one street photograph, from identifying a rack to judging whether the bike blocks the pavement.",
-    "The picture supplies the evidence, and changing the prompt teaches what kind of answer to give."
+    "How would you quiz someone using one bike photo?",
+    "Ask a learner to point to the stand, then ask whether a bicycle blocks the pavement.",
+    "The same photo supplies the facts. The second request adds a judgment the first reply does not need."
   ],
   "tile": [
     "fork",
@@ -175,13 +175,13 @@
       "Judge"
     ],
     [
-      "One photograph of the street",
-      "Find the bike rack",
-      "Decide whether it blocks the path"
+      "One street photograph",
+      "Point out the bike rack",
+      "Check whether the path is blocked"
     ]
   ],
   "check": [
-    "Can a teacher generate reliable questions about a tiny shop hours sign from a caption that only says “a café”?",
-    "The caption lacks the hours. The teacher needs richer source evidence to generate a verified answer even if the later visual model receives the full photograph.\nA teacher could reliably ask whether the visible text summary names a café, or ask for more detailed input before writing a question about opening times. Giving the student the full picture cannot retroactively make an unsupported target label true."
+    "A helper gets only the words “a café.” Can it teach a reliable answer about the café’s hours?",
+    "No. It needs a clue such as a sign with the hours. Making up the times would turn a guess into a practice answer."
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "start": "On Monday a friend invites you to dinner at seven on Friday. On Friday afternoon you jot down where you left a pencil. Which note matters when you plan your evening?",
+  "change": "The pencil note is newer. The invitation says what you should be doing at seven. You might move a shopping trip to six so you can still meet your friend.",
+  "idea": "The authors build make-believe residents of a computer town. Each resident is run by a program called an agent. Its choices depend on which events it brings back to mind when it makes a plan.",
+  "question": "Suppose the invitation is saved but never comes up when the resident plans Friday. Will saving it alone reserve the time?",
+  "answer": "No. The planning program has to see the invitation for it to affect the schedule.",
+  "visual": [
+    "Old invitation",
+    "New pencil note",
+    "Plan for seven"
+  ],
+  "why": "A character in a game can hear about a party in the morning and forget all about it by dinner. What would let it remember and change its plans?",
+  "finding": "The researchers gave 25 simulated residents memories and plans. In one run, news of a party spread from one resident to 13 in two days. Five of twelve invited residents showed up.",
+  "limit": "This was one make-believe town. Those numbers don’t predict how real people would behave.",
+  "evidence": "paper-4",
+  "cues": [
+    "Where does the invitation get saved?",
+    "Compare the chair with the invitation.",
+    "Find the event that changes the day.",
+    "When does the greeting pull ahead?"
+  ]
+}

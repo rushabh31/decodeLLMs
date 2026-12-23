@@ -1,0 +1,25 @@
+{
+  "title": "What state does the second imagined push see?",
+  "kind": "loop",
+  "labels": [
+    "State from camera",
+    "Actor picks push",
+    "Predict next state",
+    "Critic estimates"
+  ],
+  "details": [
+    "Cup after real frame",
+    "Toy gentle push",
+    "Predicted cup position",
+    "Return includes 0.81"
+  ],
+  "caption": "The imagined state returns to the actor’s input without a camera frame. A critic can value the last imagined state even when the toy rollout stopped before the cup reached the tray.",
+  "steps": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "page": 3,
+  "bridge": "imagined state"
+}

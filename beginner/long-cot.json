@@ -1,0 +1,22 @@
+{
+  "start": "A shop has four aisles with 3, 5, 2 and 4 boxes. A note says “3 + 5 + 2 + 2 + 4 = 16.” Would a longer note help you catch the mistake?",
+  "change": "Writing “16 boxes” three more times won’t help. Put each number beside an aisle name instead. The third aisle appears twice. Cross out the extra 2 and the count drops to 14.",
+  "idea": "A language model is a program that can write its own working notes. A line of reasoning that leads to the answer is called a chain of thought. This study asks how to teach the program to spend extra lines on useful checks.",
+  "question": "If you give a point for every line written, what happens when someone copies a subtotal ten times?",
+  "answer": "They earn ten points without checking a single box. The scoring rule makes repetition pay.",
+  "visual": [
+    "Count four aisles",
+    "Find a repeat",
+    "Check the total"
+  ],
+  "why": "An AI can fill a page with working and still get the wrong answer. How could we teach it to use that space to check its work?",
+  "finding": "Yeo and colleagues gave two copies of a program different worked solutions to study. After both practised with scores for their answers, the one that had studied another program’s long solutions scored 59.4% on a maths test. The one that studied solutions put together from shorter parts scored 52.4%.",
+  "limit": "Those examples differed in how they were written. The comparison can’t tell us that extra lines alone helped.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which extra line would catch the double count?",
+    "Where did each set of examples come from?",
+    "Read across the row for a correct answer.",
+    "Compare right and wrong at the same length."
+  ]
+}

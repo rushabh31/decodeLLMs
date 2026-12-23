@@ -1,101 +1,101 @@
 export default [
   {
-    id:'backprop',topic:2,heading:'Should a shared dial turn left or right?',
-    text:'Imagine a dial feeding two displays. Turning it up a tiny amount makes one display more accurate but the other less accurate. To choose a direction, measure both changes in the same units of total error. A slope tells us how quickly that error changes as the dial increases.\nSuppose the first path contributes +3 and the second contributes −5. Follow the running sum from zero. Does counting one vote from each display give enough information?',
+    id:'backprop',topic:2,heading:"Which path determines the weight update?",
+    text:"Pretend one adjustable number reaches two predictions via different paths. Measured in the same units of total loss, a tiny increase contributes +3 through path A and −5 through path B. Start at zero and collect both derivatives before deciding which way to move.",
     figure:{
       kind:'trace',label:'Running slope at the dial',names:['Start','Path A','Path B'],
       frames:[[0,null,null],[0,3,null],[0,3,-2]],
-      captions:['Before following either path, the accumulated slope is zero.','Path A adds 3. Acting on this path alone would turn the dial down.','Path B adds −5. The sum falls to −2, so a small increase now looks helpful.'],
+      captions:["Before tracing either path, the running sum is zero.","The first path adds +3, so this path by itself would favor a decrease.","The second adds −5. Total slope is −2 and favors an increase."],
       note:'Illustrative slopes. Each segment adds a contribution to the same derivative.'
     },
-    after:'With a learning rate of 0.1, subtracting 0.1 × (−2) increases the dial by 0.2. The sign guides the direction near the current setting. After moving, the displays can respond differently, so the next step needs fresh slopes.'
+    after:"At learning rate 0.1, subtracting 0.1 × (−2) raises the weight by 0.2. That direction applies locally; on the next pass, recompute the derivatives before moving again."
   },
   {
-    id:'perceptron',topic:3,heading:'Can a changed picture reuse a learned response?',
-    text:'Give three detectors a simple job. One responds to a vertical stroke, another to a curve and the third to a dot. A practice drawing activates the first two. Suppose reinforcement leaves each of those active detectors with a connection worth two points to one response. The unused detector still contributes zero.\nNow change the drawing. Watch which learned connections can still carry a signal.',
+    id:'perceptron',topic:3,heading:"How much of a reinforced drawing carries over?",
+    text:"A practice drawing activates a vertical stroke detector and a curve detector. Each reinforced connection contributes two points when active. A dot detector is available but receives no reinforcement. Compare the response as the later drawing keeps less of the familiar pattern.",
     figure:{
       kind:'tiles',label:'Points reaching the response',names:['Stroke','Curve','Dot'],
       frames:[[2,2,0],[2,0,0],[0,0,0]],
-      captions:['The practice drawing triggers both learned connections and brings four points.','A dotted stroke keeps one familiar feature. The dot adds no learned points, so two arrive.','A dot on its own shares neither reinforced feature and brings zero points.'],
+      captions:["The practice drawing activates both reinforced detectors, contributing four points.","A dotted stroke preserves the stroke response. Only two points reach the trained response.","A dot alone activates neither reinforced detector, so it contributes zero."],
       note:'A simplified overlap experiment. Each colored square contributes one point.'
     },
-    after:'If the response requires at least two points, both of the first two drawings trigger it. Raise the threshold to three and only the practice drawing qualifies. Overlap supplies evidence, while the response rule determines how much evidence is enough.'
+    after:"A familiar response can survive some change in the image if the new pixels still activate a useful detector. No amount of strengthening a completely silent connection helps on this trial."
   },
   {
-    id:'shannon',topic:3,heading:'How many questions locate a parcel?',
-    text:'A parcel is in one of eight equally likely lockers. A clerk gives truthful yes-or-no answers. First ask whether the locker is in the left half, then whether it is in the upper half of the remaining group. Finally ask which of the two remaining lockers holds the parcel.\nWatch how many choices survive each reply. Each time the group halves, you learn one bit.',
+    id:'shannon',topic:3,heading:"Why can three replies find one parcel?",
+    text:"Take eight equally likely lockers and a clerk whose answers are correct. A “yes” to the first question leaves one half of the lockers. Ask again about half of the group left over, then about one of the final two. Predict how many lockers remain after each reply.",
     figure:{
       kind:'tiles',label:'Lockers still possible',names:['First reply','Second reply','Third reply'],
       frames:[[4,0,0],[4,2,0],[4,2,1]],
-      captions:['Starting with eight lockers, the first reply leaves four.','The second reply cuts four possibilities to two.','One last answer leaves a single locker. Three balanced questions locate the parcel.'],
+      captions:["The first answer rules out half the lockers, leaving four.","The second reply halves the current group again, leaving two.","The third reply picks one locker from that final pair."],
       note:'Only completed replies have colored squares. This example assumes equal probabilities and no errors.'
     },
-    after:'A long sentence that repeats the first answer leaves all four lockers possible. A single “yes” to a fresh balanced question halves the search space. This is why the length of a message alone tells you so little about the uncertainty it resolves.'
+    after:"Every reply halves the set of possible lockers and reduces the remaining entropy by one bit. Repeating an answer would leave the set of possible lockers unchanged. The quantity describes what the reply resolves, even if the clerk uses a full sentence."
   },
   {
-    id:'svm',topic:2,heading:'When is a correct prediction still costly?',
-    text:'Take an example whose correct label is positive. Its signed score is positive on the correct side of the dividing line. A score of 1 reaches the desired margin. Below that, a training penalty called hinge loss charges the shortfall.\nMove the example from a score of −0.5 to +0.5 and finally to +1.5. Before the last move, predict whether the penalty is already zero.',
+    id:'svm',topic:2,heading:"When does a damaged grain stop costing slack?",
+    text:"A damaged grain uses the positive label and a margin edge at +1. Try scores −0.5, +0.5 and +1.5. At each one decide which class the grain would enter, then subtract its signed score from the edge to see how much penalty remains.",
     figure:{
       kind:'trace',label:'Hinge loss as the score rises',names:['−0.5','+0.5','+1.5'],
       frames:[[1.5,null,null],[1.5,0.5,null],[1.5,0.5,0]],
-      captions:['A score of −0.5 lies on the wrong side. The shortfall from 1 is 1.5.','At +0.5 the label is correct, but half a unit of shortfall remains.','At +1.5 the point clears the margin. The loss stops at zero.'],
+      captions:["At −0.5 the grain is misclassified. The shortfall is 1.5.","At +0.5 the class is correct. There is still a 0.5 shortfall.","At +1.5 the score clears its margin edge. The penalty stays at zero."],
       note:'Three invented scores for a positive example. The height measures the penalty before its cost multiplier.'
     },
-    after:'Moving this last point farther away cannot earn a negative penalty. That flat part of the rule lets the model focus on examples near the boundary or across it, while the separate penalty on weight size encourages a wider margin.'
+    after:"A grain far beyond the edge earns no offsetting negative penalty. A different term on the weight vector rewards wider margins, so the optimizer weighs slack near the boundary against that preference."
   },
   {
-    id:'forest',topic:3,heading:'Who gets to vote on a familiar apple?',
-    text:'Four trees each predict whether to keep an apple. We know the inspector kept it. The first two trees saw that apple while growing. The other two trained on samples that happened to leave it out. Which votes would give us a fairer check on predicting an unseen apple?',
+    id:'forest',topic:3,heading:"Which votes count when the inspector knows the label?",
+    text:"The inspector kept this apple. All four trees vote, but the first two already saw its label in training. To check how an unfamiliar apple might fare, follow the sample history of each tree before counting its prediction.",
     figure:{
       kind:'tokens',label:'Trees eligible for this check',names:['Keep','Keep','Keep','Reject'],
       frames:[[1,1,0,0],[3,3,1,1],[3,3,2,2]],
-      captions:['Trees 1 and 2 both trained on this apple. They may remember its label.','Cross out those two votes and inspect the trees that missed the apple.','Trees 3 and 4 qualify. One votes keep and the other reject.'],
+      captions:["Both trees highlighted first saw this apple while they were growing.","Cross the first two out. Trees 3 and 4 trained on samples that omitted this case.","One eligible tree says keep. The other says reject. This apple’s internal check is tied."],
       note:'An invented four-tree forest. A tick marks eligibility even when the prediction is wrong.'
     },
-    after:'All four votes together give three keeps out of four. The out-of-bag check has one keep out of two, a tie. Use a specified tie rule or grow more trees. When you test the next apple, check the training samples all over again because a different set of trees may be eligible.'
+    after:"All four votes would give keep by 3 to 1. Only two are out of bag, tied 1 to 1. Apply the stated tie rule or collect more eligible votes before comparing with the inspector’s label. For any new training apple, compute eligibility again."
   },
   {
-    id:'xgboost',topic:3,heading:'Why leave some of a correction for later?',
-    text:'A first estimate says a delivery takes 10 minutes. The measured time is 18. Imagine each new tree can supply exactly the remaining error for this example, but the learning rate allows only half of that correction into the running prediction. What will two trees achieve?',
+    id:'xgboost',topic:3,heading:"How much miss remains after two shrunken corrections?",
+    text:"An invented order took 18 minutes but its base estimate was 10. Suppose a new tree always proposes the full remaining miss for this order, and the learning rate admits half of each proposal. Check which miss the second tree gets to learn.",
     figure:{
       kind:'trace',label:'Predicted delivery time in minutes',names:['Start','Tree 1','Tree 2'],
       frames:[[10,null,null],[10,14,null],[10,14,16]],
-      captions:['The first estimate is 10 minutes, eight short of the measured time.','Tree 1 proposes eight more minutes. Half of eight raises the prediction to 14.','Tree 2 sees a gap of four. Adding half of four gives 16 minutes.'],
+      captions:["At the base estimate, the order ran 8 minutes later than predicted.","Admit half of the proposed 8. The running estimate becomes 14 minutes.","The second miss is now 4. Half of it raises the estimate to 16 minutes."],
       note:'A squared-error teaching example with a learning rate of 0.5 and idealized trees.'
     },
-    after:'A third update under the same rule would add one minute. A real tree assigns one correction to a group of deliveries. Holding back part of its proposal gives later trees room to separate deliveries that need different adjustments.'
+    after:"Two minutes remain and a third idealized update would add one. A real leaf provides one correction to multiple orders. A smaller learning rate reduces what an early group correction does to every order, leaving later trees to refine it."
   },
   {
-    id:'lottery',topic:2,heading:'Which weights survive two pruning rounds?',
-    text:'Mark eight adjustable connections on a sheet and keep a copy of their starting values. After training, suppose you remove the two smallest connections by absolute value. Reset the survivors to their original starting values and train again. This time remove half of the remaining connections.',
+    id:'lottery',topic:2,heading:"Which of the eight connections remain trainable?",
+    text:"Save the original starting values of eight wires. Train, remove two low-magnitude wires and reset the other six. After retraining remove half of the survivors. How many entries of the original dense start are needed for the resulting sparse candidate?",
     figure:{
       kind:'tiles',label:'Connections still trainable',names:['Original','Round 1','Round 2'],
       frames:[[8,0,0],[8,6,0],[8,6,3]],
-      captions:['All eight connections begin available for learning.','Removing two connections leaves six to reset and retrain.','Half of those six remain. The final network uses three of the original eight.'],
+      captions:["All eight wires start trainable.","Two are removed after ranking trained magnitude. Reset the surviving six.","Removing half of the six leaves three original positions and three initial values."],
       note:'Colored tiles count surviving connections at each completed stage. The pruning rates here are illustrative.'
     },
-    after:'Three of eight means 37.5% survived. To isolate the role of initialization, keep exactly those three positions and try fresh random values there. Compare how fast and how well the two versions learn under the same training budget.'
+    after:"The two cuts remove two and three wires, not a fixed fraction of eight at every pass. The final density is 3/8. A new training run must still show that this selected start works."
   },
   {
-    id:'esl',topic:7,heading:'Could the test answer travel through an average?',
-    text:'Suppose three days have temperatures of 10, 14 and 30 degrees. The third day is held out for evaluation. A common way to prepare an input is to subtract the average of the training values. Which average should you carry into the test?',
+    id:'esl',topic:7,heading:"Which days can set the mean before testing?",
+    text:"Take temperatures 10, 14 and 30 on three days. Reserve the third for testing. A predictor uses centered temperatures, so decide which data can determine the mean before applying the subtraction on the test day.",
     figure:{
       kind:'grid',label:'Centering a held-out day',names:['Day 1','Day 2','Test day'],rows:['Degrees','Mean used'],
       frames:[[[10,14,30],[null,null,null]],[[10,14,30],[12,12,null]],[[10,14,30],[12,12,12]]],
-      captions:['Set aside day 3 before estimating the center of the input.','The training average is (10 + 14) ÷ 2, or 12 degrees.','Carry 12 into the test column. Day 3 sits 18 degrees above that center.'],
+      captions:["Hold day 3 back from all preparation calculations.","Only days 1 and 2 set the mean: (10 + 14)/2 = 12.","Apply the mean of 12 to 30. The test input lies 18 degrees above the training center."],
       note:'An invented validation fold. Blank cells mean the preparation step has yet to be applied.'
     },
-    after:'Averaging all three days gives 18. That would move the training inputs in response to information from a day you planned to keep unseen. Even with rental counts hidden, that preprocessing step has learned about the test data. Fit it again inside every new training fold.'
+    after:"Including the held-out day would move the center to 18 and let the evaluation influence its own preprocessing. In every validation fold, fit centering on the training rows and carry the result into its held-out rows."
   },
   {
-    id:'dartmouth',topic:5,heading:'How could you tell a rule from a memorized list?',
-    text:'Imagine proposing a machine that learns to complete sequences. Show it 2, 4, 6 followed by 8. Both a table of remembered answers and a program that adds two can pass that demonstration. Design another question where those explanations predict different behavior.',
+    id:'dartmouth',topic:5,heading:"What new sequence would test the helper’s rule?",
+    text:"Give a learner one practice sequence, 2, 4, 6 followed by 8. A saved answer and a learned add-two rule both account for that one result. Test a different starting value and a descending sequence to see which regularity transfers.",
     figure:{
       kind:'tokens',label:'Tests of the add-two hypothesis',names:['2, 4, 6','5, 7, 9','8, 6, 4'],
       frames:[[2,0,0],[2,2,0],[2,2,3]],
-      captions:['The machine supplies 8 for the example used in practice.','It also supplies 11 for an unseen starting value. Simple recall of the first list is insufficient.','On a descending list it supplies 6 instead of the intended 2. The learned rule has a boundary.'],
+      captions:["The learner answers 8 on the practice sequence.","It also gives 11 after 5, 7, 9. Remembering only the original answer would give 8.","It answers 6 after 8, 6, 4, where following the displayed descending pattern would give 2."],
       note:'A hypothetical research plan inspired by the proposal. Ticks show answers matching our chosen rule.'
     },
-    after:'You could now distinguish “always add two” from “continue the most recent difference” with more descending lists. This is the useful part of designing a test before running it. A failure can tell the next investigator exactly which explanation to question.'
+    after:"The learner can apply add-two beyond the practice sequence without inferring that some sequences decrease. A more varied set of trials tests how broadly the learned procedure transfers."
   }
 ]

@@ -6,12 +6,12 @@ export default {
   },
   sections:[
     {
-      heading:'Catch a bad generated test before accepting a regression',page:6,ref:'§3.3 · Test anchors',
-      text:"A generated test can have a mistaken expected answer. The paper safeguards repairs by requiring a candidate to keep passing accumulated anchor tests. In an invented task that counts distinct letters, the model fabricates a duplicate case with an incorrect count. A change that satisfies it by counting all letters also breaks a previously passed public duplicate test.\nIn the third state, the new generated row turns green while a public row turns red. The new pass is poor evidence of progress because the proposed repair lost a known requirement. The failure provides a reason to investigate the generated expectation.",
+      heading:'Catch a bad generated test before accepting a regression',page:6,ref:'§4 · Test anchors',
+      text:"The task counts distinct letters. A fabricated expected answer to a duplicate case tells the candidate to count all letters instead. An earlier public case with repeats still checks unique count, so this repair breaks an anchor.",
       figure:{
         label:'Revision step',min:1,max:4,step:1,value:2,h:235,
         alt:'Public test anchors and a generated test switch state as a bad proposed repair is rejected.',
-        note:'Anchors reject some incorrect repairs. A faulty test that agrees with a mistaken candidate can still slip through.',
+        note:"The example isolates a generated-test error with an invented public anchor.",
         draw(v,g){
           const states=[[1,1,0],[1,1,3],[1,3,1],[1,1,3]][v-1];
           const labels=['Public ABC','Public AAB','Gen. AABC'];
@@ -29,46 +29,62 @@ export default {
           return ['The accepted code passes ABC → 3 and AAB → 2. Both become anchors.','A generated test incorrectly asks for AABC → 4. The correct code returns three.','Counting every character satisfies the fabricated case and breaks the public duplicate anchor.','Reject the proposed repair and keep the previous code. The conflicting generated case is still unresolved.'][v-1];
         }
       },
-      after:'An anchor constrains which fixes can be accepted, even if the working assumption is that a new failed test exposed a real bug.'
+      after:"Treat the disagreement as evidence to diagnose. If you independently count the distinct values, you can reject the fabricated test rather than rewriting a valid algorithm to match it."
     },
     {
       heading:'Validate invariants before generating an implementation',page:4,ref:'§3.2 · Figure 2',
-      text:"Reflection extracts requirements and edge conditions from a long contest statement. For an invented task asking for the largest difference in a sorted list, the phrase “between adjacent entries” changes the algorithm. In the input 2, 7, 10, the full span is eight, but the maximum adjacent gap is five. Stating the adjacency rule first turns an ambiguous proposal into a checkable one.\nTry writing the words “adjacent entries” beside the first-to-last span. This emphasizes why the attractive larger value eight is excluded. Making that requirement explicit early lets the program choose which pairs are valid to compare.",
+      text:"The statement asks for the largest adjacent gap in a sorted list. At [2, 7, 10], full span gives 8. The adjacent gaps are 5 and 3, so the right output is 5. Stating the invariant before drafting prevents an algorithm that computes the wrong comparison.\n\nThe difference between adjacent and arbitrary entries is a specification clause. Preserve it in a structured stage that can be used to make test expectations.",
       figure:{
         label:'Interpretation checked',kind:'bars',names:['Full span','Gap A','Gap B'],
         frames:[[8,0,0],[8,5,0],[8,5,3]],
-        captions:['The largest minus smallest entry gives a span of eight.','Check the first adjacent pair. Seven minus two gives five.','The second gap is three, so the maximum adjacent gap is five.'],
-        note:'The invented calculation follows the same reflection pattern as the paper’s problem and self-reflection example.'
+        "captions": [
+          "Ignoring adjacency gives the incorrect span of 8.",
+          "The first adjacent difference is 5.",
+          "The second difference is 3, so the maximum is 5."
+        ],
+        note:"The tiny list and its scores are illustrative."
       }
     },
     {
-      heading:'Use response fields to preserve competing approaches',page:6,ref:'§3.3 · Figure 3',
-      text:"The paper asks for structured outputs during stages such as proposing solutions. In a toy sequence problem, one approach compares all neighboring entries and another sorts the data first. A response field for assumptions exposes that sorting changes which entries are neighbors. A separate cost field distinguishes a linear scan from sorting. Keeping both proposals available gives the next call a concrete basis for choosing or recovering after a test failure.\nRead the assumptions field before choosing the approach. Sorting can destroy the ordering the answer is supposed to describe. A later repair can revisit the second plan if the first fails, because both approaches and their constraints were retained.",
+      heading:'Use response fields to preserve competing approaches',page:6,ref:'§4 · Figure 3',
+      text:"Store proposals for a direct scan and for sorting before the scan. Separate fields record assumptions and cost. If the goal depends on original adjacency, sorting changes the pairs. Its complexity cost is a secondary issue after correctness.\n\nKeeping structured proposals lets a later iteration return to an alternate plan without rereading an unstructured discussion.",
       figure:{
         label:'Structured choice',kind:'tokens',names:['Rules','Scan','Sort','Cost','Select'],
         frames:[[2,1,1,0,0],[2,2,3,4,0],[2,2,3,2,4]],
-        captions:['Retrieve the adjacency rule and keep both candidate approaches in view.','The sort changes the original neighbor relationships and its cost is also higher.','Choose the linear scan with its reasoning and expected complexity available for validation.'],
-        note:'Explicit fields make intermediate outputs easier to interpret in later stages of the same flow.'
+        "captions": [
+          "Record the adjacency constraint beside both proposals.",
+          "Expose how sorting changes the allowed comparison and introduces cost.",
+          "Select the scan that preserves the order."
+        ],
+        note:"The two approaches are invented to illustrate the response fields."
       }
     },
     {
-      heading:'Use smaller tests first to accumulate useful anchors',page:6,ref:'§3.3 · Ordering generated tests',
-      text:"The authors prefer to process generated tests in an easy-to-hard order. Consider an invented array operation that should leave a one-element input alone, preserve duplicate values, and work on a very long array. Passing small cases first makes them anchors. If a performance repair for the long input drops duplicates, the small test delivers a precise explanation of what went wrong.\nThe simple duplicate test acts like a checkpoint. Optimizing for the large list becomes safer when the small example continues to pass. A repair that discards duplicates may improve speed and still violate the actual problem.",
+      heading:'Use smaller tests first to accumulate useful anchors',page:6,ref:'§4 · Ordering generated tests',
+      text:"Start checking a one-item case, then duplicates, then a long list. Passing small cases establishes visible anchors. The long list can still fail while both earlier anchors are passing. Use the long-list failure as evidence for another attempt and rerun the duplicate anchor after a change.\n\nTest ordering influences which checks become anchors early. The small cases remain useful during later performance-oriented repairs.",
       figure:{
         label:'Test sequence',kind:'tokens',names:['One item','Duplicate','Long list','Retry'],
         frames:[[2,0,0,0],[2,2,1,0],[2,2,3,4]],
-        captions:['Check the basic single-item behavior before large or complicated cases.','The duplicate case passes, becomes an anchor, and stays active for the next revision.','A long-case change breaks duplicate handling, so the repair must be retried.'],
-        note:'Sorting by difficulty is a heuristic. Easy cases can be wrong or fail to distinguish two plausible programs.'
+        "captions": [
+          "Pass the one-item case first.",
+          "Establish repeated values as another successful check.",
+          "The long-list case fails while both smaller checks stay green. Retry with all three tests in view."
+        ],
+        note:"The three inputs are invented and ordered from simple to more demanding."
       }
     },
     {
       heading:'Read validation and held-out results as different populations',page:7,ref:'§5.2 · Table 2',
-      text:"AlphaCodium reports 44% on the validation split and 29% on the test split with GPT-4 at pass@5. The two groups can differ in problem mix and tuning exposure. A toy evaluation could place many familiar tasks in validation and more rare tasks in test. A larger validation score can be a useful development signal without being a reliable estimate for unseen problems of a different mix.\nThe validation result says how the recipe performed on a set used in development comparisons. The held-out result reports its behavior on a separate group. Interpret both next to the model and inference budget rather than averaging them indiscriminately.",
+      text:"The final GPT-4 flow reaches 44% on validation and 29% on test. The splits can differ in difficulty and what the design team saw during development. The test result is intended to measure the full recipe on held-out cases.\n\nRead the direct baseline beside the relevant split. A gap between the two populations describes more than improvement under the technique.",
       figure:{
         label:'Results revealed',kind:'bars',names:['Validation','Test'],
         frames:[[44,0],[44,29],[0,29]],
-        captions:['GPT-4 with AlphaCodium reaches 44% on the validation split in Table 2.','The same named method records 29% on the test split.','Focus on the held-out result when discussing the outcome on that split.'],
-        note:'Both bars use pass@5 for the same report. Their difference does not identify one cause for the drop.'
+        "captions": [
+          "Validation reaches 44%.",
+          "The separate test split reaches 29%.",
+          "Focus on that test score when discussing the held-out result."
+        ],
+        note:"The scores are measured pass-at-five results for the reported splits."
       }
     }
   ]

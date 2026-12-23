@@ -3,7 +3,7 @@ export default [
     section:1,refs:[],
     label:'When staff use the datasheet',min:1,max:3,step:1,value:1,h:221,
     alt:'The trail-camera team uses the datasheet before capture, during preparation and after publishing files.',
-    note:'Fictional park workflow. A question asked early can change how the data are collected.',
+    note:"Invented park sequence. Information about why a frame was discarded is easier to capture during collection than after publication.",
     draw:(v,g)=>{
       const {text,rect,circle,line,path}=g;
       const entries=[['Before capture','Log camera-hours'],['During review','Log dim rejects'],['At release','Describe gaps']];
@@ -22,7 +22,7 @@ export default [
     section:2,refs:[['2',16]],
     label:'Select a collection filter',min:1,max:3,step:1,value:1,h:215,
     alt:'Trace archival movie reviews through retrieval, extractable ratings and a cap on reviews per author.',
-    note:'Appendix Figure 2 records the source and sampling decisions for the released review data. The dots are illustrative records, not reported dataset counts.',
+    note:"Appendix Figure 2’s movie-review collection decisions. Track the source, a usable-rating filter and the cap per author. Record dots are illustrative.",
     draw:(v,g)=>{
       const {text,rect,circle,flow}=g;
       const heads=['Archive sample','Rating available','Cap by author'];
@@ -44,7 +44,7 @@ export default [
     section:3,refs:[['1',15],['3',17]],
     label:'Full star scale',min:4,max:5,step:1,value:5,h:271,
     alt:'A toy negative review becomes a text-and-label example after explicit ratings are removed. Compare the four- and five-star labeling rules.',
-    note:'Appendix Figures 1 and 3. The quoted example phrase is fictional. The star-to-label rules and removal of explicit ratings come from the datasheet.',
+    note:"Invented review text with the real star thresholds from Appendix Figures 1 and 3. Switch scales to check where a review falls and which words remain as features.",
     draw:(v,g)=>{
       const {text,rect,flow}=g;
       let art=rect(13,13,264,71,'#e6ddff',8)+text(146,43,'The ending fell flat.',22,'#202238',650)
@@ -65,7 +65,7 @@ export default [
     section:4,refs:[['4',18]],
     label:'Maintenance question',min:1,max:3,step:1,value:2,h:215,
     alt:'Select a maintenance decision documented for Pang and Lee’s movie-review polarity dataset.',
-    note:'Appendix Figure 4 gives a custodian, a way to find version changes and a policy of retaining older releases.',
+    note:"Appendix Figure 4 documents a custodian, version history and older releases. Follow those entries to identify how a result can be reproduced.",
     draw:(v,g)=>{
       const {text,rect,line,circle}=g;
       const entries=[['Who helps?','Bo Pang maintains the data.'],['What changed?','Later README and diff files list fixes.'],['Can I reproduce it?','Earlier releases are still kept.']];
@@ -83,7 +83,7 @@ export default [
     section:5,refs:[],
     label:'Add field records',min:0,max:2,step:1,value:0,h:201,
     alt:'Adding camera operating hours and rejected-frame counts makes a new release more useful for dusk activity surveys.',
-    note:'Fictional follow-up collection. Each recorded quantity supports a different part of a dusk-versus-day comparison.',
+    note:"Invented follow-up. Camera operating hours and rejection counts answer different parts of a comparison between evening and daytime coverage.",
     draw:(v,g)=>{
       const {text,rect,circle}=g;
       const entries=[['Released photos','Present'],['Camera-hours',v>=1?'Logged':'Unknown'],['Rejected frames',v>=2?'Logged':'Unknown']];
@@ -105,7 +105,7 @@ export default [
   value: 2,
   h: 232,
   alt: "One dim frame is captured, excluded, counted in a rejection log, then recovered from a separately kept raw archive in a later version.",
-  note: "Fictional example. Recovery assumes the raw frame was retained and can be used. The release record separates the old exclusion from the re-reviewed label.",
+  note: "Invented field record. A rejected dim frame may disappear from the release while its exclusion reason remains essential for assessing what the dataset represents.",
   draw: (v,g)=>{
 
   const {text,rect,arrow,path,circle}=g;

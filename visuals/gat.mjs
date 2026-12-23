@@ -117,7 +117,7 @@ export default [
   value: -1,
   h: 256,
   alt: "Keep the sender contributions fixed while shifting both raw scores by the receiver’s additive term. Their gap changes at the activation kink while their ranking stays fixed.",
-  note: "Illustrates Equation 3 for one head. North and West contribute 2 and 1 to the additive score, and the negative slope is 0.2.",
+  note: "Invented pair scores from Equation 3. Move both scores across the LeakyReLU bend. Their gap and attention ratio can change even when their order is fixed.",
   draw: (v,g)=>{
 
   const {text,circle,line,path}=g;

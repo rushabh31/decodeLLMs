@@ -1,0 +1,24 @@
+{
+  "title": "How does an appendix feature reach the search result?",
+  "kind": "chain",
+  "labels": [
+    "Pack real tokens",
+    "Local attention",
+    "Global attention",
+    "Search features"
+  ],
+  "details": [
+    "Keep document offsets",
+    "Nearby symptom",
+    "Read the appendix",
+    "Contextual part clue"
+  ],
+  "caption": "The invented manual loses blank storage slots while keeping its boundary. A global layer can bring in the distant part number after local layers have processed the surrounding symptom.",
+  "steps": [
+    3,
+    2,
+    2,
+    "paper-5"
+  ],
+  "page": 2
+}

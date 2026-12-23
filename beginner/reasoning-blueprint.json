@@ -1,0 +1,22 @@
+{
+  "start": "Two tables are free. One is beside a ramp and the other is up a flight of stairs. The first group can sit anywhere. A second group will need the ramp.",
+  "change": "Seat the first group beside the ramp and you’ll have to move them. Sketch both possible seating plans on paper first. Once you check the second reservation, only the sketch with the first group upstairs works.",
+  "idea": "A model is a program that can suggest a plan. The authors describe how to organize its suggestions, decide which to explore and check whether the result works. They call that description a blueprint.",
+  "question": "What happens if you erase the upstairs sketch because the ramp table is closer to the kitchen?",
+  "answer": "You lose the only plan that seats both groups as they arrive. You’d have to go back and change the first choice.",
+  "visual": [
+    "Two tables",
+    "Save both plans",
+    "Keep ramp free"
+  ],
+  "why": "The first step of a plan can look perfect until the next requirement comes along. How can a computer keep another option alive long enough to check?",
+  "finding": "The authors break planning into four choices. Where do you keep the options, which moves can you make, how do you choose the next move, and which program does the work? They built a system called x1 to combine these parts in different ways.",
+  "limit": "The paper gives a way to describe and build planners. A wider search can still waste time if you can already tell which plan will work.",
+  "evidence": "paper-1",
+  "cues": [
+    "Why keep both plans?",
+    "Try changing just one assignment.",
+    "Which plan finishes ahead despite starting lower?",
+    "Keep two plans. Does the winner change?"
+  ]
+}

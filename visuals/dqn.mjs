@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',2]],label:'Recent camera frame',min:1,max:4,step:1,value:3,h:236,
     alt:'A parcel robot moves across four camera frames. Each frame appears in a four-layer input stack.',
-    note:'Figure 1 shows examples of raw screens from five Atari games. This original parcel scene represents the paper’s input problem without recreating any game screen. The four-frame input stack is described in Section 4.1.',
+    note:"Invented parcel view for the four-frame input rule in Section 4, after the examples in Figure 1. Step through frames to locate a motion clue absent from a single image.",
     draw:(v,g)=>{
       const {text,rect,path,circle,flow}=g;
       let svg=text(152,26,'Camera view',25)+text(499,26,'Q-network input',25);
@@ -21,7 +21,7 @@ export default [
   {
     section:3,refs:[],label:'Transition step',min:1,max:3,step:1,value:2,h:208,
     alt:'Three highlighted steps separate the action that was recorded from the future value used in its update.',
-    note:'Toy replay example based on Algorithm 1. A later random choice remains part of the experience but the target uses the highest next estimate.',
+    note:"Invented record for Algorithm 1. The saved action chooses one output to update and the next stack supplies the maximum for its target.",
     draw:(v,g)=>{
       const {text,rect,arrow}=g;
       const cards=[['Recorded turn','Upper'],['Random next move','Continue'],['Best next value','8 points']];
@@ -40,7 +40,7 @@ export default [
   {
     section:4,refs:[['2',7]],label:'Evidence to inspect',min:1,max:4,step:1,value:3,h:246,
     alt:'Four selectable schematic trend lines cover recorded reward or estimated action value for Breakout and Seaquest.',
-    note:'Trends sampled from Figure 2. The reward panels summarize played episodes. The value panels average the network’s highest predicted action score over the same fixed set of states at every checkpoint. The plots are rescaled separately so the variation is visible.',
+    note:"Figure 2 resampled. Played episodes give scores, while the fixed test states show the network’s estimated best values at different checkpoints.",
     draw:(v,g)=>{
       const {text,line,path,circle}=g;
       const panels=[['Breakout · reward',[0,5,18,42,89,79,81,100,83,98,80]],['Seaquest · reward',[2,0,51,22,32,80,79,100,56,1,1]],['Breakout · estimated value',[0,8,36,50,66,74,73,79,81,84,100]],['Seaquest · estimated value',[0,23,50,67,76,81,87,90,91,96,100]]];
@@ -54,7 +54,7 @@ export default [
   {
     section:4,refs:[['3',7]],label:'Moment in the value trace',min:1,max:3,step:1,value:2,h:227,
     alt:'The value rises when a reward becomes possible, peaks just before it arrives and falls afterward.',
-    note:'Figure 3 describes a 30-frame Seaquest segment. Here shapes stand for the opportunity, anticipation and aftermath. The curve height is schematic.',
+    note:"The Seaquest trace in Figure 3 spans 30 frames. The teaching shapes and schematic heights show what changed before and after one scoring opportunity.",
     draw:(v,g)=>{
       const {text,rect,path,line,circle}=g;
       const x=[173,336,490][v-1], y=[105,66,154][v-1];
@@ -68,7 +68,7 @@ export default [
   {
     section:5,refs:[],label:'Game to compare',min:1,max:7,step:1,value:3,h:231,
     alt:'Compare the reported agent scores and human median one Atari game at a time.',
-    note:'Exact values from Table 1. The agents report means and the human reports a median. Each game uses its own scale.',
+    note:"Exact Table 1 average agent and median human scores. Each game’s point range measures its own outcomes.",
     draw:(v,g)=>{
       const {text,line,circle}=g;
       const [name,dqn,sarsa,human]=[['Beam Rider',4092,996,7456],['Breakout',168,5.2,31],['Enduro',470,129,368],['Pong',20,-19,-3],['Q*bert',1952,614,18900],['Seaquest',1705,665,28010],['Space Invaders',581,271,3690]][v-1];

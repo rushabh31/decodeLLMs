@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['3',3]],label:'Network stage',min:1,max:4,step:1,value:2,h:219,
     alt:'Selected stages progress from street photo through convolutional maps to a seven-by-seven output.',
-    note:'Figure 3, grouped into four stages. Internal layer groups are compressed, and the final output contains 30 values in each grid cell.',
+    note:"Compressed redraw of Figure 3. The final block gives 30 values per cell across the whole 7 × 7 grid, so detection begins with one tensor.",
     draw(v,g){
       const {text,rect,line,circle,path,arrow}=g;
       const labels=['448 px image','Convolution','Dense layers','7 × 7 × 30'];
@@ -23,7 +23,7 @@ export default [
   {
     section:2,refs:[['1',1],['2',2]],label:'Detection pipeline',min:1,max:3,step:1,value:1,h:249,
     alt:'A resized street photo becomes a grid of candidate boxes, then a filtered set of detections.',
-    note:'Figures 1 and 2. A toy bicycle makes the cell assignment and duplicate filtering visible.',
+    note:"Figures 1 and 2, retold with an invented bicycle. Trace the reference center to its training cell, then the two inference candidates to their class scores and overlap filtering.",
     draw(v,g){
       const {text,rect,line,circle,path}=g;const x=52,y=42,w=210,c='#285db5';
       let out=rect(x,y,w,w-21,'#edf5fd',10);
@@ -40,7 +40,7 @@ export default [
   {
     section:3,refs:[],label:'Candidate A overlap (%)',min:10,max:90,step:5,value:60,h:221,
     alt:'Changing the overlap of candidate A can change which box receives coordinate training.',
-    note:'Toy exercise from Equation 3. Candidate B has fixed IoU 0.55. The illustration selects B on a tie.',
+    note:"Invented comparison for Equation 3. Around the 55% tie, observe the whole coordinate-training assignment move from one predictor to the other. This example gives ties to B.",
     draw(v,g){
       const {text,rect}=g;
       let out=text(321,31,'Which box learns the coordinates?',24);
@@ -56,7 +56,7 @@ export default [
   {
     section:4,refs:[['4',6]],label:'Error category',min:1,max:5,step:1,value:2,h:218,
     alt:'Two bars compare the share of top detections in a chosen outcome category for Fast R-CNN and YOLO.',
-    note:'Figure 4, exact printed percentages for the top N detections. Toggle one category at a time to inspect how the error profiles differ.',
+    note:"Exact proportions from Figure 4. Switch between Localization and Background to see which model has more of each error among the top N predictions of each class.",
     draw(v,g){
       const {text,rect}=g;
       const [title,a,b]=[['Correct',71.6,65.5],['Localization',8.6,19],['Similar class',4.3,6.75],['Other class',1.9,4],['Background',13.6,4.75]][v-1];
@@ -71,7 +71,7 @@ export default [
   {
     section:5,refs:[['5',8]],label:'Person detection dataset',min:1,max:3,step:1,value:2,h:245,
     alt:'Three model bars show average precision on VOC 2007, Picasso, or People-Art.',
-    note:'Figure 5, selected exact AP values from the quantitative panel. The artwork comparisons use different train and test datasets.',
+    note:"Selected AP values printed in Figure 5. Training photos and test artwork come from different collections. Compare person detection within each collection.",
     draw(v,g){
       const {text,rect}=g;
       const [title,ys,rc,dp]=[['VOC 2007',59.2,54.2,43.2],['Picasso',53.3,10.4,37.8],['People-Art',45,26,32]][v-1];
@@ -84,7 +84,7 @@ export default [
   {
     section:5,refs:[['6',8]],label:'Example outcome',min:1,max:2,step:1,value:1,h:208,
     alt:'The same person-shaped artwork silhouette has either a correct person label or an erroneous airplane label.',
-    note:'Figure 6, schematic redrawing of the paper’s point about successful predictions and a person mistaken for an airplane. The silhouette is original and has no detector confidence.',
+    note:"Original silhouette illustrating the point of Figure 6. The paper shows both successful transfer to artwork and a person erroneously labeled as an airplane.",
     draw(v,g){
       const {text,rect,circle,path}=g;const correct=v===1,c=correct?'#00796e':'#b52e62';
       return rect(97,16,216,173,'#f5e8dc',9)+circle(205,54,18,'#946a9f')+
@@ -97,7 +97,7 @@ export default [
   {
     section:3,refs:[],h:260,label:'True box width (% of image)',min:4,max:64,step:4,value:4,
     alt:'The same width overestimate is drawn on small or large boxes, and its penalty changes after taking square roots.',
-    note:'Equation 3, isolated toy calculation. The prediction always overshoots width by 0.04. Ignore height, centers, and the outer coordinate weight.',
+    note:"Invented width calculation for Equation 3. Move from 4% to 64% true width and compare the score for the same four-percentage-point overestimate.",
     draw(v,g){
       const {text,rect,line}=g,a=v/100,b=a+.04,err=(Math.sqrt(b)-Math.sqrt(a))**2;
       let out=text(320,32,'The same width error costs more on small boxes',23);

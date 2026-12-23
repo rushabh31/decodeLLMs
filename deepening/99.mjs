@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Let two loose checks pass on different edits",
-      "text": "An invented response has three lines, “Notice,” “FRIDAY,” and “Thanks all.” It is asked to use exactly three words and end with FRIDAY. Advance through the unchanged response and three line-removal variants. The official loose evaluator can count a success for each instruction separately even when no single variant satisfies both.\nAt the second setting, “FRIDAY” is not the last line, but the word count is three. At the third setting, it is the end, and the count is two. The loose implementation can credit the two conditions through distinct variants without locating one that satisfies both simultaneously.",
+      "text": "The response lines are “Notice,” “FRIDAY,” and “Thanks all.” It must have exactly three words and end with FRIDAY. Drop the first line to get three words with the wrong ending. Drop the last line to get the right ending with two words. The released loose scorer can satisfy each checker on a different variant, then combine those successes at prompt level.",
       "page": 4,
       "ref": "§2.2 · Equation 2 and released evaluation code",
       "figure": {
         "label": "Response version",
         "alt": "Displayed lines disappear and the count and ending status change independently.",
-        "note": "The original loose evaluator tests each instruction over all variants before combining prompt-level flags.",
+        "note": "Invented response. Follow both word count and ending as each line is removed.",
         "min": 1,
         "max": 4,
         "step": 1,
@@ -33,11 +33,11 @@ export default {
           return ['Raw response: four words and the wrong ending.','Drop opening line: three words pass, but the ending fails.','Drop final line: the ending passes, but there are two words.','Drop both lines: the ending passes, but only one word remains.'][v-1]
         }
       },
-      "after": "The count passes after dropping the first line. The ending passes after dropping the last line. IFEval’s loose full-prompt result combines those per-instruction flags. Removing both outer lines still preserves the correct ending, but only one word remains. The counts illustrate why a full-prompt loose pass can be more permissive than a single cleaned response."
+      "after": "Dropping both outer lines leaves one word. The two original constraints are never satisfied together by one of the displayed repairs."
     },
     {
       "heading": "A long prompt has more ways to lose credit",
-      "text": "Suppose a toy test has one prompt with one instruction and a second prompt with three. The first passes. Two instructions pass on the second. Prompt accuracy is one of two, while instruction accuracy is three of four. Fix one remaining check and prompt accuracy jumps by 50 percentage points even though only one condition changed.\nUse the count after the fix in both fractions. The instruction score gains one because one additional check passes. If the repaired response now passes its last unmet constraint, prompt score gains a full success too. Otherwise its all-or-nothing outcome stays the same.",
+      "text": "A first answer meets its sole requirement. A second passes two of its three. Instruction accuracy is 3/4 and prompt accuracy is 1/2. At the last setting repair only the failing check. This adds one to either numerator, while their denominators differ.",
       "page": 5,
       "ref": "§3 · Four aggregate metrics",
       "figure": {
@@ -53,21 +53,21 @@ export default {
           [[2, 2], [4, 4]]
         ],
         "captions": [
-          "Counting only the first response, one of one prompts and instructions pass.",
-          "The prompt rate is 1/2 and the individual-instruction rate is 3/4.",
-          "Fixing the last condition moves both scores to 100%."
+          "One answer has one condition and passes.",
+          "After the second answer, three of four checks and one of two prompts pass.",
+          "Fixing the last failed instruction makes both scores 100%."
         ],
-        "note": "Each row tracks its own denominator across the three frames.",
+        "note": "Invented nested counts. The rows use different denominators.",
         "rows": [
           "Prompt",
           "Instr."
         ]
       },
-      "after": "The strict and loose variants both use a prompt-level all-instructions rule. Which aggregate you read depends on whether partial success is valuable for the use case."
+      "after": "The final condition changes the entire second answer from failing to passing. Repairing an intermediate check while a third still failed would only raise instruction accuracy."
     },
     {
       "heading": "Test what happens when phrasing misleads",
-      "text": "“Use three bullet points” and “Put the notice into a trio of bullets” designate the same count. If a toy model meets the former and misses the latter, the checker should apply the same three-bullet condition. The authors intentionally rephrase prompts and then review them, because variation in request wording is part of the behavior being measured.\nThe same checker applies to the direct and reworded request, even if the model follows one more often. A useful rephrasing test preserves exactly how many bullets are required. If the rewrite accidentally changes the condition, the difference no longer measures sensitivity to wording alone.",
+      "text": "“Make three bullet points” can be rephrased as “Use a trio of bullets.” The same count belongs in the checker in both cases. During prompt synthesis the authors rephrase requests and manually review them. If the revision had called for three sentences, it would change the instruction and make a failure harder to attribute to phrasing.",
       "page": 4,
       "ref": "§2.1 · Prompt synthesis and manual review",
       "figure": {
@@ -100,17 +100,17 @@ export default {
           ]
         ],
         "captions": [
-          "Attach the same three-bullet instruction to a meaningful base request.",
-          "Change “three” to “a trio” while preserving the requested count.",
-          "Both phrasings still use the same deterministic count test."
+          "Write a base request and attach the count.",
+          "Rephrase how the count is requested.",
+          "Verify that the literal condition still asks for three bullets."
         ],
-        "note": "The question and paraphrase are invented."
+        "note": "Invented wording for §2.1’s prompt creation."
       },
-      "after": "A valid paraphrase preserves the underlying constraint. Manual review helps prevent the rewrite stage from changing what the benchmark intended to ask."
+      "after": "A paraphrase test keeps the objectively scored requirement fixed while changing what the model reads."
     },
     {
       "heading": "See how a checker’s convenience can hide an error",
-      "text": "A requirement forbids commas. A toy response contains one comma only in the opening greeting. Under the strict checker it fails. Under the loose checker dropping the first line can make it pass, even though the delivered text still contains the forbidden punctuation. The paper notes a similar problem for word limits after dropping a line.\nA genuinely forbidden comma can be discarded by the transformation that removes the greeting. That makes the loose grade less reliable if downstream software receives the original response and rejects any comma. Compare failures in both modes for demanding output protocols.",
+      "text": "A notice begins “Hi, team” and has no other comma. The request forbids commas. The original text fails; under loose scoring dropping the first line makes the comma disappear. This shows why the paper treats loose scoring as a convention, with both helpful recoveries and possible false positives.",
       "page": 5,
       "ref": "§2.2 · False positives under loose verification",
       "figure": {
@@ -147,17 +147,17 @@ export default {
           ]
         ],
         "captions": [
-          "A comma appears on the invented opening line alone.",
-          "The strict form retains that line and violates the requirement.",
-          "One loose variant drops the greeting and returns a pass."
+          "The opening greeting contains a comma.",
+          "A strict check on the original sees the violation.",
+          "Removing the first line fixes this checker’s input only."
         ],
-        "note": "A passing conditional variant does not modify the actual delivered response."
+        "note": "Illustrated no-comma violation; line removal is one of the official loose operations."
       },
-      "after": "A client requiring parseable literal output would still experience the original failure. A loose result describes what recognizable formatting changes could rescue."
+      "after": "If the unmodified draft is sent to software that cannot accept a comma, the original violation still matters."
     },
     {
       "heading": "Survey checks with genuinely different operations",
-      "text": "Citation-style formatting, keyword presence, and output language illustrate different kinds of requirement. In IFEval some checks are as local as finding an ending string. Others count structure, parse JSON, or verify language. In a toy notice, the correct closing phrase can coexist with too many bullets. A valid JSON answer can also be missing a required word.\nParsing JSON can fail due to one missing quote, even though humans understand the intended structure. Keyword matching might succeed on that same text. An evaluator that records the individual checks can identify why a response is unusable without collapsing errors with distinct causes into one diagnosis.",
+      "text": "An ending check compares text, a bullet check counts structure, a JSON check parses a complete representation, and a keyword check looks for specified content. A missing closing quote can break parsing while leaving every required word visible. The toy responses show which checks succeed independently.",
       "page": 3,
       "ref": "§2 · Table 1, verifiable instruction types",
       "figure": {
@@ -214,17 +214,17 @@ export default {
           ]
         ],
         "captions": [
-          "The notice has the closing phrase but the wrong list length.",
-          "Another response parses as JSON and omits a requested keyword.",
-          "Fixing the notice layout affects only its bullet check."
+          "The notice has the required ending but the wrong bullet count.",
+          "The separate JSON response parses and lacks a keyword.",
+          "Fixing the notice’s bullet count does not repair the JSON content."
         ],
-        "note": "Blank means the condition was not requested. All checker outputs are invented.",
+        "note": "Invented passes and failures for selected checker types in Table 1.",
         "rows": [
           "Notice",
           "Data"
         ]
       },
-      "after": "An aggregate score should be accompanied by a per-type breakdown when a deployment relies on a specific kind of instruction. Figure 3 of the paper provides a more detailed breakdown."
+      "after": "The paper’s Figure 3 breaks down outcomes by instruction type. It helps distinguish common protocol failures from strengths elsewhere in the overall score."
     }
   ]
 }

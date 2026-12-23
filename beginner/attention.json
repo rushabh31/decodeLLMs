@@ -1,0 +1,30 @@
+{
+  "start": "You read “Jo dropped the glass because it was slippery.” To draw that scene, you need to work out what “it” means.",
+  "change": "Look back at “Jo” and “glass.” Now add the clue “slippery.” Both earlier words are available, but the clue makes glass a better choice.",
+  "idea": "The Transformer gives each word a way to gather clues from other words. The authors call this attention. A word can give a useful clue a larger share of its attention than a weaker clue.",
+  "question": "In “Jo dropped the glass because she tripped,” which earlier word helps explain “she”?",
+  "answer": "“Jo” helps more. “Tripped” points to the person, so the most useful word can change even within almost the same sentence.",
+  "visual": [
+    "It was slippery",
+    "Jo or the glass?",
+    "The glass"
+  ],
+  "why": "Translating a word can depend on a clue far away in the sentence. Earlier translators often had to pass that clue through many steps before they could use it.",
+  "finding": "The authors tested a translator that lets words compare clues directly. On their English-to-German test, its translations scored 28.4 on a wording-match measure, compared with 26.36 for a system that combined several earlier models.",
+  "limit": "A close match to a human translation can still miss an important part of its meaning.",
+  "evidence": "step-12",
+  "cues": [
+    "Watch the English stay while German grows.",
+    "Move “make.” Which row of numbers changes?",
+    "Follow “make” to its strongest clue.",
+    "Multiply each pair before adding.",
+    "Lower “difficult.” Where does its share go?",
+    "See which numbers “difficult” adds to the mix.",
+    "Follow both heads into the combined row.",
+    "Find where the old row joins the new one.",
+    "Check which German words are visible now.",
+    "Find the target one place ahead.",
+    "Lower “das” and watch the other shares rise.",
+    "Compare 26.36 with the tallest bar."
+  ]
+}

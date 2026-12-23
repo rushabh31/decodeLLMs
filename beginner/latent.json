@@ -1,0 +1,24 @@
+{
+  "start": "You are helping plan a large mountain mural. You want to move the sunset and sky around before painting every blade of grass.",
+  "change": "Begin with a small sketch. Move the ridge and the band of orange on the sketch until they look right. Enlarge the result once, adding grass and texture near the end.",
+  "idea": "Rombach and colleagues teach a system to work on a smaller grid of picture clues. Those stored clues are called a latent representation. The system makes many changes in that small grid and turns it into a full picture at the end.",
+  "question": "If the sketch forgot a tiny flag on the ridge, would enlarging it reliably recover that exact flag?",
+  "answer": "No. Enlarging can add plausible details, but it cannot reliably recover a detail missing from the saved sketch.",
+  "visual": [
+    "Sketch the mountains",
+    "Move the small sunset",
+    "Redraw at full size"
+  ],
+  "why": "Building an image through many small changes is slow if every step must handle the full picture. Rombach and colleagues asked whether most of that work could happen in a smaller description.",
+  "finding": "They trained a program to make a small grid of picture clues, then used that grid for the repeated changes. In one missing-patch test at 256 pixels per side, the small-grid model finished about 3.7 times as many images per second as the comparison working directly on pixels.",
+  "limit": "A smaller grid saves work, but details lost in compression can be impossible to recover exactly. The speed ratio belongs to the tested setup.",
+  "evidence": "step-6",
+  "cues": [
+    "Check which ridge details survive the redraw.",
+    "Compare how many positions each grid has.",
+    "Move the noise guess toward its known value.",
+    "Follow the small grid before the final picture.",
+    "Give “sunset” more say. Watch the sky clue.",
+    "Switch picture sizes and compare rates."
+  ]
+}

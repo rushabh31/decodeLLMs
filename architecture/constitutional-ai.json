@@ -1,0 +1,24 @@
+{
+  "title": "Which two training signals come from a written principle?",
+  "kind": "fork",
+  "labels": [
+    "Authored principle",
+    "Critique and edit",
+    "Compare replies",
+    "Adapt the writer"
+  ],
+  "details": [
+    "Keep contacts private",
+    "Use a public form",
+    "Prefer the public form",
+    "Supervision + reward"
+  ],
+  "caption": "A written privacy principle guides two invented routes. Edits become supervised reply examples. Pair labels train a reward scorer used in a later reinforcement stage.",
+  "steps": [
+    1,
+    1,
+    3,
+    "paper-1"
+  ],
+  "page": 2
+}

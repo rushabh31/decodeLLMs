@@ -4,13 +4,13 @@
   "title": "Reasoning Language Models: A Blueprint",
   "authors": "Maciej Besta et al.",
   "concept": "Reasoning system design",
-  "headline": "How do reasoning systems fit together?",
-  "intro": "Two puzzle solvers use the same language model. One steadily revises a single plan. The other keeps a tray of alternative plans. What makes the systems different?\nTwo restaurant groups arrive together. One needs the accessible table, and the other can use either open table. A planner can sketch both arrangements, check the constraints, and choose which one to complete. The blueprint breaks this process into components that can be assembled in different ways.",
+  "headline": "Why keep two plans when one looks better?",
+  "intro": "Look at the sketches again. Where you keep the choices and how you decide between them are two different decisions.",
   "sections": [
     [
-      "Draw the active plan",
-      "A restaurant needs to seat two groups at the same time. An assistant writes a partial seating plan and then assigns a second group to an open table. A chain is a sequence of such revisions. If the assistant keeps two alternatives so it can return to either, the retained plans form branches. The choice of how to store the working plans is one part of the paper’s reasoning scheme.\nWrite “seat both groups” at the top of a sheet. One partial plan puts the larger group beside the entrance. Another puts it at the back. Drawing both choices gives a branch, and each point records what has already been assigned. The resulting arrangement is the reasoning structure.\nThe unit of work can vary by task. A single digit or word can be a step for a token-level system. A full proposal such as “seat the first group at the front and check table capacity” can be one step here. That choice changes what the scorer can inspect and how many decisions the search must make.",
-      "The shape of the workspace affects what can be revisited.",
+      "How can we keep both plans?",
+      "Write the assignments in one list and a change may mean erasing a line. Draw a fork after “first group arrives” and both options stay on the page. This arrangement of the work is its structure. A more general drawing that lets routes join again is called a graph.",
+      "Two sketches let you check both arrangements without erasing the first one.",
       "tree",
       [
         "Seat groups",
@@ -18,15 +18,15 @@
         "Plan B"
       ],
       [
-        "Start with the shared constraints and an empty seating plan.",
-        "Try placing the largest group beside the first open table.",
-        "Keep a different placement available for a later comparison."
+        "List the groups to seat.",
+        "Try the first group at one table.",
+        "Keep another plan that starts at the other table."
       ]
     ],
     [
-      "Give the workspace a move",
-      "To improve one branch, the assistant can extend it by placing a second group, refine a placement after seeing a conflict, or evaluate whether the plan already works. The blueprint calls such a move an operator. An operator describes the intended change. The mechanism that carries it out could be a model call, an external tool, or a simple algorithm that checks a constraint.\nSuppose the back table cannot accommodate a person using a wheelchair. The system might add a different placement, remove this candidate, or return to the branch where the front table is still free. These actions have different effects. Adding a placement changes the graph. Backtracking changes where the search is looking. Updating a score changes what it knows about an existing branch.\nAn operator is the name for one such action in the blueprint. If a system can only append, repeating the same next move is easy and revisiting an earlier choice is awkward. Making the action explicit lets a designer decide where revision and recovery actually occur.",
-      "Extending a branch and judging it can use separate components.",
+      "What can we change in one move?",
+      "The next move could be to add the second group, swap tables or check the ramp requirement. Each kind of move is an operator. A model could suggest a table while a simple rule checks whether everyone can reach it.",
+      "One change to a sketch is one move. Checking a requirement can also be a move.",
       "flow",
       [
         "Partial plan",
@@ -34,15 +34,15 @@
         "New plan"
       ],
       [
-        "Take a partial plan with the first group already placed.",
-        "Use a move to revise a conflict or add a seating choice.",
-        "Send the new plan back for evaluation or another move."
+        "Start with the seats already assigned.",
+        "Add, change or check one choice.",
+        "Read the plan after that move."
       ]
     ],
     [
-      "Choose what to spend the next call on",
-      "One strategy keeps only the three best-looking plans at every depth. Another spends its budget simulating what might happen if it extends particular branches and comparing their future returns. A strategy specifies when and where to apply the available moves. It can choose among the same plans very differently depending on the accuracy of the scores and the amount of time available.\nSuppose the front-table plan initially scores 0.9 and the back-table plan 0.7. Both are partial scores. A single follow-up might best be spent on the strong lead, yet the second group’s needs may change which one works. Exploitation develops a promising route. Exploration spends some effort on less certain alternatives.\nThe selection strategy says which candidates get the next model calls. It can operate on the same tree and use the same scorer as a different strategy. This distinction explains why increasing the width of a search can improve the answer with no retraining at all, while also using more time or tokens.",
-      "Plan representation, operators and strategy are independent design choices.",
+      "Choose which plans to explore",
+      "Time limits how many sketches you can finish. One strategy is to score the unfinished plans after each move and keep only the few that look best. The number you keep is the beam width. A width of one is risky if you score distance to the kitchen before checking accessibility.",
+      "A starts at 0.90 but ends at 0.20. Checking B too reveals a much better finish.",
       "filter",
       [
         "Candidates",
@@ -50,15 +50,15 @@
         "Next plans"
       ],
       [
-        "Gather the current partial plans in the reasoning workspace.",
-        "Allocate a limited number of calls to assess their promise.",
-        "Keep or extend the plans selected by the search policy."
+        "Consider two unfinished plans.",
+        "Compare how promising they look now.",
+        "Finish both and look at the scores again."
       ]
     ],
     [
       "Name all four parts of the blueprint",
-      "Figure 5 separates the reasoning scheme, operators, models and pipelines. The scheme pairs a structure with a strategy. Operators specify possible transformations. Models supply capabilities such as proposing and scoring moves. A pipeline organizes these parts for a purpose, such as answering new questions, generating examples or training a policy. This distinction lets different systems share one component while varying the rest.\nA scheme specifies the shape and movement of reasoning, such as a tree visited by a search strategy. Operators carry out individual actions in that scheme. A model can implement an operator, for instance a language model that writes a possible next instruction. A pipeline specifies when each component runs during inference, training, or data construction. In the package example, a pipeline might propose two paths, score both, then expand the stronger one. Separating the four parts matters when you compare two system diagrams that display similar-looking arrows.",
-      "Two systems using the same model can still implement different reasoning algorithms.",
+      "The scheme combines a structure with a strategy. Operators define moves, and models implement abilities such as proposal and value estimation. A pipeline composes these pieces for inference, for generating training traces, or for learning. Figure 5 puts these roles in a common diagram so parts of two systems can be compared directly.",
+      "A shared model can appear inside different pipelines with different control over its outputs.",
       "merge",
       [
         "Scheme",
@@ -66,17 +66,17 @@
         "Pipeline"
       ],
       [
-        "Set the structure and decide how it will evolve.",
-        "Choose the available moves and their model or tool implementations.",
-        "Connect these choices into an inference, training or data-generation process."
+        "Choose the representation and search strategy as a scheme.",
+        "Choose operators and their implementing models.",
+        "Build an inference, data-generation, or training pipeline."
       ],
       8,
       "§4.1, Figure 5"
     ],
     [
       "Distinguish proposal, value and reward",
-      "The seating policy proposes a move. A value model estimates how promising the present partial plan is. A reward assesses a result according to the chosen objective, such as serving every group within accessibility constraints. When future quality is uncertain, a value estimate can guide search before a final reward is available. A final validator can override an optimistic estimate when a hard conflict remains.\nThe policy proposes a possible move according to its learned probabilities. A value model estimates what might happen if the system continues from the current state. A reward measures how well an observed result met a goal, often using a verifier once a route finishes. If a route includes a risky street, its expected usefulness could be 0.7, but the completed walk either delivers the package or fails. A value model can learn from past rewards and still make inaccurate predictions for new situations. In a comparison, ask which numbers were estimated and which were observed.",
-      "Scoring components support different decisions even when they share a language backbone.",
+      "The policy can propose filling the accessible table first. A value estimate scores how easily the remaining group could still be seated. A final reward checks whether everybody is placed while respecting the accessibility requirement. A promising estimate can guide early calls, but a hard final conflict can still invalidate that plan.",
+      "Proposal, partial value, and final reward serve separate roles.",
       "fork",
       [
         "Partial plan",
@@ -84,17 +84,17 @@
         "Final check"
       ],
       [
-        "Read a partially built plan and its currently remaining constraints.",
-        "Estimate its prospects before all groups have been placed.",
-        "Check a completed arrangement against capacity and access requirements."
+        "Start with the same candidate placement.",
+        "Estimate how promising the partial plan is before completion.",
+        "Apply the final checker once all groups have assignments."
       ],
-      10,
-      "§4.3"
+      11,
+      "§4.4, Models"
     ],
     [
       "Compare real designs through one vocabulary",
-      "Table 1 compares reasoning systems by which structures, strategies and components they use. The x1 prototype then exposes interfaces for combining and testing components. Figure 6 presents a two-phase training setup for initializing models and then applying training. These are evidence that the framework can describe and instantiate multiple approaches. They do not set a universal ordering of the best search strategies.\nThe paper’s comparative table can be read as a checklist about reasoning implementations. Start with the structure, then ask which action proposes steps, how answers are evaluated, and where the models get their training labels. Two systems can produce comparable benchmark scores through different combinations of those parts. For a fairer test, freeze the policy and change just the search strategy, or hold search fixed while replacing the value model. The framework makes it easier to name the one change whose effect you want to measure.",
-      "The paper’s main evidence is structural comparison and modular experimentation.",
+      "Table 1 maps named systems onto the taxonomy. The x1 prototype implements combinations of those abstractions. Figure 6 (p. 16) shows model initialization followed by a second training phase, which is one way to build and improve the components. The implementation illustrates modularity across designs without requiring those designs to use identical training or search budgets.",
+      "Use the table to inspect which parameters and components differ across designs before reading performance.",
       "stack",
       [
         "Shared model",
@@ -102,17 +102,17 @@
         "Observe"
       ],
       [
-        "Hold a component fixed while describing one system’s reasoning setup.",
-        "Substitute another strategy without redefining what a plan means.",
-        "Compare cost and quality under the chosen evaluation pipeline."
+        "Identify what is shared across the systems being compared.",
+        "Vary the search or operator under a controlled setup.",
+        "Measure the resulting behavior under the same task and budget."
       ],
       12,
       "Table 1"
     ],
     [
       "Use the blueprint to diagnose a failed run",
-      "Suppose every seating plan generated by the assistant breaks the same constraint. First check whether the policy ever proposes a valid alternative. If it does, inspect whether search prunes that alternative too early or the evaluator rewards the wrong proxy. Changing the representation can also expose a missing constraint. The toolbox is useful because it turns one failure into separate, testable hypotheses.\nA failed route can often be traced to the earliest missing action. If no candidate goes around the closed door, look at generation. If the detour exists but was rejected early, look at evaluation and the rule that prunes candidates. If the detour received a high score but the system never returned to explore it, look at traversal and the compute limit. This sequence narrows debugging from “the reasoning is bad” to a component that can be replaced and tested without rebuilding the whole system.",
-      "Publish the model, strategy, verifier and budget when reporting an improvement.",
+      "If every assignment misplaces the accessibility group, inspect whether the policy has proposed a valid option at all. If a valid option appears, trace when it is pruned. If the final checker accepts bad assignments, its scoring rule may be incomplete. Each diagnosis suggests a different experiment using the same task.",
+      "The blueprint gives one place to inspect proposal, retention, and final validation.",
       "route",
       [
         "Policy",
@@ -120,19 +120,19 @@
         "Validator"
       ],
       [
-        "Check whether valid moves are available in the first place.",
-        "Determine whether usable candidates survive the selected search strategy.",
-        "Verify that the final scoring rule recognizes a usable plan."
+        "Look for a valid proposal in the candidate log.",
+        "Check whether the strategy prunes it before completion.",
+        "Verify that the final validator detects the accessibility conflict."
       ],
-      20,
-      "§9.1"
+      22,
+      "§9.3, Design trade-offs"
     ]
   ],
   "aside": [
-    "A toy beam budget",
-    "With a beam width of two, a search retains two partial plans after scoring. Expanding each into three children gives six candidates before the next pruning step."
+    "Count expansions in a toy beam",
+    "Beam width two retains two partial plans. If each has three next moves, the next expansion generates six candidates before ranking and pruning again."
   ],
-  "takeaway": "The blueprint makes reasoning systems comparable by separating structures, search strategies, operations, models and pipelines.",
+  "takeaway": "The program that suggests a move is only part of a planner. The rules for keeping and checking options can change the final decision.",
   "evidence": [
     [
       "Metric",
@@ -156,9 +156,9 @@
     ]
   ],
   "everyday": [
-    "How would you arrange a busy dining room?",
-    "Keep a single evolving seating plan or sketch several alternatives on separate cards.",
-    "Your cards are the structure, moving a party is an operator, and the rule for picking which card to revise is the strategy."
+    "How would two planners organize the same table reservations?",
+    "One writes a single chart and edits it. The other keeps several possible charts while checking mobility requirements.",
+    "They use the same list of available tables, but differ in what they retain and test."
   ],
   "tile": [
     "tree",
@@ -168,13 +168,13 @@
       "Plan B"
     ],
     [
-      "List all seating constraints",
-      "Sketch one arrangement",
-      "Keep a second option"
+      "Draw an initial seating plan",
+      "Keep another placement open",
+      "Check both against the rules"
     ]
   ],
   "check": [
-    "Two systems use the same scorer but one retains ten alternatives and the other retains two. Which component changed?",
-    "The search strategy and its budget changed. The systems may share the scorer and plan representation while keeping different numbers of candidates.\nThe selection strategy admits more alternatives with the same scoring rule. In the toy beam, the wider search exposes the .95 finish that the narrow search never checks. If both runs generated different candidate moves before they scored anything, verify whether their proposal models or sampling settings also differed."
+    "Would checking three plans instead of two always mean a better result?",
+    "No. The third might be worse than both. It gives you another chance at the cost of another check."
   ]
 }

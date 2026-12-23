@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Cross a multiple-choice boundary without a jump in belief",
-      "text": "A toy model chooses between two answers to the same question. You control its probability for the correct one. Above 50 percent, the top answer is correct and the exact score becomes one. The Brier score measures probability error by squaring the gap from the correct outcome, using the binary convention here. It improves on both sides of the cutoff as the probability moves toward one.",
+      "text": "Increase the assigned probability for the correct answer in a two-option question. The top choice switches when that probability exceeds one half. The toy binary Brier score is (1 − p)², so as p rises it starts falling before the selected answer changes.",
       "page": 7,
       "ref": "§4 · Figure 6",
-      "after": "Observe what happens from 49 to 51 percent. The decision changes abruptly even though the probabilities and squared error barely move. Figure 6 uses this distinction to examine selected published multiple-choice curves.\n\nAt slightly below half, the model would choose the wrong answer if it must pick one, while a probability scorer can still see that it nearly favors the right one. A tiny change in that preference flips the top choice. The graded loss continues to respond smoothly.",
+      "after": "At p = 0.40 the score is 0.36. At p = 0.60 it is 0.16. The model’s exact grade makes one discrete move between these settings, while the squared error can distinguish any two probabilities in that interval.",
       "figure": {
         "label": "Chance of correct (%)",
         "min": 39,
@@ -19,7 +19,7 @@ export default {
         "value": 54,
         "h": 239,
         "alt": "A probability marker crosses the halfway threshold while its squared probability error is shown on a separate bar.",
-        "note": "The teaching Brier score is binary, (1 − p) squared. Multiclass conventions often sum over all options and can use a different scale.",
+        "note": "The exercise uses the binary Brier convention, giving probability error rather than a full multiclass sum.",
         draw(v,g){
          const {text,line,rect,circle}=g,p=v/100,b=(1-p)**2, x=n=>78+4.84*n
          return text(320,28,'Probability of the correct option',24)
@@ -38,10 +38,10 @@ export default {
     },
     {
       "heading": "Estimate how many zero scores can happen by chance",
-      "text": "If one answer per hundred is correct and test examples are independent, the probability of no full successes in ten trials is 0.99 raised to the tenth power, about 90.4 percent. In 100 trials this falls to 36.6 percent and in 300 to about 4.9 percent. A low but nonzero score is easy to miss in a small evaluation.",
+      "text": "A rare success probability of 0.01 gives a single-case miss probability of 0.99. Ten independent misses have probability 0.99¹⁰. Repeat the same calculation at 100 and 300 examples to see how strongly the test size affects the frequency of a zero count.",
       "page": 4,
       "ref": "§2 · App. A.1",
-      "after": "The authors increase the amount of test data for their arithmetic tests. A finer measurement can separate “no observed successes” from true zero capability for a specific measured task.\n\nA zero in the first frame is less surprising because the test made only ten attempts. The same observed zero in 300 comparable attempts is stronger evidence that the assumed one-percent success rate may be too generous. Sample size changes the strength of the conclusion.",
+      "after": "A zero observed count can be reasonable evidence when there are many opportunities to succeed, and much weaker evidence with very few. The calculation assumes independent, equally hard trials.",
       "figure": {
         "label": "Chance all answers miss",
         "kind": "trace",
@@ -68,19 +68,19 @@ export default {
           ]
         ],
         "captions": [
-          "With ten trials even a one-percent model almost always appears to score zero.",
-          "With one hundred trials the zero-success probability is still over one third.",
-          "At three hundred trials the model almost always produces at least one success."
+          "Ten trials miss every time about 90.4% of the time.",
+          "At 100 trials the probability of all misses is 36.6%.",
+          "At 300 trials it falls to 4.9%."
         ],
-        "note": "The curve is a binomial calculation, in percentage units, using independent trials with equal success probability."
+        "note": "The displayed values are probabilities of no successes, in percent."
       }
     },
     {
       "heading": "Stretch a target while keeping each digit equally hard",
-      "text": "Imagine the model gets each digit right with probability 0.8 and mistakes are independent. Exact success for a one-digit answer is 0.8, three simultaneous hits have probability 0.512, and five reach 0.32768. The expected number of wrong digits is simply 0.2 multiplied by length. One metric compounds the failures while the other adds them.",
+      "text": "Keep independent per-digit success at 0.8. Exact success is 0.8 for one digit, 0.512 for three and about 0.328 for five. The expected percentage of correct digits stays at 80%. Expected wrong digits grow from 0.2 to 0.6 to 1.0.",
       "page": 4,
       "ref": "§2 · App. A.2–A.3",
-      "after": "The edit-distance approximation in the paper is more nuanced because edits can include insertions and deletions. The digit toy shows the difference cleanly when errors are substitutions in fixed positions.\n\nAnother useful test holds the scoring rule and prediction quality fixed while changing target length. A two-digit output has fewer chances to contain an error than a nine-digit one. That can create very different exact rates even when the same model achieves similar per-position performance.",
+      "after": "The percent-correct line stays flat because it divides the correct count by length. Exact match asks for a whole sequence of successful positions. Real answer digits may be dependent, so the compound multiplication describes the invented case.",
       "figure": {
         "label": "Exact and graded success",
         "kind": "bars",
@@ -103,19 +103,19 @@ export default {
           ]
         ],
         "captions": [
-          "A one-digit target has the same expected exact and per-digit accuracy.",
-          "At three digits the full answer is correct about half the time.",
-          "At five digits it is correct about one third of the time even though the digit rate is unchanged."
+          "One digit gives both metrics 80%.",
+          "Three digits give 51.2% exact success while per-digit accuracy stays at 80%.",
+          "At five digits the exact grade falls to 32.8% on the same per-digit assumption."
         ],
-        "note": "Here the graded view reports percentage of digits correct. The expected wrong-digit count is 0.2, 0.6 and 1.0 across the shown lengths."
+        "note": "Both bars show percentages. Whole-answer accuracy and per-digit accuracy have different denominators."
       }
     },
     {
       "heading": "Read the two prevalence analyses separately",
-      "text": "The authors first compute an emergence score across task, model family and metric combinations in BIG-Bench. That numerical screen flags at most five of the 39 preferred metrics. Separately they examine hand-annotated cases from earlier work, where emergence appears under four metrics. In the annotated set, Multiple Choice Grade and Exact String Match together account for more than 92 percent.",
+      "text": "Start with the 39 preferred metrics. The computed analysis screens task–model-family–metric combinations and finds at most five metrics. The hand annotations from earlier work use four types. Multiple Choice Grade and Exact String Match account for more than 92% of those annotated cases.",
       "page": 7,
       "ref": "§4 · Figure 5",
-      "after": "A numerical detector and an annotated corpus define their cases differently. The common conclusion is that the claims cluster under a small set of scoring choices in this analysis.\n\nKeep “five preferred metrics flagged” apart from “over 92 percent of annotated cases.” One counts metric names and the other counts combinations that were judged to show emergence. Switching those denominators would turn a statement about where reports cluster into a claim about all tasks.",
+      "after": "The first two totals count metric types. The last percentage counts occurrences among annotated examples, so dividing two by four cannot recover it.",
       "figure": {
         "label": "How claims cluster",
         "kind": "bars",
@@ -142,19 +142,19 @@ export default {
           ]
         ],
         "captions": [
-          "Start with 39 preferred BIG-Bench metrics.",
-          "The computed emergence score flags at most five metrics.",
-          "The hand-annotated cases occur with four of the preferred metrics."
+          "The denominator has 39 preferred scoring rules.",
+          "The numerical screen identifies at most five types.",
+          "The separate hand annotation identifies four types."
         ],
-        "note": "These bars count kinds of metric. The 92-percent result is a share of annotated cases, which has a different denominator."
+        "note": "The frames count types of metric. Case prevalence needs the separately reported annotation totals."
       }
     },
     {
       "heading": "Create a threshold in a reconstruction test",
-      "text": "Consider a toy image model whose mean pixel error falls from 0.30 to 0.24 to 0.18 as its hidden layer grows. A rule that declares successful reconstruction only below 0.20 sees no successes at the first two widths and success at the third. The authors induce an analogous measurement effect in nonlinear autoencoders using thresholds on the error.",
+      "text": "In the toy reconstruction sequence, error moves from 0.30 to 0.24 to 0.18. The absolute improvement is 0.06 each time. A success rule using error below 0.20 gives the first two widths zero and the final width one.",
       "page": 8,
       "ref": "§5 · Figure 7",
-      "after": "The threshold gives a practical statement when a certain reconstruction quality is required. The underlying error curve helps decide whether the model changed gradually before it crossed the line.\n\nAt the middle checkpoint, the reconstruction might already be noticeably sharper. A pass/fail rule cannot express how much better the image looks while its error remains above the cutoff. Trace the raw curve as well before saying the system learned to reconstruct only at the last width.",
+      "after": "The last improvement looks large only after switching from continuous error to pass/fail. Figures 7 and 8 use actual vision models to test how measurement choices can create such transitions.",
       "figure": {
         "label": "Raw error and cutoff",
         "kind": "trace",
@@ -181,11 +181,11 @@ export default {
           ]
         ],
         "captions": [
-          "The small model misses the intended precision cutoff.",
-          "The middle width improves reconstruction but remains above the cutoff.",
-          "The largest width falls below 0.20 and is the first declared success."
+          "Error 0.30 lies above the 0.20 threshold.",
+          "Error 0.24 is lower but still does not pass.",
+          "Error 0.18 crosses the threshold and receives credit."
         ],
-        "note": "The raw errors are invented. The paper’s vision experiments show that scoring-induced jumps are not restricted to language tasks."
+        "note": "The raw errors and cutoff are invented to illustrate the rule."
       }
     }
   ]

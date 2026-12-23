@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Train a later reply when earlier reminders are gone",
-      "text": "Tell a toy library chatbot to give suggestions in one sentence. In the teacher’s synthetic dialogue, repeat that constraint at every user turn to elicit compliant replies. Then remove all reminders except the first from the learner’s transcript. The paper sets loss to zero for tokens from all preceding turns, including preceding assistant replies, so the last assistant reply is the scored target.",
+      "text": "In the teacher transcript each new request carries the one-sentence reminder. Remove every copy after the first in the learner transcript. Set the loss on earlier turns to zero, including the earlier assistant replies, and score the last assistant answer.",
       "page": 16,
       "ref": "§3.3 · Figure 9",
-      "after": "The earlier messages stay visible as context even when their loss weight is zero. This lets the learner practice recovering the early constraint while answering a new turn, rather than being taught mismatched synthetic targets at every historical step.\n\nFollow the same rule from the first turn to the last. It is physically absent from later input fields in the second frame, yet the final exemplar still obeys it. In the loss frame, only that final response tells the learner where to change its predictions.",
+      "after": "The earlier turns remain as context even when their target losses are masked. The learner uses them to predict the final reply, which still follows a rule found back at the opening turn.",
       "figure": {
         "label": "Dialogue training stage",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 237,
         "alt": "Repeating reminder markers are removed from later turns and the final answer alone receives a loss highlight.",
-        "note": "The method uses synthetic constraints. Its evaluation estimates persistence within the supported context length and measured settings.",
+        "note": "The sample is an invented dialogue constructed with the paper’s Ghost Attention recipe.",
         draw(v,g){
          const {text,rect,tag,flow}=g
          const reminders=v===1?[1,1,1]:[1,0,0]
@@ -40,10 +40,10 @@ export default {
     },
     {
       "heading": "Ask a reward judge for a wider separation when warranted",
-      "text": "Two librarians may agree that response A is better than B, but one comparison may be a close call and a second may be decisive. Llama 2 uses a preference rating to set a margin. If the model predicts a score difference of one and the assigned margin is one, the effective difference inside the training sigmoid is zero. The model is asked to separate the strong preference more widely.",
+      "text": "Let two replies have toy scores separated by 2. The preference margin moves the difference used by the sigmoid. A margin of 1 changes the effective gap to 1. A margin of 2 changes it to zero, so the pair’s modeled preference enters the loss at one half.",
       "page": 11,
       "ref": "§3.2.2 · Equations 1–2",
-      "after": "A larger margin means the same raw score gap produces higher loss. The actual assigned margin is a discrete function of the rating strength.\n\nA small preference margin can accept a modest score gap, as when both drafts are reasonable. A stronger reviewer preference asks for larger separation. Within the toy arithmetic, subtracting two from a two-point gap leaves zero for the ranking sigmoid to work with.",
+      "after": "Stronger human preferences call for a greater separation to earn the same modeled probability. The margin applies inside the pairwise objective while the reward model is being trained.",
       "figure": {
         "label": "Preference margin in the loss",
         "kind": "bars",
@@ -70,19 +70,19 @@ export default {
           ]
         ],
         "captions": [
-          "A toy raw gap of two is unadjusted when margin is zero.",
-          "A margin of one reduces the gap inside the sigmoid to one.",
-          "A margin of two uses up the entire raw gap, so training pushes for more separation."
+          "With no margin, the effective gap is 2.",
+          "A margin of 1 leaves a gap of 1.",
+          "A margin of 2 makes the effective gap zero."
         ],
-        "note": "The illustrative nonnegative gaps keep the arithmetic visible. A margin can even make the effective gap negative."
+        "note": "The scores are invented. The margin is subtracted from the preferred-versus-other score gap."
       }
     },
     {
       "heading": "Separate looking at more answers from updating the policy",
-      "text": "Suppose a model draws answers with reward scores 0.2, 0.6 and 0.4. With one candidate the best of the batch is 0.2. When the second appears the maximum becomes 0.6, and the third still leaves it there. Rejection sampling can increase the best recorded score while holding the model fixed. Fine-tuning on the selected reply is the separate step that changes later probabilities.",
+      "text": "Read the three toy candidates in order: reward 0.2, 0.6 and 0.4. The first two change the maximum from 0.2 to 0.6, then the third leaves it alone. All were sampled before another policy update.",
       "page": 14,
       "ref": "§3.2.3 · Figure 7",
-      "after": "The paper compares the maximum with the median over many training prompts. That gap gives a view of what a stronger chosen sample could offer within the tested settings.\n\nThe maximum stays at 0.6 even when the third reward arrives, because the second answer remains the selected target. That plateau illustrates why more generation can eventually buy little. Training on the selected first set and doing a new draw would be a different experiment.",
+      "after": "Selecting the best response uses the judge. Fine-tuning on that selected response makes it an example for the generator later. The two operations are distinct in the training cycle.",
       "figure": {
         "label": "Candidate rewards revealed",
         "kind": "trace",
@@ -109,19 +109,19 @@ export default {
           ]
         ],
         "captions": [
-          "Only the first answer is available, so it wins despite a score of 0.2.",
-          "The second becomes the new best with a score of 0.6.",
-          "The third raises the sample count without changing the winner."
+          "The only candidate starts at 0.2.",
+          "The new candidate at 0.6 becomes best.",
+          "The third score, 0.4, leaves 0.6 as the selected score."
         ],
-        "note": "These scores are invented, and real reward judges can pick an answer that people prefer less."
+        "note": "The reward values are illustrative. The example holds the generating policy fixed."
       }
     },
     {
       "heading": "Track head sharing and sequence length together",
-      "text": "A key and value cache stores two vectors for each key-value head and old token at each attention layer. In a toy model with eight heads and 100 old positions, that is 1,600 vectors. Changing to four shared streams brings it to 800, and extending the context to 200 restores the count to 1,600. Counting vector coordinates and bytes is the next step toward memory cost.",
+      "text": "At 100 past tokens, eight KV streams store 800 key vectors and 800 value vectors per layer. With four streams the counts are 400 each. Extend the shared layout to 250 tokens and the two counts rise to 1,000 each.",
       "page": 6,
       "ref": "§2.2 · Table 1",
-      "after": "This illustrates why a longer context and grouped-query attention can coexist. The growth from extra tokens and the savings from sharing occur in separate factors.\n\nAt the shared setting, work out keys and values separately. Halving each count cuts the combined total in half. With enough extra positions the reduced stream count can still store more vectors than the original model did at a shorter context.",
+      "after": "At 200 tokens sharing would recover the original 1,600-vector total. At the displayed 250 tokens the shared layout stores 2,000. Fewer streams per position and more positions can push memory in opposite directions.",
       "figure": {
         "label": "Toy cache vector counts",
         "kind": "bars",
@@ -144,19 +144,19 @@ export default {
           ]
         ],
         "captions": [
-          "Eight streams across 100 positions give 800 key vectors and 800 values.",
-          "Sharing two queries per stream halves the number stored at each position.",
-          "At 250 positions, the shared layout now exceeds the initial cache count."
+          "Eight streams at 100 positions give 800 keys and 800 values.",
+          "Four streams at the same length halve each count.",
+          "At 250 positions the shared layout stores 1,000 keys and 1,000 values."
         ],
-        "note": "The vector count omits numerical format, width and number of layers, all of which matter for total memory."
+        "note": "The counts are vectors per layer. Width, numeric precision and layer count determine bytes."
       }
     },
     {
       "heading": "Choose which response to distill when two scores disagree",
-      "text": "The researchers sometimes generate a response with extra safety context, then consider using that response as a training target without the extra context. A targeted safety prompt may improve a response in one situation and turn sensible answers into unnecessary refusals in another. The paper uses reward-score checks and reports that distilling across helpful prompts can harm usefulness.",
+      "text": "Extra safety context can make a generated reply more appropriate. The paper considers training on that improved answer without appending the extra context to the input. In the toy frames, one rewrite raises safety from 8 to 9 but drops helpfulness from 7 to 2. A later alternative reaches 8 and 9.",
       "page": 28,
       "ref": "§4.2.4 · Figure 16",
-      "after": "For a toy bookkeeping assistant, score a generic refusal and a useful answer separately. The safer default reply should still satisfy an allowed request on which no extra protection is needed.\n\nPractice asking the scorer about a particular case. If a reader wants publicly available opening hours, a refusal may look safe but loses the task’s benefit. Targeting only examples where an added reminder actually improves the response keeps the method from teaching that every requested detail should be withheld.",
+      "after": "Checking both rewards helps avoid importing a reply that gets its safety score through excessive refusal. The paper reports that broad distillation on helpful prompts can hurt helpfulness.",
       "figure": {
         "label": "Toy distillation scores",
         "kind": "bars",
@@ -179,11 +179,11 @@ export default {
           ]
         ],
         "captions": [
-          "The original allowed reply is fairly useful and safe in this toy setup.",
-          "A blanket refusal raises a narrow safety score while reducing usefulness.",
-          "A response tailored to the benign request preserves both signals."
+          "The starting reply has toy helpfulness 7 and safety 8.",
+          "A safety-focused rewrite raises one score and loses much usefulness.",
+          "The final candidate improves on both starting scores."
         ],
-        "note": "The paper’s scores and thresholds depend on the selected safety category. The displayed 0–10 numbers are invented."
+        "note": "The two scores are illustrative, and rewards play different roles."
       }
     }
   ]

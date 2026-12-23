@@ -1,0 +1,23 @@
+{
+  "start": "Three cooks need to decide whether an apple belongs in a pie. One cares about firmness, another looks for blemishes and a third checks how heavy it feels.",
+  "change": "Hand them an apple that is firm, speckled and heavy. The firmness and weight checks give it two yes votes. The blemish check gives it one no vote, so it goes in the pie.",
+  "idea": "Breiman builds several learned question lists called decision trees. Each one makes a choice from the examples it saw in practice. A random forest combines their votes so one unusual judgment has less say.",
+  "question": "If the cooks all used the same firmness test, could a vote protect them from a mistake in that test?",
+  "answer": "No. The same mistake would count three times, which is why the different checks matter.",
+  "visual": [
+    "Firm, speckled apple",
+    "Keep · reject · keep",
+    "Two votes keep it"
+  ],
+  "why": "A sorting rule can learn useful clues from past examples and still get fooled by an odd case. Breiman asked whether many rules that make different mistakes could vote their way to a better decision.",
+  "finding": "Breiman trained groups of question trees on different samples and offered different clues at each question. In a made-up ten-class experiment, one tree missed about 60% of the test examples on average, while the forest missed 2.8%.",
+  "limit": "The improvement depends on how useful the clues are and whether the trees tend to make the same mistakes.",
+  "evidence": "paper-4",
+  "cues": [
+    "Count the first two votes before the third.",
+    "Find the apple that appears twice.",
+    "Switch to speckles and find a mixed leaf.",
+    "Add two votes. Does the winning bin change?",
+    "Switch to sonar. Compare the error rates."
+  ]
+}

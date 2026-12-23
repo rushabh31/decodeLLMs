@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Give an old clue a longer or shorter half-life",
-      "text": "In the paper’s scalar gating special case, a stored feature and a new input trade off. Let the stored gate feature be 7 and the next token contribute 2. With A = −1 and B = 1, a step length delta turns into a retention of exp(−delta). The new state is retention × 7 plus the remaining share × 2. Try small and large deltas before deciding how strongly the gate feature should move.\n\nTry delta near the lower end and look at the portion of the bar contributed by the old state. Since exp(−delta) starts near one, the new input gets little weight. Larger steps give the incoming feature more influence.",
+      "text": "In the scalar gating case take A = −1 and B = 1. Start with gate feature 7 and new input 2. At step Δ, the retained share is exp(−Δ). The new state is exp(−Δ) × 7 plus (1 − exp(−Δ)) × 2.",
       "page": 8,
       "ref": "§3.5.1 · Theorem 1",
       "figure": {
         "label": "Effective step length",
         "alt": "A two-part horizontal bar shows how much the old state and new input contribute at different effective step lengths.",
-        "note": "Toy scalar special case with A = −1 and B = 1. Delta values are represented in tenths.",
+        "note": "The two feature values and scalar transition form a teaching case from the paper’s gating interpretation.",
         "min": 1,
         "max": 9,
         "step": 2,
@@ -29,11 +29,11 @@ export default {
         },
         readout(v){const a=Math.exp(-v/10);return 'Delta '+(v/10).toFixed(1)+' keeps '+Math.round(100*a)+'% of the old-state weight. The new state is '+(7*a+2*(1-a)).toFixed(2)+'.';}
       },
-      "after": "Mamba learns the input-to-delta calculation alongside the write and read projections. The scalar example isolates the connection between step length and gating. A full selective layer has many state coordinates and weights."
+      "after": "For small Δ, the first term dominates. Increase Δ and the second term matters more. The full model learns many coefficients and the single number illustrates one case of selective updating."
     },
     {
       "heading": "Read an earlier token by following a retrieval cue",
-      "text": "The induction-heads toy task asks a model to complete a repeated cue. In the small sequence “B7 train weather map B7,” the model should continue with “train” because that token followed the earlier B7. Distractors can intervene. The paper’s test trains on length 256 and evaluates at lengths up to 1,048,576. Compare cue repetition with copying the most recently seen distractor.\n\nThe target is “train” because it followed the earlier B7, not because it was the most recent meaningful word. Copying the last thing seen would miss the cue-to-continuation association the experiment is designed to probe.",
+      "text": "Read “B7 train weather map B7.” The repeated cue asks for the token that followed its previous occurrence, which was “train.” In its induction-head test the paper trains at 256 positions and evaluates up to 1,048,576 positions.",
       "page": 11,
       "ref": "§4.1.2 · Table 2",
       "figure": {
@@ -74,17 +74,17 @@ export default {
           ]
         ],
         "captions": [
-          "The first B7 is followed by train, establishing the association.",
-          "Distractors arrive and the cue B7 appears again.",
-          "The task rewards retrieving train at the repeated cue rather than repeating a distractor."
+          "Record that the first B7 is followed by “train.”",
+          "Past distractors, the cue B7 appears again.",
+          "The correct continuation retrieves “train” from that older association."
         ],
-        "note": "Simplified invented sequence. The study used synthetic symbolic sequences and varied the length."
+        "note": "The six-token arrangement is an invented instance of the reported induction task."
       },
-      "after": "The paper reports that the selective state-space layer solves the synthetic induction task even at the longest tested lengths. That is evidence about this specific retrieval rule, separate from open-ended long-context question answering."
+      "after": "Recency alone would favor “map,” the wrong continuation. The task tests whether a stored cue-to-continuation association can survive intervening material."
     },
     {
       "heading": "Change one selective parameter at a time",
-      "text": "The paper’s ablation asks whether choosing what to read, what to write or how quickly to update is sufficient. When all three are fixed, the model’s validation perplexity is 10.93. Making only delta input-dependent reduces it to 9.81. Making only B or C selective gives 10.15 and 9.98. When delta, B and C all depend on the input, perplexity falls further to 8.71.\n\nPerplexity measures how surprising held-out text is to the language model. Lower values mean the model assigns more probability to the observed continuations. The comparison uses that measure to ask how much making coefficients input-dependent helped.",
+      "text": "Start with B, C and Δ fixed, giving validation perplexity 10.93. Vary only B for 10.15, only C for 9.98 or only Δ for 9.81. Make all three selective and the score becomes 8.71.",
       "page": 16,
       "ref": "§4.6.2 · Table 7",
       "figure": {
@@ -121,17 +121,17 @@ export default {
           ]
         ],
         "captions": [
-          "A fixed recurrence gives perplexity of 10.93.",
-          "Each selective ingredient helps on its own, with delta strongest in this ablation.",
-          "Combining all three gives the lowest reported perplexity, 8.71."
+          "All three fixed gives 10.93.",
+          "Single-coefficient changes give 10.15, 9.98 and 9.81.",
+          "Making all three selective lowers the value to 8.71."
         ],
-        "note": "Validation perplexity for the ablation’s language-model setting. Lower is better."
+        "note": "The five values reproduce the paper’s validation perplexity ablation."
       },
-      "after": "The individual differences need not add linearly. The experiment measures the combined model and budget, and supports selection of multiple parameters for that use case."
+      "after": "Lower perplexity indicates more probability on held-out text. The one-at-a-time changes support comparing the modeled role of each selective coefficient under this training setup."
     },
     {
       "heading": "Compose recurrence steps without reversing them",
-      "text": "Parallel scans can group adjacent updates, but the earlier update must still run first. Start from state 4. Apply map A, which halves the state and adds 2, then map B, which quarters it and adds 1. The intermediate state is 4 and the final state is 2. Reverse A and B, and the intermediate state is 2 while the final state is 3. Grouping is allowed even when reordering is not.\n\nYou can verify by applying the two operations to the same starting state in both orders. A scan can group them as one function, but the functions’ order is part of that group’s definition.",
+      "text": "Begin at h = 4. Halving and adding 2 gives 4; quartering that and adding 1 gives 2. Reverse the maps: quarter and add 1 first to get 2, then halve and add 2 to get 3.",
       "page": 7,
       "ref": "§3.3.2 · Parallel scan",
       "figure": {
@@ -160,17 +160,17 @@ export default {
           ]
         ],
         "captions": [
-          "Begin each two-step recurrence with the same scalar state.",
-          "Map A then map B leaves a final state of 2.",
-          "Map B then map A leaves a final state of 3."
+          "Both sequences start at 4.",
+          "Apply A and then B for states 4 and 2.",
+          "Apply B and then A for states 2 and 3."
         ],
-        "note": "Invented affine maps. The scan’s associative combination preserves token order."
+        "note": "The two toy affine transformations are the same in both traces."
       },
-      "after": "Parallelism combines step summaries in a tree, shortening the dependency chain across positions while retaining their temporal order. During generation only the next recurrence step is needed."
+      "after": "A scan combines adjacent operations without losing their order. Associativity says grouping the same ordered maps is legal. The two different outputs here show why swapping maps is another matter."
     },
     {
       "heading": "Combine the scanned branch with a token gate",
-      "text": "The Mamba block creates two streams from an input representation. One goes through a short convolution and selective SSM. The other applies a nonlinear gate. Their product goes through an output projection. In a toy scalar coordinate, if the scan gives 0.8 and the gate gives 0.25, the product is only 0.20. The scan can carry a useful feature over time while a gate adjusts how much reaches the block’s output.\n\nA zero output from the gate would hide this coordinate from the next block even if the state had retained it. That is different from forgetting the coordinate inside the recurrence.",
+      "text": "One path in the Mamba block uses a convolution and selective SSM. Another generates a nonlinear gate. Give the scan a toy output coordinate of 0.8 and the gate 0.25, then multiply to get 0.20 before the final projection.",
       "page": 8,
       "ref": "§3.4 · Figure 3",
       "figure": {
@@ -199,13 +199,13 @@ export default {
           ]
         ],
         "captions": [
-          "A gate of 0.25 passes one quarter of the scanned feature.",
-          "A gate of 0.5 makes the delivered feature 0.4.",
-          "A gate value of 1 leaves the scanned coordinate unchanged before projection."
+          "Gate 0.25 passes a product of 0.20.",
+          "Gate 0.5 passes 0.40.",
+          "Gate 1 passes the full 0.8 coordinate."
         ],
-        "note": "Toy activations. The actual gate is a learned nonlinear stream rather than a literal probability."
+        "note": "The scalar outputs illustrate multiplication before the final projection."
       },
-      "after": "Keep the two controls separate. Delta shapes how the recurrence updates its stored state. The block-level gate multiplies the branch response after that recurrence."
+      "after": "The state can preserve information that the block suppresses at its output. Moving the gate toward one transmits more of 0.8 without requiring the recurrent branch to write a new value."
     }
   ]
 };

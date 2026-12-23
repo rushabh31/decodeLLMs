@@ -1,0 +1,23 @@
+{
+  "start": "A student can spend more practice time on a quiz, read a bigger set of examples or work with a larger set of notes. The teacher wants to know which resource makes the next answer easier.",
+  "change": "Try changing one thing at a time. Read more examples while the notes stay the same. Then compare with using more space for notes. Grade both on questions you saved for the test.",
+  "idea": "Kaplan and colleagues measure how a model’s prediction errors change with its size, its available text and its calculation budget. Predicting a real next word with higher confidence earns a smaller penalty, called a loss. They fit curves to describe how that loss falls with resources.",
+  "question": "If you use a bigger book of notes and also practice longer, can you tell which change helped from the test score alone?",
+  "answer": "No. Both moved at once. To isolate one of them, compare the result with a run that changes only that resource.",
+  "visual": [
+    "Save some quiz items",
+    "Vary one resource",
+    "Compare test results"
+  ],
+  "why": "Training a text program can cost months of computer work. A team needs to know whether a bigger program or more text will buy the most improvement.",
+  "finding": "The authors trained text programs of different sizes on different amounts of text. They measured how surprised each program was, on average, by the right next piece of text. Within the study’s ranges, changing the program’s size and reading led to smooth changes in that score.",
+  "limit": "The curves come from those training setups. A later study changed how long runs lasted and recommended a different split.",
+  "evidence": "paper-1",
+  "cues": [
+    "Give “cup” a better chance and read the cost.",
+    "Trade adjustable numbers against reading budget.",
+    "Double the program and watch the penalty move.",
+    "Add fresh text and compare with the dotted line.",
+    "Raise the budget and see how each share grows."
+  ]
+}

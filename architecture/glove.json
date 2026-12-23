@@ -1,0 +1,24 @@
+{
+  "title": "How does “solid” teach the vector for “ice”?",
+  "kind": "chain",
+  "labels": [
+    "Scan text window",
+    "Tally one pair",
+    "Fit log count",
+    "Store word row"
+  ],
+  "details": [
+    "“solid ice crystals”",
+    "Ice and solid: 4",
+    "ln(4) ≈ 1.386",
+    "Target + context"
+  ],
+  "caption": "Count a toy neighbor pair across the corpus. Train the shared vectors to predict its log count, weighted by the count. At lookup the original count table is outside the prediction path.",
+  "steps": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "page": 4
+}

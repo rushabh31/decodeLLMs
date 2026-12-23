@@ -36,7 +36,7 @@ export default [
         +text(320,208,'Total slope: '+total.toFixed(2),24,'#00796e')
     },
     readout(v) {const s=.4+v/10;return 'The combined slope is '+s.toFixed(2)+'. After the hidden activation slope of 0.25, the result is '+(s*.25).toFixed(3)+'.'},
-    note:'Teaching exercise applying Equation 7. Path A contributes +0.40 and Path B has a connection weight of 1.'
+    note:"Toy derivative sum for Equation 7. At second sensitivity −0.4 the two path contributions cancel before the hidden unit’s S-curve."
   },
   {
     section:3,refs:[],label:'Momentum coefficient (tenths)',min:0,max:9,step:1,value:9,h:203,
@@ -53,7 +53,7 @@ export default [
         +text(320,174,'Total change: '+(.02+.005*v).toFixed(3),25,'#00796e')
     },
     readout(v) {return 'Momentum '+(v/10).toFixed(1)+' adds '+(.005*v).toFixed(3)+' from the previous step, for a total '+(.02+.005*v).toFixed(3)+'.'},
-    note:'Teaching example based on Equation 9. The previous weight change was +0.05 and the current plain gradient step is +0.02.'
+    note:"Invented increments in Equation 9. The present downhill step stays +0.02 and the previous change stays +0.05. The control varies how much of the earlier change is retained."
   },
   {
     section:4,refs:[['2',2],['3',2],['4',3]],label:'View of the family-tree experiment',min:1,max:3,step:1,value:1,h:286,
@@ -86,7 +86,7 @@ export default [
         }).join('')
     },
     readout(v) {return ['Arthur and Victoria are siblings, as are Emilio and Lucia. Colin and Alfonso occupy the corresponding child positions.','The layers have 36, 12, 12, 6 and 24 units. The input splits into 24 people and 12 relation units.','The paper identifies units that distinguish family, generation and branch. These labels summarize their learned weight patterns.'][v-1]},
-    note:'Selected family relationships from Figure 2, layer widths from Figure 3, and qualitative weight interpretations from Figure 4. The branch view omits other relatives and the weight view omits magnitudes.'
+    note:"Figures 2–4, with selected family members and learned feature interpretations. Trace Colin through the person and relation inputs. Weight magnitudes and some relatives are omitted."
   },
   {
     section:5,refs:[['5',3]],label:'Number of unfolded transitions',min:1,max:3,step:1,value:3,h:235,
@@ -103,12 +103,12 @@ export default [
         +line(66,198,65+169*v,198,'#00796e',3)
         +text(320,227,'Save the states for the backward pass',22,'#00796e')
     },
-    readout(v) {return 'After '+v+' transitions, the state is '+(2*.5**v)+'. All '+v+' copies represent one adjustable parameter.'},
-    note:'Figure 5 redrawn using the scalar teaching example. Unfolding exposes the separate contributions to one shared weight.'
+    readout(v) {return v===1?'After one transition the state is 1. This copy uses the shared weight.':'After '+v+' transitions the state is '+(2*.5**v)+'. All '+v+' copies use the same adjustable weight.'},
+    note:"Figure 5 retold with a toy multiplied state. Follow the saved values across copies of the transition, then use each copy’s contribution to adjust the shared weight once."
   },
   {section:3,refs:[],h:221,label:'Current downhill step (hundredths)',min:-8,max:2,step:1,value:-6,
    alt:'An arrow combines the previous update carried by momentum with a new downhill step that can point the other way.',
-   note:'Toy momentum update with coefficient 0.9. The previous increment was +0.05, so it contributes +0.045. Compare a weak negative current step with one strong enough to reverse the update.',
+   note:"With +0.045 carried by momentum in this toy, switch the gradient step from −0.04 to −0.05 to reverse the direction of the combined update.",
    readout:v=>{
      const net=.045+v/100
      return `New step ${(v/100).toFixed(3)} plus carried step 0.045 gives ${net.toFixed(3)}. The weight moves ${net>0?'up':'down'}.`

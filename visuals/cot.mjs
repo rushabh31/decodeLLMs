@@ -28,7 +28,7 @@ export default [
   ],'Table 2 and Figure 2 compare solve rates; Figure 2 rounds the earlier verifier result to 55. The first three states change model size while keeping the benchmark fixed.'),
   compare(3,[['5',6],['6',6]],'Prompt control on GSM8K',[
     ['LaMDA 137B','Standard','With steps',6.5,14.3],['LaMDA 137B','With steps','Equation only',14.3,5.4],['LaMDA 137B','With steps','Dots only',14.3,6.4],['LaMDA 137B','With steps','Steps after answer',14.3,6.1],['LaMDA 137B','Writer A','Writer C',14.3,17.6],['LaMDA 137B','Writer A','Concise wording',14.3,11.1]
-  ],'Appendix Table 6 gives the exact means across five exemplar orders. Standard deviations are 0.2–1.0 points for these particular GSM8K settings.'),
+  ],'Reported GSM8K comparisons from Appendix Table 6. Try dots and answer-first to separate extra tokens from earlier arithmetic. These are means across five exemplar orders, with standard deviations of 0.2–1.0 points.'),
   {
     section:3,refs:[['11',29]],label:'Exemplars shown',min:1,max:4,step:1,value:2,h:215,
     alt:'The selected number of examples changes how much worked material precedes the same new question.',

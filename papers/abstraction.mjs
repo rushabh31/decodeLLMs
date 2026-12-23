@@ -4,11 +4,11 @@ export default {
   authors: "Andrew D. Selbst et al.",
   source: "https://sorelle.friedler.net/papers/sts_fat2019.pdf",
   year: 2018,
-  intro: "A library’s new booking rule awards the same number of rooms through two routes. Why might the resulting access still be unequal, and what should the library examine?",
+  intro: "The library dashboard reports eight room bookings. Count how many people actually enter the rooms and the two booking routes can look quite different. This paper asks why the difference matters to a fairness review.",
   sections: [
 {
-  heading: "What counts as part of the system?",
-  text: "A library proposes software to allocate eight room slots. A narrow review might ask whether the software awards the same number to web and desk applicants. The people who use the service also have to reach a request channel, confirm a slot and enter the building. Move the boundary and see which events become part of the review.\nStart at the center of the diagram. You could verify the rule without knowing how anyone submitted a request. Widen the boundary once and the application stage comes into view. Widen it again and the question changes from “was a slot awarded?” to “could the borrower get into the room?” Each step changes the evidence a reviewer would need.",
+  heading: "Where should the review stop?",
+  text: "Look first at the rule that gives out eight bookings. Then widen your view. Who could send in a request? Who saw the confirmation in time? Who could get to the room? The rule is one part of a larger set of procedures. A **framing trap** happens when a fairness check draws its boundary so tightly that it misses a step that can change who gets to use the room.",
   figure: {
   label: "Boundary of the review",
   min: 1,
@@ -17,7 +17,7 @@ export default {
   value: 1,
   h: 211,
   alt: "A movable boundary expands from the booking rule to applications and the practical use of awarded rooms.",
-  note: "Fictional library process. An equal allocation is measured inside one boundary, while access depends on stages outside it.",
+  note: "Invented library workflow. The boundary changes which stages enter the review.",
   draw: (v,g)=>{
  const {text,rect,flow}=g;
  const starts=[22,231,440],labels=['Applications','Booking rule','Use the room'];
@@ -33,11 +33,11 @@ export default {
 },
   readout: v=>["Review the rule’s own assignments.","Add access to the request process.","Trace people, scheduling and the actual outcome."][v-1]
 },
-  after: "The paper calls it a **framing trap** when the technical boundary excludes parts of the social process that matter to the outcome."
+  after: "An equal split of awards can be real while the people who receive them encounter very different conditions."
 },
 {
-  heading: "Follow four awards past the dashboard",
-  text: "The booking rule gives four slots to requests made online and four to requests made at the desk. Both routes look even on the dashboard. In this fictional week, three visits follow web requests and one follows desk requests. Confirmation and building hours can create a new barrier after the award.\nOf four awards, three web-route recipients make a visit, giving 3 ÷ 4 = 75%. The desk route converts 1 ÷ 4 = 25% of awards to visits. Move the control and count which dots disappear. The observed gap tells us where to investigate next. The animation does not reveal how the missed visits happened.",
+  heading: "What happened to the eight awards?",
+  text: "Both routes start with four awards. Three of the four people who booked online reach the room, so that route shows 75% follow-through. One of the four who booked at the desk reaches the room, or 25%. These counts tell us where to start asking questions. To identify the cause, check details such as whether people could confirm, when the building opened and whether the room was accessible.",
   figure: {
   label: "Stage being counted",
   min: 1,
@@ -45,8 +45,8 @@ export default {
   step: 1,
   value: 1,
   h: 211,
-  alt: "Equal numbers of room awards yield different attendance counts after a later access barrier.",
-  note: "Fictional aggregate counts. “Web” and “Desk” refer to request routes. The denominator stays four awards per route.",
+  alt: "The two routes have the same number of room awards and different numbers of completed visits.",
+  note: "Invented aggregate counts. Each route’s denominator stays at four awards.",
   draw: (v,g)=>{
  const {text,rect,circle}=g;
  const values=v===1?[4,4]:[3,1];
@@ -61,16 +61,16 @@ export default {
   }
   art+=text(620,y+27,values[i]+' of 4',24,'#235cb4',700,'end');
  }
- return art+text(320,194,v===1?'The rule awards four slots through each route':'The later step changes who can use a slot',22,'#202238',700);
+ return art+text(320,194,v===1?'The rule awards four slots through each route':'Completed visits differ by route',22,'#202238',700);
 
 },
   readout: v=>v===1?"Both routes receive four awards.":"Three web-route visits and one desk-route visit are completed."
 },
-  after: "Equal awards answer one question. Actual room access requires additional evidence about the process that produced and followed those awards."
+  after: "Those counts locate a stage to investigate. The bars alone do not say why any individual visit failed."
 },
 {
-  heading: "Take the same rule to another branch",
-  text: "Both branches give 48 hours to confirm a Friday notice. One desk opens every day. The other closes Saturday and Sunday. A booking policy that seemed routine in the first branch now makes a different demand on someone who needs to confirm in person. This is the **portability trap**.\nFollow the line from Friday’s notice to Sunday’s deadline. At the daily branch, a patron can ask a question on Saturday and still confirm in time. At the closed branch, turning up Monday is already too late. Checking the written duration alone misses how many usable hours a person actually had.",
+  heading: "Does a 48-hour rule travel between branches?",
+  text: "Both branches send notices on Friday and close confirmations 48 hours later. One opens on Saturday and Sunday, and another stays closed all weekend. A patron who must confirm in person can use Saturday at the first branch. At the second branch, the Monday opening comes too late. The **portability trap** lies in importing the rule while ignoring what the branch schedule changes.",
   figure: {
   label: "Branch policy",
   min: 1,
@@ -79,7 +79,7 @@ export default {
   value: 1,
   h: 211,
   alt: "The same 48-hour confirmation rule meets two different opening schedules.",
-  note: "Fictional policy and opening windows. Both branches issue notices at the same time.",
+  note: "Invented branch opening windows and deadlines. Both start the clock at the same time.",
   draw: (v,g)=>{
  const {text,rect,line,circle}=g;
  const open=v===1?[1,1,1,1]:[1,0,0,1];
@@ -94,11 +94,11 @@ export default {
 },
   readout: v=>v===1?"The branch is open between notice and deadline.":"A weekend closure can remove the in-person chance to confirm."
 },
-  after: "The software and rule stayed fixed. The institutional schedule changed what the rule meant in practice."
+  after: "Compare usable in-person hours alongside elapsed time when reviewing either branch."
 },
 {
-  heading: "Give fairness more than one test",
-  text: "Counting awards captures a narrow idea of even allocation. People who need an accessible room or a way to correct a cancellation could care about timely entry or contestability. **Formalism** becomes a trap when one precise rule is treated as the full value everyone is trying to protect.\nPick an objective and name the evidence that would let a patron challenge the claim. For equal awards, inspect allocation records. For access, trace who completed a visit. For appeals, count how many disputed reservations were resolved before their slots passed. Good results on one measure leave the other questions open.",
+  heading: "Which value does a metric represent?",
+  text: "For equal awards, compare the allocation counts. For actual access, follow whether people could enter the room when needed. For contestability, measure whether a dispute could be resolved before the booking expired. The **formalism trap** treats a precise measure as the complete value the institution is trying to protect.\nPick a goal and name what evidence would count if a patron wanted to challenge the library’s claim.",
   figure: {
   label: "What the library values",
   min: 1,
@@ -107,7 +107,7 @@ export default {
   value: 1,
   h: 162,
   alt: "Compare three fairness goals and the different observations needed to support them.",
-  note: "Fictional reasoning exercise based on §2.3. These measures could be examined together.",
+  note: "Invented fairness objectives based on §2.3. The records needed for each can differ.",
   draw: (v,g)=>{
   const {text,rect,line,circle}=g;
   const heads=[
@@ -189,17 +189,17 @@ export default {
 "Who can reconsider a decision?"
 ]
 ]
-][v-1].map(([a,b])=>a+" — "+b).join(". ")+ "."
+][v-1].map(([a,b])=>a+" — "+b).join(". ")
 },
   aside: {
   title: "What does a fairness test apply to?",
-  body: "Specify the actor, decision, people affected, time period and available remedy. An award rate and an entry rate have different denominators and events.",
+  body: "Identify the actor, decision, people affected, time period, denominator and available remedy. Invitations, entries and appeals measure different events.",
   ref: "§2.1 and §2.3"
 }
 },
 {
-  heading: "Watch behavior after the rule arrives",
-  text: "Suppose a rule rewards frequent reservations. People may reserve a slot even when they are unsure they can come. Reported awards stay the same, but empty rooms rise. The paper calls such changes in behavior or institutional power a **ripple effect**. Observe use after launch rather than assuming the old records describe the new process.\nMove from the earlier setting to the later one and inspect how many awarded rooms stand empty. The result could reflect people trying to preserve future access under the reward rule. It could also reflect a change in demand or scheduling. Records of when reservations were made, released, and used would help distinguish those accounts.",
+  heading: "How could patrons change how they book?",
+  text: "Suppose the allocation begins favoring frequent reservers. A patron may then hold a slot before knowing whether they can attend. Empty rooms can increase while the same number of awards appears on the dashboard. **Ripple effects** include the changes in behavior and institutional relationships a new system can prompt.\nA coincidental fall in demand could also leave more rooms empty. Look at reservations, cancellations and entry times to distinguish the explanations.",
   figure: {
   label: "Unused awards per week",
   min: 0,
@@ -208,7 +208,7 @@ export default {
   value: 2,
   h: 211,
   alt: "As speculative reservations rise, a dashboard still counts all awards while the number of occupied slots falls.",
-  note: "Fictional response to a new rule that rewards repeat bookings. The system awards eight slots in every setting.",
+  note: "Invented weekly response to a repeat-booking rule. Eight slots are awarded in every view.",
   draw: (v,g)=>{
  const {text,rect}=g;
  let art=text(18,33,'Eight room awards',24,'#202238',700,'start');
@@ -223,8 +223,8 @@ export default {
 }
 },
 {
-  heading: "Consider whether a score is needed",
-  text: "The library could change the hours, offer a second confirmation route or try a simple lottery for comparable requests. A software intervention is one choice among others. The authors call it **solutionism** to skip the question of whether a technical fix serves the social goal. Their paper draws on Science and Technology Studies and pretrial decision examples to propose a process of inquiry.\nBefore comparing options, state the desired outcome in everyday terms. Maybe patrons should be able to meet in a room they can reach at the time they need it. If confirmation is the barrier, longer desk hours or a phone option directly change that stage. A sorting score leaves that barrier where it was.",
+  heading: "Which intervention reaches the barrier?",
+  text: "If people miss confirmations, the library can extend hours or accept a phone call. A lottery addresses competition among eligible requests. A model can change the allocation ranking while leaving the confirmation bottleneck in place. **Solutionism** skips asking whether the technical intervention serves the desired social outcome.\nThe paper draws on Science and Technology Studies and pretrial decision examples to propose examining the institution around a technical system.",
   figure: {
   label: "Option under review",
   min: 1,
@@ -233,7 +233,7 @@ export default {
   value: 1,
   h: 218,
   alt: "Compare service changes before proposing a new scoring model.",
-  note: "Fictional options. The paper recommends comparing technical interventions with changes to the surrounding process.",
+  note: "Invented interventions. Compare what each one would change between applying for a room and using it.",
   draw: (v,g)=>{
   const {text,rect,circle,line}=g;
   const heads=["Extend hours", "Add a route", "Use a lottery"], captions=["Give more people a chance to confirm", "Let staff take corrections by phone", "Choose among comparable requests by chance"];
@@ -251,9 +251,9 @@ export default {
 }
 }
 ],
-  takeaway: "Evaluate a tool inside the real decision process, where people, rules and feedback shape the outcome.",
+  takeaway: "Check who can use the library room as well as who gets a booking. That can mean looking at branches’ hours, how people confirm, and what staff do after a booking expires.",
   check: {
-  question: "A booking model gives the same share of invitations to requests at two branches, but one branch stops accepting confirmations by phone. Which traps should the library investigate?",
-  answer: "Check portability because the branches have different confirmation conditions, and framing because an invitation is only one step toward entering the room. If the change alters how people reserve or contest slots, also monitor ripple effects.\nStart with invitation, successful confirmation and completed visit as three separate outcomes. If the branches match at the first stage and diverge at the next, ask who used the phone before and which alternatives are available now. Changing the confirmation policy could be more effective for that gap than retuning the allocation model."
+  question: "Two branches give equal invitations, but one closes its phone confirmation route. How would you decide whether that change affected access?",
+  answer: "Compare invitation, confirmation and visit records at both branches. Track who used the phone and which other options remain available. A gap after an equal invitation result points to a problem that an allocation-only review would miss."
 }
 };

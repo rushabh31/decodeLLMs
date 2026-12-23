@@ -1,0 +1,24 @@
+{
+  "title": "Which path gets updated in QLoRA?",
+  "kind": "fork",
+  "labels": [
+    "Layer input",
+    "Frozen base",
+    "Trainable LoRA",
+    "Add outputs"
+  ],
+  "details": [
+    "Same activation",
+    "NF4 → bfloat16",
+    "Low-rank correction",
+    "Update adapter only"
+  ],
+  "caption": "Both branches compute a layer output from the same activation. The frozen base is decoded as used, while the gradient updates the learned adapter correction rather than the original base weights.",
+  "steps": [
+    2,
+    1,
+    2,
+    2
+  ],
+  "page": 3
+}

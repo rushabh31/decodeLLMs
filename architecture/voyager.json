@@ -1,0 +1,25 @@
+{
+  "title": "When does a game action become a saved skill?",
+  "kind": "update",
+  "labels": [
+    "World state",
+    "Choose and code",
+    "Execute and verify",
+    "Skill library"
+  ],
+  "details": [
+    "Wood, no stone tool",
+    "Craft wooden pickaxe",
+    "Check the inventory",
+    "Store usable routine"
+  ],
+  "caption": "A successful invented program becomes reusable after a world-state check. The library provides code and relevant routines for later tasks, while updated observations inform curriculum choices.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 4,
+  "bridge": "reuse relevant skills"
+}

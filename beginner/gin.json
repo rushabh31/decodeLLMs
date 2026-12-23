@@ -1,0 +1,23 @@
+{
+  "start": "Two power strips have the same kind of lamp plugged in. One strip holds two lamps and the other holds four. Each strip can safely power three.",
+  "change": "Count each plug even though the lights look alike. With one unit per light, the first strip needs two units. The other needs four, which goes over three.",
+  "idea": "Graph Isomorphism Networks study how a program summarizes the things attached to a point. The reduction to one summary is called aggregation. Summing identical entries preserves their count where averaging them can hide it.",
+  "question": "If you average the load of one unit per lamp, what answer do two lamps and four lamps both give?",
+  "answer": "One unit per lamp. That average does not answer how many units the whole strip supplies.",
+  "visual": [
+    "Two or four lamps",
+    "Count all the plugs",
+    "Compare with limit 3"
+  ],
+  "why": "A computer that reads a map of connections can miss simple facts about it. Averaging nearby clues, for instance, can make two equal clues look just like four of them.",
+  "finding": "The authors worked out when summing can preserve clues that averaging would lose. On a test of discussion networks, their program sorted about 92 in 100 correctly. A program that averaged nearby clues got 50 in 100.",
+  "limit": "Some networks still look identical when every location only checks nearby clues. The diagrams show one such pair.",
+  "evidence": "step-5",
+  "cues": [
+    "Count the copies of A in each list.",
+    "Swap average for sum and compare the outputs.",
+    "Change the center’s share in the combined row.",
+    "Check the colors on both diagrams after a round.",
+    "Switch test sets and compare the same columns."
+  ]
+}

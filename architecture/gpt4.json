@@ -1,0 +1,24 @@
+{
+  "title": "What did the smaller runs actually forecast?",
+  "kind": "chain",
+  "labels": [
+    "Smaller runs",
+    "Held-out code loss",
+    "Fit and extend",
+    "GPT-4 check"
+  ],
+  "details": [
+    "Same training method",
+    "Bits per word",
+    "Power law + floor",
+    "At normalized C = 1"
+  ],
+  "caption": "Figure 1 fits final code loss with the GPT-4 point held out. Trace the difference between measuring smaller runs, forecasting the larger one and checking the prediction after training.",
+  "steps": [
+    3,
+    3,
+    "paper-6",
+    "paper-1"
+  ],
+  "page": 3
+}

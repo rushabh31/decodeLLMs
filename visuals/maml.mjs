@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',2]],label:'Task adaptation step',min:0,max:5,step:1,value:3,h:262,
     alt:'Three task-specific models begin at a shared parameter position and move toward different task optima.',
-    note:'Original adaptation of the geometry in Figure 1. The points and update lengths illustrate the distinction between the shared initializer and per-task adapted copies.',
+    note:"Figure 1 retold with invented parameter coordinates. Follow multiple tasks starting from the same initializer and adapting separately.",
     draw:(v,g)=>{
       const {text,circle,path,line}=g;
       const x=319,y=132,targets=[[114,80,'#285db5','Task A'],[541,77,'#00796e','Task B'],[437,202,'#b52e62','Task C']];
@@ -38,7 +38,7 @@ export default [
   {
     section:3,refs:[['2',6],['7',13]],label:'Adaptation progress',min:0,max:10,step:1,value:5,h:231,
     alt:'The forecast approaches the true sine wave over adaptation steps, including points on the far side of the observed interval.',
-    note:'Schematic of the qualitative sine fits in Figures 2 and 7. The five observations and curves are original toy examples. The chart emphasizes predictions outside their observed interval.',
+    note:"Figures 2 and 7 use sine tasks. This invented fit has five observed points and illustrates why a new prediction beyond that range tests what the initialization learned.",
     draw:(v,g)=>{
       const {text,line,path,circle,rect}=g;
       const x=t=>75+94*(t+2.6),trueY=t=>113-48*Math.sin(1.2*t+.5);
@@ -57,7 +57,7 @@ export default [
   {
     section:3,refs:[['3',6],['6',12]],label:'Steps after five observations',min:1,max:3,step:1,value:2,h:224,
     alt:'Select one, five or ten gradient steps and compare reported squared errors for MAML and ordinary pretraining.',
-    note:'Figures 3 and 6 show how the test-time curves depend on gradient steps and support size. This view uses the paper’s five-shot numerical comparison in Table 2. Lower error is better.',
+    note:"The paper’s Table 2 five-shot numerical comparison accompanies Figures 3 and 6. Move to more gradient updates while the given observations stay fixed.",
     draw:(v,g)=>{
       const {text,rect}=g;
       const values=[[.67,2.41],[.38,2.23],[.35,2.19]][v-1];
@@ -74,7 +74,7 @@ export default [
   {
     section:4,refs:[],label:'Support images per class',min:1,max:2,step:1,value:1,h:248,
     alt:'Compare exact miniImageNet accuracy for full MAML, first-order MAML and ordinary fine-tuning at one or five shots.',
-    note:'Five-way accuracy from Table 1. Full and first-order MAML achieve similar point estimates in this experiment.',
+    note:"Measured five-way Table 1 estimates. Compare one to five supports within each derivative method using the reported intervals.",
     draw:(v,g)=>{
       const {text,line,circle}=g;
       const scores=v===1?[48.70,48.07,28.86]:[63.11,63.15,49.79];
@@ -91,7 +91,7 @@ export default [
   {
     section:5,refs:[['4',7],['5',8]],label:'Policy adaptation updates',min:0,max:3,step:1,value:1,h:315,
     alt:'A two-panel view shows measured mean returns after each update on point-mass navigation and half-cheetah direction control.',
-    note:'Figures 4 and 5 show fast adaptation in navigation and locomotion. This view uses the corresponding point-mass and half-cheetah direction examples reported in Appendix C Tables 4–5. The two tasks have different return scales.',
+    note:"Appendix C Tables 4–5 supply point-mass and half-cheetah returns accompanying Figures 4 and 5. The tasks have separate return scales.",
     draw:(v,g)=>{
       const {text,rect,path,circle}=g;
       const series=[[-40.41,-11.68,-3.33,-3.23],[-50.69,293.19,313.48,315.65]];
@@ -113,7 +113,7 @@ export default [
   {
     section:2,refs:[],label:'Fraction of local gap closed (%)',min:0,max:100,step:5,value:25,h:280,
     alt:'Closing more of the support gap makes the local model less sensitive to the shared start. Full MAML multiplies the query slope by this sensitivity.',
-    note:'Toy harbor model with shared start 2 and equally weighted harbor targets 2 and 4. The first-order approximation uses the query slope alone.',
+    note:"Invented tide adaptation. Watch the sensitivity of the adapted peak to the shared start drop to zero when the inner update closes the whole gap.",
     draw:(v,g)=>{
       const {text,rect,line}=g;
       const sensitivity=1-v/100,first=-2*sensitivity,full=first*sensitivity,scale=170;

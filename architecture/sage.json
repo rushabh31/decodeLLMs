@@ -1,0 +1,24 @@
+{
+  "title": "Which clues go into a new post’s row?",
+  "kind": "join",
+  "labels": [
+    "New title",
+    "Sampled neighbors",
+    "Concatenate clues",
+    "Transform the row"
+  ],
+  "details": [
+    "“Hills” feature 1",
+    "Mean running cue 0.50",
+    "[1, 0.50]",
+    "Toy feature 0.70"
+  ],
+  "caption": "The same trained rule applies to an unseen post. In this invented one-layer update, the neighbor aggregate and title feature receive different weights.",
+  "steps": [
+    1,
+    3,
+    4,
+    4
+  ],
+  "page": 4
+}

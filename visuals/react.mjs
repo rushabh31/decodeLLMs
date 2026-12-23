@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',2]],label:'Prompt method',min:1,max:4,step:1,value:4,h:232,
     alt:'Switch between direct answering, thoughts only, actions with observations, and the ReAct pattern combining all three.',
-    note:'A schematic of Figure 1’s four methods, using the museum exercise. Action-only and ReAct can both query a source.',
+    note:"Methods in Figure 1 illustrated with an invented lookup. A note changes the text prefix, an action calls the interface and its returned observation is a new source of evidence.",
     readout:v=>['Standard · answer in one continuation','CoT · thoughts before answer','Act · tool call and observation before answer','ReAct · thoughts, tool calls and observations'][v-1],
     draw:(v,g)=>{
       const {text,tag,flow}=g;
@@ -18,7 +18,7 @@ export default [
   {
     section:2,refs:[['2',5]],label:'Agreed answers out of 21',min:5,max:17,step:1,value:10,h:237,
     alt:'The CoT-to-ReAct fallback triggers if fewer than half of twenty-one samples agree with the modal answer.',
-    note:'Figure 2 varies sample count and compares switching rules. This toy controller isolates the threshold in §3.2 at the 21-sample setting.',
+    note:"Invented 21-sample controller for the Figure 2 decision. Compare ten votes and eleven to locate the switch to retrieval.",
     readout:v=>v<11?`${v} of 21 agree · retrieve with ReAct`:`${v} of 21 agree · use the prevailing answer`,
     draw:(v,g)=>{
       const {text,circle,tag,flow}=g;let svg=text(320,32,'How many agree with the leading answer?',25);
@@ -29,7 +29,7 @@ export default [
   {
     section:3,refs:[['3',7]],label:'Learning setup',min:1,max:2,step:1,value:1,h:224,
     alt:'Switch from a frozen prompted model to one tuned on three thousand successful training trajectories.',
-    note:'Figure 3 shows weak small-model prompting and stronger ReAct after fine-tuning. The block diagram explains the intervention without estimating coordinates from the plot.',
+    note:"Figure 3 tests both prompting and updating the weights on successful trajectories. This diagram traces what each setting gives the model.",
     readout:v=>v===1?'Prompt a fixed model · small prompted ReAct lagged the other methods':'Tune on 3,000 successes · ReAct led the tuned alternatives',
     draw:(v,g)=>{
       const {text,tag,flow,rect}=g;
@@ -42,7 +42,7 @@ export default [
   {
     section:4,refs:[['4',14]],label:'Which source is visible?',min:1,max:2,step:1,value:1,h:223,
     alt:'Compare the old benchmark answer with the newer hotel room and suite counts used in the paper’s trajectory.',
-    note:'The counts are from Figure 4, a single 2023 paper example. They describe the benchmark label and the retrieved page at the time of the run.',
+    note:"Exact counts from the Figure 4 example. Compare the benchmark key with what the hotel page returned in the reported run.",
     readout:v=>v===1?'Benchmark label · 2,664':'Retrieved page · 2,884 rooms + 220 suites = 3,104',
     draw:(v,g)=>{
       const {text,tag,flow}=g;let svg=text(320,33,'Hotel room-count example',26);
@@ -53,7 +53,7 @@ export default [
   {
     section:5,refs:[['5',15]],label:'Edit the note about the second object',min:1,max:2,step:1,value:1,h:237,
     alt:'Correcting a note reroutes a household agent to a different location in the toy example.',
-    note:'Original household example inspired by Figure 5. The paper’s ALFWorld trajectory was repaired by editing two incorrect thoughts.',
+    note:"Invented household sequence after Figure 5. Two edited thoughts repaired the paper’s selected ALFWorld run.",
     readout:v=>v===1?'Incorrect note · try the same empty drawer':'Corrected note · search the place just observed',
     draw:(v,g)=>{
       const {text,tag,flow,path}=g;

@@ -1,0 +1,22 @@
+{
+  "start": "You can send two couriers to deliver a parcel. Three people suggest routes. Two describe the same bridge in different words. The third uses a tunnel.",
+  "change": "If the bridge is closed, sending both couriers over it wastes both attempts. Pick one bridge route and the tunnel route. You still don’t know which will work, but now one closure needn’t defeat both.",
+  "idea": "AlphaCode writes many possible solutions to a programming contest problem. It groups programs by the answers they give on trial inputs. Choosing from different groups lets it spend a small number of submissions on genuinely different attempts.",
+  "question": "If two programs use different names for the same information but always give the same trial answers, how many groups do they form?",
+  "answer": "One on those trials. A later test could still reveal a difference.",
+  "visual": [
+    "Three route plans",
+    "Two share a bridge",
+    "Try bridge and tunnel"
+  ],
+  "why": "A coding contest lets you try only a few answers. If all of your programs make the same mistake, sending ten versions of one idea wastes your chances.",
+  "finding": "AlphaCode ran drafts on examples and grouped them by what they did. In one test on fresh contest problems, it chose ten programs from as many as 100,000 per problem. At least one worked on 29.6% of the problems.",
+  "limit": "That’s a result for a group of ten chosen after a huge search. It doesn’t describe the odds for the first draft.",
+  "evidence": "paper-3",
+  "cues": [
+    "What does a draft have to do?",
+    "Which drafts survive the examples?",
+    "Which program gives 1 instead of 0?",
+    "Try two picks. How many groups do they cover?"
+  ]
+}

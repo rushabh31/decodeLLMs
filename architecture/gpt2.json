@@ -1,0 +1,24 @@
+{
+  "title": "Can the same news support two responses?",
+  "kind": "compare",
+  "labels": [
+    "Cue a summary",
+    "Continue the text",
+    "Cue a time answer",
+    "Continue the text"
+  ],
+  "details": [
+    "“TL;DR:”",
+    "Noon opening Saturday",
+    "“Q: When? A:”",
+    "“noon”"
+  ],
+  "caption": "The library notice and model weights stay fixed in the invented comparison. The last cue changes the prefix being continued and the kind of answer a reader expects.",
+  "steps": [
+    1,
+    4,
+    1,
+    4
+  ],
+  "page": 6
+}

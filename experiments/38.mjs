@@ -1,8 +1,8 @@
 export default {
-  heading:'Try matching a stronger opponent',
-  text:"A toy student model assigns 0.20 probability to a saved ebook answer and 0.10 to a rival. Increase the frozen opponent’s probability of the saved answer from 5% toward 20%.\n\nHold both current probabilities fixed and move the old model’s demonstration probability. At 5%, the new model’s 20% represents a fourfold increase. At 20%, it represents no increase at all. The rival’s probability is still 10% under both models. Those two relative changes are what the margin compares.",
+  heading:"How does a stronger old model shrink the update margin?",
+  text:"Hold the current chances at 20% for the saved reply and 10% for the rival. The old model gives the rival 10%, so its current chance equals the old one. Move the old chance for the saved guide from 5% to 20%. The same current chance starts at four times its old chance and ends equal to it. The margin shown below takes the logarithm of each ratio and subtracts the rival’s result. A ratio of 1 has a logarithm of zero, so the margin shrinks to zero when both ratios become 1.",
   figure:{
-    label:'Old target chance (%)',alt:'As the old model gives the demonstration more probability, the log-ratio margin decreases even though the current model stays fixed.',note:'Toy sequence probabilities with unit loss scaling. The rival stays at 10% in both models.',
+    label:'Old target chance (%)',alt:"The margin shrinks as the frozen model raises its probability of the saved reply.",note:"The toy probabilities describe complete sequences and use unit loss scaling.",
     min:5,max:20,step:5,value:10,h:256,
     draw(v,{text,rect,line}){
       const margin=Math.log(20/v);
@@ -15,5 +15,5 @@ export default {
     },
     readout(v){const m=Math.log(20/v);return 'The target’s ratio is '+(20/v).toFixed(2)+' and the rival’s ratio is 1. The margin is '+m.toFixed(2)+' and loss is '+Math.log1p(Math.exp(-m)).toFixed(2)+'.';}
   },
-  after:"SPIN evaluates how the new policy changed relative to the old one. A higher starting probability makes the same current target probability less of an improvement.\n\nAt the setting where the old and new demonstration probabilities match, the old-to-new change is the same for both replies. That produces a zero margin even though the current model gives the demonstration twice the rival’s probability in absolute terms."
+  after:"When both current chances are exactly equal to their old chances, neither reply has gained on the other. The lead returns to zero even though the current saved reply still has twice the chance of the current rival."
 };

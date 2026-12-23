@@ -1,0 +1,24 @@
+{
+  "title": "How do you recover train poem number two?",
+  "kind": "chain",
+  "labels": [
+    "Search transcript",
+    "Match topic + form",
+    "Choose ordinal",
+    "Copy reply"
+  ],
+  "details": [
+    "Poem · riddle · poem",
+    "Keep two train poems",
+    "Second matching turn",
+    "Its original wording"
+  ],
+  "caption": "The invented riddle shares the topic but is excluded before counting. The ordinal selects an earlier reply, and scored copying follows selection.",
+  "steps": [
+    1,
+    4,
+    2,
+    3
+  ],
+  "page": 10
+}

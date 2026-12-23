@@ -13,7 +13,7 @@ export default [
   {
     section: 2, refs: [['1',4]], label: 'Observed count', min: 1, max: 200, step: 1, value: 25, h: 233,
     alt: 'A cursor runs along the original GloVe error-weight function, rising as a three-quarter power and then flattening.',
-    note: 'Reconstruction of Figure 1 and Equation 9. A weight of one means the fitted error is used at full strength.',
+    note: "Figure 1 and Equation 9 redrawn. Raise the count toward 100 to see the influence of a fitted error grow. Above 100 its error weight stays one.",
     readout: v => `Training weight ${Math.min(1,(v/100)**0.75).toFixed(3)}`,
     draw: (v,g) => {
       const {text,line,path,circle}=g;
@@ -25,7 +25,7 @@ export default [
   {
     section: 3, refs: [], label: 'Corpus position', min: 1, max: 6, step: 1, value: 4, h: 230,
     alt: 'Repeated observations collapse into two count-table cells while a stream still contains every observation.',
-    note: 'Toy stream with “ice” as the target. Moving right collects observations into the count table. GloVe can revisit a filled cell once per iteration.',
+    note: "The text is invented. Watch repeated appearances accumulate in one ice/context cell. Training can use that cell without revisiting the text each time.",
     readout: v => `Processed ${v} observations · ${v===1?1:2} observed types`,
     draw: (v,g) => {
       const {tag,text,arrow}=g;
@@ -39,7 +39,7 @@ export default [
   {
     section: 4, refs: [['2',7],['3',9],['4',10]], label: 'Experiment panel', min: 1, max: 5, step: 1, value: 1, h: 242,
     alt: 'Switch between vector size, context width, corpus, and training time comparisons in the GloVe experiments.',
-    note: 'Figures 2–4 motivate the experiment panels. Corpus rows use Table 2 measurements; the width, size and time panels explain the trends schematically.',
+    note: "Figures 2–4 guide these comparisons. Corpus measurements come from Table 2. Width, size and timing views sketch the measured trends.",
     readout: v => ['Dimensions · most early gains come before the largest widths','Context · compare window size and left/right coverage','Corpus · increasing data changes the source too','Runtime · GloVe iterations versus CBOW negative samples','Runtime · GloVe iterations versus skip-gram negative samples'][v-1],
     draw: (v,g) => {
       const {text,rect,line,path,circle,tag}=g;
@@ -68,7 +68,7 @@ export default [
   {
     section: 5, refs: [], label: 'Evaluation question', min: 1, max: 3, step: 1, value: 2, h: 232,
     alt: 'Compare exact analogy accuracy, context-dependent word similarity and named entity recognition under the original metrics.',
-    note: 'Table 2 uses GloVe and skip-gram trained on six billion tokens. Table 3’s SCWS numbers are scaled Spearman correlations. Table 4 uses F1 with 50-entry vectors.',
+    note: "Compare the metric inside each panel. Table 2 uses analogy accuracy, Table 3 reports scaled Spearman correlations and Table 4 gives test F1 for a tagger using width-50 vectors.",
     readout: v => ['Analogy accuracy: GloVe 71.7, skip-gram 69.1','SCWS correlation: GloVe 53.9, skip-gram 58.1','CoNLL-2003 test F1: GloVe 88.3, CBOW 88.2'][v-1],
     draw: (v,g) => {
       const {text,rect}=g;
@@ -90,7 +90,7 @@ export default [
     value:4,
     h:262,
     alt:"Four solid counts stay fixed as the total co-occurrence count changes. The relative share of solid moves against its fixed share in the steam row.",
-    note:"Toy counts. The probability ratio motivates GloVe. Its fitted objective later targets weighted log counts with biases.",
+    note:"Invented denominator experiment. The ice/solid cell stays at four while neighbors elsewhere accumulate in its row. Measure how much that dilutes the “solid” clue.",
     draw(v,g){
     const {text,rect,line,circle}=g;
     const x=111,w=454,p=4/(4+v),reference=1/8;

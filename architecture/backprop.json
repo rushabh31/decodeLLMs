@@ -1,0 +1,25 @@
+{
+  "title": "How does a wrong guess reach a hidden weight?",
+  "kind": "update",
+  "labels": [
+    "Lamps and label",
+    "Forward guess",
+    "Backward slope",
+    "Updated weight"
+  ],
+  "details": [
+    "101101 · target 1",
+    "0.50 · loss 0.125",
+    "∂loss/∂w = −0.0625",
+    "0 → 0.0625"
+  ],
+  "caption": "Use the slope to update the invented weight and run the same input again. The new output is about 0.508. In the original experiment, gradients from all 64 mirror patterns are combined before each update.",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page": 3,
+  "bridge": "Use new weight"
+}

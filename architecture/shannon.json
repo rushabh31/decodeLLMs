@@ -1,0 +1,24 @@
+{
+  "title": "How does rain become two forecasts?",
+  "kind": "chain",
+  "labels": [
+    "Weather source",
+    "Encode report",
+    "Radio flips bit",
+    "Decode stream"
+  ],
+  "details": [
+    "Rain",
+    "110",
+    "110 → 100",
+    "10 | 0 → cloudy, clear"
+  ],
+  "caption": "In this invented packet, a flip changes the received bit pattern and the inferred message boundary. Shannon’s Figure 1 distinguishes the report, the coding rule and the noisy channel.",
+  "steps": [
+    1,
+    2,
+    1,
+    3
+  ],
+  "page": 2
+}

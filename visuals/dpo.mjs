@@ -16,7 +16,7 @@ export default [
   {
     section:2,refs:[],label:'Add a constant reward to both replies',min:0,max:3,step:1,value:1,h:227,
     alt:'A shared offset raises two reward scores while leaving their difference exactly one.',
-    note:'Toy reward units. A prompt-specific offset disappears when subtracting the two scores in Bradley–Terry.',
+    note:"Invented reward offsets for one prompt. The normalized policy and the difference entering the two-answer preference model both remove the shared shift.",
     readout:v=>`Chosen ${2+v} minus other ${1+v} · margin stays 1`,
     draw:(v,g)=>{
       const {text,line,circle,rect}=g;const x=n=>84+88*n;

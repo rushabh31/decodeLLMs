@@ -4,11 +4,11 @@ export default {
   authors:'Kaiming He et al.',
   source:'https://arxiv.org/abs/1512.03385v1',
   year:2015,
-  intro:'A deeper image network should be able to keep everything its shallower cousin learned. Yet adding layers can make training worse. How can a shortcut help a network keep what already works?',
+  intro:"A model processes a picture in several stages. One stage has already found part of a bicycle wheel. The next part of the network can keep that clue and add what it has found nearby. The two paths meet by adding corresponding numbers.",
   sections:[
     {
-      heading:'Keep the outline and refine it',
-      text:"Imagine a network recognizing a bicycle. Early layers turn its pixels into **feature maps**, grids of numbers that respond to patterns such as edges. Suppose one map already responds strongly around a wheel. The next part of the network could keep that outline and add evidence for the spokes.\n\nA **residual block** starts by sending the same map down two paths. One path simply carries it forward. The other passes it through layers that look at nearby patterns and learn a change. Where the paths meet, the block adds matching cells of the two maps.\nFollow one wheel position through the split. Both paths begin with the same response to the rim. The copy path keeps that number, and the learned path can look at features near the hub to decide how much to change the response. They meet at the matching position in the output grid.",
+      heading:"What do the two paths carry?",
+      text:"Think of a small grid that lights up where the model found a wheel rim. Each grid location can carry several kinds of clue, such as an edge or a spoke. The shortcut takes the whole grid directly to the output. A second path reads the grid and learns a correction for each clue. Both paths return grids of the same size and layout.\nAdd the two grids one entry at a time. This combination of an old description and learned changes is a **residual block**.",
       figure:{
         alt:'A bicycle wheel feature map branches into an unchanged rim and a learned spoke map, then the two combine.',
         h:287,label:'Stage of the residual block',min:1,max:3,step:1,value:3,
@@ -34,12 +34,12 @@ export default {
             (v===3?arrow(485,96,499,96)+wheel(544,96,'#00796e',true):wheel(544,96,'#d2cce5',false))+text(309,272,'Learned change',22,'#6746ce');
         },
         readout:v=>['The shortcut carries the wheel rim directly forward.','The learned branch produces a correction that highlights spokes.','Adding the two maps gives a rim with spokes.'][v-1],
-        note:'Teaching illustration based on Figure 2. Follow the teal outline through the shortcut and the purple spokes through the learned branch.'
+        note:"Toy bicycle drawing for Figure 2. Trace the teal shortcut and the purple learned path to the same output location."
       }
     },
     {
-      heading:'Change one feature value',
-      text:"Zoom in on a position near a spoke. Say the input is 4 and the learned branch adds 2. The sum is 6. A change of −2 weakens the feature to 2, while zero lets the 4 through. The **residual** is the amount this branch must add or subtract to get the output we want. In a real block, it predicts one correction for every location and channel.\nTry adding zero at several positions rather than only one. Every positive value with a zero correction survives the sum there. Other positions can get different positive or negative corrections, so the same branch can sharpen the spokes at the center and damp a misleading stripe near the edge.",
+      heading:"Can an extra block leave a feature alone?",
+      text:"Inspect the spoke clue at one location. It starts at 4. A change of +2 gives 6, while a change of −2 gives 2. If the learned path returns zero, the sum before the next operation still holds 4. The correction is the **residual**. The same block can return a zero at one point and a large change at another.",
       figure:{
         alt:'Three number lines show an input of four, a signed change and the resulting sum.',
         label:'Learned change',min:-4,max:4,step:1,value:2,h:248,
@@ -60,19 +60,19 @@ export default {
           });
           return out;
         },
-        note:'Toy numbers for one position in one feature channel. Set the change to zero to preserve the input.',
+        note:"Invented feature value for one location. Vary one correction while the shortcut contributes 4 throughout.",
         readout:v=>`4 + (${v}) = ${4+v}`
       },
       aside:{
         title:'What is the shortcut adding?',
         formula:'y = F(x) + x',
-        body:'Here x is the input map, F is the learned branch and y is the sum before the activation, which clips negative values in this block. Addition pairs elements at the same position and channel. When shapes differ, a projection can reshape the shortcut to match.',
+        body:"For a same-shape block, add the corresponding entries of x and F(x). The sum then goes through ReLU in Figure 2. When shapes change, the shortcut needs padding or a projection to become compatible.",
         ref:'Section 3.2, Equations 1–2'
       }
     },
     {
-      heading:'How the branch learns to change the map',
-      text:"After the addition, the original block clips negative values to zero and keeps positive values. This rule is called **ReLU**. A value of 4 plus a correction of −6 gives −2 before clipping and 0 afterward. A correction of +2 gives 6, which passes on to the next block.\n\nThe real network never receives the instruction “make this spoke value 6.” Training shows it images with labels, such as bicycle, and adjusts the learned weights according to how wrong its eventual classification is. That feedback reaches the learned branch through the blocks after it.\nAn eventual error can be attributed in part to the weights that changed the spoke response. Updating the network repeats this calculation over many photos. A feature correction that helps distinguish a wheel from a striped background tends to receive different training feedback from an equally large correction that makes the two easier to confuse.",
+      heading:"Which values pass through the activation?",
+      text:"Vary the correction to −6. The shortcut still brings 4, but 4 − 6 = −2 before activation. The block’s final rule, called **ReLU**, replaces negative numbers with zero and passes positive ones through. Here −2 becomes zero. At +2 the sum is 6, which passes through.\nIn training, the final label “bicycle” lets us measure how far the model’s guess missed. A slope called a gradient tells us how small changes inside the network affect that miss. Those slopes are calculated backward through the later blocks to the weights in this correction branch. Those weights learn to make whatever changes help image classification, without an individual target for our spoke response.",
       figure:{
         alt:'A wheel feature of four plus a draggable correction passes through a sum and ReLU to produce a nonnegative output.',
         label:'Correction to the spoke feature',min:-7,max:4,step:1,value:-6,h:208,
@@ -87,13 +87,13 @@ export default {
           return art;
         },
         readout:v=>'Sum '+(4+v)+' → output '+Math.max(0,4+v),
-        note:'Toy feature values. The clipping applies after the two paths are added, as in Figure 2.'
+        note:"Toy corrections around a fixed input of 4. Add the two numbers first. Then the rule in Figure 2 turns any negative result into zero."
       },
-      after:'When someone gives a trained ResNet a new photograph, the same blocks run forward. The learned corrections are calculated from that photograph’s features, and the weights stay fixed.'
+      after:"For a new image, the weights are fixed. The branch still produces a different correction if the image has different features."
     },
     {
-      heading:'Give extra layers a way to keep the signal',
-      text:"A deeper plain network could in principle copy the shallower network and make its extra layers pass inputs unchanged. In practice, fitting that copying operation through several layers proved difficult. An identity shortcut copies its input directly. If a positive feature already works, a residual block can leave it alone by learning a change near zero. Stack several blocks and each can make its own correction.\nAn identity function returns the input unchanged. In the original block, a positive input plus zero passes through the final ReLU unchanged. The correction branch can therefore start from an existing useful feature, while the model can still spend its extra layers improving it when training finds a helpful change.",
+      heading:"Why can deeper models be harder to fit?",
+      text:"A deeper plain network should have enough layers to reproduce a shallower one, provided its extra layers can learn to copy their inputs. In the paper’s comparison, getting those layers to preserve useful features was difficult. In a residual block the shortcut already provides the input. A near-zero correction is enough to pass a positive feature through the block’s final ReLU.\nAdvance through a stack of such blocks. Each block sees the revised grid from the block before it. A useful feature can change a little in one block, stay fixed in the next and get turned off later.",
       figure:{
         alt:'A positive wheel feature crosses three residual blocks. Later blocks temporarily add one and then subtract one.',
         label:'Blocks applied',min:0,max:3,step:1,value:2,h:222,
@@ -114,13 +114,13 @@ export default {
           }
           return out;
         },
-        note:'Toy feature values. Each block reads the previous block’s output.',
+        note:"Toy stack. The output of each block becomes the next input.",
         readout:v=>`Current feature value: ${[4,4,5,4][v]}`
       }
     },
     {
-      heading:'Match the shapes before adding',
-      text:"A **channel** is one grid of feature values. Imagine one channel tracks curved edges and another tracks thin lines. A later stage might use a third channel to distinguish spokes from the frame. Now the learned path has three numbers at each location while the shortcut has only two. The numbers have to line up before we can add them.\nA one-by-one projection mixes channel values without gathering a larger spatial neighborhood. At a chosen position it can compute three output values from the two input values. Padding with a zero, another shortcut option, preserves the two original channels and leaves the new one to the learned path.",
+      heading:"What if the two grids have different shapes?",
+      text:"A channel is a grid for one kind of feature. Suppose a stage expects values for three channels and the earlier grid has two. A one-by-one **projection** can use the two old values at each location to compute three new ones. Zero padding leaves two old values available and puts 0 in the third channel of the shortcut. The learned branch then supplies any change needed in that extra channel.",
       figure:{
         alt:'A two-channel shortcut adds a zero or projects to a third value before elementwise addition with the learned correction.',
         h:239,label:'How the shortcut reaches three channels',min:0,max:1,step:1,value:0,
@@ -139,14 +139,14 @@ export default {
           return art+text(224,124,'+',30)+text(431,124,'=',29)+text(123,226,v?'Projected':'Zero padded',22,'#00796e')+text(534,226,'3 channels',22,'#285db5');
         },
         readout:v=>v?'A toy projection makes channel three 0.5 × 4 − 0.5 × 2 = 1. The sum is 6, 2, 2.':'Zero padding makes channel three 0. The sum is 6, 2, 1.',
-        note:'Toy single-location example. The first two projection outputs copy the inputs. Real projection weights are learned.'
+        note:"Invented channel values. The sample projection leaves the first two coordinates intact. Learned projections can mix them instead."
       },
-      after:'Table 2 used this zero-padding approach when the number of channels grew. The paper also tried learned **projection** shortcuts. A projection makes a new list of the right length from the old values, so those values can contribute to new channels. At stages with smaller maps, the shortcut also samples at matching locations.'
+      after:"When the next grid had room for extra kinds of clues, the authors tried filling the extra spaces with zeros, with nothing to learn for that shortcut. When the next grid had fewer locations, the shortcut also had to use fewer locations. The authors separately tested shortcuts whose new numbers were learned (Table 3)."
     },
     {
-      heading:'What happened when the authors added layers?',
-      text:"The authors trained models to choose an image label on ImageNet. In **Table 2**, top-1 error is the share of validation images whose most likely label was wrong. Going from 18 to 34 layers raised plain-network error from 27.94% to 28.54%, but lowered residual-network error from 27.88% to 25.03%. These shortcuts added no learned parameters.\nCompare both pairs at 18 layers before comparing the change to 34. The similar starting values and opposite directions at greater depth make the training design relevant. Training error is measured on the pictures used for learning, while these table entries describe performance on separate validation images.",
-      after:'Figure 4 also shows worse training error in the deeper plain network. That matters because a model that merely overfits would tend to do better on its training images. The experiment shows that shortcuts helped optimization here. The result applies to the tested training setup. Table 3 also compares ways to handle shape changes. At 34 layers, the option that uses projections only when dimensions increase reaches 24.52% top-1 error, compared with 25.03% for the parameter-free option.',
+      heading:"What happened as the models went from 18 to 34 layers?",
+      text:"On ImageNet validation, the top-1 error of the plain models rises from 27.94% at 18 layers to 28.54% at 34. The models with shortcuts fall from 27.88% to 25.03% at the same change in depth. Top-1 error counts an image whenever the model’s leading class misses its label. Table 2 uses 10-crop testing and shortcuts with no learned weights.\nIn Figure 4 the deeper plain model also does worse on the training set. That poorer fit matters when interpreting why the plain network’s validation error rose. With a changed shortcut design in Table 3, learned projections only where dimensions increase give 24.52% top-1 error at 34 layers.",
+      after:"The added layers were harder to optimize in the tested plain network. The residual version’s result shows how much the shortcut mattered in that training setup.",
       figure:{
         alt:'A dot plot of top-one ImageNet error shows the plain model worsening with depth and the residual model improving.',
         h:257,label:'Number of layers to inspect',min:18,max:34,step:16,value:34,
@@ -164,13 +164,13 @@ export default {
           return out;
         },
         readout:v=>v===18?'At 18 layers: plain 27.94% top-one error, residual 27.88%.':'At 34 layers: plain 28.54% top-one error, residual 25.03%.',
-        note:'Table 2, 10-crop testing. Open dots show 18 layers and filled dots show 34 layers. Lower error is better.'
+        note:"Reported ImageNet validation top-1 error in Table 2. Open marks are 18 layers; filled marks are 34. Lower error is better."
       }
     }
   ],
-  takeaway:'A residual block carries a feature forward and learns how much to change it.',
+  takeaway:"The shortcut brings an earlier clue straight to the sum. The other path adds a correction, and a final rule decides which resulting numbers can pass.",
   check:{
-    question:'A block receives a spoke feature of 5. What comes out after ReLU if the learned branch returns −2? What if it returns −7?',
-    answer:"With −2, the sum is 3 and ReLU passes it through. With −7, the sum is −2 and ReLU turns it into 0.\nThe first sum is 5 − 2 = 3, so ReLU leaves 3. The second sum is 5 − 7 = −2, so ReLU gives 0. Copying the five down the shortcut preserves one term in the arithmetic, and a strong enough negative correction can still turn the feature off."
+    question:"The spoke response is 5. Which residual corrections let the next block keep a positive value? Compare −2, −5 and −7.",
+    answer:"With −2, the sum is 3 and ReLU passes it on. At −5 the sum is zero. At −7 the sum is −2 and ReLU again returns zero. Any correction strictly greater than −5 lets this position remain positive."
   }
 }

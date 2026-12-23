@@ -4,29 +4,29 @@
   "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
   "authors": "Shahul Es et al.",
   "concept": "RAG evaluation",
-  "headline": "Where did a retrieved answer go wrong?",
-  "intro": "A library assistant says the ramp opens at nine and free parking is available. The note confirms the ramp hours, but says nothing about parking. Ragas separates this problem from picking an irrelevant note or dodging the question.\nFollow the question, the notes found by search and the assistant’s reply as three separate objects. A useful evaluation can tell you where to start inspecting when something goes wrong.",
+  "headline": "How can an AI give a true but unhelpful answer?",
+  "intro": "An assistant answers questions about a building by searching its notices. Finding text for the writer to use is called retrieval. Let’s follow a visitor’s question about the entrance ramp.",
   "sections": [
     [
       "Check each factual claim",
-      "Ask “When does the ramp open?” and give the model a note stating “The ramp opens at nine.” If its reply adds “Parking is free,” split the response into two claims. The first is supported. The second remains unverified by this context. Ragas calls the fraction judged supported faithfulness. It asks a language model to extract the claims and check each against the supplied passages.\nA retrieval-augmented generation system, or RAG system, first searches for excerpts connected to a question, then sends those excerpts to a language model to build a reply. The excerpts are its retrieved context. In our library case, one note gives ramp hours and possibly other information. To check the reply, turn “The ramp opens at nine and parking is free” into two claims that can be tested on their own.\nThe time matches a sentence in the context, so it receives a support judgment. The parking claim has no supporting sentence. An evaluator can mark it unsupported without determining whether parking is actually free in the real world.",
-      "Faithfulness tells you what the text supports. Truth about actual parking could require more reliable or more current evidence.",
+      "The visitor asks when the ramp opens. The assistant says “It opens at nine and parking is free.” Ask a second program to split this into two statements and look for evidence for each. The notice supports nine but says nothing about parking. One of two claims has support, so the faithfulness score here is one half.",
+      "Nine is on the notice. Free parking could be true, but this notice gives us no way to tell.",
       "fork",
       [
+        "Reply",
         "Two claims",
-        "Ramp at 9",
-        "Free parking"
+        "One supported"
       ],
       [
-        "Split the answer into focused statements that can each be evaluated independently.",
-        "Look for support in the given note for the stated ramp hours.",
-        "Identify that this retrieved context supplies no evidence about the parking cost."
+        "Read the reply beside the notice.",
+        "Separate the claims about hours and parking.",
+        "Only the opening time has proof here."
       ]
     ],
     [
       "Check whether the reply addresses the question",
-      "If the assistant answers “The building is beside the river,” it may repeat a supported fact and still fail to give the ramp hours. Answer relevance asks whether the response answers the user’s question. Ragas generates possible questions from the answer and compares them with the original question in embedding space. An answer about location tends to generate a location question.\nTry working backwards from the answer. “The ramp opens at nine” could answer “When does the ramp open?” or “At what time is access available?” An answer about the river could instead answer “Where is the library?” Ragas samples reconstructed questions like these, puts them and the original question into the same numerical representation and estimates their similarity.\nThe numbers are embeddings, compact coordinate lists derived from text. A response about the right subject can score as highly relevant even when its time is wrong. To check that time you need the separate faithfulness comparison with the notes.",
-      "Relevance and factual support are separate scores. A wrong time can still be a highly relevant response to a request for hours.",
+      "“The building overlooks the river” could be true. What question would that answer? Probably “What can I see from the building?” Ragas works backward this way, asking a language model, a program trained to produce text, to suggest questions. It compares numerical descriptions of their meanings, called embeddings, with the visitor’s question. A view of the river tells us little about the time.",
+      "An answer about the view leads us back to a different question.",
       "flow",
       [
         "Reply",
@@ -34,15 +34,15 @@
         "Compare"
       ],
       [
-        "Read the generated reply without using a separate gold reference answer.",
-        "Generate questions that could naturally have produced the given reply as their answer.",
-        "Compare the generated questions with the actual ramp-hours question using text vectors."
+        "Read the answer without seeing the question.",
+        "Guess what someone must have asked.",
+        "Compare your guess with the visitor’s actual question."
       ]
     ],
     [
       "Check whether the search brought clutter",
-      "The retrieved context may include the opening time along with sentences about a book sale and the river view. Context relevance estimates how many retrieved sentences the evaluator sees as useful for answering the question. If it extracts one useful sentence from four, the score is 0.25. This dimension can point to retrieval cleanup even when the generator gives a faithful answer.\nImagine a four-sentence context containing the hours line, a note about a book sale, a description of the river view and a sentence about a new meeting room. The answer model has space to read all four. For the question about the ramp time, only the first sentence is needed. One useful sentence out of four gives a focus score of one quarter under the toy labels.\nIf the irrelevant sentences are removed, context relevance can improve with exactly the same supported answer. If the hours line is removed instead, the response may still sound on topic, but it no longer has evidence for the key statement.",
-      "The metric asks whether retrieved material is focused. It does not measure recall of all potentially useful facts in the corpus.",
+      "Look at the four sentences the search returned. Only one gives the opening time. Divide one useful sentence by four returned sentences to get 0.25. This measure of context relevance can be low even when the writer picks out the one clue it needs.",
+      "One useful line out of four means the writer had to sift through three distractions.",
       "filter",
       [
         "Four lines",
@@ -50,15 +50,15 @@
         "One useful"
       ],
       [
-        "Start with every sentence supplied to the answering model by the retriever.",
-        "Ask which existing sentences can help answer the user’s specific question.",
-        "Divide the count of useful sentences by the total number retrieved here."
+        "Read all four lines.",
+        "Pick the line that mentions the opening time.",
+        "Count one useful line out of four."
       ]
     ],
     [
       "What makes question reconstruction a proxy?",
-      "Answer relevance uses a generated sample of questions and the mean of their cosine similarities to the original. Cosine compares directions in embedding space. For example, toy similarities of 0.8, 0.9 and 0.7 produce a relevance estimate of 0.8. The approach judges whether a response appears directed toward the requested information, without knowing a human-written target answer.\nA cosine similarity compares the directions of two embedding vectors. Ragas uses that number here to estimate whether a proposed question covers a comparable request. Averaging several reconstructions reduces dependence on one lucky paraphrase. If one reconstructed question concerns both hours and parking while the original only asks about hours, its contribution depends on how the embedding captures that difference. The procedure is a proxy that can be informative without perfectly reflecting how a person would judge the answer.",
-      "The score depends on which questions are generated and how the embedding represents them. It shouldn’t be treated as a correctness probability.",
+      "From “The ramp opens at nine,” a reconstruction may ask when it opens, what its schedule is, and when the building begins admitting visitors. Average their cosine similarities against the original prompt. In a toy case, (0.8 + 0.9 + 0.7) ÷ 3 = 0.8. The metric can score relevance without a reference written answer.",
+      "The generated questions and embedding encoder are part of the evaluation pipeline.",
       "merge",
       [
         "Question A",
@@ -66,17 +66,17 @@
         "Mean match"
       ],
       [
-        "Generate one likely question from the answer and score similarity to the original.",
-        "Generate additional plausible questions to capture more than one natural interpretation.",
-        "Average their cosine similarities as an estimate of the answer’s relevance."
+        "Make questions from the answer’s apparent purpose.",
+        "Score each against the original question in embedding space.",
+        "Average the similarities as the proxy."
       ],
       3,
       "§3, Answer relevance and Equation 1"
     ],
     [
       "Construct close errors on purpose",
-      "WikiEval creates pairs so humans can choose which answer or context is better on one dimension. The authors generate one answer from each article introduction. For faithfulness they compare with an answer generated without that introduction. For answer relevance they generate an incomplete answer. For context relevance they append related but distracting sentences from backlinks. Annotators then judge the pairs rather than scoring a live assistant on a fully open distribution.\nAn annotator sees two options for the same case and chooses the better one on the requested dimension. For a faithfulness pair, keep the question and known context fixed while changing whether the answer was written with access to it. For answer relevance, compare a fuller answer with a deliberately incomplete reply. For context relevance, keep the useful information and attach related material that does not help solve the question. It is easier to learn what a measure distinguishes when the test isolates one kind of failure.",
-      "Subtle constructed contrasts help test the metric but may differ from typical mistakes in a deployed search system.",
+      "WikiEval uses Wikipedia introductions to make answerable questions. It pairs supported responses with answers produced without that context for faithfulness; it creates incomplete answers for answer relevance; and it adds backlink sentences for context relevance. Human reviewers judge which alternative is better on the designated dimension.",
+      "The benchmark’s synthetic contrasts isolate distinct kinds of lower quality. A live assistant may make several errors together.",
       "fork",
       [
         "Seed case",
@@ -84,17 +84,17 @@
         "Perturb"
       ],
       [
-        "Start from a question and supporting material drawn from a Wikipedia article.",
-        "Construct a favorable answer or context that targets one evaluated dimension.",
-        "Produce a nearby alternative that is worse on the dimension humans must judge."
+        "Start from a relevant prompt, answer and source.",
+        "Create an alternate candidate emphasizing one evaluation dimension.",
+        "Ask humans to rank the pair under that criterion."
       ],
       4,
       "§4, WikiEval"
     ],
     [
       "How well did the metrics match humans?",
-      "Ragas agrees with human WikiEval pair preferences on faithfulness 95% of the time, answer relevance 78%, and context relevance 70%. A direct GPT score achieves 72%, 52% and 63% respectively. This comparison predicts which of two items human annotators would prefer. It does not assign a validated absolute quality percentage to any single answer.\nRead the numbers as rates of agreement with human pairwise choices. Faithfulness agreement at 95 percent means the Ragas score selected the human-preferred answer in about nineteen out of twenty test pairs, if scaled to twenty examples. A single response with faithfulness score 0.95 would be a different calculation, based on its extracted claims. The original study’s test cases came from its paired WikiEval design, so a team should also inspect agreement on the kinds of examples that occur in its own deployment.",
-      "The paper identifies context sentence selection as difficult, especially for long context. The evaluator, split and case construction scope the results.",
+      "The reported pairwise agreement is 95% for faithfulness, 78% for answer relevance and 70% for context relevance. GPT Score gives 72%, 52% and 63%. Each result measures how often the metric matches the preference in WikiEval. It cannot by itself calibrate an individual statement’s probability of truth.",
+      "Table 1 compares pairwise agreement with human raters on the same dataset.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Context rel."
       ],
       [
-        "The faithfulness metric agrees on ninety-five percent of WikiEval pairwise judgments.",
-        "The answer-relevance metric agrees on seventy-eight percent of the annotated comparisons.",
-        "The context-relevance metric agrees on seventy percent of its pairwise comparisons."
+        "Read 95% versus 72% for faithfulness.",
+        "Read 78% versus 52% for the relevance of answers.",
+        "Read 70% versus 63% for context relevance."
       ],
       5,
       "§5, Table 1"
     ],
     [
       "Which component should you inspect first?",
-      "When an answer is relevant and unsupported, inspect the quoted context and see whether the needed evidence was retrieved. When the context contains it and the answer drifts, focus on generation. When the context includes excessive irrelevant notes, inspect chunk filtering and ranking. These scores describe symptoms that can occur together. Reading a few inputs and judgments helps locate the cause.\nIf the answer gives the wrong hours even though the right note is visible, inspect generation and its support judgments first. If there is no hours note, inspect retrieval or the quality of the source collection. If the answer is correct and grounded but the context contains paragraphs about unrelated events, the retrieval problem is excess noise. Several metrics can move independently. Reviewing question, retrieved materials and final answer together is more diagnostic than adjusting a model based on one aggregate number.",
-      "The reported examples demonstrate that good focus, good support and useful retrieval can come apart on otherwise related outputs.",
+      "An on-topic unsupported time can mean the needed timetable never reached the model or that the generator used the right document incorrectly. A well-grounded reply from a batch of irrelevant notes can hide the retrieval problem. Read the exact prompt, evidence and answer beside the automated scores before deciding what to change.",
+      "The appendix gives examples where each dimension flags a different failure.",
       "grid",
       [
         "Faithful?",
@@ -127,19 +127,19 @@
         "Focused?"
       ],
       [
-        "Mark whether each answer claim is supported by the passages the model saw.",
-        "Check whether the answer stays on the user’s question even when true.",
-        "Check how much retrieved material contributes information required by that question."
+        "Look for needed evidence in the retrieved snippets.",
+        "Check one answer claim against the evidence that reached the model.",
+        "Inspect search ranking and formatting if irrelevant text dominates."
       ],
       8,
       "Appendix, Tables 2–4"
     ]
   ],
   "aside": [
-    "How can one added claim lower faithfulness?",
-    "If an answer starts with two supported claims it scores 2 divided by 2. Add one unsupported claim and the score falls to 2 divided by 3, about 0.67."
+    "What does an unsupported extra claim do to the fraction?",
+    "If two supported statements receive 2 ÷ 2, adding an unsupported one to the same answer changes the fraction to 2 ÷ 3, about 0.67. The new statement changes the denominator while the supported count stays two."
   ],
-  "takeaway": "Ragas estimates answer support, answer relevance and context focus separately without requiring a reference answer at scoring time.",
+  "takeaway": "Check what the assistant found, what its evidence supports and whether it answered the right question. Each check points to a different repair.",
   "evidence": [
     [
       "Measure",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "How would you check a bulletin-board answer?",
-    "A volunteer brings four notes about the library and answers a question about ramp hours. You separately mark whether the note supports the answer and whether the other notes are useful.",
-    "One helpful note can be enough for a faithful answer even when the search carried too much clutter."
+    "Can a desk volunteer answer the right question with the wrong source?",
+    "A reader wants the ramp hours, and the volunteer checks the posted schedule rather than the book-sale flyer.",
+    "The reply can accurately report opening time yet add a parking claim that the schedule never supported."
   ],
   "tile": [
     "flow",
@@ -175,13 +175,13 @@
       "Check"
     ],
     [
-      "Ask when the ramp opens",
-      "Find one useful note",
-      "Check answer and note separately"
+      "Read the question about hours",
+      "Check the retrieved schedule",
+      "Separate supported reply claims"
     ]
   ],
   "check": [
-    "The retrieved note gives the old ramp hours and the answer repeats them correctly. Can the faithfulness score be high?",
-    "Yes. Agreement with the supplied notes can be high even if those notes are outdated. A factuality audit would compare against current authoritative information.\nThe context might have been copied from last year, so repeating it faithfully can still give a visitor an incorrect time. Compare the note’s effective date with the requested date and check a current schedule. Faithfulness answers whether the model stayed grounded in the evidence it was given."
+    "Your friend asks for opening and closing times. A search finds just the opening time. Can every line be useful and the answer still be incomplete?",
+    "Yes. The single line helps, but nobody found the closing time. A useful source can still leave half the question unanswered."
   ]
 }

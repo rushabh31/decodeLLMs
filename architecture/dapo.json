@@ -1,0 +1,24 @@
+{
+  "title": "Which rollouts reach the optimizer?",
+  "kind": "chain",
+  "labels": [
+    "Shelf problem",
+    "Sample and grade",
+    "Keep mixed groups",
+    "Token-level update"
+  ],
+  "details": [
+    "24 books, 6 shelves",
+    "Correct? 1, 1, 0, 0",
+    "At least 1 of each",
+    "All kept tokens"
+  ],
+  "caption": "The invented problem yields a useful mixed group. DAPO rejects prompts with uniform grades, keeps the whole contrast set on accepted prompts and averages the objective over their tokens.",
+  "steps": [
+    1,
+    1,
+    1,
+    "paper-1"
+  ],
+  "page": 6
+}

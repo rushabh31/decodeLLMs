@@ -1,9 +1,9 @@
 export default {
-  heading:'Try scoring a cached vector without expanding it',
-  text:"In this invented scalar version of MLA, the cache holds 3 and the key projector multiplies by 4. Move the query score. Compare expanding the key first with moving that same factor to the query side before the dot product.\n\nAt a query value of two, read the top row as making a key of 12 from the saved 3, then multiplying by two. In the bottom row the query becomes eight and the stored 3 stays compact. Move to three and check that both bars grow to the same result. The bold number to the right compares scores before the model adds any positional term.",
+  heading:"Move the key expansion to the query",
+  text:"Save a toy content number of 3 and a scaling number of 4. One path computes 3 × 4, then multiplies by the query value 2. The other computes 2 × 4, then multiplies by 3. Both give 24. Change the query and see why the compact number can stay stored while the multiplication moves.",
   figure:{
     label:'Query value',min:1,max:5,step:1,value:3,h:233,
-    alt:'Two paths multiply the same factors in different groupings. Both output bars grow together.',
+    alt:"Both groupings always produce the same number before adding the positional part.",
     draw(v,g){
       const {text,rect,tag,flow}=g
       const row=(y,label,left,right,color,fill)=>text(26,y-27,label,21,color,650,'start')
@@ -14,8 +14,8 @@ export default {
         +row(166,'Transform query',v+' × 4 = '+(v*4),(v*4)+' × 3','#00796e','#c8f2e6')
         +text(320,221,'Same attention score contribution',22)
     },
-    note:'In the real model, moving a learned linear map across a dot product requires its transpose, and the positional term stays separate.',
+    note:"In MLA the scalar factor is replaced by a learned matrix. The transpose changes which side applies it.",
     readout:v=>`With query ${v}, expanding the key gives ${v} times 12. Transforming the query gives ${v*4} times 3. Both equal ${v*12}.`
   },
-  after:"These are equivalent groupings, so the score is identical. Moving the expansion lets all heads reuse a compact stored latent instead of caching the larger expanded content keys.\n\nThe reason the two paths agree is that both multiply the same three numbers. In the full model, a linear map replaces the tiny multiplier and a transpose moves it across the dot product. Rearranging the arithmetic is possible for the content part. The small separate position record still needs to be stored for each old position."
+  after:"Both rows give the same total because they multiply the same three numbers. The real design can make a similar rearrangement with lists of learned numbers. The record of where the words appeared still needs its own small space."
 }

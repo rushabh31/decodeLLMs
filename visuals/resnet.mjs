@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',1],['4',5]],label:'Comparison',min:1,max:3,step:1,value:1,h:320,
     alt:'Schematic training and evaluation curves compare shallow and deep plain nets with residual nets.',
-    note:'Figures 1 and 4. These schematic curves show the reported ordering. Solid traces depict training and dashed traces depict held-out images. The two datasets use different protocols.',
+    note:"Figures 1 and 4 redrawn to show the reported ordering. Follow solid training traces for the fit and dashed traces for performance on held-out images. Dataset protocols differ.",
     draw(v,g){
       const {text,path,line,rect}=g;
       const cases=[['CIFAR-10 · plain','20 layers','56 layers'],['ImageNet · plain','18 layers','34 layers'],['ImageNet · residual','18 layers','34 layers']];
@@ -21,7 +21,7 @@ export default [
   {
     section:2,refs:[['2',2]],label:'Slope of learned branch',min:-.8,max:.8,step:.1,value:.2,h:233,
     alt:'Backward gradients from the original block split at its sum and join at the block input.',
-    note:'Figure 2, viewed backward through the addition. This scalar example assumes the final ReLU is active and supplies a gradient of 0.5. Left of center the branch subtracts from the shortcut. The last bar shows the total.',
+    note:"Toy scalar derivative before the final ReLU in Figure 2. The shortcut adds 1 even as the learned slope changes. A negative preactivation could still gate the sum.",
     draw(v,g){
       const {text,rect,path,flow}=g;
       const slope=(v).toFixed(1),a=(.5*(1+v)).toFixed(2);
@@ -40,7 +40,7 @@ export default [
   {
     section:3,refs:[['3',4]],label:'ImageNet stage',min:1,max:4,step:1,value:2,h:260,
     alt:'The image grid halves in width at each stage while feature channels grow.',
-    note:'Figure 3 and Table 1, selecting the four feature stages of ResNet-34. The small grids are schematic.',
+    note:"Four stages from Figure 3 and Table 1. The schematic grids get smaller while the actual channel counts increase.",
     draw(v,g){
       const {text,rect,line,arrow}=g;const sizes=[56,28,14,7],widths=[64,128,256,512];
       let out=text(320,32,'ResNet-34 feature stages',24);
@@ -58,7 +58,7 @@ export default [
   {
     section:4,refs:[['5',6]],label:'Bottleneck operation',min:1,max:3,step:1,value:2,h:243,
     alt:'The residual bottleneck narrows 256 channels to 64, runs the spatial layer, then restores 256.',
-    note:'Figure 5. The diagram shows the bottleneck used in ResNet-50, 101 and 152. All four stacks refer to the same spatial resolution inside a block.',
+    note:"Figure 5 for ResNet-50, 101 and 152. The channel stack narrows before collecting spatial neighbors, and the final stack matches the shortcut for addition. All stacks share the block’s spatial resolution.",
     draw(v,g){
       const {text,rect,path,arrow}=g;
       let out=text(319,31,'Identity shortcut keeps 256 channels',23,'#00796e')+path('M80 95 V56 H550 V95','#00796e',3);
@@ -75,7 +75,7 @@ export default [
   {
     section:5,refs:[['6',8],['7',8]],label:'CIFAR-10 evidence',min:1,max:2,step:1,value:1,h:265,
     alt:'Toggle between real CIFAR-10 test errors and a schematic of relative residual response spread.',
-    note:'The test error bars use Table 6 for the training comparisons shown in Figure 6. The spread view sketches Figure 7’s general trend without digitizing the individual layers.',
+    note:"Test error bars use Table 6 and refer to Figure 6’s training runs. The second view sketches the trend in preactivation spread in Figure 7.",
     draw(v,g){
       const {text,rect,line,circle}=g;
       let out=text(320,31,v===1?'CIFAR-10 test error':'Output spread before activation',24);
@@ -95,7 +95,7 @@ export default [
   {
     section:6,refs:[],label:'Detection benchmark',min:1,max:3,step:1,value:1,h:206,
     alt:'Two bars compare a VGG-16 feature backbone and a ResNet-101 backbone in Faster R-CNN.',
-    note:'Evidence exercise with values from Tables 7 and 8. Results are measured within each selected benchmark.',
+    note:"Measured values from Tables 7 and 8. Compare backbone performance within each benchmark and its own overlap thresholds.",
     draw(v,g){
       const {text,rect}=g;const [title,a,b]=[['VOC 2007 mAP',73.2,76.4],['VOC 2012 mAP',70.4,73.8],['COCO mAP at IoU 0.50–0.95',21.2,27.2]][v-1];
       let out=text(323,32,title,25);
@@ -106,7 +106,7 @@ export default [
   },
   {section:3,refs:[],label:'Stride of the shortcut',min:1,max:2,step:1,value:2,h:237,
    alt:'A four-by-four input grid highlights kept cells and sends them to the output. Stride two keeps two rows and two columns of samples.',
-   note:'Toy shortcut with no spatial averaging. Start at the top-left and take every stride-th value on each axis. A learned projection can then change channel count at each sampled position.',
+   note:"In this invented shortcut, take every second row and every second column to retain a quarter of the positions. A learned projection can change what each retained cell contains.",
    readout:v=>v===1?'A stride of one keeps all sixteen locations. The output is four by four.':'A stride of two keeps locations one, three, nine, and eleven. The output is two by two.',
    draw:(v,g)=>{
      const {text,rect,arrow}=g

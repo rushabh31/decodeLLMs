@@ -4,13 +4,13 @@
   "title": "Large Language Models are Zero-Shot Reasoners",
   "authors": "Takeshi Kojima et al.",
   "concept": "Zero-shot reasoning prompts",
-  "headline": "Can one sentence get the model to show work?",
-  "intro": "A library buys three packs of four labels and uses five labels on overdue books. If a model blurts out an answer, it may skip the subtraction. The paper tries a short cue that asks for an intermediate calculation without giving a worked example.",
+  "headline": "What does a reasoning cue change before the model gives the answer?",
+  "intro": "Can a short instruction get a model to show its intermediate work? This paper asks for steps without giving worked examples, then uses those steps to request a final answer in a simple format.",
   "sections": [
     [
       "Change the cue before the answer",
-      "Zero-shot prompting means asking for a task without giving examples of solved instances in the prompt. Present the library label problem and ask for an answer directly. In the experimental version, follow it with “Let’s think step by step.” The same model can now continue with a statement of how many labels were bought and a separate statement of how many are left.\n\nA **prompt** is the text the model has been given before it starts generating its reply. “Zero-shot” describes the absence of solved practice examples in that text. The label question itself can still contain all the information needed to calculate the answer. In both conditions the model gets three packs of four and is told five have been used. What changes is the short sentence just before its reply.\n\nA request for an immediate answer can yield a bare number. A request to think step by step can lead to text with a subtotal to use later. Such written intermediate text is called **chain-of-thought**, abbreviated CoT. The authors test whether eliciting that text with a cue is enough to improve answers in tasks that need more than one step.",
-      "The cue changes the text the model conditions on. The experiment keeps the learned weights fixed.",
+      "Give the model the question about three packs of four labels, with five labels used. Ask it to think step by step without showing how to solve another problem. This is zero-shot because the prompt contains no solved example. The added cue can encourage the model to calculate what was bought before asking what remains.",
+      "A short instruction can change the order of the reply.",
       "fork",
       [
         "Label puzzle",
@@ -18,15 +18,15 @@
         "Show work"
       ],
       [
-        "Give the model the same question without any worked demonstration to copy.",
-        "A plain answer cue allows the model to produce a number immediately.",
-        "The reasoning cue invites it to write intermediate calculations before committing."
+        "Give the same label question in both cases.",
+        "Compare a request for just the answer.",
+        "Ask for the calculation to be written before the answer."
       ]
     ],
     [
       "Carry the intermediate result forward",
-      "A language model predicts each new token from tokens that are already available. If the first generated line is “3 × 4 = 12,” the model can see that entire line when writing the next one. It can then compute “12 − 5 = 7.” The extra text makes a previous output available for the next decision in solving the problem.\n\nA **token** may be a word, part of one, a digit or punctuation. Once generated, it becomes part of the **prefix**, the material already available as the model predicts the next token. This makes the model’s own scratch work a temporary place to keep the subtotal. The next line can reuse twelve without going back through the whole story to infer that number anew.\n\nCheck what would happen if the first line instead said three times four equals eleven. The prefix still records an intermediate answer, but now a mechanically consistent subtraction gives six. Extra written steps can help expose that bad multiplication to a reader. They can also let one mistake become the input to the rest of the model’s calculation. The cue changes what gets written, so error detection is still a separate job.",
-      "The chain can also preserve a bad result. If the first line calculates 11, careful-looking later text may still rely on the wrong number.",
+      "First the model writes 3 × 4 = 12. As it writes each new piece of an answer, it can read the earlier pieces it already generated. The number 12 is now available for the next line, 12 − 5 = 7. Writing the subtotal makes it possible to use it, although the model can still make an arithmetic mistake in either line.",
+      "The first result becomes an input to the second step.",
       "tokens",
       [
         "3 × 4",
@@ -34,15 +34,15 @@
         "7 labels"
       ],
       [
-        "Multiply the number of packages by the number of labels in each.",
-        "Reuse the resulting twelve in a separate subtraction for the used labels.",
-        "Write the final count after the steps have been generated in order."
+        "Find 3 × 4 = 12 from the packs.",
+        "Subtract the five labels already used.",
+        "Report the remaining seven."
       ]
     ],
     [
       "Ask a second time for just the answer",
-      "The paper uses a separate completion to extract the answer. It sends the original question and reasoning cue again, appends the already generated scratch work, and adds a short answer trigger. For a numeric task it asks for an Arabic numeral. The model continues from that longer prefix and a parser turns the generated text into a scoreable answer.\n\nA **completion** is the new text the model writes from a supplied prefix. The first completion may include the whole arithmetic explanation. The second gets the original question, the cue and that explanation, plus a phrase asking for the final number. The resulting new suffix might simply be “7.” A **parser** is a small program that finds a value in the output so the benchmark can compare it with the answer key.\n\nThis separation matters if the explanation contains numbers such as three, four, twelve, five and seven. If you ask a program to scan the first completion, it may pick a number that only describes the starting problem. Giving the parser the suffix from the second completion makes it much more likely it will see only the final count.",
-      "Extraction makes different answers easier to compare with a key. It does not check that the earlier calculations are correct.",
+      "For the second call, copy the original question, the instruction about steps and the completed work. At the end add a request for just the number. The model receives all the arithmetic and can return ‘7’ in the newly generated part. An answer extractor can look at that short new part instead of guessing which number in the work was the final one.",
+      "A second prompt asks for the answer alone.",
       "flow",
       [
         "Question",
@@ -50,15 +50,15 @@
         "Final number"
       ],
       [
-        "Keep the prompt that originally produced the model’s chain of reasoning.",
-        "Append the work itself so the second completion can read it.",
-        "Add the numeric answer cue and parse the number the model supplies."
+        "Give the original question.",
+        "Include the steps the model already wrote.",
+        "Ask it to return the final count as a numeral."
       ]
     ],
     [
       "Distinguish a demonstration from an instruction",
-      "Few-shot chain-of-thought shows solved problems with their intermediate steps before the new problem. Zero-shot chain-of-thought uses a short reasoning trigger in place of those worked prompts. Figure 2 runs the same model twice for the zero-shot case, first to get the trace and then to get its answer. Both completions use greedy selection in the experiments.\n\nA worked example in a **few-shot** prompt shows the model what the target answer should look like, as well as one method for reaching it. The zero-shot cue saves the effort of creating those examples. It still leaves the model to infer what the relevant parts of the question are. **Greedy selection** takes the most probable token at each generation step, so the comparison here measures what that model does under a fixed decoding rule rather than picking the best of many sampled explanations.",
-      "Greedy selection means taking the highest-probability next token each time, a form of decoding distinct from voting across many sampled explanations.",
+      "A few-shot reasoning prompt includes other solved examples. The zero-shot method in Figure 2 requests reasoning with a single instruction and runs a second extraction pass. Both completions use greedy selection in the main experiments, so the change in the result is tied to the prompt procedure rather than voting across many samples.",
+      "The example keeps the prompt free of demonstrations while allowing the two continuations to use different prefixes.",
       "fork",
       [
         "New problem",
@@ -66,17 +66,17 @@
         "Single cue"
       ],
       [
-        "Choose a new test question with the target answer held outside the prompt.",
-        "Few-shot uses examples to demonstrate both the solving process and reply format.",
-        "Zero-shot supplies a reasoning instruction and extracts an answer in a second pass."
+        "Start with the same new problem.",
+        "Few-shot reasoning supplies other solved demonstrations.",
+        "Zero-shot reasoning uses one cue and no worked demonstrations."
       ],
       4,
       "§3, Figure 2"
     ],
     [
       "Separate reasoning gains from extraction choices",
-      "For each task, the parser has to distinguish an answer from other numbers in the model’s text. A letter for a multiple-choice question and a numeral for arithmetic need different parsing rules. The authors compare task-specific answer prompts with a generic answer cue. On MultiArith, both versions show a substantial gain with the reasoning trigger, even though the reported percentages shift.\n\nConsider two completions that express the same idea as “seven” and “7.” A numeric matcher may accept one and fail to identify the other under its chosen rule. Similarly, an answer to a multiple-choice question can mention three distractors before stating the final letter. An extraction prompt can reduce these differences in format without altering the substance of the earlier reasoning. The controlled comparison checks whether the step-by-step prompt still helps when the final-answer request changes.",
-      "When reproducing the experiment, preserve both the first cue and the parsing rules. Improving answer extraction alone can alter measured accuracy.",
+      "A parser for a multiple-choice letter needs a different rule from one for a number. The authors compare generic and task-specific answer cues. On MultiArith the change from direct to reasoning prompting is 17.7 to 78.7 with task-specific extraction and 22.7 to 79.3 with the generic cue. The large change is visible in either comparison.",
+      "Compare direct and reasoning results under the same answer-extraction setting before switching the setting.",
       "filter",
       [
         "Reply text",
@@ -84,17 +84,17 @@
         "Parsed value"
       ],
       [
-        "Keep the generated solution before asking for an answer in a cleaner format.",
-        "Use a different extraction trigger for a multiple-choice letter than for a number.",
-        "Parse the final response into a stable value before recording task accuracy."
+        "Use a task-specific cue for the first comparison.",
+        "Repeat with a general answer cue.",
+        "Observe how each cue changes the measured gain."
       ],
       6,
       "§4, Table 1"
     ],
     [
       "Check where the cue helped or hurt",
-      "With text-davinci-002 and task-specific answer extraction, MultiArith accuracy rose from 17.7% to 78.7% and GSM8K from 10.4% to 40.7%. CommonsenseQA moved from 68.8% down to 64.6% under that setup. The large gains occur in tasks where an intermediate result can help a model get to a later calculation.\n\nRead those values as the fraction of test questions counted correct after extracting the answer. MultiArith and GSM8K ask for quantitative solutions, so a subtotal can anchor the operation that follows. CommonsenseQA asks the model to choose a plausible answer using ordinary knowledge. A longer explanation can follow a confident but irrelevant association in that case. The results show what happened under one prompt, model and evaluation protocol, and justify testing a new task separately.",
-      "These are measured results for one model and prompt setup. Accuracy does not measure whether all intermediate claims are valid, even on tasks with large gains.",
+      "With text-davinci-002 and task-specific extraction, MultiArith improves from 17.7% to 78.7% and GSM8K from 10.4% to 40.7%. On CommonsenseQA the direction reverses, from 68.8% to 64.6%. The test shows a benefit for these arithmetic prompts under the stated procedure, with another task giving a different result.",
+      "Tables 1–2 use the measured tasks and prompts named in the comparison.",
       "fork",
       [
         "12 tasks",
@@ -102,17 +102,17 @@
         "Commonsense"
       ],
       [
-        "Use the same two prompting conditions across a diverse collection of test tasks.",
-        "For MultiArith the reasoning cue raises accuracy from 17.7 to 78.7 percent.",
-        "For CommonsenseQA it lowers accuracy from 68.8 to 64.6 percent here."
+        "The text-davinci-002 comparison spans twelve tasks.",
+        "MultiArith improves from 17.7% to 78.7%.",
+        "CommonsenseQA drops by 4.2 points."
       ],
       6,
       "§4, Tables 1–2"
     ],
     [
       "Vary the wording and inspect wrong answers",
-      "Table 4 compares triggers on the same MultiArith task. “First,” gets 77.3%, close to the step-by-step cue at 78.7%. A short irrelevant remark about finding a restaurant scores 17.5%, close to standard zero-shot at 17.7%. The authors also examine cases where commonsense explanations are plausible-looking but misleading or where the model chooses a poor option.\n\nThe triggers make different continuations natural. “First,” opens a sequence of moves; an unrelated restaurant remark gives the model no useful reason to start arithmetic. Both add words to the prefix, so the comparison helps distinguish an instruction that suggests a method from mere prompt length. Read wrong examples too. A paragraph can use the correct numbers and still perform a needless last operation or choose an answer letter inconsistent with the explanation.",
-      "The experiment supports meaningful wording as a factor. The trigger is neither an external calculator nor a guarantee that generated reasoning will stay on track.",
+      "On MultiArith, a trigger of “First,” reaches 77.3% and “Let’s think step by step” reaches 78.7%. The irrelevant restaurant remark gives 17.5%, close to 17.7% for the direct prompt. The authors also inspect traces where plausible reasoning leads to a wrong commonsense response. More words alone offer no guarantee of a better derivation.",
+      "Table 4 tests several cues with one task and model so their elicited outcomes can be compared.",
       [
         "bars",
         [
@@ -127,19 +127,19 @@
         "Irrelevant"
       ],
       [
-        "The standard step-by-step cue scored 78.7 percent on the MultiArith test.",
-        "A simple “First,” cue scored 77.3 percent using the same model.",
-        "The unrelated restaurant cue reached only 17.5 percent in that comparison."
+        "“Let’s think step by step” reaches 78.7%.",
+        "“First,” is near it at 77.3%.",
+        "The unrelated remark stays close to direct prompting at 17.5%."
       ],
       8,
       "§5, Table 4"
     ]
   ],
   "aside": [
-    "Why the second prompt can refer back",
-    "The first reply writes 3 × 4 = 12 and 12 − 5 = 7. The second prompt includes those very lines, so the answer cue can extract seven from its own earlier continuation."
+    "Why can the second pass use the first calculation?",
+    "The second prompt includes the generated lines 3 × 4 = 12 and 12 − 5 = 7 before the answer cue. That gives the decoder the computed result explicitly in the current context."
   ],
-  "takeaway": "Zero-shot chain-of-thought elicits intermediate text with a short cue and extracts a final answer without adding solved demonstrations to the prompt.",
+  "takeaway": "A cue to write intermediate steps can help on some tasks even without examples. A second request can make the final answer easier to read and grade.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "Can a librarian ask for scratch work without giving an example?",
-    "Give a fresh label-count problem and ask the volunteer to work it through, then ask for the final number.",
-    "The request is the reasoning cue. Reading only the final number is the extraction pass."
+    "Could a clerk answer from a short calculation sheet?",
+    "The clerk writes the number of labels bought, then the number used.",
+    "A final request takes the remaining count from the work rather than repeating every quantity on the page."
   ],
   "tile": [
     "flow",
@@ -175,13 +175,13 @@
       "Number"
     ],
     [
-      "Present a new count problem",
-      "Ask for the intermediate work",
-      "Collect just the final count"
+      "Read the label-count problem",
+      "Write the useful intermediate work",
+      "Report only the remaining count"
     ]
   ],
   "check": [
-    "What happens if the first completion multiplies the packs incorrectly but the second prompt extracts a clean number?",
-    "You get a well-formatted answer based on flawed work unless the model happens to correct itself. Extraction standardizes the reply rather than verifying its reasoning.\n\nIf the first line says 3 × 4 = 11 and the next line subtracts five, a neatly formatted “6” can pass extraction while failing the task. The parser sees a valid numeral. It never had evidence that eleven was the wrong subtotal."
+    "Why might a grader that copies the first number from the working choose 3 instead of 7?",
+    "The first line names three packs. It is part of the calculation. Asking for a separate final number lets the grader read just the result."
   ]
 }

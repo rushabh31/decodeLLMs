@@ -1,0 +1,24 @@
+{
+  "title": "Which rotation frequencies should slow down?",
+  "kind": "fork",
+  "labels": [
+    "Fourfold context",
+    "Slow frequency",
+    "Fast frequency",
+    "YaRN attention"
+  ],
+  "details": [
+    "Same model, 4× span",
+    "1 turn → ¼ speed",
+    "≥32 turns → full",
+    "Blend middle; rescale"
+  ],
+  "caption": "The invented 4× extension samples the endpoints of the paper’s ramp. Slow pairs cover the new range; fast pairs keep their old per-token differences.",
+  "steps": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "page": 5
+}

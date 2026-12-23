@@ -1,0 +1,22 @@
+{
+  "start": "A cookbook says to add a cup of salt to a small bowl of soup. You want to correct it, but the book has 700 pages and many mentions of salt.",
+  "change": "An index narrows the search to soup recipes. Open that page and read the lines around “salt.” Now you can replace “cup” with the intended “teaspoon.” Proofreading catches spelling mistakes. Tasting the soup checks a different thing.",
+  "idea": "SWE-agent lets a program that writes code search, inspect and edit project files. Its interface is the set of actions it can take and the information it sees after each one.",
+  "question": "Would a spellchecker catch “cup” if the recipe needs a teaspoon?",
+  "answer": "Both words are spelled correctly. You need a check that tests the amount.",
+  "visual": [
+    "Look up the index",
+    "Open the right page",
+    "Check the edit"
+  ],
+  "why": "Imagine trying to correct one line of a huge project with no way to search or check your edit. The tools available to a coding assistant can change which problems it solves.",
+  "finding": "The authors tested the same AI on 300 repairs. With ordinary text commands it solved 11%. With SWE-agent’s tools for finding files, reading short sections and checking edits it solved 18%.",
+  "limit": "The systems used different amounts of time and money. The test can’t tell us that any one button caused the improvement.",
+  "evidence": "paper-3",
+  "cues": [
+    "What does the assistant see after a command?",
+    "Narrow a long list down to a few lines.",
+    "Watch what happens to a broken edit.",
+    "Start at line one. Slide until you see five."
+  ]
+}

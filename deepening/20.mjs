@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Track a clue through layers rather than time",
-      "text": "Put a clue in token position zero and imagine a window that reaches two earlier positions. After one attention layer, only positions zero through two can contain that clue’s influence. After the second layer, tokens farther right can read intermediate representations that already carry the clue. Move through three layers and track the possible range. This shows how a local comparison can support a longer chain of information.",
+      "text": "Put the clue at token zero. With a reach of two past positions, the first layer can pass it as far as position two. The second layer potentially carries it to four, because four can use the layer-one state at two. The third gets to six by the same argument.",
       "page": 2,
       "ref": "§2 · Figure 1",
-      "after": "Paths indicate where the computation could carry a clue. Actual attention weights and trained representations determine how much information survives.\n\nThe highlighted reach grows by two positions at each step of this toy because that is how far one layer can look backwards. The distance refers to paths among representations in different layers. It is not a statement that the next token directly rereads each location.",
+      "after": "The position count describes the farthest path. It leaves open whether each attention operation learns to carry the platform number rather than the surrounding details.",
       "figure": {
         "label": "Layers after the clue",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 231,
         "alt": "A highlighted range of token positions grows two slots farther right with each layer.",
-        "note": "The teaching window permits the current position plus two previous positions, and it uses abstract positions rather than a configured training context limit.",
+        "note": "The drawing uses a toy local reach. The paper’s configured layer window is much larger.",
         draw(v,g){
          const {text,rect,line,circle}=g
          const x=i=>57+76*i
@@ -41,10 +41,10 @@ export default {
     },
     {
       "heading": "Make prefill honor two boundaries at once",
-      "text": "In a toy prefill, a new two-token chunk follows positions zero through three. Retain the recent history needed for the queries. With a window reaching two earlier positions, position four can read positions two, three and itself. Position five can read position three, position four and itself. The mask has to enforce both the local cutoff across chunks and the ban on viewing a future token within the chunk.",
+      "text": "Positions four and five arrive in a new chunk following positions zero through three. For a two-position lookback, query four gets cached positions two and three and its own position. Query five gets three from the cache, plus four and five from the new chunk.",
       "page": 3,
       "ref": "§2 · Figure 3",
-      "after": "Chunking divides how prompt work is scheduled. The local causal attention result should be equivalent to processing all positions with the same mask.\n\nIn the final grid, compare query four with query five. Each can see itself, yet the row for query five has slid right by one. One boundary excludes future records, and the other excludes records older than the local cutoff.",
+      "after": "Reading only the cache would omit allowed new positions. Allowing all of the new chunk would let query four view its future. Both masks must be applied before scoring the rows.",
       "figure": {
         "label": "Which tokens are visible?",
         "kind": "grid",
@@ -117,19 +117,19 @@ export default {
           ]
         ],
         "captions": [
-          "First examine only the cached positions that can contribute.",
-          "Move into the new chunk. Query four sees itself, and the second query also sees position four.",
-          "Finish by revealing the causal boundary. Position four is forbidden from seeing position five."
+          "The old cache allows positions 2 and 3 for query 4, and only 3 for query 5.",
+          "Reveal position 4 as available to both queries.",
+          "Reveal the causal limit at column 5: only query 5 can use it."
         ],
-        "note": "Blank cells hide results at an unfinished stage. Ones indicate visibility, rather than actual attention weights."
+        "note": "One marks an allowed attention pair. Zero marks a forbidden one and a blank marks a not-yet-revealed cell."
       }
     },
     {
       "heading": "Count attention pairs instead of estimating speed from shape alone",
-      "text": "With eight tokens, full causal attention counts one, two, up to eight pairs per query position, for 36 comparisons including self. Limit each query to at most three positions and the counts become one, two, then three six times, for 21. At 16 positions the two counts are 136 and 45. The local calculation grows more slowly when position count expands.",
+      "text": "With eight tokens, full causal attention has 1 + 2 + … + 8 = 36 pairs. A cap of three positions gives 1 + 2 + 6 × 3 = 21. With 16 tokens the pair counts are 136 and 45. Each count includes self.",
       "page": 2,
       "ref": "§2 · Figure 1",
-      "after": "The study reports a roughly twofold speedup in one attention-kernel setup at 16K tokens and window 4,096. That timing is an implementation measurement, while the pair counts explain the mechanism.\n\nFor eight tokens, start with one comparison at the first position and add one for each further position under full causal attention. With three slots, stop adding to the per-position count after it reaches three. The difference grows because those extra comparisons would have recurred for every later position.",
+      "after": "After the window fills, one more token adds just three allowed pairs in this toy count. Runtime also depends on implementation and hardware. The pair count accounts for how much attention work is allowed by the mask.",
       "figure": {
         "label": "Toy attention pair counts",
         "kind": "bars",
@@ -152,19 +152,19 @@ export default {
           ]
         ],
         "captions": [
-          "At four tokens a small window removes just one causal pair.",
-          "At eight tokens the comparison count is already smaller by 15.",
-          "At sixteen tokens the local window needs a third as many comparisons in this toy model."
+          "At four tokens, there are 10 full pairs and 9 local pairs.",
+          "Eight tokens give 36 full pairs and 21 local pairs.",
+          "Sixteen tokens give 136 full pairs and 45 local pairs."
         ],
-        "note": "Three slots include the current position in this counting convention."
+        "note": "The toy counts compare full causal attention to a three-position cap."
       }
     },
     {
       "heading": "Use the answer-count rule in the math benchmark",
-      "text": "The Mistral 7B paper uses eight-shot GSM8K prompts and maj@8, which means sampling eight completions and scoring the most frequent answer. Imagine four samples say 24, three say 26 and one says 20. The evaluation returns 24 even though the sample set is split. A single changed completion can make another candidate tie or overtake it.",
+      "text": "The paper’s GSM8K protocol uses an eight-shot prompt and samples eight completions for maj@8. The shots are demonstrations. The eight samples then vote by final answer. With 4 votes for 24, 3 for 26 and 1 for 20, the most frequent answer is 24.",
       "page": 3,
       "ref": "§3 · Results protocol",
-      "after": "This measures the model with vote aggregation. A single completion has a different cost and can yield a different performance score.\n\nEach sample contributes a vote for its final answer. A change in one completion can move the winning total by two votes across the comparison because it takes one away from a candidate and gives one to its rival. Budget and selection rule are both part of the benchmark.",
+      "after": "Change one vote from 24 to 26 and the selected answer flips. Four of eight is enough here because the rule asks for the most frequent answer, even if it receives only half of the samples.",
       "figure": {
         "label": "Vote the eight answers",
         "kind": "tiles",
@@ -191,19 +191,19 @@ export default {
           ]
         ],
         "captions": [
-          "The most frequent answer is 24 with four votes.",
-          "Change one sample and 26 becomes the selected answer.",
-          "Another sample increases the margin of the same new winner."
+          "With counts 4, 3 and 1, answer 24 leads.",
+          "Move one vote and answer 26 leads 4 to 3.",
+          "Another move gives 26 five of the eight samples."
         ],
-        "note": "These counts illustrate the protocol. They are not measured results or a claim about how ties were resolved."
+        "note": "The answer counts are invented. The paper reports math performance under its stated protocol."
       }
     },
     {
       "heading": "Use the right chart for the instruction variant",
-      "text": "The chat adaptation comparison reports MT-Bench 6.84 plus or minus 0.07 for Mistral 7B Instruct and 6.65 for Llama 2 13B Chat. It also records a Chatbot Arena rating, which comes from another evaluation with a different scale. The base model’s Table 2 gives task results such as NQ and math, whose scores are answering a separate question.",
+      "text": "Mistral 7B Instruct reaches 6.84 ± 0.07 on MT-Bench against 6.65 for Llama 2 13B Chat. The paper also gives Arena scores of 1031 and 1012. The final frame returns to base-model MMLU, where the comparison is 60.1 against 55.6.",
       "page": 4,
       "ref": "§4 · Table 3",
-      "after": "A score depends on the checkpoint and protocol. The Arena score can also change as the participating systems and human comparisons evolve.\n\nRead the chart by knowing whether you are asking about the chat system or the pretrained reader. A higher instruct rating can reflect better conversational behavior even if a base math score is unchanged. Moving between these measures changes the kind of model and the kind of task.",
+      "after": "A chat preference or benchmark judgment has a different protocol from base model knowledge evaluation. Use the right model names and units in each row.",
       "figure": {
         "label": "Chat and base protocols",
         "kind": "bars",
@@ -226,11 +226,11 @@ export default {
           ]
         ],
         "captions": [
-          "MT-Bench compares the chat-tuned models on its own scale.",
-          "Chatbot Arena rating uses a distinct comparison system for the chat variants.",
-          "Five-shot MMLU here comes from the separate base-model table."
+          "MT-Bench gives 6.84 and 6.65 for the chat variants.",
+          "Chatbot Arena gives the different ratings 1031 and 1012.",
+          "Base-model MMLU gives 60.1 and 55.6."
         ],
-        "note": "Frame units differ. Read the caption each time before comparing numbers."
+        "note": "The first two frames concern chat variants. The final frame compares base models on MMLU."
       }
     }
   ]

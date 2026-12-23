@@ -1,0 +1,24 @@
+{
+  "title": "How does an alternative become a learning signal?",
+  "kind": "join",
+  "labels": [
+    "Teacher scores",
+    "Student scores",
+    "Cross-entropy",
+    "Update student"
+  ],
+  "details": [
+    "Noon .65, nine .25",
+    "Noon .50, nine .40",
+    "Teacher weights logs",
+    "Match distribution"
+  ],
+  "caption": "The invented teacher keeps some mass on several times. Its probability weights each term in the student’s loss, so a plausible alternative can influence the update.",
+  "steps": [
+    1,
+    2,
+    4,
+    2
+  ],
+  "page": 3
+}

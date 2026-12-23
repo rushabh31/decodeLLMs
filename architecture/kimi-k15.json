@@ -1,0 +1,25 @@
+{
+  "title": "How does unfinished reasoning become a verified training result?",
+  "kind": "loop",
+  "labels": [
+    "Verifiable problem",
+    "Rollout prefix",
+    "Resume sampling",
+    "Complete and score"
+  ],
+  "details": [
+    "Perimeter from image",
+    "Store unfinished work",
+    "Use current policy",
+    "Check final value"
+  ],
+  "caption": "In the invented floor plan task, an interrupted response can persist as context across iterations. The checker needs the finished result before assigning its outcome.",
+  "steps": [
+    2,
+    3,
+    "paper-5",
+    2
+  ],
+  "page": 9,
+  "bridge": "cache and continue"
+}

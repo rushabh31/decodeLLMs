@@ -249,6 +249,17 @@
     event.preventDefault()
     openPage(Number(link.dataset.page))
   }
+  // Some platforms open a native popup on unmodified arrows. Keep these
+  // two navigation selects usable for consecutive single-key changes.
+  for(const select of [picker,categorySelect])select.addEventListener('keydown',event=>{
+    if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return
+    if(!['ArrowUp','ArrowDown'].includes(event.key))return
+    event.preventDefault()
+    const next=select.selectedIndex+(event.key==='ArrowDown'?1:-1)
+    if(!select.options[next]||select.options[next].disabled)return
+    select.selectedIndex=next
+    select.dispatchEvent(new Event('change',{bubbles:true}))
+  })
   picker.onchange=()=>openPage(Number(picker.value))
   sizeControl.onchange=()=>{
     // Keep the first guide from this page in view when changing density.

@@ -1,0 +1,24 @@
+{
+  "title": "Where does one MMLU point come from?",
+  "kind": "chain",
+  "labels": [
+    "Solved examples",
+    "New subject item",
+    "Rank four letters",
+    "Count against key"
+  ],
+  "details": [
+    "Up to five in prompt",
+    "Physics · Answer:",
+    "B: 0.20 leads",
+    "B correct → +1"
+  ],
+  "caption": "Invented letter scores. An item contributes one point when the top permitted next-token letter matches the key. Report how many points each subject contributes.",
+  "steps": [
+    2,
+    1,
+    "paper-5",
+    3
+  ],
+  "page": 6
+}

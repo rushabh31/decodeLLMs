@@ -1,3 +1,5 @@
+import library from './library.json' with {type:'json'}
+import {tileDrawing} from './collection.mjs'
 import {newGuides} from '../collection.mjs'
 import first from './first.mjs'
 import language from './language.mjs'
@@ -23,3 +25,16 @@ export function render(id,[art,...lines]){
 }
 
 export const previews=Object.assign(Object.fromEntries([...newGuides].map(([id,g])=>[id,[coverArt.previews.get(id),...g.tile[2]]])),...[first,language,vision,graphs,learning,research].map(f=>f(kit)))
+
+// The library has its own short stories. Keep their posters, captions and
+// frames together even when a longer example in a guide uses other numbers.
+export const cards={...previews,matching:learning(kit,true).matching}
+export const posters=new Map()
+// Apply the original tile palette only to the library artwork.
+const original=art=>art.replaceAll("#202437","#30294d").replaceAll("#4f40b8","#7051da").replaceAll("#ffffff\"","#fffefa\"")
+for(const [id,g] of newGuides){
+ const tile=library[id]??g.tile
+ const drawing=tileDrawing({...g,tile},kit)
+ cards[id]=[original(drawing.preview),...tile[2]]
+ posters.set(id,svg(drawing.background,original(drawing.poster)))
+}

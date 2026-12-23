@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Watch a very likely phrase spend reward on drift",
-      "text": "Imagine writing a meeting summary. The initial supervised policy assigns probability 0.25 to the phrase token “Friday.” During refinement, the new policy assigns a higher probability to it. For this toy prompt, keep the reward-model score at 1.2 and set the penalty weight to 0.2. The sample-level penalty for this token is 0.2 times the natural log of the new probability divided by 0.25.",
+      "text": "A reference policy gives the one-token stand-in “Friday” probability 0.25. Keep the learned reply reward at the toy value 1.2. For a sampled “Friday,” multiply the natural log of the new-to-reference probability ratio by 0.2. The diagram subtracts that contribution from the reward.",
       "page": 9,
       "ref": "§3.5 · Equation 2",
-      "after": "At 50 percent, the ratio is two and the contribution is about 0.139. The cost discourages the tuned policy from leaning too heavily on that token merely to win a higher learned reward.\n\nAt equal probabilities the ratio is one and its logarithm is zero. The extra cost appears only as we make this chosen token more likely than the reference does. The full training penalty averages over sampled decisions. One date word gives only the contribution plotted here.",
+      "after": "At 25%, the ratio is one and the penalty in the toy calculation is zero. At 45%, the ratio is 1.8, so the contribution is about 0.118 and the net reward about 1.082. For an exact doubling at 50%, the arithmetic would give 0.2 × ln 2 ≈ 0.139, between slider stops. A full expected divergence averages over samples, where an individual log ratio can also be negative.",
       "figure": {
         "label": "New chance of Friday",
         "min": 25,
@@ -19,7 +19,7 @@ export default {
         "value": 45,
         "h": 233,
         "alt": "A soft reward bar is divided into net reward and a reference-drift penalty as the selected token becomes more likely.",
-        "note": "This is one sampled token’s contribution and has invented values. The expected log ratio under the new policy forms a KL divergence.",
+        "note": "One sampled token contributes the illustrated log ratio. The probability, learned reward and penalty weight are invented.",
         draw(v,g){
           const {text,rect}=g
           const k=.2*Math.log(v/25), net=1.2-k
@@ -41,10 +41,10 @@ export default {
     },
     {
       "heading": "Label three kinds of training data separately",
-      "text": "The supervised stage uses prompts and human-written ideal replies. Reward modeling uses prompts with several generated replies and a human ranking. PPO training needs prompts on which the policy can try answers, though its learning signal comes from the learned scorer and reference constraint. The paper reports around 13 thousand, 33 thousand and 31 thousand training prompts for these stages, respectively.",
+      "text": "The same style of request plays three jobs. In supervised training a person gives the answer. In reward-model training several drafts and a human ranking supply comparisons. In PPO a request gives the policy a place to sample and get a learned score. The paper reports about 13,000, 33,000 and 31,000 training prompts for these stages.",
       "page": 33,
-      "ref": "Appendix A.2 · Table 6",
-      "after": "A prompt can exist in different formats depending on how it was collected and what supervision is attached. Counts of ranked comparisons are therefore different from counts of prompts.\n\nA request’s role matters as much as its text. In supervised learning, the desired reply tells the reader how to continue it. In reward learning, the comparisons tell the judge how to order possibilities. In PPO, the policy supplies a fresh reply whose score becomes feedback.",
+      "ref": "Appendix A.3 · Table 6",
+      "after": "Count prompts separately from labels or candidate replies. One ranked prompt can supply many pairs. One PPO prompt can lead to a new sampled answer. Tracking the format of the supervision explains why a count of prompts does not describe the whole training signal.",
       "figure": {
         "label": "What a prompt carries",
         "kind": "tokens",
@@ -79,19 +79,19 @@ export default {
           ]
         ],
         "captions": [
-          "The demonstration gives the user prompt a human-written completion.",
-          "The reward training case pairs generated drafts with a preference ranking.",
-          "PPO rolls out a new answer and uses a learned score to support its update."
+          "A human demonstration follows the supervised prompt.",
+          "Two drafts stand for alternatives that a reviewer ranks.",
+          "The policy writes a new draft and the reward model supplies a score."
         ],
-        "note": "The stylized chips identify data roles, rather than counting how many candidates each actual example used."
+        "note": "The cards stand for the supervision associated with one representative example at each stage."
       }
     },
     {
       "heading": "Count pairs without inflating independent judgments",
-      "text": "A reviewer ranks three drafts A, B and C. The ordering says A wins over B, A wins over C and B wins over C. These are three training pairs, yet the evidence comes from one reviewer comparing responses to one prompt. InstructGPT groups comparisons from the same prompt to reduce repeated processing and avoid treating the same completion as a separate item for each pair.",
+      "text": "If A ranks above B and B above C, the full order supplies three pairs because it also gives A above C. Add D at the bottom and it contributes three new pairs. The distinct ordering constraints grow from three to six, all within the same prompt and ranking.",
       "page": 9,
       "ref": "§3.5 · Reward modeling",
-      "after": "If you collect a fourth response, the total rises to six pairs. That gives more constraints on the score ordering, though it still covers only one prompt’s intent.\n\nThree opinions from three independent reviewers could disagree in interesting ways. Three implied pairs from one complete ranking cannot reveal that disagreement. They still give a useful ordering signal, and it is worth keeping track of which judgments came from the same prompt and reviewer.",
+      "after": "The model can compare those pairs efficiently by scoring each draft once. One ranking from one reviewer also leaves no measurement of reviewer disagreement. To find that variation, collect a new ranking of the same replies from another person.",
       "figure": {
         "label": "Rankings and comparison pairs",
         "kind": "tiles",
@@ -118,19 +118,19 @@ export default {
           ]
         ],
         "captions": [
-          "Two replies supply one preference pair for a prompt.",
-          "Three ranked replies supply three pairs from that one ranking.",
-          "Four replies supply six pairs without adding a second prompt."
+          "Two drafts yield one comparison.",
+          "Three drafts yield A–B, A–C and B–C.",
+          "Four drafts yield six comparisons while the prompt count stays one."
         ],
-        "note": "Each pair helps train the score gap, and the pairs share the original context."
+        "note": "Each step counts unordered pairs assigned their direction by one complete ranking."
       }
     },
     {
       "heading": "Keep the reference and pretraining objectives straight",
-      "text": "The reference penalty uses the prediction probabilities of the supervised policy on instruction prompts. PPO-ptx also trains on text from the original pretraining distribution with an additional next-token objective. Picture a weekly schedule with a meeting-summary task and separate practice predicting the next sentence of a story. Both terms can influence the same weights, but they supply different examples and targets.",
+      "text": "The supervised reference assigns a probability to the very “Friday” token the changing policy sampled on an instruction. The reward model assigns the reply its score. PPO-ptx also draws a different string from the pretraining data and predicts the next tokens of that text. The language modeling practice supplies an entirely separate target.",
       "page": 9,
       "ref": "§3.5 · Equation 2",
-      "after": "The alternative PPO condition sets the weight on the pretraining gradient to zero. The comparison tests whether preserving prior-language modeling practice can reduce losses on some established tasks.\n\nAt the rightmost frame, “old text” means a separate sample for the next-token objective. The supervised reference serves a different role by assigning probabilities on the very prompt whose policy is being adjusted. Remembering the two input sources makes the distinction more concrete than the acronyms alone.",
+      "after": "In the PPO arm, the pretraining term has weight zero. The comparison asks whether adding such practice can reduce forgetting on benchmarks while maintaining preferences. The KL term constrains departures on the instruction examples. The pretraining term adds a source of examples from a different distribution.",
       "figure": {
         "label": "Ingredients in one update",
         "kind": "tokens",
@@ -161,19 +161,19 @@ export default {
           ]
         ],
         "captions": [
-          "A generated response receives a scalar reward from the scorer.",
-          "The sampled token probabilities are compared against the supervised reference.",
-          "PPO-ptx additionally practices predicting tokens from the pretraining distribution."
+          "Start with a reply sampled by the policy and its learned reward.",
+          "Use the supervised reference to price a departure on that prompt.",
+          "In PPO-ptx the update also draws a language-modeling example."
         ],
-        "note": "The chips track components of the update objective, rather than the paper’s actual training schedule."
+        "note": "Colors identify ingredients of the update. The reference and the pretrained-text objective have different inputs."
       }
     },
     {
       "heading": "Check a preference result on fresh reviewers",
-      "text": "A model can please people whose feedback it has already seen. The paper therefore compares training labelers with held-out labelers on the API evaluation distribution and measures their win rate against the 175B supervised baseline. In a simple illustration, reviewers see two anonymized meeting summaries, choose the better one or tie, and repeat on other prompts.",
+      "text": "Compare pairs of summaries without telling reviewers which model wrote them. Report wins, ties and losses against a named baseline. In the paper’s held-out labeler comparison, the baseline on the API distribution is the 175B supervised model. The moving bars below are invented votes to practice reading that kind of test.",
       "page": 11,
       "ref": "§4.1 · Figure 3",
-      "after": "Agreement with unfamiliar people who were recruited under the same process is useful evidence about generalization. Populations with different priorities or tasks can produce different results.\n\nEven a fair single comparison can depend on which answer happens to be paired with the tuned one. A response might beat a verbose baseline while losing to a better-grounded alternative. The setup therefore records the comparison model as part of the result.",
+      "after": "Two reviewer groups could favor the same model at different rates and still agree on the direction. The exact pairing also matters: a good reply can beat a long transcript and lose to a better grounded summary. Name the baseline when you report the preference.",
       "figure": {
         "label": "Toy preference tallies",
         "kind": "shares",
@@ -200,11 +200,11 @@ export default {
           ]
         ],
         "captions": [
-          "One training-reviewer group favors the tuned outputs on six of ten examples.",
-          "A held-out group finds a closer comparison on a different small set.",
-          "More prompts can change the observed preference share without changing the systems."
+          "Six tuned wins, two ties and two baseline wins give the first illustrative tally.",
+          "Five tuned wins and four baseline wins make the second group’s gap narrower.",
+          "Seven tuned wins give a larger advantage in the third tally."
         ],
-        "note": "Invented counts. Figure 3’s comparator and labeler split are from the study."
+        "note": "Each toy frame totals ten choices. The counts are illustrative, not the measured win rates in Figure 3."
       }
     }
   ]

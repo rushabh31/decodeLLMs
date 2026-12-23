@@ -1,0 +1,23 @@
+{
+  "start": "Two school articles have the same word “sensor” in the title. You want to put one on the gardening shelf and the other near the physics projects.",
+  "change": "Look at which other articles each one points to. A link to an article about roots gives a gardening clue. Links to lenses and light suggest physics.",
+  "idea": "The authors use a graph, a set of items linked by connections. Their program builds a description for each article using the words and the connected articles. A second round can bring in clues from farther away.",
+  "question": "Could an unlinked article about roots supply a clue in the first round?",
+  "answer": "No. In that round, the article gathers clues from direct links and from its own text.",
+  "visual": [
+    "Two sensor papers",
+    "Follow the citations",
+    "Carry the roots clue"
+  ],
+  "why": "A paper’s title may tell you little about its subject. Citations can supply clues, even when most papers have no topic label.",
+  "finding": "The team made a program that pools a paper’s own clues with clues from the papers it links to. In one fixed test of research topics, it labeled about 82 in 100 papers correctly. An earlier method got about 76 in 100.",
+  "limit": "The authors had the papers and links before training. They hid most topic labels from the program.",
+  "evidence": "step-5",
+  "cues": [
+    "Show the links from Sensors to Roots and Lenses.",
+    "Add a round and see which papers reach Sensors.",
+    "Add a citation and watch the link share shrink.",
+    "Compare the parts of the new Sensors row.",
+    "Compare scores on the same set of test papers."
+  ]
+}

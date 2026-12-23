@@ -1,0 +1,23 @@
+{
+  "start": "You are translating “Rosa missed her train.” You have already written “Rosa” in Spanish and need the next word.",
+  "change": "Glance back at the whole English sentence to see what she missed. Use the Spanish words you already wrote to choose what comes next. Then add your choice before writing again.",
+  "idea": "Alammar’s essay draws the two halves of a Transformer. The encoder turns the whole input into clues the program can reuse. The decoder uses those clues and the current draft to write its next piece.",
+  "question": "After the draft has only “Rosa,” can the translator still read “train” in the source?",
+  "answer": "Yes. The English sentence is complete. Only the new Spanish draft has to grow a piece at a time.",
+  "visual": [
+    "Read source sentence",
+    "Spanish starts “Rosa”",
+    "Use clues for next word"
+  ],
+  "why": "A translator needs to know how words in different parts of a sentence fit together. Looking at a diagram can make it easier to follow how a computer picks the next word.",
+  "finding": "Jay Alammar built a visual explanation of a translation program called the Transformer. He followed the numbers for one word as they take in clues from other words, then showed how the program uses those clues to score words in the new language.",
+  "limit": "The essay explains a design from earlier research. The Spanish word scores on this page are made up so you can follow the calculation.",
+  "evidence": "paper-6",
+  "cues": [
+    "Change the Spanish already written.",
+    "Move “her” and find which numbers get added.",
+    "Grow Rosa’s share of the English clues.",
+    "Change Rosa’s clue and watch the combined row.",
+    "Raise the score for “su” and see its chance."
+  ]
+}

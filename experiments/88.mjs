@@ -1,10 +1,10 @@
 export default {
-  heading: "Give correctness priority over brevity",
-  text: "In a toy rollout group the shortest answer uses two tokens and the longest uses six. Change a candidate’s length. Compare the paper’s added length reward for a correct and an incorrect answer.\nThe two markers describe the added length term for the same candidate length. Begin at four tokens, exactly halfway between the toy shortest and longest responses. Then try a two-token correct response and predict how much extra reward it gets. Now see where the incorrect marker goes at that same length. Reading the two lines together shows why the reward does not treat all short text as equally desirable.",
+  heading: "Can a short wrong answer earn extra points?",
+  text: "Suppose correct replies in a group range from two to six units long. Move the slider to see how the length alone changes the score. A positive value adds points and a negative value takes points away.",
   figure: {
     label: "Candidate tokens",
-    alt: "Both markers move along the length reward scale as the candidate length changes.",
-    note: "The figure shows the added reward before its weight and the base correctness reward.",
+    alt: "At length two the correct answer gets +0.50 and the wrong answer gets zero. By length six both terms are −0.50.",
+    note: "Only the points for length are shown. The final score also takes account of whether the answer was right.",
     min: 2, max: 6, step: 1, value: 4, h: 248,
     draw(v, PI) {
 const reward = 0.5 - (v - 2) / 4
@@ -25,5 +25,5 @@ const r = 0.5 - (v - 2) / 4
       return `${v} tokens give a correct answer ${r.toFixed(2)} and an incorrect answer ${Math.min(0, r).toFixed(2)} as length rewards.`
     }
   },
-  after: "A short correct response can earn a bonus. The same short length brings an incorrect response no bonus because its length term is capped at zero.\nAt the long end both markers can be negative. The wrong answer never receives positive length credit, even when it is the shortest. The correct answer’s original correctness score is applied separately. The relative length term compares responses within their sampled group, so moving the shortest or longest group member can change a middle response’s bonus."
+  after: "At length four there’s no adjustment. A shorter correct answer can earn extra points. A wrong one gets no bonus for being brief. This change is only part of the full score."
 }

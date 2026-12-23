@@ -1,8 +1,8 @@
 export default {
-  heading:'Try changing the gap between two arrows',
-  text:"This toy RoPE pair starts from two equal unit arrows. The query is at position one, and every position step adds a 30-degree rotation. Move the key farther away and compare their dot product.\n\nPut your finger on the blue query and follow the green key as it turns. The query stays at its first position throughout. Calculate the expected dot product at a gap of three before moving there. Three turns of 30 degrees give a right angle, where neither unit arrow points along the other.",
+  heading:"How much does the dot product change with the gap?",
+  text:"Set one toy arrow 30° farther around the circle for every step of separation. A three-place gap gives 90°, a right angle, and the alignment score is zero. Try a gap of four. Does the score go above or below zero when the arrows point partly away from one another?",
   figure:{
-    label:'Gap in positions',alt:'The key arrow turns farther from the query and their dot product falls.',note:'One toy two-entry plane. Real RoPE heads combine many rotations and distinct content vectors.',
+    label:'Gap in positions',alt:"A query offset rotates one arrow away from the reference and changes their alignment score.",note:"The diagram uses one two-coordinate plane and displays angle magnitude. Real heads combine pairs with distinct orientations and frequencies.",
     min:1,max:5,step:1,value:2,h:277,
     draw(v,{text,arrow,path,circle}){
       const a=Math.PI/6,b=(v+1)*a;
@@ -12,9 +12,9 @@ export default {
         path('M'+x1+' '+y1+' A44 44 0 0 0 '+x2+' '+y2,'#b52e62',3)+
         arrow(240,174,qx,qy,'#235cb4',4)+arrow(240,174,kx,ky,'#00796e',4)+circle(240,174,5,'#292540')+
         text(456,113,'Gap '+(30*v)+'°',26,'#b52e62')+text(456,158,'Dot '+Math.cos(v*a).toFixed(2),26)+
-        text(177,248,'Query',24,'#235cb4')+text(390,248,'Key',24,'#00796e');
+        text(177,248,'Earlier key',24,'#235cb4')+text(390,248,'Later query',24,'#00796e');
     },
-    readout(v){return 'The key turns '+(30*(v+1))+' degrees, versus 30 for the query. The cosine of the '+(30*v)+' degree gap is '+Math.cos(v*Math.PI/6).toFixed(2)+'.';}
+    readout(v){return 'The later query turns '+(30*(v+1))+' degrees, versus 30 for the earlier key. The alignment score for the '+(30*v)+' degree gap is '+Math.cos(v*Math.PI/6).toFixed(2)+'.';}
   },
-  after:"A rotation applied to both arrows shifts their absolute direction without changing this score. Moving only one arrow changes the relative angle.\n\nNow imagine moving both tokens one place to the right. The entire pair of arrows would turn another 30 degrees, and their score would still be zero at that same gap of three. The slider changes the gap rather than moving the whole phrase."
+  after:"Moving both words together adds the same turn to both arrows. The angle between them changes only if the gap changes, and that changes the part of the match the arrows illustrate."
 };

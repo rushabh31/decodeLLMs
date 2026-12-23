@@ -1,0 +1,24 @@
+{
+  "title": "Where did equal awards turn into unequal visits?",
+  "kind": "compare",
+  "labels": [
+    "Web requests",
+    "Room visits",
+    "Desk requests",
+    "Room visits"
+  ],
+  "details": [
+    "Four awards",
+    "Three visits · 75%",
+    "Four awards",
+    "One visit · 25%"
+  ],
+  "caption": "The invented result holds award counts equal and follows each route past confirmation. The visit gap shows where more evidence is needed in the library process.",
+  "steps": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "page": 2
+}

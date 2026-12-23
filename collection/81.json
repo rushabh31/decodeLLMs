@@ -4,13 +4,13 @@
   "title": "YaRN: Efficient Context Window Extension of Large Language Models",
   "authors": "Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole",
   "concept": "YaRN",
-  "headline": "How can a model read a longer book?",
-  "intro": "A model learned on passages of 4,096 tokens. Now the clue to a mystery is 60,000 tokens away. Why might squeezing all those positions into its familiar range make it harder to read the sentence right in front of it?",
+  "headline": "How can an AI read farther without mixing up nearby words?",
+  "intro": "A model learned on passages of 4,096 pieces of text, called tokens. Now an important clue lies 60,000 tokens back. How could the model keep track of positions well beyond those it practiced on?",
   "sections": [
     [
       "Turn a position into an angle",
-      "A language model reads a sequence of small pieces of text called **tokens**. A whole word can be one token, or it can take several. For our mystery, let each word in “the blue door” be a single token. Its position is just its place in the sequence, starting at zero. The context window is the number of tokens the model can work with at once.\nImagine that the story also mentions a red door. At “door”, the model needs a way to pick up the nearby color. Each position produces a **query**, a list of numbers describing what might be useful, and a **key**, a list describing what that position offers. Comparing a query with earlier keys helps decide how much information to take from each word. This selective reading is called attention.\nPicture an arrow on a clock. Move it a quarter turn for each word. As you read “the blue door”, you see three different directions. In rotary position embeddings, or RoPE, the arrow is a pair of numbers inside a query or a key. Turning the arrows before comparing them lets attention detect how far apart the words are.",
-      "Move both arrows by the same angle. Their gap stays unchanged. The ordinary similarity calculation can now carry information about relative position.",
+      "Think of a clock hand that turns a little at each word. At “the blue door,” the words have positions 0, 1 and 2. The hand advances a small angle per step. The model compares what it is looking for, a query, with clues called keys. RoPE turns pairs of numbers in these lists like clock hands. The difference in angle helps record the distance.",
+      "The first word starts at zero. Moving through “blue” to “door” takes two steps.",
       "clockwork",
       [
         "the",
@@ -18,15 +18,15 @@
         "door"
       ],
       [
-        "Start a pair of coordinates pointing to the right.",
-        "Advance by a quarter turn for the next word.",
-        "Another quarter turn puts the third word opposite the first."
+        "Start with “the.”",
+        "Advance one place to “blue.”",
+        "Advance one more place to “door.”"
       ]
     ],
     [
       "Why fitting the whole book costs detail",
-      "Suppose a reader has learned how to use a ruler marked from zero to eight. To fit a story twice as long, label every new location with half its original number. The last location fits. But the distance between neighboring words also shrinks from one unit to half a unit. This uniform squeeze is called position interpolation.\nPut “blue” at position 12 and “door” at 13. The squeezed positions are 6 and 6.5. These are labels used when turning the arrows. Both words are still present, in the same order, and the reader still compares them separately.\nWhy worry about such a small change? If one clock used to turn 90° between neighbors, it now turns only 45°. A pair two words apart now has the angular gap that used to signal immediate neighbors. The model learned to interpret those gaps during training. Asking it to interpret a new spacing can change which clues it picks up.",
-      "The arithmetic solves a range problem and creates a resolution problem. It changes even pairs of words that were already close together.",
+      "Suppose the old dial had space for eight positions. Halve each turn and sixteen positions fit into the same span. But now the difference between “blue” and “door” has also been halved. The model has less angular separation to work with for close words.",
+      "With half-sized steps you can go twice as far before completing the same turn.",
       "ruler",
       [
         "8 places",
@@ -34,15 +34,15 @@
         "Half step"
       ],
       [
-        "The eight familiar spaces each occupy one interval on the ruler.",
-        "The longer story needs twice as many positions.",
-        "Every original interval now has room for two smaller steps."
+        "Mark off eight places.",
+        "Make room for sixteen.",
+        "Use half as much movement at each step."
       ]
     ],
     [
       "Let different clocks do different jobs",
-      "RoPE uses many clocks, each ticking at its own speed. A fast hand can complete many turns inside a training passage. It has sampled angles around the circle and can help separate nearby words. A slow hand might never complete one turn. At longer distances it can land at an angle the model has never seen.\nHere, **frequency** means the angle added for one token of distance. A clock that moves 90° per token completes a turn in four tokens. A clock that moves 1° per token takes 360. The same pair of words activates both clocks at once.\nImagine the first clock repeating many times while the second has traced only half a circle. Stretch the text to twice its old length. Letting the first hand continue as usual still gives a familiar local pattern. Slowing the second hand by half keeps its entire journey within the old half-circle. YaRN uses the training history of each clock to decide how much to slow it.",
-      "YaRN stretches the slow clocks most. Its designers preserve the speed of the fastest clocks and blend the adjustments for the rest.",
+      "RoPE uses many hands turning at different speeds. Fast hands have already made many laps during training. YaRN keeps those fast to distinguish neighbors. Slow hands may have covered only part of a circle. Slowing them further helps long passages stay within familiar angles. Hands in between get a blend of the two adjustments.",
+      "A fast hand separates close neighbours. A slower hand can track a longer stretch.",
       "fork",
       [
         "Frequency",
@@ -50,15 +50,15 @@
         "Slow hand"
       ],
       [
-        "Look at how many turns this pair completed during training.",
-        "A fast hand has already made many turns. Keep its local precision.",
-        "A slow hand gets more room by turning less per token."
+        "Frequency means how often a hand completes a turn.",
+        "Leave fast hands moving quickly.",
+        "Slow the hands that need to cover more ground."
       ]
     ],
     [
       "Count turns before choosing a scale",
-      "Take the training length L and divide by the wavelength, the number of tokens for one full turn. The result r counts turns. For the Llama family the authors suggest a lower threshold of one and an upper threshold of 32. Between them, a ramp blends the stretched frequency and the original one.\nTake a training window of 4,096 tokens. For a clock with wavelength 128, the count is 4,096 ÷ 128 = 32. For a wavelength of 8,192 the count is just half a turn. Mark those clocks on the far ends of the ramp. One keeps its speed and the other gets the full stretch.\nFor a point between the cutoffs, first subtract 1 to measure distance from the lower edge. Then divide by the 31 turns between the two edges. This gives the fraction of the original speed to keep in the mixture.",
-      "With r equal to 16.5 the two frequencies have equal weight. A fourfold extension then gives 0.5 × 0.25 + 0.5 × 1 = 0.625 times the original speed.",
+      "Define r as original context length divided by the wavelength in tokens. For the Llama-family settings in the paper, r ≤ 1 gets full interpolation, r ≥ 32 keeps its original frequency, and the middle is blended. At r = 16.5 the ramp is halfway. For a 4× stretch that mixes 0.25 and 1.0 equally, so the new speed is 0.625 of the original.",
+      "These bars give ratios of new to original speed in the invented 4× example.",
       [
         "bars",
         [
@@ -73,17 +73,17 @@
         "r ≥ 32"
       ],
       [
-        "Fourfold extension makes the slowest clocks turn at one quarter speed.",
-        "At the midpoint the speed is five eighths of the original.",
-        "The fastest clocks still use their full frequency."
+        "At or below one turn use one-quarter speed.",
+        "At 16.5 turns use five-eighths speed.",
+        "At or above 32 turns preserve full speed."
       ],
       5,
       "§3.2, Equations 11–13"
     ],
     [
       "Sharpen the competition for attention",
-      "Before attention mixes any information, the model multiplies corresponding query and key coordinates and adds the products. This produces a single similarity score called a **dot product**. Scores for several keys can be negative, or add up to much more than one. Softmax converts them to positive weights that sum to one, giving larger scores more weight.\nEven after fixing the clocks, a query competes against many more possible keys. The authors adjust the attention scores before softmax turns them into shares. Multiplying each query and each key by the same factor multiplies their dot product by that factor squared. They can fold this adjustment into the cached rotations.\nFor example, take a one-coordinate query of 2 and a key of 3. Their product is 6. Double both and the product becomes 4 × 6 = 24, four times as large. Real YaRN adjustments are usually much smaller. The example shows why the two factors both enter the calculation.",
-      "For a fourfold extension the recommended factor is about 1.139 per vector, or 1.296 on the score. This empirical rule was calibrated for a particular model family.",
+      "A longer prompt can present more competing keys. YaRN scales attention to sharpen the distribution. Scaling both query and key by a multiplies their dot product by a², just as applying that multiplier to the logits would. After softmax, the leading key gets a larger relative share when the logits are unequal. The ordering stays the same.",
+      "The scaling changes how strongly softmax favors a match. It does not find a new matching key.",
       "merge",
       [
         "Query × a",
@@ -91,17 +91,17 @@
         "Score × a²"
       ],
       [
-        "Scale the query by a before taking the dot product.",
-        "Apply the same scale to the key as well.",
-        "The dot product receives both factors. Larger gaps become more influential."
+        "Scale the query vector by a.",
+        "Scale the key vector by the same a.",
+        "Their score scales by a² before softmax."
       ],
       6,
       "§3.3, Equations 14–15"
     ],
     [
       "Train in stages and measure surprise",
-      "The authors adapt a Llama 2 7B model for 400 steps at scale 16. They then continue from that checkpoint for another 200 steps at scale 32, still training on 64k chunks. They evaluate on ten long Proof-pile documents with a sliding window. Lower perplexity means the model was less surprised by the observed continuation.\nHere 7B means roughly seven billion adjustable numbers, called parameters. A training step updates those numbers using a batch of text. A **checkpoint** saves the resulting model so training can resume from there. The second row of the table inherits everything learned in the first 400 steps.\nRead down the last column first. At 131,072 tokens the first model’s perplexity exceeds ten, while the extended model reaches 2.37. At 32,768 tokens the scores are close, with a small advantage for the earlier model. The benefit therefore depends on the length at which we ask the model to read.",
-      "The bars show three lengths for the second checkpoint. Compare the two rows at the same length in the table to isolate the effect of choosing a different checkpoint.",
+      "The reported Llama 2 7B run uses 400 steps at 16× with 64K training chunks, then 200 more steps at 32× using the same chunk length. At 131,072 validation tokens, sliding-window perplexity improves from above 10 to 2.37. In the 32,768-token column it moves from 2.65 to 2.70. The longer reach is most evident at the new end of the context.",
+      "All three bars use the 400-plus-200-step checkpoint on held-out Proof-pile documents.",
       [
         "bars",
         [
@@ -116,17 +116,17 @@
         "128k"
       ],
       [
-        "At 8,192 tokens the extended checkpoint scores 3.56 perplexity.",
-        "At 32,768 tokens it scores 2.70 on these documents.",
-        "At 131,072 tokens the measured perplexity is 2.37."
+        "At 8,192 tokens the later checkpoint gives 3.56 perplexity.",
+        "At 32,768 tokens it gives 2.70.",
+        "At 131,072 tokens it gives 2.37."
       ],
       8,
       "Table 1 and Figure 3"
     ],
     [
       "What would count as remembering the clue?",
-      "The next word in a long novel may be easy to guess from the preceding sentence alone. A model can therefore get good average perplexity while missing a particular distant fact. The authors also test whether a model can retrieve a passkey buried in surrounding text. These two measurements answer different questions.\nTry imagining two versions of the story. In one, page three says the blue door opens with key 4182. In the other, change only that number. Keep the final page identical. A model that answers 4182 both times looks good on the first version alone. A model whose answer changes with the page gives stronger evidence that the distant text mattered.\nEven this test leaves room for a shortcut. A reader could copy the digits nearest the word “key”. Ask which door the detective can open with the key in her pocket, and the reader must connect the number to a second fact.",
-      "To test the original mystery, put the clue at several distances and ask questions that require combining it with a second fact. That is a proposed follow-up beyond copying a key.",
+      "Exact recall and continuation loss ask different questions. A nearby sentence can make many ordinary next tokens predictable even if the model misses a five-digit clue near the beginning. The paper plants a passkey at random positions and asks for that exact value, alongside its long-document perplexity tests.",
+      "The passkey task isolates retrieval of an item in a long prompt. It makes fewer reasoning demands than solving a mystery.",
       "search",
       [
         "Question",
@@ -134,19 +134,19 @@
         "Exact key"
       ],
       [
-        "Ask for one specific value embedded earlier in the passage.",
-        "Search across unrelated text for the distant clue.",
-        "Compare the returned key with the planted value exactly."
+        "Ask the model to report the hidden value from the same prompt.",
+        "Place that value at varying depths in the context.",
+        "Compare the generated answer with the exact planted digits."
       ],
       8,
       "Figure 3, passkey retrieval"
     ]
   ],
   "aside": [
-    "Why do two rotations leave only a gap?",
-    "Start two equal-length arrows pointing in the same direction. Their alignment is greatest there, falls to zero at a right angle and reverses when they point opposite ways. For unit arrows at angles a and b this alignment is cos(a − b). Turning both by c leaves (a + c) − (b + c) = a − b. If the turn per token is ω, positions m and n add a relative angle of (m − n)ω. The two positions matter through their separation."
+    "Why does RoPE retain the position gap?",
+    "Two unit arrows at a and b have dot product cos(a − b). Rotating both by c leaves their angle difference alone. At positions m and n with speed ω, the rotation contributes (m − n)ω to that difference."
   ],
-  "takeaway": "YaRN preserves fine position cues while stretching slower rotations, then adjusts how sharply attention distributes its weight.",
+  "takeaway": "YaRN gives different position signals different jobs so a reader can keep nearby words distinct and reach farther back.",
   "evidence": [
     [
       "7B checkpoint",
@@ -168,9 +168,9 @@
     ]
   ],
   "everyday": [
-    "How would you fit a longer trip on one map?",
-    "A cyclist needs to see a whole country and still find the next turn. Shrinking every street equally can hide the tiny gap between two exits.",
-    "Keep a detailed street view for nearby turns and a compressed overview for long distances. YaRN gives position signals different scales for a similar reason. The model uses all those scales together."
+    "How do you fit a longer itinerary onto a road atlas?",
+    "Use a wide view to trace a journey between towns and a detailed view to read turns within one town.",
+    "Different scales keep different distances useful, just as the rotary pairs respond to the position extension differently."
   ],
   "tile": [
     "fork",
@@ -180,13 +180,13 @@
       "Country"
     ],
     [
-      "Plan a much longer trip",
-      "Preserve local turns",
-      "Compress the long distances"
+      "Distance between two clues",
+      "Keep local cues detailed",
+      "Stretch slower rotations"
     ]
   ],
   "check": [
-    "Sixteen times more text fits after dividing every position by sixteen. What happened to two tokens one position apart?",
-    "They now differ by only 1/16 of a position. Every clock advances less, even the fast clocks that used to distinguish neighbors. That is the detail selective scaling tries to preserve.\nFor example, a hand that once turned 90° between “blue” and “door” would turn just 5.625°. With YaRN, a hand that made at least 32 turns across the training window keeps that full 90° step under the suggested Llama settings."
+    "If the program gets better at predicting the next word, has it proved it can find a name on page one?",
+    "No. It might guess well from the last sentence alone. Ask a question whose answer really needs that first page."
   ]
 }

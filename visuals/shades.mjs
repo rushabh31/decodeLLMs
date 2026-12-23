@@ -3,7 +3,7 @@ export default [
     section:1, refs:[['1',4]],
     label:'Country pair',min:1,max:3,step:1,value:1,h:202,
     alt:'Three pairs of countries contributing posed portraits to Pilot Parliaments, with selectable country names and schematic portrait framing.',
-    note:'Figure 1 groups example photographs and averages by country pair. The frames here are schematic and contain no participant images.',
+    note:"Schematic frames after Figure 1. The audit compares portraits from six parliaments, with no actual participant photos in this redraw.",
     draw:(v,g)=>{
       const {rect,text,line,path,circle}=g;
       const pairs=[['Rwanda','Finland'],['Senegal','Iceland'],['South Africa','Sweden']];
@@ -25,7 +25,7 @@ export default [
     section:1,refs:[['2',5]],
     label:'Highlight audit region',min:1,max:2,step:1,value:1,h:246,
     alt:'Schematic geography places study countries in Africa and northern Europe, without assigning skin-type labels to anyone.',
-    note:'Figure 2 used broad geographic variation to motivate sampling from several regions. This map instead locates the audit countries. It does not assign a skin type to a country or person.',
+    note:"The map marks sampling locations. Figure 2 used broader geographic variation to motivate the choice of audit regions.",
     draw:(v,g)=>{
       const {text,rect,path,circle,line}=g;
       const north=v===1,color=north?'#285db5':'#00796e';
@@ -46,7 +46,7 @@ export default [
     section:1,refs:[['3',6]],
     label:'Benchmark in focus',min:1,max:3,step:1,value:3,h:218,
     alt:'Composition of the Adience, IJB-A and Pilot Parliaments benchmarks by the four intersectional categories.',
-    note:'Shares transcribed from Figure 3 using its bar labels. The PPB’s displayed components sum to 99.9% because of rounding.',
+    note:"Shares from the labeled bars of Figure 3. Compare group coverage across the benchmark collections. The PPB components sum to 99.9% after rounding.",
     draw:(v,g)=>{
       const {rect,text,circle}=g;
       const names=['Adience','IJB-A','PPB'];
@@ -76,7 +76,7 @@ export default [
     section:3,refs:[],
     label:'Audited service',min:1,max:3,step:1,value:1,h:239,
     alt:'Select one of the audited services to compare the four PPB classification error rates.',
-    note:'Exact rates from Table 4. The baseline and bar scale stay fixed across services.',
+    note:"Table 4 classification rates use the evaluated group as denominator and follow the paper’s exclusion of non-detections.",
     draw:(v,g)=>{
       const {text,rect,line}=g;
       const [vendor,rates]=[['Microsoft',[20.8,6,1.7,0]],['Face++',[34.5,.7,9.8,.8]],['IBM',[34.7,12,7.1,.3]]][v-1];
@@ -95,7 +95,7 @@ export default [
     section:4,refs:[],
     label:'Benchmark subset',min:1,max:2,step:1,value:1,h:234,
     alt:'Compare error in the darker female group on the full benchmark and the South African subset at a fixed bar scale.',
-    note:'Tables 4 and 5. The subset compares services on photographs with more consistent lighting and pose.',
+    note:"Tables 4 and 5 show the original countries together and the South African subset’s more uniform lighting and pose.",
     draw:(v,g)=>{
       const {text,rect,circle,line}=g;
       const rows=[[20.8,23.8],[34.5,36],[34.7,33.1]];
@@ -114,7 +114,7 @@ export default [
     section:5,refs:[['4',11]],
     label:'Reported group in focus',min:1,max:4,step:1,value:1,h:234,
     alt:'Compare approximate box bands of IBM confidence scores between the four annotated benchmark groups.',
-    note:'Approximate box positions read from Figure 4. The boxes summarize the central spread of confidence. The original also plots whiskers and low-confidence outliers.',
+    note:"Figure 4 rendered with approximate box positions. The original includes outliers and whiskers. This shows the spread of reported confidence.",
     draw:(v,g)=>{
       const {text,rect,line}=g;
       const bands=[[.76,.90,.995],[.94,.99,1],[.99,1,1],[.995,1,1]];

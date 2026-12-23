@@ -1,10 +1,10 @@
 export default {
-  heading:'Try keeping a second arithmetic branch',
-  text:'At one layer of an invented Game of 24 search, the grader ranks three remaining-number states. It puts the dead end 11, 3, 4 ahead of the solvable state 12, 2, 4. Set how many states survive. Can the winning branch reach the next layer?\nThe left path has already used 9 and 2 to make 11. The middle path used 9 and 3 to make 12. Before moving the control, ask which state offers two easy factors of 24. Each position changes how many ranked states get another turn while preserving the grader’s original ordering.',
+  heading:"Can the second-ranked state survive?",
+  text:"The toy grader initially likes 11, 3, 4 more than 12, 2, 4. Keep only its first choice and see what you lose. Keep two and look for a way to make the missing factor of two. A wider choice can rescue a branch that was ranked too low.",
   figure:{
     label:'States to keep',min:1,max:3,step:1,value:2,h:265,
-    alt:'A beam width control retains ranked arithmetic states and reveals the winning branch at width two.',
-    note:'The ranking is an invented heuristic error. The expression (9 + 3) × (4 − 2) is a verified solution using the four original numbers.',
+    alt:"A larger width retains the solvable branch after the dead end ranked first.",
+    note:"The ranking error is invented. The solution (9 + 3) × (4 − 2) uses all original numbers once.",
     draw(v,g){
       const names=['11, 3, 4','12, 2, 4','6, 2, 4'];
       const cols=['#ba3863','#00796e','#235cb4'];
@@ -19,5 +19,5 @@ export default {
     },
     readout(v){return ['Only 11, 3, 4 survives. The grader’s best state cannot reach 24.','12, 2, 4 survives and can produce 24.','All three states survive. The solution is retained, and the search has another state to expand.'][v-1];}
   },
-  after:'At width one the mistake is permanent in this search. Width two spends another expansion to preserve the useful alternative.\nAt width three the third state gets time too. That setting keeps more possibilities alive, and each surviving state can generate its own new candidates. On this particular layer, moving from width two to three adds work without being necessary to preserve the displayed solution.'
+  after:"With room for two branches, the promising 12, 2, 4 route survives even though the toy scorer ranked it second. Keeping alternatives buys time to discover which first move really works."
 };

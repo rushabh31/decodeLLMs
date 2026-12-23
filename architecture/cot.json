@@ -1,0 +1,24 @@
+{
+  "title": "Can the model use the product before subtracting?",
+  "kind": "chain",
+  "labels": [
+    "Worked prompt",
+    "Count stickers",
+    "Subtract giveaway",
+    "Write the answer"
+  ],
+  "details": [
+    "Envelope demo: 8",
+    "3 × 4 = 12 stickers",
+    "12 − 5 = 7",
+    "7 stickers remain"
+  ],
+  "caption": "The invented prompt models multiply-then-subtract. In the generated sticker solution, the intermediate 12 is already in the prefix when the model writes the next step.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 2
+}

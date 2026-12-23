@@ -1,10 +1,10 @@
 export default {
-  heading:'Try changing the examples before the ticket',
-  text:'Keep the test ticket “The book drop won’t open” fixed. Reveal up to three made-up examples in the prompt template. Which examples show the distinction between returning a book and repairing a broken object?\nWatch the labels as the sample pairs appear. The first shows an account problem and the second a building fault. Predict whether the word “book” in the new ticket could pull the model toward borrowing even with those examples present. Then look at what the damaged hatch example teaches about the physical object.',
+  heading:"Which demonstration explains the book-drop fault?",
+  text:"Keep ‘The book drop won’t open’ in view. Add a card example, a building example and then the jammed hatch example. Which teaches the closest difference between a repair and a normal book-return request?",
   figure:{
     label:'Worked examples',min:0,max:3,step:1,value:2,h:278,
-    alt:'Three example ticket and department pairs are revealed before an unchanged query.',
-    note:'The labels are invented training-context demonstrations. The slider assembles input text and does not report an actual model prediction.',
+    alt:"The examples change the prefix while the test report stays the same.",
+    note:"All labels and tickets are invented. The control assembles prompts without running a model.",
     draw(v,g){
       const tickets=['Late book return','Reading-room light out','Return hatch jammed'], labels=['Borrowing','Facilities','Facilities'];
       let svg=g.text(320,30,'Fill the same prompt template',24);
@@ -17,5 +17,5 @@ export default {
     },
     readout(v){return ['Only the instruction and target ticket enter the prompt.','The first example teaches one borrowing case.','The second adds a facilities example but describes a light.','The third shows a broken return hatch, the closest example to the query.'][v];}
   },
-  after:'Example selection changes what the prompt demonstrates. To test its effect, compare versions on held-out tickets with the same extractor and model.\nThe experiment displays a prompt, so it stops before running any classification. In a deployment test you could try an equal number of examples under each setup, swapping a distant facilities case for a hatch-specific case while holding label balance constant. That separates similarity from simply giving the model more examples.'
+  after:"A borrowing example and a building example teach the basic labels. The jammed hatch is the closest test of the tricky boundary because it involves books and still needs a physical repair."
 };

@@ -2,12 +2,12 @@ export default {
   reading:{"title": "DoRA Project Page · Method Overview", "url": "https://nbasyl.github.io/DoRA-project-page/", "lesson": "Follow one weight column through the magnitude and direction branches in the overview. Our worked figures recombine a rotated column and compare the gradient with and without differentiation through normalization."},
   sections:[
     {heading:"A correction can rotate a column and keep its length",
-      page:4,ref:"§4.1 · Equations 4–5",
-      text:"Take the invented raw directional column [3, 4] and magnitude 5. Add [δ, 0] to the raw column. At δ = 1, this yields [4, 4] with length √32. Normalization then sets its direction to roughly [0.707, 0.707], and rescaling by 5 gives [3.54, 3.54]. Move δ to watch the raw correction and effective weight diverge.\nAt a raw norm of about 5.66, the normalized arrow is shorter than [4, 4], and multiplying by 5 puts it at the fixed-length guide. Compare the raw point with the tip of the purple arrow. They share a bearing and have different distances from the origin.",
+      page:4,ref:"§4.1 · Equation 5",
+      text:"Add [1, 0] to raw column [3, 4] and obtain [4, 4]. Its norm is √32 ≈ 5.66. Normalize to [0.707, 0.707] and apply the fixed five to get roughly [3.54, 3.54].",
       figure:{
  label:'Add to first entry',min:0,max:4,step:1,value:1,h:283,
  alt:'A raw direction walks rightward as the corresponding normalized weight rotates on a fixed-radius arc.',
- note:'The arrow and dotted guide connect a normalized column with its unnormalized input. The values are invented.',
+ note:"The raw column and scalar update are invented.",
  draw(v,g){
   const x=n=>86+28*n,y=n=>236-28*n,m=Math.hypot(3+v,4);
   const a=5*(3+v)/m,b=20/m;
@@ -20,11 +20,11 @@ export default {
  },
  readout(v){const m=Math.hypot(v+3,4);return 'At correction '+v+', the raw column has length '+m.toFixed(2)+'. The effective column is ['+(5*(v+3)/m).toFixed(2)+', '+(20/m).toFixed(2)+'] with length 5.';}
 },
-      after:"The normalized column stays on the same circle because the learned magnitude remains fixed. In DoRA the adapter can supply this raw correction while a separate parameter sets any change in length."
+      after:"The updated output and raw column point in the same direction while their lengths differ. The raw delta changed the bearing, while the separate magnitude fixed the length."
     },
     {heading:"What differentiating a normalized vector removes",
       page:4,ref:"§4.2 · Equations 6–7",
-      text:"Suppose a length-five weight points along the first coordinate and its loss gradient is [3, 4]. The first component points along the weight. Increasing magnitude can change that coordinate. Rotating a unit direction to first order cannot move it radially. Full differentiation through normalization projects the gradient away from the current direction, so the direction receives [0, 4] when magnitude equals raw norm.\nA gradient gives the direction and size of a local change to the loss. An infinitesimal rotation on a circle moves along the tangent. The first coordinate of the displayed arrow therefore has no first-order response to rotation, even though a larger finite rotation can eventually change it.",
+      text:"A length-five vector points along x and has output gradient [3, 4]. Along the direction branch, full differentiation of the normalization removes radial movement. At magnitude equal to raw norm, the gradient entering the direction is [0, 4].",
       figure:{
   "kind": "grid",
   "label": "Project the loss gradient",
@@ -65,21 +65,21 @@ export default {
     ]
   ],
   "captions": [
-    "The unconstrained gradient has a radial component of three and a sideward component of four.",
-    "Removing the radial component leaves a tangent update for the direction.",
-    "The magnitude parameter receives the radial component, while the directional parameter receives the tangent."
+    "Start from gradient [3, 4].",
+    "Remove the component parallel to the column, retaining [0, 4].",
+    "Compare the radial [3, 0] with the tangential [0, 4]."
   ],
-  "note": "Invented vector with magnitude equal to its raw norm, so the gradient’s common scale is one.",
+  "note": "The equal-norm toy setup isolates the projection in the direction derivative.",
   "rows": [
     "Radial",
     "Direction"
   ]
 },
-      after:"The magnitude gradient is 3, the projection of the loss gradient onto the current unit bearing. The split comes from the geometry of normalization, not a heuristic ranking of feature importance."
+      after:"The lost x component belongs to the radial change, which the magnitude parameter can learn. An infinitesimal turn in this case is tangent to the circle at the tip."
     },
     {heading:"What still stays live when the norm is detached?",
       page:5,ref:"§4.3 · Equation 11",
-      text:"Using the same [3, 4] loss gradient, a detached norm means the backward computation treats the denominator as a constant. The directional gradient remains [3, 4] under our unit scale, instead of the projected [0, 4]. The next forward pass still recomputes the corrected column norm, so the output has its specified magnitude. The magnitude gradient itself is unchanged.\nA detach changes the calculation of derivatives while keeping the value of the norm available. First follow how the raw vector is divided by its current length. Then compare which arrows remain when the backward pass is allowed to change the denominator versus holding it constant.",
+      text:"Detach the norm in backward and divide by a constant for purposes of differentiating. The toy direction gradient [3, 4] stays intact rather than becoming [0, 4]. Forward still normalizes the current raw vector before applying magnitude.",
       figure:{
   "kind": "grid",
   "label": "Gradient graph choices",
@@ -120,21 +120,21 @@ export default {
     ]
   ],
   "captions": [
-    "The loss sends two coordinate gradients into the effective weight.",
-    "With the norm connected, backpropagation projects the first coordinate away from the direction component.",
-    "Detaching the norm retains both coordinate gradients in the approximation used for the directional update."
+    "Begin with the same incoming gradient [3, 4].",
+    "Full normalization differentiation yields [0, 4].",
+    "The detached-norm approximation retains [3, 4] at unit scale."
   ],
-  "note": "The numerical gradient uses the guide’s invented vector. See Table 7 for the memory and quality ablation.",
+  "note": "Both backward choices use the same normalized forward value.",
   "rows": [
     "Loss grad",
     "Dir. grad"
   ]
 },
-      after:"The tested change reduced measured training memory in their LLaMA-7B and VL-BART implementations. It is a gradient approximation rather than a new definition of the forward layer."
+      after:"Detaching changes the denominator’s derivative, not the number used to divide. The independent magnitude receives its normal gradient."
     },
     {heading:"Measure rank and column magnitudes separately",
       page:6,ref:"§5.1 · Table 1",
-      text:"Suppose a 1,000-by-1,000 layer gets a rank-eight LoRA update. The factors cost 16,000 parameters. Adding one trainable magnitude per output column raises that to 17,000 with DoRA. At rank four a DoRA layer still needs the 1,000 magnitudes, yielding 9,000 parameters. Halving rank therefore does not exactly halve the total.\nThe two factors at rank eight have 8,000 numbers each. The extra 1,000 numbers are a different kind of control and are retained at rank four. If the team counts only factors, the resulting estimate misses part of the training budget and the layer’s adaptation capability.",
+      text:"Two factors for a 1,000 × 1,000 rank-eight correction require 8,000 weights each. DoRA also needs 1,000 column magnitudes, giving 17,000. At rank four, the factor total becomes 8,000 and the magnitudes are still 1,000, giving 9,000.",
       figure:{
   "kind": "bars",
   "label": "Toy layer parameters",
@@ -157,17 +157,17 @@ export default {
     ]
   ],
   "captions": [
-    "A rank-eight plain LoRA layer trains only the two factors.",
-    "A rank-eight DoRA layer adds a thousand separately learned magnitude values.",
-    "Rank four halves the direction budget but retains that same thousand-value magnitude vector."
+    "Rank-eight LoRA trains 16,000 factor weights.",
+    "The extra magnitudes make rank-eight DoRA cost 17,000.",
+    "Rank four with magnitudes costs 9,000."
   ],
-  "note": "These counts are for one hypothetical square layer. Table 1 reports whole-model parameter shares."
+  "note": "The counts are for the toy matrix and omit any other trainable components."
 },
-      after:"In the LLaMA-7B experiments, half-rank DoRA scores 77.5 percent and full-rank DoRA 78.4 percent on average. The toy parameter count illustrates why trainable parameter ratios should use the exact configuration."
+      after:"Halving the rank cuts only the factor part. The 1,000 magnitude parameters remain even when a smaller-rank setting uses far fewer directional values."
     },
     {heading:"When direction and magnitude target different modules",
       page:9,ref:"§5.6 · Table 6",
-      text:"A training recipe can assign both updates to query and value matrices but adjust only scale in another matrix. Think of a toy key projection whose columns already point toward suitable features but whose responses are too weak. Giving it magnitude-only adaptation scales those responses without adding another pair of low-rank factors. If the features themselves are wrong, a direction update offers extra flexibility.\nA query projection helps form what an attention position looks for, key projections help it be matched, and value projections help supply the retrieved information. Changing only a projection’s column scales can be a cheaper adjustment when the associated patterns already work well.",
+      text:"Give a query projection both direction and magnitude updates. For a key projection that already points toward relevant features, try changing only the magnitude. A second pair of direction factors becomes useful if the features need to change their relative weighting across coordinates.",
       figure:{
   "kind": "tokens",
   "label": "Pick modules to adapt",
@@ -198,13 +198,13 @@ export default {
     ]
   ],
   "captions": [
-    "Start by adapting directions for a limited subset of attention projections.",
-    "Keep those flexible directions and let the key column magnitudes change too.",
-    "Extend the cheaper magnitude-only behavior to another module if the task benefits."
+    "Choose the projections that will receive adaptation.",
+    "Apply the directional update only where the recipe enables it.",
+    "Include independent scale controls where the recipe permits them."
   ],
-  "note": "The module selections are schematic. Separate marks indicate different update types."
+  "note": "The highlighted cells indicate which parameter types are adapted for illustrative modules."
 },
-      after:"Table 6 examines this capacity trade-off by changing which matrices get trainable magnitude and directional parts. Rank is only one way to set a budget."
+      after:"A magnitude-only adaptation can change response strength with fewer parameters. It cannot supply a different direction by itself."
     }
   ]
 };

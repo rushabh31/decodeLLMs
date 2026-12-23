@@ -1,0 +1,22 @@
+{
+  "start": "You have 18 bins of tickets, 27 tickets in each. A half-finished report says “That leaves us with ___ tickets.” What would help you fill the blank?",
+  "change": "Type 18 × 27 on a calculator. It shows 486. Type 18 + 27 and it shows 45. The machine worked both times. Choosing the right operation made the difference.",
+  "idea": "Toolformer teaches a program that predicts the next words to ask other programs for help. It practices on text with a known ending, so it can check whether seeing a tool’s reply made that ending easier to predict.",
+  "question": "Would a calculator returning 45 be a good lesson in how to finish this report?",
+  "answer": "No. There are 18 groups of 27. The returned 45 could lead the writer away from the known total.",
+  "visual": [
+    "18 bins of 27",
+    "18 × 27",
+    "486 tickets"
+  ],
+  "why": "A program that predicts the next word may guess a convincing but wrong number. How could it learn when a calculator would improve its answer?",
+  "finding": "Toolformer practised on completed text, keeping requests for help that made the next words easier to predict. On one maths test, ASDiv, it scored 40.4 with tools available and 14.8 with its tools turned off.",
+  "limit": "The test checked the first number, or the first one after the equals sign in an equation. A correct number doesn’t prove every step was right.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow the numbers into the calculator.",
+    "Cover the ending. Which hint would help?",
+    "What earns a place in the practice set?",
+    "Try the third result. Does 1.1 qualify?"
+  ]
+}

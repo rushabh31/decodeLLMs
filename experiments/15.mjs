@@ -1,9 +1,9 @@
 export default {
-  heading:'Try scoring a nearly correct answer',
-  text:"The target is 42618. This invented model copies the first few digits and fills the remaining positions with zeros. Increase the number of correct digits to see which scoring rule notices each improvement.\n\nMove from two correct digits to four. Count the colored boxes that now match the target and notice that the exact grade does not change. The right-hand number asks how many single-digit substitutions remain, so it falls one step each time. Finally move to five and compare which of the two outcomes changes more abruptly.",
+  heading:"Fix one digit and compare the two grades",
+  text:"Start with five wrong digits and replace them one by one with digits from 42618. When two are right, three edits remain. When four are right, one edit remains, but the exact-match grade still gives zero. Fix the last digit and compare the two grades.",
   figure:{
     label:'Correct digits',min:0,max:5,step:1,value:3,h:229,
-    alt:'Matching digits turn green when they are corrected, while exact match activates only after all five are right.',
+    alt:"The remaining edits decline one at a time. Exact success appears when the last digit agrees.",
     draw(v,g){
       const {text,tag}=g
       const digits='42618'
@@ -12,8 +12,8 @@ export default {
         +text(182,192,`Exact match ${v===5?1:0}`,24,v===5?'#00796e':'#b52e62')
         +text(474,192,`Edits to fix ${5-v}`,24,'#6746ce')
     },
-    note:'Each mismatch here needs one replacement. The paper counts token edits on real model outputs with their tokenizer.',
+    note:"One replacement repairs each displayed mismatch. The real experiment counts token edits for generated outputs.",
     readout:v=>`The answer has ${v} matching digits and needs ${5-v} edits. Exact match scores it ${v===5?1:0}.`
   },
-  after:"Going from three to four right visibly improves the answer while leaving exact match at zero. Exact match rewards completion of the whole task, while edit distance measures partial progress.\n\nThe display separates progress toward a correct answer from crossing the line that makes it usable. On a scale plot where the number of correct digits improves gradually, the exact grade can conceal that progress until the whole answer becomes acceptable. This is the sort of measurement sensitivity the paper tests on recorded arithmetic outputs."
+  after:"Fixing the fifth digit gives a perfect match. Fixing any of the first four lowers the edit count even when exact match still gives zero. That is how early progress can disappear from a right-or-wrong score."
 }

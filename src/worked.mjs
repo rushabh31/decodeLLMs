@@ -37,7 +37,7 @@ export function workedFigure(figure,context){
  if(kind==='tokens')h=names.length>4&&names.some(s=>s.length>=8)?388:222
  const args=encode({kind,names,frames,rows,h})
  return {
-   label,note,h,min:1,max:3,value:3,alt:figure.alt||label+'. '+captions.join(' '),
+   label,note,h,min:1,max:3,value:3,alt:figure.alt||label.replace(/([^.!?])$/,'$1.')+' '+captions.join(' '),
    draw:Function('step','PI','return PI.dataArt(step,'+args+')'),
    readout:Function('step','return '+encode(captions)+'[step-1]')
  }

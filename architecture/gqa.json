@@ -1,0 +1,24 @@
+{
+  "title": "Where does sharing reduce the cache?",
+  "kind": "compare",
+  "labels": [
+    "Four query heads",
+    "MHA: four pairs",
+    "Four query heads",
+    "GQA: two pairs"
+  ],
+  "details": [
+    "Q1, Q2, Q3, Q4",
+    "One stream per query",
+    "Same four questions",
+    "One per query group"
+  ],
+  "caption": "The invented four-query decoder keeps the same query count in both rows. The shared design holds two key–value streams per position instead of four, and every query still computes its own attention scores.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 2
+}

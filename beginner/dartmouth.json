@@ -1,0 +1,23 @@
+{
+  "start": "A student asks a library helper to bring a green book from the reading room. The helper needs to work out which room, what to look for, and how to get back.",
+  "change": "Break the request into jobs. First have the helper point to the right room and explain which object it needs. Then send it along a marked route. Test picking the green book only after those parts work.",
+  "idea": "The Dartmouth proposal asks whether parts of human intelligence can be described so a machine can carry them out. A simulation makes a simplified version of a task that researchers can test. Language, navigation and recognizing shapes can each become their own experiment.",
+  "question": "If the helper reaches the wrong room, does that prove it cannot recognize green?",
+  "answer": "No. A route mistake can hide whether it knows the color. Test the color with a book directly in front of it.",
+  "visual": [
+    "Find the green book",
+    "Test words and route",
+    "Check retrieval"
+  ],
+  "why": "In 1955, researchers wanted computers to handle problems for which nobody had written a full set of rules. Getting different researchers to work on the question together was part of the proposal.",
+  "finding": "The authors proposed a summer meeting to find out whether computers could use words, form general ideas, solve problems, or improve through practice. They listed separate projects that could test parts of this larger idea.",
+  "limit": "This document asks for a research project. The library helper here is an example of a question they might have asked.",
+  "evidence": "paper-1",
+  "cues": [
+    "Trace the request from words to action.",
+    "Swap the object and check the loan rule.",
+    "Compare the clues from cover and page edges.",
+    "Use the room hint and count the shelves left.",
+    "Compare what the helper keeps after each trial."
+  ]
+}

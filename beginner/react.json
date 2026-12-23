@@ -1,0 +1,23 @@
+{
+  "start": "You want to know which river runs through the town of a museum. The museum’s sign gives its town and leaves the river unnamed.",
+  "change": "Read the town name. Look up that town next and use the answer from that page. The first lookup helped because it told you what to search for second.",
+  "idea": "ReAct mixes actions with short written reasoning. A returned fact is an observation. The writing model can use an observation from one action to decide which action to take next.",
+  "question": "If the museum page names Port Vale, what should you search for next?",
+  "answer": "Port Vale. That search can connect the museum’s location to the river.",
+  "visual": [
+    "Search the museum",
+    "Find Port Vale",
+    "Look up its river"
+  ],
+  "why": "A text program can guess what it has seen before. When a question depends on a detail in a particular source, guessing can give it the wrong place to start.",
+  "finding": "The authors let a writing program alternate short plans with searches. On a fact-checking test it scored about 61 in 100, compared with 56 when it wrote out steps without looking things up. On a question-answering test, the search-and-plan method scored lower than writing out steps alone.",
+  "limit": "Search is only as helpful as the sources it opens. A wrong title can send the next step in the wrong direction.",
+  "evidence": "paper-2",
+  "cues": [
+    "Take both searches to connect town and river.",
+    "Try search and lookup on the town page.",
+    "Check where the actual search result enters.",
+    "After a miss, try a different title.",
+    "Switch tests and compare the two scores."
+  ]
+}

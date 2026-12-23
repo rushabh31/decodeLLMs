@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"How often must a revision rescue its first draft?",
       page:5,ref:"§3.1–3.2 · Compute-optimal strategy and difficulty",
-      text:"Give an invented model two calls. Each fresh solution has a 30 percent chance of working, and a perfect verifier can spot any correct result. Two independent attempts therefore succeed with probability 1 − 0.7² = 0.51. A revision strategy keeps a correct first draft and tries to repair a wrong one. Move the chance of repair and find where that chain catches up to two fresh starts.\nThe failed-first-draft cases have total probability 0.70. If 30 percent of them can be rescued, they contribute another 0.21 success probability, bringing the total to 0.51. The sum is valid because the already-correct and rescued cases are disjoint.",
+      text:"Each independent toy start succeeds with probability 0.30. With two starts and a perfect selector the chance of finding a success is 1 − 0.7² = 0.51. A sequential revision starts with 0.30 already correct, then can rescue some of the remaining 0.70.",
       figure:{
  label:'Rescue chance (%)',min:0,max:60,step:10,value:30,h:253,
  alt:'Two fixed fresh-start bars are contrasted with an expanding success share from rescuing a failed initial draft.',
- note:'Toy independent starts, perfect verifier and no lost correct drafts. The blue part of the revised chain is the 30 percent that was right immediately.',
+ note:"Independent starts, perfect selection and retained correct drafts are explicit assumptions.",
  draw(v,g){
   const x=172,w=385,revised=.30+.70*v/100;
   const y=[74,150];
@@ -20,11 +20,11 @@ export default {
  },
  readout(v){const p=30+.7*v;return 'Rescuing '+v+'% of wrong drafts gives '+p.toFixed(0)+'% total success. It '+(v===30?'ties':v<30?'trails':'beats')+' the 51% from fresh starts.';}
 },
-      after:"The break-even rescue chance is 30 percent under these assumptions. In the paper, accuracy and relative advantage are measured per difficulty bin because real revisions can also spoil earlier correct drafts."
+      after:"To reach 0.51, rescue another 0.21 of the full set, or 0.21 ÷ 0.70 = 0.30 of the initially wrong cases. The toy experiment assumes revision never spoils a correct first draft."
     },
     {heading:"Why measuring difficulty also costs inference",
       page:6,ref:"§3.2 · Oracle and predicted difficulty",
-      text:"The paper bins questions using 2,048 sampled solutions per question to estimate either success rate or mean verifier score. In a toy preview of four samples, correctness is [1, 0, 0, 0], giving 25 percent. If verifier scores are [0.7, 0.5, 0.2, 0.2], their mean is 0.4. Neither statistic is a guarantee about a particular next attempt.\nThe score of 0.7 for one answer might mean a verifier sees a promising path even when results later prove it wrong. Averaging many judgments can smooth random variation, but it cannot repair a consistent bias in which problems the verifier rates generously.",
+      text:"The paper estimates difficulty from 2,048 samples per question. The toy four-draw preview gives correctness [1, 0, 0, 0], for a 25% solve rate. Verifier scores [0.7, 0.5, 0.2, 0.2] instead average 0.40.",
       figure:{
   "kind": "trace",
   "label": "Preview estimates",
@@ -55,17 +55,17 @@ export default {
     ]
   ],
   "captions": [
-    "The first two verifier ratings average 0.60 in the invented preview.",
-    "Add a 0.20 rating and the running mean falls to about 0.47.",
-    "A fourth sample rated 0.20 brings the mean to 0.40."
+    "The first two scores average 0.60.",
+    "A third score of 0.20 lowers the mean to about 0.467.",
+    "The fourth score lowers it to 0.40."
   ],
-  "note": "This curve tracks mean verifier score as samples arrive. It need not equal the true fraction correct."
+  "note": "The trace shows running mean verifier score, not a fraction correct."
 },
-      after:"Oracle scores use the answer key. Verifier scores avoid that dependency, but generating and scoring many samples can be expensive. The paper largely leaves this cost outside its measured policy comparison."
+      after:"The oracle rate uses true answers. The mean verifier score avoids needing those labels but can be biased, and sampling thousands of replies costs inference before the chosen search begins."
     },
     {heading:"Look ahead when a partial reward is misleading",
       page:8,ref:"§5 · Figure 2",
-      text:"Suppose one partial solution sets up the correct variables for the frame question but receives a process reward of 0.4. Another has smoother algebra and scores 0.7, yet contradicts the area condition. A one-step beam favors the second. Lookahead may spend extra generations and see that continuations from the first branch score better when they explicitly check the dimensions.\nA lookahead call asks the model to finish more of one partial argument. A useful continuation can expose the inconsistency in the polished branch, but any generation spent looking ahead is unavailable to other branches. Compare the information it buys with the cost of opening a new line.",
+      text:"A polished wrong setup rates 0.7 while a viable variables-first path rates 0.4. Extend both. When one continuation checks the dimensions, the first path uncovers its contradiction and the initially weaker path becomes preferable.",
       figure:{
   "kind": "bars",
   "label": "After looking ahead",
@@ -88,17 +88,17 @@ export default {
     ]
   ],
   "captions": [
-    "The verifier initially prefers the polished algebra even though it sets up the wrong relation.",
-    "One continuation from the variables branch exposes a useful area equation.",
-    "Further evidence flips the ranking by showing more promising completed arithmetic."
+    "An initial verifier favors the polished wrong branch.",
+    "A lookahead comparison reverses the early ranking.",
+    "Later work strengthens the case for the variables branch."
   ],
-  "note": "Toy verifier scores isolate the reason early and deeper rankings can differ. Figure 2 compares lookahead with beam and best-of-N."
+  "note": "These are invented process scores around a lookahead decision."
 },
-      after:"A lookahead policy changes how it spends generation calls and how it trusts incomplete scores. It can rescue low-scoring starts while exposing the search to later scoring errors."
+      after:"The additional call provides evidence about the state’s consequences. The same compute could have funded a different start, and the later scores still need a reliable evaluator."
     },
     {heading:"Which verifier score survives a long derivation?",
       page:7,ref:"§5 · Training and aggregating verifier predictions",
-      text:"A process verifier supplies scores at individual written steps. For an invented three-step path, take 0.95, 0.20 and 0.95. A final-step rule reads confidence 0.95. A minimum rule reads 0.20, and a product reads approximately 0.18. These are different hypotheses for how an earlier weak step should influence selection. The authors compare aggregation choices before reusing a particular verifier recipe.\nThe minimum and product keep the effect of the bad middle step after the ending recovers. If the bad-looking move was justified by facts carried in the prompt, that penalty could be excessive. A verifier needs to track evidence, not only the apparent neatness of the current line.",
+      text:"A three-step draft earns 0.95, 0.20 and 0.95. The final-only rule sees 0.95. The weakest-link rule sees 0.20. The product is about 0.1805. Their values differ because some rules retain evidence of the weak middle step while one discards it.",
       figure:{
   "kind": "bars",
   "label": "Read step scores",
@@ -125,17 +125,17 @@ export default {
     ]
   ],
   "captions": [
-    "At the first step every rule sees the same single verifier score.",
-    "After the doubtful move, the product and minimum both stay near 0.20.",
-    "A confident ending restores the final-only score while the other rules retain the earlier concern."
+    "After the first step, all three rules give 0.95.",
+    "After the weak step, the last and minimum give 0.20; the product is 0.19.",
+    "At the last step the rules give 0.95, 0.20 and about 0.18."
   ],
-  "note": "Toy illustration of aggregating step scores. These are heuristic rankings, not calibrated correctness probabilities."
+  "note": "The three scores are invented to isolate the aggregation rule."
 },
-      after:"A polished final line can conceal a dubious intermediate move. Conversely, a severe weak-link penalty can reject a good solution because of one unreliable judgment."
+      after:"A severe penalty for one uncertain step can also discard a correct path. Choose and test the aggregation method together with the process verifier."
     },
     {heading:"Put training and inference on one budget",
       page:14,ref:"§7 · Exchanging Pretraining and Test-Time Compute",
-      text:"Under the paper’s approximation, pretraining costs 6NDₚ and generation costs 2NDᵢ, where N is parameter count and the D terms are token counts. Doubling the parameter count doubles each term under fixed token assumptions. If the small model’s base training cost is three units and its ordinary inference costs one, the large model costs eight total. After paying three to train, the small one has five units for inference.\nFive available inference units here means five times the small model’s ordinary one-unit inference allowance under the cost assumptions. Doubling model parameters shifts both terms in the estimate. If the small model cannot make good use of more attempts, equally expensive alternatives can still have very different quality.",
+      text:"The estimated costs are 6NDₚ for pretraining and 2NDᵢ for inference, with D counting tokens in the relevant phase. If the small model costs three units to train and one to run, doubling N at fixed token counts gives the larger model eight total units. The small model can spend five inference units under that budget.",
       figure:{
   "kind": "bars",
   "label": "Match total computation",
@@ -147,8 +147,8 @@ export default {
   "frames": [
     [
       3,
-      0.5,
-      7
+      1,
+      0
     ],
     [
       3,
@@ -157,18 +157,18 @@ export default {
     ],
     [
       3,
-      3,
-      12
+      5,
+      8
     ]
   ],
   "captions": [
-    "When small-model demand costs half a unit at inference, the twice-sized model costs seven in total.",
-    "With one unit of small-model inference, the matching total rises to eight.",
-    "With three units of ordinary small-model inference, the target cost becomes twelve."
+    "The small model’s starting setup totals four cost units.",
+    "The doubled-size setup totals eight under the fixed-token approximation.",
+    "Matching eight lets the smaller model spend five units after training."
   ],
-  "note": "The spare work is the large total minus small training cost. Matching cost alone cannot tell you which model gets more answers right."
+  "note": "The units and twofold parameter increase are invented. The paper’s comparison is an estimated FLOPs budget."
 },
-      after:"When inference traffic rises, its costs matter more. The paper’s matching formula is for estimated floating-point work and leaves out some systems details."
+      after:"A matched FLOPs total need not yield matching accuracy. The smaller model must put five inference units to use on the actual questions."
     }
   ]
 };

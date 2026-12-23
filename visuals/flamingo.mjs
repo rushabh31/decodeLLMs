@@ -70,7 +70,7 @@ export default [
   {
     section:4,refs:[['6',13]],h:263,label:'Text position to inspect',min:0,max:3,step:1,value:2,
     alt:'A cross-attention mask shows no visual route before any image, and one route to the most recent image afterward.',
-    note:'Figure 6, shortened prompt. The row holds the last preceding visual index for each text chunk.',
+    note:"Toy interleaving for Figure 6. The visual index follows the last preceding image. Earlier image-conditioned text stays accessible through the language model.",
     draw(v,g){
       const {text,rect,circle,arrow}=g;
       let out=text(320,31,'Cross-attention permissions',25);

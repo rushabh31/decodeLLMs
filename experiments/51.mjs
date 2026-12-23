@@ -1,10 +1,10 @@
 export default {
-  heading:'Try changing a column’s magnitude on its own',
-  text:'Start with the invented column [3, 4]. Its unit bearing is [0.6, 0.8]. Set a magnitude from 1 to 9 and see which coordinate changes more while the bearing is fixed.\nThe arrow’s head moves along one straight line when you drag the magnitude control. At length five it ends at [3, 4]. Predict both coordinates if the length is reduced to one, then compare them with the readout. The arrow’s angle is the feature of this picture that should stay constant.',
+  heading:"Move the weight along one fixed bearing",
+  text:"The toy arrow [3, 4] has length five. Keep its one-unit direction [0.6, 0.8] fixed. Set length one to see just that direction, then make it longer. Compare how far it reaches right and up without changing the angle.",
   figure:{
     label:'Column magnitude',min:1,max:9,step:1,value:5,h:286,
-    alt:'A two-dimensional weight column grows along one bearing, with two component lengths updating together.',
-    note:'DoRA can separately change this bearing through a normalized low-rank direction update. This view isolates the magnitude parameter.',
+    alt:"Both components grow in proportion to the magnitude and the angle stays fixed.",
+    note:"The experiment isolates magnitude with a two-coordinate column. Direction learning uses a different update.",
     draw(v,g){
       const X=128+.6*v*27,Y=244-.8*v*27;
       return g.line(128,244,435,244,'#a09aaf',2)+g.line(128,244,128,31,'#a09aaf',2)
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){return 'Magnitude '+v+' gives ['+(.6*v).toFixed(1)+', '+(.8*v).toFixed(1)+']. The second coordinate grows by 0.8 for every 0.6 added to the first.';}
   },
-  after:'The ratio of the coordinates stays fixed while scale changes. Rotate through the directional component when that ratio itself needs to change.\nChanging the length can make the second coordinate grow by more absolute units than the first because the initial bearing has a larger second component. Neither coordinate has been given a separate direction change. Removing the shared scale always leaves the same proportions.'
+  after:"Moving the length changes both coordinates in the same proportion. At length one the arrow reaches [0.6, 0.8]. At five it reaches [3, 4]. It points in the same direction at both settings."
 };

@@ -1,0 +1,22 @@
+{
+  "start": "Draw a square with four rows and four columns. Colour the third box in the top row. Imagine the ink is wet.",
+  "change": "Fold the paper along the line from the top left corner to the bottom right. Press it flat and open it. The ink leaves a second mark in the first box of the third row. The row and column have traded places.",
+  "idea": "Now imagine seeing only the pictures before and after the fold. Could you discover the rule? ARC is a collection of picture puzzles that asks a solver to learn a rule from examples and use it on a fresh picture.",
+  "question": "What if the wet box is in row 2, column 2?",
+  "answer": "It sits on the fold. Swapping 2 and 2 gives the same address, so you still see one mark.",
+  "visual": [
+    "Mark row 1, column 3",
+    "Fold on a diagonal",
+    "Copy to row 3, col 1"
+  ],
+  "why": "A computer can get a puzzle right by remembering the answer. How could we test whether it can discover a rule it has never seen before?",
+  "finding": "François Chollet proposed a test called ARC. For each puzzle you study a few finished examples, then draw the missing result for a new picture. In the original test you get up to three tries per new picture and must solve every one in that puzzle to earn a point.",
+  "limit": "A score alone can’t tell us which rules a solver already knew before seeing the pictures.",
+  "evidence": "paper-3",
+  "cues": [
+    "What rule works in both colour examples?",
+    "What if both numbers are 3?",
+    "Can the same score hide two different skills?",
+    "Which move takes (1,3) to (3,1)?"
+  ]
+}

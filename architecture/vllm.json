@@ -1,0 +1,24 @@
+{
+  "title": "Where does the cache read zero-indexed token five?",
+  "kind": "chain",
+  "labels": [
+    "Token index",
+    "Logical page",
+    "Block table",
+    "Attention reads"
+  ],
+  "details": [
+    "Position 5 · B = 4",
+    "Block 1 · offset 1",
+    "Logical 1 → GPU 7",
+    "Page 7 at offset 1"
+  ],
+  "caption": "The invented block assignment changes which GPU page holds the cache entry, while preserving its offset and order in the sequence.",
+  "steps": [
+    2,
+    4,
+    4,
+    4
+  ],
+  "page": 6
+}

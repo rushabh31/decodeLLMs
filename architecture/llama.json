@@ -1,0 +1,24 @@
+{
+  "title": "Where does the model spend its compute?",
+  "kind": "chain",
+  "labels": [
+    "Mixed corpus",
+    "Train decoder",
+    "Keep weights",
+    "Serve questions"
+  ],
+  "details": [
+    "Web, books, code",
+    "Predict next token",
+    "Smaller 13B option",
+    "New archive question"
+  ],
+  "caption": "The text mix is processed during pretraining. The resulting weights answer new prompts repeatedly. In the published family, longer training gives smaller models a route to stronger measured performance.",
+  "steps": [
+    2,
+    1,
+    1,
+    3
+  ],
+  "page": 3
+}

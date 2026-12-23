@@ -4,11 +4,11 @@ export default {
   authors:'Ian Goodfellow et al.',
   source:'https://arxiv.org/abs/1406.2661v1',
   year:2014,
-  intro:'How can a network learn to draw handwritten digits without anyone telling it what to draw? Train a second network to tell its drawings from examples written by people.',
+  intro:"One learned system draws a digit. Another looks at it and tries to tell whether it came from a human. Follow what each system sees and what changes when they take turns practicing.",
   sections:[
     {
-      heading:'Practice with a skeptical reader',
-      text:'Imagine a stack of cards marked 1 or 7. The **generator** turns a random list of numbers, called a seed, into a picture. The **discriminator** gets pictures from both the real stack and the generator. It scores how likely each picture is to have come from the real stack.\n\nHere, “real” only means that a person wrote the card. The generator has no digit label attached to its seed, so it has to learn both how the marks look and how often each digit appears.\nThe seed is a list of invented starting values for the generator. If the generator draws a rounded 7, the discriminator only sees the ink marks. It must judge whether those marks resemble the training examples from the real stack. No one assigns a particular interpretation to each seed coordinate in advance.',
+      heading:"What enters each network?",
+      text:"The **generator** receives a row of random numbers and uses it to draw a card. Those numbers give it a source of variety. The **discriminator**, the learned judge, receives an image from the real stack or the generator. It returns a score for how likely the card is to be real.\nThe judge sees the marks on the card. The trainer also knows whether the card came from the real stack, which lets the trainer grade the judge.",
       figure:{
         alt:'A real handwritten card and a card drawn from a random seed feed the same discriminator.',
         h:265,label:'Card presented to the discriminator',min:1,max:2,step:1,value:1,
@@ -32,12 +32,12 @@ export default {
           return out;
         },
         readout:v=>v===1?'A person wrote this card. The discriminator receives only the image.':'The generator drew this card from a seed. The discriminator receives only the image.',
-        note:'Original card drawings illustrating the two inputs to the discriminator in Section 3.'
+        note:"Switch between a handwritten card and a card made by the program. The judge sees a picture in either case. Only the maker gets the random numbers."
       }
     },
     {
-      heading:'Take turns changing the two networks',
-      text:'In the **discriminator’s turn**, mix cards from the real stack with cards drawn by the generator. Their sources are known, so the training signal pushes the discriminator’s score up for a real card and down for a generated card. Freeze the generator while making this adjustment.\n\nIn the **generator’s turn**, draw a new card. Freeze the discriminator and use its response to adjust the generator. The gradient tells us which adjustments to the generator’s weights would raise the card’s score. This feedback passes through the discriminator and reaches the generator’s drawing rules.\nA gradient describes a small direction of change in a network’s learned weights. In the first turn we change how the discriminator judges without correcting the generated image. In the second we ask how that judgment would respond to a changed picture. The discriminator’s weights stay fixed while its calculations carry that answer to the generator.',
+      heading:"Which weights move on each turn?",
+      text:"First, keep the artist’s rule fixed and show the judge a mix of real and made-up cards. Adjust the judge so it gives real cards higher scores and generated cards lower ones. Next keep the judge’s rule fixed and draw a fresh card. Ask which small changes to the generated marks would raise its score. Trace those changes back to the artist’s adjustable numbers and move them.\nThat trace uses a **gradient**, a calculation of which small changes affect the score and how strongly. The judge still supplies that information during the artist’s turn, even though the judge’s own numbers are held fixed.",
       figure:{
         alt:'The same generator and discriminator alternate between updating and holding their weights fixed.',
         label:'Training turn',min:1,max:2,step:1,value:1,h:245,
@@ -59,12 +59,12 @@ export default {
           return art;
         },
         readout:v=>v===1?'Learn which cards came from the real stack.':'Adjust the generator so its cards score higher.',
-        note:'The original algorithm alternates discriminator updates with one generator update. Only the active network changes on each turn.'
+        note:"Algorithm 1 alternates discriminator updates with one generator update. The diagram marks the weights unlocked at each step."
       }
     },
     {
-      heading:'Follow one correction to a handwritten 7',
-      text:'Hold the seed fixed and imagine the generator currently draws a straight slash. In one direction suggested by the gradient, the top stroke grows and the fixed discriminator’s score rises from 0.18 to 0.62. A generator can make a small move in that direction to make its 7 more convincing.\nSlide a little at a time and follow the stroke and the score together. The taller top stroke is one direction that helps in this sketch. A real gradient can change many pixels at once and can also alter what the generator draws from other seeds that share the same weights.',
+      heading:"What can the score say about a single mark?",
+      text:"Keep the starting random numbers, called the seed, fixed for an invented 7. Initially the generator makes a slash and the fixed discriminator gives it 0.18. Along one helpful direction, the top stroke becomes more pronounced and the score reaches 0.62. The gradient gives a local change in the generator weights that can increase the score.\nMove the example a little first. A learned weight can alter several pixels and affect drawings from other seeds at the same time.",
       figure:{
         alt:'A generated mark gradually gains a top stroke and its illustrative real-card score rises.',
         label:'Toy generator correction',min:0,max:4,step:1,value:2,h:227,
@@ -78,13 +78,13 @@ export default {
           return art+text(319,215,'Same seed, updated generator',23);
         },
         readout:v=>'Illustrative score '+[.18,.25,.36,.50,.62][v].toFixed(2),
-        note:'These marks and scores are chosen for the illustration. In training an update changes internal weights that can affect many cards.'
+        note:"Invented drawings and scores. The picture shows a possible effect of a generator update, with the discriminator fixed."
       },
-      after:'The person training the GAN never tells the generator to add a top stroke. The feedback comes from patterns the discriminator has already learned to recognize.'
+      after:"The top stroke is an illustration of what the generator could learn. The maker gets feedback from the judge’s score for the whole card. Nobody gives it an answer key for each stroke."
     },
     {
-      heading:'Draw a fresh card after training',
-      text:'After training, draw a fresh seed and run just the generator. It uses everything it learned from the practice rounds to draw a card in one pass. The same seed with the same fixed weights produces the same card again. A new seed can produce a different digit, slant or stroke.\nA **forward pass** runs the seed through the trained drawing rules to get one image. During this sampling step the generator returns its drawing directly. Drawing another seed gives the same generator a new input to interpret.',
+      heading:"Which network draws the finished card?",
+      text:"Once training ends, sample a seed and run the generator once. The discriminator has taught the generator through updates, so it can be left out of this sampling path. Changing the seed can yield a different digit, tilt or stroke. Feeding the same seed to the same deterministic network reproduces the same image.",
       figure:{
         alt:'A toy generator maps the selected seed to a handwritten seven with a different slant.',
         label:'Seed index',min:1,max:7,step:1,value:4,h:241,
@@ -114,18 +114,18 @@ export default {
           const angle=v<4?'leans farther left':v>4?'stands more upright':'has a middle slant';
           return 'Seed '+v+' produces a 7 that '+angle+'.';
         },
-        note:'An illustrative seed-to-drawing rule. These cards are rendered with curves and illustrate how different seeds can change the generated output.'
+        note:"The selected seed controls an invented curve-based drawing. Follow its changes as you choose another seed."
       },
       aside:{
         title:'Why give the generator a different score?',
         formula:'Generator objective: maximize log D(G(z))',
-        body:'G(z) draws a sample from noise z, and D is its estimated probability of being real. The game in Equation 1 instead minimizes log(1 − D(G(z))). The paper proposes maximizing log D(G(z)) for stronger feedback when the discriminator is rejecting nearly every early sample.',
+        body:"Equation 1 trains the generator to minimize log(1 − D(G(z))). The paper also proposes maximizing log D(G(z)). When early fakes are rejected with high confidence, the second objective supplies a stronger gradient. Both have the same desired matching point.",
         ref:'Section 3, Equation 1 and Algorithm 1'
       }
     },
     {
-      heading:'A good forgery still needs variety',
-      text:'Suppose the real stack is half 1s and half 7s. The generator might draw convincing 7s every time and miss the 1s entirely. A reader who sees equal numbers of real and generated cards can use that imbalance. If the generator eventually reproduces both the shapes and their frequencies, even the best discriminator can only give each picture a fifty-fifty score. That is the paper’s ideal result for matching distributions.\nAt the all-sevens setting, a 1 is a perfect clue to the card’s origin. As you add 1s to the generator’s output, that clue becomes weaker. If the generated and real decks have the same mix but differ in stroke quality, the discriminator can still use appearance.',
+      heading:"Can the judge spot a missing digit?",
+      text:"Take ten real cards, five 1s and five 7s. If all ten fakes are 7s, every visible 1 is real. Of the fifteen visible 7s, only five are real, so a digit-only discriminator gives a 7 chance 1/3. Add generated 1s until five of each digit are made and that frequency clue disappears.\nIf the real and generated distributions agree for every possible picture, an optimal discriminator that receives them equally often returns 1/2. Matching two digit counts alone leaves room for clues about stroke quality.",
       figure:{
         alt:'Two stacks of digit cards show how different proportions affect the ideal discriminator’s scores for ones and sevens.',
         label:'1s among 10 generated cards',min:0,max:10,step:1,value:2,h:241,
@@ -141,13 +141,13 @@ export default {
           });
           return out+text(320,211,'Equal stacks make source clues disappear',23);
         },
-        note:'Toy distribution. Within each digit, assume the real and generated drawings are equally convincing. The readout is the chance a card of that digit came from the real stack.',
+        note:"Invented equal-sized stacks. Within each digit the exercise holds drawing quality equal so the count comparison is enough.",
         readout:v=>`Real given 1: ${Math.round(500/(5+v))}% · Real given 7: ${Math.round(500/(15-v))}%`
       }
     },
     {
-      heading:'What did the researchers actually draw?',
-      text:'Figure 2 shows random samples, including MNIST handwritten digits. A neighboring training example lets the reader look for copying. Figure 3 blends seeds and shows the digits change along the path. In Table 1, the adversarial model reached 225 ± 2 in estimated mean test log-likelihood on MNIST, and Deep GSN reached 214 ± 1.1.\nHigher values mean the estimate assigns greater likelihood to held-out digits. The authors built it by placing smooth Gaussian bumps over generated samples. The ± values are standard errors across test examples. The estimation method itself can be noisy, especially for complex images.\nA seed path helps reveal whether nearby inputs yield related outputs. To assess coverage, sample many new seeds from the usual distribution and tally how often their drawings produce each kind of digit. A gallery can give clues about individual shapes before that broader check.',
+      heading:"How did the authors compare samples?",
+      text:"Figure 2 pairs selected generated examples with nearby training images so readers can examine possible copying. Figure 3 looks at a different question: the change in a drawing when a seed moves along a line between two points. Neither gallery alone measures how often a model covers every digit shape.\nTable 1 estimates test log-likelihood for MNIST by putting Gaussian bumps around the generated samples. The adversarial model reaches 225 ± 2 and Deep GSN reaches 214 ± 1.1. Higher is better in that estimate, and ± gives test-example standard error. The approximation can be noisy in high-dimensional images, so this number and the galleries describe different things.",
       figure:{
         alt:'A point moves continuously between two toy seeds. The bend and stroke of the generated handwritten digit change.',
         h:215,label:'Blend from seed A to B',min:0,max:10,step:1,value:5,
@@ -161,13 +161,13 @@ export default {
             +text(145,197,'Seed A',22)+text(320,197,`${10*v}% from B`,22,'#6746ce')+text(495,197,'Seed B',22)
         },
         readout:v=>`The blend uses ${100-10*v}% of seed A and ${10*v}% of seed B. The toy generator draws a digit for that blend.`,
-        note:'A schematic inspired by Figure 3’s seed interpolation. The control blends seed coordinates. The toy strokes are illustrative.'
+        note:"Toy seed interpolation after Figure 3. Measured MNIST estimates are in Table 1 and come from the authors’ Gaussian-density procedure."
       }
     }
   ],
-  takeaway:'A GAN learns to sample by making a generator practice against a discriminator that learns alongside it.',
+  takeaway:"One program makes examples and another learns to judge their source. After practicing together, the first can make a new example by itself from fresh random numbers.",
   check:{
-    question:'Half the real cards show a 1, but the generator only makes 7s. If the two sources are sampled equally, how could the discriminator use the digit alone?',
-    answer:'Any 1 must have come from the real stack. Among the 7s, only one in three is real, because generated cards supply twice as many 7s as real cards do.\nImagine ten real cards and ten generated cards. Five of the real cards are 1s, and no generated card is. Five real cards and all ten generated cards are 7s. So five of the fifteen observed 7s are real. The discriminator’s best odds for that label depend on the mixture it actually reads.'
+    question:"The real stack has five 1s and five 7s. The generator changes so it produces two 1s and eight 7s. What realness probability per digit does a digit-only discriminator assign when stacks are sampled equally?",
+    answer:"For 1s, five of seven are real, about 71%. For 7s, five of thirteen are real, about 38%. These probabilities move toward half from the all-sevens case, while the frequency imbalance still supplies a clue."
   }
 }

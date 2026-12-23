@@ -1,0 +1,23 @@
+{
+  "start": "You ask a friend how many beads are left after a craft project. They have three bags of four and use five. A lone number makes it hard to see where a mistake happened.",
+  "change": "First write 3 × 4 = 12. Then subtract the five used beads to get seven. If the final number looks wrong, you can check the two small calculations separately.",
+  "idea": "Wei and colleagues give a language model worked examples that write down intermediate steps. They call this chain-of-thought prompting. The model can use the earlier steps as text while it predicts the answer.",
+  "question": "If the first line mistakenly says 3 × 4 = 10, can a later, correct subtraction alone produce the right answer?",
+  "answer": "No. Taking five away from that line gives five. Check the intermediate total before using it.",
+  "visual": [
+    "Count 3 bags of 4",
+    "Write down 12",
+    "Use 5, keep 7"
+  ],
+  "why": "A writing program can give a one-line answer before it has laid out the arithmetic. The authors asked whether examples with the work shown would help it solve more problems.",
+  "finding": "The team gave the same program examples with or without intermediate steps before asking it to solve fresh math problems. The largest program got about 57 in 100 answers right with steps, compared with about 18 in 100 with answers alone.",
+  "limit": "The score checks the final number. A correct number can follow from two wrong calculations.",
+  "evidence": "paper-2",
+  "cues": [
+    "Switch the example from answer only to steps.",
+    "Reveal the total before subtracting.",
+    "Put the calculation first and trace where 12 goes.",
+    "Pick the largest program and compare the bars.",
+    "Check both operations even if the answer is 7."
+  ]
+}

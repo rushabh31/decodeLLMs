@@ -1,0 +1,24 @@
+{
+  "title": "Which training stage supplies cross-file practice?",
+  "kind": "chain",
+  "labels": [
+    "File training",
+    "Repo training",
+    "Instruction tune",
+    "Complete code"
+  ],
+  "details": [
+    "8,192 positions",
+    "32,768 positions",
+    "Verify replies",
+    "Use the right helper"
+  ],
+  "caption": "The reported curriculum first uses files, then expands to repository context with path information, then tunes response behavior. The invented discount call needs both its local comment and the correct remote declaration.",
+  "steps": [
+    1,
+    3,
+    "paper-2",
+    2
+  ],
+  "page": 6
+}

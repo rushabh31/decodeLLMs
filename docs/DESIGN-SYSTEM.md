@@ -4,7 +4,7 @@
 
 After reading, a learner should be able to trace one input to its result, change something and predict the consequence, then tell a friend what the paper actually established. Design the page around those three acts.
 
-Use this alongside the [guide-by-guide review](REVIEW.md), [source notes](../research/) and the [working Transformer module](../papers/attention.mjs). The same principles apply to a classic proof, a trained system, a benchmark and a documentation proposal.
+Use this alongside the [145-guide review](reviews/README.md), [source notes](../research/) and the [working Transformer module](../papers/attention.mjs). The same principles apply to a classic proof, a trained system, a benchmark and a documentation proposal.
 
 ## 1. Start with a question someone can answer
 
@@ -34,15 +34,15 @@ Follow one example longer than feels necessary. Add a way to test a prediction. 
 
 ## 2. Plan the reading experience
 
-Give each section one question. Its last observation should make the next question natural. Combine or split sections to suit the idea. The following sequence is a storyboard, with the corresponding fields in a standard guide.
+Assume no prior knowledge. Can a reader tell what “it” means in “Jo dropped the glass because it was slippery”? Show how “slippery” supplies a clue. Then name the idea of attention. Change the ending to “because she tripped” and let the reader try again.
 
 | Reader’s question | What the author puts on the page |
 | --- | --- |
-| What are we trying to do? | A concrete puzzle in `intro`. A first figure showing the whole route from input to outcome. |
+| What are we trying to do? | Open with a familiar puzzle, three linked steps and a prediction. Use `intro` to connect it to the paper. |
 | Where does the difficult part happen? | Highlight one part of the first drawing. Reuse its name, color and position in the next view. |
 | How does that part work? | Expand one example far enough to reproduce a decision or a calculation with a pencil. Define terms at first use. |
 | What if I change this? | Invite a prediction above a control. The drawing and `readout` explain the consequence. |
-| Where does the result go? | Rejoin the larger diagram. Trace one prediction, update or downstream choice. Explain what stays fixed. |
+| Where does the result go? | After the main lesson, follow one route through the [linked overview](ARCHITECTURE.md). |
 | How do we know? | Give the paper’s setting, comparison, metric, result and a boundary on the claim. Cite the specific evidence. |
 | Could I use the idea elsewhere? | Close the original question in `takeaway`. Change one condition in `check.question` and explain the reasoning in `check.answer`. |
 
@@ -126,26 +126,26 @@ Use a white, uninterrupted reading surface. Let the paper’s objects provide th
 
 | Element | Working specification |
 | --- | --- |
-| Library | White canvas, 1120 px maximum content width. Three, two or one columns as space permits. A 2.2 to 1 cover introduces the example. |
-| Reader | A centered column up to 710 px wide, ordinarily 90% of the viewport. Keep paragraphs in this column even when art needs more room. |
-| Text | Local DM Sans, 400 for prose, 600 for emphasis and controls, 800 for headings. Desktop prose is 19 px with 1.67 line height. Lead text is 21 px. |
-| Headings | H1 scales from 38 to 55 px on larger screens and 30 to 44 px on mobile. H2 scales around 29–35 px on desktop. Use one lavender marker stroke in the title. |
-| Annotations | Local Caveat, exposed as `Pen`, weight 600. Use a brief human cue or the transfer question heading. Keep data labels in DM Sans. |
-| Figures | Standard art up to 680 px wide, with about 34 px vertical space. Caption up to 610 px. Controls up to 585 px. Leave breathing room for the readout to wrap. |
+| Library | Keep the reading fox and original animated paper covers. Fit one to three columns within 1120 px. Each cover is 2.2 to 1. |
+| Reader | A centered column up to 720 px wide, ordinarily 90% of the viewport. Keep paragraphs in this column even when art needs more room. |
+| Text | Local Public Sans at 400 and 700. Use 1.5 line spacing in the reader and 18–20 px lead text. |
+| Headings | Use upright Public Sans. Article titles scale from 32 to 46 px. Section headings scale from 25 to 32 px. |
+| Annotations | Use purple Caveat 600 (local name `Pen`) for handwritten prompts, dividers and diagram notes. Keep block numbers and readouts in IBM Plex Mono 500. |
+| Figures | Overview up to 840 px wide. Reflow below 711 px and provide enlargement. Caption up to 610 px. Controls up to 585 px. Leave breathing room for the readout to wrap. |
 | Deeper notes | Native `details` and `summary`, a soft tint, 17 px desktop prose and a wrapping math line. Keep reference text short. |
 
 ### Color by role
 
 | Meaning | Ink | Light surface |
 | --- | --- | --- |
-| Main text and structure | `#202238` | `#ffffff` |
-| Supporting text and separators | `#61667a` | `#f6f5fb` |
-| Focus, selected item, learned operation | `#6141c8` | `#e6ddff` |
-| Observed input or source | `#235cb4` | `#dceaff` |
-| Known target or preserved signal | `#00796e` | `#c8f2e6` |
-| Error, perturbation or discarded item | `#ba3863` | `#ffdeeb` |
+| Main text and structure | `#202437` | `#ffffff` |
+| Supporting text and separators | `#555F75` | `#F2F4FA` |
+| Focus and model blocks | `#4F40B8` | `#E6E1FF` |
+| Observed input or source | `#235cb4` | `#DCEBFF` |
+| Output or returned value | `#00796e` | `#C9F1E6` |
+| Additional or discarded item | `#ba3863` | `#FFD8CF` |
 
-These are starting roles. Check each actual foreground and background pairing, especially when placing small text on tints. Darken the ink or place the label on white if needed. Use neutral encodings for demographic groups. An error color belongs on the measurement, never on a group of people.
+Use `#FFEBB8` for the operation. Write labels in ink inside every block. Check each actual foreground and background pairing, especially when placing small text on tints. Darken the ink or place the label on white if needed. Use neutral encodings for demographic groups. An error color belongs on the measurement, never on a group of people.
 
 ## 5. Make interaction explain a cause
 
@@ -205,11 +205,12 @@ For the worked example, [the foundations notes](../research/foundations.md) loca
 | File | Responsibility |
 | --- | --- |
 | `catalog.mjs` | Guide ID, name, badge, headline and year. Assign subjects in `src/subjects.mjs`. |
+| `beginner/<id>.json` | First example with `start`, `change`, `idea`, three labels in `visual`, `question` and `answer`. |
 | `papers/<id>.mjs` | Default export with metadata, prose, figure functions, explanatory notes, takeaway and check. |
 | `depth/<id>.mjs` | Follow-up topics with references, tables and additional explanations. |
 | `visuals/<id>.mjs` | Animated redraws and teaching exercises linked to deeper topics. |
 | `research/figures.json` | Original figure IDs and PDF sheets checked by the builder. |
-| `covers.mjs` | Original 2.2 to 1 art. Show the article’s object or operation without requiring a caption to identify it. |
+| `architecture/<id>.json` | [Overview, kit artwork and section links](ARCHITECTURE.md). Keep branches and feedback intact. |
 | `src/everyday.mjs` | A familiar question, a short story and the lesson behind the three-step tile illustration. |
 | `src/article.mjs` | Shared header, category link, heading, numbered section anchors, outline, figures, optional details, transfer check and source. |
 | `src/graphics.js` | Shared drawing primitives available as `g` inside a figure. |
@@ -246,7 +247,7 @@ export default {
         draw: (v, g) => {
           const row = (y, x) =>
             g.text(116, y + 8, '0.5 × ' + x, 26) +
-            g.rect(205, y - 14, 80 * x / 2, 28, '#6141c8', 5) +
+            g.rect(205, y - 14, 80 * x / 2, 28, '#4F40B8', 5) +
             g.text(570, y + 8, x / 2, 26)
           return row(45, 2) + row(109, v)
         },
@@ -313,7 +314,7 @@ For numerical comparisons, identify the dataset, denominator, split, metric dire
 
 ### Theme and identity
 
-Set decodeLLMs upright throughout. Use violet for LLMs and gold for the prediction tile. The dark theme uses a deep indigo surface, pale text and lighter violet links. Keep diagram ink and paper together to preserve the meaning of each color. Preview both themes on mobile and desktop. Provide keyboard controls for wide tables, diagrams, the theme and motion.
+Set decodeLLMs upright throughout. Use violet for LLMs and pale yellow for the front tile. The dark theme uses a deep indigo surface, pale text and lighter violet links. Keep diagram ink and paper together to preserve the meaning of each color. Preview both themes on mobile and desktop. Provide keyboard controls for wide tables, diagrams, the theme and motion.
 
 ## 10. Turn a paper figure into a lesson
 
@@ -348,13 +349,13 @@ Draw the idea with the library’s own shapes. Keep the original order of operat
 
 Use a short lowercase ID throughout. Work in a clean checkout and pair each new file with the corresponding Transformer example. Read [the annotated review](VISUAL-REVIEW.md) for examples across other fields.
 
-1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `concept`, numeric `year` and a headline. Assign one subject in `src/subjects.mjs`. Use a searchable badge like RAG or Random Forest. The full publication title from the guide appears on the tile and on hover. Choose an existing category unless updating the category rules and filters too. Add an original `save(id, background, artwork)` call in `covers.mjs`. The drawing area is 440 × 200.
-2. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Give every opening concept its own interactive diagram. Include at least three walkthrough figures, a math or evidence aside, a takeaway and a transfer question with an answer.
+1. Add an entry in `catalog.mjs`. Include `id`, short `name`, `concept`, numeric `year` and a headline. Assign one subject in `src/subjects.mjs`. Use a searchable badge like RAG or Random Forest. In `covers.mjs`, call `save(id, background, artwork)` for the library poster and preview background. The overview in `architecture/<id>.json` supplies a separate 440 × 200 kit illustration.
+2. Prepare the first lesson in `beginner/<id>.json`. Write `papers/<id>.mjs` as in Chapter 7. Match the ID and year. Use a stable HTTPS source and pin the paper version. Give every opening concept its own interactive diagram. Include at least three walkthrough figures, a math or evidence aside, a takeaway and a transfer question with an answer.
 3. Add `depth/<id>.mjs`. Export an array of at least four substantial, uniquely headed topics. Cover the full argument even when this needs many more sections. Include at least one comparison table with a header and consistent columns.
 4. Add a source note under `research/`. Register the edition’s sheet count and all its original figure numbers in `research/figures.json`. For example, an eight-page paper with two figures might use `"example": {"pages": 8, "figures": {"1": 2, "2": 6}}`.
 5. Export the new animations from `visuals/<id>.mjs`. Every deeper topic needs a working interactive visual. Map every registered figure to an animation. When a topic has two distinct operations, give each space to be read separately.
 6. Add an entry keyed by guide ID in `research/visual-readings.json`. Use `title`, the verified HTTPS `url`, the exact unique slider `label` and a short `lesson` telling readers what to compare. Open the link, check the artwork and anchor, then verify that the new drawing teaches the comparison. See the [examples](VISUAL-SOURCES.md).
-7. Create a [tile preview](TILE-PREVIEWS.md) in `src/previews/`. Reuse the cover’s objects to show one input, a change and its result in three 1.6-second stages. The last drawing must also work alone with reduced motion. Add a matching everyday story in `src/everyday.mjs` before the transfer question. Check the three stages on scroll and in the guide. See the [authoring recipe](TILE-PREVIEWS.md#turn-the-preview-into-an-everyday-example).
+7. Create a [tile preview](TILE-PREVIEWS.md) in `src/previews/`. Use the everyday example to show one input, a change and its result in three 1.6-second stages. The last drawing must also work alone with reduced motion. Add a matching everyday story in `src/everyday.mjs` before the transfer question. Check the three stages on scroll and in the guide. See the [authoring recipe](TILE-PREVIEWS.md#turn-the-preview-into-an-everyday-example).
 
 ### Wire a deeper topic to a drawing
 
@@ -388,7 +389,7 @@ export default [{
     for (let i = 0; i < 5; i++) {
       const x = 50 + 112 * i
       svg += g.rect(x, 60, 88, 76,
-        i < v ? '#c8f2e6' : '#e6ddff', 12)
+        i < v ? '#C9F1E6' : '#E6E1FF', 12)
       if (i < v) svg += g.path(
         'M' + (x + 20) + ' 99l16 16 31 -34', '#00796e', 6)
     }

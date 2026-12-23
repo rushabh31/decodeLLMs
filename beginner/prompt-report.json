@@ -1,0 +1,22 @@
+{
+  "why": "A model’s result can change when you change the instructions, examples or way you read the answer. The Prompt Report gives researchers shared names for these changes so they can compare their work.",
+  "start": "The library sorts help requests into Borrowing and Facilities. A ticket says the book drop is stuck. The word ‘book’ can distract a new volunteer.",
+  "change": "Compare two older tickets. ‘My card expired’ goes to Borrowing. ‘The return hatch is jammed’ goes to Facilities. Now read the stuck book drop again. It needs a repair, like the hatch.",
+  "idea": "The Prompt Report gives names to ways of writing requests and examples for a model. The text given to the model is a prompt. An example beside the new request can show how to handle a tricky case such as a book-related repair.",
+  "question": "If someone says ‘my book is overdue,’ which earlier example is the better guide?",
+  "answer": "The expired card is another borrowing problem. An overdue item needs help with the loan, so it goes to Borrowing.",
+  "visual": [
+    "Book drop is stuck",
+    "Compare jammed hatch",
+    "Send to Facilities"
+  ],
+  "finding": "The authors reviewed 1,565 papers and organized 58 techniques for written prompts into six groups. They also distinguish designing the request from designing what to read out of the response.",
+  "limit": "This is a map of techniques. A larger list of examples or a more elaborate request does not automatically work better for your task.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find where the request takes the ticket.",
+    "Compare the broken slot with a late return.",
+    "Watch what is kept from the longer reply.",
+    "Which example most resembles this fault?"
+  ]
+}

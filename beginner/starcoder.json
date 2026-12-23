@@ -1,0 +1,22 @@
+{
+  "start": "You’re copying a recipe with a torn line. It says “Bake for ___ minutes.” The next line says “When the 20-minute timer rings, take the tray out.”",
+  "change": "Cover the second line and the blank could be many numbers. Read it and 20 becomes a good guess. You used a clue that comes after the missing piece.",
+  "idea": "StarCoder is a program trained to predict code, the instructions that computers run. To fill a gap it reads what comes before and after the gap first. This trick is called fill-in-the-middle.",
+  "question": "What if the next line simply says “Remove the tray when done”?",
+  "answer": "That tells us what to do but gives no time. Seeing both sides only helps when they contain a useful clue.",
+  "visual": [
+    "Bake ___ minutes",
+    "Timer says 20",
+    "Fill in 20"
+  ],
+  "why": "When you type part of a program, the strongest clue about what belongs in a gap might come later. How can a tool that writes from left to right use that clue?",
+  "finding": "The team taught StarCoder to read both sides of a gap before writing the missing code. In a separate test of finishing Python programs, extra Python practice raised its estimated chance of getting one try right from 30.4% to 33.6%.",
+  "limit": "The finishing test measures whether the code works. It doesn’t isolate how much reading both sides helped.",
+  "evidence": "paper-3",
+  "cues": [
+    "Read the two ends before filling the middle.",
+    "Follow a file into the practice material.",
+    "What decides whether a completion worked?",
+    "Look for the name after “return”."
+  ]
+}

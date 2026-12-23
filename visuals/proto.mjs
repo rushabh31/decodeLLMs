@@ -110,7 +110,7 @@ export default [
   {
     section:1,refs:[],label:'Candidate fan center',min:0,max:4,step:0.25,value:2,h:287,
     alt:'A candidate prototype is slid along three labeled points at 0, 2 and 4. The total squared distances are minimized at their mean, 2.',
-    note:'Toy one-coordinate embedding with three fan examples. Each rectangle below has area proportional to one squared distance. Here the class mean is the unique minimizer.',
+    note:"Invented support points 0, 2 and 4. The areas compare squared distances. Check the total at the mean and when it is shifted to 2.5.",
     draw:(v,g)=>{
       const {text,rect,line,path,circle}=g;
       const x=n=>105+n*107.5, c='#00796e',values=[0,2,4],sx=x(v);

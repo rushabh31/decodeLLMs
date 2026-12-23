@@ -1,0 +1,24 @@
+{
+  "title": "Did the noon summary gain more?",
+  "kind": "join",
+  "labels": [
+    "Chosen summary",
+    "Vague summary",
+    "Log-ratio gap",
+    "Compute pair loss"
+  ],
+  "details": [
+    "Current/ref: 30/20",
+    "Current/ref: 10/10",
+    "ln(1.5) − ln(1)",
+    "β = 1 → loss 0.51"
+  ],
+  "caption": "The invented summaries share one prompt. Compare each with its own frozen reference, then contrast the changes. At β = 1 the positive margin gives 60% modeled preference.",
+  "steps": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "page": 4
+}

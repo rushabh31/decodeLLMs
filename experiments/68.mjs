@@ -1,10 +1,10 @@
 export default {
-  heading:'Try retrieving a memory after a delay',
-  text:"In this invented example a character wonders where to meet later. Compare a relevant plan with a recent casual greeting. The plan has 0.7 relevance, 0.4 importance, and recency that drops 0.2 per time step. The greeting arrives at every step with fixed total 1.4.\nMove the delay past the point where the plan’s bar slips below the greeting. In each state the number for the plan changes because its recency changes. The example holds its connection to the question and its importance fixed.",
+  heading:"When does a greeting outrank an older plan?",
+  text:"Add three scores for a saved plan. How closely it matches the question contributes 0.7. Importance adds 0.4. The bonus for being recent starts at 1.0, so the total is 0.7 + 0.4 + 1.0 = 2.1. The bonus falls by 0.2 each step. Compare the sum with a greeting worth 1.4. When does the plan lose its lead?",
   figure:{
     label:'Time steps passed',min:0,max:5,step:1,value:2,h:232,
-    alt:'A fixed greeting bar overtakes the shrinking bar for a planned meeting as recency decays.',
-    note:'This trace uses linear decay and invented normalized scores. The paper uses exponential recency and normalization.',
+    alt:"Only the plan’s recency changes, so its total can fall below the greeting’s.",
+    note:"Here a memory loses the same number of points each step. The other clues keep their scores.",
     draw(v,g){
       const scores=[2.1-.2*v,1.4];
       let svg=g.text(320,32,'Query: where do we meet?',25);
@@ -21,5 +21,5 @@ export default {
       return 'At step '+v+', the meeting scores '+a.toFixed(1)+' and the greeting scores 1.4. '+(a>1.4?'The meeting ranks first.':'The greeting ranks first.');
     }
   },
-  after:"A memory can lose rank as its recency fades while its relevance and importance stay the same. Retrieval weights shape which evidence reaches the character model.\nAn old event can still rank highly when it is a strong match, but only until the other scores outweigh it. A query that names the meeting location more precisely can change relevance, offering another way for the plan to return."
+  after:"After three steps the old plan scores 1.5, just ahead of 1.4. One step later it scores 1.3. The greeting now wins even though the old note still exists."
 };

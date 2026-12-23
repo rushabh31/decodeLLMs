@@ -1,0 +1,24 @@
+{
+  "title": "Which way does the force point?",
+  "kind": "join",
+  "labels": [
+    "Written rule",
+    "Cart diagram",
+    "Mixed context",
+    "Gemini reply"
+  ],
+  "details": [
+    "Right is positive",
+    "Arrow points left",
+    "Text + image + query",
+    "Force has minus sign"
+  ],
+  "caption": "Pair the arrow in the invented diagram with the written sign convention before answering. Figure 2 shows how mixed input is ordered.",
+  "steps": [
+    1,
+    1,
+    2,
+    "paper-4"
+  ],
+  "page": 4
+}

@@ -4,12 +4,12 @@
   "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
   "authors": "Carlos E. Jimenez et al.",
   "concept": "Patch evaluation",
-  "headline": "How Do We Test a Repository Repair?",
+  "headline": "Did the AI really fix the broken program?",
   "sections": [
     [
-      "Start before the maintainers fixed it",
-      "The task begins with the issue text and a checkout of the project from before its maintainers fixed the bug. A repository holds the project’s code and change history. A commit records a particular version, so checking out the earlier commit puts the evaluator and the model at the same starting point.\nThe model can now search for where the charting function handles input. It reports its proposed change as a patch, a record of which lines to replace or add. In the empty chart case, a patch could add a check before the function tries to read its first data point. The evaluator can apply the model’s patch to a copy of the original code without handing it the maintainer’s solution.\nKeeping the old commit matters because method names and file contents may have changed since then. A model given today’s version could see a repair already in place, or write an edit against code that did not exist when the issue was reported.",
-      "A historical repository state keeps the answer from being built into the task itself.",
+      "Go back to the broken chart",
+      "A repository is the project’s files and their history. Return to the saved version just before the repair. Give a coding assistant the complaint and ask for a patch, a set of edits. Every candidate starts from the same version so the comparison is fair.",
+      "“Repo” means the project files. A “patch” is the list of edits the helper suggests.",
       "flow",
       [
         "Issue",
@@ -17,15 +17,15 @@
         "Patch"
       ],
       [
-        "Read the issue as a maintainer originally encountered it.",
-        "Open the repository at the commit before the human fix.",
-        "Produce a patch that could change the old checkout."
+        "Read the report of the crash.",
+        "Open the old project before anyone fixed it.",
+        "Try the proposed edits."
       ]
     ],
     [
-      "Require the new behavior and preserve the old",
-      "A regression is a new break in behavior that used to work. The empty chart needs one kind of test, while preserving ordinary plotting needs another. The tester first calls the chart function with no data and observes a crash on the original version. Then it applies the proposed patch and makes the same call. If the chart now returns the expected empty result, that test goes from failing to passing.\nA separate test can pass a series with three real data points and check that they still appear on the chart. That one should pass both before and after the patch. If the model changed the function to return a blank chart for every input, it would fix the crash example and the second test would expose its new mistake.\nThe expected result also matters. A patch that suppresses the crash by returning an error message may fail if the documented behavior says callers should get a chart object. A test can check that requirement as well as the absence of an exception.",
-      "A patch counts as resolved only when it passes both sets under the evaluation harness.",
+      "Fix the new case and check the old ones",
+      "A test is a small program that tries an input and checks the result. An empty list should now produce an empty chart. This check must go from failing to passing. A list of real values should still draw the right bars. Losing that ability is a regression, a new fault caused by the repair.",
+      "An ordinary chart still has to work after the empty chart is fixed.",
       "fork",
       [
         "Run tests",
@@ -33,15 +33,15 @@
         "Old tests"
       ],
       [
-        "The bug-focused test must change from failing to passing.",
-        "Existing checks must continue to pass after the change.",
-        "A proposed edit needs both outcomes to resolve the task."
+        "Compare the program before and after the edit.",
+        "Check the empty list that used to cause a crash.",
+        "Run the checks that already passed before the edit."
       ]
     ],
     [
       "Find the few relevant files",
-      "An issue about an empty chart can match a help page, several renderers, and the chart’s test file. The program that actually crashes could be a general utility that assumes every collection has a first element. Finding that utility becomes part of the work when a model cannot read every file in the project at once.\nOne retrieval setup uses BM25, a word-matching ranker that gives relatively little weight to terms that occur nearly everywhere. It can put a file that mentions “empty chart” high in the list. If the implementation instead calls the case “no observations,” a related test or import can provide a better lead. The ranking supplies candidates, and the model still needs to inspect relevant code to decide where an edit belongs.\nSuppose the renderer delegates input conversion to a utility and is itself unaware of how missing collections are represented. Reading both files can reveal where to handle the case. Sending only the renderer may leave just enough context to propose a plausible but misplaced condition.",
-      "If the right file is missing, an otherwise capable model may never see the evidence needed for a good repair.",
+      "Where should the assistant look? A search for “empty chart” may find the manual while missing the code that draws bars. The paper uses a word-matching method called BM25 to rank files. In a separate test it gives the assistant the files the human repair touched. The difference helps estimate how much finding the right files matters.",
+      "A file can mention “chart” many times and still have nothing to do with the crash.",
       "search",
       [
         "Issue words",
@@ -49,15 +49,15 @@
         "Candidate"
       ],
       [
-        "Use issue words to score files for likely relevance.",
-        "Keep as many high-ranked files as the model can receive.",
-        "Generate the edit from the visible evidence, which may be incomplete."
+        "Pick useful words from the report.",
+        "Put files with more promising matches first.",
+        "Read the likely file to see if it controls the chart."
       ]
     ],
     [
       "Build tasks from issue-linked changes",
-      "The benchmark begins with merged pull requests that link to issues in selected popular Python repositories. The construction requires a runnable environment and checks that changed tests can detect the fix. Each instance keeps the pre-fix commit, the issue text, and the human change and test material for scoring. This produces tasks grounded in real changes that can be evaluated reproducibly.\nA pull request proposes changes to a repository. The benchmark uses merged pull requests associated with issues and checks that the tests can exhibit a before-and-after change. This provides one task description, a base code state, and an independent expected outcome from code maintainers.\nSome details from a real task can be messy. The issue may give an example that assumes familiarity with the project, and the applicable expectation still has to be inferred from tests and nearby code. Selecting tasks with runnable verification limits which issue types are represented.",
-      "The filter favors issues with detectable tests and reproducible setup. It cannot represent all kinds of maintenance work.",
+      "The dataset starts with real merged pull requests linked to issues in popular Python repositories. Construction selects tasks with reproducible environments and tests that detect the intended change. The evaluator retains the reference patch and test material but gives the model the issue and relevant repository context from before the maintainer fix.",
+      "A benchmark item ties an issue, base version and executable outcome together.",
       "filter",
       [
         "Pull request",
@@ -65,17 +65,17 @@
         "Changed test"
       ],
       [
-        "Link a merged pull request to the issue it addresses.",
-        "Recreate the old environment and check that tests can run.",
-        "Keep the instance when tests distinguish the prior behavior and human fix."
+        "Identify a merged issue-linked fix.",
+        "Preserve the pre-fix checkout and testing environment.",
+        "Build tests from the accepted maintenance change."
       ],
       2,
       "§2.1, Figure 2"
     ],
     [
       "Read the oracle comparison carefully",
-      "Ordinary retrieval uses a keyword scoring method called BM25. The oracle condition supplies the files the maintainers actually edited. It offers a privileged file list, while the correct code edits remain withheld from the model. A further collapsed oracle condition shows the immediate surroundings of changed lines to test how locating a decision within a large file affects results.\nAn oracle is a privileged diagnostic that gives information the model normally would not know. Knowing the list of files that the maintainers touched makes it easier to focus on the relevant parts of a large checkout. The collapsed variant goes farther by keeping nearby lines around actual edit locations. Neither reveals the exact replacement text.\nWhen an oracle improves the score, localization contributed to some failures. A model can still misunderstand an identified function, implement a mistaken rule, or produce an invalid patch. A full-repository result answers a different question than results from either privileged input.",
-      "An oracle score measures performance with additional information and should be compared with that condition clearly labeled.",
+      "BM25 uses text retrieval to locate candidate files. The file oracle supplies the list used in the reference fix, without providing the actual edits. The collapsed line oracle gives nearby lines so the model can focus on localization within those files. Each diagnostic measures behavior under more privileged input.",
+      "Compare the retrieval conditions without confusing their evidence with the solution.",
       "fork",
       [
         "File view",
@@ -83,17 +83,17 @@
         "Oracle"
       ],
       [
-        "Rank candidate files from the issue using only visible text.",
-        "Choose the files touched by the human fix in the oracle condition.",
-        "Separate the cost of finding relevant files from the code decision."
+        "Give the model files ranked by ordinary keyword retrieval.",
+        "In the oracle, supply the reference edit files.",
+        "In the line selection diagnostic, retain nearby lines around the change locations."
       ],
       5,
       "§4.1, Tables 2–3"
     ],
     [
       "Explain why a clean patch is not enough",
-      "The paper reports 2,294 full tasks from 12 repositories. In Table 5 with BM25 retrieval, Claude 3 Opus produces patches that apply on 46.56% of tasks, but resolves 3.79%. GPT-4 Turbo resolves 1.31%, and Claude 2 resolves 1.97%. The apply rate only says the patch format and targeted lines fit the checkout.\nThe denominator is all tasks in the particular evaluated run. For example, among 10,000 toy tasks, 4,656 could apply and 379 could meet all test requirements if the same proportions held. Most applicable patches would still not resolve the issue.\n“Applies” means the specified edits line up with the file versions the runner checked out. That is useful mechanically and can still change behavior in the wrong way. Testing checks the result of the edit. Compare models with the same retrieval and task split when using the table.",
-      "Even a successful run can leave untested behavior wrong. The benchmark evaluates the specified tests, not every possible input.",
+      "The original full set has 2,294 tasks from 12 repositories. In the BM25 comparison Claude 3 Opus has 46.56% apply and 3.79% resolve. Claude 2 resolves 1.97% and GPT-4 Turbo 1.31%. Applying a patch checks that its diff matches the repository. Resolving requires passing every required test.",
+      "Table 5 reports the original full-set scores for these retrieval and model conditions.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "GPT-4 Turbo"
       ],
       [
-        "Claude 3 Opus resolves 3.79% of full tasks with BM25.",
-        "Claude 2 resolves 1.97% on the full set in that setting.",
-        "GPT-4 Turbo resolves 1.31% of full tasks with BM25."
+        "Claude 3 Opus resolves 3.79%.",
+        "Claude 2 resolves 1.97%.",
+        "GPT-4 Turbo resolves 1.31%."
       ],
       6,
       "§5, Table 5"
     ],
     [
       "Understand what the benchmark measures",
-      "The authors note that a real repository forces the model to work with implementation decisions spread across files. The task label, environment, and test suite make scoring more realistic than an isolated function prompt, but still select a particular kind of issue from popular Python projects. Changes such as redesigning a library or improving a user interface may need kinds of review this harness cannot provide.\nThe benchmark’s strength comes from keeping the real file layout, problem statement, and test environment connected. It does not treat a generated patch as correct merely for resembling the merged text. Different edits can pass the same behavior checks.\nA test suite also cannot measure all properties a maintainer cares about. An acceptable solution in practice may need a clear design, readable names, or sensible performance on cases the test suite omits. The issue resolution result should be understood as a specific, repeatable evaluation rather than complete code review.",
-      "A resolved rate is useful within a named benchmark and version. It is not a general probability of success on private software projects.",
+      "A repository task may need understanding spread across files and tests. Executable checks grade more than textual resemblance to the gold patch. The benchmark’s real issues still belong to a selected set of popular Python projects and testable maintenance tasks. A redesign can need review that a binary test harness cannot offer.",
+      "The reported metric concerns resolutions under the specified test suite and environment.",
       "route",
       [
         "Old repo",
@@ -126,9 +126,9 @@
         "Boundary"
       ],
       [
-        "Evaluate a concrete issue in the historical repository state.",
-        "Interpret success through the tests supplied by benchmark construction.",
-        "Keep language, repository selection, and task style in view when generalizing."
+        "Read the repository and issue as maintenance context.",
+        "Measure the submitted code using tests rather than reference-text similarity.",
+        "Interpret successes within the task and coverage the harness defines."
       ],
       10,
       "§7, Discussion"
@@ -156,32 +156,32 @@
       "1.31%"
     ]
   ],
-  "intro": "A charting library crashes when a chart has no data. How can we tell whether a suggested code change solves that issue without breaking anything else?\nStart with a call to the charting function using an empty list. The reported crash tells you what happens today. A useful fix also needs to leave the chart working when you give it real values. SWE-bench turns real maintenance issues into experiments with those two aims in view.",
+  "intro": "A program draws a chart from a list of numbers. Give it an empty list and it crashes. How can we grade a proposed repair without requiring the exact lines a human wrote?",
   "aside": [
-    "Separate application rate from resolution",
-    "In a toy set of 100 tasks, suppose 40 patches apply and three pass all required tests. Application is 40%. Resolution is 3% across the same 100 tasks, not 3 divided by 40."
+    "What rate uses every task as the denominator?",
+    "If 40 patches apply and three resolve out of 100, the apply rate is 40% and the resolution rate is 3%. The ratio 3 ÷ 40 describes success conditional on applying, not the benchmark’s resolution metric."
   ],
-  "takeaway": "SWE-bench makes repository repair measurable by replaying real issues and testing candidate patches against desired and preserved behavior.",
+  "takeaway": "A repair has to fix the reported problem and keep the tested parts that worked before.",
   "everyday": [
-    "How would you verify a repaired appliance?",
-    "A technician fixes a toaster that burns thin slices.",
-    "Test a thin slice for the new behavior and a normal slice for regression, as the benchmark checks both kinds of behavior."
+    "How do you check a repair and the functions it should preserve?",
+    "A technician tests whether a drawer now opens when empty.",
+    "Then they test the same drawer under ordinary loading to see whether the fix also keeps normal use working."
   ],
   "tile": [
     "fork",
     [
-      "Toaster",
-      "Thin",
+      "Chart",
+      "Empty",
       "Normal"
     ],
     [
-      "Apply the repair",
-      "Test the failing case",
-      "Check normal use still works"
+      "Reproduce the empty-chart issue",
+      "Check the repaired empty chart",
+      "Retest charts with ordinary data"
     ]
   ],
   "check": [
-    "A patch fixes the empty chart test but makes a normal chart test fail. Does it resolve the instance?",
-    "No. It improves the fail-to-pass test but fails a pass-to-pass test. The protocol requires the new fix and the previously working behavior together.\nA targeted new test could be added for either kind of problem once it is known. Keep tests for previously working behavior too, because a narrowly fixed report can otherwise hide a new regression in a different input or exporter."
+    "The edit fits and the empty chart now works. What’s left to check?",
+    "Draw charts with real numbers. If an old test now fails, the change has introduced another problem."
   ]
 }

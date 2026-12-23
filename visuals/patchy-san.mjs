@@ -7,7 +7,7 @@ export default [
   value: 2,
   h: 194,
   alt: "Move a three-by-three window across an image grid. Each grid position keeps its familiar meaning relative to the center.",
-  note: "Toy grid. The same convolutional kernel is applied at every window position.",
+  note: "Toy image patch. Moving the center preserves each local offset. The graph procedure has to choose comparable roles without those coordinates.",
   draw: (v,g)=>{
  const {text,rect}=g;
  for(let i=0;i<7;i++){}
@@ -38,7 +38,7 @@ export default [
   value: 1,
   h: 218,
   alt: "Trace the center selection, rooted fields and convolution stages.",
-  note: "Schematic adaptation of the overview in Figure 2.",
+  note: "Original algorithm schematic. Selection finds patch centers on a ranked list, then the separate breadth-first and normalization procedures determine what each patch contains.",
   draw: (v,g)=>{
   const {text,rect,circle,line}=g;
   const heads=["Select", "Assemble", "Convolve"], captions=["Rank centers and keep a fixed-width sequence", "Grow and order a field around each center", "Share filter weights across the ordered fields"];
@@ -106,7 +106,7 @@ export default [
   value: 2,
   h: 240,
   alt: "Approximate throughput on the torus, random graph and Enron email graph for selected field sizes.",
-  note: "Approximate visual readings from Figure 4, rounded for display. Three of the seven graph families are shown.",
+  note: "Approximate Figure 4 rates for three of seven graph families. Check how much preparation throughput changes for larger normalized fields.",
   draw: (v,g)=>{
  const {text,rect,line}=g;
  const sizes=[5,10,20,30,40,50],names=['Torus','Random graph','Enron email'];
@@ -137,7 +137,7 @@ export default [
   value: 1,
   h: 238,
   alt: "Schematic adjacency patterns for a grid, a star, dense books-network motif and sparse random neighborhood.",
-  note: "Figure 5 pairs learned weight patterns with sampled graphs. Here small, schematic graphs illustrate the types, with hand-constructed adjacency matrices in place of measured RBM weights.",
+  note: "Figure 5 pairs learned weights with examples. The invented adjacency tables highlight a star’s common center and the relationships repeated in a grid.",
   draw: (v,g)=>{
  const {text,line,circle,rect}=g;
  const names=['Torus grid','Attachment star','Books co-purchases','Random graph'];

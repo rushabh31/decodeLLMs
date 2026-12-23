@@ -1,0 +1,22 @@
+{
+  "start": "A recipe tells you to add two eggs. You open the fridge and there are none. What instruction should come next?",
+  "change": "If the recipe says “use applesauce if there are no eggs,” you already know the next move. Otherwise you might look up substitutes, check the cupboard and choose one that works for this cake.",
+  "idea": "Anthropic’s essay calls a sequence of steps set in advance a workflow. An agent is a program that can choose its next action based on what it just found out.",
+  "question": "A recipe offers three substitutions in a fixed order. Is trying the first available one a new plan?",
+  "answer": "No. The recipe still supplies the decision rule, even though different kitchens will take different paths.",
+  "visual": [
+    "Follow the recipe",
+    "No eggs left",
+    "Choose a substitute"
+  ],
+  "why": "Some jobs always need the same steps. Others change as soon as you learn something new. How much freedom should you give a computer helper?",
+  "finding": "The authors describe how they build AI helpers. For predictable jobs, they recommend trying a simple sequence first. When the next move depends on what a tool discovers, the program can choose a step, check what happened and decide again.",
+  "limit": "This is practical advice from building systems. The bookstore below is a made-up example.",
+  "evidence": "paper-1",
+  "cues": [
+    "Could one request finish the job?",
+    "Follow the two routes out of the bookstore.",
+    "What would make the plan change?",
+    "Watch the date when the notice gets shorter."
+  ]
+}

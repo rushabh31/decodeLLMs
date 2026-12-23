@@ -1,0 +1,24 @@
+{
+  "title": "How much should the next tree add?",
+  "kind": "chain",
+  "labels": [
+    "Current estimate",
+    "Read time misses",
+    "Fit one leaf",
+    "New estimate"
+  ],
+  "details": [
+    "20 minutes each",
+    "+6 min and +4 min",
+    "10 ÷ (2 + 2) = 2.50",
+    "22.50 minutes each"
+  ],
+  "caption": "The invented bridge orders share one leaf. It adds +2.50 minutes after regularization, then the next tree trains on the remaining misses of +3.50 and +1.50 minutes.",
+  "steps": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "page": 3
+}

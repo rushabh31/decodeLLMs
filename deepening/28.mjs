@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Watch two column workers write one query gradient",
-      "text": "FlashAttention-2 parallelizes backward work across key/value columns. Each worker owns its own keys and values, but both can contribute to the derivative of a shared query row. Suppose column A contributes +0.30 and column B contributes −0.10 to one component. The query gradient should receive both contributions regardless of which worker finishes first. An **atomic add** guarantees that concurrent writers update the same total without silently losing one of the adds.\n\nWithout a safe addition, both workers could read an old value of zero, compute their updates and write back in a race, losing one result. An atomic add updates the shared value as one indivisible operation.",
+      "text": "Two backward workers contribute +0.30 and −0.10 to the same query gradient coordinate. An atomic add makes each contribution reach the total even when both workers finish at nearly the same time. The correct result is +0.20.",
       "page": 8,
       "ref": "§3.2 · Figure 2",
       "figure": {
         "label": "Gradient writes arrived",
         "alt": "Column workers contribute to the same query component while separate key/value gradients remain local.",
-        "note": "Invented gradient components. Each column worker can directly retain its own key and value gradients.",
+        "note": "The two invented scalar gradients stand in for corresponding components of larger tensors.",
         "min": 0,
         "max": 2,
         "step": 1,
@@ -31,11 +31,11 @@ export default {
         },
         readout(v){return ['The query-gradient component starts at zero.','Column A adds +0.30. It can finish its local key/value gradients independently.','Column B adds −0.10 to the same query, producing +0.20.'][v];}
       },
-      "after": "In forward, query-row blocks own independent outputs. In backward, choosing column ownership simplifies accumulation for keys and values, and the atomic updates handle the remaining overlap on queries."
+      "after": "If both workers instead read zero and store independent results, the last writer can overwrite the other’s contribution. The key/value gradients already have separate owners. The atomic operation here is for the shared query gradient."
     },
     {
       "heading": "Keep log-sum-exp as one number per row",
-      "text": "The first FlashAttention stores a row maximum and a scaled denominator. The second algorithm saves their compact combination, called **log-sum-exp**. Write ln 2 for the score whose exponential equals 2, and ln 3 for the score whose exponential equals 3. For these toy scores, the row maximum is ln 3 and the scaled sum is five thirds. Add ln 3 to ln(5/3) to get ln 5. Subtract ln 5 from each score before exponentiating and the probabilities are exactly 2/5 and 3/5.\n\nLogarithms turn multiplication into addition. Here the scaled sum five thirds has already been divided by the largest weight three, so adding its log to ln 3 recovers the log of the full denominator five.",
+      "text": "For scores ln 2 and ln 3, take maximum ln 3 and scaled sum 2/3 + 1 = 5/3. Add ln 3 + ln(5/3) to get the log-sum-exp ln 5. Subtract that one quantity from each score before exponentiating to recover 0.4 and 0.6.",
       "page": 7,
       "ref": "§3.1.2 · Algorithm 2",
       "figure": {
@@ -60,17 +60,17 @@ export default {
           ]
         ],
         "captions": [
-          "The unnormalized weights are 2 and 3 before adjusting the scale.",
-          "Dividing by the largest weight produces 0.667 and 1 on a stable scale.",
-          "Subtracting the saved log normalizer before exponentiating gives 0.4 and 0.6."
+          "The original exponentiated scores are 2 and 3.",
+          "The two weights are scaled relative to maximum ln 3.",
+          "Normalizing by the full weight 5 gives 0.4 and 0.6."
         ],
-        "note": "Toy values with rounding at display. The frames use different weight scales."
+        "note": "The invented pair illustrates the saved row log-sum-exp used to rebuild probabilities."
       },
-      "after": "One saved statistic per row supplies the denominator during backward reconstruction. It is a storage and arithmetic change, not an approximation to the output."
+      "after": "Saving one log denominator suffices for reconstructing each row’s softmax in backward. The first step’s scaling keeps numerical values near a stable reference."
     },
     {
       "heading": "Expose parallel work when batch and head counts are small",
-      "text": "The first implementation schedules work separately for each batch example and attention head. A toy batch of one with eight heads gives just eight thread blocks. Now split the query sequence into two row tiles, then four. Each tile can finish the attention output for its own query rows independently, supplying 16 or 32 blocks without changing the model’s heads.\n\nThis count shows how many tasks are available for execution. Whether the device can run them all simultaneously depends on the resources that each block requires. Very small tiles can also do more repeated reads.",
+      "text": "One example and eight heads give eight scheduled blocks in the original split. Two query row tiles per head give 16 independent pieces of work. With four row tiles there are 32 while the heads stay at eight.",
       "page": 8,
       "ref": "§3.2 · Forward parallelism",
       "figure": {
@@ -95,17 +95,17 @@ export default {
           ]
         ],
         "captions": [
-          "One tile per head creates eight independent blocks.",
-          "Two tiles per head let sixteen blocks finish outputs independently.",
-          "Four tiles per head yield thirty-two blocks while the head count stays at eight."
+          "One block per head gives eight tasks.",
+          "Two row tiles per head give 16.",
+          "Four row tiles per head give 32."
         ],
-        "note": "Toy scheduling counts. Actual throughput is limited by hardware resources, tile sizes and the work per block."
+        "note": "The counts are invented block and head counts rather than GPU occupancy measurements."
       },
-      "after": "A long sequence can force a small batch, making batch-only parallelism less useful. More row tiles help occupancy until memory capacity, scheduling overhead or arithmetic throughput becomes limiting."
+      "after": "More available work can improve device use when the initial block count is small. Hardware still limits simultaneous blocks and small tiles can repeat some loads."
     },
     {
       "heading": "Skip the causal tile that cannot see any legal key",
-      "text": "For a six-token decoder, divide queries and keys into three blocks of two. The first query block can never read positions 3–6, so the two right-hand tiles are entirely forbidden. The first diagonal tile needs to remove only the upper-right entry because position 1 cannot read position 2. An earlier tile beneath the diagonal is completely allowed. A kernel can dispatch those situations differently.\n\nFollow one query in the diagonal block. The earlier of its two positions has only one usable key in that block, and the later one has two. Thus a diagonal tile contributes three allowed comparisons.",
+      "text": "With three two-token query blocks and matching key blocks, put 3 in each diagonal tile. Its two queries can view one and two keys respectively. A fully allowed lower tile has 2 × 2 = 4 pairs, and a fully forbidden upper tile has zero.",
       "page": 6,
       "ref": "§3.1.1 · Causal masking",
       "figure": {
@@ -170,22 +170,22 @@ export default {
           ]
         ],
         "captions": [
-          "The first two queries admit three pairs in their diagonal tile.",
-          "The second block admits every earlier pair and three pairs in its own tile.",
-          "The last block completes the triangular grid. Entire tiles of zeros can be skipped."
+          "The first row block has one diagonal tile with three allowed pairs.",
+          "The middle block also reads a fully allowed earlier tile.",
+          "The last row block reads two full earlier tiles and its masked diagonal tile."
         ],
-        "note": "Counts of permitted pairs per two-by-two tile in the toy example.",
+        "note": "Each cell counts allowed pairs in a made-up two-by-two tile.",
         "rows": [
           "Q 1–2",
           "Q 3–4",
           "Q 5–6"
         ]
       },
-      "after": "Dense causal attention still has a quadratic number of allowed pairs. Dropping entire forbidden tiles saves arithmetic while keeping the exact causal softmax."
+      "after": "A scheduler can skip an entire upper tile. In a diagonal tile, each row’s position determines how many keys survive, so the kernel still needs the causal mask there."
     },
     {
       "heading": "See why a faster kernel helps more at 8k",
-      "text": "Table 1 reports training throughput for 2.7B GPT-style models at two context lengths. At 2k, FlashAttention-2 raises 189 TFLOPs/s per GPU to 205, a gain of about 8%. At 8k, it raises 175 to 225, a gain of about 29%. Use the shared units to compare the attention-heavy long case against the shorter run.\n\nThe reported ratios divide new throughput by the baseline for the same row. Comparing the 2k score directly with the 8k score would also change the amount of sequence work per sample.",
+      "text": "At 2K, the 2.7B model’s training throughput rises from 189 to 205 going from FlashAttention to FlashAttention-2. At 8K it rises from 175 to 225. The relative changes are about 8% and 29% when comparing the same context within each row.",
       "page": 12,
       "ref": "§4 · Table 1",
       "figure": {
@@ -214,13 +214,13 @@ export default {
           ]
         ],
         "captions": [
-          "The 2.7B 2k row shows a modest gain over FlashAttention-1.",
-          "The 2.7B 8k row gains fifty TFLOPs per second per GPU.",
-          "The 1.3B 8k run shows a similar fifty-unit gap on these tests."
+          "The 2.7B 2K experiment gives 149, 189 and 205 across three kernels.",
+          "The 2.7B 8K experiment gives 80, 175 and 225.",
+          "The 1.3B 8K experiment gives 72, 170 and 220."
         ],
-        "note": "Reported per-GPU TFLOPs/s on eight A100s. Model size and context are named separately in the captions."
+        "note": "Values are TFLOPs/s per GPU from Table 1 on eight A100s."
       },
-      "after": "Kernel throughput and end-to-end training throughput measure different amounts of work. The table gives model throughput, including layers that do not use attention."
+      "after": "The final frame shows the 1.3B 8K case, with 170 rising to 220. Kernel-only performance can scale differently from whole-model throughput, which includes layers without attention."
     }
   ]
 };

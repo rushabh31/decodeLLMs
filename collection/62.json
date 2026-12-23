@@ -4,13 +4,13 @@
   "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
   "authors": "Timo Schick et al.",
   "concept": "Self-supervised tool use",
-  "headline": "How does a model learn when to calculate?",
-  "intro": "The text says 18 bins each contain 27 tickets. The next line needs the total. A language model can guess the digits, or it can insert a calculator call and use the result.\nTrack who produces each part of the line in the stock report. The model has to discover which tool can help and what to ask it, while the calculator has to compute the result.",
+  "headline": "Can an AI learn when to reach for a calculator?",
+  "intro": "Now put the calculator inside the writing process. Someone has to decide when to stop writing, what to ask and when to start writing again. Which of those choices can the program learn from finished reports?",
   "sections": [
     [
-      "Treat a tool request as part of the text",
-      "A program that accepts an expression and returns a number is a tool. The model can emit special markers enclosing the tool name and a command such as calculator(18 × 27). The runtime executes the call and inserts 486 before resuming sentence generation. This converts a difficult prediction into reading a returned value and writing it in context.\nAn API, or application programming interface, is a known way for one program to pass a request to another. In this example the request contains the operation 18 × 27. The language model writes the calculator’s name and that expression using the format the surrounding software recognizes. Ordinary next-token generation pauses while the calculator program returns 486. The software places that value back into the text stream.\nThe model then predicts how to continue after seeing the tool’s result. It can say that the bins contain 486 tickets in total. The multiplication itself is outside the language model’s guesswork, although writing the correct expression is still its responsibility.",
-      "The model chooses the tool and its arguments. A separate runtime handles execution and returns plain text to the model.",
+      "How can a writer ask a calculator for help?",
+      "The writer produces a specially marked request, calculator(18 × 27). The surrounding software reads it, runs the calculation and inserts 486. The writer sees the report so far plus this new number and can write “486 tickets” in the report.",
+      "The writer supplies the calculation. The calculator does the multiplication.",
       "flow",
       [
         "18 × 27",
@@ -18,15 +18,15 @@
         "486 tickets"
       ],
       [
-        "The ongoing text specifies a total that requires multiplying two nearby numbers.",
-        "The model emits the calculator name and expression inside tool call markers.",
-        "The runtime returns four hundred eighty-six and the model continues its sentence."
+        "Read 18 groups of 27 tickets.",
+        "Ask the calculator for 18 × 27.",
+        "Put the result, 486, in the report."
       ]
     ],
     [
       "Use existing text as the answer key",
-      "During training, a passage already says “486 tickets.” The model is prompted with a few human-written examples of when to use a tool so it can propose a call before those words. After execution, compare how well it predicts the existing suffix with and without the result. If 486 becomes easier to predict, the tool call has demonstrated a use.\nThe training text already contains the later words, so the system knows what it wants each candidate call to help predict. A few demonstrations can show the model an arithmetic passage with a call placed just before the answer. It then proposes similar calls for parts of the corpus where a response might supply a useful missing detail.\nCall the continuation after an insertion point the suffix. During evaluation of the candidate, the model sees the same original prefix and is graded on the same original suffix. The comparison changes whether it receives the proposed expression and its returned value before predicting those words.",
-      "The target text is already available during training. A human need not annotate the best tool call for every passage in the corpus.",
+      "For practice, the original report already contains “486 tickets.” Show the writer a few examples of how a calculator request is written. Let it suggest places and calculations to insert. Run each suggestion and measure how likely the writer now thinks the original ending is.",
+      "During practice we have the real ending, so we can measure which hint makes it easier to predict.",
       "fork",
       [
         "Known suffix",
@@ -34,15 +34,15 @@
         "Bare text"
       ],
       [
-        "Use existing text whose later words include the true total or another fact.",
-        "Insert the calculator’s result before the suffix and score the original suffix again.",
-        "Score the same words without providing the returned number as a reference condition."
+        "Set aside the known ending, called the suffix.",
+        "Try predicting it with the calculator’s result.",
+        "Try again without help and compare."
       ]
     ],
     [
-      "Reject a call that adds nothing",
-      "A proposed tool call might ask for 18 + 27 and return 45. That could distract the model from the actual total. Even a correct call is unnecessary when the next words were already easy to predict. Toolformer keeps calls only when their returned information decreases prediction loss enough relative to alternatives. The comparison also includes the request with no result, separating informative output from hints in the command.\nImagine that reading the call “calculator for eighteen times twenty-seven” already reminds the model what operation to perform. With only this request, the model could assign more probability to the correct number because it focuses on multiplication. Adding the tool’s returned answer should improve prediction beyond that baseline for the call to qualify. The procedure also scores the suffix with no call because some requests can confuse the model.\nPrediction loss measures how surprising the actual continuation is under the model. If the result helps the model assign more probability to the real next words, the loss goes down. A cutoff requires the drop to be large enough before retaining that record for training.",
-      "Surviving calls become training examples. At deployment the model must decide from its current prefix, without seeing an answer key.",
+      "Did the calculator improve the prediction?",
+      "A request alone can be a clue. Compare three versions of the same passage. Leave it untouched, insert the request alone, then include the returned number too. The training procedure keeps the last version only when it beats both alternatives by a required margin. A wrong operation like 18 + 27 can make the correct ending harder to predict.",
+      "A correct reply can add too little useful information to earn a place.",
       "filter",
       [
         "Propose",
@@ -50,15 +50,15 @@
         "Test benefit"
       ],
       [
-        "Sample more than one potential tool call before an eligible continuation position.",
-        "Execute each candidate independently to learn what information it would actually return.",
-        "Keep only requests whose result improves prediction enough over the best comparison case."
+        "Suggest a spot where a tool could help.",
+        "Run the suggested request.",
+        "Keep the example only if the result helps enough."
       ]
     ],
     [
       "What is the exact filtering test?",
-      "The paper assigns larger weight to upcoming original tokens in the continuation loss. For one toy candidate suppose the losses are 2.0 with no call, 1.6 with the call text alone and 0.8 with its result. Compare 0.8 to the lower baseline loss 1.6. The improvement is 0.8. With a minimum required gain of 0.5 the sample passes.\nTake the two alternatives separately. The no-call path predicts the original report from ordinary context and receives loss 2.0 in the toy. The request-only path is already better at 1.6, so 1.6 is the harder baseline to beat. Give the full call a loss of 0.8. The gain is 1.6 − 0.8 = 0.8, not the 1.2 difference from the weaker baseline. Weighting the earlier original tokens more heavily focuses the test on the information needed near the call.",
-      "The filter targets usefulness for predicting the suffix. Wrong or incidental information can pass if it helps predict patterns in the text.",
+      "Toy losses are 2.0 with no call, 1.6 with bare call and 0.8 with output. The best eligible baseline is 1.6. Subtract 0.8 to get a gain of 0.8, which passes a threshold of 0.5. The actual method weights near-future continuation tokens more heavily in the loss than distant ones.",
+      "The loss is on tokens of the original continuation, not on generating the returned text.",
       [
         "bars",
         [
@@ -73,17 +73,17 @@
         "With result"
       ],
       [
-        "The modeled passage scores a toy loss of two with no call.",
-        "Writing the command alone lowers the illustrative loss to one point six.",
-        "The returned answer lowers that toy prediction loss further to zero point eight."
+        "No tool gives a toy loss of 2.0.",
+        "The bare call improves the baseline to 1.6.",
+        "The answer result lowers loss further to 0.8."
       ],
       3,
       "§2, Filtering API Calls"
     ],
     [
       "How inference resumes after the result",
-      "The model learns a sequence containing the original text plus special call markers and tool responses. At test time the runtime recognizes a potential call start, lets the model finish the command, executes it and splices in the output. The authors make calling more likely by allowing a tool token among the ten most likely next tokens and cap calls to one per input in benchmark runs.\nThe final training corpus interleaves the selected calls and their outputs with the existing text. Learning from these traces teaches the model how to express the request as well as how to continue with a returned value. It also sees many portions of text where a call was not selected. At test time there is no stored suffix available for the runtime to check. It acts on the generated marker and arguments, then allows the model to read what the external tool returns.",
-      "A single call cannot perform composed plans requiring several dependent lookups. That constraint also keeps the experiment from repeatedly calling tools forever.",
+      "At inference the generator writes through the request separator, where the tool executes and inserts its output. The runtime then hands the completed tool span back to the model. In the benchmarks the implementation can choose a tool opening marker from among the top ten next tokens and limits calls to one per input.",
+      "Tool execution changes the prefix seen by the next ordinary decoding step.",
       "loop",
       [
         "Start call",
@@ -91,17 +91,17 @@
         "Resume"
       ],
       [
-        "A tool marker selected during decoding hands control to the tool runner.",
-        "Execute the named tool on the model’s arguments and insert its textual result.",
-        "Resume language model decoding from the prefix extended with the tool output."
+        "Recognize the opening marker and complete the call.",
+        "Execute the call and append its returned text.",
+        "Continue the surrounding natural-language response."
       ],
       6,
       "§4.2, Downstream Tasks"
     ],
     [
       "Where did tools help most clearly?",
-      "Table 4 compares GPT-J variants on math datasets. On ASDiv, enabled Toolformer scores 40.4 versus 14.8 for the same model with tools disabled and 7.5 for GPT-J. On SVAMP it scores 29.4 versus 6.3 disabled. The paper uses the first generated number as its zero-shot math answer criterion, which measures end answers without requiring a verified reasoning trace.\nThe two Toolformer conditions use the same fine-tuned model and differ in whether calls can run during evaluation. Comparing those isolates the usefulness of tool access more closely than comparing the full system with the original GPT-J alone. On the math benchmark, a better score measures more correct final numbers under the study’s extraction rule. For an actual report, check that the expression and units match the user’s request and that the model copies the returned value accurately.",
-      "The calculator only helps when called with an appropriate expression. Success reflects tool choice, argument generation and use of the returned value.",
+      "ASDiv gives 7.5 for original GPT-J, 14.8 for Toolformer with calls disabled and 40.4 with them enabled. SVAMP gives 6.3 and 29.4 for the two Toolformer conditions. The zero-shot arithmetic grading checks the first number or the first number after the equals sign in an equation, so these scores concern the result rather than whether each reasoning step was valid.",
+      "Compare with and without calls within Toolformer to see the effect of the enabled path.",
       [
         "bars",
         [
@@ -116,17 +116,17 @@
         "Enabled"
       ],
       [
-        "The unmodified GPT-J baseline scores seven point five on the ASDiv benchmark.",
-        "The fine-tuned Toolformer with tools disabled scores fourteen point eight on ASDiv.",
-        "Toolformer with tools enabled scores forty point four under the same protocol."
+        "Original GPT-J scores 7.5 on ASDiv.",
+        "Toolformer with the tools off scores 14.8.",
+        "Enabling tools raises the score to 40.4."
       ],
       6,
       "§4.2.2, Table 4"
     ],
     [
       "When does more capable tool use emerge?",
-      "Figure 4 compares models over a range of sizes, with tool calls enabled and disabled. Very small models show limited gains for most tools in the experiment. Larger ones can both predict the base text better and make better requests. This dependence matters because the same model is used to propose candidate calls and to learn from selected examples.\nA small model can fail before any calculator run if it chooses addition or does not place a call near the total. It may also use the right operation but copy the result incorrectly into the report. The authors compare several model sizes to see when this whole sequence begins to improve on generating alone. The measured ability therefore depends on the interfaces, examples, domains and output criteria in the study as well as on the model’s ability to produce valid requests.",
-      "The paper covers specific text-to-text tools and model families. A model choosing among a few known APIs may struggle with unseen interfaces or multi-step plans.",
+      "A small predictor can fail to find a useful insertion point or ask the calculator for the wrong operation. Figure 4 follows several sizes with and without calls, showing gains for most tools appearing more clearly among larger models in that study. A useful runtime matters only when the requesting model supplies a promising call.",
+      "The same model helps construct its tool-training data and later learns from the selected examples.",
       "grid",
       [
         "Small LM",
@@ -134,19 +134,19 @@
         "Tool benefit"
       ],
       [
-        "Compare baseline generations across model sizes using the same evaluation criteria.",
-        "Let each size learn from its own tool-annotated text under the experimental setup.",
-        "Measure the gap between enabling and disabling tools within a model size."
+        "Measure the baseline without tool access.",
+        "Enable calls for the same model size.",
+        "Compare the effect across sizes and tool types."
       ],
       9,
       "§4.4, Figure 4"
     ]
   ],
   "aside": [
-    "Why compare with the call text alone?",
-    "The expression may already strongly hint at the next words. Requiring improvement over the better of no call and bare call makes helpfulness depend on actually giving the model the returned result."
+    "Why is the bare request a baseline?",
+    "The command itself can hint at the continuation, even without a returned fact. Requiring a lower loss than both no call and the request alone measures the additional benefit of actually inserting the result."
   ],
-  "takeaway": "Toolformer learns when and how to call tools by retaining returned results that improve prediction of existing text.",
+  "takeaway": "Toolformer practises asking for help where the returned information improves its next prediction.",
   "evidence": [
     [
       "Metric",
@@ -175,9 +175,9 @@
     ]
   ],
   "everyday": [
-    "Would you interrupt a stock count to use a calculator?",
-    "A worker reads a packing list and stops to multiply bins by tickets per bin. The calculator improves the total they then write down.",
-    "The interruption is a tool call. Its value is the useful number it returns for the next part of the job."
+    "How does a clerk get a ticket total without guessing?",
+    "The clerk writes down 18 bins times 27 tickets and gives the arithmetic to a calculator.",
+    "The displayed result goes back into the report, while the calculator never has to write the rest of the sentence."
   ],
   "tile": [
     "flow",
@@ -187,13 +187,13 @@
       "Total"
     ],
     [
-      "Read the packing counts",
-      "Check the multiplication",
-      "Finish writing the total"
+      "Read the stock report’s numbers",
+      "Send the expression to a calculator",
+      "Write the returned total"
     ]
   ],
   "check": [
-    "The call text makes the next words easier, but its returned answer does not help further. Should Toolformer keep that sample?",
-    "No. The comparison uses the better baseline, including the call text without a result. The returned information must lower loss by at least the filtering threshold.\nSuppose the plain report gives loss 2.0, the tool request alone gives 1.2 and adding its result also gives 1.2. The request improved the prompt, but running the tool gained zero beyond the request. The procedure excludes that sample since the model did not demonstrate extra value from the returned information."
+    "The calculator says 486, but the writer already expects that number. Does the example always stay?",
+    "No. If getting 486 barely changes the prediction, the request may teach too little to keep."
   ]
 }

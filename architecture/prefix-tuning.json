@@ -1,0 +1,24 @@
+{
+  "title": "What reaches the frozen generator before the first field?",
+  "kind": "join",
+  "labels": [
+    "Learned prefix",
+    "Café record",
+    "Frozen generator",
+    "Listing"
+  ],
+  "details": [
+    "Virtual layer slots",
+    "Nori Café, noodles",
+    "Attends to both",
+    "One-line description"
+  ],
+  "caption": "The invented café record stays ordinary text. Learned virtual activations enter the attention context before the record and influence output without appearing as words in the listing.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 4
+}

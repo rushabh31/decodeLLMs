@@ -1,0 +1,24 @@
+{
+  "title": "What does a forward warp get to finish by itself?",
+  "kind": "compare",
+  "labels": [
+    "Split keys",
+    "Shared reduction",
+    "Split queries",
+    "One row output"
+  ],
+  "details": [
+    "Warps own columns",
+    "Combine partial rows",
+    "Warps own rows",
+    "Normalize locally"
+  ],
+  "caption": "Read the same invented attention tile two ways. Split-K needs partial results for a query to meet again. Split-Q gives that entire row to one forward warp so it can finish locally.",
+  "steps": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "page": 9
+}

@@ -1,0 +1,22 @@
+{
+  "start": "A friend asks when the pool opens. You look at a notice and reply, “At ten, and towels are free.” How could your friend check that answer?",
+  "change": "Underline each promise separately. The notice says “Open from ten” and says nothing about towels. You can point to evidence for one of your two claims. Now imagine the notice also lists a phone number. Giving that number alone would be accurate but unhelpful.",
+  "idea": "Ragas checks the work of a program that looks up information and writes a reply. It separates three questions. Did it find useful material? Does the reply use that evidence faithfully? Did it answer what you asked?",
+  "question": "If the notice says towels are free and you reply only “Towels are free,” which check fails?",
+  "answer": "You have evidence, but your friend still needs the opening time. The reply would score poorly for answering the question.",
+  "visual": [
+    "Pool opens at ten",
+    "Two promises",
+    "One has evidence"
+  ],
+  "why": "When an AI answer disappoints you, should you fix how it looks things up or how it uses what it found? A single grade for the whole answer won’t tell you.",
+  "finding": "The researchers asked people and Ragas to choose between pairs of answers or sources. On their Wikipedia test, Ragas agreed with people 95% of the time about which answer had better support, but only 70% about which set of sources was more useful.",
+  "limit": "That 95% measures agreement with readers. It can’t tell you whether any particular answer is true.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the promise the notice never made.",
+    "Work backwards from the reply.",
+    "How many lines helped?",
+    "Add two notes. Did the answer get worse?"
+  ]
+}

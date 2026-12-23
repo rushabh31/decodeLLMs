@@ -1,0 +1,24 @@
+{
+  "title": "How does “third base” reach “play”?",
+  "kind": "join",
+  "labels": [
+    "Forward state",
+    "Backward state",
+    "Join at “play”",
+    "Mix the layers"
+  ],
+  "details": [
+    "“ended with a play”",
+    "“base third at play”",
+    "[0.3, 0.9] in toy row",
+    "0.76 in toy entry"
+  ],
+  "caption": "Each direction stops at the same occurrence. Join their states side by side per layer, then blend layer rows and the spelling row using task-specific weights. The numbers are invented.",
+  "steps": [
+    2,
+    2,
+    3,
+    4
+  ],
+  "page": 4
+}

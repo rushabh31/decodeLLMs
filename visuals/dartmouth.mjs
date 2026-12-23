@@ -100,6 +100,6 @@ export default [
         +text(294,207,24+3*v+' checks with fallback',22,'#6746ce',650,'start')
     },
     readout(v){return 'The one-room rule misses '+v+' of eight requests. With fallback all eight succeed, and the worst-case total rises from 24 to '+(24+3*v)+' checks.'},
-    note:'Teaching experiment, not a result of the 1955 proposal. Each room has three shelves, the checker is reliable and the book is in one of the two rooms.'
+    note:"Invented search test inspired by topics 5 and 7. Every failed reading-room search can trigger up to three more checks in the workroom. Compare success counts and worst-case work."
   }
 ]

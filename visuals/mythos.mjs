@@ -38,7 +38,7 @@ export default [
   value: 1,
   h: 162,
   alt: "Compare three distinct meanings of model transparency.",
-  note: "Schematic comparison of §3.1.",
+  note: "Teaching comparison for §3.1. Separate tracing a result, interpreting a component and reasoning about the training algorithm.",
   draw: (v,g)=>{
   const {text,rect,line,circle}=g;
   const heads=[

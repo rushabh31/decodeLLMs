@@ -1,10 +1,10 @@
 export default {
-  heading:'Try dividing six attempts between starts and revisions',
-  text:'Choose how many of six generation calls begin independent drafts of the same frame problem. Split the other calls as evenly as possible into revisions. The blue and violet marks show the budget, without claiming a model accuracy.\nThe first marker on a row is a draft from the original question. Each connected marker is a revision that can read the previous attempt in its own row. Compare three two-call chains with one six-call chain. Both use six calls in the toy, but new starting points appear in different places.',
+  heading:"How many of six calls should restart?",
+  text:"Choose how many of the six calls start from a blank page. The remaining calls go to revising those starts as evenly as possible. Three starts leave three revisions, one each. One start gets all five later calls. Compare the number of distinct ideas with how much work you can do on each.",
   figure:{
     label:'Independent starts',min:1,max:6,step:1,value:3,h:310,
-    alt:'Six circles are redistributed across parallel draft chains with smaller linked markers for revisions.',
-    note:'The paper measures answer quality for different parallel and sequential splits. This experiment holds the number of generated candidates fixed.',
+    alt:"The schedule redistributes six generation calls across more or fewer starting paths.",
+    note:"One marker is a call, not a measured amount of compute or accuracy.",
     draw(v,g){
       let svg=g.text(320,28,'Six generation calls',25);
       const q=Math.floor(6/v),extra=6%v;
@@ -19,7 +19,7 @@ export default {
       }
       return svg+g.text(320,297,'Blue starts  ·  Violet revisions',23);
     },
-    readout(v){const q=Math.floor(6/v),extra=6%v;return v+' starts and '+(6-v)+' revisions. '+(extra?'The first '+extra+' draft'+(extra===1?' gets':'s get')+' an extra generation call.':'Each draft chain gets '+q+' call'+(q===1?'':'s')+'.');}
+    readout(v){const q=Math.floor(6/v),extra=6%v;return v+(v===1?' start':' starts')+' and '+(6-v)+(6-v===1?' revision. ':' revisions. ')+(extra?'The first '+extra+' draft'+(extra===1?' gets':'s get')+' an extra generation call.':'Each draft chain gets '+q+' call'+(q===1?'':'s')+'.');}
   },
-  after:'More starts buy more chances to try an approach before any draft is refined. More revisions buy more chances to repair something already on the page.\nIndependent calls can often run together, while a revision needs its previous draft to arrive first. Equal candidate counts do not ensure equal elapsed time or equal token totals. To select a real recipe you would also need to compare answer quality and all the computation used by the verifier.'
+  after:"Three starts give three ideas and one revision of each. One start gives only one initial idea and five revisions. Neither allocation can guarantee the best answer."
 };

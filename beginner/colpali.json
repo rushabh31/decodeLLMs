@@ -1,0 +1,22 @@
+{
+  "start": "A teacher hands you a stack of expense reports. You need the amount spent on travel in 2024. One page has “travel” down the side and years across the top.",
+  "change": "First find a page with both clues. On that page, put one finger on “travel” and one on “2024.” Follow the row and column until your fingers meet. That cell is where you should read the amount.",
+  "idea": "ColPali tackles the first part, finding likely pages. It searches pictures of documents so that clues like the position of a heading can survive. You still need to read the right cell.",
+  "question": "Does a page with “travel” in one table and “2024” in a different table prove you have the answer?",
+  "answer": "No. The page can match both search words even when those words describe different expenses.",
+  "visual": [
+    "Find travel",
+    "Find the year 2024",
+    "Read where they meet"
+  ],
+  "why": "Copy a table into one long line of text and you can lose track of which number belongs to which year. Could a computer search the page by looking at it?",
+  "finding": "The team let ColPali match different parts of a question to different spots on a page. On a test rewarding useful pages near the top of search results, it scored 81.3. A system that used one summary per page scored 58.8.",
+  "limit": "That score grades the order of the pages. It says nothing about whether a reader copied the right amount from the table.",
+  "evidence": "paper-3",
+  "cues": [
+    "What would vanish if you copied only the words?",
+    "Let each word find its own best match.",
+    "What still needs checking after the search?",
+    "When does the heading beat the row label?"
+  ]
+}

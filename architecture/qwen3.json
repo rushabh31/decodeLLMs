@@ -1,0 +1,24 @@
+{
+  "title": "Where do the direct and thinking modes diverge?",
+  "kind": "choice",
+  "labels": [
+    "Formatted request",
+    "Direct mode",
+    "Thinking mode",
+    "Final response"
+  ],
+  "details": [
+    "One Qwen3 checkpoint",
+    "Empty work section",
+    "Draft, check, revise",
+    "Answer the request"
+  ],
+  "caption": "The invented location and rota requests demonstrate different uses of the same decoder. Mode cues determine whether the model writes work before the answer, while a thinking budget can close that section.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 9
+}

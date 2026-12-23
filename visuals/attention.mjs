@@ -28,7 +28,7 @@ export default [
       const p=d=>(100/(1+Math.exp(-v/d))).toFixed(3)
       return 'First key with no scaling, '+p(1)+'%. After dividing by 8, '+p(8)+'%. '+(v===0?'Both keys tie.':'The second key keeps more weight after scaling.')
     },
-    note:'Figure 2, left. This two-key exercise isolates the scaling step before softmax. Compare 8 and 9 on each curve. Rounded values near 100% can conceal tiny changes.'
+    note:"Toy two-key exercise for Figure 2 and Equation 1. From raw score 8 to 9, compare how far the scaled and unscaled weights move. The unscaled values round to almost 100%."
   },
   {
     section: 3, refs: [['1',3]],
@@ -68,7 +68,7 @@ export default [
       'Masked self-attention. The second decoder row sees the start marker and “Neue”. Crosses mark future inputs.',
       'Cross-attention. The second German query can use all six English keys, including “difficult”.'
     ][v-1],
-    note:'Figure 1, redrawn around the three routes. Read upward. Shortcuts wrap each operation. The grid uses our six English and four decoder inputs. The embedding, normalization and output steps are omitted here.'
+    note:"Figure 1 opened around its three attention routes. The six English and four German inputs show where the query, key and value rows come from. The mask changes across routes."
   },
   {
     section: 3, refs: [['2',4]],
@@ -94,7 +94,7 @@ export default [
         +rect(41,242,558,46,'#c8f2e6',9)+text(320,273,'One output row with 512 entries',23,'#006d63')
     },
     readout:v=>'Head '+v+' contributes entries '+((v-1)*64+1)+' through '+v*64+' before the output projection. After mixing, any output entry can use this head.',
-    note:'Figure 2, right. Track one query through eight heads. Each uses its own query, key and value projections. The strips show coordinate counts, with no claim that a real head has one fixed job.'
+    note:"Figure 2 opened at its eight head outputs. The 64-number strips are joined before the projection. The highlight tracks a coordinate block without naming a role for the learned head."
   },
   {
     section:4, refs:[],
@@ -124,7 +124,7 @@ export default [
       const a=Math.max(0,1-v)
       return 'The second signal, '+(1-v)+', becomes '+a+'. After the shortcut, the row is ['+(2*v+1-a)+', '+v+'] before normalization.'
     },
-    note:'Worked example for Equation 2. The black tick is zero. Move the first input past 1 to see the middle signal switch off. The two panels use the same scale.'
+    note:"Invented values for Equation 2. At first coordinate 1 the middle signal reaches the ReLU boundary. Keep the input, expanded and output rows distinct."
   },
   {
     section:7,refs:[],
@@ -153,7 +153,7 @@ export default [
       const l=-Math.log(v/100),s=.9*l-.1*Math.log((100-v)/200)
       return 'Single answer loss '+l.toFixed(3)+'. Smoothed loss '+s.toFixed(3)+'. Each alternative gets '+(100-v)/2+'%.'
     },
-    note:'Toy vocabulary, following §5.4. Both curves use the same prediction. The shaded region starts at the 90% target for “das”. Compare the two losses at 90% and 99%.'
+    note:"Invented vocabulary for §5.4. Compare the losses at 90% and 99%, when the hard label still favors added confidence and the smoothed target prefers its specified proportions."
   },
   {
     section:9, refs:[],
@@ -182,7 +182,7 @@ export default [
       const best=v<23?'Transformer base leads at 27.3 BLEU.':'Transformer big leads at 28.4 BLEU.'
       return count+' of 6 systems fit the budget. '+best
     },
-    note:'Selected systems on the German test in Table 2. Move the line to admit more training work. The larger dot marks the highest score within budget. The paper estimated training cost and did not hold every other factor fixed.'
+    note:"Selected Table 2 English–German comparisons. The largest dot is the highest-BLEU system within the displayed estimated training budget. Systems differ beyond compute."
   },
   {
     section:10,refs:[],
@@ -206,7 +206,7 @@ export default [
       const n=[1,4,8,16,32][v-1]
       return n+(n===1?' head of width ':' heads of width ')+512/n+' scored '+[24.9,25.5,25.8,25.8,25.4][v-1]+' BLEU. '+(v===3||v===4?'Eight and sixteen tied in these runs.':'The best tested score was 25.8.')
     },
-    note:'Table 3(A), including the base setting. The five positions are five experiments. Each time the head count changes, the width available to each head changes too.'
+    note:"Five reported settings from Table 3(A). Changes in the number of heads also change the width of each one."
   },
   {
     section:11,refs:[],
@@ -244,7 +244,7 @@ export default [
       '“Matter” belongs to the verb phrase.','Close VP. The sentence still needs a final bracket.',
       'Every opening bracket has a matching close. The full tree is complete.'
     ][v],
-    note:'A toy serialization of the tree in §6.3’s task. Each opening bracket and its label count as one symbol. The stack is a reading aid. The paper does not add a stack to the Transformer.'
+    note:"Invented bracket sequence for §6.3’s parsing task. The stack shows a reader which groups remain open and is not an extra Transformer component."
   },
   {
     section:12,refs:[['3',13]],
@@ -271,7 +271,7 @@ export default [
         +text(320,257,(v<6?'No direct links to the ending':v===6?'“More” is now in reach':'Both words are in reach'),22,'#4935a0')
     },
     readout:v=>v<6?'The hypothetical window ends at “'+['','the','registration','or','voting','process'][v]+'”. Reaching either clue would need more layers.':v===6?'“More” is available, but “difficult” is one position too far.':'“Making” can reach both “more” and “difficult” in one layer.',
-    note:'Figure 3 shows long links from “making” in encoder layer five. The shrinking local window is our counterfactual experiment. The authors used full attention. Lines show selected links without reporting numerical weights.'
+    note:"Figure 3 is the reference for long connections. The adjustable local window is invented. Selected links mark routes without reporting their exact weights."
   },
   {
     section:12,refs:[['4',14]],
@@ -294,7 +294,7 @@ export default [
         +text(320,265,(2*p).toFixed(2)+'  +  '+(6*(1-p)).toFixed(2)+'  =  '+(6-4*p).toFixed(2),26,'#4935a0')
     },
     readout:v=>'“Law” contributes '+(2*v/100).toFixed(2)+' and “application” contributes '+(6*(1-v/100)).toFixed(2)+'. Together they give '+(6-4*v/100).toFixed(2)+' in this coordinate.',
-    note:'Figure 4 isolates the “its” query for heads 5 and 6. This exercise combines the two salient targets in a fictional single head. The shares and values are invented. A strong link alone cannot establish what the model inferred.'
+    note:"Figure 4 shows separate “its” queries for heads 5 and 6. The slider combines two visible targets into one invented head with hand-picked values. A high share alone does not reveal the delivered information."
   },
   {
     section:12,refs:[['5',15]],
@@ -328,7 +328,7 @@ export default [
       const q=['this','is','what','we','are'][v-1]
       return 'From “'+q+'”, '+(v<=3?'one prominent link goes to “what” in the first head and “missing” in the second.':'both heads have a prominent link to “missing”.')
     },
-    note:'Figure 5 compares two other heads in layer five. These are selected visible connections in the same six-word excerpt, redrawn without exact weights. Agreement on one query need not extend to the next.'
+    note:"Selected patterns after Figure 5. Compare how two heads in the same encoder layer use the same candidate positions differently. The redraw omits exact weights."
   },
   {
     section:3, refs:[], label:'Projection and output entry',min:1,max:6,step:1,value:1,h:353,
@@ -362,6 +362,6 @@ export default [
       const k=Math.floor((v-1)/2),j=(v-1)%2
       return ['Query','Key','Value'][k]+' entry '+(j+1)+' is '+[2,0,1,2,2,0][v-1]+'. The input stays [1, 2] while the selected column changes.'
     },
-    note:'A separate two-entry illustration of the learned projections in §3.2.2. In the base model each input has 512 entries and each projection has 64 output columns.'
+    note:"Separate two-entry toy calculation for §3.2.2. Follow a single matrix column at each stop. The base model has 512 input coordinates and 64 columns in each of these three head projections."
   }
 ]

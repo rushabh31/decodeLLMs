@@ -23,7 +23,7 @@ export default [
       const m=Math.min(...a.map(([x,y])=>Math.abs((x-320)*Math.cos(r)+(y-124)*Math.sin(r))))
       return 'At '+v+' degrees, the closest sample is '+(m/20).toFixed(2)+' toy units away.'
     },
-    note:'Toy geometry redrawing the margin construction of Figure 2. An outside ring marks any sample limiting the band for the chosen line.'
+    note:"Toy demonstration of Figure 2’s geometry. The margin width is measured perpendicular to the separator. Try tilting far enough to move the limiting point."
   },
   {
     section:2,refs:[['5',14]],label:'Quadratic shape',min:1,max:2,step:1,value:1,h:249,
@@ -44,7 +44,7 @@ export default [
         +text(320,233,v===1?'One enclosed region':'Two branches bound the center region',22)
     },
     readout(v) {return v===1?'The oval encloses most points of one class. An error is still possible on either side.':'The two curves separate a central region from two outer regions. A degree-two rule can split space this way.'},
-    note:'Schematic reinterpretation of Figure 5’s two shapes. Outside rings mark illustrative support points and crosses mark illustrative mistakes. The coordinates are invented.'
+    note:"Invented coordinates following Figure 5’s two example shapes. The rings mark illustrative support points. Follow how changing the decision curve changes which grains are close to it."
   },
   {
     section:3,refs:[['1',2],['3',5],['4',6]],label:'Network view',min:1,max:3,step:1,value:1,h:236,
@@ -67,7 +67,7 @@ export default [
         +text(320,184,v===2?'Compare with support vectors in feature space':'Compute those same comparisons directly',22,'#6746ce')
     },
     readout(v) {return ['Figure 1 shows learned weighted connections through hidden layers.','Figure 3 first maps the new point and support vectors into the expanded feature space.','Figure 4 replaces explicit expansion with kernel comparisons. The weighted sum gives the same score.'][v-1]},
-    note:'Schematic redraw of Figures 1, 3 and 4. The first view conveys connectivity. The other two describe the same decision rule.'
+    note:"Schematic views based on Figures 1, 3 and 4. The two decision diagrams reach a signed vote via the same comparisons, with different groupings of the calculation."
   },
   {
     section:4,refs:[],label:'Second coordinate of grain u',min:0,max:5,step:1,value:1,h:220,
@@ -85,7 +85,7 @@ export default [
         +text(320,202,'Add 1, then square',23)
     },
     readout(v) {return 'The dot product is '+(v+2)+'. The squared polynomial kernel is '+((v+3)**2)+', the same as the expanded six-number dot product.'},
-    note:'Teaching calculation with the degree-two kernel from Equation 39.'
+    note:"Toy grain vectors for Equation 39. Every move changes both the short comparison and the corresponding six-coordinate dot product by the same amount."
   },
   {
     section:5,refs:[['6',15],['7',17],['8',18]],label:'Digit panel',min:1,max:3,step:1,value:1,h:245,
@@ -110,7 +110,7 @@ export default [
         +text(320,227,v===3?'These are mistakes of the digit-one classifier.':'The label describes what the writer intended.',21)
     },
     readout(v) {return ['Figure 6 shows varied handwriting in the USPS examples.','Figure 7’s training mistakes have labels 4, 4, 8 and 5, even though the marks are difficult to read.','Figure 8 gives 14 mistakes for the digit-one classifier. A mislabeled response to a six or nine is a false positive. Missing a true one is a false negative.'][v-1]},
-    note:'Original sketch reconstructions, not the original bitmap measurements. Figure 8 contains more examples than this selected strip.'
+    note:"Illustrations after Figures 6–8. The selected sketches show the kinds of digits compared in the paper, with fewer examples than Figure 8 and invented pixels."
   },
   {
     section:5,refs:[['9',18]],label:'Benchmark classifier to highlight',min:1,max:5,step:1,value:5,h:274,
@@ -127,7 +127,7 @@ export default [
         }).join('')
     },
     readout(v) {const a=[['Linear classifier',8.4],['3-nearest neighbors',2.4],['LeNet1',1.7],['LeNet4',1.1],['Support-vector network',1.1]][v-1];return a[0]+' recorded '+a[1].toFixed(1)+'% test error.'},
-    note:'Measured NIST results from Figure 9, redrawn without the leading bar’s axis break. This task and data differ from USPS.'
+    note:"Measured results in Figure 9 with a common continuous axis. Compare classifiers on this NIST test. The separate USPS study uses other data."
   },
   {
     section:3,refs:[],h:247,label:'New point on the measurement line',min:0,max:8,step:1,value:5,
@@ -143,6 +143,6 @@ export default [
         +text(320,231,'Sum '+(b-a).toFixed(2),25,'#6746ce')
     },
     readout(v){const a=Math.exp(-((v-2)**2)/4),b=Math.exp(-((v-6)**2)/4);return 'The signed sum is '+(b-a).toFixed(2)+'. '+(v===4?'The toy score lies on the boundary.':v<4?'The score predicts healthy.':'The score predicts damaged.')},
-    note:'Toy radial-basis comparison with support points at 2 and 6, coefficients of equal magnitude, and bias zero. Fitted classifiers may have many support vectors and unequal coefficients.'
+    note:"Toy radial scores use support points at 2 and 6 and bias zero. The equal and opposite contributions cancel at 4."
   }
 ]

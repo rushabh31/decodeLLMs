@@ -1,0 +1,24 @@
+{
+  "title": "How does a decoder read a café photo?",
+  "kind": "join",
+  "labels": [
+    "Image features",
+    "Question tokens",
+    "Vicuna decoder",
+    "Assistant reply"
+  ],
+  "details": [
+    "CLIP · project width",
+    "Where is the bike?",
+    "Read both inputs",
+    "Against the window"
+  ],
+  "caption": "In this invented exchange, CLIP features are projected into the decoder width before they join the question. The answer is supervised at its own positions.",
+  "steps": [
+    3,
+    1,
+    4,
+    "paper-1"
+  ],
+  "page": 4
+}

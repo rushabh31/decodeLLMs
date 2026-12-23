@@ -4,12 +4,12 @@ export default {
   authors: "Mathias Niepert et al.",
   source: "https://arxiv.org/abs/1605.05273v4",
   year: 2016,
-  intro: "Two wiring diagrams show the same local pattern in different places. How can a convolution recognize it when a graph has no fixed left or right?",
+  intro: "A filter on an image can look one square above the center. A cable network has no agreed “above” when different people draw it. PATCHY-SAN builds lists that keep useful positions by looking at the cables themselves.",
   sections: [
 {
-  heading: "A cable diagram has no top-left corner",
-  text: "A technician wants a model to spot wiring patterns in a network. An image model can inspect a square around a pixel, with a neighbor above and another to its left. Cables connect devices without giving them such an order. PATCHY-SAN turns a small region around each selected device into a consistently ordered field so a convolution can read it.",
-  after:"Slide the window across the grid. Each square inside the window has a job. A filter looking for a dark pixel above a bright one can use the same two positions wherever the window lands. Applying one list of weights repeatedly in this way is a **convolution**.\nNow take a cable diagram and move a device from the left of the page to the right without reconnecting any cables. The network still works exactly as before. Any detector that treated “on the left” as important would have changed its mind for the wrong reason.\nThe paper calls the devices **nodes** and their connections **edges**. The patch is a small view of nodes and edges around a chosen center. We need a rule for its slots that survives a redrawing.",
+  heading: "What makes a window reproducible?",
+  text: "Put a small window over a picture. “Upper left” means the same offset after we move that window. In a cable drawing, redrawing a device on the right changes its place on paper without changing any connections. PATCHY-SAN picks some starting devices, with one point called a node for each, and builds a nearby group around each. It fits the group to a fixed number of positions and puts the devices in order using the links. That ordered patch gives a learned filter a consistent list to read. A filter is a check the program applies in the same way to several patches.",
+  after:"A node is a device in the toy, and an edge is its cable. Graph extraction needs to give their local pattern a consistent ordering.",
   figure: {
   label: "Grid window center",
   min: 1,
@@ -18,7 +18,7 @@ export default {
   value: 2,
   h: 194,
   alt: "Move a three-by-three window across an image grid. Each grid position keeps its familiar meaning relative to the center.",
-  note: "Toy grid. The same convolutional kernel is applied at every window position.",
+  note: "Invented pixel grid. A convolution uses the same ordered weights at each position.",
   draw: (v,g)=>{
  const {text,rect}=g;
 
@@ -32,13 +32,13 @@ export default {
  +text(495,76,'Same 3 × 3 layout',24,'#202238',700)+text(495,120,'Different center',22,'#6141c8',700);
 
 },
-  readout: v=>("The center is now column "+(v+1)+". Relative slots such as left and above still have a fixed meaning.")
+  readout: v=>("The center is now column "+(v+1)+". The left slot is still one square left of the center. The top slot is still one square above it.")
 }
 },
 {
-  heading: "Choose which devices get a patch",
-  text: "Start with a proposed ordering of devices based on their structural roles. Read along that list with a fixed **stride**, which is how many entries the procedure advances before taking the next center. The paper selects a fixed number of centers and pads a graph that has too few. Choosing centers determines which regions get a direct view.",
-  after:"Imagine a list of six devices ranked by how many cables each has, with a rule to settle ties. Suppose the network expects three patches. A stride of one takes entries 1, 2 and 3. A stride of two takes 1, 3 and 5. The moves happen on the ranked list, so taking two steps here need not mean traveling two cables.\nA device can still appear in a patch built around a different center. Two neighboring centers may even see many of the same devices. That overlap is familiar from the grid, where adjacent windows reuse most of their pixels.",
+  heading: "Which nodes become centers?",
+  text: "First rank six devices using a rule about their links. Moving one entry down the list at a time means that three patch centers are numbers 1, 2 and 3. Take steps of two and you get 1, 3 and 5. The number of entries you move along each time is the **stride**. Those steps go down the chosen list. When the graph cannot supply enough patches, blank slots can keep the count fixed.",
+  after:"A device can be part of a neighborhood even if it never becomes the center of one. Two neighborhoods can include the same device.",
   figure: {
   label: "Center selected",
   min: 1,
@@ -47,7 +47,7 @@ export default {
   value: 1,
   h: 218,
   alt: "A ranked sequence supplies the centers for repeated patch extraction.",
-  note: "Schematic selection stage in Algorithm 1. The ranking is computed from graph structure.",
+  note: "Invented center sequence for Algorithm 1. Structural ranking and stride determine the centers.",
   draw: (v,g)=>{
   const {text,rect,circle,line}=g;
   const heads=["First center", "Next center", "Last center"], captions=["Build a neighborhood around H", "Advance by the chosen stride", "Keep a fixed number of fields"];
@@ -65,8 +65,8 @@ export default {
 }
 },
 {
-  heading: "Grow, order and trim the neighborhood",
-  text: "Start a field at H. Add devices one connection away, then two connections away if more slots are needed. In the toy graph, A and B are one step away and C attaches to A at distance two.\nIf a distance band produces more candidates than slots, keep the nearer ones first and use a structural ranking within a tie. A graph with too few reachable devices gets empty positions.",
+  heading: "What fills the slots around H?",
+  text: "Keep H at the first slot. A and B lie one edge away, while C lies two away through A. With two slots, A wins the tie by the chosen ordering. With three, B joins. Four can include C. A fifth asks for another reachable node, so it gets a disconnected zero.\nThe output retains real edges among the selected nodes. It provides one ordered list of node attributes and a matching square array of edge attributes.",
   figure: {
   label: "Receptive field size",
   min: 2,
@@ -75,7 +75,7 @@ export default {
   value: 3,
   h: 208,
   alt: "A rooted cable graph grows a neighborhood, then keeps exactly the requested number of slots with cropping or a dummy.",
-  note: "Toy graph. Rank by distance first, then by a predetermined structural ordering for equal distances. PATCHY-SAN adds disconnected zeros when a component is too small.",
+  note: "Toy receptive field. Distance sets the main ranking and a structural label breaks ties within a band.",
   draw: (v,g)=>{
  const {text,rect,circle,line}=g;
  const nodes=[[141,93,'H'],[65,49,'A'],[221,53,'B'],[45,134,'C']];
@@ -95,16 +95,16 @@ export default {
 },
   readout: v=>v===5?"Four real nodes and one disconnected padding slot.":v+" real nodes, including the root."
 },
-  after: "The paper preserves the selected links between kept devices. Node readings go into ordered positions and link readings go into an ordered grid.\nSet the field size to two. The first slot belongs to H. Only one slot remains for its two immediate neighbors. In our chosen ordering A wins the tie. Increase the size to three to admit B, then to four to reach C.\nThe fifth slot exposes a different problem. We have run out of connected devices. Adding a zero keeps the input the right length without inventing a cable. This fixed-length view is the **receptive field**, the part of the graph that can affect one local calculation.",
+  after: "The padding keeps the array shape fixed without introducing any real neighbors.",
   aside: {
   title: "How do you break a tie?",
-  body: "Rank by the distance to the root and a graph labeling such as Weisfeiler–Lehman. The implementation canonicalizes the induced patch while respecting that ranking. A canonical form chooses a consistent order for equivalent arrangements.",
+  body: "Use distance to the root followed by graph labeling, such as Weisfeiler–Lehman. Canonicalization gives a consistent order for equivalent induced patches while respecting this ranking.",
   ref: "§4.3 · Algorithm 4"
 }
 },
 {
-  heading: "Run the same filter over every patch",
-  text: "Suppose the three ordered readings around H are [1, 1, 0]. For the toy filter [2, 1, −1], multiply matching positions and add to get 3. The model learns its actual weights during training and reuses them at every field. Test a change in the middle reading while the other readings and weights stay fixed.",
+  heading: "Why does the filter care about slot order?",
+  text: "Apply the toy weights [2, 1, −1] to ordered readings [1, 1, 0]. The response is 2 × 1 + 1 × 1 − 1 × 0 = 3. If the same devices arrived in arbitrary order as [1, 0, 1], the value would fall to 1. A filter needs comparable node roles to stay in comparable slots across equivalent graphs.\nThe field extraction sets the order and the training loss learns the convolutional weights.",
   figure: {
   label: "Middle slot signal",
   min: 0,
@@ -113,7 +113,7 @@ export default {
   value: 1,
   h: 211,
   alt: "One three-slot patch feeds a shared weighted sum, and changing the middle input changes the result.",
-  note: "Fictional one-channel convolution. The weights [2, 1, −1] are held fixed.",
+  note: "Invented one-channel field and fixed filter. Move only the middle feature.",
   draw: (v,g)=>{
  const {text,rect,flow}=g;
  let art='';
@@ -129,12 +129,12 @@ export default {
 },
   readout: v=>"1 × 2 + "+v+" × 1 + 0 × (−1) = "+(2+v)+". The order gives each weight a consistent slot."
 },
-  after: "If different diagrams place comparable roles in comparable slots, the same filter can detect their shared feature. The patch extraction itself does not learn those filter weights.\nSuppose an installer happened to list B ahead of A. Feeding [1, 0, 1] in place of [1, 1, 0] would give 2 + 0 − 1 = 1 for exactly the same network. The negative weight has moved onto the live reading. This two-point swing is why the order of slots matters so much."
+  after: "A stable order gives training a chance to reuse those position-specific weights across patches."
 },
 {
-  heading: "See which benchmark needed different fields",
-  text: "For evaluation, imagine filing an entire wiring diagram under “safe” or “needs inspection.” The model must combine information from many local patches to choose one label for the diagram. The paper tests this kind of whole-graph prediction on datasets including molecules, where atoms are nodes and bonds are edges.\nOn MUTAG, Table 1 reports 88.95% for PATCHY-SAN with 10 node slots and 92.63% with 10 slots plus edge attributes, compared with 80.72% for the Weisfeiler–Lehman kernel. On NCI1 the WL kernel scored 80.22%, ahead of the 78.59% edge-attribute configuration. The paper also reports how field generation slows as neighborhoods grow.",
-  after:"An edge attribute describes a connection, such as the kind of chemical bond. Compare the two PATCHY-SAN bars for MUTAG. Keeping extra information about the links adds 92.63 − 88.95 = 3.68 percentage points on this comparison. Switch to another dataset before deciding how much the extra work might be worth.",
+  heading: "When did real edge attributes help?",
+  text: "On MUTAG, Table 1 reports 88.95% graph accuracy with 10 node slots and 92.63% after adding edge attributes, a gap of 3.68 points. The Weisfeiler–Lehman kernel scores 80.72%. This set represents molecules as atoms and bonds. On NCI1 the WL kernel reaches 80.22% compared with 78.59% for the edge-attribute PATCHY-SAN configuration.\nGraph classification grades the whole object. The extra link features provide different information from the node rows, but their value depends on the task and costs time to construct.",
+  after:"The paper measures field-construction time separately because larger fields can make preprocessing more expensive.",
   figure: {
   label: "Graph classification dataset",
   min: 1,
@@ -143,7 +143,7 @@ export default {
   value: 1,
   h: 200,
   alt: "Compare graph classification accuracy on three benchmark datasets.",
-  note: "Published means in Table 1. Each result is accuracy for an entire graph, not accuracy for node labels.",
+  note: "Reported Table 1 whole-graph accuracy.",
   draw: (v,g)=>{
   const {text,rect,line}=g;
   const names=[
@@ -205,9 +205,9 @@ export default {
 }
 }
 ],
-  takeaway: "PATCHY-SAN gives an ordinary convolution ordered, fixed-size graph neighborhoods to compare.",
+  takeaway: "PATCHY-SAN builds a consistently ordered list around each chosen graph point. A learned filter can look for the same cable pattern in several such lists.",
   check: {
-  question: "A field needs five slots but the center’s entire connected component has only three nodes. What should the method pass to the convolution?",
-  answer: "Keep the three nodes in the normalized order and add two disconnected dummy positions. The convolution still receives five slots, and the padding supplies no real node or edge features.\nThe edge table will have 5 × 5 = 25 cells. Only the first three rows and first three columns can contain real connections. Every entry touching slot four or five stays zero. Borrowing devices from another component would create a misleading picture of what lies near the center."
+  question: "H has only two reachable neighbors in its entire component, but the filter expects five slots. What does the node list and edge array contain?",
+  answer: "Place H and the two neighbors in the normalized order and add two disconnected zero slots. Only the first three rows and columns of the 5 × 5 edge array can contain real edges. Every entry touching padding stays zero."
 }
 };

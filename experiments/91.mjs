@@ -1,10 +1,10 @@
 export default {
-  heading: "Repair an output after rounding",
-  text: "An invented layer computes 1.4 × 1 + 0.6 × 1 = 2 on a calibration example. Round the first weight to 1, then choose how many tenths to add to the remaining weight.\nTrack the two colored contributions instead of guessing from the weight labels. The first coefficient has already been fixed at one. Move the slider and watch only the remaining term grow. The vertical line marks the original total of two. Before changing it, calculate the second contribution you need in order to reach that line and read the squared error on either side of your choice.",
+  heading: "How much should we add to get back to 2?",
+  text: "Keep both inputs at 1. The first weight has already dropped from 1.4 to 1. Raise the second weight from 0.6 in tenths. Watch the total and find the point where it reaches 2 again.",
   figure: {
     label: "Adjustment in tenths",
-    alt: "The second weight grows and the reconstructed output moves relative to the target.",
-    note: "Only the first weight has been rounded during this intermediate example.",
+    alt: "The reconstructed sum reaches 2.0 when the remaining weight rises to 1.0.",
+    note: "Here only the first number has been rounded. The paper checks many inputs before settling on a correction.",
     min: 0, max: 6, step: 1, value: 3, h: 248,
     draw(v, PI) {
 const second = 0.6 + v / 10
@@ -23,5 +23,5 @@ const out = 1.6 + v / 10
       return `Adjusted output ${out.toFixed(1)}. Squared error ${((2 - out) ** 2).toFixed(2)}.`
     }
   },
-  after: "Adding four tenths exactly offsets this rounded term on the displayed input. A real GPTQ update uses statistics across many inputs, so another calibration mixture can favor a different compensation.\nAt zero added tenths the output is 1.6, so it misses by 0.4 and the squared error is 0.16. At four added tenths the error becomes zero. At six, it overshoots by 0.2 and the squared error is 0.04. A larger adjustment can help or hurt depending on which input patterns the calibration set emphasizes."
+  after: "Start 0.4 short. A way to score the mistake is to multiply the gap by itself, giving 0.16. Add four tenths to get a zero score. Add six tenths and the total is now 0.2 too high."
 }

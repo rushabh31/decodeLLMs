@@ -1,10 +1,10 @@
 export default {
-  heading:'Try filtering candidate tool calls',
-  text:'Test four toy calculator outcomes. Without any tool the original suffix has loss 2.0. With only the call text the loss is 1.6. The returned result must lower the better baseline by at least 0.5 to earn a place in the training corpus.\nRead the no-call and request-only bars first. The lower of those two is 1.6. A successful result has to reach a loss of 1.1 or lower because the required gain is 0.5. Predict which candidate passes before you select it, using that fixed comparison point.',
+  heading:"Does seeing the result improve the next guess?",
+  text:"The words left to predict are called the suffix. Loss measures how surprising they are to the writer. Lower is better. With no calculator request the loss is 2.0. The request alone brings it down to 1.6. We want the result to cut at least another 0.5. The highest passing loss is therefore 1.6 − 0.5 = 1.1.",
   figure:{
     label:'Candidate response',min:1,max:4,step:1,value:2,h:267,
-    alt:'A returned-result loss bar shrinks across four candidate outcomes and crosses the acceptance boundary.',
-    note:'A smaller loss means easier prediction of the existing suffix. The scores are invented and follow the paper’s comparison rule.',
+    alt:"Some executed results lower suffix loss enough to pass and others do not.",
+    note:"The numbers are invented. Compare the result with both reading the passage alone and seeing the request without its answer.",
     draw(v,g){
       const observed=[1.8,1.4,1.1,.8][v-1],x=n=>178+n*174,y=[55,108,161];
       const names=['No call','Request only','With result'],values=[2,1.6,observed],pass=observed<=1.1;
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){const loss=[1.8,1.4,1.1,.8][v-1],gain=1.6-loss;return 'Loss '+loss.toFixed(1)+' means a gain of '+gain.toFixed(1)+' from 1.6. '+(loss<=1.1?'Keep the call.':'Discard the call.');}
   },
-  after:'The third result just meets the cutoff. A call that sounds helpful still has to reduce loss beyond the advantage already supplied by the command itself.\nA returned result can be useful but still fail the cutoff if it only helps by a tiny amount. The threshold controls how much supporting evidence the example needs before it becomes training data. It does not act as a check of the tool’s reliability in every later case.'
+  after:"The request alone scores 1.6. Reaching 1.1 cuts the surprise by 0.5, exactly enough here. Reaching 1.4 cuts it by only 0.2, so that example drops out."
 };

@@ -1,0 +1,24 @@
+{
+  "title": "How does “lens” reach Sensors?",
+  "kind": "join",
+  "labels": [
+    "Sensors and Roots",
+    "Lenses",
+    "Scale each message",
+    "Sum feature row"
+  ],
+  "details": [
+    "[1, 0] from each",
+    "[0, 1]",
+    "1/3 · 1/√12 · 1/3",
+    "[0.622, 0.333]"
+  ],
+  "caption": "The invented one-layer update adds a self-message and two neighbor messages. Degree scaling uses the two ends of each link. Read the result before the shared learned projection.",
+  "steps": [
+    4,
+    4,
+    3,
+    4
+  ],
+  "page": 3
+}

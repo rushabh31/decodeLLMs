@@ -1,0 +1,24 @@
+{
+  "title": "How can two training allocations cost the same?",
+  "kind": "compare",
+  "labels": [
+    "More token visits",
+    "Compute product",
+    "More parameters",
+    "Compute product"
+  ],
+  "details": [
+    "70B × 1.4T tokens",
+    "≈ 5.88 × 10²³ FLOPs",
+    "280B × 350B tokens",
+    "≈ 5.88 × 10²³ FLOPs"
+  ],
+  "caption": "The toy allocations share the same 6ND cost. Choose between them using measured loss after comparable schedules. Exact accounting for the reported Gopher run differs from this illustration.",
+  "steps": [
+    1,
+    1,
+    1,
+    3
+  ],
+  "page": 3
+}

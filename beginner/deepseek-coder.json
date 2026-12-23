@@ -1,0 +1,22 @@
+{
+  "start": "A shop sends a bill to a payment machine. The bill says three dollars. The machine wants a number in cents. What happens if the shop sends 3?",
+  "change": "The machine asks for three cents. Check its instructions, multiply the dollar amount by 100 and send 300. The number only makes sense once you know the unit.",
+  "idea": "Two pieces of a program can make the same mistake. A helper is a piece of code another part can ask to do a job. DeepSeek-Coder learns from related files so it can use the helper’s instructions when writing the request.",
+  "question": "The next bill is $4.50. What number should this machine receive?",
+  "answer": "450. Four dollars supply 400 cents and the remaining fifty bring the total to 450.",
+  "visual": [
+    "Invoice says $3",
+    "Helper expects cents",
+    "Send 300"
+  ],
+  "why": "A computer follows instructions literally. If one part of a program sends a price and another expects a different unit, the wrong amount can look like a perfectly good number.",
+  "finding": "DeepSeek-Coder practised on related files together. In a Java programming test, its smaller version copied the expected missing code exactly 10.80% of the time with no file search. With both project practice and a search for relevant code it reached 17.72%.",
+  "limit": "Two pieces of code can work equally well without using exactly the same words.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the unit that the helper expects.",
+    "Check both sides of the gap.",
+    "Where does the missing rule live?",
+    "Which file does scale.py need first?"
+  ]
+}

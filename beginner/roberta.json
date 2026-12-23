@@ -1,0 +1,22 @@
+{
+  "why": "When one reading model beats another, the difference could come from the training recipe. The RoBERTa team asked how much an existing design could improve with better practice.",
+  "start": "You want to practice a line from a school play. If you cover the same word every day, you get very good at one gap while the other words stay untested.",
+  "change": "Write “Open the blue door quietly” on a strip. On Monday cover “blue” and guess from “the” and “door.” On Tuesday slide the cover to “door” and use “blue” and the rest of the line to guess the missing object.",
+  "idea": "RoBERTa changes which pieces of a sentence it asks the model to recover when it sees the text again. Drawing new blanks for each visit is called dynamic masking. The same passage can then provide many reading exercises.",
+  "question": "If you uncover ‘blue’ and instead cover ‘door,’ what new clue can the reader use?",
+  "answer": "‘Blue’ is now visible and may help narrow the missing object. Moving the cover changes both the word being tested and the clues available.",
+  "visual": [
+    "The school play line",
+    "Cover blue on Monday",
+    "Cover door on Tuesday"
+  ],
+  "finding": "The authors repeated BERT-style training with fresh choices of blank words, a larger text collection, longer training and other changes. Their submitted model scored 88.5 across the GLUE language tests.",
+  "limit": "The final score combines several changes. The simpler experiments in the paper help show which choices mattered under matched conditions.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which word is hidden on Visit B?",
+    "When does the reader get the pier details?",
+    "Which new material joins books and Wikipedia?",
+    "Count different words hidden so far."
+  ]
+}

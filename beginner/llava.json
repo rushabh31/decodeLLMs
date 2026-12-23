@@ -1,0 +1,22 @@
+{
+  "start": "A photo shows a bicycle leaning against a café window. Can you tell where the bicycle is? Can you tell why the rider stopped?",
+  "change": "For the first answer you can point to the window. For the second you might suggest the rider wanted coffee. The picture would look the same if the rider had stopped to ask for directions.",
+  "idea": "LLaVA connects a program that finds clues in a picture to one that writes replies. It practices responding to different requests about the same scene. An explanation of a possible motive should still sound like a guess.",
+  "question": "Could you verify “the rider ordered tea” from this picture?",
+  "answer": "No. A bicycle and a café window give us no record of what anyone ordered.",
+  "visual": [
+    "Bike by a window",
+    "What can we see?",
+    "Motive is a guess"
+  ],
+  "why": "A computer can label a bicycle in a picture. To answer your question, it also needs to know which detail you care about and how to put it into words.",
+  "finding": "The team joined a picture reader to a text writer and gave it practice answering questions. On a science quiz called ScienceQA, LLaVA got 90.92% right. A separate system that also used GPT-4 to judge between answers reached 92.53%.",
+  "limit": "The higher score belongs to the combined system. It doesn’t show that the picture alone supplied every answer.",
+  "evidence": "paper-3",
+  "cues": [
+    "Separate what you see from what you guess.",
+    "Where do the practice questions come from?",
+    "Where do the picture and question meet?",
+    "When does the penalty start to rise?"
+  ]
+}

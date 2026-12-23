@@ -292,7 +292,7 @@ export default [
       const a=406.4/(v*1e6)**.34,b=410.7/(2e13/v)**.28
       return 'At '+(20000/v).toFixed(2)+'B tokens, the fit gives 1.69 + '+a.toFixed(3)+' + '+b.toFixed(3)+' ≈ '+(1.69+a+b).toFixed(3)+' nats.'
     },
-    note:'Figure 4. A fixed-budget slice of the surface, evaluated with the rounded Equation 10 coefficients and D = C/(6N). The curve uses a magnified loss axis. The lower strip starts at zero.'
+    note:"Invented fixed-budget comparison for the loss surface. Moving to a wider model reduces the capacity term and raises the data term as the available token count falls."
   },
   {
     section:6,refs:[['1',2],['A3',26]],label:'Projection method for a 10B model',min:1,max:3,step:1,value:1,h:228,

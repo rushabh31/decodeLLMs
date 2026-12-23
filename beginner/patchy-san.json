@@ -1,0 +1,23 @@
+{
+  "start": "Two repair crews sketch the same set of cables. One draws a router on the left and the other on the right. You need a checklist that works with either drawing.",
+  "change": "Put the router first on the list. Put a device directly linked to it next. Use the cable connections to order the nearby devices instead of where they happen to sit on the page.",
+  "idea": "PATCHY-SAN makes ordered local lists for a graph, a collection of things and their links. A patch is one such list around a chosen device. When positions on the list mean the same thing, one learned check can work on many patches.",
+  "question": "If a crew redraws the router at the bottom without changing the cables, should “directly linked” change?",
+  "answer": "No. That rule comes from the wiring. The page layout gives a different view of the same graph.",
+  "visual": [
+    "Two cable sketches",
+    "Pick the same center",
+    "List linked devices"
+  ],
+  "why": "A small image checker can look above or to the left of any pixel. When the input is a map of cables, there may be no reliable left or above.",
+  "finding": "The team built a method that orders the things around each point in a network so the same checks can be repeated. On a test involving diagrams of molecules, it sorted about 89 in 100 correctly with ten points per neighborhood. Giving it information about the bonds lifted this to about 93.",
+  "limit": "More information about links helped on that test. On a different collection of molecules, an older method scored higher.",
+  "evidence": "step-5",
+  "cues": [
+    "Move the window and keep left and above fixed.",
+    "Choose a device to start the neighborhood.",
+    "Add slots and see when empty ones appear.",
+    "Change the middle signal and follow its product.",
+    "Switch molecule collections and compare scores."
+  ]
+}

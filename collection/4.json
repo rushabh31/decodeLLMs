@@ -4,13 +4,13 @@
   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
   "authors": "Colin Raffel et al.",
   "concept": "Text-to-text transfer",
-  "headline": "What if every task answered with text?",
-  "intro": "One message needs a French translation and another needs a short summary. Could the same model receive both requests through one interface, and could controlled experiments tell us which training choices actually help?\n\nIn both cases the answer is text, but its job changes. In one case the answer should preserve the meaning in another language. In the other it should condense the message. T5 offers one way to make both jobs fit into the same training loop.",
+  "headline": "What do filling blanks and translating have in common?",
+  "intro": "Translate a notice, name its tone, or recover missing words. Each job can start with written text and end with written text. T5 uses that shared format to practice many language tasks in one system.",
   "sections": [
     [
       "Put the instruction in front",
-      "Write “translate English to French” before “the train is late”. The prefix tells the model what to do with the following text. Change the prefix and supply a timetable notice to request a summary instead. T5 presents both jobs as a string going in and a string coming out, so the outer interface stays the same.\n\nThe prefix is part of the model’s input, like a typed instruction on the first line of a form. The words after it provide the material needed to do the job. A translation prompt can supply one sentence and ask for its French equivalent. A sentiment prompt can supply a rider’s review and ask whether it is positive or negative.\n\nBoth replies are generated one piece at a time. A token is the model’s unit of input or output, often a word or part of one. For sentiment the model’s short generated reply serves as the class label. That lets the team reuse the same output mechanism for a one-word decision and for a long translated message.",
-      "A classification task can also emit text. For sentiment the target might be the single word “positive”.",
+      "Write ‘translate English to French: the train is late’ as one line. The opening instruction is the task prefix. The encoder reads the entire line and turns it into information the rest of the model can use. The decoder uses that information to write the French sentence a piece at a time. Each piece is a token, which can be a whole word or just part of one.\n\nYou can use exactly the same two fields for a different job. Give the model a review and ask for its tone. The answer can be just the word ‘positive.’ Both examples have an input to read and a target to write.",
+      "Both the request and the answer are written as text.",
       "flow",
       [
         "task prefix",
@@ -18,15 +18,15 @@
         "answer text"
       ],
       [
-        "Put the task cue ahead of the text to process.",
-        "The encoder reads the cue and input together as context.",
-        "The decoder generates the answer using the shared vocabulary."
+        "The words at the front ask for translation.",
+        "The text to translate follows the instruction.",
+        "The writing part produces the answer one piece at a time."
       ]
     ],
     [
       "Take out whole stretches of words",
-      "Start with “the morning train arrives at platform five”. Remove “morning train” and “platform five” as two spans. T5 inserts a different sentinel, a special marker, for each missing span. The decoder has to emit each marker followed by the words that filled that hole, then a final sentinel marks the end.\n\nRead the diagram as two sequences. The source becomes something like “the A arrives at B.” The target becomes “A morning train B platform five C.” The marker A tells the decoder which recovered words go into the first gap. B starts the second, and C marks the end of the spans. The visible words “the” and “arrives at” never need to be copied into that target.\n\nCreating the gaps supplies the answers automatically. A training program saves the original words before it removes them. The reader must use surrounding clues, such as “arrives at,” to learn what kind of content belongs in a missing piece. There can be several plausible completions even though the original supplies only one target.",
-      "The input reveals which parts are missing. The output concentrates on predicting the removed content.",
+      "Take ‘the morning train arrives at platform five.’ Replace the two groups ‘morning train’ and ‘platform five’ with A and B. These reserved markers are called sentinels, and they work like numbered blanks. The reading side now says ‘the A arrives at B.’\n\nOn the answer side write ‘A morning train B platform five C.’ A introduces the first missing group, B introduces the second and C closes the last one. Words such as ‘arrives’ remain visible in the exercise. The answer key can leave them out because its job is to supply only the missing stretches.",
+      "The reserved letters tell you where each removed stretch belongs.",
       "tokens",
       [
         "first hole",
@@ -34,15 +34,15 @@
         "fill spans"
       ],
       [
-        "A distinct sentinel takes the place of the first span.",
-        "A second sentinel occupies the other missing stretch of text.",
-        "The target lists each sentinel with its missing content."
+        "A marks the first blank.",
+        "B marks the second blank.",
+        "The answer gives both stretches, then C closes the last one."
       ]
     ],
     [
       "Transfer the reader to a requested task",
-      "During pretraining the model sees many artificial blank-filling examples created from ordinary text. When adapting it to translation, the inputs get translation prefixes and their paired translations become the targets. The model still predicts output tokens in order, but it now learns from the text that an actual task requires.\n\nImagine switching from the pretraining target “morning train” to a human-written French answer. Each new training example supplies both an English sentence and its associated French text. The model starts with the numbers learned in the blank-filling stage, so it brings experience with sentence structure and surrounding clues. Fine-tuning adjusts those numbers to the new data.\n\nThe prefix distinguishes which job the decoder should perform at use time. An instruction alone cannot supply missing training experience. If the same system has never seen tasks that connect railway codes to timetable entries, a prefix asking for such a code may still produce an unreliable answer.",
-      "The paper compares many transfer configurations. The shared format makes it easier to hold the interface fixed during comparisons.",
+      "Ordinary notices already contain words you can hide and reveal, so the authors can make many of those exercises before they have written any translations. Start the model with that practice. Then ask it to translate using examples where people supplied the correct French sentence.\n\nThe two stages use the same parts for reading and writing. The new examples change the desired answer. If the system starts a translation with a blank marker, it is following a habit that made sense in its earlier exercise.",
+      "The same reading and writing parts practice a new task with different answer examples.",
       "route",
       [
         "fill gaps",
@@ -50,33 +50,33 @@
         "translate"
       ],
       [
-        "Practice reconstructing missing spans across a large text corpus first.",
-        "Use paired source and target translations to adapt the weights.",
-        "A new prefix and source sentence elicit a generated translation."
+        "First practice putting words back into gaps.",
+        "Then learn from sentences with supplied translations.",
+        "A translation instruction now asks for the translated sentence."
       ]
     ],
     [
       "See which words each side can read",
-      "The default Transformer has a separate encoder and decoder. Every unmasked input position can attend to the rest of the input in the encoder. The decoder attends across the encoded source but reads its own generated sequence causally, so it cannot see future target words. The paper also compares architectures with shared or decoder-only layers.\n\nAn encoder turns input tokens into learned numeric records, called representations, that retain information about their context. The decoder makes a new token prediction by consulting those records and the target tokens already available. It can therefore use a clue from the last source word on its first output step.\n\nOn the target side, letting it read the next French word during training would give away the answer. The mask is the rule specifying those permitted comparisons before the system learns how to weight them.",
-      "The attention diagrams make each visibility pattern explicit. Sharing the text interface still permits different models behind it.",
+      "Look at the decoder as it is about to write “arrive” in “Le train arrive.” The encoder can combine every unmasked source position, even the final English verb “arrives.” Through cross-attention the decoder consults the encoder’s output rows. Through its own self-attention it uses the prefix “Le train” and the start symbol. The answer word “arrive” is still unavailable when making that prediction.\n\nFigure 3 compares these paths with those in one-stack models. A prefix language model can give the source region bidirectional visibility and keep the continuation causal. The default T5 layout uses separate stacks. The worked translation example further down opens the distinct path from encoded source rows to the decoder.",
+      "From left to right, Figure 3 shows full attention, causal attention and causal attention with a fully visible prefix. Cross-attention is a separate connection between target and source.",
       "grid",
       [
-        "source mask",
-        "target mask",
-        "cross links"
+        "full attention",
+        "causal mask",
+        "visible prefix"
       ],
       [
-        "The encoder builds context from positions on both sides of input tokens.",
-        "The decoder reads only earlier target tokens during generation.",
-        "Cross attention lets the decoder consult representations of the source."
+        "In the full attention mask, each input row can consult the other input rows.",
+        "With a causal mask, a row can use its own position and earlier ones.",
+        "A prefix mask permits full attention inside the source prefix, then restricts the continuation."
       ],
       16,
       "§3.2.1, Figure 3"
     ],
     [
       "Vary the amount of missing text",
-      "The experiments compare corruption rates and how removed tokens are grouped. Removing 15 percent of tokens with an average span length of three fits the recipe selected later. Grouping adjacent misses under one sentinel keeps input and target strings shorter than marking many individual misses. That changes the cost of pretraining even when the same fraction of content disappears.\n\nConsider twelve missing tokens. Twelve single-word gaps take twelve distinct markers. Four spans of three take four markers. The count of missing tokens is identical. The target with fewer markers is shorter and takes less work to generate during training.\n\nThe prediction problem also changes, since longer gaps offer fewer nearby visible clues and can hold phrases. Comparing a variety of span lengths lets readers see where this efficiency came with comparable measured task performance in the authors’ setup.",
-      "The paper’s 15 percent is a corpus-level design choice. Short individual examples can mask a larger or smaller fraction.",
+      "Imagine hiding 75 of 500 tokens. Removing them separately can leave many one-token gaps, each requiring its own marker. Grouping the same 75 tokens into 25 stretches of three gives 25 markers. That saves 50 marker slots in the input and 50 in the target for this construction.\n\nIn the paper’s chosen recipe, the corruption rate is 15% and the mean span length is three. A rate describes how much text is withheld. A span length describes how those withheld tokens are grouped. Raising either can change what clues remain. The smaller controlled scores in Table 7 help choose a setting while taking both the learning signal and sequence length into account.",
+      "Hold the number of removed tokens fixed while regrouping them. The number of sentinel tokens can still change.",
       "filter",
       [
         "raw words",
@@ -84,17 +84,17 @@
         "short target"
       ],
       [
-        "Select a proportion of the original tokens to corrupt.",
-        "Group nearby selected tokens into stretches under distinct sentinels.",
-        "Generate only the missing stretches and their markers as target text."
+        "Choose the original text and the content that will disappear.",
+        "A sentinel replaces each contiguous removed stretch.",
+        "The target can be shorter when there are fewer stretches to name."
       ],
       24,
       "§3.3.4, Table 7"
     ],
     [
       "Read the big model’s task scores",
-      "The largest reported model has about 11 billion parameters. It reaches 90.3 on GLUE and 88.53 on SuperGLUE in the paper’s reported comparison. Both are composite benchmark scores whose ingredients differ. To isolate a recipe choice, use the smaller controlled experiments rather than comparing the final model with older systems that used other training data and compute.\n\nGLUE and SuperGLUE collect several language tasks into benchmark suites. A number such as 90.3 summarizes the component scores across many tasks. Each task can have its own result and scoring rule.\n\nThe tasks can check different things, including whether a pair of sentences expresses the same idea or whether a passage supports an answer. Use the final table to see what the selected recipe achieved at several scales. Use the ablations, which change a specific training choice, to ask why a setting was chosen.",
-      "The paper includes results for several sizes under the scaled recipe. Their comparisons and the earlier ablations answer different questions.",
+      "T5-11B reports 90.3 on GLUE and 88.9 on SuperGLUE, compared with the previous best reported scores of 89.4 and 84.6. Both numbers aggregate several tasks, and their component tasks and scoring rules differ. For example, whenever the training target is a label word, generating that word still has to count under the destination benchmark’s particular scoring instructions.\n\nThe biggest final system combines decisions about training data, denoising, architecture and scale. To reason about one of those decisions in isolation, first consult the smaller comparisons designed around it. The final aggregate answers the question of what the whole selected recipe achieved.",
+      "Table 14 labels each benchmark and model configuration. Compare scores within a benchmark.",
       "stack",
       [
         "GLUE",
@@ -102,17 +102,17 @@
         "task mix"
       ],
       [
-        "The largest T5 reports an aggregate GLUE score of 90.3.",
-        "Its aggregate SuperGLUE score is 88.53 in the same study.",
-        "Individual tasks use their own metrics before aggregation is calculated."
+        "The T5-11B GLUE aggregate is reported as 90.3.",
+        "The reported SuperGLUE result is 88.9 on a different set of tasks.",
+        "A separate recipe comparison is needed to isolate a training choice."
       ],
       39,
-      "§3.7.2, Tables 14–15"
+      "§3.7.2, Table 14"
     ],
     [
       "Keep data quantity separate from relevance",
-      "T5 pretrains on the Colossal Clean Crawled Corpus, a filtered collection from Common Crawl. The study also tries smaller and more specialized collections and studies repeating the same examples. Domain similarity can help a targeted downstream task, while a broader collection supports a general recipe. A new archive with more words may therefore move results differently across tasks.\n\nA rail specialist would rather read useful notices than more unrelated prose when asked to explain station timetables. A general translation and summarization model needs experience in a broader range of styles.\n\nThe comparisons distinguish those two benefits by changing what goes into the corpus, meaning the collection of text, and checking several downstream tasks. Repeating a small relevant corpus can also give the same examples extra weight. It can increase practice time without providing the variety you would get from additional distinct passages.",
-      "Corpus rules affect which language and topics are represented. A shared output format cannot undo a narrow or uneven source collection.",
+      "C4, the Colossal Clean Crawled Corpus, starts from public web crawl text and applies filtering. The authors also try changing what the model reads. Suppose an archive of railway advisories helps the model with a transport notice. That relevance could help even if a general archive contains more words. The larger archive may cover a wider variety of downstream tasks.\n\nRead Tables 8 and 9 with two distinct quantities in mind. One is the set of available examples and how relevant they are. The other is the number of times the schedule draws an example. Repeating a small corpus can match the number of training tokens consumed while exposing fewer distinct documents.",
+      "Corpus source and reuse schedule affect the evidence a decoder has seen. Size alone omits both the domain and repetition.",
       "fork",
       [
         "text archive",
@@ -120,17 +120,17 @@
         "domain text"
       ],
       [
-        "Gather text from an archive before creating blank filling examples.",
-        "A broad crawl covers many topics with uneven depth.",
-        "A specialized collection may match one downstream task more closely."
+        "Start with a pool of text available for denoising.",
+        "A filtered broad crawl contains many different topics.",
+        "A focused corpus can be closer to one target task."
       ],
       27,
       "§3.4, Tables 8–9"
     ]
   ],
   "aside": [
-    "Count the tokens in one target",
-    "For two missing spans of two words each, treating each word as one token, the target has four words plus three sentinels, for seven tokens."
+    "How long is the reconstruction?",
+    "For “A morning train B platform five C,” count two words after A, two after B and three markers including C. With each word treated as one token, the target has 4 + 3 = 7 tokens. A real tokenizer can split words into more than one piece."
   ],
   "evidence": [
     [
@@ -140,20 +140,20 @@
     ],
     [
       "GLUE aggregate",
-      "T5-11B",
-      "90.3"
+      "T5-11B versus previous best in Table 14",
+      "90.3 versus 89.4"
     ],
     [
       "SuperGLUE aggregate",
-      "T5-11B",
-      "88.53"
+      "T5-11B versus previous best in Table 14",
+      "88.9 versus 84.6"
     ]
   ],
-  "takeaway": "T5 made transfer experiments easier to compare by expressing varied language tasks through one text-to-text interface.",
+  "takeaway": "T5 gives different language jobs the same format. It reads a task and text, then writes text as the answer.",
   "everyday": [
-    "Could one repair form serve different jobs?",
-    "A clerk receives “replace tire” or “inspect brakes” followed by a bike identifier.",
-    "The form shape stays fixed while the action prefix determines the requested job."
+    "What tells the bike shop which job to do?",
+    "The same bike ID may appear on a note beginning “repair” or a note beginning “inspect.”",
+    "The mechanic reads the action before deciding whether to replace the worn part or write a report about it."
   ],
   "tile": [
     "flow",
@@ -163,13 +163,13 @@
       "job"
     ],
     [
-      "Read the action prefix",
-      "Read the bike identifier",
-      "Perform the requested job"
+      "Read the requested action",
+      "Find the bike listed on the slip",
+      "Do the job named at the top"
     ]
   ],
   "check": [
-    "Why would a new sentinel for each hole matter if the decoder outputs only missing words?",
-    "It identifies which words belong at which input hole. It makes span boundaries explicit even when two holes contain the same number of words.\n\nEven if both missing spans are two words long, the independent identifiers let the decoder distinguish where each answer goes. Think of them like labels on drawers whose contents temporarily sit on the same desk."
+    "Without A and B in ‘morning train platform five,’ could you tell which words belong in each of two gaps?",
+    "You might guess from the wording, but the answer alone leaves three possible splits. A and B show where each group begins. C marks where the last one ends."
   ]
 }

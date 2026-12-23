@@ -1,0 +1,22 @@
+{
+  "why": "Comparing each new word with the whole past gets expensive as a piece of writing grows. The Mistral team wanted to cap some of that work while letting useful old clues travel forward.",
+  "start": "You are passing directions down a line of friends. Everyone can hear only the two people immediately before them. The last person still needs a platform number said at the start.",
+  "change": "Let the third friend hear ‘platform two’ from the first friend and repeat it. The fifth friend can hear the third. The number travels farther than any one person’s immediate hearing range.",
+  "idea": "Mistral 7B limits how many recent pieces of text each layer can inspect directly. That moving set is called a sliding window. Stacking several layers gives some older information a path through closer positions.",
+  "question": "Can the fifth friend learn the platform number if the third forgets to repeat it?",
+  "answer": "The number needs another available relay. With no relay, hearing two nearby people cannot recover a detail that neither one carries.",
+  "visual": [
+    "First says platform 2",
+    "Third passes the clue",
+    "Fifth hears platform 2"
+  ],
+  "finding": "They let each reading layer look directly at only a nearby window and let layers hand information to each other. Mistral 7B scored 52.2% on the tested grade-school math problems, compared with 34.3% for Llama 2 13B.",
+  "limit": "The math scores compare whole models. They do not isolate the window’s contribution or prove that every distant clue reaches the answer.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which phrase is outside the nearby window?",
+    "Follow the clue through position two.",
+    "Which slot does position four reuse?",
+    "Which earlier records are still in a slot?"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "What does “her” collect before the decoder writes?",
+  "kind": "join",
+  "labels": [
+    "Query at “her”",
+    "English values",
+    "Weight and add",
+    "Context row"
+  ],
+  "details": [
+    "One encoder position",
+    "Rosa [3, 0] + 3 more",
+    "Rosa gets 40%",
+    "Toy row [1.4, 0.8]"
+  ],
+  "caption": "The invented source row follows the illustrated attention operation. Matching decides shares across the four positions, while the value rows determine which coordinates contribute.",
+  "steps": [
+    3,
+    4,
+    3,
+    4
+  ]
+}

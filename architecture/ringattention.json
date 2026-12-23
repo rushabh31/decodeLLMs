@@ -1,0 +1,25 @@
+{
+  "title": "What moves while a device is still computing?",
+  "kind": "loop",
+  "labels": [
+    "Local positions",
+    "Current KV block",
+    "Mix + send KV",
+    "Finish local rows"
+  ],
+  "details": [
+    "Desk A keeps queries",
+    "A, then C, then B",
+    "Update totals, pass on",
+    "One full softmax"
+  ],
+  "caption": "Track desk A in the invented three-device ring. It holds the queries and normalization state while the source blocks arrive in order. The transfer can overlap its computation on the current block.",
+  "steps": [
+    1,
+    2,
+    3,
+    "paper-6"
+  ],
+  "page": 4,
+  "bridge": "next KV block"
+}

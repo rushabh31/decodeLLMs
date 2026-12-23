@@ -4,13 +4,13 @@
   "title": "The Llama 3 Herd of Models",
   "authors": "Llama Team at AI, Meta",
   "concept": "Dense scaling and long context",
-  "headline": "How do you train a reader for whole archives?",
-  "intro": "Imagine asking a model to compare two decisions recorded hundreds of pages apart. It must carry a long context, and the engineers must afford both its large training run and future answering costs.\n\nIn the archive example, a bigger model may answer a difficult question better. Supporting very long documents is another engineering job, and making a model affordable to consult many times is another. The report explains choices for each of these goals.",
+  "headline": "How does a model learn to find a clause 128K tokens away?",
+  "intro": "Llama 3 builds models for different serving budgets and teaches them to read longer material. The authors test whether the wider view recovers a distant clue while the model keeps its skills on short text.",
   "sections": [
     [
       "Choose the model with its eventual job in mind",
-      "The report describes models with 8 billion, 70 billion and 405 billion parameters. A large model supplies the strongest reference for some tasks. The smaller models cost less to serve, so the team deliberately trains them on more tokens than a compute-optimal allocation for their size would suggest. The best choice depends on the budget that matters.\n\nA parameter is one adjustable number inside a neural network. The labels 8B, 70B and 405B count them in billions. A model’s training budget pays to adjust those numbers across a large collection of text. The inference budget pays for calculations with the resulting values every time a user asks something. Many archive searches might benefit more from a well-prepared smaller model than from using the most costly one everywhere.\n\n“Compute-optimal” in this context asks which combination of model size and training examples makes best use of a fixed training budget. A model chosen for many cheap future uses can deserve additional training even after it is past that particular optimum.",
-      "Training once and answering repeatedly favor different allocations. The report uses the flagship model to help improve smaller models during post-training.",
+      "The family includes models named 8B, 70B and 405B. The numbers describe roughly how many billions of learned settings, or parameters, they contain. The largest carries more capacity and costs more to run. The team spends extra training text on the two smaller options compared with what their size alone would favor, because serving those models means running them on many requests.",
+      "Different model sizes bring different costs on later requests.",
       "fork",
       [
         "family",
@@ -18,15 +18,15 @@
         "flagship"
       ],
       [
-        "Keep several model sizes available within the same architecture family.",
-        "Train smaller models extensively to improve returns at their inference cost.",
-        "Use the larger model where capability justifies the serving cost."
+        "Start with the three sizes of the model family.",
+        "Smaller models cost less to run and can get extra practice.",
+        "The largest model has the most learned settings to use."
       ]
     ],
     [
       "Teach longer reading late in the process",
-      "The team starts with shorter sequences before expanding context in the later phases of training. If most early requests lie in a short excerpt, holding an entire archive open wastes attention work. Late long-context training exposes the model to clues much farther apart, helping it use the window of up to 128 thousand tokens.\n\nThe context window is the stretch of tokens, pieces of words or text, that the model can process together. For the archive, a larger window means both decisions can appear in the same request even when they were recorded far apart. Attention, the operation that lets one position consult another, can consume more work because a longer passage creates more potential pairs to compare.\n\nThe team spends much of its practice on shorter texts and later increases the sequence length in stages. Each increase creates examples where the reader can look farther away. The largest supported window offers the opportunity to connect the records. A separate test checks whether the reader actually finds and uses the old clause.",
-      "A window length is how much input can be processed together. Successful use of relevant evidence across it still needs direct testing.",
+      "The models begin with a window of roughly 8,000 tokens, the pieces of text they receive together. Late in training the team expands the window in stages toward 128,000 tokens. At each stage it checks whether scores on short inputs recover fully and whether the model retrieves a planted clue perfectly across the tested lengths. Receiving the whole archive only helps a vote question if the model also finds the exception it needs.",
+      "The model practices reading farther in stages.",
       "stack",
       [
         "short text",
@@ -34,15 +34,15 @@
         "128K window"
       ],
       [
-        "Begin much of pretraining with sequences that are cheaper to process.",
-        "Increase the context during later training stages to practice long dependencies.",
-        "Evaluate whether distant clues can be recovered in the larger window."
+        "It learns mainly from shorter text at first.",
+        "Later practice includes clues farther apart.",
+        "At the 128,000-piece limit, check long recall and short tasks."
       ]
     ],
     [
       "Show the assistant which response to prefer",
-      "The team generates several candidate answers, selects useful ones and fine-tunes on examples. Direct preference optimization then uses pairs with a preferred answer to adjust the model relative to a reference. For an archive question, a preferable reply could cite the relevant two decisions and acknowledge an unresolved conflict. Iterating collects newer mistakes as the model changes.\n\nA candidate response is one complete answer to the archive question. One candidate may quote the earlier decision but ignore the later revision. Another may explain which date changed the rule. A score can favor the second, letting the team fine-tune on a more useful example. This is the idea behind keeping selected responses after sampling several.\n\nDirect preference optimization, or DPO, then trains on pairs with a chosen and rejected reply. It compares the model’s relative preference between the two replies with a reference model’s preference. Over repeated rounds the preferred treatment of the archive question becomes more likely, while new requests can reveal mistakes the older rounds never exposed.",
-      "This post-training procedure combines demonstrations, rejection sampling and preference pairs. The base model’s raw next-token task does not suggest all desired assistant behaviors.",
+      "The model can write one draft quoting the vote and the exception and another quoting only the vote. The authors sample candidates and use selected examples to teach useful responses. They also supply preferred and rejected replies in pairs. Direct preference optimization is a training method that makes the preferred reply more likely relative to its rival, with an earlier reference model defining the comparison.",
+      "The model learns from which answers are better for the same request.",
       "loop",
       [
         "draft reply",
@@ -50,15 +50,15 @@
         "adjust model"
       ],
       [
-        "Draw several possible responses to the same request for comparison.",
-        "Select examples that meet the desired behavior for further training.",
-        "Train with preferences and repeat the process using the updated model."
+        "Write more than one draft about the meeting.",
+        "Keep the one that gives both the vote and the exception.",
+        "Use the chosen answer or compare it with the weaker draft during training."
       ]
     ],
     [
       "Use smaller runs to pick a flagship size",
-      "For each training compute budget the authors vary model size and amount of text, then find the combinations with low validation loss. The minima trace a scaling relation for the best data allocation. Extrapolating to about 3.8 times ten to the twenty-fifth floating-point operations suggests a roughly 402B model, close to the trained 405B flagship.\n\nFix an amount of training arithmetic and try several allocations. A small model can afford more token visits, while a large one spends more for each visit. To draw the curve, measure a loss for each such run, where lower loss means it better predicts the held-out text under the study’s measurement.\n\nThe low point gives a useful combination of size and text for that budget. By repeating the exercise at other budgets, the researchers fit a trend and use it to estimate a fitting size for the largest run.",
-      "This is an extrapolation from a model family with particular data and settings. A different training ecosystem can produce a different balance.",
+      "Fit training loss over model size and token budgets in smaller runs. At each compute allowance, locate the combination where the validation loss is lowest. Extrapolating the relation those minima trace to 3.8 × 10²⁵ floating-point operations gives a model near 402B parameters. The team runs a 405B flagship, close to that estimate.",
+      "Figures 2 and 3 explain how the team used smaller-run losses to choose the flagship.",
       "flow",
       [
         "small runs",
@@ -66,17 +66,17 @@
         "size target"
       ],
       [
-        "Train smaller models across different compute budgets and size settings.",
-        "Pick out the combinations with minimal loss at each budget.",
-        "Use the fitted relation to plan the large model size."
+        "Train different model-and-data allocations at smaller budgets.",
+        "Find the minimum loss at each budget.",
+        "Extrapolate the model size associated with the flagship budget."
       ],
       8,
       "§3.2, Figures 2–3"
     ],
     [
       "Split training work along four dimensions",
-      "One GPU cannot hold the flagship computation. Tensor parallelism splits operations inside layers. Pipeline parallelism puts consecutive sets of layers on different devices. Context parallelism distributes the positions of a long sequence, and data parallelism works on different examples in parallel. This distributes memory and work while introducing communication at each boundary.\n\nThink of processing a batch as placing an archive workload across a team. If a single layer is too wide for one device, tensor parallelism divides that layer’s arithmetic. Pipeline parallelism gives consecutive layers to different workers.\n\nContext parallelism distributes positions of one long passage, so a single device handles fewer positions. Data parallelism has equivalent replicas work on different examples, then combine their training updates. The choices interact. Splitting a calculation makes room for it while also requiring intermediate results or updates to move between the devices.",
-      "Balancing the four dimensions depends on which parts of the hardware network can communicate fastest.",
+      "A large run moves work to many devices along four axes. Split projections inside a layer with tensor parallelism. Assign consecutive layers to different pipeline stages. Divide the positions of a long sequence with context parallelism and spread other training examples across data-parallel groups. Each split introduces its own communication.",
+      "Figure 5 describes the composition of all four kinds of parallelism.",
       "grid",
       [
         "layer pieces",
@@ -84,17 +84,17 @@
         "data copies"
       ],
       [
-        "Divide large layer operations and place successive layers across devices.",
-        "Split very long sequences into context chunks when memory requires it.",
-        "Process different examples in model replicas and combine their updates."
+        "Tensor groups cooperate on individual layer computations.",
+        "Context groups share the sequence positions and needed attention information.",
+        "Pipeline groups split layer stages while data groups process separate examples."
       ],
       11,
       "§3.3, Figure 5"
     ],
     [
       "Compare instruction models under the same format",
-      "The five-shot MMLU table reports 69.4 for Llama 3.1 8B Instruct, 83.6 for 70B and 87.3 for 405B. Larger variants improve steadily in that reported test. The zero-shot chain-of-thought column uses a different prompt format and gives different scores, so readers should compare models within the same column and protocol.\n\nMMLU stands for Massive Multitask Language Understanding. It tests subject questions with predefined options. “Five-shot” means each evaluation prompt contains five worked examples, while “zero-shot, CoT” uses no worked examples and asks for reasoning or intermediate steps.\n\nCoT is short for chain of thought. Within a row of the table, each model receives the same style of evaluation. A comparison across the rows changes the prompt or the benchmark, so it mixes those differences with whatever the model itself can do.",
-      "The report evaluates models on many other tasks, including multilingual use and tools. MMLU summarizes subject questions, not that full range.",
+      "Five-shot MMLU gives Llama 3.1 Instruct 69.4 at 8B, 83.6 at 70B and 87.3 at 405B. These three scores use a common prompt protocol. The zero-shot chain-of-thought column in the same table gives different values. When evaluating a replacement in an archive service, keep both the model variant and the inference procedure fixed across the trial.",
+      "The bars trace the five-shot instruction-model comparison in Table 2.",
       [
         "bars",
         [
@@ -106,20 +106,20 @@
       [
         "8B Instruct",
         "70B Instruct",
-        "405B Chat"
+        "405B Instruct"
       ],
       [
-        "The 8B instruction model scores 69.4 on five-shot MMLU.",
-        "The 70B instruction model scores 83.6 in the same setting.",
-        "The 405B instruction model scores 87.3 with five examples."
+        "The 8B instruction model scores 69.4.",
+        "The 70B instruction model scores 83.6.",
+        "The 405B instruction model scores 87.3."
       ],
       3,
       "Table 2"
     ],
     [
       "Keep the language release distinct from adapters",
-      "The report tests image, video and speech extensions by connecting additional modules to a language model. A visual component can supply representations of the archive’s photographs, with a learned adapter aligning them to language. The initial multimodal experiments are described separately from the headline text release. Their performance cannot be inferred from the text model’s window or benchmark table.\n\nAn adapter is a learned bridge between two representations. An image encoder can turn a scanned letter into a sequence of numeric features. The adapter lets the language part attend to those features when answering a related question.\n\nThe same idea can connect other kinds of data with suitable encoders and training. Read the text release as the model tested on ordinary text, and look up the specific adapter experiment before expecting the capabilities shown for images or speech in a published demo.",
-      "The paper presents the multimodal results as work in development. Check which model variant and input types an evaluation actually uses.",
+      "Photographs from the archive can enter a system through a vision module and an adapter. The text backbone then receives a representation it can use along with written context. The report studies extensions for image, video and speech. Their evaluations are separate from the text release’s 128K window and benchmark scores.",
+      "Figure 1 displays extensions to the language model. A text-only model score supplies evidence for a different interface.",
       "merge",
       [
         "image tokens",
@@ -127,17 +127,17 @@
         "reply"
       ],
       [
-        "An image encoder turns visual input into usable feature representations.",
-        "An adapter aligns the visual representations with the language model’s input.",
-        "The language model combines available information to generate a textual answer."
+        "A visual module encodes the image representation.",
+        "An adapter lets the language model use it with written input.",
+        "The extended system produces a reply based on both sources."
       ],
       4,
       "§2 and Figure 1"
     ]
   ],
   "aside": [
-    "Why long context changes memory needs",
-    "With full attention, doubling tokens from four to eight produces four times as many pair positions before masking. The exact cost also depends on how attention is implemented."
+    "How many new comparisons fit a longer sequence?",
+    "Full attention has n² possible query-and-key pairs before applying the mask. Going from four to eight tokens changes 16 possible pairs to 64. This toy count helps explain why longer inputs can require a different division of work across devices."
   ],
   "evidence": [
     [
@@ -161,11 +161,11 @@
       "87.3"
     ]
   ],
-  "takeaway": "Llama 3 combined large-scale dense pretraining, staged long-context work and preference tuning in a family designed for different serving budgets.",
+  "takeaway": "Llama 3 raises the reading limit in steps and checks that the longer input is useful without losing earlier performance on short text.",
   "everyday": [
-    "How do archivists learn to compare distant records?",
-    "They start by practicing on short folders, then receive entire boxed collections with related pages far apart.",
-    "The later practice teaches how to use the longer material, and extra staff can divide the work."
+    "Can one clerk check both folders in a long archive?",
+    "The clerk first learns to answer questions from short case files.",
+    "Later work covers whole boxes, with separate checks for finding one distant clause and applying it to another decision."
   ],
   "tile": [
     "stack",
@@ -175,13 +175,13 @@
       "compare"
     ],
     [
-      "Read short folders first",
-      "Open the longer collection",
-      "Connect two distant records"
+      "Practice on short case folders",
+      "Open the longer archive boxes",
+      "Connect two distant decisions"
     ]
   ],
   "check": [
-    "If a longer window lets a model receive every page but it misses a distant clause, which ability is missing?",
-    "The model can accept the pages but failed to retrieve or use the clause. Context capacity and effective evidence use need separate tests.\n\nIf the missed clause is important, test its location and the question wording separately. A simple direct quote can check retrieval. A second question that asks how it qualifies the later decision can check whether the model uses what it has retrieved."
+    "The model could read the whole file but left out the exception. How could you find out why?",
+    "Ask it to locate and quote the exception first. Then ask it to explain how the exception changes the decision. These checks separate finding the clue from using it."
   ]
 }

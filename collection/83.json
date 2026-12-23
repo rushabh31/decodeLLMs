@@ -4,13 +4,13 @@
   "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
   "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei and Michael Bendersky",
   "concept": "Self-Route",
-  "headline": "When should an AI read the whole file?",
-  "intro": "You ask when a meeting ended. A single line in the minutes might settle it. Ask why the committee reversed its decision and you may need to read the discussion from the beginning. Could one system choose how much to read for each question?",
+  "headline": "When is a short excerpt enough to answer a question?",
+  "intro": "How much of a document should a computer read to answer a question? An inexpensive first attempt can help when some questions are much easier than others.",
   "sections": [
     [
       "Start with a handful of passages",
-      "Imagine you missed a committee meeting. A colleague sends you the minutes, the written record of what everyone discussed. Somewhere near the end is the sentence “The chair adjourned the meeting at 5:10 pm.” If all you need is the end time, a colleague could send that one paragraph and save you reading the other twenty pages.\nRetrieval-augmented generation, or RAG, searches a document for passages that resemble your question. For a meeting end time, the final paragraph is a good candidate. The model gets the question and those selected passages. Sending fewer words cuts the cost of processing the prompt.\nThe name describes two jobs. **Retrieval** finds existing text that might contain evidence. **Generation** writes an answer using that evidence. The prompt is the package of instructions, question and text that the model actually sees. A search system might store the whole archive while the answering model gets only a few paragraphs.\nCheck the answer against the retrieved sentence. “5:10 pm” is in the record. “5:10 pm because the chair had a train to catch” adds a reason that the paragraph never gave.",
-      "Retrieval can miss a vital detail even if the answer is somewhere in the file. The reader can only inspect passages it receives.",
+      "A search program splits the minutes into short passages and ranks them by how well they match the question. Returning a few of them is called retrieval. For “When did we finish?” the passage with 5:10 pm is enough.",
+      "One sentence can settle a narrow question.",
       "search",
       [
         "End time?",
@@ -18,15 +18,15 @@
         "5:10 pm"
       ],
       [
-        "Ask what time the meeting ended.",
-        "Retrieve the paragraph that mentions the closing motion.",
-        "Read the recorded time from that passage alone."
+        "Ask when the meeting ended.",
+        "Read the matching line in the minutes.",
+        "Answer 5:10 pm."
       ]
     ],
     [
-      "Compare that with reading everything",
-      "The other route supplies the full document to a model whose context window can hold it. A chair might say “that removes my objection” in the last paragraph. Earlier pages reveal the objection was a delivery delay. Seeing the exchange together can explain the reversal.\nRead the minutes in order. At 2 pm the committee needed supplies by Friday, but the supplier promised Monday. At 4 pm the supplier found a way to deliver on Thursday. At 4:30 the chair withdrew the objection. The first statement tells you why Monday was a problem. The second tells you what changed. The third records the consequence.\nA model counts its input in **tokens**, small pieces that might be words, parts of words or punctuation. Its context window limits how many it can use together. Sending all the minutes makes the chain of evidence available when the document fits. The reader still has to find the three relevant moments among all the other business.",
-      "The full prompt carries more evidence and more irrelevant detail. Its extra cost is paid even on questions that one paragraph would settle.",
+      "What if the first reader misses something?",
+      "For “Why did the committee change its mind?” you might find only “That removes my objection.” Read backward to find the objection to a delay, then forward to find the new date. A reader with all the pages in view can connect the three remarks.",
+      "A single excerpt may quote a real decision that no longer applies.",
       "merge",
       [
         "Delay",
@@ -34,15 +34,15 @@
         "Reversal"
       ],
       [
-        "An earlier objection concerns the proposed delivery date.",
-        "The supplier later commits to an earlier delivery.",
-        "With both facts the reader can explain the changed vote."
+        "Find the proposed delay.",
+        "Read the new date.",
+        "Look for a later reversal."
       ]
     ],
     [
       "Give the first reader permission to stop",
-      "The useful question is “Can I answer from what I have seen?” A question may be perfectly answerable from the full meeting record while remaining impossible to settle from the short extract.\nSelf-Route adds an instruction to the retrieval prompt. Answer if the supplied passages contain enough information. Otherwise, signal that the question cannot be answered from those passages. The first response doubles as the final answer or a request for a second pass with the full text.\nReturn to the last paragraph. For “When did the meeting end?” the first reader can quote 5:10 pm and finish. For “Why did the chair change her vote?” the phrase “that removes my objection” leaves two gaps. What was the objection, and what removed it? The model can write “unanswerable”, which tells the system to send the full record.\nThis handoff is called a **fallback**. It costs a second request. A model that guesses instead may save the cost while silently losing the very detail we needed.",
-      "There is no separate trained classifier here. The model judges the sufficiency of its evidence, so an overconfident wrong answer can slip through.",
+      "The first reader gets permission to say the answer is missing. A program checks for that signal. If it appears, the model reads the full minutes and tries again. Otherwise the system returns the short reading’s answer. The savings depend on how often the first reader sends work back.",
+      "A retry means reading the full text after already paying for the short attempt.",
       "fork",
       [
         "Evidence?",
@@ -50,15 +50,15 @@
         "Read all"
       ],
       [
-        "Inspect the question alongside a small selection of passages.",
-        "When the evidence suffices, return the first response directly.",
-        "If the reader declines, submit the full file on the next pass."
+        "Look at five pieces of the document.",
+        "Answer if those pieces are enough.",
+        "Otherwise ask for the whole document."
       ]
     ],
     [
       "How does a passage earn a place?",
-      "The study cuts documents into 300-word chunks. A retriever converts the question and each chunk to vectors, lists of numbers representing their content. Cosine similarity compares the directions of those vectors. The default setup takes the five highest scores, orders them by similarity and supplies each original chunk index.\nYou can picture each vector as an arrow. Two arrows facing almost the same direction get a score close to 1, arrows at right angles score 0 and opposite arrows score −1. With many dimensions we cannot draw the arrows, but we can still compute this measure of alignment.\nThe index is the chunk’s original position in the file. Imagine the last page ranks first because it mentions the vote. An earlier page ranks second because it discusses the supplier. The index tells the reader which event came first even though the extracts arrived in the other order.",
-      "Five complete chunks contain about 1,500 words. A token count can differ because a token may cover only part of a word.",
+      "The experiment splits the source into 300-word chunks and embeds the query and each chunk. Cosine similarity ranks them by direction in that vector space. With the default five, the model receives chunks in similarity order, each marked with its original index. If the objection ranks sixth, the reason can still be missing even when all five chunks discuss the committee.",
+      "Similarity determines the short input, while the model’s answerability judgment determines fallback.",
       "filter",
       [
         "All chunks",
@@ -66,17 +66,17 @@
         "Top five"
       ],
       [
-        "Cut the text into passages with 300 words each.",
-        "Compare each passage direction to the question direction.",
-        "Send five high-scoring passages with their original indices."
+        "Chunk the source and embed each piece.",
+        "Score each chunk against the query with cosine similarity.",
+        "Send the five highest-scoring chunks with the original indices."
       ],
       3,
       "§3.2, retrieval setup"
     ],
     [
       "Agreement can hide a shared mistake",
-      "The authors compare paired scores for retrieval and full reading on individual questions. For 63% of the queries the predictions are identical. Sending every such case through the longer route cannot change those answers. But two systems may agree on the same wrong answer, especially if they share a prior misconception.\nImagine scoring three questions. Both readers copy the correct end time on the first. Both report the old delivery date on the second. Only the full reader understands the changed vote on the third. Agreement would be two out of three, but just one of those agreements is a success.\nThat example also explains why the observed agreement fraction is hard to use for routing. You learn which answers match only after running both methods. A useful router must decide while the answer from the expensive path is still unknown.",
-      "Measure the routing decision separately. Count how often the short route gives a wrong answer that the long route could have corrected.",
+      "In the paired comparison the short and full readers make exactly identical predictions on 63% of the queries. Some shared answers are wrong. Agreement is evidence that those particular predictions were the same, and it helps motivate routing because the cost of full reading buys no answer change for those cases.",
+      "Figure 2 compares paired outputs and scores against the gold answers.",
       "merge",
       [
         "Short read",
@@ -84,17 +84,17 @@
         "Agreement"
       ],
       [
-        "Record the answer from the retrieved excerpts.",
-        "Independently ask the model to read the entire context.",
-        "Identical predictions can be correct together or wrong together."
+        "Record the prediction from the retrieved context.",
+        "Record the prediction from the full context.",
+        "Check both agreement and correctness."
       ],
       3,
-      "Figure 2, prediction differences"
+      "Figure 2, prediction differences and §4.1, p. 4"
     ],
     [
       "Put the score beside the token bill",
-      "Read the Gemini 1.5 Pro rows in Table 1 with the Contriever retriever. The table averages task scores across nine datasets. Self-Route gains 9.08 points over retrieval alone while remaining 3.29 points below the full-context average. These are differences calculated from the displayed cells.\nAn average score of 46.41 does not mean exactly 46.41% of the questions were right. Multiple-choice tasks use accuracy. For free-form answers the study uses F1, which balances how much of a reference answer was recovered with how much of the generated answer matched. For summaries it uses ROUGE, a measure of overlap with a reference summary.\nTake the NarrativeQA column on its own. The gain over retrieval is 28.32 − 22.54 = 5.78 points. The overall gain is larger because the other tasks change too. Compare methods within a column before trying to read the average.",
-      "The table reports 38.39% of the full-context token count for the hybrid. The nearby prose gives different aggregates. This comparison consistently uses the numbers printed in Table 1.",
+      "With Gemini 1.5 Pro and Contriever, Table 1 averages nine task scores. RAG gives 37.33, Self-Route 46.41, and full-context 49.70. In that comparison routing gains 9.08 over retrieval and remains 3.29 below full reading. Set those differences beside input consumption when judging the combined approach.",
+      "These bars summarize the reported scores. Token expense is a separate measure.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Full text"
       ],
       [
-        "Using retrieved passages alone gives an average score of 37.33.",
-        "Letting the model request the whole document lifts the average to 46.41.",
-        "Reading the whole document for every question gives 49.70."
+        "Retrieval alone scores 37.33.",
+        "Self-Route scores 46.41.",
+        "The full-context route scores 49.70."
       ],
       4,
       "Table 1, Gemini 1.5 Pro, rows 1-1 through 1-5"
     ],
     [
       "Choose a retrieval budget experimentally",
-      "Increasing the number of retrieved passages raises the cost of the first pass but can reduce the number of second passes. The authors find an average token minimum at five passages in their experiment. The best choice varies by dataset. Try one, five and ten on a sample of your own questions.\nWrite two numbers next to each question in your trial. How many tokens were in the first request? How many more were needed for a fallback? A question answered immediately has zero in the second column. Add both columns across the trial, then divide by the number of questions. This gives the input cost per question, including the ones that needed both passes.\nKeep the questions fixed as you change the passage count. A cheaper run on a different set of easier questions would tell you very little about the routing rule.",
-      "Track both outcomes. A system can appear cheap because it almost never admits that evidence is missing. Plot answer quality beside input cost.",
+      "An extra retrieved chunk raises the first-pass cost and can prevent a full pass if it supplies missing evidence. In the paper’s settings five chunks minimize average token cost. Other document mixes can shift that balance. A case with several scattered conditions may need more even if many short lookup questions need only one.",
+      "Count the short prompt on every query and the full prompt for each fallback.",
       "route",
       [
         "One",
@@ -127,17 +127,17 @@
         "Ten"
       ],
       [
-        "A small first prompt may send many questions to full reading.",
-        "Five chunks minimized average token use in this experiment.",
-        "More chunks can cost more even if fewer cases need a second pass."
+        "With one chunk the short pass is small but can miss needed facts.",
+        "At five chunks the experiment’s combined average token cost is lowest.",
+        "At ten chunks a wider first pass trades more up-front input for possible fewer fallbacks."
       ],
       5,
       "Figure 3, varying the number of chunks"
     ],
     [
       "Which questions deserve extra scrutiny?",
-      "A question about two related people can require a chain of lookups. An implicit reference in a novel may make little sense without the scene around it. A broad request to summarize discussion can depend on many scattered comments. The paper groups failed retrieval cases to expose these different causes.\nFor the committee, a question such as “Which supplier did the chair mean by ‘they’?” might be solved by retrieving the preceding exchange. “Which objections came up repeatedly across the year?” needs evidence scattered through many meetings. The best next step depends on the kind of evidence missing.\nTry annotating the shortest set of passages that would convince a human reader. If the search returns all of them but the answer is still wrong, improving the search ranking alone may leave the real error untouched.",
-      "Before changing retrievers, inspect which facts were absent. Failure to retrieve a name calls for a different repair than failure to combine a whole discussion.",
+      "When routing fails, read which piece was missing. A two-hop question can need a second document identified by the first one. An implicit reference may need surrounding dialogue. A broad question can require issues distributed across the meeting record. These distinctions suggest different checks for whether the short input can support the answer.",
+      "A retrieval failure can arise from a locally missing clue or a question whose evidence is spread broadly.",
       "tree",
       [
         "Missed clue",
@@ -145,19 +145,19 @@
         "Broad topic"
       ],
       [
-        "Start with a question the retrieved passages could not settle.",
-        "One missing link may call for another targeted lookup.",
-        "A question spanning the entire document may deserve full reading."
+        "Locate the evidence that the short prompt lacks.",
+        "Trace any dependency between scattered facts.",
+        "For a broad request, verify whether the selected chunks cover the relevant topics."
       ],
       6,
       "Figure 4, failure reasons"
     ]
   ],
   "aside": [
-    "How many input tokens does routing use?",
-    "Suppose ten questions always get a short pass and two of them need a full pass as well. Add the cost of ten short passes and two long ones, then divide by ten. With 1,000 tokens per short pass and 10,000 per long pass, that gives (10,000 + 20,000) ÷ 10 = 3,000 tokens per question. In general the average is S + f × L, where S and L are fixed short and long costs and f is the fraction that fall back. This counts the input text alone."
+    "How should you count fallback input?",
+    "At 1,000 tokens for each short pass and 10,000 for each full pass, two fallbacks over ten questions produce (10 × 1,000 + 2 × 10,000)/10 = 3,000 tokens per question. The general average is S + f × L."
   ],
-  "takeaway": "Ask whether the retrieved evidence is enough and reserve a full reading for the cases that need it.",
+  "takeaway": "Self-Route uses the reader’s judgment to decide when to spend more on a second, longer reading.",
   "evidence": [
     [
       "Gemini 1.5 Pro",
@@ -181,25 +181,25 @@
     ]
   ],
   "everyday": [
-    "Is a receipt enough to settle the refund?",
-    "The receipt gives the purchase date. To decide whether a clearance item qualifies for a refund, you may also need the returns policy.",
-    "Answer a date question from the receipt alone. For an eligibility question, ask for the policy before deciding. Self-Route makes a similar choice for each question."
+    "Does the county clerk need the full meeting record?",
+    "The adjournment time is written near the end. A policy reversal requires discussion from several pages.",
+    "A concise extract settles the time. Read more pages to reconstruct the sequence behind the decision."
   ],
   "tile": [
     "fork",
     [
-      "Receipt",
-      "Date",
-      "Policy"
+      "Minutes",
+      "Evidence",
+      "Full read"
     ],
     [
-      "Start with the short receipt",
-      "Read the date directly",
-      "Ask for the full refund policy"
+      "Find relevant minutes",
+      "Check whether they suffice",
+      "Read all if evidence is missing"
     ]
   ],
   "check": [
-    "A short pass always costs 2,000 tokens. A full pass costs 10,000. If nine of ten questions need both, does routing save input tokens?",
-    "No. Ten short passes use 20,000 tokens and nine long passes add 90,000. The total exceeds the 100,000 tokens for ten full readings. Each fallback pays for both passes.\nNow keep nine retries but shorten each first pass to 500 tokens. The new total is 5,000 + 90,000 = 95,000. That saves 5,000 if the shorter prompts leave the routing decisions and answers unchanged. In practice those are the first things to check."
+    "A reader never asks for a longer version. Is it doing a great job?",
+    "Only if its answers are good. A reader that always guesses can be cheap and often wrong."
   ]
 }

@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"A retrieved timetable is input, not a training target",
       page:5,ref:"§3.2.2 · Figure 2 and Equation 2",
-      text:"A training trace can contain a request to retrieve, an inserted holiday timetable, a relevance tag, a generated answer and a support tag. The generator can attend to the timetable as context. The loss masks out the retrieved passage, so it learns the decision and answer sequence without being asked to reproduce the passage verbatim. Step through one invented trace and mark which positions belong to which source.\nMasking a passage for the loss leaves it present for the generator to read. The model is trained to use the inserted evidence to predict the answer and its markers. It is not directly graded on guessing the text that the external search component will insert.",
+      text:"The invented sequence contains a request to retrieve, an inserted holiday timetable, an answer and several reflection markers. The passage remains visible when the generator learns from the answer. It is skipped as a prediction target in the generator loss.",
       figure:{
  label:'Training trace view',min:1,max:3,step:1,value:2,h:269,
  alt:'Five trace components are highlighted as serialized input, external context or prediction targets.',
- note:'Toy grouped tokens. Purple marks model-predicted fields, blue marks the inserted passage, and green dot markers show graded targets in the last view.',
+ note:"The colored positions separate conditioning and trained targets in a toy trace.",
  draw(v,g){
   const names=['Retrieve','Timetable','Relevant','Six o’clock','Supported'];
   let svg=g.text(320,30,'One trace, two jobs',25);
@@ -20,11 +20,11 @@ export default {
  },
  readout(v){return ['Read the full augmented trace in order.','The timetable is available as context, but makes no direct contribution as a target token.','The generator must learn the retrieval request, critique labels and response text.'][v-1];}
 },
-      after:"Figure 2 contrasts requests that need retrieval with ones that do not. For retrieved responses, this masking choice makes the supervision reflect how an external search system supplies evidence at inference."
+      after:"The external retriever supplies text as an input. Masking its target tokens lets the generator learn to use the evidence without practicing a copy of the entire retrieved passage."
     },
     {heading:"Why reuse is a third retrieval decision",
       page:17,ref:"Appendix A.1 · Reflection token definitions",
-      text:"A holiday timetable states “last boat at six” and “ramp closes at five.” The model retrieves for its first factual sentence, then already has the material it needs for the next one. The Continue decision can reuse previously retrieved evidence. If the reply then turns to ticket refunds and the timetable lacks that information, a new Yes decision could look up another source.\nOn the second sentence the source is already available, so continuing with it preserves the connection to an earlier search. Compare this decision with writing a greeting. The greeting does not need evidence, whereas the ramp sentence needs evidence it already has.",
+      text:"A timetable retrieved for the final departure also lists ramp closing at five. Continue can reuse that passage for the ramp sentence. If a later segment discusses refunds, the timetable may be insufficient and a new retrieval call can find the fare policy.",
       figure:{
   "kind": "tokens",
   "label": "Follow retrieval decisions",
@@ -59,17 +59,17 @@ export default {
     ]
   ],
   "captions": [
-    "Retrieve the notice and answer the first question about the last departure.",
-    "Reuse the same notice to give the ramp closure without another lookup.",
-    "The refund topic needs another source if the current notice does not address it."
+    "Retrieve the timetable for the departure claim.",
+    "Reuse it to read ramp closure without a new call.",
+    "Retrieve another source if the reply needs a refund detail."
   ],
-  "note": "The invented timetable holds two facts. Continue uses old evidence, not a new set of results."
+  "note": "The example gives three successive information needs for one ferry query."
 },
-      after:"Reuse avoids a redundant search without leaving the next segment unsupported. No retrieval because a segment needs no external evidence is also represented, with a distinct label."
+      after:"Continuing with evidence and generating an unsupported greeting are distinct from retrieving a new source. The decision depends on the needs of the current segment."
     },
     {heading:"Pass three different judgments to the decoder",
       page:4,ref:"§3.1 · Table 1 and Algorithm 1",
-      text:"The question asks for both the last ferry and the ramp closure. One candidate writes only the last departure accurately. Another gives both times but one disagrees with the retrieved notice. The first can be partially useful despite full support for what it said. The second can appear to meet more of the request even while support is incomplete. The relevance tag separately judges whether the notice is pertinent.\nA fully supported sentence about the departure can leave the ramp question unanswered. A fuller draft can be more useful at first reading yet contain a departure or ramp time that cannot be traced to the notice. The separate judgments give the selector a way to expose that trade-off.",
+      text:"The request asks for the final ferry and the ramp’s closing time. A one-part reply can be fully supported, yet incomplete. A second reply can cover both parts with one wrong time. Treat source relevance, claim support and response utility as three judgments.",
       figure:{
   "kind": "tokens",
   "label": "Distinguish three judgments",
@@ -100,17 +100,17 @@ export default {
     ]
   ],
   "captions": [
-    "The retrieved holiday notice is relevant to the two requested facts.",
-    "One sentence correctly gives the last boat, although the reply is incomplete.",
-    "A fuller sentence can look useful while adding a detail that the notice contradicts."
+    "Check whether the notice concerns the ferry question.",
+    "A supported departure-only continuation answers one part.",
+    "A fuller candidate needs a separate check for its unsupported time."
   ],
-  "note": "Markers illustrate independent categories, not fixed numeric ratings assigned by the original paper."
+  "note": "The sentence judgments are invented to demonstrate what each reflection decision concerns."
 },
-      after:"Table 1 assigns the tokens different inputs and output categories. A support-oriented deployment can set stronger weights for grounded claims without claiming that relevance means entailment."
+      after:"A high usefulness score cannot establish support. Decoding can use both types to weigh a short safe draft against a fuller answer that needs correction."
     },
     {heading:"Inspect threshold effects without changing the model",
       page:9,ref:"§5.2 · Figure 3c",
-      text:"In a toy run, three normalized yes probabilities are 0.75 for the last service, 0.45 for ramp access and 0.10 for a greeting. At threshold 0.50 one segment triggers a search. At 0.30 two segments trigger it. At 0.80 none do. The threshold changes retrieval frequency without retraining the generator. It can change task quality if missed lookups remove necessary context or weak passages add distraction.\nAt the middle threshold the departure still gets searched, while the ramp segment falls below the cutoff. If they are supplied by the same notice, the ramp detail may still be recoverable through reuse. What matters is evidence available to that segment after the decision.",
+      text:"Toy yes probabilities are 0.75 for departure, 0.45 for access and 0.10 for a greeting. At 0.30, two calls clear the threshold. At 0.50, just the departure clears it. At 0.80, neither factual segment retrieves.",
       figure:{
   "kind": "tokens",
   "label": "Lower or raise threshold",
@@ -133,21 +133,21 @@ export default {
     [
       0,
       0,
-      1
+      0
     ]
   ],
   "captions": [
-    "A threshold of 0.30 retrieves for two segments in the illustrative trace.",
-    "Raise it to 0.50 and only the highest-probability factual segment retrieves.",
-    "At 0.80 none of the illustrative segments satisfies the retrieval test."
+    "A 0.30 cutoff retrieves for both factual segments.",
+    "A 0.50 cutoff retrieves only for departure.",
+    "At 0.80 none triggers a fresh lookup."
   ],
-  "note": "All probabilities are invented. Green indicates a retrieval call for that segment."
+  "note": "The invented values isolate threshold changes at fixed model probabilities."
 },
-      after:"Figure 3c compares retrieval frequency with normalized accuracy for PubHealth and PopQA. The effect of a given threshold depends on the mix of questions and the usefulness of retrieved evidence."
+      after:"If the departure lookup returned both facts, the access sentence may reuse it and still be grounded. Counting calls is distinct from counting evidence-backed sentences."
     },
     {heading:"Separate retriever ablations from critic ablations",
       page:9,ref:"§5.2 · Figure 3a",
-      text:"The 50,000-example ablation gives original Self-RAG 45.5 PopQA accuracy and 32.1 ASQA exact match. For always taking the top retrieved document at test time, the entries are 41.8 and 28.6. Removing the support contribution from decoding gives 44.1 and 30.6. These two changes affect different stages. One decides what evidence reaches the model, while the other changes how candidate text is scored.\nAn ablation changes one part of the procedure so its contribution can be examined. Restricting retrieval changes which evidence is available. Omitting the support score changes how a candidate is chosen from the evidence available to it. Compare each with its common baseline before combining their effects.",
+      text:"In the 50,000-example ablation, the original setup reports 45.5 on PopQA and 32.1 exact match on ASQA. Always taking the top retrieved document gives 41.8 and 28.6. Removing the decoding support term gives 44.1 and 30.6.",
       figure:{
   "kind": "bars",
   "label": "Ablation comparisons",
@@ -170,13 +170,13 @@ export default {
     ]
   ],
   "captions": [
-    "Start with the 50,000-example Self-RAG ablation checkpoint and its full inference procedure.",
-    "Always retrieving just the first passage lowers both scores in this comparison.",
-    "Removing the support term also lowers both, with a smaller observed change."
+    "The baseline is 45.5 and 32.1.",
+    "Using only the top retrieved document gives 41.8 and 28.6.",
+    "Removing the support contribution gives 44.1 and 30.6."
   ],
-  "note": "Figure 3a values. The columns use different task metrics, so compare the progression within each column."
+  "note": "Frames reproduce the report’s PopQA accuracy and ASQA exact match under each named condition."
 },
-      after:"ASQA is evaluated on a subset of 150 examples in this ablation. The larger main-results table uses a different setup, so its exact numbers should not replace these controls."
+      after:"One condition alters which evidence can participate; the other alters how the model selects using the available evidence. Compare each change with the same earlier baseline."
     }
   ]
 };

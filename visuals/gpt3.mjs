@@ -164,7 +164,7 @@ function prompts(section,label,cases,note) {
 const architecture = {
   section:1, refs:[['2.2',9],['3.1',11]], label:'View of model scaling', min:1,max:3,step:1,value:1,h:255,
   alt:'Switch between training budget, qualitative validation performance over compute, and full versus local attention.',
-  note:'Figure 2.2 compares training compute across model families. Figure 3.1 compares held-out loss. The curves here are schematic and the compute examples are rounded from the paper.',
+  note:"Figures 2.2 and 3.1 compare training compute and prediction loss. The redrawn curves are schematic and the compute examples are rounded.",
   readout:v=>['Training compute · 2.7B GPT-3 and RoBERTa-Large use about 50 PF-days','Validation loss · more compute lowers the best observed loss','Architecture · causal full and local blocks alternate'][v-1],
   draw:(v,g)=>{
     const {text,line,rect,path,circle}=g;
@@ -194,7 +194,7 @@ const architecture = {
 const patterns = {
   section:1, refs:[['1.2',4],['1.3',5]], label:'In-context learning comparison', min:1,max:2,step:1,value:1,h:255,
   alt:'Compare schematic learning trajectories across example counts or model size.',
-  note:'Figure 1.2 tests symbol removal with and without a task description. Figure 1.3 aggregates 42 accuracy-denominated tasks. The paths show qualitative trends from those plots.',
+  note:"Schematic trends from Figures 1.2 and 1.3. Compare how supplying an instruction changes symbol removal, then examine the separate aggregate of 42 accuracy tasks.",
   readout:v=>v===1?'Symbol removal · more examples help the largest model much more':'Benchmark average · few-shot scaling is steeper than zero-shot',
   draw:(v,g)=>{
     const {text,line,path,circle}=g;
@@ -213,7 +213,7 @@ const patterns = {
 const sampling = {
   section:2, refs:[], label:'Training source', min:1,max:5,step:1,value:1,h:230,
   alt:'Choose a training corpus to compare its share of the sample mix and the number of equivalent passes.',
-  note:'Table 2.2 figures, as rounded by the authors. Available corpus size, sampling weight and equivalent passes measure different things.',
+  note:"Reported Table 2.2 values. A collection can contribute a small share of updates and still be visited several times relative to its own size.",
   readout:v=>['Filtered Common Crawl · 410B available tokens','WebText2 · 19B available tokens','Books1 · 12B available tokens','Books2 · 55B available tokens','Wikipedia · 3B available tokens'][v-1],
   draw:(v,g)=>{
     const {text,rect}=g;
@@ -355,7 +355,7 @@ const plots = [
 const news = {
   section:6,refs:[['3.13',27],['3.14',28],['3.15',28],['E.1',47]],label:'News-detection view',min:1,max:4,step:1,value:1,h:258,
   alt:'Switch between model-detection rates, the hardest and easiest generated articles to detect, and time spent deciding.',
-  note:'Detection accuracy comes from Table 3.11 and the example captions. The timing view summarizes the direction in Figure E.1. The article descriptions are original summaries of the generated samples.',
+  note:"Exact detection results from Table 3.11 and the examples. The timing view summarizes Figure E.1. Judge authorship detection separately from the factual content of a response.",
   readout:v=>['Short news · 52% detection at 175B compared with 86% for the control','Hardest case · a church split story, 12% correctly identified','Easiest case · a celebrity tuxedo story, 61% correctly identified','Decision time · larger models generally took longer to classify'][v-1],
   draw:(v,g)=>{
     const {text,rect,line,path,circle}=g;
@@ -377,7 +377,7 @@ const news = {
 const generation = {
   section:6,refs:[['3.16',29],['3.17',30],['F.1',49]],label:'Generation example',min:1,max:3,step:1,value:1,h:277,
   alt:'Toy novel-word, grammar-edit and poem prompts illustrate three forms of open-ended generation in the paper.',
-  note:'New teaching examples show the prompting patterns of Figures 3.16, 3.17 and F.1. The teaching examples use invented text.',
+  note:"Invented prompts illustrating Figures 3.16, 3.17 and F.1. Compare how each prompt teaches the requested transformation, including what the example asks the model to preserve.",
   readout:v=>['Novel word · reuse a definition to write a sentence','Grammar · fluent edits can silently change a detail','Poetry · prose-like evaluation has no single reference line'][v-1],
   draw:(v,g)=>{
     const {text,rect,tag,flow,line,path}=g;
@@ -402,7 +402,7 @@ const generation = {
 const contamination = {
   section:7,refs:[['4.1',31],['4.2',32]],label:'Generalization check',min:1,max:4,step:1,value:1,h:251,
   alt:'Switch between a schematic training and validation loss view, and exact full and filtered accuracy on three audited tasks.',
-  note:'Figure 4.1 shows small loss differences with deduplicated validation text. Figure 4.2 compares clean subsets. Exact benchmark values are from Appendix Table C.1.',
+  note:"Figure 4.1 compares prediction loss after deduplication. Figure 4.2 uses clean benchmark subsets, with exact scores from Table C.1.",
   readout:v=>['Training and validation loss both fall','LAMBADA · 86.4 full, 86.0 clean','Winograd · 88.6 full, 86.2 clean','PIQA · 82.3 full, 79.3 clean'][v-1],
   draw:(v,g)=>{
     const {text,line,path,rect}=g;
@@ -419,7 +419,7 @@ const contamination = {
 const sentiment = {
   section:8,refs:[['6.1',38]],label:'Sentiment audit step',min:1,max:3,step:1,value:1,h:235,
   alt:'Follow the racial-sentiment audit from controlled prompts to word scoring and comparison across models.',
-  note:'Figure 6.1 compares prompt-dependent word sentiment, scored from −100 to 100. Historical subject matter in a continuation can affect the measure, alongside model associations.',
+  note:"Figure 6.1 asks how word sentiment of a continuation shifts with prompt wording. Both its historical subject matter and the model’s associations can influence scores.",
   readout:v=>['Hold wording fixed, change the group term','Measure sentiment on disproportionate word co-occurrences','Across seven model sizes, some prompt groups consistently ranked higher or lower'][v-1],
   draw:(v,g)=>{
     const {text,tag,rect,arrow,line,circle}=g;
@@ -442,28 +442,28 @@ export default [architecture,patterns,sampling,settings,...promptDecks,...plots,
     alt:'Two competing answers are scored by their joint probability and by their geometric mean per token. Markers show which rule chooses which answer.',
     draw(v,g){
       const {text,tag,line,rect,flow,circle}=g
-      const p=.8*v/100,q=Math.sqrt(p)
-      let s=tag(99,41,'A · 80%','#e6ddff','#4935a0',145,46,23)
+      const p=.6*v/100,q=Math.sqrt(p)
+      let s=tag(99,41,'A · 60%','#e6ddff','#4935a0',145,46,23)
         +flow(182,41,221,41)+tag(311,41,'Then '+v+'%','#e6ddff','#4935a0',159,46,22)
-        +tag(521,41,'B · 55%','#dceaff','#235cb4',154,46,23)
+        +tag(521,41,'B · 40%','#dceaff','#235cb4',154,46,23)
         +line(30,83,610,83,'#d7d8e8',2)
       for(let i=0;i<2;i++){
         const a=i?q:p,y=126+i*105
         s+=text(95,y+13,i?'Per token':'Product',22)
         for(let j=0;j<2;j++){
-          const score=j?.55:a,c=j?'#235cb4':'#6141c8',r=y+j*38
+          const score=j?.4:a,c=j?'#235cb4':'#6141c8',r=y+j*38
           s+=text(195,r+5,j?'B':'A',22,c)+rect(222,r-15,260,25,'#efeff5',4)
             +rect(222,r-15,260*score,25,c,4)
             +text(539,r+5,(100*score).toFixed(1)+'%',22,c)
-          if(j?score>a:score>.55)s+=circle(601,r-3,7,c)
+          if(j?score>a:score>.4)s+=circle(601,r-3,7,c)
         }
       }
       return s
     },
     readout(v){
-      const p=.8*v/100
-      return 'Answer A has probability '+p.toFixed(3)+' and per-token geometric mean '+Math.sqrt(p).toFixed(3)+'. Answer B scores 0.55 either way. '+(p>.55?'Both rules favor A.':Math.sqrt(p)>.55?'The product favors B. The per-token score favors A.':'Both rules favor B.')
+      const p=.6*v/100
+      return 'Answer A has probability '+p.toFixed(3)+' and per-token geometric mean '+Math.sqrt(p).toFixed(3)+'. Answer B scores 0.40 either way. '+(p>.4?'Both rules favor A.':Math.sqrt(p)>.4?'The product favors B. The per-token score favors A.':'Both rules favor B.')
     },
-    note:'Invented choices for §2.4. A takes two tokens and B takes one. The dot identifies each winner. Exponentiating mean log probability gives the geometric mean and preserves the ranking.'
+    note:"Invented comparison with probabilities 0.60 for the first token of A and 0.40 for the one-token candidate B. At 0.50 for A’s second token, whole-string and mean-log scoring disagree."
   }
 ];

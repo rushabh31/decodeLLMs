@@ -1,0 +1,24 @@
+{
+  "title": "What turns the same ticket into model-ready targets?",
+  "kind": "chain",
+  "labels": [
+    "Raw conversation",
+    "Common roles",
+    "Model template",
+    "Training tokens"
+  ],
+  "details": [
+    "Hours? → “Nine”",
+    "User and assistant",
+    "Model role markers",
+    "IDs + loss mask"
+  ],
+  "caption": "The invented ticket is normalized before model-specific formatting. The resulting tokens provide context, and the selected training recipe chooses which positions contribute loss.",
+  "steps": [
+    1,
+    1,
+    1,
+    "paper-5"
+  ],
+  "page": 3
+}

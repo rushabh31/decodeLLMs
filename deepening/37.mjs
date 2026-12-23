@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Measure how far one sampled token moved from the reference",
-      "text": "DeepSeekMath regularizes the updated policy with an estimator involving a reference probability. At one prefix, keep the reference probability of “multiply” at 0.20 and vary its current probability. Compute r = reference divided by current, then r − ln r − 1. The value is zero when r equals one. The estimator is one contribution, averaged over sampled tokens to estimate KL divergence. The policy’s reward advantage and ratio against its sampling snapshot are separate parts of the update.\n\nAt the setting of 20%, the reference and current probability match for the illustrated token. Moving either above or below that number gives a positive contribution. The formula is one estimator used to penalize changes to an entire distribution.",
+      "text": "The toy reference gives “multiply” probability 0.20. Set r to the reference divided by the current policy’s probability. The estimator r − ln r − 1 vanishes at r = 1 and becomes positive if the current probability differs on either side.",
       "page": 14,
       "ref": "§4.1.1 · Equation 4",
       "figure": {
         "label": "Current token chance (%)",
         "alt": "A chart compares the fixed reference probability, the changing current probability and the resulting KL contribution.",
-        "note": "Toy token and probabilities. The full estimator averages over samples from the current distribution.",
+        "note": "The display holds one token’s reference probability fixed and shows the estimator’s value at that point.",
         "min": 5,
         "max": 35,
         "step": 5,
@@ -30,11 +30,11 @@ export default {
         },
         readout(v){const r=20/v;return 'Reference divided by current is '+r.toFixed(3)+'. The estimator term r − ln r − 1 is '+(r-Math.log(r)-1).toFixed(3)+'.';}
       },
-      "after": "This reference calculation measures drift. The clipping ratio instead divides the current token probability by the old sampling policy’s probability. Confusing the two changes the training objective."
+      "after": "This contribution is averaged over samples to estimate a divergence of distributions. It uses the regularization reference, while the clipping ratio compares against the snapshot that generated the answer."
     },
     {
       "heading": "See why clipping behaves differently for wins and losses",
-      "text": "In the policy term the algorithm takes the lower value of two products. One uses the raw current-to-old ratio and one clamps that ratio between 0.8 and 1.2 in the toy setting. For advantage +1 and ratio 1.4 it uses +1.2. For advantage −1 and the same ratio, it uses −1.4, because this is a change in the wrong direction for a bad token. The clamp cuts off improvements rather than hiding penalties.\n\nTry the negative advantage after the positive one. A ratio above one means the undesirable token became more likely. The original product keeps a stronger penalty on that move because it is worse for the objective.",
+      "text": "Compare ratios 0.6, 1 and 1.4 under toy limits 0.8 and 1.2. For positive advantage the minimum product is 0.6, 1, then 1.2. For negative advantage the minimum is −0.8, −1, then −1.4. A zero advantage gives zero throughout.",
       "page": 13,
       "ref": "§4.1.1 · Equation 3",
       "figure": {
@@ -63,17 +63,17 @@ export default {
           ]
         ],
         "captions": [
-          "A positive advantage stops gaining once the ratio passes the upper bound.",
-          "A negative advantage stops gaining when the ratio falls well below the lower bound.",
-          "With zero advantage, this term is zero across all three ratios."
+          "Positive advantage caps the favorable increase at 1.2.",
+          "Negative advantage still penalizes a rise to 1.4 with −1.4.",
+          "Zero advantage gives zero for all three tested ratios."
         ],
-        "note": "Invented unit advantages and a symmetric 0.2 clip. The reference regularization is omitted in this calculation."
+        "note": "The ratios and clipping range are numerical teaching settings and the reference penalty is absent from these plotted values."
       },
-      "after": "The objective caps incentives in the profitable direction for already-large changes. The model’s updated probabilities can still move outside the interval through interactions with other sampled tokens."
+      "after": "For a bad token whose ratio climbs to 1.4, the objective still registers the full downside of the probability increase. The min operation selects which product matters in each direction."
     },
     {
       "heading": "Add future step rewards only after the current token",
-      "text": "Process supervision attaches a normalized score to each completed reasoning step. Suppose the token boundaries are three steps graded +0.8, −0.6 and +0.1 after standardization. Tokens before the first boundary receive +0.3 from summing all future step scores. Tokens after that boundary receive −0.5 from the last two. A token after the second boundary receives +0.1.\n\nAn early token’s future includes all three graded steps. Once the first boundary is past, its score no longer belongs in the sum for the current token. This difference follows from the timing of the step rewards.",
+      "text": "Three normalized step scores are +0.8, −0.6 and +0.1. Before the first boundary the future sum is +0.3. After that boundary the last two give −0.5. After the second, only the +0.1 score remains in the sum.",
       "page": 14,
       "ref": "§4.1.3 · Process supervision",
       "figure": {
@@ -102,17 +102,17 @@ export default {
           ]
         ],
         "captions": [
-          "Early tokens inherit all three downstream step rewards.",
-          "Once the first step passes, the negative second-step reward dominates the remaining sum.",
-          "Late tokens get only the final step’s +0.1 reward."
+          "Early tokens include all three steps for +0.3.",
+          "The next tokens get the last two rewards, totaling −0.5.",
+          "After the second boundary the remaining score is +0.1."
         ],
-        "note": "Invented normalized scores. At each token, sum the rewards from step endpoints still ahead or at that token."
+        "note": "The step values are invented post-normalization scores."
       },
-      "after": "An outcome-only variant would attach one constant advantage to the whole completion. The process variant can express how the quality of different parts of a solution changes."
+      "after": "A step score contributes to earlier tokens because their future includes the step’s completion. It is excluded once the current token is past the relevant boundary."
     },
     {
       "heading": "Train a corpus filter before training the reasoner",
-      "text": "DeepSeekMath begins by collecting math text. The authors train a fastText classifier on mathematical pages and use it to rank a deduplicated web collection. They look for domains with a high share of selected pages, annotate useful URL areas and feed additional examples into the next search iteration. The finished set contains 35.5 million pages and roughly 120 billion tokens. This selection process belongs to pretraining, before the instruction or reinforcement stages.\n\nA classifier is a model used to categorize or rank inputs. The page filter is used to find math material for the base model’s text prediction practice. It does not score the reinforcement answers shown later.",
+      "text": "DeepSeekMath gathers domain-specific pretraining text with a fastText page classifier. The pipeline ranks web pages, looks for useful sections of selected domains, then uses new examples to update the search. The resulting corpus is 35.5M pages and around 120B tokens.",
       "page": 5,
       "ref": "§2.1 · Figure 2",
       "figure": {
@@ -149,17 +149,17 @@ export default {
           ]
         ],
         "captions": [
-          "A set of math seed examples trains a lightweight page classifier.",
-          "Search the large web collection and inspect useful new domains for missing pages.",
-          "Repeat selection with the expanded seed set and filter overlap with held-out benchmarks."
+          "Start with labeled mathematical text for the filter.",
+          "Rank candidates, inspect promising domains and add useful examples.",
+          "Collect the final math pretraining corpus."
         ],
-        "note": "The paper’s corpus pipeline. Reported examples are inputs to pretraining rather than group-relative policy updates."
+        "note": "The tokens track collection stages and the totals describe the reported corpus."
       },
-      "after": "The downstream scores reflect a strong pretraining corpus as well as instruction and RL. Comparing an instruction checkpoint directly with its RL successor helps focus on the last training stage."
+      "after": "That classifier finds practice text for next-token prediction. The later reinforcement reward judges the model’s sampled solutions, a separate data operation."
     },
     {
       "heading": "Tell the two snapshots apart in an iterative run",
-      "text": "Algorithm 1 fixes a reference at the start of an outer iteration and refreshes the sampling policy more often, before generating each training group. Only the live policy is updated during the inner loop. For a toy token the live probability can move from 0.20 to 0.24 while both snapshots are 0.20. When the next group is generated, the sampler may become 0.24 and the reference can remain 0.20.\n\nThe snapshot used to sample an answer is a record of how the answer was generated. If it moved together with the live model during optimization, the displayed ratio would always read one and would lose its comparison point.",
+      "text": "The live probability for the toy token starts at 0.24 with both snapshots at 0.20. Before a new training group call the live model the new sampler, giving sampler 0.24 while the reference remains 0.20. With the next update, the live number reaches 0.28.",
       "page": 14,
       "ref": "§4.1.4 · Algorithm 1",
       "figure": {
@@ -188,13 +188,13 @@ export default {
           ]
         ],
         "captions": [
-          "A first update raises the live probability without changing either snapshot.",
-          "Refresh the sampling snapshot before collecting the next group. The reference remains fixed.",
-          "A later policy update compares with the latest sampler and the older reference."
+          "The updated live policy starts at 0.24 while both snapshots remain at 0.20.",
+          "Generating a new group refreshes the sampler to 0.24.",
+          "The next update moves the live policy to 0.28."
         ],
-        "note": "Toy probabilities illustrating two separate denominators in the objective."
+        "note": "The values are invented token probabilities within one illustrated outer iteration."
       },
-      "after": "The paper also refreshes the reward model in its iterative variant using newly generated data and some older examples. Reward freshness and the policy’s reference constraint serve different roles."
+      "after": "The sampling comparison for that group is now 0.28 ÷ 0.24. Regularization can still compare with 0.20. Refreshing them at different times gives the two terms different jobs."
     }
   ]
 };

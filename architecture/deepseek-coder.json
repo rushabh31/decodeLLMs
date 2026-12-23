@@ -1,0 +1,24 @@
+{
+  "title": "Where does the missing invoice call get its units?",
+  "kind": "chain",
+  "labels": [
+    "Related files",
+    "Repository order",
+    "Infill prompt",
+    "Complete call"
+  ],
+  "details": [
+    "Helper expects cents",
+    "Helper before caller",
+    "Prefix and return",
+    "Convert dollars first"
+  ],
+  "caption": "The invented invoice example uses the helper definition and the surrounding caller text. Repository training teaches cross-file structure, while current retrieval can supply the actual declaration and its units.",
+  "steps": [
+    1,
+    "paper-1",
+    2,
+    3
+  ],
+  "page": 5
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Who writes the calculator result in the continuation?",
+  "kind": "chain",
+  "labels": [
+    "Report prefix",
+    "Model requests",
+    "Calculator runs",
+    "Resume decoding"
+  ],
+  "details": [
+    "18 bins × 27 tickets",
+    "calculator(18 × 27)",
+    "Returns 486",
+    "Write the stock total"
+  ],
+  "caption": "The invented stock report crosses a runtime boundary at the end of the request. The calculator supplies 486. The model receives it as context and then writes the surrounding text.",
+  "steps": [
+    1,
+    1,
+    1,
+    "paper-5"
+  ],
+  "page": 3
+}

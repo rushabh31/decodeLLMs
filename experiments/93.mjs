@@ -1,10 +1,10 @@
 export default {
-  heading: "Allocate cache pages as tokens arrive",
-  text: "An invented request uses four slots per KV-cache page. Move the request length from one to twelve tokens. New logical pages map to physical slots 2, 0, and 3 in that order.\nSet the request to four tokens and identify the physical page containing the full first logical group. Predict what changes at five tokens. The next page number shown in the physical row is lower, even though those tokens come later in the sequence. Keep advancing through eight and nine tokens and read both the new allocations and the vacant slots. This separates logical order from the visual left-to-right placement of storage.",
+  heading: "When do you need a fresh page?",
+  text: "Each page holds four pieces of text. The free pages happen to be numbered 2, 0 and 3 in the order you get them. Grow the reply one piece at a time. Which step makes you ask for the next page?",
   figure: {
     label: "Tokens in request",
-    alt: "Token marks fill across noncontiguous pages as the logical prefix grows.",
-    note: "Page numbers and capacity are chosen for this teaching example.",
+    alt: "After one full page the next logical tokens fill physically earlier page 0. Page 3 is assigned when token nine arrives.",
+    note: "The page locations and four-slot capacity are invented.",
     min: 1, max: 12, step: 1, value: 6, h: 248,
     draw(v, PI) {
 const physicalPages = [2, 0, 3]
@@ -24,8 +24,9 @@ const physicalPages = [2, 0, 3]
     },
     readout(v) {
 const blocks = Math.ceil(v / 4)
-      return `${v} tokens use ${blocks} pages with ${4 * blocks - v} unused slots in the last page.`
+      const unused = 4 * blocks - v
+      return `${v} ${v === 1 ? "token uses" : "tokens use"} ${blocks} ${blocks === 1 ? "page" : "pages"} with ${unused} unused ${unused === 1 ? "slot" : "slots"} in the last page.`
     }
   },
-  after: "The page table keeps the logical token order even when physical pages are scattered. Waste within the last allocated page is bounded by the page size minus one.\nAt nine tokens there are three four-slot pages. The first two are full and the third contains one token, leaving three slots vacant. There is no need to allocate a fourth until after twelve. The page table lets attention follow the logical order 2 → 0 → 3 in this example."
+  after: "At five pieces you start page 0. At nine you start page 3. Read pages 2, 0 and 3 in that order. Only the last page still has empty spaces."
 }

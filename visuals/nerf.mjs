@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['3',6]],label:'Virtual view angle',min:-45,max:45,step:5,value:20,h:237,
     alt:'Two marked scene positions remain fixed while a moving camera sees different colored reflections.',
-    note:'Figure 3, schematic. The paper probes two fixed points on a ship and the water. The glints in this scene are illustrative.',
+    note:"Invented scene illustrating Figure 3’s two fixed world locations. Rotate the camera and follow the glint while the mug’s geometry stays fixed.",
     draw(v,g){
       const {text,rect,circle,path,line}=g;const t=v*Math.PI/180,x=156+103*Math.sin(t),y=92+86*Math.cos(t),shine=470+v*.8;
       let out=text(154,32,'Probe locations',24)+text(488,32,'Changed appearance',24)+path('M48 138 Q155 242 261 138','#c0b3dc',3);
@@ -17,7 +17,7 @@ export default [
   {
     section:1,refs:[['7',18]],label:'Field output to trace',min:1,max:2,step:1,value:2,h:239,
     alt:'A position-only trunk predicts density, while a direction vector joins the position features on the color path.',
-    note:'Figure 7. Eight position-processing layers are condensed into one group. The shortcut reconnects the encoded position in the middle.',
+    note:"Figure 7 compresses eight position-processing layers into one group. The position shortcut enters mid-network and the view direction enters separately at the color branch.",
     draw(v,g){
       const {text,rect,path,arrow,flow}=g;
       const ca=v===1?'#00796e':'#a69bb8',cb=v===2?'#6746ce':'#a69bb8';
@@ -34,7 +34,7 @@ export default [
   {
     section:2,refs:[['2',5]],label:'Ray rendering step',min:1,max:3,step:1,value:2,h:211,
     alt:'Stratified points on a ray receive density and color, then contribute to one rendered pixel.',
-    note:'Figure 2, simplified. Markers show hypothetical samples; the colored circles and pixel do not come from the trained paper model.',
+    note:"Toy volume rendering after Equations 1–3. A rear sample can have high opacity and still contribute little because a near sample has consumed its transmittance.",
     draw(v,g){
       const {text,rect,arrow,circle,path}=g;
       let out=text(319,33,['Sample positions','Predict density and color','Blend one pixel'][v-1],24)+rect(30,90,47,40,'#6746ce',6)+circle(53,110,7,'#fff')+
@@ -51,7 +51,7 @@ export default [
   {
     section:3,refs:[['4',7]],label:'Fine-detail variant',min:1,max:3,step:1,value:1,h:250,
     alt:'A stylized reflective tread exposes the different effects of removing directional color and coordinate encoding.',
-    note:'Figure 4, schematic recreation of two observations on the bulldozer tread. The original paper images show the precise failure cases.',
+    note:"Schematic observations after Figure 4. Removing the coordinate encoding smooths the tread. Removing direction-dependent color changes reflections.",
     draw(v,g){
       const {text,rect,path}=g;
       const title=['Complete model','No view dependence','No position encoding'][v-1];
@@ -68,7 +68,7 @@ export default [
   {
     section:4,refs:[],label:'Sampling pass',min:1,max:2,step:1,value:1,h:218,
     alt:'The coarse and fine passes select points along the same ray, with more points in a high-weight region on the fine pass.',
-    note:'Toy sampling distribution from the worked example. Three normalized bins have 20%, 60% and 20% of the fine sampling probability.',
+    note:"Toy coarse weights 0.10, 0.30, 0.10 normalize to 20%, 60%, 20%. Toggle to the fine sampling view to see where new evaluations concentrate.",
     draw(v,g){
       const {text,rect,line,circle}=g;
       let out=text(319,32,v===1?'Coarse weights':'Additional samples',24)+line(42,132,601,132,'#6746ce',3);
@@ -86,7 +86,7 @@ export default [
   {
     section:5,refs:[],label:'Ablation to compare',min:1,max:4,step:1,value:1,h:225,
     alt:'The full model’s PSNR is compared with an ablation or a smaller set of training views.',
-    note:'Exact PSNR values from Table 2 on the realistic synthetic scenes. This axis starts at zero.',
+    note:"Exact PSNR from Table 2, with a zero baseline. The 25-view row changes the input evidence, and the other shown ablations change the rendering model.",
     draw(v,g){
       const {text,rect}=g;
       const [title,n]=[['No position encoding',28.77],['No view dependence',27.66],['No hierarchical sampling',30.06],['Only 25 views',27.78]][v-1];
@@ -101,7 +101,7 @@ export default [
   {
     section:6,refs:[['1',2]],label:'Novel-view demonstration stage',min:1,max:3,step:1,value:1,h:240,
     alt:'A toy object is seen by several input cameras and then along a ray from a different virtual camera.',
-    note:'Figure 1 introduces novel view synthesis from photographs with known poses. The tabletop scene and camera path are a schematic adaptation.',
+    note:"Tabletop schematic after Figure 1. Move from source poses to a new location and trace the rays used to build its view.",
     draw(v,g){
       const {text,rect,circle,path,line,arrow}=g;
       const [title,sub]=[['Fit from known views','Photos record the object from several angles'],['Query the continuous field','Samples give density and directional color'],['Render the new view','A new camera reads a pixel along each ray']][v-1];
@@ -120,7 +120,7 @@ export default [
   {
     section:6,refs:[['5',11],['6',12],['8',22]],label:'Held-out scene type',min:1,max:3,step:1,value:1,h:259,
     alt:'Select a synthetic rigging, a real fern, or a diffuse pedestal to see schematic comparison details and an exact test-set PSNR.',
-    note:'Figures 5, 6 and 8. The sketches highlight qualitative features in the paper’s novel-view panels. The displayed PSNR is the exact dataset-level NeRF mean from Table 1, not a score for the drawing.',
+    note:"Sketches after Figures 5, 6 and 8. The PSNR comes from the corresponding dataset mean in Table 1.",
     draw(v,g){
       const {text,rect,path,line}=g;
       const [title,feature,psnr]=[['Realistic synthetic','Thin ship rigging','31.01'],['Real forward-facing','Fern leaf edges','26.50'],['Diffuse synthetic','Pedestal outline','40.15']][v-1];
@@ -149,7 +149,7 @@ export default [
   {
     section:3,refs:[],h:277,label:'Position along a rim stripe (%)',min:0,max:100,step:5,value:35,
     alt:'A point slides along the mug rim and selects values on a slow sine feature and a faster sine feature.',
-    note:'Exercise from Equation 4 with only two illustrative sine components shown. The full positional encoding also includes cosine components at each frequency.',
+    note:"Equation 4 toy encoding. Compare how far the slow and fast sine components move when the coordinate changes. The complete encoding also supplies cosine components.",
     draw(v,g){
       const {text,line,path,circle}=g;
       let out=text(320,31,'Nearby positions, different wave cues',24);const x=t=>143+4.37*t;

@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Let uncertainty move the typical-acceptance threshold",
-      "text": "An invented candidate has target probability 0.07. Choose a local uncertainty level, expressed as entropy H in nats. With hard threshold 0.10 and entropy factor 0.40, the comparison uses the smaller of 0.10 and 0.40 × exp(−H). At H equal to 1 the candidate fails. At H equal to 2 the threshold is about 0.054 and it passes.\nEntropy measures how uncertain or spread out the target probabilities are. A high entropy lowers the example threshold and can let a .07 word pass. This affects only subsequent positions for the typical acceptance rule. The first greedy token follows a separate decision to ensure progress.",
+      "text": "Suppose the target model gives a proposed later token probability 0.070. Typical acceptance compares it with min(0.10, 0.40 exp(−H)) in this toy. At entropy H = 1, the second quantity is about 0.147, so the cutoff is 0.100 and the token fails. At H = 2 it falls to 0.054, so the same candidate passes. The entropy belongs to the full target distribution at this prefix and is measured in nats.",
       "page": 5,
       "ref": "§2.3.1 · Typical acceptance rule",
       "figure": {
         "label": "Entropy in nats",
         "alt": "The threshold marker moves past the fixed candidate probability.",
-        "note": "The toy parameters illustrate the rule. Passing the threshold does not preserve the target distribution.",
+        "note": "The probability stays at 0.070. Moving the entropy control moves only the cutoff.",
         "min": 1,
         "max": 4,
         "step": 1,
@@ -34,11 +34,11 @@ export default {
           return `Entropy ${v}: candidate 0.070 ${.07>t?'passes':'fails'} threshold ${t.toFixed(3)}.`
         }
       },
-      "after": "The rule loosens the threshold as the target distribution spreads out. On the first valid token the algorithm guarantees progress with a greedy choice, then applies this check to subsequent tokens."
+      "after": "This threshold is only for extending beyond the guaranteed first choice. A permissive cutoff can accept words that exact sampling would choose with a different frequency."
     },
     {
       "heading": "Choose where a sparse tree spends its nodes",
-      "text": "Assume a toy first head’s top two guesses are right 70% and 20% of the time. The best second head guess is right 60%. Under an independence assumption, growing that second choice under the best first candidate yields an estimated 42% joint accuracy. Growing under the second gives 12%. Calibration can rank where another tree node is likely to help.\nMultiply the suggested .70 first-head hit chance by .60 at the next offset for .42 under the toy independence assumption. The weaker parent gives .12. In real text, guesses at consecutive positions often depend on each other, so calibration-derived ranks are heuristics for which nodes are worth buying.",
+      "text": "Two invented first-position candidates have hit rates 0.70 and 0.20. A further head’s top guess has hit rate 0.60. If we assume the hits are independent, extending the first parent gives 0.42 and extending the second gives 0.12. If there is only one spare tree slot, the first extension is preferable under this model.",
       "page": 6,
       "ref": "§2.3.3 · Optimized tree construction",
       "figure": {
@@ -63,17 +63,17 @@ export default {
           ]
         ],
         "captions": [
-          "The two first-position candidates start with different calibrated hit rates.",
-          "Multiplying both by 0.60 gives joint estimates of 0.42 and 0.12.",
-          "A tight toy node budget devotes the second-depth node to the stronger path."
+          "The earlier choice can begin with a high or a low hit rate.",
+          "Both extensions multiply by 0.60 in this toy.",
+          "Spend the one spare node on the path with estimate 0.42."
         ],
-        "note": "This example assumes independent hit rates and invented calibration values."
+        "note": "Invented independent hit rates for comparing candidate placement."
       },
-      "after": "Medusa uses head and rank accuracy estimated on a calibration dataset. Candidate quality can shift on unfamiliar topics or response styles."
+      "after": "Neighboring words are often dependent. Head- and rank-based averages are calibration heuristics and can change with the prompt mix."
     },
     {
       "heading": "See why the greedy first token protects liveness",
-      "text": "Imagine three candidate paths whose first token is shared and whose second tokens all fail the chosen acceptance check. A decoder that waited for a full path could stall. Medusa’s typical rule commits a greedy first token, then extends only as far as checks pass. In this toy case it emits one token and begins a fresh verification step.\nLiveness means the decoding loop always advances. Read the first outlined token as the one held even when both tentative second tokens fail. That new prefix then becomes the input to the next pass. Without that guarantee an all-failing extension set could keep the response stuck.",
+      "text": "Two paths both follow the first greedy token. At the next position neither proposed word crosses the threshold. The system keeps the first token anyway and uses the newly extended prefix to propose another tree. This is the progress guarantee, even when the proposal heads find no usable later words.",
       "page": 5,
       "ref": "§2.3.1 · First-token guarantee",
       "figure": {
@@ -106,17 +106,17 @@ export default {
           ]
         ],
         "captions": [
-          "A greedy first token is ready even before evaluating longer paths.",
-          "Each candidate second token fails its threshold check in the toy example.",
-          "Commit the first token and begin another pass from the new prefix."
+          "The next greedy token is available first.",
+          "Both proposed extensions fail their own checks.",
+          "Commit one token and begin another pass."
         ],
-        "note": "The fixture isolates the minimum progress guarantee."
+        "note": "Two invented branches share the guaranteed first choice."
       },
-      "after": "Progress is a property of the decoding rule. Accepting more tokens still depends on which candidate extensions the heads propose."
+      "after": "An extra token beyond that first choice still requires a candidate to pass. Measured speed can fall when the heads frequently offer incompatible words."
     },
     {
       "heading": "Separate direct joint training from staged adaptation",
-      "text": "Table 2 reports MT-Bench quality 6.17 for baseline Vicuna-7B, 5.925 for direct fine-tuning, 6.23 for Medusa-1, and 6.18 for Medusa-2. The latter’s joint recipe uses two stages. It starts with head training and later adapts the backbone with a combined loss and training controls. These rows help distinguish one implementation of joint training from another.\nThe MT-Bench score is assigned by a judging model used in the study. Similar values show that the tested model and acceptance choices can reach comparable rated responses on that benchmark. They leave open exact distributional differences and how performance changes under another judge or prompt mix.",
+      "text": "Table 2 reports Vicuna-7B at 6.17 on MT-Bench. Direct joint fine-tuning gives 5.925. MEDUSA-1 reaches 6.23 and the staged MEDUSA-2 recipe reaches 6.18. Warming up the heads before adapting the shared network distinguishes the final recipe from direct training.",
       "page": 9,
       "ref": "§3.3.3 · Table 2, MT-Bench",
       "figure": {
@@ -149,17 +149,17 @@ export default {
           ]
         ],
         "captions": [
-          "Direct fine-tuning lands below the reported 6.17 baseline.",
-          "Training just the heads yields a reported 6.23.",
-          "The staged joint recipe yields 6.18 while reaching a higher measured speedup."
+          "Compare direct fine-tuning at 5.925 with the 6.17 reference.",
+          "MEDUSA-1 with a frozen backbone gives 6.23.",
+          "The staged MEDUSA-2 recipe gives 6.18."
         ],
-        "note": "An unrevealed row displays zero before its measured score appears."
+        "note": "Published quality scores in Table 2. A blank stage just means the comparison has yet to reveal its bar."
       },
-      "after": "Quality here is a GPT-4 judge score. The table can support a comparison on MT-Bench while leaving exact distribution matching and evaluation noise separate."
+      "after": "MT-Bench here uses a GPT-4 judge. The comparison measures judged responses under the tested settings and leaves exact distributional behavior unmeasured."
     },
     {
       "heading": "Budget candidate verification as well as acceptance",
-      "text": "Suppose a toy tree verifies in one time unit and emits two tokens. A bigger tree raises expected accepted length to three tokens and verification to 1.7 time units. Its throughput falls from 2 to about 1.76 tokens per unit. A sparse tree with the same three accepted tokens in 1.2 units would finish faster than either.\nDivide accepted tokens by units of verification time. Moving from two to three accepted tokens improves throughput only if verification costs less than one and a half times as much. A sparse tree can make the same accepted length preferable by removing unlikely calculations.",
+      "text": "A toy tree emits two tokens in one time unit. A dense alternative emits three in 1.7, or about 1.76 per unit. Having more usable tokens per pass still loses time here, because verification grew by more than the factor 3 ÷ 2. A sparse choice getting three tokens in 1.2 units reaches 2.5 per unit.",
       "page": 8,
       "ref": "§3.3.1 · Figure 4a–b",
       "figure": {
@@ -188,13 +188,13 @@ export default {
           ]
         ],
         "captions": [
-          "A small tree emits two tokens in one time unit.",
-          "A larger dense tree uses 1.7 units to produce three tokens, reducing throughput.",
-          "A sparse alternative takes 1.2 units and reaches 2.5 tokens per unit."
+          "Two tokens in one unit gives a rate of 2.",
+          "Three tokens in 1.7 units gives about 1.76.",
+          "Three tokens in 1.2 units gives 2.5."
         ],
-        "note": "Counts and time units are invented to reproduce the measured qualitative trade-off."
+        "note": "Invented timings and emitted tokens. The figure plots all three quantities to show the ratio."
       },
-      "after": "The paper’s sparse tree can improve acceptance with fewer nodes than a dense tree. Local hardware costs determine whether those accepted tokens translate to speed."
+      "after": "The break-even check is verification time versus accepted length. Measure both on representative prompts and the actual runtime before choosing a larger tree."
     }
   ]
 }

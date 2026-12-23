@@ -1,0 +1,24 @@
+{
+  "title": "Does a correct label clear the margin?",
+  "kind": "chain",
+  "labels": [
+    "Grain measurement",
+    "Compute score",
+    "Check margin",
+    "Training cost"
+  ],
+  "details": [
+    "Toy damaged grain",
+    "Score +0.5",
+    "Target +1",
+    "Slack 0.5 × C"
+  ],
+  "caption": "A positive score correctly predicts damaged. Because the invented grain is still inside its side of the margin, allowing this position contributes a penalty to the soft-margin objective.",
+  "steps": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "page": 8
+}

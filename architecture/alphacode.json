@@ -1,0 +1,24 @@
+{
+  "title": "Where does the large pool become ten submissions?",
+  "kind": "chain",
+  "labels": [
+    "Contest prompt",
+    "Sample programs",
+    "Filter and group",
+    "Submit candidates"
+  ],
+  "details": [
+    "Input, output, limits",
+    "Up to 100K in test",
+    "Public + extra inputs",
+    "Up to 10 attempts"
+  ],
+  "caption": "The reported held-out configuration generates a large pool. Public examples filter it, behavior on other inputs groups the survivors, and only the selected representatives use the final submission slots.",
+  "steps": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "page": 13
+}

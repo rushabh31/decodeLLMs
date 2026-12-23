@@ -1,0 +1,24 @@
+{
+  "title": "Where does the hint enter the training set?",
+  "kind": "fork",
+  "labels": [
+    "Addition prompt",
+    "Unhinted try",
+    "Hinted try",
+    "Select rationale"
+  ],
+  "details": [
+    "27 + 36",
+    "Check ending 63",
+    "Show 63 before reply",
+    "Hinted only if needed"
+  ],
+  "caption": "Algorithm 1 draws both branches for the invented problem. It accepts a passing hinted attempt only after an unhinted failure. The selected explanation becomes a target for the original question.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 4
+}

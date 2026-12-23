@@ -1,0 +1,22 @@
+{
+  "why": "People can write rules for helpful and safe replies, but judging every draft by hand takes time. Constitutional AI asks if models can use those rules to do part of the reviewing.",
+  "start": "A community volunteer drafts a reply giving someone’s home number. The office has a public form that can answer the same question. Your club has a rule against sharing private contact details.",
+  "change": "Read the draft beside the rule. Underline the home number and explain why it should come out. Rewrite the reply with the public form. If someone gives you two drafts later, use the same rule to choose between them.",
+  "idea": "Constitutional AI gives models written principles for reviewing their own drafts and comparing replies. The collection of principles is called a constitution. The revisions can become practice examples, and the choices can teach a separate scorer.",
+  "question": "Can the rewritten reply still help the visitor reach the right office?",
+  "answer": "Yes. Providing the public form gives them a useful route while leaving the home number out.",
+  "visual": [
+    "Draft has home number",
+    "Apply privacy rule",
+    "Offer the public form"
+  ],
+  "finding": "The authors had a model critique and revise drafts, then compare other replies using written principles. In their human rating experiment, the trained system found a better balance of helpful and harmless replies than the comparison approach.",
+  "limit": "People still wrote the principles, supplied helpfulness comparisons and evaluated results. The training procedure does not replace the need to choose good rules.",
+  "evidence": "paper-3",
+  "cues": [
+    "Where does critique sit between draft and revision?",
+    "What gets saved for practice?",
+    "Follow one choice into training for the scorer.",
+    "Watch 80% become a stored target of 60%."
+  ]
+}

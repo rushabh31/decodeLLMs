@@ -1,8 +1,8 @@
 export default {
-  heading:'Try following the two prompting passes',
-  text:"There are three packs of four labels, and five get used. This invented trace shows what the model can use before it writes each part, then how the second prompt extracts the count.\n\nMove through the work as though you were reading the prompt from left to right. At the first state the model has no computed subtotal. At the next it sees twelve. The following subtraction uses that subtotal. Only the last frame is the separate request for a clean numerical answer.",
+  heading:"What text is available in each prompting pass?",
+  text:"Reveal the two written lines, first finding twelve labels and then subtracting five. For the second request, those lines and the question appear together before the instruction asking for a numeral. Identify what is copied from the work and what new text is generated.",
   figure:{
-    label:'Prefix available',alt:'Arithmetic and the answer cue enter the prefix in order, and a connector shows which text can inform the next generation.',note:'The method reuses the same model. The second prompt includes the generated reasoning and a new answer cue.',
+    label:'Prefix available',alt:"The prefix grows to include the multiplication, the subtraction and the final-format cue.",note:"The two passes use the same model. The last step poses a new completion request.",
     min:1,max:4,step:1,value:2,h:261,
     draw(v,{text,tag,flow}){
       const steps=['Think in steps','3 × 4 = 12','12 − 5 = 7','Number only'];
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return ['Only the problem and the reasoning cue are available.','The prefix now supplies 12 for the first intermediate result.','Both calculations are visible, including the answer 7.','The full prior trace and a numeric cue support a clean final answer.'][v-1];}
   },
-  after:"The extraction prompt can read the earlier work. It gives the answer a predictable format, but any arithmetic error in that work can carry through.\n\nImagine changing the first line to eleven and leaving the rest of the procedure intact. The second prompt would see that error in the supplied work, and it could extract six without checking the multiplication. A visible chain helps you locate such mistakes if you examine it instead of reading only the final number."
+  after:"The second request can use the first answer’s complete work. It asks for a short final result so the numbers for the packs and the subtotal do not compete with seven."
 };

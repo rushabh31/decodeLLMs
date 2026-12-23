@@ -4,13 +4,13 @@
   "title": "Qwen3 Technical Report",
   "authors": "Qwen Team",
   "concept": "Controllable reasoning",
-  "headline": "When should a model show its work?",
-  "intro": "A library helper can answer “Which floor has maps?” in one sentence. Working out how volunteers should cover several shifts could benefit from a longer calculation. Qwen3 aims to give one model both response modes.",
+  "headline": "How can one model answer directly or work through a problem?",
+  "intro": "Qwen3 can answer one request quickly and spend extra text checking another. The mode controls how the same model writes, and a limit can end its working notes before the final reply begins.",
   "sections": [
     [
       "Use one set of weights for both modes",
-      "Qwen3 uses a chat template, which formats the messages you send before the model reads them. A mode signal can ask the same model to generate a thinking section before a reply, or start the reply with an empty thinking section. A simple location question can use the short mode, while a volunteer schedule can use the longer one.\n\nThink of the template as a form with labeled speaker turns. It tells the model which words came from the user and where the assistant’s turn begins. In thinking mode, the model begins writing intermediate text, then closes that section and writes the user-facing reply. In direct mode it starts from a prefix in which that section is empty. When it predicts the reply, it can use the same question in either mode, plus any working text already written.\n\nA language model’s **weights** are the stored numbers used to turn a text prefix into probabilities for what to write next. Switching modes changes the prefix that reaches those weights. The same helper can therefore handle a short branch location question and a schedule without loading a second model.",
-      "Both modes use the same model weights. A visible thinking section adds context for the eventual answer and does not certify that the reasoning is correct.",
+      "A fixed pattern of markers tells the model where the conversation begins and whether to open a working section. This pattern is called a chat template. Thinking mode can leave space for steps before the answer. The direct mode can use an empty working section and go straight to the reply. Both modes use the same learned settings.",
+      "The same model can respond in either mode.",
       "fork",
       [
         "Library task",
@@ -18,15 +18,15 @@
         "Work first"
       ],
       [
-        "Give the same language model a question through its conversation template.",
-        "A non-thinking template lets the model begin writing its direct reply.",
-        "A thinking template allows an intermediate section before the final answer."
+        "Give the model a library task.",
+        "In quick mode, it can answer directly.",
+        "In thinking mode, it can write steps before the answer."
       ]
     ],
     [
       "Give harder questions a limited work budget",
-      "Suppose the model has started scheduling volunteers but is approaching a user-defined budget for its intermediate tokens. The report describes forcing the thinking section to close with an instruction to give the solution using the work completed so far. The model then uses that incomplete work to generate a final answer. The budget limits the thinking portion rather than ending the whole reply.\n\nA **token** is a piece of text, such as a word, part of a word or punctuation. A token budget counts generated pieces, so a single proposed shift may require more than one token. While working on the rota, the model might consider the constraint that someone has to cover the first hour, then notice that Mia arrives late. Closing the section at that moment preserves the constraint and the conflict for the final reply. It may leave the model without a replacement.\n\nThink about what a smaller budget removes. A short location question may be ready before the budget matters. A complicated rota may benefit from another pass over the notes. Once the procedure closes the work section, the model still has to decide what answer to give from the material available.",
-      "A larger budget offers room to correct a conflict or try a different schedule. It also consumes more generated tokens and does not guarantee a better individual answer.",
+      "On a rota, or volunteer schedule, the model may propose Mia, discover her class and then name Jo. Set a limit on the number of text pieces in the working section. When it reaches that limit, the paper’s method asks the model to stop writing its working notes and give its best answer using what is already there. There is still space for the final reply.",
+      "Ending the work section still leaves space for the reply.",
       "route",
       [
         "Start work",
@@ -34,15 +34,15 @@
         "Write reply"
       ],
       [
-        "Begin generating intermediate work while there is room in the token budget.",
-        "At the limit, close the intermediate section and direct the model onward.",
-        "Write the reply conditioned on the question and the work already generated."
+        "Begin with Mia as one possible volunteer.",
+        "At the limit, stop writing working notes.",
+        "Give an answer using the question and the notes available so far."
       ]
     ],
     [
       "Route each token through only some experts",
-      "Some Qwen3 sizes use a mixture of experts. An expert is one of several feedforward networks inside a layer. A router chooses a subset to apply to each token, so the same model can have many stored parameters and activate fewer for a given token. In the 235B-A22B name, about 235 billion parameters are present and about 22 billion are activated per token.\n\nAn expert is a particular set of learned transformations. It takes a token’s current internal representation, a list of numbers that reflects the surrounding text, and returns another list. Several selected experts can contribute to that token. The next token goes through routing again. A calendar date and the volunteer’s name may therefore activate different combinations, although the paper does not assign a human job title to each expert.\n\nThe large number in 235B-A22B counts what the model must have available, including experts a particular token skips. The smaller count estimates how many parameters participate for a token. Saving some arithmetic on one token does not remove the unused experts from the whole system, and experts selected by other tokens still need their weights available.",
-      "The figure counts activity, not how many weights a deployment must store. Qwen3 also includes dense models that do not use this routing.",
+      "Some models in the family also contain alternatives for how each text piece, or token, is processed. A selector, called a router, chooses which specialists to use, and can choose different ones for different tokens. The name 235B-A22B records roughly 235 billion learned numbers stored and roughly 22 billion active for one token.",
+      "Some sizes use only a selection of their learned parts for each word.",
       "fork",
       [
         "Token",
@@ -50,15 +50,15 @@
         "Expert B"
       ],
       [
-        "A router reads the current token representation and selects applicable expert networks.",
-        "Selected experts transform the token and contribute to its updated representation.",
-        "Other expert weights remain part of the model without doing this token’s work."
+        "Read a piece of text at the current position.",
+        "A selector can send it to one specialist.",
+        "Another chosen specialist can contribute to its processing too."
       ]
     ],
     [
       "Build the two behaviors in stages",
-      "Figure 1 starts the flagship pipeline with curated long worked solutions, then uses reinforcement learning on 3,995 verifier-paired problems. The authors next recover strong short responses by fine-tuning on both modes with the appropriate formatted labels. Finally, a general reinforcement phase practices instruction-following, response formats, preferences and tool behavior using task-specific signals.\n\nA **verifier** is a procedure that can check a response, such as comparing a final number with an answer key. The initial worked demonstrations give the model a way to approach tasks where a verifier can later reward success. Mode fusion adds examples where extended work would be unnecessary or where a direct reply better fits the request. General reinforcement then covers situations in which counting correct final numbers would miss whether the model obeyed the user’s length, style or format requirements.",
-      "The mode fusion stage includes selected sampled answers from the reasoning checkpoint. That makes the long-mode supervision compatible with the behavior already learned.",
+      "Flagship post-training begins with long solutions, then uses reinforcement learning on 3,995 problems paired with verifiers. The authors bring back a strong direct mode using a supervised mix of thinking and non-thinking examples. The final reinforcement stage uses signals for behavior across wider tasks, including response format and tool use.",
+      "Figure 1 puts training long reasoning before mode fusion and general reinforcement learning.",
       "stack",
       [
         "Long CoT",
@@ -66,17 +66,17 @@
         "General RL"
       ],
       [
-        "The first two stages teach longer worked solutions and reinforce correct outputs.",
-        "Examples of both response modes teach the model to follow template signals.",
-        "Broader task rewards refine how the two modes behave during deployment."
+        "Prepare long worked examples and practice checkable reasoning.",
+        "Fuse thinking and direct examples using their template cues.",
+        "Use broader reward signals in the general phase."
       ],
       9,
       "§4, Figure 1"
     ],
     [
       "Let the student create the practice prefixes",
-      "Off-policy distillation starts with answers generated by the teacher, which give a smaller student demonstrations to imitate. On-policy distillation then lets the student generate its own partial replies. The teacher scores possible next tokens given those student prefixes. A student that starts a scheduling calculation differently can therefore get feedback on the exact path it took.\n\nA **prefix** is the text already available at the instant the model makes its next choice. If the teacher’s example starts by sorting people by availability but the student starts by filling the first empty shift, the two models soon face different prefixes. Teacher probabilities at the student’s actual prefix can reward a good recovery move. Those probabilities give learning signals for several plausible next pieces of text rather than marking one continuation as the only allowable answer.",
-      "Soft targets are distributions over next-token choices. They carry more information than the teacher’s single most likely choice.",
+      "In off-policy distillation, a teacher’s finished rota becomes the student’s demonstration. In on-policy distillation the student first writes its own partial rota. The teacher evaluates next-token probabilities at the student’s actual prefix, even when that prefix contains a premature choice. This can teach the student what to do in states it reaches by itself.",
+      "The two methods differ in who writes the prefix being supervised.",
       "loop",
       [
         "Student text",
@@ -84,17 +84,17 @@
         "Update"
       ],
       [
-        "Let the smaller model generate its own attempt at the practice question.",
-        "The teacher produces a distribution over token choices at the student’s prefixes.",
-        "Update the student toward those distributions, then generate from the updated student."
+        "Let the student begin solving the rota.",
+        "Ask the teacher to score next continuations from that prefix.",
+        "Move the student’s prediction distribution toward that guidance."
       ],
       12,
       "§4.5, Strong-to-Weak Distillation"
     ],
     [
       "Compare follow-up training from the same checkpoint",
-      "Table 21 begins both follow-up experiments with the same off-policy-distilled Qwen3-8B checkpoint. Its AIME 2024 single-attempt score was 55.0%. After reinforcement learning it scored 67.6%, and after on-policy distillation it scored 74.4%. The two follow-up runs used 17,920 and 1,800 GPU hours respectively. The comparison used math and coding data.\n\nA GPU hour means one graphics processing unit running for an hour, so ten GPUs occupied for one hour count as ten GPU hours in that accounting. The table’s comparison isolates two follow-up methods from the same starting checkpoint. Dividing 17,920 by 1,800 gives roughly ten times the reported compute for the reinforcement run. A separate project still has to account for whether it already has a suitable teacher and how its own data and hardware change the workload.",
-      "The teacher is an extra source of capability. The result compares these specific training recipes and is not a cost guarantee for another teacher, model size or workload.",
+      "Both follow-up runs start from the same off-policy Qwen3-8B checkpoint and its 55.0% AIME 2024 pass at one. The comparison reaches 67.6% after 17,920 GPU hours of reinforcement learning and 74.4% after 1,800 hours of on-policy distillation. These totals describe these follow-up runs on the reported math and code data.",
+      "Table 21 controls the starting checkpoint while comparing two follow-up training approaches.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Distilled"
       ],
       [
-        "The shared starting checkpoint scored 55.0 percent on AIME 2024.",
-        "Additional reinforcement learning raised single-attempt accuracy to 67.6 percent on AIME.",
-        "On-policy distillation reached 74.4 percent after the shorter reported training run."
+        "The shared off-policy checkpoint starts at 55.0%.",
+        "The reinforcement run reaches 67.6% on AIME 2024.",
+        "The on-policy distillation run reaches 74.4%."
       ],
       21,
       "§4.7, Table 21"
     ],
     [
       "Inspect a budget curve, not one anecdote",
-      "The budget experiment varies how much intermediate text Qwen3-235B-A22B can generate. Figure 2 reports improving scores as it increases that budget across tested math, coding and science benchmarks. One question can behave differently from the aggregate. The same schedule can close early because it has already found a solution, or use extra space to explore a flawed premise.\n\nWhen you read the horizontal axis, separate the length of the supplied problem from the number of pieces of intermediate text the model is allowed to generate. The authors can keep the question fixed while permitting more work. The average curve rises when more individual questions become solvable. An individual schedule might already be correct under a short budget, and an additional paragraph could reopen a decision that was already settled.",
-      "Choose a budget with both accuracy and response time in view. The paper’s smooth aggregate curves do not identify an ideal budget for every prompt.",
+      "Figure 2 measures how Qwen3-235B-A22B performs while allowed more generated thinking tokens. Scores improve across the shown math, coding and science tasks at larger test budgets. A single rota can finish quickly or spend a longer budget pursuing the wrong assignment. Read the curve as aggregate evidence under a specific closure procedure.",
+      "The budget controls generated intermediate work. It is separate from the length of the user’s input.",
       "route",
       [
         "Short work",
@@ -127,19 +127,19 @@
         "Test curve"
       ],
       [
-        "Constrain the model’s intermediate output and score its completed final replies.",
-        "Give the model a larger thinking allowance under the same benchmark setup.",
-        "Compare scores over many questions to see how performance changes with budget."
+        "Start with a short allowance for intermediate tokens.",
+        "Allow more thinking before forcing closure.",
+        "Measure task scores across an evaluation set rather than one trace."
       ],
       20,
       "§4.7, Figure 2"
     ]
   ],
   "aside": [
-    "Count activated and stored weights separately",
-    "If a toy layer stores four equal-sized expert networks and routes one token to two, that token uses half the expert weights. A different input can pick another pair, so the model still needs the other two networks available."
+    "How many expert weights run for one token?",
+    "A toy layer with four equal-sized experts activates two of them per token, so half of its expert weights run at that position. Another token can pick a different pair. The memory allocation still has to hold all four."
   ],
-  "takeaway": "Qwen3 trains one model to switch between direct and longer reasoning responses and uses teacher feedback to teach smaller variants.",
+  "takeaway": "Qwen3 uses one model for quick answers and for answers that show working. A thinking limit lets the user choose how much extra writing it can spend on that work.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "Do all library requests need scratch paper?",
-    "For a location question, the librarian answers immediately. For a volunteer rota, they work through who is free.",
-    "The same helper chooses the depth of visible work. A deadline for the scratch work is like a thinking budget."
+    "Does a library helper need a worksheet for every request?",
+    "Finding the maps may take only a one-line direction from the desk.",
+    "Making the volunteer rota can require checking who is available, writing a tentative plan and replacing a conflicting assignment."
   ],
   "tile": [
     "fork",
@@ -175,13 +175,13 @@
       "Work"
     ],
     [
-      "Ask one library helper",
-      "Give a location right away",
-      "Work out a conflicting rota"
+      "Ask the same library helper",
+      "Give a short location answer",
+      "Resolve the volunteer rota"
     ]
   ],
   "check": [
-    "If a shorter thinking budget cuts off the intermediate section, why can you still get a complete reply?",
-    "The procedure closes that section and keeps generating a final response using the prefix already written. It limits intermediate work without necessarily stopping the answer.\n\nAt the cutoff, the reply is still unfinished. The procedure appends a marker that tells the model to move from working notes to the final response. Its next prediction sees the question and the notes that survived, so it can state a tentative assignment or flag missing information."
+    "If the notes stop after finding Mia’s clash, is Jo ruled out?",
+    "No. The reply can still read the original list of who is available. Stopping early means there is no note about Jo yet."
   ]
 }

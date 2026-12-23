@@ -4,17 +4,17 @@ export default {
   authors: 'Tom B. Brown et al.',
   source: 'https://arxiv.org/abs/2005.14165v4',
   year: 2020,
-  intro: 'To teach a language model a new task, you might give it a few worked examples. Can it pick up the pattern while reading the prompt, with its learned numbers held fixed?',
+  intro: "“It rained. Noor opened her ___.” The last few words tell us what might fit. A worked example at the top of the instructions can also show how much to write. GPT-3’s authors test what happens when they provide more such examples.",
   sections: [
     {
-      heading: 'Put worked examples above the question',
-      text: "We want the model to finish “It rained. Noor opened her ___.” The answer we have in mind is “umbrella.” In the **prompt**, the text we send the model, we can give an instruction, then show how an example goes from a sentence with a blank to a single answer word. Finally we show Noor’s sentence with the answer missing.\nAn example is one **shot**. The slider gives the same instruction and question with zero, one, or two examples. The behaviors we get from changing those input examples are called **in-context learning**. The model’s weights, the numbers learned during training, stay fixed at this stage.\n\nLook at what each worked example contains before the new question arrives. The model sees the example’s blank and its completed answer, so the pair shows that the desired response is one word. At two examples the unseen question stays at the bottom. The demonstration answers are part of the current prompt, while Noor’s answer is the continuation being evaluated.",
+      heading: "What are the worked examples doing in the prompt?",
+      text: "Give GPT-3 an instruction and one completed blank exercise before Noor’s sentence. The whole input is called the **prompt**, and a completed example is a **shot**. At zero shots the instruction and Noor’s question are still there. At two shots the two completed examples come before the new question. Their answers tell the program what kind of text to continue with.\nChange the number of examples while the model’s learned numbers stay fixed. People call this use of examples during a request **in-context learning**.",
       figure: {
         alt: 'A prompt for filling in a missing word can show zero, one, or two completed examples before the final rain question.',
         label: 'Worked examples in the prompt', min: 0, max: 2, step: 1, value: 2,
         h: 284,
         readout: v => ['Zero-shot · instruction alone', 'One-shot · one demonstration', 'Few-shot · two demonstrations here'][v],
-        note: 'Toy prompt inspired by Figure 2.1 and the fill-in-the-blank format in Section 3.1.2. Move the slider to change only the text the model would receive.',
+        note: "Invented fill-in-the-blank exercise informed by Figure 2.1. The user question and instruction stay fixed as examples are added.",
         draw: (v, g) => {
           const {text, rect, line, tag, flow} = g;
           let svg = rect(32, 12, 576, 251, '#f6f3ff', 15) + text(55, 48, 'Fill in the last word.', 25, '#6746ce', 700, 'start');
@@ -35,8 +35,8 @@ export default {
       }
     },
     {
-      heading: 'Before prompting, practice continuing real text',
-      text: "Before it receives our prompt, GPT-3 trains on a large collection of text. The input is broken into **tokens**, such as word pieces and punctuation. Given “It,” the model scores possible next tokens. If “rained” is next in the training text, it is the target for that prediction. The prefix “It rained” then supplies another exercise, with the period as an answer.\nDuring training, the model’s errors change its weights. Repeating this at many positions teaches it patterns at different scales, from punctuation to what tends to happen after rain begins. At test time, GPT-3 uses the same next-token prediction machinery with the weights already learned.\n\nThe line in the diagram separates a position’s input from its target. Slide from “It” to “It rained.” The target moves too. This does not supply the model with the scoreable answer for the earlier prediction. It reuses the same document to pose a new prediction problem further along.",
+      heading: "What did the weights learn earlier?",
+      text: "Before anyone asks it questions, GPT-3 practices guessing the next piece of text. A piece, called a **token**, can be a whole word, part of a word or punctuation. If the visible text ends at “It,” the next piece “rained” supplies the answer in this example. If it ends at “It rained,” the period supplies the answer. When its guesses are poor, the trainer adjusts the numbers that produced them.\nThe trained model keeps using that next-piece rule at request time. It reads the worked examples in the prompt as part of the text.",
       figure: {
         alt: 'A moving boundary splits a sentence into visible input, the next training target and hidden future tokens. The target probability determines the loss.',
         label:'Last visible token in training',min:1,max:5,step:1,value:2,h:300,
@@ -62,24 +62,24 @@ export default {
           const p=[.1,.5,.02,.3,.6][v-1]
           return 'After “'+['It','It rained','It rained.','It rained. Noor','It rained. Noor opened'][v-1]+'”, the target is '+['“rained”','a period','“Noor”','“opened”','“her”'][v-1]+'. Its '+Math.round(100*p)+'% probability costs '+(-Math.log(p)).toFixed(2)+' nats.'
         },
-        note:'Invented probabilities and simplified token boundaries. Only words left of the line enter this prediction. The green target is shown for scoring. A full bar is 100%.'
+        note:"The green piece is the right answer. You can see it so you can check the program’s guess. While making that guess it only sees the pieces to the left."
       },
-      after:'The penalty is minus the natural logarithm of the probability assigned to the actual next token. At 50% it is about 0.69 nats. At 2% it grows to 3.91. Training combines these penalties and uses their gradients to adjust the weights. A causal mask lets the model calculate many positions at once while keeping each future answer out of its own input.',
+      after:"A guess of 50% for the correct piece costs about 0.69 on this practice scale. A guess of 2% costs about 3.91. This scale is called nats and uses the negative natural logarithm of the chance. The program can grade many guesses at once because each guess only reads its own earlier pieces.",
       aside: {
         title: 'Where earlier answers enter the prediction',
         formula: 'p(y₁, y₂ | prompt) = p(y₁ | prompt) × p(y₂ | prompt, y₁)',
-        body: 'To score a two-token continuation, first score token y₁ from the prompt. Then score y₂ given the prompt and y₁. In both steps the worked examples are part of the input. Autoregressive means each prediction can use the text already written.',
+        body: "For a two-token answer, multiply the probability of the first answer token from the prompt by the probability of the second given the prompt and that first token. Both steps retain the demonstrations as context.",
         ref: 'Sections 2 and 2.4'
       }
     },
     {
-      heading: 'Change the prefix and watch the scores move',
-      text: "At the answer position, the prefix is the entire prompt, including the instruction and any worked examples. Suppose our toy model gives the next token “umbrella” 32% and “raincoat” 40% with just the instruction. Add the two examples and imagine those scores move to 66% and 23%. The leading candidate has changed even though the settings and weights are the same.\nIf we choose “umbrella,” the next prediction sees the whole prompt plus that word. The model can now score a period, a line break, or another continuation. Examples can signal both the intended answer and its format. A generation rule or evaluation protocol can also constrain what gets returned.\n\nThe displayed share changes from 32% to 66% for “umbrella.” It gains 34 percentage points, and other possibilities must together lose the same amount because the full distribution still totals 100%. That change illustrates how an example can redistribute probability through context. Selecting the highest-score token is one way to generate. Sampling would still sometimes pick another candidate.",
+      heading: "Why might “umbrella” pass “raincoat”?",
+      text: "Imagine the model assigns “umbrella” 32% and “raincoat” 40% for Noor’s blank without examples. At two examples, suppose those shares move to 66% and 23%. The extra prompt text can change the final internal row of numbers that summarizes the text so far and therefore change every next-token score. The umbrella gain of 34 percentage points is offset by the combined loss across all alternatives.\nIf the decoding rule takes the top token, it now writes “umbrella.” At the following step this word joins the prefix. The examples may also favor ending the answer at one word rather than giving a full sentence.",
       figure: {
         alt: 'In a toy vocabulary the instruction-only prompt ranks raincoat at 40 percent and umbrella at 32. With two examples, umbrella leads at 66 and raincoat scores 23.',
         label: 'Input prompt', min: 0, max: 1, step: 1, value: 0,
         h: 229,
-        note: 'Invented next-token probabilities for a small example that treats each candidate word as one token and groups the rest.',
+        note: "Toy probabilities for one next-token choice. The remaining vocabulary is grouped in one category.",
         readout: v => v === 0 ? 'Instruction only · raincoat leads' : 'Two examples · umbrella leads',
         draw: (v, g) => {
           const {text, rect} = g;
@@ -97,14 +97,14 @@ export default {
       },
     },
     {
-      heading: 'Bigger models used examples differently',
-      text: "The paper tested eight sizes of GPT-3. With **LAMBADA**, the target is the last word of a passage, and clues can appear earlier in that passage. The report gives accuracy, the fraction of test passages for which the model predicted the expected word. The smallest model went from 42.7% in the zero-shot setting to 22.0% with demonstrations. The largest, with 175 billion learned parameters, went from 76.2% to 86.4%.\n\nConvert 86.4% into the share of passages where the largest model returned the expected missing word. This tests whether it uses longer context to reach that word, not whether its continuation is equally good to a person for every passage. The smallest configuration actually does worse when the setup changes to examples and blanks.",
+      heading: "Which model sizes benefited on LAMBADA?",
+      text: "LAMBADA checks whether a model supplies the final word of a passage, which can require details from earlier sentences. Figure 3.2 and Appendix H report that the smallest GPT-3 model falls from 42.7% zero-shot accuracy to 22.0% few-shot. The model with 175 billion learned numbers, abbreviated 175B, rises from 76.2% to 86.4%. In the latter setting there are 15 examples.\nThe large model hits more expected answers, while the small model hits fewer when the prompt changes. This benchmark tests exact last-word predictions in its chosen setup.",
       figure: {
         alt: 'Select a model size to see exact LAMBADA accuracy for zero-shot, one-shot, and few-shot prompts. Few-shot accuracy rises from 22 percent for the smallest to 86.4 percent for the largest shown.',
         label: 'Model size', min: 1, max: 3, step: 1, value: 3,
         h: 235,
         readout: v => ['125 million parameters', '2.7 billion parameters', '175 billion parameters'][v - 1],
-        note: 'Selected results from Figure 3.2 and Appendix H. Few-shot uses 15 examples. Zero-shot uses a different prompt format.',
+        note: "Reported LAMBADA accuracy with distinct zero- and few-shot formats. Switch model size to see where the measured difference changes direction.",
         draw: (v, g) => {
           const {text, rect} = g;
           const values = [[42.7, 22.0, 22.0], [67.1, 61.1, 78.1], [76.2, 72.5, 86.4]][v - 1];
@@ -121,14 +121,14 @@ export default {
       }
     },
     {
-      heading: 'The test and the prompt both matter',
-      text: "For LAMBADA, the paper used plain continuation in zero-shot and explicit blanks for one- and few-shot. The reported change includes both the format and the examples. Our toy comparison held the instruction and question wording fixed. One demonstration scored below zero-shot even on the largest model.\nThe authors also found overlap between some LAMBADA passages and training text. In Appendix Table C.1, the 175B few-shot model scored 86.0% on the subset filtered for overlap and 86.4% on the full test. Filtering can also change which questions are represented, so the score difference offers limited evidence about how much overlap helped.\n\nWhen comparing the figures, keep the task fixed unless you mean to compare benchmarks. HellaSwag gives candidates for an eventual event, and LAMBADA scores a last word. Even two few-shot improvements measured on the same scale can reflect very different clues, prompts and scoring rules.",
-      after: 'The benefit depended on the task. On HellaSwag, which asks for a plausible next event, Table 3.2 reports 78.9% zero-shot and 79.3% few-shot for the largest model. The earlier benchmark leader reached 85.6%. A worked example can communicate how to answer without making finding the actual answer easy.',
+      heading: "What changed besides the number of examples?",
+      text: "For LAMBADA, zero-shot prompts ended as ordinary continuation, while the examples came with explicit blanks. The score difference measures both changes together. One-shot on the largest model also scored below its zero-shot result. Our invented Noor example isolates count by keeping instruction and question format fixed.\nThe paper also flagged passages overlapping with training text. Appendix Table C.1 puts 175B few-shot accuracy at 86.0% on the filtered subset versus 86.4% overall. Filtering changes which passages are counted, so these rates give limited evidence about overlap’s effect on any one case.",
+      after: "On HellaSwag, large-model accuracy moves from 78.9% to 79.3% with examples, compared with 85.6% for the earlier benchmark leader. Showing the format can help the model apply it while leaving the underlying task difficult.",
       figure: {
         alt: 'HellaSwag accuracy was 78.9 percent for GPT-3 zero-shot and 79.3 for few-shot, with the prior benchmark leader at 85.6.',
         h: 228,label:'Scores to compare',min:1,max:3,value:2,
         readout:v=>['The few-shot score exceeds zero-shot by 0.4 percentage points.','The prior leader is 6.3 points above few-shot GPT-3.','The prior leader is 6.7 points above zero-shot GPT-3.'][v-1],
-        note: 'HellaSwag accuracy in Table 3.2. The dots zoom in on the 75–90% segment so the two GPT-3 scores can be told apart.',
+        note: "Reported HellaSwag accuracy in Table 3.2, on a zoomed scale. This separate task asks for a plausible next event.",
         draw: (v, g) => {
           const {text, line, circle} = g;
           const x = score => 256 + (score - 75) * 22;
@@ -147,8 +147,8 @@ export default {
     }
   ],
   check: {
-    question: 'If you keep Noor’s question and replace the worked examples with English-to-French translations, what could change at the next-token prediction? Which part of the model stays fixed?',
-    answer: "The prefix now gives a different signal about what type of answer to continue with. The distribution over next tokens can change immediately. The pretrained weights stay fixed.\n\nThose demonstration answers now look like translations, so a French word or a translated sentence may receive more probability even though Noor’s blank is unchanged. Put the original answer demonstrations back and the input can again favor the expected single English word. Neither switch needs another training update."
+    question: "You leave Noor’s blank unchanged but replace the two demonstrations with English–French pairs. What part of the computation changes? How could you test whether the examples, rather than the wording of the question, caused a different answer?",
+    answer: "The two inputs produce different prefixes and can yield different next-token scores under the same weights. Run the same question and decoding settings with the original pair of demonstrations, with translations and with neither. Differences between those runs track the prompt intervention for this question. Use several questions and demonstrations to test whether the effect repeats."
   },
-  takeaway: 'GPT-3 can use examples in its prompt to change what it predicts without updating its trained weights.'
+  takeaway: "Worked examples can change what GPT-3 writes next even with the same learned numbers. Check the task, the examples and the scoring rule before judging whether the change helped."
 };

@@ -4,11 +4,11 @@ export default {
   authors: 'Danijar Hafner et al.',
   source: 'https://arxiv.org/abs/1912.01603v3',
   year: 2019,
-  intro: 'A robot rolls a cup toward a tray. Can it practice the move in a model of the room and save its real attempts for what it has learned?',
+  intro: "Give a robot a real cup and a tray. Watch what changes in its prediction after a real push. Then see how it practices another move without needing a new view from the camera.",
   sections: [
     {
-      heading: 'Learn a compact picture of the room',
-      text: 'The robot wants the cup to reach the tray without tipping. Its camera sees the cup, the table and the furniture behind it. Dreamer learns a shortcut called a **world model**. It learns to turn recent observations and actions into a **latent state**, a compact collection of numbers that carries clues about what could happen next. Cup position and speed are helpful ways to picture those numbers. In the paper the model learns its own features.\nDreamer alternates three jobs. It learns the world model from recorded experience, trains its behavior by using the model to imagine what happens, and takes real actions to collect more experience.\nWatch the three stages in the figure. The camera shows a large number of pixels, but the short code can carry information about what matters to the next move, such as which way the cup is sliding.',
+      heading: "What does the rehearsal remember?",
+      text: "The camera shows a room, a table and the cup. Dreamer learns a **world model** that keeps the clues it needs to predict what happens after a push. The holdover description, called a **latent state**, is a small set of numbers. It might contain useful information about where the cup is and how fast it moves, without having a labeled entry for each clue.\nThe robot collects real experiences, improves that prediction rule and practices moves in its imagined room. The short lists in the drawing stand for the model’s memory of the current situation.",
       figure: {
         label: 'World model stage', min: 1, max: 3, step: 1, value: 2, h: 244,
         alt: 'A cup scene enters a compact representation, which can be used to predict a future state after a push.',
@@ -28,13 +28,13 @@ export default {
           [32,43,53].forEach((h,i)=>{const x=466+i*46;svg+=rect(x,145-h,24,h,v===3?green:'#d5d1df',4);});
           return svg+text(320,224,['Observe the cup and tray.','Summarize the observation and recent history.','Forecast the effect of one push.'][v-1],23);
         },
-        readout: v => ['The camera supplies pixels, including details the robot might never need.','The learned state can preserve clues about the cup and its motion.','The transition model predicts a new state given the current state and a push.'][v-1],
-        note: 'Toy world-model stages based on Figure 3a. The bars stand for learned numbers. They do not assign a named feature to each coordinate.'
+        readout: v => ['The camera gives the program a picture, including details it might never need.','The program keeps a short description of the cup and how it is moving.','Use that description and a push to guess where the cup will go.'][v-1],
+        note: "Follow one camera image into a short description and then a guess about what happens next. The bars stand for the numbers in that description."
       }
     },
     {
-      heading: 'Check the forecast against the camera',
-      text: 'Suppose the robot pushes and predicts the cup will slide 10 centimeters. The next camera frame puts it only 6 centimeters away. Dreamer has two routes to a new state. The **transition model** predicts from the previous state and the push. The **representation model** also sees the latest image, so it can revise that prediction. The paper calls these the prior and the posterior.\nBefore the image arrives, the robot has only its last state and the push it chose. After the image arrives, it can use the discrepancy to revise its state. That revision is helpful when friction or another unseen factor changes the actual motion.',
+      heading: "Which state changes when a camera frame arrives?",
+      text: "Before the camera shows the result of a push, predict from the earlier state and the move. In the toy the cup is expected to move 10 centimeters. The camera shows 6. The program uses the photograph to revise what it thinks just happened. The first estimated state is called the **prior** and the revised one the **posterior**.\nSwitch to the moment before the frame becomes available. That kind of prediction is all the robot has when it rehearses moves without looking at the real room.",
       figure: {
         label: 'Information available after the push', min: 1, max: 2, step: 1, value: 2, h: 265,
         alt: 'A model predicts a ten-centimeter slide. The next camera frame reveals that the cup moved six centimeters.',
@@ -49,19 +49,19 @@ export default {
           return svg+text(320,238,v===1?'Prior uses the push and earlier state.':'Posterior also uses what the camera sees.',23,v===1?violet:green);
         },
         readout: v => v===1?'Before the next image, the model predicts a 10 cm slide.':'The camera shows a 6 cm slide, 4 cm shorter. The posterior can use this evidence.',
-        note: 'Toy centimeter scale. The paper’s prior and posterior are distributions over learned latent features. The figure isolates the difference in information they receive.'
+        note: "Invented centimeter readout. Both real models output distributions over latent features rather than points on a ruler."
       },
-      after: 'To learn the state, Dreamer can train a decoder to reconstruct the frame and a reward predictor to match the reward it saw. The two state predictions also learn to agree. This makes the transition model useful on its own when there is no new camera frame.',
+      after: "Practice teaches the program to make its guess before seeing the picture more like the description it can build afterward. It also learns to predict the picture and the points actually earned.",
       aside: {
         title: 'Which model sees the image?',
         formula: 'prior: q(sₜ | sₜ₋₁, aₜ₋₁)    posterior: p(sₜ | sₜ₋₁, aₜ₋₁, oₜ)',
-        body: 'The previous state is sₜ₋₁ and the push is aₜ₋₁. Only the posterior uses the new camera observation oₜ. It helps train the prior and provides a starting state for imagination.',
+        body: "At step t the prior uses the previous state sₜ₋₁ and action aₜ₋₁. The posterior additionally uses observation oₜ. Imagined rollouts can begin from a posterior state and move forward with the prior.",
         ref: 'Figure 3 and Equations 9–10'
       }
     },
     {
-      heading: 'Practice by rolling the model forward',
-      text: 'Start from a state inferred from a real camera sequence. The **actor**, the part that chooses moves, proposes a push. The transition model predicts a new state and the reward model predicts whether it paid off. The actor proposes another push using that imagined state. Each new state takes the place of a camera reading for the next step.\nThe illustration below draws the toy cup positions so you can see them. The learned model can do these rehearsals using its compact states alone, so there is no need to draw every imagined camera frame.\nFollow the second imagined action back to its input. It uses a predicted state from the first action, so any mistake in that first prediction can alter the action the actor chooses and the resulting forecast.',
+      heading: "How does the actor practice without a camera?",
+      text: "Start with the world model’s short description of a real camera recording. The **actor**, the part that chooses moves, picks a first push from that description. The learned transition predicts a new state, and the reward model scores it. The next imagined push uses that predicted state as its input. No image needs to be decoded to choose the next action.\nFollow two rolls of the loop. An error in the first predicted movement changes where the actor thinks the cup has landed and can change every subsequent push.",
       figure: {
         alt: 'A toy world model places a cup progressively closer to a tray over five imagined steps.',
         label: 'Imagined step', min: 0, max: 5, step: 1, value: 2, h: 231,
@@ -84,12 +84,12 @@ export default {
             +text(128,31,'Imagined positions',23,'#6746ce');
         },
         readout: v => v === 0 ? 'Start from a state inferred from experience.' : 'Predicted step ' + v + '. Toy reward ' + (v === 5 ? '1 at the tray.' : '0 so far.'),
-        note: 'Toy trajectory. Each dot marks one imagined state, starting with state 0 inferred from the real camera.'
+        note: "Invented cup trajectory from a camera-backed state at step zero. Later states are shown as interpreted positions."
       }
     },
     {
-      heading: 'Estimate what happens after practice ends',
-      text: 'Imagine rehearsal stops at step 3. The cup is near the tray and has earned zero. If the modeled policy will earn 1 at step 5, the estimated future value at step 3 is 0.90 × 0.90 × 1 = 0.81 when each step discounts later rewards by 0.90.\nDreamer’s **critic** learns to estimate what the current actor can earn from such a state. It trains to match targets that combine rewards on imagined paths with the critic’s own predictions from later states.\nThe actor trains to increase those estimated returns. For a continuous action such as how hard to push, Dreamer traces how a change to the push changes the next state, then the later states and the estimated rewards. The same early push can look useful even if its immediate reward is zero.\nSlide the cutoff to see what remains outside the imagined sequence. A return can include a predicted reward before the cutoff and a value for what may happen after it. Moving the cutoff changes which source provides the information.',
+      heading: "What if the reward comes after the rollout ends?",
+      text: "Stop an imagined rehearsal at step 3 with the cup near the tray. If a modeled policy could earn one unit at step 5, a discount of 0.9, meaning each extra step multiplies the reward by 0.9, gives present value 0.9² × 1 = 0.81 at step 3. The **critic** estimates what the actor can earn from that endpoint, so training need not wait for the full imagined trip.\nDreamer combines predicted rewards with discounted later values. It trains the actor to increase that return by passing gradients through imagined states and their dependence on earlier actions. An early push can earn a helpful gradient with zero immediate reward.",
       figure: {
         alt: 'A movable forecast boundary shows imagined rewards on the left and the critic’s estimate of later rewards on the right.',
         label: 'Last imagined step', min: 1, max: 5, step: 1, value: 3, h: 227,
@@ -104,19 +104,19 @@ export default {
           return svg+text(156,204,v===5?'Reward seen: 1':'Reward seen: 0',22,'#6746ce')
             +text(471,204,v===5?'Later estimate: 0':'Later estimate: '+Math.pow(.9,5-v).toFixed(2),22,'#00796e');
         },
-        readout: v => v === 5 ? 'The drop-off reward falls inside the imagined path.' : 'The critic estimates reward beyond imagined step ' + v + '.',
-        note: 'Toy single-endpoint estimate with a 0.90 discount. The paper blends forecasts with different endpoints.'
+        readout: v => v === 5 ? 'The tray reward falls inside the imagined path.' : 'The critic estimates reward beyond imagined step ' + v + '.',
+        note: "Invented single-endpoint example. The paper’s target combines multiple rollout lengths."
       },
       aside: {
         title: 'How several forecasts become one',
         formula: 'Vₖ = r₀ + γr₁ + … + γᵏ v(sₖ)',
-        body: 'For a k-step forecast, add the predicted rewards through step k−1 and a discounted value estimate v at the last state. Dreamer combines forecasts of several lengths with geometric weights controlled by λ.',
+        body: "An estimate for length k adds the predicted rewards through k − 1 and a discounted value at the endpoint. Dreamer mixes several such estimates with weights controlled by λ.",
         ref: 'Equations 5–6'
       }
     },
     {
-      heading: 'Take one real action and look again',
-      text: 'The actor now tries a real push. If it expected the cup to slide easily but the cup stuck, the new camera frame brings the estimated state back in line with what happened. The robot can choose a different next action using that fresh information. Real camera frames, actions and rewards go back into memory to improve the world model.\nThe record saved after a real push includes the result the robot actually saw. Repeating this collection step matters especially when a new policy starts taking actions that the earlier model had little chance to observe.',
+      heading: "What changes when the actor takes a real step?",
+      text: "Apply one push and check the camera. A sticky table can leave the actual cup short of the imagined one. The posterior can use the new frame to correct the state before the actor chooses its next move. Save the real action, frame and reward to train the world model later.\nThis matters as the actor starts doing things that rarely appeared in the early recordings. It may have found a way to get a high predicted score that exploits a mistake in the learned model.",
       figure: {
         label: 'Real interaction stage', min: 1, max: 3, step: 1, value: 2, h: 258,
         alt: 'A chosen push moves the real cup. A new image updates state, and the interaction is saved for model training.',
@@ -134,13 +134,13 @@ export default {
           return svg+text(320,224,['Choose and apply a push.','Camera sees where the cup stops.','Save the real action, frame and reward.'][v-1],22);
         },
         readout: v => ['The trained actor turns the current latent state into one real push.','The next image revises the state before the actor chooses again.','The saved experience can improve the world model in later training.'][v-1],
-        note: 'Toy loop based on Figure 3c. Real observations return after each action. The actor can choose a move directly from the updated state.'
+        note: "Toy real interaction from Figure 3c. The camera frame comes from the environment and revises what the actor sees."
       },
-      after: 'A learned model can be wrong away from the situations it has seen. An actor trained inside that model can learn to take advantage of those mistakes. Continuing to test and learn from real interactions gives the system another chance to correct them.'
+      after: "Real experience updates both the state used now and the evidence available to train the next world model. The imagined rollout itself does not supply new ground truth."
     },
     {
-      heading: 'Compare scores and real practice',
-      text: 'Figure 6 compares 20 visual control tasks in simulation. Dreamer averaged an episode return of 823 after five million environment steps, compared with 332 for PlaNet at the same step count. The model-free D4PG agent scored 786 after 100 million steps. The authors averaged results over five seeds, or repeated runs with different random starts. These are simulated movement tasks. Useful rehearsal depends on the world model making good predictions in states the new policy reaches.\nEnvironment steps are visits to the actual simulator. The actor’s internal practice can add compute even though it does not add those interactions. This is why the chart’s reported sample counts and a separate wall-clock comparison tell different things.',
+      heading: "What did the comparison count as experience?",
+      text: "Figure 6 aggregates reward on 20 visual control tasks in simulation. After five million real environment steps, Dreamer averaged episode return 823 and PlaNet 332. Model-free D4PG reached 786 after 100 million. The authors report repeated trials over five seeds. An environment step measures interaction with the simulator, even if the agent also rehearsed many imagined steps in between.\nRead both budgets next to the bars. A sample-efficient method can spend computation in rehearsal, so these counts do not directly convert to elapsed time.",
       figure: {
         label: 'Aggregate result to inspect', min: 1, max: 3, step: 1, value: 1, h: 253,
         alt: 'Dreamer scored 823 at five million steps, PlaNet scored 332 at five million, and D4PG scored 786 at one hundred million.',
@@ -157,13 +157,13 @@ export default {
           return svg+text(320,229,'Steps count real simulator interactions.',22,'#61667a');
         },
         readout:v=>['Dreamer: average return 823 after five million environment steps.','PlaNet: average return 332 after five million environment steps.','D4PG: average return 786 after one hundred million environment steps, 20 times the steps of the other shown results.'][v-1],
-        note:'Selected aggregate results from Figure 6. Bar length measures return. The labels give the number of environment steps when each return was measured.'
+        note:"Reported Figure 6 returns. Each label gives the environment interaction count at the measured checkpoint."
       }
     }
   ],
-  takeaway: 'Dreamer uses real experience to learn a world model, then uses the model’s imagined outcomes to train its choices.',
+  takeaway: "Dreamer learns what the room does from real camera views. It uses the learned predictions to practice moves and estimate how well they might turn out.",
   check: {
-    question: 'At the same starting state, the robot imagines a gentle push that brings the cup close to the tray and a hard push that sends it past the tray. Neither earns reward within the rehearsal. How could the actor learn to prefer the gentle push?',
-    answer: 'The critic can predict more reward after the gentle push because the next actions from that position are more likely to reach the tray. The actor learns from that difference even if the imagined rewards so far are both zero.\nCompare where each rehearsal ends. A gentle push leaves a plausible path to a reward of one, while recovering from the overshoot may take longer or fail altogether. The critic can assign different values at those imagined endpoints. Discounting these estimated futures gives the actor a training difference before either path observes a reward.'
+    question: "Both a gentle push and a hard push receive zero within the rollout. The gentle one ends near the tray. The hard one overshoots. Where can the actor get a reason to prefer one before it sees a reward?",
+    answer: "The critic can give the gentle endpoint a higher expected return if reaching the tray looks easier from there. This value supplies a discounted difference to the actor even when the observed imagined rewards tie. A next real push can test whether the model was right."
   }
 };

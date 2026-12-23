@@ -1,0 +1,22 @@
+{
+  "why": "A long story can bury an important clue between pages that do not change it. Mamba asks how a model can remember that clue without storing all the old words separately.",
+  "start": "You are listening to an airport announcement. It says Gate B7, then gives the weather, then announces a move to C2. You have room for one gate on a sticky note.",
+  "change": "Write B7 when you hear it. Leave the note alone while the weather plays. When the announcer says the flight moved, cross out B7 and put C2 in its place.",
+  "idea": "Mamba carries a small changing record of what the model has read, called its state. The current piece of text can affect what the record keeps, changes, or passes along. This gives it a way to preserve the gate through filler and update it on a change.",
+  "question": "Should a weather detail change the gate written on your note?",
+  "answer": "Leave the gate as it is. A weather line has other information, and it does not say the flight moved.",
+  "visual": [
+    "Write Gate B7",
+    "Keep through weather",
+    "Replace with Gate C2"
+  ],
+  "finding": "The authors let each incoming piece of text affect what a small running record keeps and changes. In their selective copying exercise, the Mamba block scored 99.8% with that design, compared with 56.4% when they used the older S4 design inside the same block.",
+  "limit": "The copying exercise isolates a memory skill. Keeping track of a short symbol does not establish how well the model understands a whole story.",
+  "evidence": "paper-3",
+  "cues": [
+    "Watch B7 enter the running record.",
+    "Does the filler add a new gate?",
+    "Which part of the record does it read?",
+    "Compare how much of 7 is still there."
+  ]
+}

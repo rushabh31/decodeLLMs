@@ -1,0 +1,22 @@
+{
+  "start": "A recipe calls for 1.4 cups of water now and 0.6 cups later. Your only scoop holds one full cup. What if the only thing that matters is the total amount of water?",
+  "change": "The recipe calls for 2 cups in all. Use one scoop now and you’re short by 0.4 cups. Add that missing 0.4 to the later 0.6 and you get one more full scoop.",
+  "idea": "A language model is a program that predicts what text comes next. A large one can use billions of numbers called weights to do this. Storing each with fewer possible values can save space. GPTQ tries to make up for rounding one weight by adjusting others still waiting their turn.",
+  "question": "Would the same trick work if you were meant to add the second scoop twice?",
+  "answer": "No. The original amount would be 1.4 + 0.6 + 0.6 = 2.6 cups. The rounded recipe would give 3. How often each scoop counts changes the best correction.",
+  "visual": [
+    "1.4 plus 0.6",
+    "Lose 0.4",
+    "Add 0.4 back"
+  ],
+  "why": "A large AI program can be too big to fit on one computer chip. Storing rougher numbers saves space, but small rounding mistakes can add up.",
+  "finding": "The GPTQ researchers rounded groups of numbers and adjusted others to keep the program’s answers close to the originals. In one test, a large model went from needing five A100 chips to fitting on one. The time to write one piece of text fell from 230 to 71 milliseconds.",
+  "limit": "The timing comes from writing one reply at a time on those chips. Other computers may save space without gaining as much speed.",
+  "evidence": "paper-3",
+  "cues": [
+    "How much disappears when 1.4 becomes 1?",
+    "Watch the total drop, then climb back to 2.",
+    "When does the program measure the damage?",
+    "Can you close the gap without overshooting?"
+  ]
+}

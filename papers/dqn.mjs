@@ -4,11 +4,11 @@ export default {
   authors: 'Volodymyr Mnih et al.',
   source: 'https://arxiv.org/abs/1312.5602v1',
   year: 2013,
-  intro: 'A delivery robot rolls toward a fork. The short branch leaves it empty-handed. How can a robot with a camera and a reward signal learn to take the long way?',
+  intro: "Both turns at the fork earn zero. One route leads to points later. DQN learns from the whole trip so it can change what it expects at a decision made earlier.",
   sections: [
     {
-      heading: 'Which turn deserves credit?',
-      text: 'At the fork, the robot can take the upper route to the drop-off or coast down the lower branch. Turning onto the upper route earns zero immediately. Only delivering the parcel earns points. In **reinforcement learning**, those points are a reward. They tell the robot how an attempt went, while the robot must work out which earlier actions helped.\nTry both branches. For each, the number beside the turn is zero. The upper route eventually reaches the parcel drop-off. That creates a credit assignment problem. If the robot learns only from the number received at the instant it acts, the two turns look equally unhelpful.',
+      heading: "What did the turn earn immediately?",
+      text: "Take the upper turn and record its immediate reward, zero. The lower turn also pays zero now. Farther along the upper route, the robot can deliver the parcel and earn a reward. Learning actions from such feedback is called **reinforcement learning**. Add up future rewards, with later ones often counting less, to grade where each turn tends to lead. Switch routes to see why the first reward alone cannot break the tie.",
       figure: {
         label: 'Upper or lower route', min: 1, max: 2, step: 1, value: 1, h: 263,
         alt: 'A robot travels through a fork. Both turns reward zero immediately. Only the upper route leads to a delivery reward.',
@@ -27,12 +27,12 @@ export default {
             +text(482,246,'Empty branch 0',23,blue);
         },
         readout: v => v===1?'Upper: zero for the turn, then +10 at the drop-off.':'Lower: zero for the turn and zero when the route ends.',
-        note: 'Toy delivery route. Try both turns. The immediate reward gives the same signal on both branches.'
+        note: "Invented delivery game. Both first turns pay zero. The drop-off reward happens later."
       }
     },
     {
-      heading: 'From four frames to one decision',
-      text: 'A single frame puts the robot beside the fork. It cannot tell you whether the robot is rolling toward the fork or backing away. Four recent frames together give it a clue. The original DQN stacked four small grayscale images. A network of learned image filters turned that stack into one score per possible action in a single calculation.\nReveal the frames in order and compare where the fork sits. A landmark growing closer across the sequence is evidence about motion. The network’s output is still a guess about reward, so understanding which way the robot is moving does not by itself tell it which branch pays.',
+      heading: "Does one frame tell you which way the robot moves?",
+      text: "A single camera frame shows the robot next to a fork. Four recent frames can show the fork getting closer, which tells the robot more about motion. The 2013 system stacks four game screens after converting them to gray and reducing their size. A **convolutional network** is a program that picks up visual clues with the same small checks at many places. It gives one estimate for each button from the stack of screens.\nIn this toy, the upper turn starts with an estimate of 3 and the lower with 4. Choosing the higher one every time would miss the upper route until the estimates improve.",
       figure: {
         label: 'Frames revealed', min: 1, max: 4, step: 1, value: 4, h: 274,
         alt: 'Four successive camera frames reveal the robot approaching a fork. When the full stack is visible, the value network estimates 3 for the upper route and 4 for the lower route.',
@@ -52,13 +52,13 @@ export default {
             +text(165,247,'Newest frame in front',22);
         },
         readout: v => v===1?'Frame 1 alone shows a position without a direction of travel.':v<4?'The fork is getting nearer. The complete stack uses four frames.':'The full stack shows an approaching fork. The lower turn has the higher estimate, 4 versus 3.',
-        note: 'Toy camera frames and estimates before the first successful delivery. The slider reveals a fixed input stack one frame at a time.'
+        note: "Invented frame stack and early estimates. The slider reveals frames from the same input."
       },
-      after: 'Here the higher estimate is 4, so the robot would normally choose the lower route. It needs a way to discover that the other route can pay off. During training it sometimes ignores its highest score and samples a random action. This is **exploration**.'
+      after: "An exploration choice can try a random move. Later, its outcome can teach the network about an action that its original estimates made unlikely."
     },
     {
-      heading: 'Let a later reward reach the fork',
-      text: 'A **Q-value** predicts the total discounted reward after one action. DQN tries to estimate what that action is worth if the robot makes the best choices it can afterward. To improve a guess, start with a stored move. The robot saw the fork, took the upper route and received zero. A new stack of camera frames arrived afterward. The before and after stacks, the action and the reward make up one **transition**.\nThe network’s highest estimate among moves from that new stack is 8. If future reward carries 90% of its usual weight per step, the target for the upper turn is 0 + 0.9 × 8 = 7.2. The 90% is a **discount**. It gives an earlier reward more influence than the same reward farther away.\nThe target belongs to the upper turn at the original fork. The estimate of 8 belongs to the best move from the next view. Keeping those two views distinct shows how information travels back one transition without treating a predicted reward as a reward the robot already received.',
+      heading: "How does value at the next frame reach this turn?",
+      text: "Save a record of the upper turn: the frame stack before the action, the action, reward zero, and the next stack. In the new stack the best predicted move is worth 8. Discount that estimate by 0.90 to get 7.2, then add the zero immediate reward. The target for the upper turn is 0 + 0.9 × 8 = 7.2.\nThe **Q-value** estimates return from taking the action and following good future moves. The current Q estimate and its target both concern the original turn, even though the future term comes from a different view.",
       figure: {
         alt: 'The reward now and discounted best future value add up to the target for the previous action.',
         label: 'Future reward weight (%)', min: 0, max: 100, step: 5, value: 90, h: 191,
@@ -72,18 +72,18 @@ export default {
             +text(530,123,target,36,'#00796e')+text(327,171,'Discounted future value',22);
         },
         readout: v => 'Target reward estimate ' + (8*v/100).toFixed(1),
-        note: 'Toy numbers for Algorithm 1. Change the weight to see how much of the next estimate travels backward.'
+        note: "A saved move includes its reward and where it went. Turn the slider to make the reward expected from that new spot count for more or less."
       },
       aside: {
         title: 'What goes into the target?',
         formula: 'target = r + γ maxₐ′ Q(s′, a′)',
-        body: 'The observed reward is r. For a step that continues, γ discounts the best predicted value from next state s′. On a terminal step the target is simply r, since there are no more moves.',
+        body: "For a continuing transition, the target takes the observed reward r plus γ times the maximum next-state action value. At a terminal transition no next action is available, so the target consists of r alone.",
         ref: 'Algorithm 1'
       }
     },
     {
-      heading: 'Turn the target into a correction',
-      text: 'The network guessed 3 for the upper turn. Its new target is 7.2, so the gap is 4.2 points. We call this the **temporal-difference error** because the target uses an estimate from the next moment. Training pushes the upper-turn estimate toward the target. If a toy update closed one quarter of the gap, the estimate would rise from 3 to 4.05. That would make the upper route more attractive the next time the robot sees the fork.\nAt no correction the lower estimate of 4 would still lead, since the upper estimate stays 3. Closing a quarter of the gap moves the upper estimate slightly above 4. In the figure, that change is just enough to switch the greedy choice.',
+      heading: "How much correction flips the choice?",
+      text: "The upper-turn estimate was 3. Difference from the target is 7.2 − 3 = 4.2, a **temporal-difference error**. Move 25% of that gap in the toy and upper becomes 4.05. The unchanged lower value is 4, so upper now wins.\nThe actual optimizer updates shared weights to reduce squared target errors. Changing one weight can affect estimates at many other views and actions. The pictured percentage changes one stored estimate directly so you can isolate the arithmetic.",
       figure: {
         alt: 'On a reward scale, a slider increases how much of the gap between a prediction of 3 and target of 7.2 is closed.',
         label: 'Share of gap closed (%)', min: 0, max: 100, step: 5, value: 25, h: 219,
@@ -99,13 +99,13 @@ export default {
             +text(320,186,'Updated upper route: '+to.toFixed(2),24,'#00796e');
         },
         readout: v => 'Toy update: 3 + ' + (4.2*v/100).toFixed(2) + ' = ' + (3+4.2*v/100).toFixed(2),
-        note: 'The slider acts directly on one value. DQN reduces squared errors by changing shared network weights, so a real update can change predictions for other views and actions too.'
+        note: "This example adjusts one guess on its own. In the actual program, changing the numbers to improve a guess can change other guesses too."
       },
-      after: 'At the drop-off itself, the trip ends. If the observed reward there is 10, the target is exactly 10. The robot can learn from the final transition first, then use better downstream estimates to correct earlier turns.'
+      after: "At the final drop-off with reward 10 the target is exactly 10. Better estimates near that outcome can then improve targets for earlier turns."
     },
     {
-      heading: 'Shuffle the robot’s practice',
-      text: 'The records build up in time order, so neighboring records often show almost the same stretch of road. The robot trains on a small random sample from this memory. This is **experience replay**. A rare drop-off can teach the network many times. Records from several trips can share one practice batch even if earlier versions of the robot made the moves.\nThe cycle is act, store, sample and update. A full replay buffer overwrites its oldest records and the paper samples uniformly. When the robot is ready to use, its network can choose a high-value move directly from camera frames.\nThe star marks a saved drop-off. If it is sampled today and survives in memory, it can be sampled again later. The robot can therefore correct a guess using an earlier success without having to repeat that success before every lesson.',
+      heading: "Why practice from saved transitions?",
+      text: "Store a record before and after each move as the robot explores. The two observations, move and reward together are called a **transition**. Neighboring records tend to show nearby positions in the same trip. **Experience replay** draws a random batch, so the upper fork, a lower branch and a past drop-off can all give lessons in one update. A rare successful delivery can be drawn again as long as its record remains in the buffer. Older transitions leave when memory fills.\nFollow a starred transition to a sampled batch. It supplies a past lesson to the current network even if a different policy collected it.",
       figure: {
         alt: 'A sample of three transitions is drawn from different trips in a replay memory.',
         label: 'Sample batch', min: 1, max: 4, step: 1, value: 2, h: 259,
@@ -138,12 +138,12 @@ export default {
           return svg+text(320,247,'One practice batch',23);
         },
         readout: v => ['Three forward moves','Right turn, left turn and drop-off','Forward move, drop-off and right turn','Two forward moves and a right turn'][v-1],
-        note: 'Toy replay buffer. Each setting shows one possible draw. Stars mark drop-off transitions.'
+        note: "Toy uniform replay samples. Stars mark saved drop-offs eligible to be drawn again."
       }
     },
     {
-      heading: 'Test the method on seven games',
-      text: 'Table 1 reports the 2013 system’s mean evaluation scores on seven Atari games. For Enduro, DQN scored 470, Sarsa scored 129 and the reported expert human median was 368. For Seaquest, DQN scored 1,705 and the human scored 28,010. The authors highlighted the challenge of learning strategies that take many moves to pay off. The agents trained with rewards clipped to −1, 0 or +1 and evaluation used ordinary game scores.\nChanging games changes the scale as well as the challenge. Compare methods within one game before looking across games. A gain of a hundred ordinary score points can correspond to a different difference in gameplay on a different title.',
+      heading: "What did the seven-game evaluation show?",
+      text: "On Enduro, Table 1 reports mean DQN score 470 and Sarsa 129, with an expert human median of 368. On Seaquest, DQN scores 1,705 and the human scores 28,010. Both comparisons use the 2013 system and game scores at evaluation. Training clips rewards to −1, 0 or +1 to put the learning signal on a common scale.\nRaw points differ in meaning between games. Compare methods within a game, and remember the human figure summarizes a median while the agent score is an average.",
       figure: {
         label: "Atari game", min: 1, max: 2, step: 1, value: 1, h: 253,
         alt: "On Enduro DQN outscores the reported human median. On Seaquest the paper reports a far higher human median.",
@@ -162,13 +162,13 @@ export default {
           return svg+text(190,226,'0',21,'#61667a');
         },
         readout: v => ["Enduro: DQN 470, Sarsa 129, human median 368.", "Seaquest: DQN 1,705, Sarsa 665, human median 28,010."][v-1],
-        note: "Redrawn comparisons from Table 1 using each game’s own score scale. Agent entries are averages and the expert human entry is a median."
+        note: "Reported Table 1 scores by game. Each game uses its own score scale."
       }
     }
   ],
-  takeaway: 'A DQN learns which moves pay off by correcting today’s values with actual rewards and estimates of what can happen next.',
+  takeaway: "DQN practices on saved moves. It judges a move using its first reward and an estimate of what can still be earned afterward.",
   check: {
-    question: 'The robot takes two moves that each pay 1. One ends the trip. The other leaves the robot at a view where the best next move is estimated at 8. What are their targets at a discount of 0.9?',
-    answer: 'The terminal move has target 1. The continuing move has target 1 + 0.9 × 8 = 8.2 because later moves can still earn rewards.\nAt the end of the trip there is no next action to choose, so the initial point supplies the whole target. In the second transition, the first point is still observed now, and 7.2 more points of the target come from the discounted model prediction.'
+    question: "Two moves pay one point. One ends the game and one leads to a new state with best predicted action value 8. At discount 0.9, which target could exceed the actual observed one-point reward?",
+    answer: "The terminal target equals 1, since no actions follow. The continuing target is 1 + 0.9 × 8 = 8.2. The extra 7.2 is an estimate based on the next state, so it can change as the action-value network learns."
   }
 };

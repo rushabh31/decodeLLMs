@@ -1,10 +1,10 @@
 export default {
-  heading: "Try a wider search beam",
-  text: "Three invented first moves get scores of .90, .70, and .40. Their final completions are worth .20, .95, and .55. Keep one, two, or three first moves before expanding.\nBefore choosing a width, predict which move will lead to the best completed route. The left column supplies scores from before the full route is known. The right column is what you learn after you expand it. At width one you see the result for .90 alone. Move to width two and track whether the added candidate merely increases work or actually changes your best result.",
+  heading: "How many plans must you keep to find the best seating arrangement?",
+  text: "In a larger restaurant, three plans start with scores of 0.90, 0.70 and 0.40. Higher looks better. Choose how many to keep before the remaining guests arrive. Compare the early guesses with the scores after everyone sits down.",
   figure: {
     label: "First moves kept",
-    alt: "Each additional surviving move opens a line to its complete answer score.",
-    note: "Proposal, intermediate rank, and final value are separate parts of the example.",
+    alt: "With one retained move the best completes at 0.20. Keeping two reveals a stronger route at 0.95.",
+    note: "The scores are made up. The most promising first move may give a poor finish.",
     min: 1, max: 3, step: 1, value: 2, h: 248,
     draw(v, PI) {
 const initial = [0.9, 0.7, 0.4]
@@ -21,8 +21,8 @@ const initial = [0.9, 0.7, 0.4]
     },
     readout(v) {
 const best = Math.max(...[0.2, 0.95, 0.55].slice(0, v))
-      return `Keep ${v} first moves. The best completed answer has score ${best.toFixed(2)}.`
+      return `Keep ${v} first ${v===1?'move':'moves'}. The best completed answer has score ${best.toFixed(2)}.`
     }
   },
-  after: "The strongest complete answer lives behind the second-ranked start. A search design needs to decide how much to trust partial scores and how many alternatives to keep.\nThe .70 start beats the .90 start after both have been finished. A beam is the set of candidates allowed to remain active. A larger one protects against early ranking mistakes and can also spend effort on weak candidates, as the third setting shows. In a deployed system you would compare final quality against calls or elapsed time."
+  after: "Keeping only the early leader leaves you with 0.20. Keep two and the second plan finishes at 0.95. Checking the third costs time and adds no better option in this example."
 }

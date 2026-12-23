@@ -1,0 +1,24 @@
+{
+  "start": "A volunteer knows how tides behave at one harbor and wants to help at a new one. The new harbor has only two measurements on file.",
+  "change": "Bring a practice forecast with you. If the forecast is 2 and a local reading is 4, close a quarter of that gap. Raise the forecast by 0.5 to get 2.5. Check that changed forecast against a different reading from the same harbor.",
+  "idea": "MAML learns a starting point that is easy to adjust using a little practice in a new task. This is a form of meta-learning, which means using many tasks to learn how to adapt to another one.",
+  "question": "Should a forecast be graded before or after it has a chance to learn from the first reading, if you want to measure adaptation?",
+  "answer": "After it learns from that first reading. Grade it on a different reading so you can see whether the change helps a new prediction.",
+  "visual": [
+    "Start at height 2",
+    "Local reading is 4",
+    "Adjust forecast to 2.5"
+  ],
+  "why": "Adapting a program to new hospitals, schools, or machines usually takes fresh examples. The researchers asked whether past jobs can teach it a better way to begin a new job.",
+  "finding": "The team tested a shared starting point that was picked to work well after a small adjustment. With one labeled picture per kind of object, it got about 49 in 100 new pictures right. A program that learned its starting point in the usual way got about 29 in 100.",
+  "limit": "The result is for the paper’s five-choice picture test. New jobs must still supply their own examples.",
+  "evidence": "paper-4",
+  "cues": [
+    "Switch harbors and watch the copy move.",
+    "Compare the start and the corrected peak.",
+    "Move the shared start to change both misses.",
+    "Compare the two harbors’ errors after a step.",
+    "Change the new reading and watch the local peak.",
+    "Add pictures per class and compare the scores."
+  ]
+}

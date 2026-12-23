@@ -7,11 +7,11 @@ export default {
   sections:[
     {
       heading:'Turn a written intention into a place on the map',page:12,ref:'§5.1 · Environment tree; Figure 2 on sheet 5',
-      text:"The model produces an intention in language, but the world engine needs a concrete location. An agent represents known areas as a containment tree. It chooses a branch, then a subarea, and repeats the choice down to a leaf. In this invented version, a plan to make tea moves from house to kitchen to kettle before ordinary game pathfinding supplies the movement.\nAt each depth the scene narrows the question. “Where should I go?” becomes “which place in the house?” Once the kettle is selected, the game can move the character along a route without asking the model to name every intermediate square.",
+      text:"The character plans to make tea. An environment tree represents a house with rooms and objects. Choose the house, then kitchen, then kettle; the simulator can navigate to the selected object.",
       figure:{
         label:'Location depth',min:1,max:4,step:1,value:2,h:259,
         alt:'The highlighted route descends from town to house to kitchen and kettle while alternatives stay visible.',
-        note:'The agent’s known locations are only a subset of the simulator’s full map.',
+        note:"The house, kitchen and kettle form an invented example of hierarchical location selection.",
         draw(v,g){
           const x=[320,199,451,140,270,140],y=[41,103,103,163,163,223];
           const name=['Town','House','Café','Kitchen','Porch','Kettle'];
@@ -28,46 +28,62 @@ export default {
           return ['At the town root, the agent compares the known house and café.','The chosen house contains a kitchen and a porch.','The kitchen is suitable for making tea and contains the remembered kettle.','The kettle is the chosen leaf. The engine plans a route to that location.'][v-1];
         }
       },
-      after:'A previously visited space can be remembered with stale object state. Returning to that area allows new observations to update the stored tree.'
+      after:"The language model supplies a target at a useful level of description. Game pathfinding handles intermediate movement rather than requiring another language prompt for each location on the way."
     },
     {
       heading:'Decide whether enough salient events have accumulated',page:10,ref:'§4.2 · Reflection',
-      text:"The authors trigger reflection when the sum of importance scores for the latest experiences exceeds 150. In this toy fragment, the accumulated total begins at 139. Hearing about a bake sale is rated 5, bringing it to 144. Meeting its organizer is rated 8, bringing it to 152. Both scores are invented; the threshold is reported. The newer event crosses the threshold together with the earlier history.\nMark the moment the example goes above 150 and distinguish it from the rating of one event. The organizer event contributes eight points, and it can trigger a reflection now because the earlier accumulated entries have already supplied 144.",
+      text:"The current importance sum is 139. Hearing about a bake sale adds 5 to reach 144. Meeting the organizer adds 8 to reach 152. The reported reflection trigger takes effect when the accumulated sum exceeds 150.\n\nThe newer event did not score 150 by itself. Its impact comes because previous events already nearly met the reflection threshold.",
       figure:{
         label:'Importance accumulated',kind:'trace',names:['Before','Sale','Meet'],
         frames:[[139,null,null],[139,144,null],[139,144,152]],
-        captions:['Earlier events have already accumulated 139 importance points.','The bake sale adds five, which keeps the total below 150.','Meeting the organizer adds eight and crosses the reflection threshold.'],
-        note:'Retrieval still decides which memories are relevant to the chosen reflection question.'
+        "captions": [
+          "The initial total is 139.",
+          "The sale adds five, leaving the total below the trigger.",
+          "The meeting raises it to 152 and triggers reflection."
+        ],
+        note:"The event ratings and initial total are invented. The threshold of 150 comes from the study."
       }
     },
     {
       heading:'Keep sources for a higher-level reflection',page:10,ref:'§4.2 · Figure 7',
-      text:"A reflection is stored like a memory, with pointers to the records the model cited. Imagine a resident brings a spare kettle on Monday and collects tea orders on Tuesday. A model infers that the resident helps prepare gatherings. The next reflection may use this inference plus a new observation. If the early claim was mistaken, tracing its backing records can help a reader see where the mistake entered.\nThe later act is a new observation. It can be combined with the earlier reflection to form an even broader claim. Follow the references backward if you want to distinguish something the resident saw from something the model inferred.",
+      text:"One note records a resident bringing a kettle and another records taking tea orders. A reflection infers that the resident helps organize gatherings and keeps pointers to those notes. Later observations can cause a new reflection building on that inference.\n\nTrace the references to understand how a later conclusion depends on observations and previous inferences. An inaccurate reflection can pass into the next prompt if left unchecked.",
       figure:{
         label:'Evidence trail',kind:'tokens',names:['Kettle','Orders','Helps','Later act'],
         frames:[[2,2,0,0],[2,2,4,0],[1,1,2,4]],
-        captions:['Two observed events enter the resident’s evolving memory stream.','The first reflection cites the events and proposes a broader tendency.','A later observation can combine with that inference to support a higher-level reflection.'],
-        note:'Citations expose the chain of inputs used to form a reflection, while their presence alone does not establish that the inference follows.'
+        "captions": [
+          "Store the kettle and order observations.",
+          "Write a reflection that links back to both.",
+          "Combine that reflection with a later observed act when appropriate."
+        ],
+        note:"The people and memories shown are invented to demonstrate provenance."
       }
     },
     {
       heading:'Revise the day from a local interruption',page:11,ref:'§4.3 · Planning and Reacting',
-      text:"A broad daily plan is recursively expanded into hourly and roughly five-to-fifteen-minute actions. Suppose the resident plans an afternoon music practice, with the first interval devoted to setting up. A visitor arrives just before practice begins. The agent can react and revise the remaining schedule while leaving the morning history in place. This gives an interruption consequences beyond a single improvised reply.\nThe interruption changes a part of the schedule that has not happened yet. The morning remains available as history. If the visitor is irrelevant to the music activity, the character could instead keep the planned setup and avoid a needless schedule change.",
+      text:"A daily plan includes music practice. As it approaches, expand it to shorter intervals including setup. A visitor arrives and the system can alter the remaining plan to accommodate them. Its morning history stays unchanged.\n\nThe interruption can justify replanning if it affects the activity. A passing event with no relevance need not disturb the rest of the day.",
       figure:{
         label:'Schedule state',kind:'tokens',names:['Morning','Music','Set up','Visitor','Replan'],
         frames:[[2,1,0,0,0],[2,2,1,4,0],[2,2,3,2,4]],
-        captions:['The broad plan places music practice in the afternoon.','The music block specifies setup, then the environment introduces a visitor.','Setup moves to a later slot while the new plan includes talking with the visitor.'],
-        note:'The model can also continue an existing action when an observation does not warrant a reaction.'
+        "captions": [
+          "Recall the completed morning and planned music time.",
+          "Insert a visitor observation before setup.",
+          "Revise future steps while keeping history available."
+        ],
+        note:"The miniature schedule illustrates the paper’s hierarchical planning and reaction process."
       }
     },
     {
       heading:'Interpret ranked believability judgments',page:14,ref:'§6.5.1 · Figure 8',
-      text:"The paper compares architecture variants by asking evaluators to rank answers from agents with access to different memory and planning capabilities. An invented panel puts a full agent above a memory-only variant when it recalls a party invitation and chooses a feasible plan. Another panel could favor the variant with the clearer short answer. Rankings provide relative preference evidence for the selected questions, and each interview samples only part of the unfolding simulation.\nA ranking tells you which answer a group preferred on that comparison. It does not supply the size of the difference in everyday terms. A judge can like a well-supported plan in one case and prefer a plainly stated fact in the next.",
+      text:"One panel of raters may prefer the full agent’s coherent party plan over a memory-only answer. Another may value the facts in a short response to a direct question. The paper aggregates relative rankings from interview questions into TrueSkill estimates.\n\nAn aggregate rank summarizes preferences on those prompts. It does not measure how humans behave in comparable social situations.",
       figure:{
         label:'Panel cards read',kind:'tiles',names:['Full agent','Memory only','Other'],
         frames:[[1,0,0],[2,0,0],[2,1,0]],
-        captions:['The first toy panel prefers the full agent’s supported plan.','The second also prefers the full agent when the answer uses a remembered event.','The third prefers the memory-only reply for a short factual question.'],
-        note:'Illustrative votes explain what preference captures. Figure 8 reports aggregate comparative rankings with uncertainty.'
+        "captions": [
+          "Rate one response to the interview prompt.",
+          "Put the fuller plan ahead when that helps the stated task.",
+          "Record the relative ranking for the comparison."
+        ],
+        note:"The panel rankings are hypothetical. Figure 8 reports the real evaluation."
       }
     }
   ]

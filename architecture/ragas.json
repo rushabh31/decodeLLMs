@@ -1,0 +1,29 @@
+{
+  "title": "Which object does each Ragas score compare?",
+  "kind": "fork",
+  "labels": [
+    "Query, reply, text",
+    "Reply vs notes",
+    "Reply vs question",
+    "Inspect outcome"
+  ],
+  "details": [
+    "Ramp opens at nine",
+    "Is parking supported?",
+    "Do hours answer it?",
+    "Three different scores"
+  ],
+  "caption": "The invented answer and context can agree on the ramp hours while the parking claim remains unsupported. Answer and context relevance measure separate relations involving the original question.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 3,
+  "extra": {
+    "label": "Context focus",
+    "detail": "Useful lines / total",
+    "step": 3
+  }
+}

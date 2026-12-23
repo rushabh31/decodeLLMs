@@ -1,0 +1,22 @@
+{
+  "why": "A system good at continuing a page may miss what someone is asking it to do. InstructGPT sets out to teach it what makes a useful reply.",
+  "start": "The school office asks for a three-line announcement based on a note. One draft is short but says the event starts at noon, a time nobody agreed to.",
+  "change": "Write a version with the real room in line one, the agreed day in line two and the organizer in line three. Show both drafts to a reader. Have them choose the version that uses the note and fits the requested length.",
+  "idea": "InstructGPT learns from examples of useful replies and from people’s choices between draft replies. A reward model is a separate system trained to predict those choices as a score for a reply.",
+  "question": "If two drafts both fit in three lines, why might the reader choose just one?",
+  "answer": "One might invent the noon start. The requested length matters, and so does staying within the information in the note.",
+  "visual": [
+    "School office note",
+    "One draft invents noon",
+    "Choose the true draft"
+  ],
+  "finding": "The authors showed good replies, collected people’s choices between drafts and trained a grader to predict those choices. On their test requests, reviewers preferred answers from a small tuned model over answers from the original GPT-3 model with more than a hundred times as many learned settings.",
+  "limit": "The result measures what these reviewers preferred on these requests. They could still prefer an answer that looks useful and contains a mistake.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow the good reply to the teaching target.",
+    "Which draft adds a date nobody gave?",
+    "Track the grade back to the writer.",
+    "Equal scores give each draft half a chance."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Which denominator reveals the hidden miss rate?",
+  "kind": "chain",
+  "labels": [
+    "Test four groups",
+    "Count pairing",
+    "Divide by group",
+    "Inspect the gap"
+  ],
+  "details": [
+    "100 each · 400 total",
+    "40 misses in group",
+    "40 ÷ 100 = 40%",
+    "Pooled: 55 ÷ 400"
+  ],
+  "caption": "The sticker counts are invented to show the audit method. Keep each intersection’s denominator visible. The paper follows this approach on the Pilot Parliaments Benchmark.",
+  "steps": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "page": 9
+}

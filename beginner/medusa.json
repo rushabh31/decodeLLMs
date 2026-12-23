@@ -1,0 +1,22 @@
+{
+  "start": "Finish the words “The blue …” You might picture a shirt. A friend might picture a bag. Try guessing the next two words together.",
+  "change": "Write “shirt fits” on one slip and “bag costs” on another. Each makes sense as the start of a sentence. But you can’t check how well “fits” follows “shirt” by reading the slip about the bag.",
+  "idea": "A language model is a program that predicts what text comes next. Medusa adds several guessers to one model so it can suggest words at different distances ahead and check several possible endings together.",
+  "question": "If “shirt” appears on two slips, do you have to write the whole beginning twice?",
+  "answer": "No. Write “The blue shirt” once, draw a fork and put a possible next word on each branch.",
+  "visual": [
+    "The blue …",
+    "Shirt or bag?",
+    "Which word fits?"
+  ],
+  "why": "An AI writer working one word at a time can spend much of its time moving numbers into place. Could it use the same work to guess several words?",
+  "finding": "The Medusa team added extra predictors to one writer and let it check several possible endings together. On one set of chat questions, two versions of Medusa produced 2.18 and 2.83 times as much text per second as the usual software running the same writer, Vicuna 7B.",
+  "limit": "Checking extra guesses takes time. A question with many unpredictable endings can save less time.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which guess looks farther ahead?",
+    "How many paths end in “costs”?",
+    "What has to stay hidden when checking “fits”?",
+    "Choose “fits”, then trace back one word."
+  ]
+}

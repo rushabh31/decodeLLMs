@@ -1,0 +1,23 @@
+{
+  "start": "You are drawing a line between two rows of shoes on a gym floor. Some shoes may be nudged later, so you want room on each side of the line.",
+  "change": "The nearest blue shoe is at tile 2 and the nearest red shoe is at tile 8. Tile 3 leaves just one tile on the blue side. Tile 5 leaves three on both sides.",
+  "idea": "Cortes and Vapnik learn a separating line and prefer one with a broad empty strip. Call the distance from the line to the closest shoe the margin. The closest examples help determine where the line goes.",
+  "question": "If the line moves from tile 5 to tile 7, what happens to the room available for the nearest red shoe?",
+  "answer": "It falls from three tiles to one. A tiny move that keeps every label the same can still make the separation less forgiving.",
+  "visual": [
+    "Blue at 2, red at 8",
+    "Put divider at 5",
+    "Three tiles each way"
+  ],
+  "why": "Two dividing lines can sort the same training examples perfectly. One may fail on the next example if a small change in the reading is enough to cross it.",
+  "finding": "Cortes and Vapnik trained a method that gives a dividing line room around nearby examples and puts a price on exceptions. On one handwritten digit test, a straight-line version made about 240 mistakes out of 2,000. A version that could use curved boundaries made about 94.",
+  "limit": "That improvement came from one set of digit images and one comparison of boundary shapes. More flexibility alone does not ensure fewer mistakes.",
+  "evidence": "paper-5",
+  "cues": [
+    "Find the line with room on both sides.",
+    "Move the grain just across the boundary.",
+    "Check the penalty on a correct close call.",
+    "Expand the circle to include the grain.",
+    "Compare how many digits each rule missed."
+  ]
+}

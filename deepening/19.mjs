@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Count idle positions in a model pipeline",
-      "text": "Split four layers into two stages, one on each device. A microbatch is one slice of the current training batch. The second stage cannot work on a slice until the first has produced its activations. Increase the number of slices from one to five and see how the stages fill. In this forward-only toy pipeline, there are always two directed idle slots across the start and end.",
+      "text": "Split four layers into two device stages. A slice of the batch reaches stage two only after stage one has sent its activations. With one microbatch there is an idle stage at both ends. With five, the stages overlap on more slices.",
       "page": 12,
       "ref": "§3.3 · Figure 6 and pipeline scheduling",
-      "after": "The same idle cost takes up a smaller share of the timeline as more microbatches run. Actual training schedules include backward computation, activation memory and communication, so the paper’s pipeline is more complex.\n\nCount empty tiles at each end as you increase microbatches. The first waiting slot belongs to the second device, which has no completed activation yet. The last belongs to the first device, which has finished its part. More slices increase the filled middle.",
+      "after": "The same two idle slots account for a smaller share as more work fills the pipeline. Training also includes backward passes, device communication and memory constraints, omitted from this forward-only example.",
       "figure": {
         "label": "Microbatches",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 3,
         "h": 228,
         "alt": "Two device timelines overlap for additional microbatches, leaving fixed open slots at pipeline start and finish.",
-        "note": "A filled tile is one unit of computation. The paper’s larger pipeline accounts for forward and backward chunks and interleaving.",
+        "note": "Each box marks one forward-stage time slot in the simplified two-device schedule.",
         draw(v,g){
          const {text,rect,line}=g
          const x=i=>142+i*71
@@ -43,10 +43,10 @@ export default {
     },
     {
       "heading": "Pair early and late chunks to balance a causal mask",
-      "text": "At the beginning of a sequence, causal attention can compare with only a short prefix. Later chunks have longer prefixes and more active comparisons. Suppose toy chunks one through four need roughly one, two, three and four units of work, based on the amount of preceding text. The paper assigns mirrored chunks to the same device. Pairing one with four and two with three gives five units each in this model.",
+      "text": "In a causal sequence, early chunks have few predecessors and the last chunk has many. Give chunks 1–4 the toy costs 1, 2, 3 and 4. Consecutive pairs give loads 3 and 7. Mirrored pairs, 1 with 4 and 2 with 3, give five each.",
       "page": 11,
       "ref": "§3.3 · Context parallelism",
-      "after": "The implementation carries sequence partitions without blocking distant attention. It gathers keys and values across context ranks before calculating outputs for local queries.\n\nWith adjacent pairing, a device receives the easy beginning while another gets the work near the end. Mirrored pairing mixes the difficulty. This allocation is useful specifically because the causal mask, which hides future tokens, gives later positions more allowed comparisons.",
+      "after": "More equal work assignments keep a slower device from holding up the rest. Real ranks must still exchange the key and value information needed to compute their local queries.",
       "figure": {
         "label": "Toy causal attention work",
         "kind": "tiles",
@@ -69,19 +69,19 @@ export default {
           ]
         ],
         "captions": [
-          "Assigning adjacent chunks one and two to A produces a three-versus-seven split.",
-          "A staggered assignment of one and three improves the balance to four versus six.",
-          "Mirror pairing gives five units to each device."
+          "Consecutive chunks put 3 units on one device and 7 on the other.",
+          "A different pairing narrows the difference to 4 and 6.",
+          "The mirrored pairing gives each worker 5 units."
         ],
-        "note": "The units illustrate relative work from an expanding prefix. Real workloads depend on masks and chunk boundaries."
+        "note": "Work units illustrate how causal prefixes can make later chunks heavier."
       }
     },
     {
       "heading": "Certify a longer window by checking two outcomes",
-      "text": "Llama 3’s long-context phase expands from roughly 8K to 128K in six stages. To decide whether a stage has adapted, the paper checks whether the model recovers its short-context scores and solves needle-in-a-haystack cases up to the new maximum length. Suppose a toy 16K stage retrieves distant text but its original short-context score steadily falls.",
+      "text": "At 8K the toy model solves eight short cases and two retrieval cases. After a context extension the needle count rises to eight but the short count drops to six. The report looks for full recovery on its short-context tests as well as perfect performance on its needle tests up to the extended length.",
       "page": 14,
       "ref": "§3.4.2 · Long-context pretraining",
-      "after": "The long-context gain alone would not meet the study’s two checks. Testing ordinary short requests as well as synthetic retrieval helps detect a trade-off introduced by the curriculum.\n\nThe long-context phase checks both new retrieval and preservation of earlier skills. Imagine a system that recovers the distant clause but stops giving reliable explanations on one-page excerpts. Comparing both tests tells you it has not yet met the study’s criterion for moving on.",
+      "after": "The later 8 and 8 snapshot satisfies both toy checks. Needle retrieval concentrates on finding a specific inserted item, leaving more complex use of evidence for additional evaluation.",
       "figure": {
         "label": "Two tests before extending",
         "kind": "tiles",
@@ -104,19 +104,19 @@ export default {
           ]
         ],
         "captions": [
-          "The toy starting model is strong on short tasks and weak at distant retrieval.",
-          "A first checkpoint improves distant retrieval but hurts short performance.",
-          "The stage is accepted after the short-context score also returns."
+          "The starting checkpoint solves eight short cases and two needle cases.",
+          "The extended checkpoint finds eight needles but loses two short successes.",
+          "The final checkpoint keeps eight needle successes and recovers the short score."
         ],
-        "note": "Invented tile counts. The reported 405B long-context phase uses about 800B training tokens."
+        "note": "Scores are invented. The report’s 405B long-context phase uses about 800B training tokens."
       }
     },
     {
       "heading": "Exclude shared formatting from a preference comparison",
-      "text": "Suppose a good archive reply and a worse reply contain the same assistant header and end marker. Llama 3 masks formatting tokens out of the preference loss for both replies. That focuses the pair signal on the different content. The paper also adds a scaled likelihood term on the chosen sequence to reduce the chance that its overall probability slips while its relative advantage grows.",
+      "text": "A preferred archive reply cites the right exception. A rejected reply ignores it. Both share message headers and an end marker, which the paper masks out in the preference loss. A separate likelihood term asks the model to assign probability to the chosen response itself.",
       "page": 16,
       "ref": "§4.1.4 · Direct Preference Optimization",
-      "after": "The preference term and chosen-answer term can push on different goals. One separates a pair, while the other continues asking for a good answer by itself.\n\nFormatting chips mark positions such as message boundaries. The chosen and rejected replies can share them exactly. Removing them from one comparison focuses attention on the differences the reviewer judged. A separate likelihood term can reinforce good output text that might otherwise lose absolute probability.",
+      "after": "A relative preference can improve as both answers become less likely, provided the rejected one drops faster. Adding the chosen likelihood term encourages a usable reply alongside that relative ordering.",
       "figure": {
         "label": "Which tokens carry preference",
         "kind": "tokens",
@@ -147,19 +147,19 @@ export default {
           ]
         ],
         "captions": [
-          "Both replies share header and termination tokens.",
-          "The preference calculation ignores those common formatting tokens in both answers.",
-          "An additional chosen-answer likelihood term supports the preferred response."
+          "Both sequences initially include the same wrappers.",
+          "The paired signal uses the answer content and omits the common wrappers.",
+          "The added objective supports the chosen answer on its own."
         ],
-        "note": "The coloring tracks inputs to two different losses. The paper’s extra coefficient is 0.2 in its reported setup."
+        "note": "The illustration tracks token participation in two objectives. The report uses 0.2 for the added likelihood coefficient."
       }
     },
     {
       "heading": "Compare model versions using more than one benchmark",
-      "text": "Table 2 reports a five-shot MMLU gain from 69.4 to 83.6 to 87.3 across the 8B, 70B and 405B instruction variants. MMLU-Pro, using five-shot chain of thought in that table, reports 48.3, 66.4 and 73.3. The intervals between successive sizes are not equal, and the test format changes between these rows. Use the named model version and prompt setup when quoting a score.",
+      "text": "Compare the 8B, 70B and 405B instruction models within each row. Five-shot MMLU gives 69.4, 83.6 and 87.3. Zero-shot MMLU with chain of thought gives 73.0, 86.0 and 88.6. The MMLU-Pro five-shot chain-of-thought comparison reports 48.3, 66.4 and 73.3.",
       "page": 3,
       "ref": "Table 2 · Instruction-tuned evaluation",
-      "after": "These comparisons characterize the instruction variants, not base checkpoints or the developing vision and speech extensions. When choosing a model, track which tasks benefit at your serving budget.\n\nThe curves use the same names for the model family but different measurement rows. The more demanding evaluation changes the apparent value of moving from one size to the next. Pick the task row that resembles your actual use and still check fresh archive questions.",
+      "after": "The larger model runs better on the displayed comparisons. A raw gap between MMLU and MMLU-Pro changes the dataset and protocol, while a row-wise gap fixes both.",
       "figure": {
         "label": "Same model family, new probe",
         "kind": "bars",
@@ -186,11 +186,11 @@ export default {
           ]
         ],
         "captions": [
-          "MMLU five-shot gives the reported general-subject ordering.",
-          "Zero-shot MMLU with chain of thought changes the prompt and the scores.",
-          "MMLU-Pro uses another question set and a five-shot reasoning setup."
+          "Five-shot MMLU shows the instruction models at 69.4, 83.6 and 87.3.",
+          "Zero-shot chain-of-thought MMLU gives 73.0, 86.0 and 88.6.",
+          "MMLU-Pro five-shot chain of thought gives 48.3, 66.4 and 73.3."
         ],
-        "note": "All values are reported in Table 2. Each frame is a separate protocol."
+        "note": "The values reproduce distinct rows of Table 2 under their named prompt settings."
       }
     }
   ]

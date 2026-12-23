@@ -8,6 +8,10 @@ Use the [YaRN lesson](../collection/81.json), [clock experiment](../experiments/
 2. If the paper already has a guide, use its existing ID. That preserves links and saved papers. New guides use the list number as their filename and a stable slug as their ID. The public link is determined by the slug.
 3. Check the badge in [the catalog adapter](../src/collection.mjs) and choose one subject in [the registry](../src/subjects.mjs). Order each subject from introductions to advanced applications. Its neighbors appear under “Keep exploring”. Preserve aliases for older subject links. Keep source-list credits in the repository.
 
+Write [the first lesson](PAPER-BRIEF.md#first-lesson) in `beginner/<id>.json` using the stable slug. Keep the teaching text and the first experiment consistent with that opening.
+
+Create [the overview and section links](ARCHITECTURE.md) in `architecture/<id>.json`. The overview uses the stable slug. A three-step section drawing in [mechanisms.js](../src/mechanisms.js) uses the list number and one-based section number. If you move a section, check the drawing key, source page, worked links and captions together.
+
 ## Teach one idea per illustration
 
 Start with a question someone could ask before knowing the paper’s name. The first paragraph of `intro` doubles as the page description. If you add a second paragraph, use it to introduce the decision or constraint the reader will explore. Separate paragraphs with a newline.
@@ -65,7 +69,7 @@ Export a default section with a heading, text, figure and interpretation. The ex
 
 The reader plays once on entry. Each checkpoint lasts 3.6 seconds. Use the minimum, an interior default and the maximum. The midpoint is used when the default is an endpoint. Two-state widgets in existing guides compare both results at the third checkpoint. The active caption describes the target while the slider moves. Pause or drag to see the current value. Manual exploration stops automatic playback. For an original static SVG, provide a three-entry `tour` with each entry shaped like `[[x,y,width,height], caption]`. Check each highlighted area at phone size.
 
-For the last example, use the same three objects and captions as the [tile animation](TILE-PREVIEWS.md). Give each of the three labels a concrete object in [the collection artwork](../src/previews/collection.mjs). Keep the final state readable by itself. The text and numbered controls must work without motion.
+For the last example, check the three objects and captions together. Existing [library previews](TILE-PREVIEWS.md) have independent captions so revising a lesson preserves the original animation. Give each of the three labels a concrete object in [the collection artwork](../src/previews/collection.mjs). Keep the final state readable by itself. The text and numbered controls must work without motion.
 
 ## Before release
 

@@ -4,13 +4,13 @@
   "title": "MEDUSA: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
   "authors": "Tianle Cai et al.",
   "concept": "Multi-token proposal heads",
-  "headline": "How does one model draft several futures?",
-  "intro": "A model predicts the next token from the text it has read. Medusa asks one model to suggest several future positions at once, then check a small set of coherent continuations.\nRead “the blue shirt costs more” a word at a time. After “the blue,” both “shirt costs” and “bag fits” might make sense. Medusa learns to put both candidates on the table and uses the original language model to check which parts of their paths can be accepted.",
+  "headline": "Could one writer guess several words ahead?",
+  "intro": "Let’s build that fork inside the program. Start with the text already written, called the prefix.",
   "sections": [
     [
-      "Give each future position a predictor",
-      "A regular language model turns its last hidden vector into a score for the next token. Medusa attaches extra prediction heads to that vector. One head can predict the token after the next, and another can predict the following position. From “the blue,” the same read of the prefix might propose “shirt” at one position and “costs” farther ahead.\nA hidden vector is a list of learned numbers that summarizes the model’s current text position for later prediction. A head is a group of learned parameters that translates that vector into token scores. The regular head asks what token should come right after “the blue.” One added head asks what token usually occurs one slot farther out, given the same “the blue” prefix.\nThe farther-out head has to predict “costs” without being told whether the first head will pick “shirt” or “bag.” Its answer is a suggestion for several futures, not a complete plan. The original head will later score candidates with the proposed intermediate words present.",
-      "Independent future guesses are inexpensive to get, but they may fit different possible continuations.",
+      "Guess the next two blanks at once",
+      "As the program reads “The blue,” it builds a list of numbers representing what it has read. Its usual prediction head is the part that reads that list and scores the next piece of text, called a token. Extra heads use the same list to guess pieces farther ahead.",
+      "Both guessers read the same beginning, but try to fill different blanks.",
       "stack",
       [
         "Prefix state",
@@ -18,15 +18,15 @@
         "Far head"
       ],
       [
-        "All predictors begin from the same computed hidden state representation.",
-        "The nearer predictor guesses a word close to the prefix.",
-        "A farther predictor offers candidates for a later unseen position."
+        "Read “The blue” once.",
+        "The near guesser suggests the next piece.",
+        "The far guesser skips ahead to another blank."
       ]
     ],
     [
-      "Represent shared beginnings in a tree",
-      "Suppose the first guesses are “shirt” and “bag,” and candidate continuations include “shirt costs,” “shirt fits,” and “bag costs.” A tree stores “shirt” once with two children, while “bag” begins another branch. If only certain combinations are likely to work, a small tree lets the verifier check a useful subset without building every possible sequence.\nDraw “the blue” as the root and “shirt” and “bag” as two branches. If you have both “shirt costs” and “shirt fits,” you need to write the word “shirt” only once inside this tree. Its two children reference the same prior token. Choosing more possible words at later offsets would add more children.\nA candidate list that takes every possible combination grows quickly. Three guesses at each of three positions give 3 × 3 × 3 = 27 full paths. The paper tries to choose the places where expanding this tree is likely to discover useful prefixes before spending device computation on every possible branch.",
-      "Candidates at one level can be reused across multiple branches. A wider tree spends more verification work.",
+      "Draw the endings as branches",
+      "Put “shirt” and “bag” on two branches. Under “shirt,” draw smaller branches for “fits” and “costs.” Under “bag,” put “costs.” This drawing is a tree. It holds three possible endings, yet the model only needs to read the shared word “shirt” once.",
+      "Follow each line to its end. “Costs” can follow either noun.",
       "tree",
       [
         "The blue",
@@ -34,15 +34,15 @@
         "bag"
       ],
       [
-        "The already generated prefix forms the common root of candidates.",
-        "The shirt branch can share its first token across continuations.",
-        "A competing bag branch gets its own continuation and scores."
+        "Both endings start with “The blue”.",
+        "A shirt can fit or have a price.",
+        "A bag can have a price too."
       ]
     ],
     [
-      "Keep one coherent candidate",
-      "The original model checks candidate branches with a mask that lets each token see the prompt and its own ancestors. “Fits” beneath “shirt” can use “shirt.” It cannot read “bag” from a sibling branch. The decoder chooses a long acceptable continuation, commits its tokens, and uses the surviving path to continue generation.\nThe attention mask is a rule about which positions can exchange information. In the packed tree, the position for “shirt fits” shares hardware with “bag costs.” A standard left-to-right mask across all those packed tokens could let “fits” read “bag” by accident. The tree mask permits only the original prompt and the path that actually leads to “fits.”\nWhen the system verifies a branch, it checks its tokens in order. A candidate that succeeds for two positions and fails at the third can still contribute those first two. Selecting a long acceptable prefix preserves a coherent sentence, because its kept words all came from the same branch.",
-      "Tree verification makes several proposed futures share one target computation while preserving each path’s context.",
+      "How do you keep two sentences apart?",
+      "The program checks the tree in one run. A rule called a tree mask hides words on other branches. The check for “fits” sees “The blue shirt” and never sees “bag.” The program can keep the verified beginning of a path and continue from there.",
+      "Hiding the other branch keeps words from different sentences apart.",
       "filter",
       [
         "Tree mask",
@@ -50,15 +50,15 @@
         "Commit path"
       ],
       [
-        "The verifier reads matching ancestors and excludes competing branch tokens.",
-        "The acceptance rule finds a continuous usable span on each branch.",
-        "Only the selected continuation becomes part of the real prefix."
+        "Hide “bag” while checking “shirt fits”.",
+        "Keep going along the path while guesses pass.",
+        "Add the accepted words to the reply."
       ]
     ],
     [
       "Train a head for its own offset",
-      "The heads are trained with cross-entropy against later observed tokens. For a toy training fragment ending “blue shirt costs five,” a later head at “blue” gets “costs” as an example target. MEDUSA-1 freezes the original language model while training the extra heads. MEDUSA-2 jointly updates the model and heads and includes the original language modeling loss.\nSuppose a training example contains “the blue shirt costs five.” The next-token head at “blue” should score “shirt” highly. A farther head should score “costs” highly, and a farther one still should score “five” highly. Cross-entropy loss penalizes the model for giving little probability to those observed targets. With a frozen backbone, training changes the added predictors but leaves the original features and next-token system fixed. Joint training allows the shared features to support both jobs, while retaining the regular next-token loss so the main model is still trained for ordinary generation.",
-      "Freezing preserves the original model’s logits. The acceptance policy still determines what happens when using the proposed branches.",
+      "On the practice sentence “the blue shirt costs five,” use “shirt” as the normal target at “blue,” “costs” one offset beyond and “five” another offset beyond that. Cross-entropy trains each prediction against its observed token. MEDUSA-1 freezes the original model and learns the new heads. MEDUSA-2 first warms up the new heads and then uses a combined loss to adapt the backbone as well. The normal next-token loss remains part of that joint objective.",
+      "The two training recipes change different weights. The acceptance choice is a separate part of serving.",
       "fork",
       [
         "Prefix",
@@ -66,17 +66,17 @@
         "Joint update"
       ],
       [
-        "Each future head sees a label at its predicted offset.",
-        "MEDUSA-1 updates the extra heads with the base weights fixed.",
-        "MEDUSA-2 also updates the language model during controlled joint training."
+        "Align each future head with the token at its own offset.",
+        "Training MEDUSA-1 moves the extra heads while keeping the base frozen.",
+        "The staged MEDUSA-2 recipe later changes both."
       ],
       4,
       "§2.2.1 and §2.2.2, Equations 1 and 2"
     ],
     [
       "Exchange exact sampling for a tolerance rule",
-      "For greedy generation the candidate must follow target choices to preserve the same output. For non-greedy generation, the paper proposes typical acceptance. A candidate can pass if its target probability exceeds a threshold informed by the uncertainty of the target distribution. A choice that passes typical acceptance is deemed plausible without requiring equality to a particular sampled token.\nIn greedy mode the original model defines one next choice for each prefix. If the tree proposes that choice for the next few positions, the verifier can extend directly along the same greedy path. In typical acceptance, the threshold asks whether a later candidate is plausible under the original model. When the distribution is spread across several words, a broader range can pass. This accelerates decoding by allowing more guesses through and can change what the system outputs relative to exact sampling. Check answer quality under that policy independently of its speed.",
-      "Typical acceptance can alter the distribution. Its quality has to be evaluated empirically, unlike exact speculative sampling.",
+      "For greedy decoding a path must agree with the base model’s most likely choice at each position to reproduce its greedy continuation. In the non-greedy regime, the typical rule always has a first greedy token available and tests later candidates against a probability threshold. A high-entropy distribution lowers one part of that threshold. A token can therefore pass because the target regards it as plausible, without being the one an exact sampling rule would have drawn. Token distribution and response quality must be judged under the chosen rule.",
+      "Typical acceptance trades faithfulness to the target distribution for higher acceptance.",
       "fork",
       [
         "Target score",
@@ -84,17 +84,17 @@
         "Stop branch"
       ],
       [
-        "The original model provides a score for a proposed token.",
-        "A sufficiently plausible token can survive under the typical policy.",
-        "An implausible continuation stops adding tokens to the eligible prefix."
+        "Read the candidate’s conditional probability from the verifier.",
+        "A later token above the typical threshold can be kept.",
+        "A failure removes later words on that path from consideration."
       ],
       5,
       "§2.3.1, Typical Acceptance"
     ],
     [
       "Measure the extra heads against a baseline",
-      "For Vicuna-7B the paper reports a 2.18× throughput speedup with MEDUSA-1 and 2.83× with MEDUSA-2 over default Hugging Face generation. The 13B model reaches 2.33× and 2.83× respectively. Speed differed by task category, consistent with some prompts allowing multiple likely guesses in succession. These ratios compare complete setups, including their acceptance settings.\nThroughput is tokens produced per unit time in this comparison. A 2.83× ratio means a given interval contains about 2.83 times as many generated tokens under the measured setup. The paper also measures response quality, since a fast policy that generates poor answers would not be useful. Longer accepted prefixes can improve throughput, while a complicated candidate tree may make each verification pass take longer. The measured ratio combines both effects under the implementation and prompts used for Vicuna, rather than showing that each individual model operation accelerates equally.",
-      "The baseline implementation and model family are part of the result.",
+      "On Vicuna-7B v1.5 with MT-Bench prompts, the reported MEDUSA-1 and MEDUSA-2 throughputs are 2.18× and 2.83× default Hugging Face generation. On Vicuna-13B the ratios are 2.33× and 2.83×. The model may emit several tokens for a pass but a larger tree also makes each pass more expensive. Different prompt categories saw different gains. Use these rates with the stated baseline and acceptance settings.",
+      "Measured throughput is generated tokens per unit time, normalized to the stated baseline.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "MEDUSA-2"
       ],
       [
-        "Default Hugging Face decoding sets the one-times Vicuna reference here.",
-        "Extra heads on a frozen model reach two point eighteen times.",
-        "Joint training reaches two point eighty three times that baseline."
+        "Default Vicuna-7B decoding is the 1× reference.",
+        "The frozen-base method reaches 2.18× on 7B.",
+        "The staged joint method reaches 2.83× on 7B."
       ],
       7,
       "§3.1, Figure 3"
     ],
     [
       "Spend tree slots where candidates are useful",
-      "Taking three possibilities per head with three heads would give 27 full paths. Medusa uses measured head and candidate-rank accuracy to construct useful sparse tree choices. The aim is to spend verification capacity on candidates that stand a realistic chance of passing. More candidates increase coverage and can make verification itself more expensive.\nOne spare node can expand a likely first guess or introduce a speculative path behind a low-scoring start. Read the configuration as a budget decision. A path gets credit only if enough of its earlier words survive. Calibration examples give approximate hit rates for candidate ranks at each head. An optimizer uses those rates to select a sparse subset, meaning a tree that leaves some combinations out. Check performance again on tasks with different language patterns. A tree built for a familiar style can spend too many slots branching in places that are less predictable elsewhere.",
-      "The paper’s ablation compares tree size with both acceptance length and realized speed.",
+      "Suppose the next spare tree node can extend “shirt,” a strong first-position guess, or “bag,” a weaker one. A child only adds a token if its ancestors pass, so the two placements need not pay off equally. The paper estimates hit rates by head offset and candidate rank on calibration data. Use these rates to prioritize a sparse tree, then test measured accepted lengths and speed. A tree tuned on one prompt mix can allocate effort poorly on another.",
+      "The ablation compares acceptance length with actual speed as the tree budget changes.",
       "tree",
       [
         "Tree budget",
@@ -127,19 +127,19 @@
         "Low rank"
       ],
       [
-        "A limited verification budget restricts how many candidate nodes fit.",
-        "Accurate early candidates are good places to grow plausible branches.",
-        "Extra lower-ranked tokens can cost computation with few additional acceptances."
+        "Begin with a limited number of verification slots.",
+        "Grow children on paths likely to get through earlier checks.",
+        "Low-ranked branches may add work with few accepted tokens."
       ],
       8,
       "§3.3.1, Figure 4"
     ]
   ],
   "aside": [
-    "How many guesses fit?",
-    "Three independent choices at each of three positions yield 3 × 3 × 3 = 27 complete paths. A sparse tree can choose a small fraction and still share common prefixes."
+    "What makes the tree sparse?",
+    "Three options across three positions give 27 full candidate paths. If only a few branches pass their early checks, use the finite verification budget to grow those branches first."
   ],
-  "takeaway": "Medusa accelerates decoding by attaching future-token heads and verifying candidate continuations with a tree mask.",
+  "takeaway": "One writer can try several endings at once if it keeps the history of each ending straight.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "How can a crossword solver prepare alternatives?",
-    "A solver pencils in a few possible word sequences and predicts likely crossings before using the remaining clues.",
-    "One set of clue checks rules out whole branches. The longest surviving sequence can stay."
+    "How can one crossword check handle several guesses?",
+    "A solver pencils in two possible starting words and a promising continuation under each. Each continuation has to agree with the crossing clues reached along its own path.",
+    "The solver keeps the longest run that satisfies those clues and starts the next check from the new partial crossword."
   ],
   "tile": [
     "tree",
@@ -175,13 +175,13 @@
       "Branch B"
     ],
     [
-      "One starting grid",
-      "Try a likely crossing",
-      "Check a competing crossing"
+      "Begin at one solved prefix",
+      "Draft two crossing paths",
+      "Check and commit the longer run"
     ]
   ],
   "check": [
-    "Could the same spelling have different scores under two branches?",
-    "Yes. Its verifier conditions on the tokens before it. Identically spelled tokens in different branches can follow different words and therefore have different scores.\nAfter “the blue shirt,” “fits” could be likely because the sentence describes sizing. After “the blue bag,” it could be less likely if the conversation is about price. The same token string has a separate conditional probability for each branch, so scoring and accepting it must use that branch’s actual context."
+    "Why check “costs” twice if the spelling is identical?",
+    "The writer has to decide how well it fits after “shirt” and after “bag”. Those are two different questions."
   ]
 }

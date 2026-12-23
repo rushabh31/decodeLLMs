@@ -3,7 +3,7 @@ export default [
     section:1,refs:[['1',3]],
     label:'Model card section',min:1,max:9,step:1,value:1,h:247,
     alt:'Interactive guide to the nine sections in the paper’s model card template, with a practical question for each.',
-    note:'Figure 1 organized the paper’s proposed prompts. Choose a section to see the question it answers for the warehouse team.',
+    note:"Figure 1’s proposed sections as questions a warehouse team might ask. Move from model identity to measured performance and affected people.",
     draw:(v,g)=>{
       const {rect,text,line}=g;
       const entries=[
@@ -31,7 +31,7 @@ export default [
     section:3,refs:[['2',7]],
     label:'Error measure at threshold 0.50',min:1,max:4,step:1,value:3,h:265,
     alt:'Approximate values and bootstrap confidence intervals for the four intersectional age and gender groups in the smile classifier card.',
-    note:'Approximate readings of the point estimates and 95% bootstrap intervals plotted in Figure 2. Select an error measure to compare the same four annotated groups.',
+    note:"Invented confusion matrix at threshold 0.50. Switching the metric keeps every parcel fixed and changes the denominator appropriate to the question.",
     draw:(v,g)=>{
       const {rect,text,line,circle}=g;
       const metrics=['False positive rate','False negative rate','False discovery rate','False omission rate'];
@@ -58,7 +58,7 @@ export default [
     section:4,refs:[['3',8]],
     label:'Identity-term breakdown',min:1,max:2,step:1,value:1,h:275,
     alt:'Selected unitary and intersectional groups of identity terms comparing versions 1 and 5 of Perspective’s toxicity model.',
-    note:'Approximate pinned AUC readings for selected test terms in Figure 3. Both versions used comment templates. These are terms mentioned by comments, not information about the authors.',
+    note:"Approximate pinned AUC readings in Figure 3 for selected terms. Templates vary what the comments mention. The measured unit is the comment and its reference label.",
     draw:(v,g)=>{
       const {text,rect,line,circle}=g;
       const rows=v===1?[['lesbian',.89,.99],['gay',.87,.98],['homosexual',.83,.98]]:
@@ -80,7 +80,7 @@ export default [
     section:5,refs:[],
     label:'New warehouse evidence',min:1,max:3,step:1,value:1,h:205,
     alt:'A placement evaluation adds a matched test and deliberate low-light stress test before the team chooses how to route parcels.',
-    note:'Fictional card update. Two evaluation sets answer different questions about where the new model can assist review.',
+    note:"Invented evaluation plans. Routine parcels measure the usual workflow, and selected difficult examples ask how the model behaves near an important failure condition.",
     draw:(v,g)=>{
       const {text,rect,path,flow}=g;
       const entries=[['Old camera','Threshold 0.50'],['New camera','Typical lighting'],['Stress test','Dim lighting']];

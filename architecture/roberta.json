@@ -1,0 +1,24 @@
+{
+  "title": "Which word earns the training loss?",
+  "kind": "chain",
+  "labels": [
+    "Original notice",
+    "Sample position",
+    "BERT encoder",
+    "Masked-token loss"
+  ],
+  "details": [
+    "ferry leaves north …",
+    "Target is north",
+    "Reads … [MASK] pier",
+    "Score original north"
+  ],
+  "caption": "The toy notice stays fixed. RoBERTa samples a target during training, changes what is visible at that slot, and grades the prediction against the original word.",
+  "steps": [
+    1,
+    1,
+    2,
+    1
+  ],
+  "page": 4
+}

@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Credit a clear post-hoc correction cautiously",
-      "text": "An invented item gets two incorrect nonexpert answers and one correct one. The first domain expert gets it right. The second initially chooses another option, then reads the author’s solution and explains exactly where their calculation went wrong. Move through the review to see how the paper’s exception can move such a question from main-only to Diamond.\nDistinguish an unambiguous error from mere change of mind. If the reviewer can identify a specific missed assumption and show how it supports the keyed option, that supplies more evidence about the problem than accepting the key without explanation. The paper’s exception depends on that stronger form of review.",
+      "text": "Suppose the first expert gets the keyed answer. The second answers incorrectly, then reads the author’s explanation and writes a clear derivation fixing the missed assumption. One of three nonexperts answered correctly. The raw counts fail Diamond, but the documented second-expert correction can meet its post-hoc condition.",
       "page": 8,
       "ref": "§3.1 · Table 4, expert-validator disagreement analysis",
       "figure": {
         "label": "Review stage",
         "alt": "A dissenting second expert signal turns into a credited correction and the subset marker changes.",
-        "note": "The question and votes are invented. The paper reports both initial accuracy and post-hoc agreement.",
+        "note": "Invented expert adjudication under the reported exception procedure.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -33,13 +33,13 @@ export default {
           return ['One expert correct and one wrong. The toy item meets the raw main rule.','Open the explanation and inspect the reason for the second expert’s choice.','A documented correction can make this item eligible for Diamond under the exception.'][v-1]
         }
       },
-      "after": "A clear correction can rescue a good question even when an expert makes a mistake. Subjective review is part of the final subset construction, so raw vote counts alone are incomplete."
+      "after": "The exception asks for evidence that supports the keyed answer. A reviewer merely changing their vote supplies less reason to rescue an item."
     },
     {
       "heading": "Use a backoff after search abstains",
-      "text": "GPT-4 with search abstains on 37.2% of main questions, versus 4.0% for few-shot chain-of-thought GPT-4. In an invented set of 100 questions, let search abstain on 37. A fallback answers 33 of those and also abstains on four. The final system makes an answer attempt on 96, though its accuracy requires a separate count.\nIn the search comparison, give the fallback only the questions search left unanswered. To learn whether coverage improved accuracy, count how many new attempts hit the key as well as how many questions are still blank. A wrong fallback increases coverage without earning a point.",
-      "page": 10,
-      "ref": "§4 · Table 5 and Appendix Table 7",
+      "text": "Compare coverage with correctness. GPT-4 with search abstains on 37.2% of Main questions, while its few-shot chain-of-thought procedure abstains on 4.0% in that comparison. In the toy batch of 19, search attempts 12 and leaves seven. First let the fallback attempt five of those, and then six. The total attempted grows from 12 to 18.",
+      "page": 20,
+      "ref": "Appendix · Table 7, abstention rates",
       "figure": {
         "label": "Search coverage",
         "kind": "tiles",
@@ -66,17 +66,17 @@ export default {
           ]
         ],
         "captions": [
-          "The scaled toy population starts with 12 search attempts and seven abstentions.",
-          "A fallback can answer five of the initially unattempted seven.",
-          "One more fallback answer leaves a single unattempted question."
+          "Search makes 12 attempts and leaves seven unanswered.",
+          "Five fallback attempts leave two unanswered.",
+          "Six fallback attempts leave one unanswered."
         ],
-        "note": "The picture scales down the numerical example so readers can count each dot."
+        "note": "Invented counts of attempts. Reported Main abstention rates belong to the actual evaluations."
       },
-      "after": "Reducing abstention changes coverage. It helps accuracy only when the fallback obtains correct answers on previously unanswered items."
+      "after": "The fallback adds correct answers only when its individual choices hit the key. Coverage can improve even when all added attempts fail."
     },
     {
       "heading": "Read a domain heatmap across two axes",
-      "text": "A physicist and a chemist can each act as an expert on one question domain and a nonexpert on the other. In a toy table the physicist answers 7 of 10 physics and 3 of 10 chemistry questions correctly. The chemist answers 4 of 10 physics and 8 of 10 chemistry questions correctly. The diagonal measures in-domain evaluation.\nLook at the rows as question subjects and at the columns as validator backgrounds. In-domain counts sit on the matching diagonal. A scientist answering a field close to their own may still draw on overlapping knowledge, so an off-diagonal answer is evidence about that domain pairing, rather than about all nonspecialists.",
+      "text": "Rows in the toy heatmap are physics and chemistry items. Columns are physicists and chemists. Physicists get 7 of 10 physics and 3 of 10 chemistry questions. Chemists get 4 of 10 physics and 8 of 10 chemistry questions. The diagonal gives the questions in a reviewer’s own discipline.",
       "page": 9,
       "ref": "§3.2 · Figure 2, validator-by-domain heatmap",
       "figure": {
@@ -119,21 +119,21 @@ export default {
           ]
         ],
         "captions": [
-          "Reveal the diagonal where validator and question domains match.",
-          "The full table shows both directions of out-of-domain testing.",
-          "Off-diagonal answers give the nonexpert results under this particular pairing."
+          "Show each specialist’s results in their own field.",
+          "Expose both cross-discipline comparisons.",
+          "Inspect off-diagonal results without the in-domain counts."
         ],
-        "note": "The counts are invented and each cell represents ten attempts.",
+        "note": "Invented counts arranged as question domain by validator background.",
         "rows": [
           "Physics",
           "Chemistry"
         ]
       },
-      "after": "The off-diagonal measures a mismatch between validator and question domain. Expertise in an adjacent subfield may still make some out-of-domain questions easier."
+      "after": "Shared knowledge can help outside the diagonal, especially in neighboring fields. Compare a pairing of question domain and reader background instead of treating all other readers as interchangeable."
     },
     {
       "heading": "Compare a random choice with an abstention",
-      "text": "With four equally plausible choices, uniform guessing gets an expected 25 correct answers out of 100. If an imagined system knows ten answers and abstains on 90, it scores 10% overall and 100% among its attempted questions. Adding guesses on the remaining items would raise expected overall accuracy to 32.5% and lower accuracy among attempted responses.\nAccuracy among attempted questions can make an abstaining system look very strong. Read it alongside coverage, which measures how often it answers at all. If it answers ten known cases and leaves ninety blank, an overall evaluation counts ten points even though it was perfect on the answered subset.",
+      "text": "A solver knows 10 out of 100 answers, and abstains on the rest. It scores 10% overall and 100% among attempts. If it guesses uniformly on the remaining 90, it expects 22.5 additional hits and 32.5% overall. A model guessing on all questions expects 25 hits.",
       "page": 10,
       "ref": "§4 · Table 5, chance and baseline scoring",
       "figure": {
@@ -158,17 +158,17 @@ export default {
           ]
         ],
         "captions": [
-          "Uniform random guesses attempt 100 items and expect 25 correct.",
-          "A selective system answers only ten made-up known items and gets all ten right.",
-          "Guessing the remaining 90 adds 22.5 expected correct answers."
+          "Uniform guessing on every item expects 25 hits.",
+          "Answering only the ten known items gives ten hits.",
+          "Guessing on the remaining 90 adds 22.5 expected hits."
         ],
-        "note": "All three frames use an invented sample of 100 questions."
+        "note": "Invented answer policy with four options per item."
       },
-      "after": "Report who or what could abstain, how abstentions were scored, and the denominator. Conditional answer accuracy is useful only when coverage is also visible."
+      "after": "Look for the denominator before interpreting accuracy. Attempted-only accuracy should include coverage so that abstaining and guessing are comparable."
     },
     {
       "heading": "Rebuild the authors’ objectivity estimate",
-      "text": "GPQA Extended has 546 questions. The second expert answered 191 differently from the author’s key. Among those disagreements, about 25.1% explicitly identify a mistake while affirming the key. The authors’ conservative adjustment raises the estimate from the measured 64.8% validation accuracy to 73.6% likely objective questions.\nStart from the raw validation figure and see what the added points represent. They are cases adjudicated as likely objective after reviewing explanations, rather than additional initial answers that the expert got correct. The more generous estimate depends on which kinds of demonstrated agreement count.",
+      "text": "The paper reports 64.8% initial second-expert accuracy, and the Table 4 review examines 191 disagreements on Extended. About 25.1% explicitly identify a mistake and affirm the author’s answer. The conservative adjustment adds roughly 8.8 percentage points to give the published 73.6% objective-item estimate. Subtracting 191 from the 546 released questions would imply about 65.0%, so the initial percentage here follows the paper’s reported figure.",
       "page": 8,
       "ref": "§3.1 · Table 4, disagreement categories",
       "figure": {
@@ -185,13 +185,13 @@ export default {
           [64.8, 11.6, 76.4]
         ],
         "captions": [
-          "Start with the reported 64.8% second-expert accuracy before adjudication.",
-          "A conservative adjustment increases the objectivity estimate to 73.6%.",
-          "Credit also demonstrated understanding of the explanation and reach an estimate of 76.4%."
+          "The 64.8% initial agreement uses unrevised answers.",
+          "Add 8.8 points for clear corrected mistakes.",
+          "A wider review criterion adds 11.6 points instead."
         ],
-        "note": "Added points are differences between the percentages reported by the paper."
+        "note": "Measured agreement counts and review-based estimates from Table 4."
       },
-      "after": "Counting reviewers who demonstrate understanding as well raises the estimate to 76.4%. Both adjustments rely on interpretation of expert feedback and can include false positives."
+      "after": "Counting demonstrations of understanding as well brings the reported estimate to 76.4%. Neither is another independent first-pass expert score."
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "title": "Where does the second prompting pass get its answer?",
+  "kind": "chain",
+  "labels": [
+    "Question + cue",
+    "Reasoning pass",
+    "Prompt with work",
+    "Answer pass"
+  ],
+  "details": [
+    "3 packs × 4, use 5",
+    "12, then 12 − 5 = 7",
+    "Add numeric cue",
+    "Return and parse 7"
+  ],
+  "caption": "The same model writes the invented arithmetic trace and then receives that trace in its second prompt. Only the short new completion is passed to the answer parser.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 4
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try adding clutter to a useful retrieved note',
-  text:'The note “Ramp opens at nine” stays in the retrieved context. Add up to four unrelated notes. Assume only the opening time is useful and the answer repeats it exactly. Which quality score moves?\nStart with zero unrelated notes. The hours sentence alone is useful and supports the answer. Add two unrelated notes and count one useful sentence out of three. The ratio changes even though the assistant still gives the same supported time.',
+  heading:"How can irrelevant notes lower one score while the answer stays right?",
+  text:"Keep the supported answer “nine” and its evidence. Add two unrelated sentences to the retrieved context. Now one line out of three is relevant, while nothing has changed about the factual support for nine.",
   figure:{
     label:'Unrelated notes',min:0,max:4,step:1,value:2,h:252,
-    alt:'A single useful note stays fixed while additional irrelevant notes lower the context relevance fraction.',
-    note:'The toy treats each note as one sentence. Real context relevance depends on the evaluator’s sentence selection.',
+    alt:"The context relevance bar falls as irrelevant notes join the fixed hours sentence.",
+    note:"The experiment assumes only the ramp timing is relevant and the reply contains a single supported claim.",
     draw(v,g){
       let svg=g.text(320,29,'Retrieved context sent to the answer model',24);
       for(let i=0;i<=4;i++){
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){return 'One useful note of '+(v+1)+' retrieved gives context relevance '+(1/(v+1)).toFixed(2)+'. The answer’s faithfulness stays 1.00.';}
   },
-  after:'A relevant and faithful answer can coexist with an unfocused retriever. The separate scores tell you which part of this toy pipeline moved.\nRemoving junk is helpful when it makes the context smaller and easier to read. A high focus score does not tell you whether the search found every piece of information a complicated question needs. If the user also asks which entrance has the ramp, you still have to retrieve the entrance detail.'
+  after:"“Nine” still has proof. The search made the writer read extra material, so only the score for finding focused information drops."
 };

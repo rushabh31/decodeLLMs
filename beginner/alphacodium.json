@@ -1,0 +1,22 @@
+{
+  "start": "You have a red bead, a blue bead and another red bead. A friend asks how many colors you have. A machine says three. What did it count?",
+  "change": "Lay the beads in piles by color. You have three beads but two piles. If the first test had only a red and a blue bead, counting beads and counting piles would both have given two.",
+  "idea": "AlphaCodium helps a program that writes code find tests where two possible rules give different answers. The writer can use a failing example to revise its work and run earlier checks again.",
+  "question": "Would adding a green bead to one red and one blue expose the counting mistake?",
+  "answer": "No. Three beads with three different colors still give the same count under either rule. A repeat exposes the difference.",
+  "visual": [
+    "Red, blue, red",
+    "Three beads",
+    "Two colors"
+  ],
+  "why": "A program can give the right answer for the wrong reason. How do you choose an example that will expose the mistake?",
+  "finding": "AlphaCodium had GPT-4 plan, run tests and revise its code. With up to five answers per new contest problem, this approach solved 29% of problems. Asking GPT-4 directly solved 12%.",
+  "limit": "Planning and testing required extra work. Five final answers could take many more than five requests to write.",
+  "evidence": "paper-3",
+  "cues": [
+    "What should the writer check before coding?",
+    "When would the two ideas disagree?",
+    "Why does 112 expose a mistake that 123 hides?",
+    "Add a repeated digit and check both rules."
+  ]
+}

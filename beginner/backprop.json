@@ -1,0 +1,23 @@
+{
+  "start": "You want to line up a picture with a frame. Turning one knob changes the tilt, and that tilt shifts where the top corner lands.",
+  "change": "Turn the knob a tiny amount and watch the tilt. Work out whether that tilt brings the corner nearer its mark. Use both clues to tell whether another small turn in the same direction would help.",
+  "idea": "In a network, some numbers change the guess through several steps. Backpropagation carries information about the final mistake backward along those steps. Rumelhart, Hinton and Williams use that information to adjust earlier numbers.",
+  "question": "If your knob moves the corner farther from the mark, which way would you try a tiny turn next?",
+  "answer": "The opposite way. Near the current setting, the first turn’s effect tells you which direction should reduce the miss.",
+  "visual": [
+    "Corner misses mark",
+    "Test a small turn",
+    "Trace the shift"
+  ],
+  "why": "A program can get an answer wrong even when we cannot identify which internal step should change. To learn a useful sequence of steps, it needs a way to share the final mistake with earlier calculations.",
+  "finding": "Rumelhart, Hinton and Williams used backpropagation to trace the effect of each adjustable number on the final mistake. In their family-tree test the program answered all four held-back questions correctly after practicing on other relationships among the same two families.",
+  "limit": "The four questions reused people and a family structure the program had already seen.",
+  "evidence": "paper-4",
+  "cues": [
+    "Toggle the last light to break the reflection.",
+    "Turn up the weight. Follow the final guess.",
+    "Follow the mistake backward through each step.",
+    "Add practice steps and watch the penalty fall.",
+    "Find which hidden test lights up after the flip."
+  ]
+}

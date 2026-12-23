@@ -1,0 +1,23 @@
+{
+  "start": "One box holds clues cut from articles about ice. Another holds clues from articles about steam. You draw “water” and still have two plausible boxes.",
+  "change": "Count “solid” on six out of eight slips from the ice box and one out of eight from the steam box. It favors the ice box by six to one. “Water” appearing just as often in both boxes gives a tie.",
+  "idea": "GloVe starts by counting which words appear near one another, called co-occurrence. It learns a shorter row of numbers for each word that can preserve useful differences between those large tables of counts.",
+  "question": "Which clue distinguishes the two boxes better, “water” or “solid”?",
+  "answer": "“Solid.” A clue can appear often and still be unhelpful when both boxes contain it just as often.",
+  "visual": [
+    "Two boxes of clues",
+    "“Solid” draws 6 to 1",
+    "Clue favors ice"
+  ],
+  "why": "Words leave patterns across a large collection of text. Pennington and colleagues asked whether a small set of numbers per word could preserve differences such as “solid” appearing near ice more often than steam.",
+  "finding": "The authors counted which words appeared together and fitted a compact description to those counts. On their word relationship test, GloVe got 71.7% right. A method trained to guess nearby words got 69.1% with the same reading material and the same 300 numbers per word.",
+  "limit": "The relationship test counts exact answers, so a plausible nearby word can still lose credit. Results also change with the text collection.",
+  "evidence": "paper-4",
+  "cues": [
+    "Compare “solid,” “gas” and “water” as clues.",
+    "Add one “solid.” Check the row total too.",
+    "Change the ice row and watch the fitted score.",
+    "Raise the count until its weight stops growing.",
+    "Compare meaning and grammar scores separately."
+  ]
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try preserving a carton label across a crop seam',
-  text:"Increase the overlap between two invented shelf crops. Coordinates run from 0 to 100 across the full photograph. A label spans x=44 to x=56 and initially crosses the crop seam at x=50.\nIncrease the overlap until you can see why the carton label fits into one whole crop. The lower bar measures the amount of the label visible in either local view. It stops growing when the entire label is already included.",
+  heading:"How much overlap keeps a whole label in view?",
+  text:"Measure distance from the left edge of the photo and call it x. The label spans x = 44 through 56 in the toy photograph. With the crops meeting at x = 50, each covers six of the label’s twelve units. Increase the shared margin and watch how much of the label each close view includes.",
   figure:{
     label:'Overlap in x units',min:0,max:20,step:2,value:8,h:242,
-    alt:'Crop outlines expand into one another across the label and a small rack below shows how much of it each crop contains.',
-    note:'The overlap is symmetrical in this toy example. Molmo combines local crops with a global image view.',
+    alt:"Two crop outlines expand across the seam and cover the label from both sides.",
+    note:"The geometry uses equal margins. Molmo gives its encoder overlap context and later removes repeated boundary features.",
     draw(v,g){
       const x=n=>60+5.2*n, right=50+v/2, left=50-v/2;
       let svg=g.text(320,31,'Two crops over the shelf',25)
@@ -22,5 +22,5 @@ export default {
       return 'Overlap '+v+' units. Each crop contains '+n+' of the label’s 12 units. '+(n<12?'Neither view sees it whole.':'Both crop views retain the full label.');
     }
   },
-  after:"At 12 units of overlap, a complete copy of the label appears within each crop. The local details can supply text evidence that is too small in the global view.\nA little overlap can improve both views while still leaving portions of the label cut off. At twelve units in the toy setup, each crop contains the full twelve-unit label. The global view still helps place that local text on the shelf."
+  after:"An overlap of 12 extends each view six units past the join. Both can now see the full label, from 44 to 56. Extra overlap uncovers no more of this label."
 };

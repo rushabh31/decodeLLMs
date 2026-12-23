@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Score a partial solution by finishing it repeatedly",
-      "text": "Two invented first moves leave the same algebra problem unfinished. Four completions from each move produce successful endings with patterns shown below. Reveal one completion at a time and watch the average reward change. This is a Monte Carlo estimate of how readily a particular completion policy can finish from a partial step.\nThe score at one draw is either all or nothing. With four outcomes it is a fraction, such as three successes out of four. If the continuation policy becomes more capable, that fraction may rise even when the first step stays word-for-word identical. The estimated value belongs to their combination.",
+      "text": "Run four toy continuations after each of two partial algebra moves. Move 1 produces success, failure, success, success. Move 2 produces failure, success, failure, failure. The final observed means are 3/4 and 1/4, while after two draws both were 1/2.",
       "page": 8,
-      "ref": "§3.2 · Monte Carlo and tree-search simulation",
+      "ref": "§3.3 · Monte Carlo and tree-search simulation",
       "figure": {
         "label": "Completions per move",
         "alt": "Success and failure tiles appear and averages update for two partial moves.",
-        "note": "The outcomes and the tiny sample are invented.",
+        "note": "The outcomes are invented and the sample is too small for confident statistical separation.",
         "min": 1,
         "max": 4,
         "step": 1,
@@ -35,14 +35,14 @@ export default {
         },
         readout(v) {
           const a=[1,1,2,3][v-1], b=[0,1,1,1][v-1]
-          return `${v} completions each. Partial move 1: ${a}/${v} correct. Partial move 2: ${b}/${v} correct.`
+          return `${v} ${v===1?'completion':'completions'} each. Partial move 1: ${a}/${v} correct. Partial move 2: ${b}/${v} correct.`
         }
       },
-      "after": "An estimate of 3 out of 4 is evidence about these sampled completions. With a different continuation policy, the partial step might earn a different average. At the first draw, one move looks perfect and the other hopeless. Ask whether either label would survive if you had hundreds of samples under the same completion policy."
+      "after": "A rollout estimates how well the continuation policy finishes from a node. Changing the continuation policy can change these means even with fixed first steps."
     },
     {
       "heading": "Turn a preference pair into feedback",
-      "text": "Two toy traces both return 36. The first derives it by multiplying six by six. The second picks 36 after an invalid cancellation. An outcome checker gives both traces a point. A reviewer can still prefer the first. Direct Preference Optimization uses a pair such as this to move the model’s relative likelihood toward the preferred trace, measured against a reference policy.\nA preference tells the learner which completed trace the reviewer wants favored. A reference policy provides the comparison for how those outputs were ranked before preference training. The exact objective works with relative probabilities, so comparing the pair differs from treating both traces as equally good examples to imitate.",
+      "text": "Both traces end at 36. One derives 6 × 6, the other gets there after invalid cancellation. A terminal check gives both full credit. A reviewer can prefer the valid derivation, giving Direct Preference Optimization a pair whose relative likelihood can change against a reference policy.",
       "page": 10,
       "ref": "§4.2 · Direct preference optimization",
       "figure": {
@@ -85,21 +85,21 @@ export default {
           ]
         ],
         "captions": [
-          "The final-answer checker assigns one to both traces.",
-          "A reviewer labels the valid derivation as the preferred response.",
-          "Preference training consumes the ranking between the paired responses."
+          "The outcome accepts both answers of 36.",
+          "Review selects the valid derivation.",
+          "The preference objective uses the ranking to adjust relative likelihood."
         ],
-        "note": "The labels are invented. A preference pair supplies comparative feedback.",
+        "note": "The pair is invented. A real preference objective has a reference policy and its own training settings.",
         "rows": [
           "Valid",
           "Invalid"
         ]
       },
-      "after": "One labeled pair ranks two responses to the same prompt. The preference captures the reviewer’s criterion and still needs validation on new prompts."
+      "after": "Preference labels are only useful if they rank a relevant property. Length, tone or other artifacts could otherwise become what the learner optimizes."
     },
     {
       "heading": "Use process and outcome feedback together",
-      "text": "Consider two three-step solutions. One adds a correction after an early mistaken step and finishes correctly. The other has sound opening steps and finishes with a copying error. The terminal verifier favors the first. A step checker can identify where each one went wrong. Engineers can combine these signals or use one for generating training data and the other for final acceptance.\nFollow the trace whose first calculation is wrong but later repaired. A terminal reward can label it a successful response, while a step verifier can still point out where the mistake began. If steps earn local credit, the system needs to avoid rewarding confident explanations of unsupported calculations.",
+      "text": "One trace starts with an error and corrects it before finishing. Another reasons correctly first and then copies the wrong last number. Opposite final outcomes hide where the two paths diverge. Process labels can identify where each should be repaired.",
       "page": 9,
       "ref": "§4 · Figure 2, panels (b) and (c)",
       "figure": {
@@ -149,23 +149,23 @@ export default {
           ]
         ],
         "captions": [
-          "Only final labels identify which trace ends correctly.",
-          "Process labels expose an early error and the other trace’s valid opening.",
-          "With both labels visible, the two kinds of failure become distinguishable."
+          "Final labels show which solution finished correctly.",
+          "Process labels identify the early error and the other trace’s valid opening.",
+          "Joint labels distinguish recovery from a late mistake."
         ],
-        "note": "One denotes success at the labeled position. All check results are invented.",
+        "note": "The traces and the step judgments are constructed.",
         "rows": [
           "Trace A",
           "Trace B"
         ]
       },
-      "after": "A verifier that sees only the answer cannot locate the bad step. A process checker is only as reliable as its labels for intermediate moves."
+      "after": "Combine outcome and process labels when both goals matter and the extra annotations are reliable. A model can receive different signals for the same trace from the two checks."
     },
     {
       "heading": "Compare majority vote with best-of-three selection",
-      "text": "Suppose a model writes three invented answers to one question, 12, 12, and 18. Two share the wrong result. Majority vote emits 12. A verifier that recognizes 18 as valid can choose the minority answer instead, so having more samples only creates useful alternatives when the selection rule can distinguish them.\nMore votes help when useful reasoning shows up often enough to win them. Even three independent attempts may select the same popular wrong answer. Best-of-three selection asks a different question. It uses a judge to choose among the sampled answers, so accuracy can fall if the judge prefers a polished failure.",
+      "text": "Sample 12, 12, and 18 on a question whose answer is 18. Majority voting selects 12 because two replies agree. A reliable verifier scores 18 as the valid result and can choose it instead. Both selectors had access to the same three proposals. Figure 3 (p. 13, §5) gives the relevant search comparison. Figure 4 provides related training-free alternatives that use richer feedback than this vote.",
       "page": 17,
-      "ref": "§7 · Figure 4, training-free test-time methods",
+      "ref": "§7 · Figure 4, Related training-free test-time methods",
       "figure": {
         "label": "Select a candidate",
         "kind": "tokens",
@@ -196,17 +196,17 @@ export default {
           ]
         ],
         "captions": [
-          "The generated candidates include both two matching wrong answers and one correct outlier.",
-          "A majority rule follows the repeated answer of 12.",
-          "An independent correct verifier instead selects 18."
+          "The sample contains two 12s and one 18.",
+          "Majority voting selects 12.",
+          "The verifier selects 18."
         ],
-        "note": "The outputs and verifier are illustrative."
+        "note": "The candidate numbers and verifier are invented."
       },
-      "after": "Consensus measures repeatability within the model’s samples. A reliable independent verifier can rescue an unusual valid answer, and a poor verifier can reverse that benefit."
+      "after": "Several sampled candidates increase opportunity. A selection method still determines whether the delivered answer benefits."
     },
     {
       "heading": "Check what an exact benchmark reward leaves out",
-      "text": "An algebra puzzle and a navigation puzzle both finish with scorable answers. For a toy navigation task, two plans end at the same location, but one walks through a blocked square. A terminal checker that tests only the location gives both a point. A benchmark whose verifier also tests intermediate legality gives the second route zero.\nA checker can verify every listed grid coordinate as well as the final location. That extra observation changes the reward and makes a shortcut through a wall visible. For a task such as planning from ambiguous natural language, defining which intermediate moves count as legal may require additional judgment.",
+      "text": "Two paths reach the intended location, but one crosses a blocked square. A terminal location test gives both a point. A legality check rejects the second path at the blocked square, so a combined test passes only the legal route.",
       "page": 22,
       "ref": "§8 · Figure 5, reasoning tasks and benchmarks",
       "figure": {
@@ -214,52 +214,59 @@ export default {
         "kind": "grid",
         "names": [
           "Final place",
-          "Legal path"
+          "Legal path",
+          "Combined"
         ],
         "frames": [
           [
             [
               1,
+              null,
               null
             ],
             [
               1,
+              null,
               null
             ]
           ],
           [
             [
               1,
-              1
+              1,
+              null
             ],
             [
               1,
-              0
+              0,
+              null
             ]
           ],
           [
             [
               1,
+              1,
               1
             ],
             [
+              1,
               0,
               0
             ]
           ]
         ],
         "captions": [
-          "A final-location checker gives both routes a success.",
-          "Tracking path legality identifies one rule violation.",
-          "A full checker treats the illegal route as failing overall."
+          "Both final locations match.",
+          "One path includes a prohibited step.",
+          "The holistic check gives credit only to the legal path."
         ],
-        "note": "Each cell indicates a toy verifier judgment, where one means success.",
+        "note": "The navigation routes are invented.",
         "rows": [
           "Legal",
           "Blocked"
         ]
       },
-      "after": "Reported results across reasoning domains compare different problem structures and verifiers. A benchmark’s reward surface determines what a model is encouraged to practice."
+      "after": "A terminal check that ignores legality can reward a shortcut. Encode that constraint in the benchmark when it is part of the goal."
     }
   ]
 }

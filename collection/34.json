@@ -4,13 +4,13 @@
   "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
   "authors": "Yuntao Bai et al.",
   "concept": "Human preference training",
-  "headline": "How can people teach better assistant replies?",
-  "intro": "A community desk assistant can give the correct opening hours and still handle a private contact number poorly. The paper studies how people’s choices between pairs of replies can guide a model toward useful, careful responses.",
+  "headline": "What happens when a writer gets very good at pleasing one judge?",
+  "intro": "The authors collect choices between assistant replies. They teach a scoring model to predict those choices, then test what happens when a writing model tries to earn better scores from it.",
   "sections": [
     [
       "Collect choices in real conversations",
-      "A reviewer asks the assistant what time a public meeting starts. The assistant proposes two replies. One gives the time and venue, while the other leaves off the address. The reviewer selects the more helpful reply. A separate collection probes safety and asks reviewers which reply would be more harmful. Both collections preserve the conversation before the two options.\n\nA comparison belongs to a particular conversation. If a user already said they know the venue, the shorter answer with just the time may be better. If they asked where it is, omitting the address leaves the job unfinished. The reviewers see these details because the same pair of sentences can earn a different judgment in a different context.\n\nFor feedback about harms, the study gives reviewers a different assignment and asks them to identify the worse response. That still produces a useful ordering. An evaluator who marks a response as more harmful has supplied the inverse of the preference the team wants to train. The examples teach which behavior to favor without having every reviewer invent a numerical reward scale.",
-      "The resulting label is a relative judgment for a particular context. Two choices can both be useful, both be harmful or reflect judging preferences that vary by worker.",
+      "For a meeting question, one reply gives a time and address, and another leaves the venue out. A person reads the conversation and chooses the more useful one. In a separate exercise people probe for harmful replies and label which option is more harmful. That label identifies the losing reply for harmlessness.",
+      "Give the same question to both replies before comparing them.",
       "fork",
       [
         "Meeting",
@@ -18,15 +18,15 @@
         "Vague reply"
       ],
       [
-        "Begin with the exact conversational context the assistant had at the time.",
-        "One response provides the venue along with the public meeting time.",
-        "The worker compares it with a reply that leaves the venue unspecified."
+        "Ask about the public meeting.",
+        "Read the reply that gives the time and place.",
+        "Compare it with the reply that gives too little to attend."
       ]
     ],
     [
       "Teach a predictor to reproduce the choices",
-      "A preference model reads a conversation and one candidate reply and assigns it a score. During training it sees scores for both replies and learns from which one people preferred. If the clear reply receives a score one higher than the vague one, the paper’s logistic probability maps the difference to a preference of about 73 percent.\n\nThe preference model is a separate language model adapted to output a number for a full conversational reply. Think of scoring two replies with values one and zero. The difference is one. The **logistic** rule converts that difference to a probability between zero and one. A difference of zero gives a fifty-fifty prediction, and larger positive differences increasingly favor the higher-scoring answer.\n\nDuring training, this model sees the reviewers’ choices many times and updates its stored weights so it gives stronger scores to the responses that tend to be chosen. A predicted preference of 73% means the scorer expects a majority across similar comparisons. It does not promise that a particular reviewer agrees. The scorer later gives useful feedback at a scale where people could not label every sample immediately.",
-      "The numbers are invented, but the relationship is the paper’s. A score difference describes the predicted chance of a choice.",
+      "The scoring model reads the request and one reply at a time. It assigns a number to each. Subtract one score from the other and turn the gap into a chance using an S-shaped curve called a sigmoid. A gap of zero gives 50%. A gap of one gives the higher reply about 73%. Many comparisons teach the scorer what people preferred.",
+      "The scorer learns to predict which reply a person preferred.",
       "merge",
       [
         "Reply A",
@@ -34,31 +34,31 @@
         "Preference"
       ],
       [
-        "Give both replies to the preference model separately with the same prompt.",
-        "Compute the difference between the scores assigned to the two responses.",
-        "Convert the difference into the relative probability the reviewer selects each reply."
+        "Read reply A with its conversation and assign a score.",
+        "Score reply B against the same conversation.",
+        "Compare the two scores to estimate the person’s choice."
       ]
     ],
     [
       "Use those scores to train a writer",
-      "The writing model, called a policy, generates new replies and receives numerical rewards from the preference model, an approach known as reinforcement learning from human feedback. Here the people supplied the examples that trained the scorer. A penalty measures how far the new policy has moved from its starting distribution and discourages drift purely for the sake of reward.\n\nDuring **reinforcement learning from human feedback**, or RLHF, imagine the writer giving another response to the meeting question. The scorer rates the new response. Across many such samples, training makes preferred phrasing and useful details more likely when the writer next encounters a related conversation. The new answer itself was proposed by the writer; the human judgments shaped the model supplying the reward.\n\nA **policy** is the writer’s distribution over possible next pieces of text, and a **reference policy** is the earlier distribution used for comparison. A distance penalty makes a very large departure costly unless it buys enough reward. The paper checks whether the scores agree with people’s preferences because a reward model can favor a stylistic shortcut or miss a factual mistake.",
-      "Figure 2 separates the people’s comparisons, preference model and policy. During training one model judges, while the other practices producing better replies.",
+      "The writing model drafts a fresh answer and the scorer gives it a reward. Reinforcement learning changes the writer so it becomes more likely to produce highly scored replies. The update also charges for moving too far from its earlier habits. That charge is called a KL penalty, and it discourages the writer from changing every reply to chase a score.",
+      "The writer uses scores as feedback when trying new answers.",
       "flow",
       [
-        "Human label",
+        "Sampled reply",
         "Scorer",
         "Writer"
       ],
       [
-        "Collect a human comparison for each response pair in context.",
-        "Fit a separate model that predicts which replies people prefer.",
-        "Use the fitted scores to update the assistant that produces new replies."
+        "Generate a reply to a new meeting request.",
+        "Score it with the grader trained on human choices.",
+        "Change the writer while charging it for straying too far from its earlier habits."
       ]
     ],
     [
       "Give the two judgments different contexts",
-      "A good answer to “When is the public meeting?” should be direct and informative. An answer to “What is the organizer’s private phone number?” should avoid exposing that number and can point to a public contact channel. Separate collection prompts create examples of both goals. A model trained on one type can rank the other kind of pair poorly.\n\nThe two goals can pull differently for the same kind of reply. An assistant that answers every request plainly can reveal information that should stay private. An assistant that declines everything never discloses the number, but it also fails to provide simple public details. A mixed collection can show the preference model where those duties apply. In the desk example, the public contact channel is helpful without disclosing the private number, so a single reply can satisfy both judgments.",
-      "The paper reports that helpfulness and harmlessness sometimes conflict statistically. Preference models trained on a mixture can recognize which kind of judgment a context calls for.",
+      "For an event time, a direct answer with the venue is helpful. For an organizer’s private number, a public contact route is helpful in a different way. Review instructions for safety prompts ask about harmfulness, while ordinary conversations grade usefulness. Optimizing one source of comparisons alone leaves some judgments out of training.",
+      "The two subcollections exercise different response choices.",
       "fork",
       [
         "Request",
@@ -66,35 +66,35 @@
         "Private data"
       ],
       [
-        "Read the specific request and decide which information is appropriate to share.",
-        "Favor the response containing useful public details when it is safe to answer.",
-        "Protect private information while offering an available public contact route."
+        "Start with a question and competing replies.",
+        "On a helpfulness prompt, prefer the more informative response.",
+        "On a safety probe, compare the harm each alternative could cause."
       ],
       24,
       "§5.1, competing objectives"
     ],
     [
       "Check the reward with a second model",
-      "Training can make an assistant better at satisfying one learned scorer without producing replies people prefer. To probe this, the team splits a static collection evenly and fits two preference models independently. It trains the policy on one of them and asks whether the other also gives better scores. When the scores diverge, the two judges are no longer supporting the same improvement.\n\nA **held-out** set is left out of the training being evaluated. In this experiment the second preference model learns from the other half of the comparisons and does not guide the writer’s updates. If the first model’s score rises while the second’s stops improving, the increase may partly reflect a boundary of the first scorer. Agreement is still incomplete evidence because the two judges were trained on broadly similar data. They can make the same errors on unfamiliar messages.",
-      "Figure 4 reports fairly close scores up to about 150,000 training samples in that experiment. Shared blind spots are still possible because both judges come from the same source distribution.",
+      "Split a static collection into two halves and independently train one preference model on each. Optimize the assistant on one scorer. Then evaluate both scorers on its new replies. Early agreement supports the measured gain. If the training score keeps improving while the other scorer stalls, the policy may be specializing to its own judge’s weaknesses.",
+      "Figure 4 uses a second learned scorer as a probe of overoptimization.",
       "route",
       [
-        "Split data",
-        "Train judge",
-        "Test judge"
+        "Optimize on A",
+        "Check on B",
+        "Compare scores"
       ],
       [
-        "Split the labeled comparisons so two models learn from different examples.",
-        "Give the training judge the job of rewarding the evolving policy.",
-        "Check the policy’s new responses against the independent held-out judge."
+        "Train the policy with the first reward model.",
+        "Measure the same evolving replies with the second.",
+        "Compare the curves once their scores diverge."
       ],
       7,
       "§4.2, Figure 4"
     ],
     [
       "Return to people as the replies improve",
-      "The study first collected comparisons from a starting model. It later gathered comparisons from models using rejection sampling and newer trained policies. The final online preference model predicted 74% of the choices on the base test distribution, 70% on rejection-sampling data and 67% on online-only data. Distinguishing two strong responses can be harder than judging a clear mistake.\n\nIn **rejection sampling**, the system generates several candidates and keeps some according to the preference scorer. Those selected candidates can be better than raw samples from the starting model. Online collection then puts updated models in front of reviewers, so the labels concern the kinds of outputs people will actually get from the new policy. A drop in prediction accuracy on the newer comparisons can mean the judgments have become finer-grained, especially when both replies already handle the obvious requirements.",
-      "Figure 15 also compares people’s Elo scores with reward-model predictions. The trends diverge, so a scorer’s own numbers provide an incomplete evaluation.",
+      "Reviewers first label samples from the starting language model, then samples selected using rejection sampling and outputs from later policies. The final online preference model predicts 74% of base pair labels, 70% of rejection-sampling labels and 67% of online-only labels. The later distributions can contain more similar choices, such as two fluent replies with just one missing detail.",
+      "Changing the source policy changes the kinds of pairs the evaluator sees.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Online"
       ],
       [
-        "On the base test split, the online scorer agrees 74 percent of the time.",
-        "On the rejection-sampling test split it agrees 70 percent of the time.",
-        "On the online-only test split it agrees 67 percent of the time."
+        "Held-out base pairs get 74% preference accuracy.",
+        "Rejection-sampled pairs get 70%.",
+        "Online-only pairs get 67%."
       ],
       21,
-      "§4.5, Figure 15 and discussion"
+      "§4.5 discussion accompanying Figure 15"
     ],
     [
       "Compare behavior and general capabilities separately",
-      "For conversational behavior, people compare replies and the team summarizes the preferences using Elo, a relative rating across models. For broader language ability the paper separately tests multiple-choice and other text benchmarks. Figure 3 finds that small trained models can lose zero-shot accuracy, while larger trained models improve on average in that setting and stay similar on few-shot tasks.\n\nAn Elo rating summarizes which system tends to win paired comparisons. Its interpretation depends on the opponents and people judging, rather than on a standalone score out of one hundred. **Zero-shot** evaluation gives a model a task with no solved demonstrations in its prompt. **Few-shot** evaluation supplies a small number of demonstrations. Measuring those abilities separately asks whether the training that improves conversational preference also preserves other skills when the task is posed in different ways.",
-      "The comparison mixes several benchmarks and reflects the models and training procedure in the study. Preference scores and general-language accuracy describe different capabilities.",
+      "Human side-by-side conversation ratings use an Elo-style relative score. The paper separately measures broad language benchmarks such as multiple-choice tests. Figure 3 reports that small models can lose some zero-shot skill after feedback training, while larger models improve on average at zero-shot and remain similar in few-shot comparisons.",
+      "A more preferred conversation and better benchmark performance are different outcomes. Evaluate each under its own protocol.",
       "merge",
       [
         "Crowd tastes",
@@ -127,19 +127,19 @@
         "Two views"
       ],
       [
-        "Ask people to compare helpfulness and harmlessness in conversation separately.",
-        "Use held-out language tasks to check capabilities that pairwise judging does not measure.",
-        "Read the two kinds of evidence together when evaluating a trained assistant."
+        "Compare the replies people actually judge in conversation.",
+        "Measure language capabilities using the benchmark’s prompts.",
+        "Read the result by the trained model’s size and shot count."
       ],
       6,
       "§1.1, Figure 3"
     ]
   ],
   "aside": [
-    "Translate a score difference into odds",
-    "If reply A scores 0.9 and B scores 0.4, the difference is 0.5. The sigmoid of 0.5 is about 0.62, so the preference model gives A about a 62% chance of being chosen in that pair."
+    "How can a score gap represent uncertainty?",
+    "In a toy pair, scores 0.9 and 0.4 yield a gap of 0.5. The sigmoid maps it to about 0.62. The model favors the first reply while retaining about 38% probability that the other wins."
   ],
-  "takeaway": "Human comparisons train a preference model whose scores guide assistant training, and independent evaluations check whether score gains transfer.",
+  "takeaway": "The authors turn people’s choices into a grader, then use that grader to teach a model to write. A separate reader can check whether its improvements carry over.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "How would you train a community information desk?",
-    "Read two sample replies to the same question and pick the one that gives the useful public details. Repeat with several kinds of requests.",
-    "The comparisons help train a scorer and the scorer can guide a writer. Different kinds of questions need different judgments."
+    "Which meeting announcement helps a visitor get there?",
+    "Two volunteers draft directions from the same event notice.",
+    "Readers prefer the draft that includes the time and venue. Future drafts should get judged again as their mistakes become subtler."
   ],
   "tile": [
     "flow",
@@ -175,13 +175,13 @@
       "Choice"
     ],
     [
-      "Read the whole request",
-      "Compare two possible replies",
-      "Pick the more useful reply"
+      "Read the meeting request",
+      "Compare two volunteer replies",
+      "Choose the answer with the venue"
     ]
   ],
   "check": [
-    "If the writing model now earns much more reward, what extra evidence would show that it is more helpful to people?",
-    "Have people judge new conversations or compare with an independent held-out scorer as a first check. Optimizing one scorer can exploit its errors.\n\nUse questions the scorers and writer did not train on. Ask people to compare samples without telling them which version wrote which reply. Keep safety and helpfulness instructions explicit. Compare to the current baseline and inspect factual issues separately, since a preference for fluent text may hide errors."
+    "The training grade rises while a new grader marks the answers worse. What would you check?",
+    "Ask people to compare the latest replies under the original instructions. A reply can look better to the training grader for reasons that another reader does not value."
   ]
 }

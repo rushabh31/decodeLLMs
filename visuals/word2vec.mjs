@@ -2,7 +2,7 @@ export default [
   {
     section: 1, refs: [['1', 5]], label: 'Prediction direction', min: 0, max: 1, step: 1, value: 0, h: 242,
     alt: 'Choose between several context words predicting a center word and a center word predicting each neighbor.',
-    note: 'Original schematic of Figure 1 with the training sentence from the guide. Both models go directly from a projection to output scores.',
+    note: "Figure 1 with the guide’s invented sentence. CBOW trains on a context-to-center prediction. Skip-gram starts from the center to score neighbors.",
     readout: v => v ? 'Skip-gram → two separate neighbor predictions' : 'CBOW → one center prediction',
     draw: (v, g) => {
       const {tag, text, flow, line} = g;
@@ -17,7 +17,7 @@ export default [
   {
     section: 2, refs: [], label: 'Chance of first branch (%)', min: 40, max: 90, step: 5, value: 80, h: 225,
     alt: 'Two tree branches multiply to give the probability of the word chase.',
-    note: 'Toy Huffman path. The probability at the second split stays at 75%. The other branch at each split receives the remaining probability.',
+    note: "Invented hierarchical softmax tree. A word’s probability multiplies its branch probabilities, including any probability shared with its sibling.",
     readout: v => `${v}% × 75% = ${(v * 0.75).toFixed(1)}% for chase`,
     draw: (v,g) => {
       const {circle, flow, line, text, tag}=g;
@@ -27,7 +27,7 @@ export default [
   {
     section: 3, refs: [], label: 'Sampled radius', min: 1, max: 5, step: 1, value: 3, h: 209,
     alt: 'As the sampled radius widens, more nearby positions enter the current skip-gram exercise.',
-    note: 'For maximum radius 5, distance 1 enters all five possible draws. Distance 3 enters three draws and distance 5 enters just one.',
+    note: "A toy center and maximum radius 5. Move across the five equally likely radius draws and tally the number that admit a word at each distance.",
     readout: v => `This draw includes up to ${2 * v} surrounding tokens`,
     draw: (v,g) => {
       const {tag,text,line}=g;
@@ -43,7 +43,7 @@ export default [
   {
     section: 4, refs: [], label: 'One-epoch skip-gram run', min: 1, max: 3, step: 1, value: 1, h: 234,
     alt: 'Vary the amount of text or vector width to compare three observed Word2Vec runs.',
-    note: 'Exact Table 5 overall analogy accuracy and reported training days. Each selected run makes one pass through its data.',
+    note: "Exact Table 5 training days and overall analogy results. Each displayed run passes through its selected corpus once.",
     readout: v => ['783M tokens · 300 entries · 49.2%','1.6B tokens · 300 entries · 53.8%','783M tokens · 600 entries · 55.5%'][v-1],
     draw: (v,g) => {
       const {rect,text}=g;
@@ -58,7 +58,7 @@ export default [
   {
     section: 5, refs: [], label: 'Share of recurrent score (%)', min: 0, max: 100, step: 10, value: 50, h: 236,
     alt: 'A toy sentence completion combines competing recurrent and skip-gram candidate scores.',
-    note: 'Toy normalized scores illustrate why a weighted combination can choose a different answer. Table 7 reports 58.9% accuracy for the combined models on its real test.',
+    note: "Invented normalized scores. Vary the blend and see where it changes the chosen word. Table 7’s measured combination reached 58.9%.",
     readout: v => v < 30 ? 'The toy skip-gram favorite leads' : v < 80 ? 'The toy combined favorite leads' : 'The toy recurrent favorite leads',
     draw: (v,g) => {
       const {rect,text}=g;

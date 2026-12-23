@@ -1,0 +1,24 @@
+{
+  "title": "Where does the feedback to the generator come from?",
+  "kind": "chain",
+  "labels": [
+    "Demonstration",
+    "Supervised model",
+    "Reward model",
+    "PPO policy"
+  ],
+  "details": [
+    "Human writes 3 bullets",
+    "Samples new drafts",
+    "Learns from rankings",
+    "Updates using scores"
+  ],
+  "caption": "Follow the invented three-bullet request through InstructGPT’s training stages. Human rankings train the scorer. It then scores fresh drafts to help update the supervised generator, which also has a reference penalty.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 3
+}

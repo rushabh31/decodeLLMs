@@ -2,7 +2,7 @@ export default [
   {
     section: 1, refs: [['1',1]], label: 'Training state', min: 1, max: 3, step: 1, value: 1, h: 265,
     alt: 'The frozen branch remains fixed, and the low-rank branch begins at zero before its learned correction joins the output.',
-    note: 'Original interpretation of Figure 1. Matrix A first compresses the input; B expands it. Corrections are toy values.',
+    note: "Figure 1 redrawn for a frozen base and one adapter. Watch the correction start at zero even though the random A can already produce a nonzero intermediate value.",
     readout: v => ['Initialization · B contributes zero','First update · B can change even while A has zero gradient','Later training · both factors can adapt'][v-1],
     draw: (v,g) => {
       const {tag,text,flow,line}=g;
@@ -16,7 +16,7 @@ export default [
   {
     section: 2, refs: [], label: 'Where to spend the same budget', min: 1, max: 4, step: 1, value: 2, h: 232,
     alt: 'Choose attention projections and see rank per projection and held-budget validation accuracy.',
-    note: 'Table 5 uses about 18 million trainable entries in each condition. The query and key determine attention weights, while values supply content and output reshapes the result.',
+    note: "Table 5 matches about 18 million training entries by changing which projections get an adapter and the rank used in each.",
     readout: v => ['Query only · WikiSQL 70.4 · MNLI 91.0','Value only · WikiSQL 73.0 · MNLI 91.0','Query and value · WikiSQL 73.7 · MNLI 91.3','All four · WikiSQL 73.7 · MNLI 91.7'][v-1],
     draw: (v,g) => {
       const {text,rect,tag}=g;
@@ -34,7 +34,7 @@ export default [
   {
     section: 3, refs: [['5',17]], label: 'Batch and input length', min: 1, max: 3, step: 1, value: 1, h: 239,
     alt: 'Choose among three tested usage settings to compare latency of the two inserted adapters against the no-adapter baseline.',
-    note: 'Figure 5 sweeps settings for both adapters. Bars use the exact relative slowdowns of three representative Table 1 configurations, with differing adapter sizes.',
+    note: "Figure 5 and Table 1 on GPT-2 medium. The three conditions show exact relative slowdowns for selected batches and inserted adapter sizes.",
     readout: v => ['Batch 1 · 128 tokens','Batch 16 · 256 tokens','Batch 32 · 512 tokens'][v-1],
     draw: (v,g) => {
       const {text,rect}=g;
@@ -49,7 +49,7 @@ export default [
   {
     section: 4, refs: [['2',8]], label: 'Validation task', min: 1, max: 2, step: 1, value: 1, h: 252,
     alt: 'Selected LoRA, prefix and full fine-tuning points plotted against trainable parameter count for two validation tasks.',
-    note: 'Figure 2 compares different adaptation families as trainable parameter count varies. This dot plot uses exact representative points from Table 4. Horizontal position uses a logarithmic scale.',
+    note: "Representative Table 4 points in the style of Figure 2. Distances along the horizontal axis reflect ratios of trainable parameter counts. Compare settings within a single task.",
     readout: v => v===1?'WikiSQL · 37.7M LoRA reaches 74.0%':'MultiNLI-m · 4.7M LoRA reaches 91.7%',
     draw: (v,g) => {
       const {text,circle,line}=g;
@@ -64,7 +64,7 @@ export default [
   {
     section: 5, refs: [['3',11],['4',12],['6',25],['7',26],['8',26]], label: 'Subspace comparison', min: 1, max: 5, step: 1, value: 1, h: 263,
     alt: 'Switch among rank comparisons, comparisons across random seeds or layers, and projection onto frozen weight directions.',
-    note: 'Schematic study guide to Figures 3, 4, 6, 7 and 8. Tiles convey the qualitative concentration of overlap; colors do not represent digitized measurements.',
+    note: "Schematic from Figures 3, 4, 6, 7 and 8. The colors show which leading directions overlap most strongly. Exact projection magnitudes are reported in the accompanying text.",
     readout: v => ['Fig. 3 · different ranks share leading directions','Fig. 4 · seed-to-seed agreement exceeds the random baseline','Fig. 6 · compare rank overlap across layers','Fig. 7 · compare independent runs across layers','Fig. 8 · the update emphasizes directions weak in the base'][v-1],
     draw: (v,g) => {
       const {text,rect}=g;

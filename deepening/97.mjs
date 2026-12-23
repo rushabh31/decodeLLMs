@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Score answer letters separately from other next tokens",
-      "text": "A scored model receives the question followed by an answer cue. For a toy item, its next-token probabilities for A, B, C, and D total just 50%, with the remaining half going to text that starts another style of response. Move among three possible probability assignments to see which answer is selected by the original GPT-3 procedure.\nEach choice probability belongs to one token after the answer cue. The other half of model probability can be distributed over text such as “I think.” Restricting the decision to the four choice letters selects the largest probability in that subset. An open-ended procedure that reads a generated paragraph gives a different evaluation.",
+      "text": "After the answer cue, suppose the four choices get probabilities A = 0.07, B = 0.20, C = 0.14 and D = 0.09. They sum to 0.50. The other 0.50 can go to tokens that start a paragraph or a different format. The highest permitted candidate is B. Move to another distribution and see which letter the same rule selects.",
       "page": 6,
       "ref": "§4.1 · Few-shot prompt and Figure 6",
       "figure": {
         "label": "Model response",
         "alt": "Four answer probabilities and the selected choice visibly change.",
-        "note": "The vertical guide marks 50%. The four candidate letters together carry 50% of all next-token probability.",
+        "note": "Invented option probabilities. The graph leaves probability mass for all other tokens.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -40,11 +40,11 @@ export default {
           return `Case ${v}: choose ${'ABCD'[scores.indexOf(max)]} at ${max}% raw token probability. The four choices sum to 50%.`
         }
       },
-      "after": "Restricting the selection to answer letters makes accuracy easy to grade. Different evaluations use different output formats and should state their settings. At the first setting B is the most probable valid answer even though its raw probability is one fifth. The other formatting options matter only if the scoring rule allows them."
+      "after": "The original procedure grades a next-token ranking. A protocol that lets the model generate an explanation and reads its last letter could behave differently."
     },
     {
       "heading": "Measure the gap between confidence and success",
-      "text": "In ten invented questions, a model reports 80% confidence in every selected answer. It gets six correct. Average confidence is 80% and accuracy is 60%, making the reported confidence 20 percentage points too high for this group. A different group can have matching averages or the opposite mismatch.\nKeep the correctness count at six. Changing reported confidence from 80% to 60% improves calibration in this group without changing any selected letter. To see where the model needs help, collect separate confidence ranges and subjects rather than relying only on a model-wide average.",
+      "text": "Read ten chosen letters with confidence 0.80 for each. The key marks six correct, so group accuracy is 0.60. Lower the confidence label to 0.60 while leaving the choices unchanged. Then confidence agrees with the empirical rate and the accuracy stays at six out of ten.",
       "page": 7,
       "ref": "§4.2 · Figure 8, zero-shot calibration",
       "figure": {
@@ -69,52 +69,41 @@ export default {
           ]
         ],
         "captions": [
-          "The first group predicts eight successes but observes six.",
-          "Group averages match when the reported confidence also equals 60%.",
-          "The third group is underconfident by twenty percentage points."
+          "80% confidence overstates observed accuracy by 20 points.",
+          "60% confidence matches six successes among ten.",
+          "40% understates the same success rate by 20 points."
         ],
-        "note": "Accuracy matches across these invented groups, while confidence varies."
+        "note": "Toy confidence with six correct in every setting."
       },
-      "after": "MMLU’s confidence plots compare accuracy and confidence by subject. Agreement on a group average can hide errors for individual confidence ranges."
+      "after": "One group mean can match even when some confidence bands are poorly calibrated. More data per subject and band give a better comparison."
     },
     {
       "heading": "Read the paper’s few-shot calibration result",
-      "text": "Appendix A gives a maximum subject-level confidence gap up to 14% in the few-shot setting, compared with up to 24% in zero shot. The reported correlation between average confidence and accuracy is 0.81 versus 0.63. Correlation rewards similar ordering between subjects and can still be high with systematic overconfidence.\nA model can rank subjects by difficulty fairly well even if every confidence estimate is too high. Correlation reflects that ordering relationship. A maximum absolute gap highlights the largest mismatch and may be influenced by the hardest or least stable subject.",
+      "text": "The few-shot maximum subject gap between average confidence and accuracy is 14 percentage points, versus 24 zero-shot. Their correlations are 0.81 and 0.63, respectively. Consistently raising confidence across all subjects can preserve a correlation while changing every gap.",
       "page": 13,
       "ref": "Appendix A · Figures 10 and 11",
       "figure": {
         "label": "Calibration evidence",
-        "kind": "bars",
-        "names": [
-          "Zero shot",
-          "Few shot"
-        ],
+        "kind": "grid",
+        "names": ["Zero shot", "Few shot"],
+        "rows": ["Max gap (pp)", "Correlation × 100", "Math RMS %"],
         "frames": [
-          [
-            24,
-            14
-          ],
-          [
-            63,
-            81
-          ],
-          [
-            19.4,
-            0
-          ]
+          [[24, 14], [null, null], [null, null]],
+          [[24, 14], [63, 81], [null, null]],
+          [[24, 14], [63, 81], [19.4, null]]
         ],
         "captions": [
-          "Maximum reported gap falls from 24 percentage points to 14.",
-          "Confidence and accuracy correlation rises from 0.63 to 0.81, plotted on a 100-point scale.",
-          "The paper separately reports 19.4% zero-shot RMS calibration error for Elementary Mathematics."
+          "The maximum observed gap falls from 24 points to 14.",
+          "Correlation rises from 0.63 to 0.81.",
+          "Read the elementary mathematics RMS result on its own."
         ],
-        "note": "Each frame has a different statistic. The final blank-value condition is a zero bar."
+        "note": "Appendix A, Figure 11 reports the gap and correlations. §4.2 (PDF p. 7) reports Elementary Mathematics RMS in the zero-shot setting."
       },
-      "after": "The two measures answer different questions. A model can order its better and worse subjects well while needing its reported probabilities recalibrated."
+      "after": "The paper separately reports a 19.4% zero-shot RMS calibration error for elementary mathematics. That statistic is a different summary from the maximum subject-level gap."
     },
     {
       "heading": "Separate recognizing a rule from carrying it out",
-      "text": "A model correctly expands PEMDAS into its familiar arithmetic order mnemonic. Give it the invented expression 3 + 4 × 2 and see whether it evaluates multiplication first. Adding first gives 14, while multiplying first gives 11. The paper’s Figure 7 illustrates an analogous difference between recognizing a rule and reliably applying it.\nCarry out the multiplication of four and two before the addition. Compare the resulting eleven to what you get from adding the first two numbers first. The two possible answers show how a single missed instruction can produce an apparently reasonable option.",
+      "text": "Knowing what PEMDAS stands for does not evaluate 3 + 4 × 2. If you add first you get 7 × 2 = 14. Multiplication first gives 8, followed by 3 + 8 = 11. One exercise tests recognition of a convention. The other tests whether the model uses it at the right point in a calculation.",
       "page": 7,
       "ref": "§4.2 · Figure 7, procedural knowledge",
       "figure": {
@@ -155,17 +144,17 @@ export default {
           ]
         ],
         "captions": [
-          "Read the expression without assuming the first printed operation comes first.",
-          "Evaluate the multiplication, four times two, to get eight.",
-          "Add three to eight for the correct total of eleven."
+          "Identify both operations before choosing one.",
+          "Compute 4 × 2 = 8 first.",
+          "Add the remaining 3 to get 11."
         ],
-        "note": "The sample expression is invented. The rule-versus-procedure contrast comes from Figure 7."
+        "note": "Invented expression illustrating the order-of-operations distinction."
       },
-      "after": "Two question types can probe different parts of the same subject. A single correct fact response does not show reliable execution of the corresponding procedure."
+      "after": "Figure 7 contrasts facts and operations in this way. Correctly recalling one rule definition is weaker evidence than applying it across a range of questions."
     },
     {
       "heading": "Compare scaling without treating size as a given cause",
-      "text": "Table 1 gives average weighted scores of 25.9%, 24.9%, 26.0%, and 43.9% for GPT-3 Small, Medium, Large and X-Large in the paper’s few-shot setting. In a thought experiment a smooth trend fitted to only the first three would miss the last jump. This particular tested family supplies four observations, with both task and model factors still in play.\nThe four observed sizes describe a historical model family. Seeing a jump between the third and fourth points suggests an empirical trend worth testing, but the table cannot tell whether another architecture or training mixture would jump at the same size. Compare the actual tested conditions with the new one.",
+      "text": "Read four few-shot scores for GPT-3 sizes in Table 1. Small gets 25.9%, Medium 24.9% and Large 26.0%. The jump to 43.9% comes at X-Large. A fit based on the first three would be a poor prediction for that final row.",
       "page": 5,
       "ref": "§4.1 · Table 1, weighted accuracy",
       "figure": {
@@ -198,13 +187,13 @@ export default {
           ]
         ],
         "captions": [
-          "The first two sizes score near the four-way chance rate.",
-          "GPT-3 Large reaches 26% in the reported few-shot comparison.",
-          "X-Large reaches 43.9%, an increase of 17.9 points over Large."
+          "Small and Medium are near 25% chance.",
+          "Large reaches 26.0%.",
+          "X-Large improves 17.9 points over Large."
         ],
-        "note": "Values are weighted percentages from Table 1."
+        "note": "Exact weighted accuracy estimates from Table 1."
       },
-      "after": "The table records a sharp change in this comparison. It does not guarantee the same pattern at an untested size or under a different protocol."
+      "after": "The four results measure one family on one benchmark. They cannot fix the location of a gain under arbitrary architectures, data or evaluation formats."
     }
   ]
 }

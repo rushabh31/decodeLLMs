@@ -1,0 +1,24 @@
+{
+  "title": "Where does human feedback enter the training loop?",
+  "kind": "chain",
+  "labels": [
+    "Human comparisons",
+    "Preference model",
+    "Reward new replies",
+    "Policy update"
+  ],
+  "details": [
+    "Time and venue win",
+    "Learns pair rankings",
+    "Scores fresh samples",
+    "Also limits drift"
+  ],
+  "caption": "Humans judge a pair from the invented meeting prompt to supply training labels. The learned scorer then grades newly sampled replies, guiding policy training with a reference penalty.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 4
+}

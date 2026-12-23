@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Derive the chance that two pages share a bucket",
-      "text": "A hash summarizes a set of five-word windows. For documents with Jaccard similarity s, their MinHash matches with probability s in the idealized calculation. FineWeb checks buckets of eight hashes. One bucket matches with probability s⁸, and any of 14 buckets matches with probability 1 − (1 − s⁸)¹⁴. Change document overlap to see why there is no sharp cutoff.\nJaccard similarity divides the number of common windows by the number of distinct windows in the union of both documents. A single bucket requires all eight hash values to match. Comparing fourteen buckets gives fourteen chances at a match, which is why overall detection rises faster than the single-bucket bar.",
+      "text": "For two documents with Jaccard similarity s over five-word windows, one ideal MinHash agrees with probability s. An 8-component bucket must match in every component, so its chance is s⁸. With 14 independent chances, the probability of at least one match is 1 − (1 − s⁸)¹⁴. At s = 0.75 it is about 0.77.",
       "page": 21,
       "ref": "Appendix E.1 · Deduplication parameters",
       "figure": {
         "label": "Similarity (%)",
         "alt": "The two probability bars show a single bucket and any of fourteen buckets matching.",
-        "note": "The calculation assumes the hash matches behave independently.",
+        "note": "The control varies set overlap with the paper’s 8-hash, 14-band setup under an independence model.",
         "min": 65,
         "max": 85,
         "step": 1,
@@ -36,11 +36,11 @@ export default {
           return `At ${v}% overlap, one bucket matches with ${(100*one).toFixed(1)}% probability and some bucket matches with ${(100*(1-(1-one)**14)).toFixed(1)}% probability.`
         }
       },
-      "after": "At 75% similarity the authors give about 77% probability of identifying a duplicate. Individual examples around the threshold can be missed or retained. A match in one bucket only is enough to enter the duplicate-candidate pool. The other buckets can differ in several places and still allow this match."
+      "after": "A bucket collision proposes a near duplicate. A smooth probability curve means similar documents can be missed and less similar ones can still collide."
     },
     {
       "heading": "Check why a late snapshot can distort the early one",
-      "text": "For a toy example imagine two recurring repair articles and five transient ads in one old crawl. The articles also appear in a newer crawl. If a global pass keeps newer copies, the remaining old crawl can contain all five ads and none of its articles. A within-crawl pass can remove a repeat while preserving the recurring articles for that snapshot.\nThe old snapshot can lose a useful article because a newer duplicate represents it elsewhere. If you train on just the retained older portion, the balance between persistent guides and transient pages has now shifted. Retention counts alone can miss that compositional effect.",
+      "text": "Two persistent articles and five ads are in a toy early archive. Suppose one ad is a duplicate within that crawl. If a global pass gives the newer archive the representative copies of both articles, the old archive is left with four unique ads and no articles. A within-snapshot pass leaves two articles and the same four ads.",
       "page": 5,
       "ref": "§3.4 · Figure 4, retained vs removed 2013-48 text",
       "figure": {
@@ -57,7 +57,7 @@ export default {
           ],
           [
             0,
-            5
+            4
           ],
           [
             2,
@@ -65,17 +65,17 @@ export default {
           ]
         ],
         "captions": [
-          "The toy old crawl starts with two recurring articles and five ads.",
-          "Global deduplication transfers representation of both articles to the newer crawl.",
-          "A local pass removes a duplicate ad but keeps both unique articles."
+          "The older archive starts with two articles and five ads.",
+          "Global deduplication leaves four ads and assigns both articles to the newer crawl.",
+          "Within-snapshot deduplication retains both articles and four ads."
         ],
-        "note": "The counts are invented to explain the paper’s measured shift in the older snapshot."
+        "note": "Invented contents; the real comparison is the removed versus surviving slices of crawl 2013-48."
       },
-      "after": "In the real Figure 4 experiment the old snapshot’s removed slice gives a better training signal than its retained slice. A newer duplicate can displace a useful page from an older snapshot."
+      "after": "This explains how corpus selection can be worse even when all the removed articles still have copies somewhere outside the sampled archive. Figure 4 finds a stronger training signal in the removed older pages for the tested reconstruction."
     },
     {
       "heading": "Combine filters without double counting",
-      "text": "A page can have few punctuated lines and many duplicated lines at once. The paper’s custom filters individually remove 10.14%, 12.47%, and 3.73% of tokens in the cited ablations, while the three applied together remove about 22% rather than their naive sum of 26.34%. Considering overlap explains why token removal does not add up.\nA page rejected for two reasons contributes its tokens only once to the final removed pool. Adding three individual percentages assumes the rejected sets are disjoint. The joint filtering number answers which share is actually absent after all the chosen rules are applied.",
+      "text": "Text lists with low punctuation, duplicated lines and short lines can describe the same page. The filters remove 10.14%, 12.47% and 3.73% of tokens in the standalone comparisons. Their sum is 26.34%, but applying all three removes roughly 22%. Count the tokens of overlapping rejected documents once.",
       "page": 7,
       "ref": "§3.6 · Figure 8 and filtering thresholds",
       "figure": {
@@ -108,17 +108,17 @@ export default {
           ]
         ],
         "captions": [
-          "Separate ablations report token removals for each filter.",
-          "Adding the three shares would assume the eliminated documents never overlap.",
-          "Combined application reports about 22% removed from the crawl."
+          "Observe each filter’s standalone token removal.",
+          "The naive sum assumes disjoint sets.",
+          "The combined removal counts shared rejected text once."
         ],
-        "note": "The total in the middle is arithmetic, while the last is the paper’s approximate measurement."
+        "note": "Published token fractions and their naive arithmetic sum."
       },
-      "after": "A jointly removed share is what matters for the final corpus. The reported aggregate benchmark increase is about one percent for the 28B-token ablation."
+      "after": "The joint removal measures which text leaves the final corpus. In the reported 28B-token ablation the aggregate score rose about one percent after the custom filters."
     },
     {
       "heading": "Separate the labeler score from the held-out check",
-      "text": "FineWeb-Edu reports 82% validation F1 at threshold 3 against synthetic labels from Llama-3-70B-Instruct. Imagine 80 selected documents match the labeler and 20 are extra selections, while another 20 positive documents are missed. Precision and recall would both be 80% in this toy example, so F1 would also be 80%.\nPrecision asks how many selected cases the teacher also regards as positive. Recall asks how many teacher-positive cases the student retains. F1 blends both, so rejecting nearly everything can avoid false positives and still score poorly for missed positives. The classifier’s validation result evaluates its imitation of those teacher labels.",
+      "text": "Suppose the student selects 80 teacher-approved pages and 20 other pages while missing 20 the teacher approves. Precision is 80 ÷ 100 and recall is also 80 ÷ 100, giving F1 of 0.80. If only five of the extras remain, precision rises to 80 ÷ 85 and recall stays 0.80. The paper reports 82% validation F1 against its teacher at threshold three.",
       "page": 8,
       "ref": "§4 · FineWeb-Edu classifier training",
       "figure": {
@@ -147,17 +147,17 @@ export default {
           ]
         ],
         "captions": [
-          "An invented first classifier gets all 100 positives plus 20 extra selections.",
-          "Eighty retained positives and 20 misses make recall 80%.",
-          "Reducing extra selections improves precision while recall remains 80%."
+          "The first student gets all 100 positives and includes 20 extras.",
+          "Missing 20 teacher positives reduces recall to 80%.",
+          "Dropping 15 mistaken selections raises precision with recall unchanged."
         ],
-        "note": "All shown counts are invented. The paper’s reported F1 is 82%."
+        "note": "Invented document counts for the education classifier."
       },
-      "after": "Agreement with the labeler is one validation target. Matched-budget model training asks a separate question about downstream usefulness."
+      "after": "Agreement with the teacher and good downstream model behavior are evaluated separately. Neither directly validates the factual accuracy of individual selected pages."
     },
     {
       "heading": "Look for a task that needs the text you removed",
-      "text": "A model trained on polished instructional pages might reproduce textbook definitions fluently but assign low probability to casual forum language. Another trained on the full web may do better on those forums. Paloma’s per-domain perplexity exposes this difference. A lower perplexity means the model assigns higher typical probability to the words in that domain under the scoring procedure.\nPerplexity measures the average surprise assigned to test text. A model trained on text more like a given forum can show lower perplexity there. It might still perform differently on standardized questions, which reward choosing correct answers rather than predicting the distribution of an entire domain.",
+      "text": "A polished manual may match one model’s learned vocabulary better than an informal repair forum. In the toy chart, the educational model gives lower perplexity on textbook-like text, and the full model gives lower perplexity on the forum. Paloma likewise compares language-model fit by domain rather than grading answers to written questions.",
       "page": 10,
       "ref": "§4 · Figure 12, Paloma domain fit",
       "figure": {
@@ -182,13 +182,13 @@ export default {
           ]
         ],
         "captions": [
-          "For an invented textbook-like domain, the educational model assigns higher typical token probability.",
-          "For an invented forum domain the full web model has lower perplexity.",
-          "A third domain can have no gap despite clear differences elsewhere."
+          "The educational model fits the toy textbook text better.",
+          "The broader mixture better fits the toy forum.",
+          "The third domain ties at the chosen values."
         ],
-        "note": "The chart gives illustrative perplexities. The paper’s Figure 12 reports real per-domain estimates."
+        "note": "The plotted domain values are invented. Figure 12 reports Paloma comparisons."
       },
-      "after": "The observed fit is a diagnostic of the distribution learned. The Paloma comparison intentionally skips decontamination and should be interpreted with that choice in mind."
+      "after": "The actual Paloma analysis skips decontamination. Domain perplexity is affected by what text was available in training as well as the distribution of text used at test time."
     }
   ]
 }

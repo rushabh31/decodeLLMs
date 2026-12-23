@@ -1,0 +1,22 @@
+{
+  "why": "Two words can keep the same relationship when a whole phrase moves. The RoPE paper wants a model to notice the gap between words as well as their content.",
+  "start": "Two marks on a square grid are four steps apart. You want to move both to make room for a new drawing and keep the same gap.",
+  "change": "Put one mark at square 1 and the other at square 5. Move both four steps to the right, landing at 5 and 9. Count how many steps it takes to go from the first mark to the second. The gap is still four.",
+  "idea": "Rotary position embeddings help a model keep track of how far apart two pieces of text are. The method turns pairs of numbers as if they were arrows. The difference between their turns can represent the gap even when both pieces move.",
+  "question": "If you move only the second mark one square toward the first, what happens to the gap?",
+  "answer": "It becomes three squares. Moving one mark changes the separation. Moving them together by the same amount keeps it.",
+  "visual": [
+    "Marks at 1 and 5",
+    "Slide both by four",
+    "Still four apart"
+  ],
+  "finding": "The authors turned pairs of numbers by angles based on word position. Their comparisons then depended on the difference between those turns. At the same 512-piece input length, RoFormer reached 68.29% on the paper’s legal test, compared with 67.77% for BERT.",
+  "limit": "That legal test compares whole model setups. One arrow in the toy can also repeat after a full turn, which is why the real method uses many rotation rates.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which way does the arrow point after 90°?",
+    "Count the two gaps from Returns to Friday.",
+    "What changes when one moves closer?",
+    "Find the angle where the score reaches zero."
+  ]
+}

@@ -4,12 +4,12 @@
   "title": "DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence",
   "authors": "Daya Guo et al.",
   "concept": "Repository training",
-  "headline": "How Can Code Models Learn Across Files?",
+  "headline": "What if the clue is in another file?",
   "sections": [
     [
       "Learn from files that belong together",
-      "Software is organized into projects. A helper file can define an operation whose name is used later in another file. DeepSeek-Coder builds training sequences that bring related files from a repository together. When a caller uses a tax helper, seeing the helper declaration first gives the model an example of how names and interfaces connect across files.\nAn import makes a definition from one source file available in another. If a project contains tax.py and invoice.py, the invoice can use a function declared by the tax file. A training example that contains both lets the model connect the call with matching definitions and documentation.\nThe details may be project-specific. Two helpers called tax can expect different input units or return different results. Seeing a file with the correct function and a matching caller shows the model how those details fit together in a real project. It is a richer training signal than seeing a random assortment of similarly named functions.",
-      "Local syntax remains useful. Repository sequences add examples of larger relationships that isolated files cannot show.",
+      "One file defines the helper and says it expects cents. A second file asks the helper to calculate tax. This second piece is called the caller. Putting the helper first and its caller second in the training example lets a program that reads from left to right see the rule before it sees the request.",
+      "A repository is the collection of files for a project. One of those files can explain what another needs.",
       "stack",
       [
         "Helper file",
@@ -17,15 +17,15 @@
         "Repository"
       ],
       [
-        "Read a helper definition that might be needed elsewhere.",
-        "Read a caller that uses the helper's name and input types.",
-        "Treat their connection as useful training context across file boundaries."
+        "Check what the helper expects.",
+        "Read the request the other file sends.",
+        "Compare the two files in the same project."
       ]
     ],
     [
       "Put a missing line between known clues",
-      "Suppose an invoice function begins with an amount and ends by returning a total. A missing middle line could call the project helper to calculate tax. During fill-in-the-middle training, the model sees both nearby parts before predicting the hidden text. This gives a causal model practice using the future context of a code gap without changing how token prediction works.\nIn the toy invoice, use the prefix to find the pre-tax amount and the suffix to see what variable is returned. Put both on the model’s input side and ask it to write the middle. A causal model reads the earlier positions of that input. Reordering the pieces makes the later source available at prediction time. The missing assignment belongs between those lines in the final source, even though it is the last thing produced by the model.\nA one-line completion can fail in two ways. It may pick an incompatible project helper, or it may use the helper correctly while forgetting to assign the returned value to the name expected by the suffix. More visible context can supply evidence for both decisions.",
-      "Extra context helps only when it contains clues that make the proposed line fit.",
+      "Now hide one line in the invoice file. Above it is a price in dollars. Below it the program returns a total with tax. Give the writer both parts before asking it to fill the gap. It can use the clues to decide what calculation is missing and what to call its result.",
+      "Code before and after the blank can both tell the writer what to put there.",
       "tokens",
       [
         "Prefix",
@@ -33,15 +33,15 @@
         "Fill line"
       ],
       [
-        "Keep the function setup and imported helper visible before the gap.",
-        "Supply the known return statement as evidence from after the gap.",
-        "Predict a missing line that uses both pieces of context."
+        "Read the earlier lines, called the prefix.",
+        "Read the later lines, called the suffix.",
+        "Fill the gap using both clues."
       ]
     ],
     [
-      "Bring related files into the prompt at use time",
-      "Repository-level training teaches the model the pattern of a call crossing files. At test time a retriever can supply a matching file from the current project. The benchmark uses a keyword ranker to gather some context. Training and retrieval address different parts of the problem. The first teaches the habit, and the second supplies names and code the model needs now.\nA retriever searches the current repository and selects a small amount of material to put in the prompt. If the missing tax call includes a recognizable function name, a word-based search can bring up its declaration. The declaration may show whether the argument expects an amount in cents and whether the result is tax alone or a total.\nBecause the prompt has limited space, including a file is a practical choice. One relevant definition can help more than fifty nearby comments. A search can also find a similarly named helper from an older version, so the model must still connect the chosen clue to the imports and surrounding code.",
-      "A retrieved file can be irrelevant. The model still has to choose which lines provide evidence for the completion.",
+      "Which file says whether to use cents?",
+      "Practice on other projects cannot tell the writer which unit this shop uses. At the moment we want a suggestion, a search can find the line defining the shop’s helper. Putting it beside the invoice gives the writer evidence for converting dollars to cents.",
+      "The project can have its own rules even when the writer has seen many similar programs.",
       "search",
       [
         "Open file",
@@ -49,15 +49,15 @@
         "Complete"
       ],
       [
-        "The cursor sits in the caller, where a line is missing.",
-        "A retriever finds a relevant helper declaration from the same project.",
-        "The completion must match the available project interface and local suffix."
+        "Read the open file.",
+        "Look up the helper it uses.",
+        "Finish the request using that helper’s rules."
       ]
     ],
     [
       "Order related files using imports",
-      "The paper describes extracting dependency relationships and ordering the files so dependencies can appear before their users. A topological sort tracks which files have unmet incoming relationships and orders an acyclic portion accordingly. Real repositories may have circular dependencies, so the implementation has to handle cycles in its preprocessing. The resulting sequence makes more dependency clues available to causal prediction.\nA dependency graph represents files as nodes and import relationships as links. In an acyclic part, one can start with a file that needs no earlier dependency in that part, then place its callers once their prerequisites have appeared. That is the basic idea of a topological sort.\nA cycle means at least two files point back to one another, directly or through other files, so no simple order can satisfy all of those links at once. The paper describes processing connected parts and a modified sorting routine. In the resulting training stream, earlier files can still supply useful clues even when an exact dependency order is unavailable.",
-      "This is a data-construction rule. It is not a promise that the model will infer a correct dependency on every later project.",
+      "Extract dependency relationships from imports. A topological order can put a prerequisite before a file that uses it. Real imports can form cycles, so preprocessing has to handle the parts that cannot be ordered by an acyclic rule. The report uses the arrangement to keep relevant definitions visible before likely uses in the training sequence.",
+      "Algorithm 1 describes how file relationships inform ordering.",
       "route",
       [
         "Import",
@@ -65,17 +65,17 @@
         "Caller"
       ],
       [
-        "Identify import relationships between files in a project.",
-        "Arrange dependency declarations so that later callers can attend to them.",
-        "Handle cycles when a perfect dependency-first ordering is impossible."
+        "Find imports between repository files.",
+        "Arrange dependencies and their users where possible.",
+        "Serialize the ordered files for causal training."
       ],
-      5,
+      4,
       "§2.2, Algorithm 1"
     ],
     [
       "Balance fill-in-the-middle with normal prediction",
-      "The authors compare different proportions of examples transformed into infilling tasks. They find that applying the transform to every example improves their single-line infilling metric, while the ordinary completion trade-off matters when selecting a general code model. Their chosen setup mixes transformed and ordinary samples so a single model can handle several prompt styles.\nThe examples choose between ordinary continuation, where code remains in the file’s original order, and the prefix-suffix-middle format used for infilling. If every example contains a gap marker, the model gets extensive practice with later context but less practice continuing a naturally ordered file.\nThe ablation tests that tradeoff instead of assuming that one recipe helps all coding tasks equally. It uses a Python subset and a small base model for the comparison. The reported best mixture for general use is a decision under that experimental setup, separate from which setting recorded the highest score on infilling alone.",
-      "Figure 3 compares the two styles during training. An objective that helps one metric can move another in a different direction.",
+      "With no fill-in-the-middle transformation, the model gets only regular code continuations. Transform all examples and the tested infill score improves while ordinary continuation can worsen. The paper chooses a 50% mix to practice both formats. A test with different downstream demands could prefer another balance.",
+      "Figure 3 varies the fraction of eligible samples that use the infill serialization.",
       "fork",
       [
         "Code sample",
@@ -83,17 +83,17 @@
         "Missing span"
       ],
       [
-        "Ordinary examples teach the model to continue a prefix.",
-        "Transformed examples make the suffix available before predicting the gap.",
-        "Compare both tasks before choosing the training mixture."
+        "Learn the usual next line under continuation.",
+        "Also practice filling an identified middle gap.",
+        "Compare mixtures on both kinds of evaluation."
       ],
       7,
       "§3.1, Figure 3"
     ],
     [
       "Test the effect of repository context",
-      "On Java in the reported cross-file task, DeepSeek-Coder-Base 6.7B reaches 10.80% exact match without retrieval and 17.72% with it. With retrieval but without repository-level pretraining, the number is 16.64%. The benchmark permits at most 512 tokens of retrieved context inside a capped 2,048-token input, and measures both exact match and edit similarity.\nExact match checks for the reference completion as text. Edit similarity gives a graded view of how close the produced line is, even when some characters differ. The task reports the additional value of retrieving cross-file context by comparing versions of the model and input with different information.\nThe small retrieved budget matters. Only part of a large helper file can appear before the requested completion. The higher with-retrieval score shows a benefit from extra evidence in this setup. It does not establish that the retriever always found every relevant definition or that exact match fully describes correctness.",
-      "The exact-match gain measures recovery of the benchmark line. Functionally equivalent alternatives can still receive no exact-match credit.",
+      "On Java cross-file completion, Base 6.7B scores 10.80% exact match without retrieval. Retrieval without repository pretraining gives 16.64%, and combining both gives 17.72%. Retrieved code occupies at most 512 tokens of the capped 2,048-token input. That budget affects which declaration can be placed beside the code gap.",
+      "Rows in Table 7 compare different context sources for the same evaluation.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "Repo train"
       ],
       [
-        "Without added retrieval context, Java exact match reaches 10.80%.",
-        "With retrieval and file-level-only training, Java exact match reaches 16.64%.",
-        "With retrieval and repository pretraining, Java exact match reaches 17.72%."
+        "The model without retrieval reaches 10.80%.",
+        "Retrieval alone in this comparison reaches 16.64%.",
+        "Repository pretraining and retrieval reach 17.72%."
       ],
       14,
       "§4.3, Table 7"
     ],
     [
       "Separate generation, infilling, and repository evaluation",
-      "The paper uses tests for generated solutions to programming problems and measures exact text or edit similarity for code infilling and cross-file completion. The distinction matters. A utility function can solve a problem with a different algorithm and pass behavior tests. A retrieved line may have a legitimate alternative spelling yet differ from the benchmark answer.\nOne evaluation asks whether a program solves a specified task when its output is tested. Another asks whether the model reconstructs code removed from a real file. These exercise related abilities and use different answer criteria.\nFor the invoice example, returning amount plus tax can be correct if the helper returns tax only. If the expected code spells the same computation with a different but equivalent variable expression, the literal completion score can miss the match. Read the named benchmark before interpreting claims that one model “solves more” than another.",
-      "Read each score as an answer to its stated task. The study uses multiple settings because code generation is not one skill.",
+      "Executable tests can accept two different implementations that behave alike. An exact-match completion metric gives zero if the output differs in spelling, and edit similarity can give partial credit to a close string. Decide which task is being measured before transferring a result from one benchmark to another.",
+      "The benchmark’s desired outcome determines which differences count as errors.",
       "tree",
       [
         "Code task",
@@ -126,9 +126,9 @@
         "Same text"
       ],
       [
-        "One evaluation executes code to measure correct program behavior.",
-        "A separate setting checks whether a missing line matches the target.",
-        "Related-file retrieval adds evidence without executing the resulting program."
+        "Run tests for a functional generation task.",
+        "Check infill by line exact match.",
+        "Keep the evaluation rule attached to each reported result."
       ],
       13,
       "§4.2–4.3, Tables 5–7"
@@ -156,16 +156,16 @@
       "17.72%"
     ]
   ],
-  "intro": "Your new function calls a helper whose name lives in another file. How can a model learn to look for the right dependency before completing the call?\nIn the invoice example the helper can take values in cents while the surrounding function speaks in dollars. Reading the helper’s declaration can prevent a call that looks ordinary but quietly calculates only one hundredth of the tax due.",
+  "intro": "A code writer may have room to read just one file or a whole group of them. Follow an invoice across two files to see what the second file adds.",
   "aside": [
-    "Interpret edit similarity separately",
-    "A completion with the correct helper but a different local name may differ by only a few characters. It can have high edit similarity and still have an exact-match score of zero."
+    "How can a useful completion get zero exact match?",
+    "A call using the correct helper and a different local name may be behaviorally equivalent under the tests. Exact match sees the difference in characters. Edit similarity can still report that the strings are close."
   ],
-  "takeaway": "DeepSeek-Coder trains across ordered project files and fills gaps to use both nearby and repository-level evidence.",
+  "takeaway": "Practising on whole projects teaches a writer to look for connections. Searching brings it the specific rule that applies today.",
   "everyday": [
-    "Where would you find a shop's tax rules?",
-    "A checkout note says “apply the standard rate,” while another folder contains that rate.",
-    "Bringing the second document into view is like supplying the helper file to a model completing the first one."
+    "How can a cookbook refer to a sauce already explained elsewhere?",
+    "Read the recipe page that defines the sauce before writing the final dinner instructions.",
+    "That dependency tells the cook what quantity and units the recipe expects when it calls for the sauce."
   ],
   "tile": [
     "merge",
@@ -175,13 +175,13 @@
       "Total"
     ],
     [
-      "Read the payment note",
-      "Find the rule it refers to",
-      "Calculate with both clues"
+      "Read the related definition",
+      "Expose both sides of the gap",
+      "Complete the call with its units"
     ]
   ],
   "check": [
-    "A model learned to use helpers across files but you never show it the current repository's helper name. What is still missing?",
-    "Training taught the pattern of referencing another file. The new repository's definition is evidence about the specific name and arguments. It must come from the visible input or another allowed source.\nA helpful prompt can include the import and the actual signature or a call from another file in the same project. Verify units and argument order too, because a recalled function name alone may still be ambiguous."
+    "The writer knows that shops often use cents. Why check the payment file anyway?",
+    "This shop might use dollars. Only the current project can tell you which unit to send."
   ]
 }

@@ -15,21 +15,21 @@ dist=Path('dist')
 assets=url+'dist/assets/'+json.loads(Path('coverage.json').read_text())['version']
 css='''
 @page{size:800px 1100px;margin:0}*{box-sizing:border-box}
-body{margin:0;font-family:DM,Arial,sans-serif;color:#202238;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;font-family:Public,Arial,sans-serif;color:#202437;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .sheet{width:800px;height:1099px;padding:43px 63px 40px;break-after:page;position:relative;overflow:hidden}
-header,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:#635989}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:#555F75}
 header{border-bottom:1px solid #e2e1f0;padding:0 0 14px;margin:0 0 29px}
 footer{position:absolute;bottom:30px;left:63px;right:63px;border-top:1px solid #e2e1f0;padding:13px 0 0}
-.logo{color:#202238;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.7px;font-size:20px}
-.logo svg{width:25px;height:25px}
+.logo{color:#202437;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-.7px;font-size:20px}
+.logo svg{width:144px;height:auto}
 main{position:absolute;left:63px;top:109px;width:674px;font-size:17.6px;line-height:1.46}
-h1,h2,h3{font-weight:800;letter-spacing:-.038em;line-height:1.12;margin:0 0 20px}
+h1,h2,h3{font-weight:700;letter-spacing:-.038em;line-height:1.12;margin:0 0 20px}
 h1{font-size:65px;max-width:630px;line-height:1.02;letter-spacing:-.057em;margin:34px 0 24px}
-h1 span{color:#6141c8}
+h1 span{color:#4F40B8}
 h2{font-size:36px;line-height:1.13;text-wrap:balance}
 h3{font-size:22px;color:#4b379e;margin:24px 0 10px;letter-spacing:-.02em}
-p{margin:0 0 14px}a{color:#573abb;text-decoration-color:#c4b8f0;text-underline-offset:3px}
-pre,code{font-family:'DejaVu Sans Mono',monospace;font-size:.86em;white-space:pre-wrap;overflow-wrap:anywhere}
+p{margin:0 0 14px}a{color:#4F40B8;text-decoration-color:#c4b8f0;text-underline-offset:3px}
+pre,code{font-family:Plex,monospace;font-size:.86em;white-space:pre-wrap;overflow-wrap:anywhere}
 code{color:#4b3487;background:#f5f3fe;padding:1px 3px;border-radius:3px}
 pre{padding:18px 21px;background:#f7f6fc;margin:15px 0;line-height:1.32;border-radius:12px}
 pre code{font-size:1em;background:transparent;padding:0}
@@ -38,7 +38,7 @@ th,td{text-align:left;border-bottom:1px solid #dedfeb;padding:9px 13px;vertical-
 th{background:#eee9ff;color:#453587;font-weight:700}
 td:first-child{width:32%;font-weight:600}
 ul{padding-left:1.2em}li{padding-left:4px;margin-bottom:9px}li::marker{color:#7052be}
-.eyebrow{font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#6141c8;margin:0 0 9px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#4F40B8;margin:0 0 9px}
 .art{width:100%;margin:22px auto 0;text-align:center}
 .art svg{display:block;width:100%;height:auto;max-height:254px;margin:auto}
 .art p{font-size:15px;color:#5b6076;margin:14px auto 22px;max-width:590px}
@@ -59,22 +59,26 @@ def md(text):
  def link(m):
   href=m[1]
   if href.startswith(('http','#')):return m[0]
-  if href.startswith('../research/'):
+  if href.startswith('../research/') and href.endswith('/'):
    return 'href="'+repo.replace('/blob/','/tree/')+href[3:]+'"'
   return 'href="'+repo+(href[3:] if href.startswith('../') else 'docs/'+href)+'"'
  return re.sub(r'href="([^"]+)"',link,rendered).replace('[ ] ','☐ ')
+css+=Path('src/edition.css').read_text().split(':root')[0].replace('url(', 'url('+assets+'/')
 index=(dist/'index.html').read_text()
-fox=re.search('<svg class="scene".*?</svg>',index,re.S)[0]
+sample=(dist/'papers/attention.html').read_text()
+overview=re.search(r'<svg viewBox="0 0 840 [^>]*class="route-wide".*?</svg>',sample,re.S)[0]
+overview=overview.replace('</svg>',re.search(r'<defs><marker id="tip".*?</defs>',sample,re.S)[0]+'</svg>')
+overview=overview.replace('href="#step-', 'href="https://decodellms.com/papers/attention#step-')
 mark=re.search('<a class="logo".*?(<svg.*?</svg>)',index,re.S)[1]
 def fig(slug,i,caption):
- svg=re.findall(r'<figure class="lesson-figure"[^>]*>(<svg.*?</svg>)\s*(?:<div class="control"|<figcaption|</figure>)',(dist/'papers'/(slug+'.html')).read_text(),re.S)[i-1]
+ svg=re.findall(r'<figure class="lesson-figure"[^>]*>(<svg.*?</svg>)',(dist/'papers'/(slug+'.html')).read_text(),re.S)[i-1]
  return '<div class="art">'+svg+'<p>'+caption+'</p></div>'
 def draw(title,tag,body,cover=False):
  return f'<main><div class="eyebrow">{tag}</div><h2>{title}</h2>{body}</main>' if not cover else f'<main><h1>{title}</h1>{body}</main>'
 def render(pages,label):
  out=f'<!doctype html><html lang="en"><meta charset="utf-8"><title>decodeLLMs · {label}</title><link rel="stylesheet" href="{assets}/fonts.css"><style>{css}</style>'
  for i,(tag,body) in enumerate(pages):
-  out+=f'<section class="sheet {"cover" if not i else ""}" id="p{i+1}"><header><span class="logo">{mark}decodeLLMs</span><span>{label}</span></header>{body}<footer><span>{tag}</span><span>{i+1:02d} &nbsp; / &nbsp; {len(pages):02d}</span></footer></section>'
+  out+=f'<section class="sheet {"cover" if not i else ""}" id="p{i+1}"><header><span class="logo">{mark}</span><span>{label}</span></header>{body}<footer><span>{tag}</span><span>{i+1:02d} &nbsp; / &nbsp; {len(pages):02d}</span></footer></section>'
 
  page.set_content(out,wait_until="networkidle")
  page.evaluate('document.fonts.ready')
@@ -102,7 +106,7 @@ with sync_playwright() as py:
  toc=''
  names=['The learner’s question','The reading sequence','A Transformer, step by step','Drawing and typography','Meaningful interaction','Handling evidence','Guide implementation','Review and handoff','Depth and themes','From paper to animation','Build a guide']
  plan=[[0],[0,1],[0,3,4],[0,2],[0,2],[0],[0,2,3],[0],[0],[0,1,2],[0,1,2,3]]
- extra={(2,1):fig('attention',1,'Start at the scale of the task. Where does the English sentence go?'),(2,2):fig('clip',3,'CLIP · The projection on the horizontal axis explains the 0.8 in the next line.'),(3,1):fig('attention',4,'Focus on a single comparison and label what each row supplies.'),(3,2):fig('attention',5,'The four displayed positions share the available weight.'),(3,3):fig('attention',10,'Each row can read its prefix. Future tokens stay hidden.'),(4,1):fig('vae',1,'Three objects and two arrows tell the story of a round trip.'),(5,1):fig('latent',5,'Hold two feature values steady. Change how much each contributes.'),(5,2):fig('attention',3,'The labels, endpoints and varying line weights survive a pause.'),(7,3):fig('clip',1,'One image, one caption and one highlighted connection.')}
+ extra={(2,1):fig('attention',1,'Start at the scale of the task. Where does the English sentence go?'),(2,2):fig('clip',3,'CLIP · Compare the directions of the vectors. The image arrow stays five units long.'),(3,1):fig('attention',5,'Focus on a single comparison and label what each row supplies.'),(3,2):fig('attention',6,'The four displayed positions share the available weight.'),(3,3):fig('attention',10,'Each row can read its prefix. Future tokens stay hidden.'),(4,1):fig('vae',1,'Three objects and two arrows tell the story of a round trip.'),(5,1):fig('latent',5,'Follow the prompt through refinement. The decoder turns the final latent into an image.'),(5,2):fig('attention',3,'The six source words remain in view while the highlighted connections change.'),(7,3):fig('clip',1,'One image, one caption and one highlighted connection.')}
  def art(slug,key,caption):
   source=(dist/'papers'/(slug+'.html')).read_text()
   svg=re.search(r'<figure [^>]*id="'+key+r'"[^>]*>(<svg.*?</svg>)',source,re.S)[1]
@@ -126,7 +130,7 @@ with sync_playwright() as py:
    body=md(t)+extra.get((n,j),'')
    body=re.sub(r'<code>(#[a-fA-F0-9]{6})</code>',r'<i class="swatch" style="background:\1"></i><code>\1</code>',body)
    pages.append((names[n-1],draw(title,f'Chapter {n:02d}'+(f' &nbsp; / &nbsp; {j} of {len(starts)}' if len(starts)>1 else ''),body)))
- cover=draw('The illustrated paper<br><span>design system</span>','',md(intro.split('\n\n')[2])+f'<div class="art">{fox}</div><div class="toc">{toc}</div>',True)
+ cover=draw('The illustrated paper&nbsp;<br><span>design system</span>','',md(intro.split('\n\n')[2])+f'<div class="art">{overview}</div><div class="toc">{toc}</div>',True)
  pages.insert(0,('Astra’s field guide for authors, illustrators and reviewers',cover))
  render(pages,'Design system')
  browser.close()

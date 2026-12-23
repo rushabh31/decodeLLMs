@@ -15,7 +15,7 @@ export default [
    }).join('')+(v===3?arrow(547,49,330,49,'#b52e62',3)+text(432,34,'Feedback inhibits rivals',21,'#b52e62'):'')
   },
   readout(v){return ['The full circuit includes a projection layer between sensory and association stages.','The simpler three-stage version omits the projection layer; source-set wiring supports competing responses.','After a response dominates, negative feedback can suppress rival activity.'][v-1]},
-  note:'Schematic views of Figures 1, 2A–B and 3A–B. The original pictures also show set membership and allow alternative feedback wiring.'},
+  note:"Schematic comparison of the photo-perceptron and the simplified circuit. Watch where the projection area is bypassed while the association and response stages remain."},
  {section:2,refs:[],h:227,label:'Active units in a beta source set',min:1,max:5,step:1,value:2,
   alt:'A fixed source-set gain is divided among whichever units are active.',
   draw(v,g){const {text,rect,circle}=g
@@ -26,7 +26,7 @@ export default [
     +text(320,210,'Per-unit gain falls as more share it',22)
   },
   readout(v){return v+' active units each receive '+(4/v).toFixed(2)+' of the total four, before rounding.'},
-  note:'Toy numbers using Table 1’s beta rule. Inactive units are not included in this split of the gain.'},
+  note:"Invented total gain of four under Table 1’s beta rule. Increase the active count and see each member’s share shrink."},
  {section:3,refs:[['4',76],['5',77],['6',77]],h:236,label:'Activation comparison',min:1,max:3,step:1,value:3,
   alt:'Compare the stimulus area, two separated stimuli and two overlapping stimuli that can share activity.',
   draw(v,g){const {text,rect,circle}=g
@@ -35,7 +35,7 @@ export default [
     +(v===3?rect(310,76,20,62,'#6746ce',4):'')+text(320,207,['Vary the illuminated area','Compare two disjoint flashes','Increase the shared retinal area'][v-1],23)
   },
   readout(v){return ['Figure 4 varies illuminated area and threshold-related parameters to calculate activity.','Figure 5 looks at shared association activity even when flashes do not share sensory points.','Figure 6 varies overlap and shows, under the assumed wiring, how overlap can increase common activation.'][v-1]},
-  note:'Objects are schematic views of the conditions in Figures 4–6. No measured firing probabilities are plotted.'},
+  note:"Teaching schematics after Figures 4–6. Compare geometric overlap with the response of an association unit under a specified threshold."},
  {section:4,refs:[['7',79],['8',80],['9',81],['10',81]],h:246,label:'Ideal-environment calculation',min:1,max:4,step:1,value:1,
   alt:'Select qualitative probability trends under changing memory load, activation and reinforcement rules.',
   draw(v,g){const {text,line,path}=g,a=[
@@ -49,7 +49,7 @@ export default [
     +text(320,228,a[0],23)
   },
   readout(v){return ['Figure 7 shows interference as trained associations per response accumulate.','Figure 8 changes model conditions affecting how rapidly recognition falls toward chance.','Figure 9 varies baseline activation at fixed training load, with multiple association-system sizes.','Figure 10 compares alpha, beta and gamma rules when the number of stimuli linked to a response varies.'][v-1]},
-  note:'Schematic curves of the comparative analyses in Figures 7–10, without quantitative values. The quiet horizontal line marks the chance region.'},
+  note:"Schematic trends from Figures 7–10. The chance line is the expected score for unfamiliar balanced random assignments."},
  {section:5,refs:[['11',83]],h:235,label:'Practice items in the teaching sequence',min:0,max:5,step:1,value:3,
   alt:'Two model curves for new and familiar inputs approach a similar learning limit, with the current exposure level marked.',
   draw(v,g){const {text,line,circle,path}=g, x=94+88*v
@@ -61,7 +61,7 @@ export default [
     +text(192,217,'Practiced examples',21,'#6746ce')+text(459,217,'New class examples',21,'#285db5')
   },
   readout(v){return 'At teaching step '+v+', both curves move toward the same limit. The figure separates familiar-item recognition from generalization to a new item.'},
-  note:'Qualitative redraw of Figure 11. The source curves are theoretical, parameterized by square-circle discrimination. The teaching steps are not measured trial counts.'},
+  note:"Qualitative Figure 11 redraw. The source’s model parameters come from square–circle discrimination, and its curves compare training recognition with generalization."},
  {section:6,refs:[['12',85]],h:214,label:'Number of independent bits that must all be right',min:1,max:10,step:1,value:5,
   alt:'More output bits must all succeed, and the displayed probability falls for a fixed per-bit chance.',
   draw(v,g){const {text,rect}=g
@@ -70,7 +70,7 @@ export default [
     +rect(57,123,528,29,'#e6ddff',6)+rect(57,123,528*.9**v,29,'#00796e',6)
     +text(320,193,'All bits right: '+(100*.9**v).toFixed(1)+'%',24,'#00796e')},
   readout(v){return 'For '+v+' independent bits, the chance all are correct is 0.9 to the power '+v+', or '+(100*.9**v).toFixed(1)+'%.'},
-  note:'Teaching calculation motivated by Figure 12, not its curves. The original varies the size of the association system and compares numbers of bits.'},
+  note:"Teaching calculation inspired by Figure 12. The per-bit chance stays fixed while every extra bit must also be correct."},
   {
     section:3,refs:[],h:248,
     label:'Shift between the two flashes',

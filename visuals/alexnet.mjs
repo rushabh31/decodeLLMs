@@ -18,7 +18,7 @@ export default [
        +text(a,194,i+1,21,on?'#6746ce':'#61667a')}).join('')
     +text(320,237,(v<=5?'Convolution · ':'Fully connected · ')+n[v-1]+(v<=5?' output maps':' outputs'),24,'#6746ce')},
   readout(v){const n=[96,256,384,384,256,4096,4096,1000][v-1];return 'Layer '+v+' has '+n+' '+(v<=5?'convolutional output maps.':'fully connected outputs.')+([2,4,5].includes(v)?' Its inputs stay within each GPU.':v===3?' It reads earlier maps from both GPUs.':'')},
-  note:'Figure 2 simplified to show layer widths and GPU communication. Paired positions past layer five represent dense layers with fully shared inputs, not isolated streams.'},
+  note:"Figure 2 traced from first-layer map responses up to the label scores. Follow where within-GPU groups stay separate and where the network combines both halves."},
  {section:3,refs:[],h:215,label:'Change the crop',min:1,max:5,step:1,value:5,
   alt:'An outlined crop explores the four corners or center of a fixed source image.',
   draw(v,g){const {text,rect,circle}=g,a=[[0,0],[49,0],[0,49],[49,49],[24.5,24.5]][v-1]

@@ -1,0 +1,24 @@
+{
+  "title": "What would a machine need to find the book?",
+  "kind": "chain",
+  "labels": [
+    "Read the request",
+    "Use room clue",
+    "Test a shelf",
+    "Check outcome"
+  ],
+  "details": [
+    "“Bring the green book”",
+    "Reading room",
+    "Match pages and cover",
+    "Found or try another"
+  ],
+  "caption": "This invented library task opens the proposal’s questions about language, abstraction, efficient search and self-improvement. It is an example of what researchers might test.",
+  "steps": [
+    1,
+    4,
+    3,
+    5
+  ],
+  "page": 3
+}

@@ -1,0 +1,22 @@
+{
+  "start": "A rectangular park is 3 blocks wide and 4 blocks long. To get to the opposite corner you can walk 7 blocks along the edges. How long is the straight shortcut across the grass?",
+  "change": "Draw a line between the corners. It makes a triangle with a square corner, called a right angle. There’s a rule for this shape. Multiply each short side by itself and add the results. That gives 9 + 16 = 25. The shortcut times itself must also be 25, so its length is 5.",
+  "idea": "Seeing someone draw that line can teach you when to use a rule you already know. LIMO asks whether a program that has studied lots of maths can learn better problem solving from just 800 carefully chosen worked examples.",
+  "question": "Which part of the example would help you recognize the same trick on a rectangular football field?",
+  "answer": "Drawing the line to the opposite corner. The numbers will change, but the line still makes a right triangle with two edges.",
+  "visual": [
+    "Cross a 3 by 4 park",
+    "Draw the diagonal",
+    "Walk 5 instead"
+  ],
+  "why": "You can copy a formula without knowing when to use it. What kinds of worked solutions help someone who already knows the rules learn to choose between them?",
+  "finding": "The LIMO team gave an AI with extensive earlier maths training 800 carefully chosen solutions to study. It scored 63.3% on a maths contest exam and 95.6% on a separate set of 500 problems.",
+  "limit": "The 800 lessons came late in its education. Those scores don’t show that a beginner could learn all the underlying maths from 800 examples.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which problems make you choose a method?",
+    "What did the quick answer leave out?",
+    "Which learning happened before the 800 examples?",
+    "Try one, three and four successes out of 32."
+  ]
+}

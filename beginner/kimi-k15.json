@@ -1,0 +1,22 @@
+{
+  "start": "You need enough ribbon to go around a rectangular rug. The long sides are 4 metres each. The short sides are 3 metres each.",
+  "change": "Walk a finger around the edge and add 4 + 3 + 4 + 3. You get 14 metres. If your note says 17, retrace your steps. You may have included the very same short side twice.",
+  "idea": "A model is a program that can write a solution from a picture or a question. The Kimi team studied how to train one to spend time correcting its work, then use what it learned to give shorter answers too.",
+  "question": "If two notes both say 14 metres, can you tell which writer checked every side?",
+  "answer": "No. Checking the total can tell you that the answer matches. To see the route each writer took, you’d need the working notes.",
+  "visual": [
+    "Walk four sides",
+    "Spot extra 3 m",
+    "Keep 14 m"
+  ],
+  "why": "Long working can help catch mistakes, but readers may need a quick answer. Can practice with long solutions help an AI learn to write useful short ones too?",
+  "finding": "The Kimi team used longer solutions to help train a shorter writer. On one contest exam, the long version averaged 77.5% correct on a single try and the short version 60.8%. On another maths test the gap was much smaller, 96.2% against 94.6%.",
+  "limit": "The benefit of extra working depends on the question. These scores can’t tell you how much time every problem deserves.",
+  "evidence": "paper-3",
+  "cues": [
+    "What could make the total too big?",
+    "What must a try match to earn points?",
+    "Which lines can the writer keep?",
+    "Does a short wrong answer get a bonus?"
+  ]
+}

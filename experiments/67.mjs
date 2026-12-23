@@ -1,10 +1,10 @@
 export default {
-  heading:'Try stopping a revision loop at acceptance',
-  text:"Move through four invented submissions for a delivery notice. An evaluator checks that it names the arrival day and keeps the notice at five words or fewer. The producer only sees the criteria that failed.\nMove through all four drafts. Before the checks light up, ask which checks the next attempt should address. Looking at the day and length separately makes it easier to see why the intermediate drafts can improve one while losing the other.",
+  heading:"When should the checker end the delivery-note loop?",
+  text:"Inspect four toy revisions. The notice must state the arrival day while using at most five words. Follow the checks separately, because a shorter draft can accidentally drop the required day.",
   figure:{
     label:'Revision attempt',min:1,max:4,step:1,value:2,h:235,
-    alt:'The current draft changes and fills the two acceptance boxes as its unmet criteria are repaired.',
-    note:'The second attempt fixes one criterion. Feedback on the next attempt can expose a regression on the other.',
+    alt:"Day and length checks change independently across the drafts.",
+    note:"The checker looks for two things before it stops asking for changes.",
     draw(v,g){
       const entries=['Package will arrive sometime next week','It arrives Friday after normal business hours','Your package arrives soon','Package arrives Friday'];
       const statuses=[[false,false],[true,false],[false,true],[true,true]][v-1];
@@ -21,5 +21,5 @@ export default {
       return ['Six words and no arrival day. Ask for both fixes.','Friday is explicit, but seven words exceed the limit. Ask for a shorter notice.','Four words fit, but the arrival day disappeared. Ask to restore Friday.','Three words and a clear day. Both checks pass, so stop.'][v-1];
     }
   },
-  after:"The evaluator-optimizer pattern is effective when feedback is specific and the acceptance rule is clear. A maximum attempt budget is still useful when revisions keep cycling.\nThe successful draft gives a concrete stopping case. If a later reviewer asks for a shipping date that the source never supplied, another rewrite cannot discover it. That calls for returning to the source or getting new information."
+  after:"A short draft can still fail if it loses the day. Stop when both checks pass, or report the problem if you run out of tries."
 };

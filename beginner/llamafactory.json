@@ -1,0 +1,22 @@
+{
+  "why": "People need to try different ways of adapting a model without reformatting all their examples for each experiment. LLaMA-Factory separates the source data, formatting and training choices.",
+  "start": "Two offices record support tickets in different forms. One writes the customer’s question in the first column. Another labels its fields ‘asked’ and ‘replied.’ You want to teach a new clerk from both files.",
+  "change": "Copy the speaker and their words onto a common card. Write ‘Visitor: When do you open?’ on one line and ‘Clerk: Nine’ on the next. A different clerk may need another layout, but you can start from the same card and change how it is printed.",
+  "idea": "LLaMA-Factory helps prepare examples in the form a chosen model expects while letting people change how it is trained. A reusable pattern for arranging the question and reply is called a template.",
+  "question": "If a second model needs a different marker for the clerk’s reply, do you need a new answer about opening hours?",
+  "answer": "No. The opening time still comes from the original ticket. Change the marker that tells the model whose words it is reading.",
+  "visual": [
+    "Different ticket forms",
+    "One speaker per line",
+    "Format for new clerk"
+  ],
+  "finding": "The authors built a system that lets those parts be configured separately and compared several training methods. In their 7-billion-setting test, compressed QLoRA used 7.52 gigabytes versus 16.32 for LoRA, while LoRA processed more text per second.",
+  "limit": "The numbers belong to the models, batch settings and machine tested. A lower memory requirement can still take longer to process the same material.",
+  "evidence": "paper-3",
+  "cues": [
+    "When is the speaker label added?",
+    "Which training recipe gets the same data?",
+    "What gets checked after the model is trained?",
+    "At which budget does LoRA start fitting?"
+  ]
+}

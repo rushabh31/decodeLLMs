@@ -1,8 +1,8 @@
 export default {
-  heading:'Try removing the space between manuals',
-  text:"Two toy manuals share an eight-slot batch row length. The blue manual has variable length and the violet manual has five tokens. Change the blue length and compare work with and without padding.\n\nStart with a four-token blue manual and count how many blue blanks would be needed to reach eight positions. The violet manual keeps its five tokens in every state, so three of its blanks are always removable. Move the control to a longer blue manual. The padded layout stays rectangular while the length of the packed layout changes.",
+  heading:"How many blank slots can we remove?",
+  text:"Each toy manual gets eight slots when you make both rows the same size. The purple manual uses five and the blue manual starts with four. The other seven slots are empty. Pack the real text into nine slots, then lengthen the blue manual to see how much space remains to save.",
   figure:{
-    label:'Blue manual tokens',alt:'The upper batch rows stay fixed in length. The packed lower row shrinks or grows while retaining a boundary.',note:'Packing these toy sequences uses one buffer with separate attention regions.',
+    label:'Blue manual tokens',alt:"The padded matrix stays at sixteen slots while the packed length changes.",note:"The buffer stores separate attention boundaries for the two manuals.",
     min:2,max:8,step:2,value:4,h:270,
     draw(v,{text,rect,line}){
       let art=text(320,31,'Padded batch · 16 slots',24);
@@ -17,5 +17,5 @@ export default {
     },
     readout(v){return 'Packing keeps '+v+' blue tokens and 5 violet tokens. It removes '+(11-v)+' empty slots and leaves the attention boundary intact.';}
   },
-  after:"The model embeds only the real tokens. Boundary information and per-sequence positions preserve the results that separate processing would produce.\n\nLook for the boundary line to move when the blue length changes. It protects the same separation even though the second manual now starts at a different physical location in the packed array. The attention for each manual still belongs to that manual."
+  after:"At four blue and five purple words, all nine real words fit in the packed record. Making the blue manual longer uses more actual slots, but the system still keeps the two manuals separate."
 };

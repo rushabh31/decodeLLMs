@@ -1,0 +1,25 @@
+{
+  "title": "How does one decoder learn a second job?",
+  "kind": "transfer",
+  "labels": [
+    "Book prefix",
+    "Causal decoder",
+    "Labeled pair",
+    "Decoder + head"
+  ],
+  "details": [
+    "The train left before",
+    "Learns from noon",
+    "Same morning service",
+    "Scores entailment"
+  ],
+  "caption": "The invented train story supplies the observed next token. The arrow between decoders carries the learned weights. The tuned decoder receives a separate labeled pair, whose end state goes to the classifier.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 4,
+  "bridge": "reuse weights"
+}

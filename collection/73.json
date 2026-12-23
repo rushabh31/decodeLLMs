@@ -4,12 +4,12 @@
   "title": "Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering",
   "authors": "Tal Ridnik et al.",
   "concept": "Test-guided generation",
-  "headline": "How Can Tests Steer a Program Draft?",
+  "headline": "Can one well-chosen test reveal a hidden mistake?",
   "sections": [
     [
       "Turn a problem into checks first",
-      "AlphaCodium begins by asking a language model to summarize the task, analyze the public examples, and identify possible approaches. For a word-count problem, the reflection might ask whether capitalization is ignored. Writing down the answer before generating code gives the model a specific requirement to revisit if a later draft fails. The authors call the broader arrangement a flow.\nA problem reflection is a short restatement of the requirements with uncertainties made explicit. For a word-count task, ask whether the same letters in different cases count as one word and whether repeated words are counted once or at every occurrence.\nThe public examples can settle some questions. If “Tea tea” gives one distinct word, the case rule is partly supported. If the examples never use capital letters, the model has to read the statement more carefully or mark the assumption before writing code. The reflection is useful when it points to something you can verify in a later test.",
-      "The reflection is a draft interpretation. A claim in it should still match the original statement.",
+      "Restate the rule before writing code. The first 7 counts, the 0 counts and the last 7 is already represented. The answer is two. A published example such as 123 would leave the important word “different” untested.",
+      "Restating the task can reveal the difference between counting items and counting kinds.",
       "flow",
       [
         "Statement",
@@ -17,15 +17,15 @@
         "Checklist"
       ],
       [
-        "Read the problem before choosing an implementation strategy or writing code.",
-        "Record the constraints and expected behavior on the supplied examples.",
-        "Use those observations to check the first candidate's assumptions."
+        "Read the problem.",
+        "Explain in your own words what counts.",
+        "Write down what a solution must do."
       ]
     ],
     [
       "Try several approaches before choosing one",
-      "A program may work through a simple list of all items or a faster indexed structure. A candidate approach should fit both the requested behavior and the allowed input sizes. AlphaCodium asks for possible solutions and ranks them before writing a candidate program. This keeps a promising alternative available when the first plan repeatedly fails its tests.\nThe program’s algorithm is the procedure it follows to solve the task. One plan could compare each word with the preceding words, while another keeps a set of words seen so far. A set stores distinct values, which can make repeated-word checks simpler when the input is large.\nRanking plans gives one proposal the first implementation attempt without removing alternatives. For example, a plan that sorts the words before counting may be fine for the number of distinct words, but it destroys the original order if the task asks which word repeats first. The choice depends on the exact requirement.",
-      "The point of alternatives is to preserve different strategies, rather than spend every attempt polishing one bad assumption.",
+      "One solution keeps a list and adds a digit only the first time it appears. Another puts a tick beside each digit on a chart from 0 to 9 and counts the ticks. Both can solve the problem. Thinking through each gives the writer another approach if the first attempt fails.",
+      "If two methods always agree on your examples, those examples won’t help you choose.",
       "fork",
       [
         "Problem",
@@ -33,15 +33,15 @@
         "Approach B"
       ],
       [
-        "Suggest several candidate algorithms for the same described task.",
-        "Check the stated constraints before ranking the possible algorithms.",
-        "Generate code from a selected approach and keep alternatives available."
+        "Start with the same problem.",
+        "Try counting all items.",
+        "Try counting each different kind once."
       ]
     ],
     [
       "Use failing examples as concrete feedback",
-      "The flow runs the candidate on public tests and uses failures to inform revisions. After the candidate passes those tests, it can try additional tests proposed by the model. An extra one-item input may reveal a boundary case absent from the examples. Re-running old tests after a change helps detect a revision that fixes one case at the expense of another.\nA failing test is more useful when it shows the input, the predicted output, and the expected output. If a candidate returns two for “Tea tea” and the task expects one, the gap points to normalization. Converting both strings to the same case before storing them can address that failure.\nAfter the change, a test for two genuinely different words should still pass. Keeping earlier examples in the loop helps expose a revision that makes too broad a change. A generated test can supply a new angle on the specification, provided its expected result is independently checked.",
-      "A generated test can contain an incorrect expected answer. Public tests stay valuable as stronger anchors.",
+      "Run the draft on the published tests. Next try a new case with a repeated digit. Check the proposed answer yourself, since the writer can also invent a bad test. After the repair, rerun the tests that passed earlier. They help detect a change that fixes one case by breaking another.",
+      "The repeat in 112 makes the two rules disagree. A repair should still work on 123 too.",
       "loop",
       [
         "Run draft",
@@ -49,15 +49,15 @@
         "Revise"
       ],
       [
-        "Execute a candidate using the problem's public examples first.",
-        "Compare actual and expected output to locate a visible mistake.",
-        "Revise the program and retain support from earlier tests."
+        "Both rules give three for 123.",
+        "Counting all three digits fails on 112.",
+        "Count just 1 and 2 to get the expected answer."
       ]
     ],
     [
       "Keep enough structure to use intermediate answers",
-      "The flow asks the model to return structured outputs for some stages. A candidate test can carry separate fields for the input, expected output, and rationale. The surrounding program uses those fields to execute and interpret the test. The paper discusses practical format choice, including the ease of placing multiline code in YAML compared with the escaping that JSON may require.\nStructured output means storing the parts of a model response in predictable fields. A test record can keep “112” separate from the expected result two and from the explanation that there are digits one and two. A tool can then pass the input to the candidate and compare results without trying to scrape values from a paragraph.\nA consistent format also helps later model calls. A parent step can say exactly which test failed and capture the actual and expected outputs. The surrounding pipeline still needs to check whether fields are valid and whether their contents reflect the task.",
-      "Structure helps the pipeline use model outputs as data. It does not certify that the values inside those fields are correct.",
+      "Keep the input, expected output and rationale of a generated test in structured fields. The program needs exact input/output data to execute it, while the rationale tells a repair step what constraint the case is intended to probe. The article discusses YAML for cases where multiline code would require more escaping in JSON.",
+      "The intermediate structures are usable inputs to the next stage, not just free-form commentary.",
       "stack",
       [
         "Reflection",
@@ -65,17 +65,17 @@
         "Candidate"
       ],
       [
-        "Store test inputs and answers in fields the runner can read.",
-        "Keep the reason for a test available during later repair.",
-        "Validate the field values against the original problem when possible."
+        "Separate a proposed test’s actual input.",
+        "Record its expected output independently.",
+        "Explain which part of the task the case checks."
       ],
       6,
       "§4, Figure 3"
     ],
     [
       "Use test anchors to avoid circular repair",
-      "A generated test may be useful when it catches a real missed case, but dangerous when its expected answer is unreliable. The flow accumulates successful tests as anchors while iterating, and it checks that an edit does not discard earlier behavior. When a disagreement appears, the system can consider whether the new test or the candidate code caused it.\nAn anchor is a passing earlier test reused as a condition on later changes. The first anchors come from known public tests. As additional valid cases pass, they can preserve other requirements, such as counting duplicates correctly while still handling empty input.\nA generated case can be misleading even when it fills every expected field. If it demands an incorrect result, a candidate change might satisfy that new test and fail an existing anchor. The failed anchor gives the system evidence against accepting the repair as it stands, even though another generated test could share the same mistaken assumption.",
-      "The protected tests give repeated repair a reference point. They stop the most recent test from becoming the only definition of success.",
+      "When a generated expected answer is wrong, following it can break valid behavior. AlphaCodium accumulates previously passed tests as anchors. If a proposed edit satisfies a new expected count but breaks a trusted repeated-digit test, the disagreement calls for checking the new test rather than accepting the change automatically.",
+      "An anchor keeps the revision accountable to established behavior.",
       "route",
       [
         "Public check",
@@ -83,17 +83,17 @@
         "Repair"
       ],
       [
-        "Start from examples whose expected outputs are part of the problem.",
-        "Add one generated case to challenge the program's current assumptions.",
-        "Preserve earlier checks while deciding what caused a new mismatch."
+        "Carry forward the tests that already pass.",
+        "Check whether the proposed repair still meets those expectations.",
+        "Reject a regression and inspect the conflicting generated case."
       ],
       6,
       "§4, Iterate on AI-generated tests"
     ],
     [
       "Compare a flow with direct prompting",
-      "On the CodeContests validation set with GPT-4, the direct prompting recipe achieves 19% pass at five and AlphaCodium reaches 44%. On the test set the figures are 12% and 29%. Pass at five credits a problem when at least one of up to five evaluated solutions passes. The flow can use more model calls and execution than the direct baseline.\nRead pass@5 as a per-problem test over a small collection of candidate solutions. If any one candidate passes, that problem counts as solved. The reported rates are the share of problems that meet this condition, with the same named model used inside the compared prompting and flow configurations.\nThe flow can reconsider code after failures, extract additional requirements, and try generated checks. Direct prompting makes fewer of these intermediate decisions. The results show the effect of the full recipe under this evaluation, while explaining the gain from an individual component would require changing that component alone.",
-      "The comparison measures the full recipe, which includes reflection, candidate choice, and test feedback. It does not isolate any single stage.",
+      "With GPT-4 on the validation split, direct prompting reaches 19% pass at five and AlphaCodium 44%. On the held-out test split, the pair is 12% and 29%. The procedure can use additional model calls and executed feedback to build each submitted solution. Pass at five counts whether at least one candidate passes the hidden suite.",
+      "Table 1 compares the tested recipes and shows the validation and test results separately.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "Flow test"
       ],
       [
-        "GPT-4 using the direct prompt reaches 19% on validation.",
-        "GPT-4 with AlphaCodium reaches 44% on CodeContests validation.",
-        "The same flow reaches 29% on the separate test split."
+        "Direct prompting reaches 19% pass at five on validation.",
+        "AlphaCodium reaches 44% on the same validation split.",
+        "AlphaCodium reaches 29% on test, where direct prompting gave 12%."
       ],
       7,
       "§5.1, Table 1"
     ],
     [
       "Compare methods only after checking the budget",
-      "The paper compares its system with previously reported methods, including AlphaCode. Those systems differ in training, sample budgets, and selection. A method that draws 100,000 candidates and submits ten is solving a different resource problem from one evaluated at five generated answers. The figures can show useful performance under each recipe, while a fair efficiency comparison needs aligned budgets.\nKeep track of generated candidates, model calls, executed tests, and final submissions separately. One candidate in AlphaCodium can require several calls for reflection, generation, and repair. In a larger sampling method, many programs can be generated cheaply and most are screened before final submission.\nQuality depends on which candidate ultimately passes. Efficiency depends on the cost of reaching it. The reported comparisons can motivate a tradeoff between selection breadth and deliberate revision without assuming equivalent training data, search, or evaluation effort.",
-      "The benchmark also relies on execution, timing, tolerance, and output conventions. Small differences there can change the measured answer.",
+      "AlphaCode and AlphaCodium use different candidate and submission budgets. One can sample tens of thousands and filter down to ten, while the other evaluates a flow at five submitted answers. Their measured solve rates show outcomes of different recipes, with total generation and execution costs needed for a compute-matched comparison.",
+      "Table 2 provides context from earlier systems. Count the work before comparing efficiency.",
       "fork",
       [
         "Benchmark",
@@ -126,9 +126,9 @@
         "Many draws"
       ],
       [
-        "Check which dataset split and scoring rule produced each result.",
-        "Distinguish calls for reflection and testing from submitted solutions.",
-        "Align the compute budget before drawing a conclusion about efficiency."
+        "Keep the compared model and prompt setup in view.",
+        "Record generation, execution and submission budgets.",
+        "Read the solve rates alongside those different costs."
       ],
       7,
       "§5.2, Table 2"
@@ -151,32 +151,32 @@
       "29%"
     ]
   ],
-  "intro": "A contest problem has a few examples, but the edge cases are easy to miss. Can drafting and testing in several steps improve the final program?\nFor a distinct-word counter, one test with all different words cannot tell whether a program tracks uniqueness or just counts the list. A candidate becomes easier to assess once the model proposes an input where those approaches give different outputs.",
+  "intro": "Replace the beads with the digits in 707. We want the number of different digits. A coding assistant can try several solutions, but how can it tell which tests to trust?",
   "aside": [
-    "Interpret a ratio alongside points",
-    "Moving from 19% to 44% is a gain of 25 percentage points. Dividing 44 by 19 gives about 2.3, which is the relative factor reported for validation."
+    "How does 19% to 44% translate to points and ratio?",
+    "Validation rises by 25 percentage points. The ratio 44 ÷ 19 is about 2.3. These two summaries describe the same result and answer different questions about its size."
   ],
-  "takeaway": "AlphaCodium uses reflection and repeated execution feedback to improve a code answer before final evaluation.",
+  "takeaway": "Choose a test that makes two plausible rules disagree, check its answer by hand and rerun old tests after a repair.",
   "everyday": [
-    "How do you adjust a new cake recipe?",
-    "You begin with a recipe's measurements, try a small test cake, and change one thing after tasting it.",
-    "Keep the checks that already worked while trying a new case, like revising code against public and generated tests."
+    "Can a proofreader test a rule rather than just read the first example?",
+    "A rule about counting distinct symbols appears to work on a string with no repeats.",
+    "Adding a repeated symbol tests the hidden assumption. Old approved examples remain in the check list when the author revises."
   ],
   "tile": [
     "loop",
     [
-      "Bake",
-      "Taste",
+      "Rule",
+      "Test",
       "Revise"
     ],
     [
-      "Bake a test cake",
-      "Notice what went wrong",
-      "Revise and keep earlier checks"
+      "Read the rule for duplicates",
+      "Test a case with repeated digits",
+      "Preserve the earlier checks"
     ]
   ],
   "check": [
-    "A model-generated test claims the expected count is three, but the written problem implies two. Should the code be changed just to pass that new test?",
-    "Recheck the test against the statement and public examples first. A generated expected output is a hypothesis. Changing correct code to satisfy it can introduce a new error.\nTry performing the computation by hand on the disputed input or asking a different trusted implementation. If two is supported by the statement, keep that behavior and repair or discard the generated test before using it again."
+    "Your program passes the supplied examples and fails a test the AI invented. Should you immediately change the program?",
+    "First solve the new example yourself. The AI may have written the wrong expected answer. If the test is sound, repair the code and check both old and new examples."
   ]
 }

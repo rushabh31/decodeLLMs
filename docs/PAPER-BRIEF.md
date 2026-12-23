@@ -16,6 +16,34 @@ Use this worksheet with [the design system](DESIGN-SYSTEM.md). Complete the reas
 - Which missing operation does it reveal? Describe how your original example and redraw let the reader test it. Record the matching control label and the comparison note in `research/visual-readings.json`.
 - Compare the exercise to the primary source. Preserve its distinctions and label any invented values. Keep borrowed artwork out of the guide.
 
+## First lesson
+
+Write a record in `beginner/<id>.json`. Read it aloud before adding any terminology to the main lesson.
+
+- `why` asks a question a fifteen-year-old can understand before hearing the name of the method. Explain why the problem matters.
+- `start` gives a familiar problem and every clue a new reader will need.
+- `change` walks through one choice or calculation. Keep the same people, objects and units.
+- `idea` names the concept and connects the example to what the authors did. Explain any limit that could mislead the reader.
+- `visual` contains three labels in that order, each at most 23 characters. Give each one a concrete detail the reader can find in the matching paragraph.
+- `question` changes one condition and ends in a question mark. The reader should be able to predict the effect without outside knowledge.
+- `answer` gives a reason. Introduce no new prerequisites in the reveal.
+- `finding` describes what the authors actually did and what happened. Give units, the comparison and a sense of whether a higher number helps. For a proposal or survey, state its contribution without implying a new experiment.
+- `limit` names one thing the result cannot settle. Keep the imagined example separate from the reported finding.
+- `evidence` points to the specific supporting step or deeper section, such as `step-12` in the Transformer guide. Check that the reader can find the result there.
+- `cues` supplies one short handwritten prompt per main illustration in order. Use at most 55 characters. Ask the reader to track something visible, even with motion paused. “Compare 26.36 with the tallest bar” gives someone a place to start.
+
+Read only this opening. Can you explain the problem, the paper’s idea, what counted as success and what remains uncertain? If any answer requires a formula or a second article, try again with an everyday decision. Check that the reader can also get back to this explanation from the evidence.
+
+For recurring terms, [the glossary](../src/terms.json) stores the preferred name, alternative spellings separated by a vertical bar and a short explanation. Test each spelling in context. The same word can mean different things in two papers. Keep the explanation in the main text understandable even if the reader never opens the note.
+
+Then take the reader from the example to the first animated figure in `intro`. Explain what each unfamiliar term does when you introduce it. State what the control changes, what stays fixed and how to interpret one setting. If the numbers change between illustrations, show where the new numbers came from.
+
+## Overview diagram after the walkthrough
+
+- Give each path a start, destination and meaning. Which arrows carry data, which transfer learned weights and which return to an earlier operation?
+- Record the one-based source sheet or essay section. Write a caption identifying the simplifications. Use [the architecture specification](ARCHITECTURE.md) for the drawing.
+- Map each label to the exact guide section that explains it. Trace one complete route in words, then test it on a narrow screen and by keyboard.
+
 ## Storyboard
 
 | Moment | What the reader sees | What changes or stays fixed | What the reader should infer |

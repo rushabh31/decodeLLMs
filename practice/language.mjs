@@ -1,122 +1,122 @@
 export default [
   {
-    id:'attention',topic:2,heading:'Does the biggest attention weight always contribute the most?',
-    text:'Give one attention head three places to read from. Suppose it assigns them 60%, 30% and 10% of its attention. Look at just one coordinate of the information each place sends. The values in that coordinate are 1, 4 and 2. Which place will contribute the largest number?\nRead down each column. The first row shows each percentage as a fraction. For example, 60 ÷ 100 gives 0.6. Multiply each fraction by the value beneath it.',
+    id:'attention',topic:2,heading:"What can a smaller share carry?",
+    text:"Compare three invented input positions in one head. The first gets the greatest share, 60%. The second receives half as much, 30%, but its first value coordinate is 4, while the first position’s coordinate is 1. Predict the larger contribution and then multiply down the columns.",
     figure:{kind:'grid',label:'Contributions to one coordinate',names:['Place A','Place B','Place C'],rows:['Share','Value','Product'],
       frames:[[[0.6,0.3,0.1],[null,null,null],[null,null,null]],[[0.6,0.3,0.1],[1,4,2],[null,null,null]],[[0.6,0.3,0.1],[1,4,2],[0.6,1.2,0.2]]],
-      captions:['A receives the largest share of attention, sixty percent.','B carries a value of four, four times as large as the value at A.','Multiplying each value by its share gives B the largest contribution, 1.2.'],
+      captions:["The shares 0.6, 0.3 and 0.1 add to 1. A has the strongest weight.","The first coordinate in B is 4. A supplies 1 and C supplies 2.","B supplies 0.3 × 4 = 1.2. A contributes 0.6 and C contributes 0.2."],
       note:'A small invented head. Each row uses its own units. Read the numbers down a column to follow the multiplication.'},
-    after:'Add the products to get 0.6 + 1.2 + 0.2 = 2. Another coordinate could tell a different story, even with the same percentages. An attention map shows where the head looked. To reconstruct what came back, you also need the values.'
+    after:"Add the contributions and you get 2.0 in this coordinate. A different coordinate can favor a different position with these same weights. To reconstruct the contextual row, you need both the attention shares and the values."
   },
   {
-    id:'bert',topic:4,heading:'Should the reader point to a word or abstain?',
-    text:'The passage says “Mira boarded the train at York.” The question asks where Mira got off. York is a place name and an easy span to select. But the passage gives only the departure station. Imagine a reader that assigns the best text span a score of 7 and the special no-answer position a score of 9.',
+    id:'bert',topic:4,heading:"When is York a good answer?",
+    text:"The passage says “Mira boarded the train at York.” Begin with “Where did Mira get off?” York is the best available location span, with a toy score of 7. Now include the no-answer choice, scored at 9. Finally switch the question from getting off to boarding.",
     figure:{kind:'bars',label:'Candidate answer scores',names:['York','No answer'],frames:[[7,0],[7,9],[11,9]],
-      captions:['Among the words in the passage, York wins with a score of 7.','Include the no-answer choice. Its 9 beats 7, so with a zero threshold the reader abstains.','Ask where Mira boarded instead. The new score of 11 for York beats 9.'],
+      captions:["York leads among passage spans, with score 7.","At a zero threshold, no-answer wins 9 to 7. The text supplies only a departure location.","Asking where Mira boarded raises the span score to 11, enough to beat no-answer."],
       note:'Illustrative scores, with the second option hidden as zero in the first step. The threshold can be tuned on development examples.'},
-    after:'A two-point lead means different things depending on which option leads. Always write the subtraction in the same order. Here the no-answer score minus the best span score moves from +2 to −2 when the question changes.'
+    after:"Keep the subtraction in one direction to interpret the threshold. No-answer minus best span is +2 for the unsupported question and −2 when the question asks about the stated boarding location."
   },
   {
-    id:'elmo',topic:2,heading:'How does a task choose a blend of layers?',
-    text:'Imagine two layers describing the same word. One coordinate is 2 in the lower layer and 6 in the higher one. A task learns how much of each layer to keep. Hold the overall scale at one and shift the blend toward the higher layer.',
+    id:'elmo',topic:2,heading:"How far does the feature move toward the upper layer?",
+    text:"For one invented word, the lower layer contributes 2 in a coordinate and the upper layer contributes 6. Start with three of four parts from the lower layer. Then give the upper layer more influence while keeping γ at 1.",
     figure:{kind:'shares',label:'Layer shares out of four parts',names:['Lower','Higher'],frames:[[3,1],[2,2],[1,3]],
-      captions:['Three lower parts and one higher part give (6 + 6) ÷ 4 = 3.','Two parts from each layer give (4 + 12) ÷ 4 = 4.','One lower part and three higher parts give (2 + 18) ÷ 4 = 5.'],
+      captions:["Three lower parts and one upper part give (3 × 2 + 6) ÷ 4 = 3.","Equal shares give (2 × 2 + 2 × 6) ÷ 4 = 4.","With three upper parts, (2 + 3 × 6) ÷ 4 = 5."],
       note:'Two layers stand in for the full set. The strip shows mixing weights, while the captions compute a feature.'},
-    after:'The feature moves toward six as the upper layer gains influence. A different task can learn its own blend while reusing the same underlying language model.'
+    after:"The mixed coordinate approaches 6 as the upper layer gets more of the weight. A different task can choose different proportions while retaining the same underlying language model."
   },
   {
-    id:'elmo',topic:1,heading:'What if the word stays the same but the sentence changes?',
-    text:'Keep the same half-and-half blend. Compare “the bat flew” with “the bat cracked.” Suppose one coordinate responds to living things. Leave its first layer at 2 for both occurrences, then let the second layer read the surrounding words.',
+    id:'elmo',topic:1,heading:"What moves when “bat” stays in place?",
+    text:"Use the same equal blend for “the bat flew” and “the bat cracked.” The invented lower layer returns 2 for both. The top layer supplies a coordinate that is stronger when the surrounding words suggest a living thing.",
     figure:{kind:'grid',label:'A feature for two uses of bat',names:['Flew','Cracked'],rows:['Lower','Higher','Blend'],
       frames:[[[2,2],[null,null],[null,null]],[[2,2],[6,0],[null,null]],[[2,2],[6,0],[4,1]]],
-      captions:['Both occurrences start with the same lower coordinate, 2.','Reading different neighbors gives 6 in the flight sentence and 0 in the other.','The same averaging rule now gives 4 for one occurrence and 1 for the other.'],
+      captions:["The lower coordinate is 2 for both occurrences.","The top layer returns 6 with “flew” and 0 with “cracked.”","Equal weighting now gives (2 + 6) ÷ 2 = 4 or (2 + 0) ÷ 2 = 1."],
       note:'Invented coordinates illustrate context dependence. Real features can distribute a distinction across many coordinates.'},
-    after:'The mixing rule stayed fixed. The numbers supplied to it changed. That distinction explains how one task can use the same learned recipe for every sentence while representing each occurrence differently.'
+    after:"The blend rule stayed fixed. Evidence from the two sentences made its inputs change. Actual language models can represent distinctions in many coordinates at once."
   },
   {
-    id:'glove',topic:1,heading:'Which clue separates two words?',
-    text:'Imagine a small collection where “steam” and “ice” appear equally often. Count how often each appears near “hot” and near “water.” For each clue, divide the steam count by the ice count.',
+    id:'glove',topic:1,heading:"Which clue distinguishes steam from ice?",
+    text:"Give the ice and steam rows the same total count of contexts. Compare “hot” with “water.” For each clue, use those equal denominators to find the ratio of steam’s rate to ice’s rate from the pair counts.",
     figure:{kind:'grid',label:'Context counts and ratios',names:['Hot','Water'],rows:['Steam','Ice','Ratio'],
       frames:[[[12,20],[null,null],[null,null]],[[12,20],[3,20],[null,null]],[[12,20],[3,20],[4,1]]],
-      captions:['Steam appears beside hot twelve times and beside water twenty times.','Ice appears beside hot three times and beside water twenty times.','The ratios are four and one. Hot separates the words even though water is more frequent.'],
+      captions:["The steam row contains 12 observations of hot and 20 of water.","The ice row contains 3 observations of hot and 20 of water.","Hot gives rate ratio 4, while water gives 1. Hot better separates these targets."],
       note:'Invented counts with equal totals allow the raw ratios to stand in for ratios of conditional probabilities.'},
-    after:'A ratio of one means the clue occurs equally often with both targets. That clue can still be useful for recognizing their shared subject. It simply does little to distinguish the pair.'
+    after:"“Water” can help identify a shared subject while saying little about which row you chose. If the row totals differ, divide each cell by its own row total before comparing the two clues."
   },
   {
-    id:'glove',topic:1,heading:'Can a popular word win on counts alone?',
-    text:'Change the collection so steam now has four times as many opportunities to occur near hot. Keep the hot counts at 12 and 3. A fair comparison asks how often each opportunity produces the clue.',
+    id:'glove',topic:1,heading:"What if steam was four times as common?",
+    text:"Hold the counts of “hot” at 12 for steam and 3 for ice. Now give steam 80 observed contexts and ice 20. Which clue would a new observation supply once we account for the different totals?",
     figure:{kind:'grid',label:'Hot per hundred opportunities',names:['Steam','Ice'],rows:['Hits','Chances','Rate %'],
       frames:[[[12,3],[null,null],[null,null]],[[12,3],[80,20],[null,null]],[[12,3],[80,20],[15,15]]],
-      captions:['The raw counts still favor steam by four to one.','Steam had eighty chances to produce the clue and ice had only twenty.','Divide hits by chances. Both conditional rates are fifteen percent.'],
+      captions:["The count comparison still gives 12 to 3.","Read the number of contexts in each row. There are four times as many for steam.","Steam’s 12 ÷ 80 and ice’s 3 ÷ 20 both give 15%."],
       note:'Illustrative context totals. A blank cell means the quantity has yet to be introduced.'},
-    after:'Now the ratio of conditional probabilities is 0.15 ÷ 0.15 = 1. The earlier shortcut depended on equal totals. Checking the denominator first prevents a difference in popularity from masquerading as a difference in meaning.'
+    after:"The conditional ratio is one. A difference in raw counts can come entirely from having more opportunities to see a clue."
   },
   {
-    id:'gpt2',topic:3,heading:'Can the words after a gap change the best guess?',
-    text:'Complete “She picked up the ___ and unlocked the door.” Suppose a model given only the prefix favors “bag” with probability 0.6 over “key” with probability 0.4. To use the ending, try both complete sentences and score how naturally each continues.',
+    id:'gpt2',topic:3,heading:"Can the door ending make “key” beat “bag”?",
+    text:"Fill the gap in “She picked up the ___ and unlocked the door.” The invented next-token predictor favors bag 0.60 to key 0.40 from the left prefix. Insert the candidates in separate prefixes and score the whole rest of the sentence to use evidence from the ending.",
     figure:{kind:'grid',label:'Probability of the whole continuation',names:['Bag','Key'],rows:['First %','Rest %','Joint %'],
       frames:[[[60,40],[null,null],[null,null]],[[60,40],[10,75],[null,null]],[[60,40],[10,75],[6,30]]],
-      captions:['Before seeing the ending, bag leads by twenty percentage points.','The ending has probability 0.10 after bag and 0.75 after key.','Multiply along each path. The key continuation scores 0.30 against 0.06.'],
+      captions:["From the left alone, bag leads 0.60 to 0.40.","The remaining words score 0.10 given bag and 0.75 given key.","Multiply along each path. Bag scores 0.06 and key 0.30."],
       note:'Toy probabilities for two candidate continuations. The second row scores the entire remaining phrase given that choice.'},
-    after:'The reader never saw future words while predicting the missing word. Instead, we compared two completed paths afterward. This costs additional scoring work, but it lets a left-to-right reader use evidence that arrives later.'
+    after:"The right-hand phrase was never visible to the predictor when it scored the gap token. It changes the final ranking through the later conditional probabilities on each completed path."
   },
   {
-    id:'gpt3',topic:5,heading:'Did the examples teach the label convention?',
-    text:'Invent a tiny task that labels a review with a shape. At first, happy reviews map to circles and unhappy reviews to squares. Then swap the labels in the demonstrations and ask about the very same happy review. What should change if the model follows the examples?',
+    id:'gpt3',topic:5,heading:"Would a new label convention change the same answer?",
+    text:"Invent a test for in-context learning. The question always asks for the label of “I loved it.” First show examples pairing praise with circles and complaints with squares. Then reverse the labels without changing anything else. What would a model have to output to pass both?",
     figure:{kind:'tokens',label:'Expected label for “I loved it”',names:['Circle','Square'],frames:[[1,1],[2,3],[3,2]],
-      captions:['Without a convention either shape could name a happy review.','The first demonstrations use circles for praise, so choose circle.','Reverse the convention in the examples. Now square is the expected answer.'],
+      captions:["Without demonstrations, both labels are possible conventions.","The first demonstrations assign praise to circle. The expected answer becomes circle.","After the reversal, square is the expected answer to the same question."],
       note:'Ticks show the answers required by the invented task. This is a proposed test, with no model accuracy implied.'},
-    after:'A system that always answers circle looks perfect on the first happy example. The reversal exposes that shortcut. Repeat with both sentiments and several phrasings to see whether predictions track the demonstrations.'
+    after:"A system that always outputs circle can pass the first trial and fail the second. Try both sentiments and several phrasings to check whether outputs consistently follow the supplied mapping."
   },
   {
-    id:'lora',topic:3,heading:'Where do the trainable numbers go?',
-    text:'Picture a frozen block with four inputs and six outputs. A full update could change all 24 connections. A rank-one adapter first collects the four inputs into a single number, then distributes that number to six outputs.',
+    id:'lora',topic:3,heading:"How does four-by-six become four plus six?",
+    text:"A frozen layer maps four inputs to six outputs. It keeps its original 24 weights. A rank-one branch makes one intermediate number and uses it to compute a correction with six entries. Count the two sets of trainable coefficients.",
     figure:{kind:'tiles',label:'Parameters in two small factors',names:['Collect','Distribute','Total'],
       frames:[[4,0,0],[4,6,0],[4,6,10]],
-      captions:['Four coefficients turn the four input values into one intermediate number.','Six more coefficients carry it to the six outputs.','Add the two groups. The adapter learns ten numbers for this block.'],
+      captions:["The collecting factor has four weights, one per input.","The expanding factor has six weights, one per output.","The rank-one branch trains 4 + 6 = 10 weights."],
       note:'A small rank-one example without biases. The last row summarizes the first two.'},
-    after:'The original 24 numbers are still needed to run the frozen block. What shrank is the set of numbers you train and save separately for a new task.'
+    after:"An adapter for another task stores ten independent values for this invented layer. The frozen 24 still supply the base computation."
   },
   {
-    id:'lora',topic:2,heading:'When does a wider adapter stop saving space?',
-    text:'Keep the same four inputs and six outputs. Add another intermediate channel and you need another four coefficients going in and six coming out. The count grows by ten for every extra channel.',
+    id:'lora',topic:2,heading:"When do the factors cost more than a full update?",
+    text:"Keep the same four inputs and six outputs. Every additional intermediate coordinate needs four coefficients to read the input and six to expand the result. Compare the resulting counts with a direct update of all 24 weights.",
     figure:{kind:'trace',label:'Trainable values as rank increases',names:['Rank 1','Rank 2','Rank 3'],frames:[[10,null,null],[10,20,null],[10,20,30]],
-      captions:['Rank one uses ten trainable values, fewer than the full 24.','Rank two uses twenty, saving four values.','Rank three uses thirty, six more than a direct update would require.'],
+      captions:["Rank one needs 10 entries.","Rank two needs 20, four fewer than an unfactored update.","Rank three needs 30, already six more than the full matrix."],
       note:'Counts for an invented 6 by 4 block. Larger real layers have different break-even ranks.'},
-    after:'A low-rank factorization saves parameters here only while 10 times the rank is below 24. That arithmetic answers a storage question. Choosing a useful rank also requires checking how the adapted model performs.'
+    after:"Here low rank saves entries only for integer ranks below 2.4. Wider layers have other break-even ranks. Validation on the adapted task is needed to tell whether a small rank contains enough useful directions."
   },
   {
-    id:'word2vec',topic:3,heading:'How often does a distant word join the lesson?',
-    text:'Take “a small dog chased the ball” and focus on dog. The words chased, the and ball sit one, two and three places to its right. Suppose the training rule chooses a radius of one, two or three with equal probability.',
+    id:'word2vec',topic:3,heading:"How often is “ball” close enough to teach “dog”?",
+    text:"In “a small dog chased the ball,” the three words to the right of “dog” sit one, two and three positions away. Suppose the skip-gram radius is sampled uniformly from 1, 2 and 3. Count how often each right-hand word qualifies across the three possible radii.",
     figure:{kind:'tiles',label:'Inclusions across three radii',names:['Chased','The','Ball'],frames:[[1,0,0],[2,1,0],[3,2,1]],
-      captions:['Radius one reaches chased and stops there.','Radius two reaches chased again and includes the for the first time.','Radius three includes all three. The nearest word appears three times and the farthest once.'],
+      captions:["Radius one includes “chased.”","Radius two includes “chased” again and adds “the.”","Radius three adds “ball.” The counts across the possibilities are 3, 2 and 1."],
       note:'One visit at each possible radius shows the expected proportions over many random draws.'},
-    after:'The word at distance two is eligible in two of three cases. Its chance of joining a training pair is two thirds. A window can favor nearby evidence even when every pair it actually forms gets the same treatment.'
+    after:"The nearest target is always eligible; “the” qualifies two times out of three, and “ball” only once. Varying window width admits more distant contexts without giving them as many training pairs."
   },
   {
-    id:'scaling',topic:8,heading:'How many updates fit under one budget?',
-    text:'Imagine a fixed allowance of 120 compute units. For this exercise each update reads the same number of tokens. A small model costs two units per update, a medium model costs four and a large one costs eight.',
+    id:'scaling',topic:8,heading:"How many updates does a fixed budget actually buy?",
+    text:"Spend 120 invented compute units with the same number of tokens per update. Compare a small model costing two units per update with medium and large models costing four and eight. Compute a fair stopping point for each budget.",
     figure:{kind:'bars',label:'Affordable updates',names:['Small','Medium','Large'],frames:[[60,0,0],[60,30,0],[60,30,15]],
-      captions:['The small model can take 120 ÷ 2 = 60 updates.','Doubling the cost per update leaves the medium model 30 updates.','At eight units each, the large model has time for just 15 updates.'],
+      captions:["At cost two, the small model can train for 60 updates.","The medium model reaches only 30 updates at cost four.","The large model’s eight-unit updates use the budget in 15 steps."],
       note:'Invented costs at a fixed batch size. Rows enter one at a time.'},
-    after:'Judging all three after 60 updates would grant the largest model four times the budget of the smallest. To choose among them, compare their validation losses at the stopping points that the same budget actually buys.'
+    after:"Giving each model 60 updates would give the largest four times the small model’s work. Compare held-out loss at the stopping points allowed by the matching budgets."
   },
   {
-    id:'chinchilla',topic:1,heading:'What can double when total work stays fixed?',
-    text:'Use the rough training cost rule in which work grows with parameter count times training tokens. Hold that product at 120 in tiny invented units. If one model has twelve units of parameters and another has six, how much text can each afford?',
+    id:'chinchilla',topic:1,heading:"Which extra tokens fit the same arithmetic budget?",
+    text:"Keep size times token count fixed at 120 in invented units. Begin with size 12. Then try size 6 and size 3. Divide the same work budget by each size before reading the result.",
     figure:{kind:'grid',label:'Equal-work training plans',names:['Plan A','Plan B','Plan C'],rows:['Size','Tokens','Product'],
       frames:[[[12,6,3],[10,null,null],[120,null,null]],[[12,6,3],[10,20,null],[120,120,null]],[[12,6,3],[10,20,40],[120,120,120]]],
-      captions:['Plan A spends twelve times ten units of work.','Halving size allows twice as many tokens. Six times twenty still gives 120.','Halve size again. Three times forty buys the same product.'],
+      captions:["Size 12 gives room for 10 token units.","At size 6, double that allowance to 20. The product stays 120.","At size 3, another doubling gives 40 token units."],
       note:'The common cost multiplier is omitted because it cancels across these simplified plans.'},
-    after:'There is no loss measurement in the grid. The arithmetic gives comparable candidates to train. Only a separate quality measurement can tell you whether more reading compensated for the smaller model.'
+    after:"Each plan spends comparable arithmetic in this simplified rule. Train and measure each plan at a comparable schedule endpoint to learn whether the smaller model’s extra token visits improve loss."
   },
   {
-    id:'illustrated',topic:6,heading:'Which answer words may the decoder see?',
-    text:'Switch from Spanish to a French example. Train a translator to produce “le chat dort,” meaning “the cat sleeps.” It receives a start symbol followed by earlier answer words. Imagine predicting each next word from a separate row. Mark the information available just before the prediction.',
+    id:'illustrated',topic:6,heading:"What part of the answer can each training row read?",
+    text:"Translate “the cat sleeps” to “le chat dort.” Use the shifted answer sequence as input, beginning with Start. At each decoder row, mark which earlier French positions can affect the prediction under the causal mask.",
     figure:{kind:'grid',label:'Visible answer positions',names:['Start','le','chat'],rows:['le','chat','dort'],
       frames:[[[1,0,0],[null,null,null],[null,null,null]],[[1,0,0],[1,1,0],[null,null,null]],[[1,0,0],[1,1,0],[1,1,1]]],
-      captions:['To predict le, the answer side supplies only the start symbol.','To predict chat, the decoder may use the start symbol and le.','To predict dort, it may now also use chat. No row receives its own answer.'],
+      captions:["To predict “le,” the decoder can read Start.","For “chat,” the prefix now includes Start and “le.”","For “dort,” it also includes “chat.” The row does not have its own target as input."],
       note:'One means available and zero means blocked. Empty rows have yet to be inspected. The source sentence stays available separately.'},
-    after:'During training the computer can evaluate these rows together because the correct earlier words are already known. During translation it must wait for its own choice of le before it can use that choice to produce chat.'
+    after:"Training can score all three rows in one pass because the correct earlier words are supplied and the mask preserves the allowed prefixes. At inference the model has to write “le” before it can use that token for the next guess."
   }
 ]

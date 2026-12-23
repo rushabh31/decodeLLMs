@@ -4,13 +4,13 @@
   "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
   "authors": "Shih-Yang Liu et al.",
   "concept": "Weight decomposition",
-  "headline": "Can an adapter tune length and direction separately?",
-  "intro": "Imagine adapting a model feature as if you were adjusting an arrow. It can point at a new target, grow longer, or both. DoRA gives those two changes separate routes.\nWe will follow a two-number weight column so you can see which part of a model update changes its strength and which part changes what it responds to.",
+  "headline": "What if a model learns the length and direction of a weight separately?",
+  "intro": "DoRA adapts a trained model by splitting one change in its learned numbers into two jobs. One controls how strong the signal is, and the other controls where it points.",
   "sections": [
     [
       "Read a weight column as an arrow",
-      "A weight matrix applies many learned projections. Take one column containing the toy entries 3 and 4. Its length is 5, and its unit direction is [0.6, 0.8], which has length one. Together they recover the column by multiplying the direction by 5. DoRA applies this decomposition column by column to the pretrained weight matrix.\nA weight is a learned number that helps turn earlier signals into later ones. A matrix arranges many such numbers in rows and columns. For a toy layer receiving two features, a column [3, 4] weights the first feature by 3 and the second by 4 when forming one output. Draw the column as an arrow that goes three units right and four units up. The Pythagorean theorem gives its length as the square root of 9 + 16, which is 5.\nDividing each coordinate by 5 reduces the arrow to length one. That is its unit direction. You can recover both coordinates by multiplying that arrow by its length again.",
-      "A column’s direction sets the proportions between its entries. Its magnitude controls their joint scale.",
+      "Start an arrow at zero. Move three units right and four up to place its tip at [3, 4]. Square both distances and add them. The result is 3 × 3 + 4 × 4 = 25, which is 5 × 5. The diagonal length is five. Divide both coordinates by five to get [0.6, 0.8], an arrow of length one pointing the same way. DoRA uses this split for each column in a group of learned numbers. The length is the magnitude, and the one-unit arrow shows direction.",
+      "An arrow can tell you the length of a group of numbers and which way they point.",
       "fork",
       [
         "Column 3, 4",
@@ -18,15 +18,15 @@
         "Unit arrow"
       ],
       [
-        "Use the entries three and four as coordinates of one arrow.",
-        "Compute the arrow’s length as the square root of nine plus sixteen.",
-        "Divide both coordinates by five to get a direction with unit length."
+        "Draw a three-by-four arrow.",
+        "Find its diagonal length of five.",
+        "Divide by five to get a length-one arrow pointing the same way."
       ]
     ],
     [
       "Try two independent changes",
-      "Raise the magnitude from 5 to 10 while holding the direction fixed and the weights become 6 and 8. Rotate the unit direction to [0.8, 0.6] while holding the original length and the weights become 4 and 3. Both movements can be useful, so DoRA learns the magnitude directly and learns a low-rank update for the directional part.\nThe two adjustments answer different questions. Suppose a pair of features is already combined in a useful ratio, but the layer needs a stronger response. Use the same direction [0.6, 0.8] and grow the length. For an input signal [1, 1], doubling the column from [3, 4] to [6, 8] doubles the combined output from 7 to 14.\nRotating the column to [4, 3] instead keeps the response to [1, 1] at 7. It changes the response to [1, 0] from 3 to 4. Making the features count in different proportions is the work of direction.",
-      "The new direction must be normalized before multiplying by the magnitude. Otherwise increasing its raw length would change the final scale twice.",
+      "Keep [0.6, 0.8] pointing the same way and stretch its length to ten. Its tip becomes [6, 8]. Alternatively turn the one-unit arrow toward [0.8, 0.6] while choosing length five. Its tip becomes [4, 3]. DoRA can learn a new length directly. It learns turns using a compact correction made by multiplying two small tables of numbers, known as a low-rank update.",
+      "Strength and direction are two separate controls.",
       "fork",
       [
         "Start 3, 4",
@@ -34,15 +34,15 @@
         "4, 3"
       ],
       [
-        "Begin with a pretrained column whose length is five in this example.",
-        "Double the length along the same bearing to get six and eight.",
-        "Keep the original length while rotating to the new four-three bearing."
+        "Start with the tip at [3, 4].",
+        "Double the length and the tip moves to [6, 8].",
+        "Keep length five and turn to get [4, 3]."
       ]
     ],
     [
       "Reassemble before using the layer",
-      "A low-rank adapter expresses a correction as the product of two smaller matrices. DoRA adds this correction to the original direction’s unnormalized matrix, normalizes each updated column, then applies its learned magnitude. The finished object is an ordinary weight matrix again. This lets a deployment that can store the merged weights run the original style of layer calculation.\nFollow the original [3, 4] column through the adaptation. If the low-rank correction supplies [1, 0], the new raw direction is [4, 4]. Divide it by its own length so it points diagonally with length one. Now multiply by the learned magnitude, which might still be 5. That gives about [3.54, 3.54].\nAn adapter is the small trainable part added to adapt a larger model. Here it changes the direction’s starting numbers, while the magnitude is stored separately. Once training is done, assembling the effective column produces a pair of weight values that an ordinary layer can use directly.",
-      "The trainable factors are small, but normalization and magnitude scaling affect the effective weight. The final difference from the base need not itself have the chosen low rank.",
+      "Add the compact correction to the original numbers. For each updated column, find its new length and divide by it to get back to a length-one arrow. Then multiply by the learned magnitude. The result can be written as an ordinary table of weights, so the original model calculation can use the combined weights at answer time.",
+      "Put each direction back together with its chosen length.",
       "merge",
       [
         "Unit columns",
@@ -50,15 +50,15 @@
         "New weights"
       ],
       [
-        "Add the low-rank correction and normalize each column of the resulting direction matrix.",
-        "Use one learned magnitude value per column to control its final size.",
-        "Multiply each unit column by its corresponding magnitude before applying the layer."
+        "Turn the corrected column into a length-one arrow.",
+        "Multiply by the length learned for that column.",
+        "Use the resulting numbers in the original calculation."
       ]
     ],
     [
       "What the geometry probe measured",
-      "The authors compare relative changes in column magnitudes with changes in direction across layers of full fine-tuning and LoRA. They quantify direction change with cosine similarity, which compares vector bearings. Figure 2 plots the two changes for attention query weights. LoRA often raises both changes together, while full adaptation can show more varied trade-offs. DoRA’s decomposition is designed to broaden those choices.\nCosine similarity is one if two nonzero arrows point exactly in the same direction, even when one is twice as long. A right angle gives zero. This lets the authors track a directional change on its own axis and separately ask how much each column’s length moved. The plotted points sample layers and moments during training, so an observed relationship reflects the particular models and recipes tested. It motivates the split into separate controls without requiring every layer to change in the same pattern.",
-      "The scatter shows associations in selected checkpoints and modules. It motivates a parameterization without proving that one geometric pattern causes higher accuracy.",
+      "The paper probes how the norms and directions of attention-query weights move in LoRA and full adaptation. Cosine similarity describes the directional change while a norm change measures scale. Figure 2 finds more coupled norm and direction adjustments in the tested LoRA cases, and more varied movement under full adaptation.",
+      "The plot motivates separating two measurements that a single weight difference can obscure.",
       "grid",
       [
         "Full tune",
@@ -66,17 +66,17 @@
         "DoRA"
       ],
       [
-        "Inspect magnitudes and bearings after full fine-tuning on the tested task.",
-        "Compare the corresponding settings from the low-rank additive adaptation baseline.",
-        "Observe how separate magnitude and directional changes affect the adapted weight geometry."
+        "Measure the change in column magnitude.",
+        "Measure the change of bearing with cosine similarity.",
+        "Compare these quantities across adaptation methods and layers."
       ],
       4,
       "§4.1, Figure 2"
     ],
     [
       "How the direction is made trainable",
-      "Initializing the low-rank correction at zero and the new magnitudes at the original column norms reproduces the pretrained weights at the start. If a raw updated column is [4, 3], its norm is again 5. A learned magnitude of 7 therefore gives [5.6, 4.2]. The paper’s §4.3 memory-saving approximation treats the norm as a constant during backpropagation to reduce memory overhead.\nTo initialize a converted layer safely, begin with no directional correction and each magnitude set to the length of the original column. That makes normalization and rescaling undo each other at the first forward pass. Later, backpropagation computes which changes could reduce the training loss. The paper tests a memory-saving calculation that uses the current norm in the forward direction but does not propagate a derivative through how that norm changes. This can alter the gradient even though the resulting forward weight still has its intended length.",
-      "The forward pass still evaluates the updated norm. The approximation changes which dependencies contribute to the training gradient.",
+      "Initialize the trainable norm to the old column norm and the correction to zero, so the first forward output reproduces the old weights. Suppose a raw updated vector [4, 3] has length 5. Normalize and multiply by learned magnitude 7 to get [5.6, 4.2]. The reported memory-saving backward pass detaches the norm as a constant while still recomputing it in forward.",
+      "Equation 11 distinguishes forward normalization and its treatment in the backward approximation.",
       "flow",
       [
         "Add ΔW",
@@ -84,17 +84,17 @@
         "Set norm"
       ],
       [
-        "Add a low-rank direction correction to the corresponding frozen pretrained matrix.",
-        "Compute a unit bearing from each corrected column’s current norm.",
-        "Rescale the resulting unit bearing with the explicit learned magnitude parameter."
+        "Build the raw column after adding the low-rank update.",
+        "Normalize [4, 3] to [0.8, 0.6].",
+        "Apply magnitude 7 to obtain [5.6, 4.2]."
       ],
       5,
       "§4.3, Equation 11"
     ],
     [
       "Compare accuracy at similar parameter budgets",
-      "Table 1 averages eight commonsense task accuracies for LLaMA-7B. LoRA scores 74.7% with 0.83% trainable parameters. DoRA scores 78.4% with 0.84%, while half-rank DoRA scores 77.5% with 0.43%. The direction factors and extra column magnitudes jointly determine how many parameters are trained. The baseline figures for these earlier LLaMA models are taken from another study.\nThe trainable percentage uses the whole original model as a common denominator. A comparison of 0.83 and 0.84 percent is therefore a much closer match on number of fitted values than a comparison with all weights updated. The 3.7 percentage-point accuracy difference between 74.7 and 78.4 is an average across the tested reasoning tasks. Look at the selected base models, training data and task mix before treating this aggregate as the performance of every fitted variant.",
-      "Scores are benchmark averages for specified task mixtures and models. They do not measure hardware cost or guarantee gains on new training settings.",
+      "Across eight commonsense tasks on LLaMA-7B, LoRA averages 74.7% with 0.83% trainable parameters. Half-rank DoRA gives 77.5% at 0.43%, and full-rank-setting DoRA gives 78.4% at 0.84%. The trainable count includes factors and the per-column magnitude. The baseline values are taken from the prior study cited in the paper.",
+      "Table 1 records parameter budget and recognition accuracy for the tested tasks.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "DoRA"
       ],
       [
-        "LoRA averaged seventy-four point seven percent across the eight commonsense tasks.",
-        "Half-rank DoRA averaged seventy-seven point five percent with fewer trainable parameters.",
-        "DoRA averaged seventy-eight point four percent at a similar parameter budget to LoRA."
+        "LoRA at 0.83% trainable averages 74.7%.",
+        "Half-rank DoRA at 0.43% averages 77.5%.",
+        "DoRA at 0.84% averages 78.4%."
       ],
       6,
       "§5.1, Table 1"
     ],
     [
       "When might a smaller rank still work?",
-      "The rank controls the flexibility of the direction’s correction. At very low rank, many possible directional changes cannot be expressed through the factors. Independent magnitudes still let the method adjust column scales. Figure 5 compares LoRA and DoRA over several rank settings and shows a wider gap at low ranks in that study. The paper also tries tuning magnitude for more projections than direction.\nA rank-one correction is built from a single shared input direction and a single output direction. Every affected output column can get a different amount of that same input-direction change. Additional rank gives the adapter more independent ways to reshape the full matrix. DoRA’s per-column magnitudes can still vary separately when the directional update is kept small. A comparison at low rank therefore tests whether those extra scales provide useful capacity where a compact matrix correction is constrained.",
-      "Changing which modules receive updates can shift the trade-off between quality, runtime and storage even at the same nominal rank.",
+      "Reducing rank limits which changes the direction adapter can express. Magnitude adaptation still adjusts each column’s scale without asking the low-rank factors to produce a different bearing. The paper compares rank settings and tries allowing some projections to receive scale updates even when they do not receive direction factors.",
+      "Figure 5 displays the reported behavior of different ranks. The tradeoff depends on the target projection and task.",
       "filter",
       [
         "Rank",
@@ -127,19 +127,19 @@
         "Merge"
       ],
       [
-        "Choose the rank controlling the size of the trainable direction factors.",
-        "Decide which matrices get direction updates, magnitude updates, or both types.",
-        "Fold the resulting directions and magnitudes into ordinary weights for use."
+        "Choose the rank of the directional adapter.",
+        "Retain separate per-column scale parameters.",
+        "Compare quality and trainable counts against the selected baseline."
       ],
       8,
       "§5.5, Figure 5"
     ]
   ],
   "aside": [
-    "How do you recover the weight vector?",
-    "A unit direction [0.6, 0.8] times magnitude 5 gives [3, 4]. At magnitude 10 it gives [6, 8]. The new vector points the same way with twice the length."
+    "How do direction and magnitude recover the column?",
+    "The unit direction [0.6, 0.8] times magnitude 5 gives [3, 4]. Times magnitude 10 it gives [6, 8]. The angle is identical, with twice the length."
   ],
-  "takeaway": "DoRA adapts weight magnitude explicitly and uses a low-rank correction to learn weight direction.",
+  "takeaway": "DoRA gives each adapted column of weights one way to change length and another to change direction. It combines both before the model uses them.",
   "evidence": [
     [
       "Measure",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "Can you change a flashlight’s reach without turning it?",
-    "Aim a flashlight at the stair and increase its power. To light the door instead, turn it while leaving the power alone.",
-    "The separate controls correspond to independent magnitude and direction adjustments."
+    "Can you adjust a spotlight’s beam without dimming it?",
+    "First decide where the beam points and how brightly it should shine.",
+    "Moving it toward another display changes direction. Turning up its power changes strength without moving it."
   ],
   "tile": [
     "fork",
@@ -175,13 +175,13 @@
       "Power"
     ],
     [
-      "Start with one beam",
-      "Turn it toward the door",
-      "Change its strength"
+      "Find the original arrow bearing",
+      "Turn it using the direction control",
+      "Change the arrow’s length"
     ]
   ],
   "check": [
-    "A weight column has the correct direction but its length is too small. What can DoRA change on its own?",
-    "It can increase only the learned column magnitude. The normalized direction remains the same, so every coordinate grows by the same factor.\nFor the example unit direction [0.6, 0.8], moving the magnitude from 5 to 7 gives [4.2, 5.6]. Both entries grow by the same factor. If the desired change were [3, 6], keeping the direction fixed could not produce it because the two entries would need different relative changes."
+    "A direction change produces a raw arrow of length 5.66. What if DoRA’s learned length is still five?",
+    "First bring the raw arrow back to length one, then multiply it by five. Its direction is the new one and its finished length is five."
   ]
 }

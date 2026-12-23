@@ -1,0 +1,24 @@
+{
+  "start": "You find an unsigned tile and want to know which of two studios made it. You have just one labeled tile from each studio.",
+  "change": "Compare the new tile’s ridges and curves with both references. If it shares more clues with Reed’s tile, let Reed’s label carry more weight in the decision.",
+  "idea": "A Matching Network learns how to compare examples when it has only a few labeled references. The labeled examples are called the support set. The result is a vote using the labels on those actual references.",
+  "question": "Could replacing Reed’s example with a very different tile change the vote?",
+  "answer": "Yes. The comparisons use the specific tile you supplied. A different reference can make the new one look closer or farther away.",
+  "visual": [
+    "Two signed tiles",
+    "Compare a third tile",
+    "Both cast votes"
+  ],
+  "why": "A school can collect hundreds of pictures of familiar insects. When somebody brings in a newly discovered species, there may be only one labeled picture to compare with.",
+  "finding": "The team built a program that compares a new picture with labeled ones and lets closer matches give stronger votes. When it had one example of each of 20 unfamiliar handwritten characters, it got about 94 in 100 right. An earlier comparison method got 88 in 100.",
+  "limit": "The same method trailed a comparison program on a test that asked it to tell five dog breeds apart.",
+  "evidence": "step-6",
+  "cues": [
+    "Switch tiles to compare their curls.",
+    "Move the new tile and watch the vote move.",
+    "Add a Reed tile and see their votes combine.",
+    "Add one labeled tile to each studio.",
+    "Change the exhibition to swap the names.",
+    "Compare the methods on handwritten characters."
+  ]
+}

@@ -1,10 +1,10 @@
 export default {
-  heading:'Try finding a media clue inside a long prompt',
-  text:"Move the page window in an invented Gemini-style prompt. A physics question uses an earlier picture to define right as positive. Five pages mix images and text, and the final question only makes sense when its diagram is available.\nSlide from one kept page to four. Identify the first point where the image defining a positive direction is actually present. Before that step, the final question is visible but one of the facts it relies on has been discarded by the toy rule.",
+  heading:"How many pages do you need to keep the drawing?",
+  text:"This toy worksheet keeps the newest pages. The question is at the end. The second of five pages carries the diagram defining the positive direction. Expand the kept portion and check when the diagram first joins the final question.",
   figure:{
     label:'Pages retained',min:1,max:5,step:1,value:3,h:238,
-    alt:'A frame around the retained end of the prompt expands to include the reference diagram and then the opening setup.',
-    note:'This is a toy truncation rule that retains the newest pages. The Gemini report does not specify this rule.',
+    alt:"The retained suffix first includes the diagram at four pages and the opening setup at five.",
+    note:"Our example keeps the newest pages. The Gemini team tested a range of questions combining different kinds of material.",
     draw(v,g){
       const labels=['Setup','Diagram','Work','Result','Question'];
       const xs=[78,199,320,441,562], start=5-v;
@@ -22,5 +22,5 @@ export default {
       return 'Retaining '+v+' of five pages. '+(v<4?'The earlier diagram is outside the model input.':v===4?'The diagram with the positive direction is now visible.':'Both the opening setup and the reference diagram are visible.');
     }
   },
-  after:"A larger input window can make a needed visual clue available. Gemini’s evaluation separates context capacity from the model’s success in recovering and applying a clue.\nAt five pages the written setup is visible too. A good answer can combine it with the diagram. If the reply still states the wrong sign, insufficient access is no longer the only explanation you would investigate."
+  after:"Keep the last three pages and page two is missing. Keep four and the arrow comes back into view. Now the writer has the information it needs to choose the sign."
 };

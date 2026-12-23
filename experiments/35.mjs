@@ -1,8 +1,8 @@
 export default {
-  heading:'Try softening a constitutional judgment',
-  text:"Suppose an AI judge compares two replies after reading a privacy principle. Set its raw probability of choosing reply A. The paper’s chain-of-thought variant clamps that value to the range from 40 to 60%.\n\nStart with the raw probability in the middle of the highlighted range. It can be copied straight to the training label. Set the raw choice above 60%. The marker on the top scale continues to move, but the bottom marker stays at the edge of the accepted range. Check the case below 40% to see the same behavior at the other end.",
+  heading:"What changes when a preference target is clamped?",
+  text:"Watch how the toy grader’s choice is written into a training example. At 50%, its stored chance for answer A stays 50%. At 80%, the stored chance is reduced to 60%. Try 20% to find the lower limit. Clamping means keeping the stored chance between 40% and 60%. The grade can still prefer A or B.",
   figure:{
-    label:'Raw preference for A %',alt:'The raw preference marker moves freely and the training label remains inside the shaded 40 to 60 percent zone.',note:'The clamp was studied for the chain-of-thought labeler. It adjusts training labels, not generation probabilities.',
+    label:'Raw preference for A %',alt:"The raw label moves while the training target stays within the 40–60% band.",note:"This operation applies to soft training labels in the paper’s chain-of-thought feedback variant.",
     min:20,max:80,step:10,value:50,h:250,
     draw(v,{text,rect,circle,line}){
       const n=Math.max(40,Math.min(60,v)),x=75,w=490;
@@ -13,5 +13,5 @@ export default {
     },
     readout(v){const n=Math.max(40,Math.min(60,v));return 'The raw '+v+'% preference becomes '+n+'%. '+(n===50?'Neither answer is favored.':n>50?'A remains favored.':'B remains favored.');}
   },
-  after:"Clamping preserves which answer the judge chose and leaves ties unchanged. It makes extreme confidence carry less weight during preference-model training.\n\nThe more likely reply remains the more likely reply after clamping, though several very confident judgments now share the same target. That protects the learner from being asked to reproduce precisely how extreme the judge sounded."
+  after:"At 80% the stored preference is capped at 60%. At 20% it is raised to 40%. This keeps a strong choice from turning into an overly certain teaching signal in the toy display."
 };

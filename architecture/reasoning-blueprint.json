@@ -1,0 +1,24 @@
+{
+  "title": "When does the best-looking move lose at completion?",
+  "kind": "fork",
+  "labels": [
+    "Seating task",
+    "First partial plan",
+    "Second plan",
+    "Expand and check"
+  ],
+  "details": [
+    "Accessible + regular",
+    "0.90 → 0.20",
+    "0.70 → 0.95",
+    "Keep two to find 0.95"
+  ],
+  "caption": "The invented partial estimates favor the first branch. A beam that keeps the second can discover the stronger completed plan using the same proposal model.",
+  "steps": [
+    1,
+    3,
+    3,
+    4
+  ],
+  "page": 8
+}

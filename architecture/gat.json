@@ -1,0 +1,24 @@
+{
+  "title": "Why does Central listen more to North?",
+  "kind": "chain",
+  "labels": [
+    "Mask the graph",
+    "Score valid links",
+    "Normalize scores",
+    "Mix delay clue"
+  ],
+  "details": [
+    "North · West · Central",
+    "2 · 1 · 1",
+    "57.6% · 21.2% · 21.2%",
+    "8 · 2 · 0 → 5.03 min"
+  ],
+  "caption": "East is omitted from this invented layer because it has no direct edge to Central. North’s disruption score gives it a larger share before the minute reports are combined.",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page": 3
+}

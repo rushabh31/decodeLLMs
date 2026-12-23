@@ -4,15 +4,15 @@ export default {
   authors:'Navneet Dalal and Bill Triggs',
   source:'https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf',
   year:2005,
-  intro:'A pedestrian passes a bright shop window while a lamppost throws a long shadow. Can a detector recognize the person by the shape of their edges?',
+  intro:"A lamppost and a walking person may both make tall shapes. Find their brightness edges, keep track of roughly where they occur and see how the detector uses those clues.",
   sections:[
     {
-      heading:'Search small windows for a person',
-      text:"The detector tries the same tall rectangle across a street photo and at several image scales. At each position it describes the arrangement of edges inside the rectangle and gives the whole window a person score. Slide the window from the lamppost to the pedestrian and watch which edges the descriptor would receive.\nImagine placing a person-sized stencil over the picture. Its inside can contain a head and shoulder outline, or only a straight lamppost. Once the box moves, the feature calculation repeats for the new pixels. Trying different image scales lets the same window dimensions cover a nearby pedestrian or a smaller figure in the distance.",
+      heading:"What does the detector score as it slides?",
+      text:"Put a tall viewing window on the street photo. A pole may draw a long straight line inside it. A person can give the window a curved head and shoulders above a different pair of outlines near the ground. The detector records small edge clues and gives the whole window a score for how much it looks like a person. Slide the window and try more than one size so the same method can look for distant and nearby people.",
       figure:{
         h:242,label:'Window center along pavement',min:1,max:5,step:1,value:3,
         alt:'A detection window scans across a stylized street from a lamppost to a pedestrian.',
-        note:'Constructed street scene. The paper’s classifier evaluates every scanned window using the same feature recipe.',
+        note:"Move the rectangle along the street. The checker repeats exactly the same steps inside each rectangle.",
         draw(v,g){
           const {text,rect,circle,path,line}=g, x=100+90*v;
           let out=rect(25,33,589,153,'#edf3fa',12)+rect(276,51,243,91,'#faf3d8',5)+line(31,186,607,186,'#656880',3)+
@@ -24,12 +24,12 @@ export default {
       }
     },
     {
-      heading:'Let neighboring pixels vote',
-      text:"Zoom in where the sleeve meets the background. A **gradient** tells us how quickly brightness rises and in which direction. Subtract the left value from the right to get the horizontal part, and the top from the bottom to get the vertical part. The gradient arrow points across the sleeve edge. A vertical edge can therefore produce a horizontal gradient.\nTry a left pixel of 30 and a right pixel of 70. The horizontal component is 40, so the arrow points right if the vertical difference is zero. The intensity changes left to right across the vertical boundary. Reversing dark and light flips the arrow but preserves the boundary’s orientation.",
+      heading:"Why does a vertical edge point sideways?",
+      text:"At a sleeve edge, set the brightness at the left to 20 and the right to 60. Right minus left gives a change of 40. If the brightness above and below is equal, the up-down change is zero. These two numbers make a **gradient**, an arrow pointing toward brighter pixels. The arrow points across the sleeve edge, even while the edge itself runs up and down. Flip dark and light and the arrow points the other way.",
       figure:{
         h:239,label:'Brightness just right of sleeve',min:20,max:92,step:2,value:74,
         alt:'Three pixels show a left value of 20 and an adjustable right value. The gradient arrow grows as their difference increases.',
-        note:'Toy gray pixels. Hold the vertical difference at zero to isolate the horizontal derivative from §6.2.',
+        note:"Invented pixel values for the centered difference in §6.2. Vertical difference is fixed to zero.",
         draw(v,g){
           const {text,rect,arrow,line}=g;const vals=[20,48,v],delta=v-20;
           let out=text(320,30,'A row through the sleeve edge',24);
@@ -43,15 +43,15 @@ export default {
         },
         readout(v){return v===20?'Both sides are equal. This horizontal gradient is zero.':'The gradient points to the right with magnitude '+(v-20)+'.';}
       },
-      after:'Brightness can rise to either side of the same outline. The default descriptor treats arrows 180 degrees apart as the same orientation.'
+      after:"The paper counts arrows that point in opposite directions as the same outline. That way a dark coat against a bright street gives the same kind of clue as a bright coat against a dark street."
     },
     {
-      heading:'Keep a tally for each small square',
-      text:"Group pixels into 8 × 8 **cells**. Each cell has a nine-column tally, or histogram, spanning a half-turn of gradient directions. A strong gradient casts a larger vote than a weak one. A direction halfway between two bin centers shares its vote equally. This preserves a clue when an edge tilts a few degrees.\nA histogram groups values into bins. Here the values are gradient directions and the votes carry their magnitudes. A sleeve edge tilted slightly toward another direction contributes a little to the next bin. The individual pixels are summarized, while the cell’s position still says where that direction occurred in the window.",
+      heading:"How does one gradient enter a histogram?",
+      text:"Divide the window into 8 × 8-pixel **cells**. Give each cell nine buckets for edge directions across a half turn, or 180°. A strong change in brightness adds more to its bucket. The size of that change is the magnitude of each gradient. A vote at 10° gets split between toy bin centers 0° and 20°, half in each. This soft assignment means a small rotation shifts the balance instead of abruptly switching bins.\nThe histogram keeps how often certain orientations occur in a cell. It leaves out the exact per-pixel positions, while the cell still belongs to a known part of the window.",
       figure:{
         h:228,label:'Gradient angle (degrees)',min:0,max:20,step:1,value:10,
         alt:'A six-unit vote moves between two neighboring illustrative bins as a gradient angle changes.',
-        note:'Toy voting between bin centers at 0° and 20°. The full descriptor also distributes each vote across neighboring cells according to pixel position.',
+        note:"Invented orientation interpolation. The full method also spreads votes across cells according to pixel position.",
         draw(v,g){
           const {text,line,rect,arrow}=g,a=v*Math.PI/180,b=6*v/20;
           let out=text(131,32,'Pixel’s gradient',23)+arrow(85,130,85+104*Math.cos(a),130-104*Math.sin(a),'#235cb4',5)+
@@ -66,12 +66,12 @@ export default {
       }
     },
     {
-      heading:'Compare the sleeve with nearby edges',
-      text:"The same outline may look stronger in sun than shade. The detector groups four cells into a **block** and divides their histogram entries by a common measure of block strength. Two tallies of 3 and 4 have length 5 and become 0.6 and 0.8. Doubling both becomes 6 and 8, with length 10 and the same normalized pair.\nThe normalization divides by the length of the full block vector, calculated by squaring all entries, summing, and taking the square root. For two example entries, 3² + 4² = 25 and √25 = 5. Comparing the ratios preserves the pattern of directions without letting brightness contrast alone double the descriptor.",
+      heading:"What if the same sleeve is brighter?",
+      text:"Take a block containing four cells and line up their direction tallies as one row of numbers. In the toy, only two entries are active, 3 and 4. Their L2 length is √(3² + 4²) = 5, so the normalized row begins [0.6, 0.8]. Double both magnitudes and [6, 8] has length 10, giving the same row. A shadow that only changes one entry could still change it.\nOverlapping blocks see the sleeve alongside different neighbors. One cell can contribute several times, normalized against different surrounding contrast.",
       figure:{
         h:215,label:'Contrast multiplier',min:1,max:5,step:1,value:2,
         alt:'Raw tallies grow together as overall contrast rises while their normalized values stay at 0.6 and 0.8.',
-        note:'Toy L2 normalization before the paper’s clipping stage. All other block entries are set to zero here.',
+        note:"Invented L2 example before clipping. The remaining block entries are zero.",
         draw(v,g){
           const {text,rect,arrow}=g;
           let out=text(143,34,'Raw tallies',24)+text(499,34,'After L2 scaling',24)+arrow(283,109,361,109,'#6141c8',3);
@@ -84,16 +84,16 @@ export default {
         },
         readout(v){return (3*v)+' and '+(4*v)+' have length '+(5*v)+'. After division the pair stays 0.60 and 0.80.';}
       },
-      after:'Neighboring blocks overlap. The same sleeve cell contributes several times, each time scaled relative to a slightly different neighborhood.',
-      aside:{title:'Why normalize twice?',formula:'L2-Hys = L2 scale → clip at 0.2 → L2 scale again',body:'Clipping limits how much one strong entry can control the block. Scaling again gives the clipped vector a consistent length. A small constant keeps near-empty blocks numerically well behaved.',ref:'§6.4 · PDF p. 6'}
+      after:"Normalizing by block helps reduce contrast changes that act together across the block.",
+      aside:{title:'Why normalize twice?',formula:'L2-Hys = L2 scale → clip at 0.2 → L2 scale again',body:"L2-Hys normalizes, clips large coordinates, then normalizes again. A small constant handles near-empty blocks.",ref:'§6.4 · PDF p. 6'}
     },
     {
-      heading:'Score the arrangement, then merge duplicate windows',
-      text:"A 64 × 128 window contains 8 × 16 cells. Four-cell blocks advance one cell at a time, giving 7 × 15 blocks. Each block contributes 4 × 9 numbers, for 3,780 in all. A linear **support vector machine**, or SVM, learns one weight per input number and a bias from person and background windows. At test time it multiplies each feature by its weight and adds the results.\nConcatenating the features means listing them in a fixed order from the top of the window to its bottom. That allows the classifier to treat an edge near the shoulders differently from the same edge near the pavement. After scoring overlapping windows, suppression can prevent several nearby positions from being reported as separate people.",
+      heading:"What does the classifier receive?",
+      text:"A 64 × 128 window gives 8 × 16 cells. Each block covers two by two and steps one cell at a time, giving 7 × 15 = 105 blocks. There are 4 × 9 = 36 entries per block and 105 × 36 = 3,780 in the descriptor. Arrange them in fixed spatial order so a shoulder clue has different coordinates from the same edge near the pavement.\nA linear SVM learns weights and a bias from people and background. Apply them to each window to score it, then suppress strongly overlapping duplicates.",
       figure:{
         h:222,label:'Contour evidence (tenths)',min:0,max:10,step:1,value:7,
         alt:'A toy person classifier combines contour evidence, a fixed interior-edge penalty and a bias.',
-        note:'Constructed score using only two entries. The real detector learns thousands of weights and can trade false alarms against misses by changing its threshold.',
+        note:"Invented two-coordinate score showing the role of a learned classifier. The paper’s standard descriptor has 3,780 entries.",
         draw(v,g){
           const {text,rect,line}=g;const n=v/10-.40,c=n>=-1e-8?'#00796e':'#ba3863';
           return text(320,31,'Person-window score',24)+rect(45,62,550,46,'#f2eff8',8)+
@@ -102,15 +102,15 @@ export default {
         },
         readout(v){const n=(v-4)/10;return 'Score '+n.toFixed(2)+'. '+(v>=4?'At or above zero in the toy detector.':'Below zero in the toy detector.');}
       },
-      after:'A high score keeps a candidate window. When several high-scoring rectangles cover the same pedestrian, suppression keeps the stronger one and removes nearby duplicates.'
+      after:"The threshold controls which candidates reach suppression. Nearby windows on one person can be merged to avoid duplicate reports."
     },
     {
-      heading:'Measure mistakes at the same false-alarm rate',
-      text:"The authors used misses and **false positives per window** to compare detectors. Their MIT test set contained 200 pedestrian images, mostly front or back. HOG nearly separated those pedestrians from background. INRIA’s harder set included more varied street photos. Figure 3 reports at least an order-of-magnitude reduction in false positives per window for HOG on INRIA against the compared alternatives at comparable miss rates. Switch the derivative setting below and notice what happens to misses when the false-alarm rate stays fixed.\nA miss is a labeled pedestrian the detector does not return. A false positive is a scanned background window that crosses the detector’s threshold. Compare detectors at the same false-alarm rate because simply raising the threshold can reduce background alerts and increase misses. The curve lets you see what one method gains at a fixed cost in the other error.",
+      heading:"How should we compare false alarms and misses?",
+      text:"The MIT test had 200 pedestrian images, mostly front and back views. HOG nearly separated the people from background there. INRIA was more varied. On its test in Figure 3, HOG reduces false positives per scanned window by at least an order of magnitude versus the alternatives at comparable miss rates.\nAt exactly 10⁻⁴ false positives per window in a derivative experiment, blurring reduces recall from 89% to 80%. That is nine more misses per hundred labeled people at the measured rates. The same false-alarm rate makes those two recall results comparable in this test.",
       figure:{
         h:244,label:'Derivative setting',min:1,max:2,step:1,value:1,
         alt:'Changing the derivative setting selects a measured pedestrian miss rate and changes the size of the missed share.',
-        note:'INRIA derivative-scale experiment, §6.2 and Figure 4a. These are measured percentages, not a count from a 100-person study. False positives remain fixed at 10⁻⁴ per window.',
+        note:"Reported INRIA derivative experiment from §6.2 and Figure 4a. The false-positive rate is 10⁻⁴ per window in each state.",
         draw(v,g){
           const {text,rect,line}=g,n=v===1?11:20,x=55,y=84,w=530,b=w*n/100;
           return text(320,33,v===1?'No smoothing':'Gaussian derivative · σ = 2',24)+
@@ -120,9 +120,9 @@ export default {
         },
         readout(v){return (v===1?'No smoothing: 89% found and 11% missed.':'At smoothing σ = 2: 80% found and 20% missed.')+' The false-positive rate stays at 10⁻⁴ per window.';}
       },
-      after:'In a focused derivative experiment, blurring dropped recall from 89% to 80% at the same false-positive rate. The blur result applies to the tested filters and mostly upright people. The paper did not establish the detector’s performance on arbitrary poses or heavily occluded crowds.'
+      after:"The benchmark mainly covers upright people. The test results give limited evidence for heavily occluded crowds or different orientations."
     }
   ],
-  takeaway:'HOG turns the layout of locally normalized edge directions into a score for each scanned pedestrian window.',
-  check:{question:'A sunlight change doubles both tallies in a block, from 3 and 4 to 6 and 8. How much does it change their ideal L2-normalized values?',answer:"It leaves them at 0.60 and 0.80. Both the raw values and the length of the vector double, so division cancels the multiplier.\nDividing 6 and 8 by their new length of 10 gives 0.6 and 0.8, the same as dividing 3 and 4 by 5. This relies on one common multiplier across the block. A shadow affecting only one cell can change the normalized pattern."}
+  takeaway:"Count the directions of edges in parts of a picture and make the counts less sensitive to brightness. The pattern of those tallies helps score whether the window contains a person.",
+  check:{question:"An ideal L2-normalized block starts at [3, 4]. One lighting change doubles both entries, while another doubles only the second. Which preserves the descriptor?",answer:"Doubling both gives [6, 8] with length 10, preserving [0.6, 0.8]. Doubling only the second gives [3, 8] with length √73 and a normalized row near [0.35, 0.94]. The invariance depends on common scaling."}
 };

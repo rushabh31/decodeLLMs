@@ -75,13 +75,13 @@
       for(const b of document.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(button===b))
       for(const k of ['book','fox']){
         const selected=heavy===(k==='book')
-        $(k+'-link').setAttribute('stroke-width',selected?'6':'2')
-        $(k+'-link').setAttribute('opacity',selected?'1':'.23')
+        $(k+'-link').setAttribute('stroke-width',selected?'3':'2')
+        $(k+'-link').setAttribute('opacity',selected?'1':'0')
         $(k+'-bg').setAttribute('opacity',selected?'1':'0')
       }
       $('last').textContent=button.dataset.pick+'.'
       $('sentence').innerHTML=heavy?'The fox put the <strong>book</strong> down. <mark>It</mark> was heavy.':'The <strong>fox</strong> put the book down. <mark>It</mark> was tired.'
-      $('reason').textContent=heavy?'“Heavy” describes the book. The link points back to “book.”':'“Tired” describes the fox. The link now points back to “fox.”'
+      $('reason').textContent=heavy?'“Heavy” makes the book a plausible referent for “it.”':'“Tired” points to the fox. The rest of the sentence stayed the same.'
     }
   }
 })()

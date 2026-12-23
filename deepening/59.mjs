@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"How splitting an answer changes the score denominator",
       page:3,ref:"§3 · Faithfulness",
-      text:"A library notice confirms weekday opening at nine and a ramp at the east door, but says nothing about free parking. An answer mentions all three. If a judge splits it into 3 statements and verifies 2, its score is 2/3. If it bundles the ramp and parking together, that bundle lacks full support. Explore three possible segmentations of the same evidence and answer.\nWith a bundled statement, one unsupported clause can render the whole item unsupported even when the other clause is sound. The example changes the denominator along with the support count. Inspect claim extraction before comparing the numbers across evaluators.",
+      text:"The answer includes time, ramp location and free parking. The note supports the first two. Record 2 ÷ 3 with three standalone claims. Bundle the ramp location with parking and the second item may fail the full support check, giving one supported item out of two.",
       figure:{
  label:'Statement split',min:1,max:3,step:1,value:2,h:268,
  alt:'Different groupings of the same answer produce three, two or one verification items and different support fractions.',
- note:'Toy verifier checks each complete statement and treats an unsupported part as a failure for a combined item.',
+ note:"The example uses one invented notice and several segmentations of identical reply text.",
  draw(v,g){
   const parts=[['Hours','Ramp','Parking'],['Hours','Ramp + parking'],['All three claims']][v-1],yes=[2,1,0][v-1];
   let svg=g.text(320,28,'The answer and source stay fixed',25);
@@ -19,11 +19,11 @@ export default {
  },
  readout(v){return ['Separate claims give 2 of 3 supported, about 0.67.','Bundling ramp with parking gives 1 of 2 supported, or 0.50.','Bundling everything gives no fully supported statement, or 0.00.'][v-1];}
 },
-      after:"Ragas prompts a model to extract focused claims before checking them. Consistent granularity is part of the measurement because changing that partition changes what counts as a verified item."
+      after:"Both numerator and denominator can change when claim segmentation changes. Inspect the list of extracted claims before comparing faithfulness across evaluators."
     },
     {heading:"A relevant but incorrect answer can still score highly",
       page:3,ref:"§3 · Answer Relevance",
-      text:"Compare “The ramp opens at ten” with “The building overlooks the river.” From the first, a model can reconstruct “When does the ramp open?” and give a high embedding match to the original question, even though the notice says nine. From the second, a model tends to reconstruct a location question. It checks a different aspect of the response from entailment against retrieved words.\nThe question and answer can be on exactly the same topic even when the time is false. Compare the score as the source changes from nine to ten. Relevance is held fixed because the text of the question and answer never changed.",
+      text:"The answer “ramp opens at ten” generates a well-matched opening-hours question but contradicts a note giving nine. The river reply matches poorly while its claim can be supported. Replace the opening time in the note with ten and change the support verdict without changing the reconstructed question.",
       figure:{
   "kind": "grid",
   "label": "Score two qualities",
@@ -64,21 +64,21 @@ export default {
     ]
   ],
   "captions": [
-    "The wrong opening time still answers the right kind of question.",
-    "Under a note that says nine and also mentions the river, only the location is supported.",
-    "Change the note to say ten and faithfulness for that claim rises while topicality is fixed."
+    "The incorrect time is still on topic.",
+    "Against a nine-o’clock note only the river claim is supported.",
+    "Change the note to ten and both claims are supported by their contexts."
   ],
-  "note": "The toy scores separate original-question overlap from evidence support. These numbers are illustrative.",
+  "note": "The similarity estimates and binary support labels are invented.",
   "rows": [
     "Relevance",
     "Faithful"
   ]
 },
-      after:"The original answer relevance metric does not require knowledge of the correct time. Faithfulness and an external factual check have to be interpreted beside it."
+      after:"Relevance and entailment compare different pairs of objects. The same high relevance can accompany two support outcomes."
     },
     {heading:"What if the source retrieved too little?",
       page:4,ref:"§3 · Context Relevance",
-      text:"Ask “When does the ramp open, and which door has it?” In one run the context includes a single line with opening hours. All retrieved sentences are relevant, giving context relevance one if selected correctly. In a second run add the door location and one line about a book sale. Focus falls to two-thirds, but the available evidence can now answer both parts.\nThe first context is clean and incomplete. The second is noisier but gives the answer model everything it needs. Those two states tell a search engineer to examine coverage separately from focus before dropping the context with the lower relevance estimate.",
+      text:"Ask for opening time and door location. One useful sentence covering time gives 100% focus and 50% question coverage. Add the door plus a book sale and focus falls to 66.67%, while both requested facts are available. Drop the book sale to restore full focus while keeping both requested facts available.",
       figure:{
   "kind": "bars",
   "label": "Focus vs coverage",
@@ -101,17 +101,17 @@ export default {
     ]
   ],
   "captions": [
-    "One useful sentence covers only half of the two required details.",
-    "Two useful sentences and one distractor answer both parts with lower focus.",
-    "Remove the distractor to keep full coverage while restoring perfect focus."
+    "One relevant line answers half the question.",
+    "Two relevant lines out of three cover both requested facts.",
+    "Removing the unrelated line makes the context complete and fully focused."
   ],
-  "note": "Invented percentages. “Parts covered” is a teaching diagnostic, separate from the paper's context relevance score."
+  "note": "The two scores are toy content ratios, not a second coverage metric proposed by Ragas."
 },
-      after:"Context relevance reports focus rather than coverage. A separate completeness or recall check is needed to find an omitted useful fact."
+      after:"If you discard documents solely because they add irrelevant sentences, you can remove a fact required to answer the second half. Inspect the useful content within each context."
     },
     {heading:"Use three comparisons to build the benchmark",
       page:4,ref:"§4 · WikiEval",
-      text:"The authors start with 50 recent Wikipedia pages, ask ChatGPT to form answerable questions from their introductions, and obtain an answer grounded in that context. Faithfulness pairs compare with an answer produced without the context. Answer relevance pairs use an intentionally incomplete reply. Context relevance pairs add sentences from pages linking back to the chosen article. Annotators then pick the better member of each pair.\nFor a faithful contrast, producing the second reply without the article can reveal whether a plausible unsupported detail is raised. For a distraction contrast, changing the article excerpts while keeping the query is more direct. Each pair tries to alter one part of the information flow.",
+      text:"WikiEval starts with 50 recent Wikipedia pages and questions answerable from their introductions. Compare the grounded answer with one created without the source, an incomplete reply, or a context augmented by backlink material depending on the dimension.",
       figure:{
   "kind": "tokens",
   "label": "Build a contrast",
@@ -142,17 +142,17 @@ export default {
     ]
   ],
   "captions": [
-    "For faithfulness, compare against text that lacked access to the supplied evidence.",
-    "For answer relevance, create a rival response with one requested piece missing.",
-    "For context relevance, append related but distracting sentences and ask which context is more focused."
+    "Compare with an answer written without the article for faithfulness.",
+    "Make one reply incomplete for answer relevance.",
+    "Append distracting passages to test context relevance."
   ],
-  "note": "The dataset begins with the same kind of source page. The comparison material changes by evaluation dimension."
+  "note": "The token states show which object each contrast changes."
 },
-      after:"This construction controls the type of degradation. Deployed pipeline failures may combine stale context, missing facts and unfaithful generation in the same response."
+      after:"Those choices make the relevant error easier for human raters to identify. The resulting pairwise comparison has a controlled structure unlike a completely open assistant evaluation."
     },
     {heading:"Read pairwise accuracy as agreement, not a fact score",
       page:5,ref:"§5 · Table 1",
-      text:"The table compares Ragas with GPT Score and GPT Ranking. Agreement on faithfulness is 0.95, 0.72 and 0.54. On context relevance it is 0.70, 0.63 and 0.52. Each number counts how often a metric picked the same preferred item as human annotators. It does not mean the metric scores every individual answer at a calibrated probability of truth.\nHigher pairwise agreement is evidence that the evaluator can recognize the preferred alternative in that setting. It does not say the score always gives the correct number of fully supported claims. A close pair can be difficult even for annotators, and there may be no strong preference in a new example.",
+      text:"Table 1 gives Ragas/GPT Score/GPT Ranking agreement of 0.95/0.72/0.54 on faithfulness, 0.78/0.52/0.40 on answer relevance and 0.70/0.63/0.52 on context relevance.",
       figure:{
   "kind": "bars",
   "label": "Pairwise human agreement",
@@ -179,13 +179,13 @@ export default {
     ]
   ],
   "captions": [
-    "Faithfulness pairs have the highest measured agreement for Ragas.",
-    "Answer relevance exposes narrower differences between subtly incomplete responses.",
-    "Context relevance has the lowest agreement of the three Ragas dimensions."
+    "Faithfulness agreement is 0.95, 0.72 and 0.54.",
+    "Answer relevance agreement is 0.78, 0.52 and 0.40.",
+    "Context relevance agreement is 0.70, 0.63 and 0.52."
   ],
-  "note": "Table 1 values are proportions of pairwise choices that agree with annotators."
+  "note": "Each frame presents the three reported agreement rates for one dimension."
 },
-      after:"Disagreement tells you where to look for evaluator errors, including long contexts where sentence extraction is hard. The judge itself is part of what the study measures."
+      after:"These rates count whether each metric picks the same member of a pair as humans. They leave open the reliability of an absolute score on a new single answer."
     }
   ]
 };

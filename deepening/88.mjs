@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Resume a rollout under a new policy version",
-      "text": "A response needs nine tokens. Suppose each training iteration can generate three more for this response. Start with three tokens written by version A, store them in a buffer, and use them as context for version B. Move forward until version C finishes. The continuation follows the current policy, while the earlier prefix was sampled before that policy existed.\nAt version B, the three stored tokens came from version A. The next three come from B, and the current rollout knows which checkpoint produced what. The saved prefix avoids replaying an already generated start. Treating it as context still allows an update to omit it from some loss calculations.",
+      "text": "Version A writes three of nine toy response tokens. Version B reuses those and adds three. Version C sees the resulting six-token prefix and finishes. A saved prefix contains samples from whichever policies produced those tokens, rather than being a fresh sequence from C.",
       "page": 9,
-      "ref": "§2.6.1 · Partial rollouts and replay buffer",
+      "ref": "§2.6.2 · Partial rollouts and replay buffer",
       "figure": {
         "label": "Training iteration",
         "alt": "Completed response segments accumulate with a distinct mark for the active policy.",
-        "note": "The nine-token response is invented. The paper’s system uses asynchronous work within its iterative training loop.",
+        "note": "The response length and policy labels are invented. The report describes partial rollouts within its iterative training loop.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -33,11 +33,11 @@ export default {
           return `Iteration ${v}: reuse ${3*(v-1)} prefix tokens and generate ${3} with policy ${'ABC'[v-1]}. ${3*v}/9 tokens complete.`
         }
       },
-      "after": "The buffer carries unfinished work across iterations. The system can exclude older segments from the loss calculation, which separates context reuse from training on fresh decisions."
+      "after": "A reuse mechanism saves generation work. Tracking policy provenance matters for the training objective when different checkpoints contributed to one response."
     },
     {
       "heading": "Find the shortest correct teacher answer",
-      "text": "The report’s shortest rejection sampling generated eight answers per prompt. For an invented batch of three, consider a nine-token wrong response, a 16-token correct response, and a 24-token correct response. The shorter wrong response goes out first. The 16-token answer then becomes the supervised training target over the longer correct variant.\nWrite the candidates down as length and correctness pairs. A wrong nine-token trace leaves the eligible pool immediately. Sixteen then beats twenty-four only among successes. When none pass, there is no valid short demonstration to promote, and the selection procedure needs more data or a different generator.",
+      "text": "The report samples eight answers per prompt in shortest rejection sampling. In the toy group, lengths 9, 16 and 24 are available, with only the 16- and 24-token answers correct. Discard 9 before ranking the remaining lengths.",
       "page": 7,
       "ref": "§2.4 · Shortest rejection sampling",
       "figure": {
@@ -66,17 +66,17 @@ export default {
           ]
         ],
         "captions": [
-          "All three toy completions begin as potential teacher samples.",
-          "The verifier rejects nine tokens of incorrect reasoning and retains both successes.",
-          "The shortest verified response becomes the training target at 16 tokens."
+          "Begin with three candidate answers.",
+          "The verifier rejects length 9 and keeps lengths 16 and 24.",
+          "Select the verified answer at length 16."
         ],
-        "note": "This teaching batch has three samples. The paper’s experiments use eight."
+        "note": "The three toy lengths represent a smaller group than the report’s eight."
       },
-      "after": "The correctness gate comes first. A narrow or faulty verifier can select polished errors and remove good examples."
+      "after": "The selected answer is compact because it is among the verified replies, not because every shorter reply was a good model of reasoning."
     },
     {
       "heading": "Compare merging and preference training",
-      "text": "With two compatible checkpoints, simple model merging averages weight tensors. A toy aligned parameter has values 0.2 and 0.8, which average to 0.5. Direct Preference Optimization operates on example pairs instead. It labels the shortest verified response as preferred, and some longer answers as dispreferred, including correct ones meeting the paper’s length criterion.\nA checkpoint is a stored set of parameters. Averaging coordinates presupposes that the two models’ parameter layouts are compatible. It creates a new set of parameters directly. A preference learner needs examples instead, which gives it a way to focus the training change on successful short responses.",
+      "text": "An average of aligned parameter values 0.2 and 0.8 produces 0.5 in a toy model merge. Preference optimization changes weights by training on pairs that prefer the shortest verified response to a less desirable one. A longer correct answer can be dispreferred under the paper’s length criterion.",
       "page": 7,
       "ref": "§2.4 · Model merging and DPO",
       "figure": {
@@ -105,17 +105,17 @@ export default {
           ]
         ],
         "captions": [
-          "The short checkpoint supplies one coordinate value of 0.2.",
-          "The long checkpoint supplies the corresponding value of 0.8.",
-          "Averaging the two saves the merged coordinate as 0.5."
+          "Read 0.2 from the short checkpoint.",
+          "Read 0.8 from the long checkpoint.",
+          "The average of the corresponding coordinates is 0.5."
         ],
-        "note": "These toy weights explain interpolation, with no assumed accuracy implication."
+        "note": "The parameter values are invented. The report describes both long-to-short methods."
       },
-      "after": "Averaging is an operation on weights. Preference training updates weights in response to paired examples. Their effects on real answer length have to be measured."
+      "after": "Weight merging and preference training alter a model in different ways despite sharing a goal of efficient reasoning."
     },
     {
       "heading": "See what the old policy anchors",
-      "text": "At a chosen response token, suppose the old policy assigned the selected token probability 0.40. The new policy can assign 0.20, 0.40, or 0.70. Its log-ratio relative to the old policy is about −0.69, 0, or 0.56. The report’s update objective includes a penalty for policy drift and rewards promising samples.\nA log-ratio measures change in the probability of a selected action or response. Reducing its probability from .40 to .20 means the ratio is .5, and the logarithm is negative. A divergence considers changes throughout a probability distribution, so the log-ratio of one event alone cannot tell you the whole penalty.",
+      "text": "For a selected token with reference probability 0.40, new probabilities 0.20, 0.40, or 0.70 have ratios 0.5, 1, and 1.75. Their natural logarithms are about −0.69, 0, and 0.56. The report’s objective penalizes a broader distribution change and also rewards successful samples.",
       "page": 5,
       "ref": "§2.3.2 · Online policy optimization, Equation 2",
       "figure": {
@@ -140,17 +140,17 @@ export default {
           ]
         ],
         "captions": [
-          "Twenty percent is half the probability assigned under the old policy.",
-          "The same probability gives a likelihood ratio of one.",
-          "Seventy percent is 1.75 times the old probability."
+          "0.20 is half the reference probability.",
+          "0.40 equals the reference.",
+          "0.70 is 1.75 times the reference probability."
         ],
-        "note": "Use the two bars to recover the ratio before taking its logarithm."
+        "note": "The single-token probabilities are invented."
       },
-      "after": "A single token’s log-ratio can be negative. A KL divergence averages evidence across the complete distribution and is nonnegative."
+      "after": "The ratio for one token illustrates drift in probability. It is not the KL of an entire response distribution."
     },
     {
       "heading": "Measure a short model by both axes",
-      "text": "The paper’s Long2short comparison gives the RL-shortened model 60.8 pass@1 on AIME2024 at an average 3,272 tokens over eight runs. Suppose a future model scored 60.8 at 5,000 tokens on the same setting. The answers would tie on accuracy and differ by about 1,728 tokens. A further experiment should keep decoding settings and the benchmark fixed.\nUse both axes when comparing points. One checkpoint might be preferable at the same accuracy and fewer average tokens. If it improves the mean but occasionally writes a huge response, a service with a strict latency cap may still care about the spread around that mean.",
+      "text": "Section 3.4 (p. 13) reports AIME 2024 at 60.8 pass@1 for the RL-shortened model at 3,272 tokens on average over eight runs. A hypothetical model with the same score and 5,000 tokens would use 1,728 more per response on average. Keep sampling and task conditions aligned before reading such a savings as a method gain.",
       "page": 14,
       "ref": "§3.4 · Figure 7",
       "figure": {
@@ -179,13 +179,13 @@ export default {
           ]
         ],
         "captions": [
-          "The measured shortened model averages 3,272 tokens on AIME2024.",
-          "The invented candidate uses 5,000 tokens for a tied score.",
-          "The average token difference is 1,728 for the hypothetical comparison."
+          "The measured shortened run averages 3,272 tokens.",
+          "The hypothetical comparison ties its score at 5,000 tokens.",
+          "The difference is 1,728 generated tokens on average."
         ],
-        "note": "Only the first point is a measured token count from the paper."
+        "note": "The first value is reported. The second model is hypothetical."
       },
-      "after": "Here the hypothetical longer model illustrates how two points with identical heights can differ in efficiency. Median and tail lengths could tell a different latency story."
+      "after": "Compute an efficiency difference at comparable accuracy rather than interpreting the shortest answer as automatically best."
     }
   ]
 }

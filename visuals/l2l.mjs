@@ -13,7 +13,7 @@ export default [
       return svg+g.path('M523 150v37H116v-37','#a799c9',2);
     },
     readout(v){return ['Read the loss gradient at the current settings.','The optimizer combines the gradient with its private state.','Add the proposed update and evaluate the new picture.'][v-1];},
-    note:'Adaptation of Figure 1. The update rule receives gradients while the optimizee supplies the objective.'
+    note:"Figure 1 redrawn. The optimizee’s loss supplies a gradient, and the next loss depends on the new settings caused by the optimizer."
   },
   {
     section:2,refs:[['2',4]],label:'Outer gradient begins at step',min:1,max:3,step:1,value:3,h:235,
@@ -46,7 +46,7 @@ export default [
       return svg+g.text(320,215,'Coordinates can move by different amounts',22);
     },
     readout(v){return 'Coordinate '+v+' keeps a separate gradient history while using the same learned rule.';},
-    note:'Original adaptation of Figure 3. Replicas share learned parameters, rather than hidden state.'
+    note:"Figure 3 with private memory for each coordinate. Follow one gradient into the same rule weights that every other coordinate also uses."
   },
   {
     section:4,refs:[['4',5],['5',6],['6',6],['7',7]],label:'Generalization test',min:1,max:7,step:1,value:3,h:207,
@@ -59,7 +59,7 @@ export default [
       return svg+g.text(320,183,v===5?'The activation change was difficult':'Evaluate on a new optimization problem',22);
     },
     readout(v){return ['Same family, freshly sampled quadratic.','Compare loss as the base network trains.','Increase width from the 20-unit optimizee.','Use two narrow sigmoid layers.','Replace sigmoids with ReLUs, a harder transfer.','Use separate update weights for convolutional and fully connected parameters.','Apply a learned rule on a different subset of labels.'][v-1];},
-    note:'Original comparison of the test conditions in Figures 4–7. The cards do not encode measured scores; the source panels plot losses and include more baselines.'
+    note:"Schematic conditions after Figures 4–7. Compare a new draw from a practiced family with changes to the architecture shape and nonlinearities."
   },
   {
     section:5,refs:[['8',8],['9',8]],label:'Styling test condition',min:1,max:3,step:1,value:2,h:223,
@@ -71,7 +71,7 @@ export default [
       return svg+g.flow(296,101,386,101)+g.tag(488,102,v===1?'64 × 64':'128 × 128','#e6ddff','#4935a0',167,53,25)+g.text(321,209,'Compare the loss trace and the output image',22);
     },
     readout(v){return v===1?'The rule trained with one style and 64-pixel images.':'The optimizer is frozen while the test changes its input problem.';},
-    note:'Schematic of the setup behind Figure 8’s loss curves and Figure 9’s qualitative images. The tiles are original abstractions, not paper outputs.'
+    note:"Teaching grids after Figures 8 and 9. Doubling each edge quadruples the number of editable pixel-channel values."
   },
   {
     section:5,refs:[['10',11],['11',13],['12',14],['13',15]],label:'Current gradient in toy probe',min:-4,max:4,step:1,value:2,h:218,
@@ -84,7 +84,7 @@ export default [
         +g.text(320,202,'Current gradient →',22);
     },
     readout(v){return 'At gradient '+v+', the toy rules propose different signed steps.';},
-    note:'Toy update curves inspired by Figures 10–13. The authors vary the present gradient while fixing a coordinate’s history; observed response shapes differ over steps and coordinates.'
+    note:"Invented response curves after Figures 10–13. Sweep the current gradient with a fixed internal history, then consider how a different history could change the curve."
   },
   {
     section:6,refs:[['14',16],['15',17]],label:'External memory operation',min:1,max:2,step:1,value:2,h:210,
@@ -99,12 +99,12 @@ export default [
         +g.text(320,192,read?'The result can depend on several coordinates':'The write can create off-diagonal entries',22);
     },
     readout(v){return v===1?'Multiply memory by a read vector and return the result to the controller.':'Add an outer product to the memory matrix.';},
-    note:'Original adaptation of Appendix E Figures 14–15. Learned vectors determine the read and write; the matrix structure enables exchange across coordinates.'
+    note:"Appendix E Figures 14–15 redrawn. The shared matrix can transmit a signal across coordinates through learned reads and writes."
   },
   {
     section:2,refs:[],label:'Paths included in outer differentiation',min:1,max:2,step:1,value:2,h:282,
     alt:'A two-step toy optimizer has the same forward states under two differentiation rules. Dropping a dependence through the second gradient changes the outer derivative.',
-    note:'Toy fixed-rate rule replacing the LSTM. Both passes use a rate of 0.25 and loss (θ − 2)² ÷ 2. The reported numbers differentiate the final setting with respect to that rate, before multiplying by the slope of the outer loss.',
+    note:"Open Figure 2 into two dependencies. Later losses reach earlier proposed updates through the settings they caused. The paper omits differentiation through the optimizee’s gradient inputs.",
     draw:(v,g)=>{
       const {text,rect,path,arrow}=g;
       const full=v===1,gray='#a09aaf',violet='#6141c8';

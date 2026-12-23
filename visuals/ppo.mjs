@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',3]],label:'New-to-old probability ratio',min:.5,max:1.5,step:.05,value:1.3,h:228,
     alt:'Move the probability ratio along the positive and negative advantage plots and see which score is credited.',
-    note:'Original rendering of Equation 7 and Figure 1 using advantages +1 and −1 and ε = 0.2. The vertical axis in each panel increases upward.',
+    note:"Equation 7 and Figure 1 with invented advantages +1 and −1 so each score is easy to read. Follow the plateau for a helpful change, then try moving the same ratio in the harmful direction.",
     draw:(v,g)=>{
       const {text,line,path,circle,rect}=g;
       const panels=[{x:51,s:'Positive advantage',c:'#00796e',a:r=>Math.min(r,1.2),edge:1.2,base:.5},{x:353,s:'Negative advantage',c:'#b52e62',a:r=>-Math.max(r,.8),edge:.8,base:-1.5}];
@@ -18,7 +18,7 @@ export default [
   {
     section:3,refs:[['2',4]],label:'Position along the update',min:0,max:10,step:1,value:5,h:242,
     alt:'Moving farther along the update raises the unclipped objective, but clipped credit eventually falls.',
-    note:'Selected curves resampled from Figure 2, with each score curve plotted against the same interpolated update positions. The old policy is at interpolation position 2 and the updated policy is at position 6 on this slider. At the update, the paper reports KL divergence of about 0.02.',
+    note:"Figure 2 resampled along one Hopper update. Position 2 is the old policy and position 6 is the updated one, where reported KL is about 0.02. See how the clipped score flattens while the unclipped score continues up.",
     draw:(v,g)=>{
       const {text,line,path,circle}=g;
       const curves=[[0,4,9,16,24,33,43,55,69,84,100],[0,4,9,16,23,29,33,32,28,23,16]];
@@ -36,7 +36,7 @@ export default [
   {
     section:4,refs:[],label:'Measured KL, thousandths',min:0,max:30,step:1,value:18,h:222,
     alt:'Compare measured policy change with a target of 0.01 and see how the adaptive penalty moves.',
-    note:'Toy target using the paper’s rule in Section 4. With a target of 0.010, the penalty doubles above 0.015 and halves below approximately 0.0067.',
+    note:"Invented 0.010 target with the paper’s Section 4 rule. Move to 0.018 to double the penalty, or to 0.006 to halve it for the following update.",
     draw:(v,g)=>{
       const {text,line,circle,rect}=g;
       let svg=text(320,31,'Target KL: 0.010',25);
@@ -50,7 +50,7 @@ export default [
   {
     section:5,refs:[['3',7]],label:'MuJoCo task',min:1,max:7,step:1,value:1,h:237,
     alt:'Cycle through the seven MuJoCo benchmarks and compare selected paper curves for PPO, TRPO and A2C.',
-    note:'Figure 3 replotted from sampled PDF curves. Three of the six methods are shown. Each panel has its own reward scale, so compare curves within one task.',
+    note:"Figure 3 resampled with three of its six methods shown. Switch tasks and compare methods within each task’s own reward scale.",
     draw:(v,g)=>{
       const {text,line,path}=g;
       const labels=['HalfCheetah','Hopper','Inverted double pendulum','Inverted pendulum','Reacher','Swimmer','Walker2d'];
@@ -68,7 +68,7 @@ export default [
   {
     section:5,refs:[['4',7]],label:'Humanoid task',min:1,max:3,step:1,value:2,h:218,
     alt:'Cycle through Roboschool humanoid learning curves for running, tracking a changing target and tracking under disturbances.',
-    note:'Selected trends from Figure 4, sampled from the PDF traces and rescaled separately. The forward-running chart spans 50 million steps. The two target-tracking charts span 100 million.',
+    note:"Selected trends sampled from Figure 4. Forward running uses 50 million steps. Fixed- and changing-target runs use 100 million each. The reward scale is separate for each task.",
     draw:(v,g)=>{
       const {text,line,path}=g;
       const curves=[[[0,4,25,57,65,73,79,86,91,95,99],[0,4,31,50,61,71,77,84,89,92,100]],[[0,13,17,20,26,34,74,85,91,100,100],[0,12,17,20,24,29,37,58,82,90,92]],[[0,10,42,49,69,76,83,86,91,97,100],[0,9,42,60,66,73,77,83,87,91,95]]][v-1];
@@ -82,7 +82,7 @@ export default [
   {
     section:5,refs:[['5',8]],label:'Humanoid movement step',min:0,max:10,step:1,value:6,h:239,
     alt:'A stick figure starts toward one flag, then redirects when a second flag becomes the target.',
-    note:'Original schematic of Figure 5’s changing-target example. Positions and gait are illustrative.',
+    note:"Original teaching sketch after Figure 5. Watch which way the runner heads as the target changes. The positions and steps are illustrative.",
     draw:(v,g)=>{
       const {text,line,path,circle,arrow}=g;
       const redirected=v>=5,x=98+Math.min(v,5)*43+(v>5?(v-5)*25:0),y=143-(v>5?(v-5)*12:0);
@@ -100,7 +100,7 @@ export default [
   {
     section:5,refs:[['6',11]],label:'Atari game in paper order',min:1,max:49,step:1,value:4,h:235,
     alt:'Browse all 49 Atari games and see their exact final scores for A2C, ACER and PPO.',
-    note:'Figure 6 plots the learning curves for these 49 games. This companion view uses their exact last-100-episode scores from Table 6, at 40 million game frames. Games use different score scales.',
+    note:"Exact Table 6 means over the final 100 episodes, with each game trained for 40 million frames. Figure 6 shows the full learning curves that this end-of-training view omits.",
     draw:(v,g)=>{
       const {text,line,circle}=g;
       const [game,...scores]=[["Alien",1141.7,1655.4,1850.3],["Amidar",380.8,827.6,674.6],["Assault",1562.9,4653.8,4971.9],["Asterix",3176.3,6801.2,4532.5],["Asteroids",1653.3,2389.3,2097.5],["Atlantis",729265.3,1841376.0,2311815.0],["BankHeist",1095.3,1177.5,1280.6],["BattleZone",3080.0,8983.3,17366.7],["BeamRider",3031.7,3863.3,1590.0],["Bowling",30.1,33.3,40.1],["Boxing",17.7,98.9,94.6],["Breakout",303.0,456.4,274.8],["Centipede",3496.5,8904.8,4386.4],["ChopperCommand",1171.7,5287.7,3516.3],["CrazyClimber",107770.0,132461.0,110202.0],["DemonAttack",6639.1,38808.3,11378.4],["DoubleDunk",-16.2,-13.2,-14.9],["Enduro",0.0,0.0,758.3],["FishingDerby",20.6,34.7,17.8],["Freeway",0.0,0.0,32.5],["Frostbite",261.8,285.6,314.2],["Gopher",1500.9,37802.3,2932.9],["Gravitar",194.0,225.3,737.2],["IceHockey",-6.4,-5.9,-4.2],["Jamesbond",52.3,261.8,560.7],["Kangaroo",45.3,50.0,9928.7],["Krull",8367.4,7268.4,7942.3],["KungFuMaster",24900.3,27599.3,23310.3],["MontezumaRevenge",0.0,0.3,42.0],["MsPacman",1626.9,2718.5,2096.5],["NameThisGame",5961.2,8488.0,6254.9],["Pitfall",-55.0,-16.9,-32.9],["Pong",19.7,20.7,20.7],["PrivateEye",91.3,182.0,69.5],["Qbert",10065.7,15316.6,14293.3],["Riverraid",7653.5,9125.1,8393.6],["RoadRunner",32810.0,35466.0,25076.0],["Robotank",2.2,2.5,5.5],["Seaquest",1714.3,1739.5,1204.5],["SpaceInvaders",744.5,1213.9,942.5],["StarGunner",26204.0,49817.7,32689.0],["Tennis",-22.2,-17.6,-14.8],["TimePilot",2898.0,4175.7,4342.0],["Tutankham",206.8,280.8,254.4],["UpNDown",17369.8,145051.4,95445.0],["Venture",0.0,0.0,0.0],["VideoPinball",19735.9,156225.6,37389.0],["WizardOfWor",859.0,2308.3,4185.3],["Zaxxon",16.3,29.0,5008.7]][v-1];
@@ -119,7 +119,7 @@ export default [
   {
     section:2,refs:[],label:'How the segment ends',min:1,max:2,step:1,value:1,h:279,
     alt:'With a forecast at the segment boundary the first advantage is positive. At a true episode end there is no future value and the first advantage becomes slightly negative.',
-    note:'Toy segment from the text above. The two rewards remain 0 and 3. Discount 0.9 times λ of 0.8 gives a weight of 0.72 on the second error.',
+    note:"Invented two-step trace. Changing the boundary forecast leaves rewards 0 and 3 fixed. The later error still receives the 0.9 × 0.8 weight from γλ.",
     draw:(v,g)=>{
       const {text,rect,line,circle,arrow}=g;
       const terminal=v===2,next=terminal?0:2,δ=terminal?-1:.8,a=.6+.72*δ,x=n=>326+160*n,ink=a<0?'#ba3863':'#00796e';

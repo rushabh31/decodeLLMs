@@ -1,10 +1,10 @@
 export default {
-  heading: "Change the subject mix and keep the scores",
-  text: "A model scores 80% in history and 40% in physics in this invented benchmark. Move the fraction of history questions from 10% to 90%. Each subject’s score stays fixed.\nImagine the two topic accuracies have already been measured. Move the history share to the middle and predict the combined grade. Then set history to 90% and compute the average over a hundred hypothetical questions, ninety from history and ten from physics. Watch the colored mixture change while remembering that neither underlying subject score moves. The display isolates the denominator effect from changes in what the model can do.",
+  heading: "How does the overall grade move when history gets more questions?",
+  text: "Out of 100 questions, choose how many are history questions. The student gets 80% right in history and 40% in physics. Start with 50 of each. Then try 10 history questions and 90 history questions.",
   figure: {
     label: "History share (×10%)",
-    alt: "The subject mixture proportions and the combined score bar both change.",
-    note: "This arithmetic exercise makes no claim about MMLU’s actual subject proportions.",
+    alt: "Two subject scores stay fixed while their proportions in the overall grade change.",
+    note: "All scores and proportions in this arithmetic exercise are invented.",
     min: 1, max: 9, step: 1, value: 5, h: 248,
     draw(v, PI) {
 const p = v / 10
@@ -24,5 +24,5 @@ const p = v / 10
 return `${10 * v}% history and ${100 - 10 * v}% physics give ${40 + 4 * v}% overall accuracy.`
     }
   },
-  after: "The overall MMLU score is weighted by the question counts. Cross-test comparisons can change when datasets use different subject mixtures, even with the same underlying capability profile.\nAt 90% history, 72 expected correct history answers and four expected correct physics answers give 76 correct overall. At 10% history the corresponding total is 8 + 36 = 44. Both describe the same toy model under different mixtures. A reported overall gain can therefore come from easier coverage instead of better problem solving within a subject."
+  after: "With 10 history questions Ana gets 8 + 36 = 44 right. With 90 she gets 72 + 4 = 76 right. Her skill in each subject stayed exactly the same."
 }

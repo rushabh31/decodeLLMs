@@ -1,0 +1,24 @@
+{
+  "start": "A museum visitor asks where a painter was born and where she studied. The label next to her painting gives her birthplace. A brochure by the door names her school.",
+  "change": "Read the label to get Bristol. Then open the brochure to check that the school was in London. Use both clues to answer the question.",
+  "idea": "Lewis and colleagues teach a writing system to look up useful passages before it answers. Finding and selecting passages is called retrieval. Their system can give a passage more influence at the part of the answer where it helps.",
+  "question": "If your helper reads just the label, which part of the visitor’s question is still open?",
+  "answer": "Where the painter studied. The label gave you Bristol, and London came from a different source.",
+  "visual": [
+    "Two facts needed",
+    "Label gives Bristol",
+    "Brochure gives London"
+  ],
+  "why": "A writing model can be asked for a fact it never learned, or one that has changed. Giving it a way to look up text makes new information available while it answers.",
+  "finding": "The authors let a writing model search Wikipedia and combine predictions from the returned passages. In a test with 82 offices whose leaders changed, answers matched the 2018 names 68% of the time with a 2018 collection and 4% with a 2016 collection.",
+  "limit": "Finding a relevant passage cannot guarantee a correct answer, and the answer score alone does not show which source supported it.",
+  "evidence": "paper-6",
+  "cues": [
+    "Follow the two passages to the full answer.",
+    "Give the search one slot. Which clue disappears?",
+    "Switch from “Titan” to “Saturn.” Watch the shares.",
+    "Move to one source. Compare the two results.",
+    "Switch to the updated index. Find the orbit clue.",
+    "Compare answer matches on the same test."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "start": "You tell two friends it will take 20 minutes to get to the park. Bridge trips usually take longer, but quiet mornings are quicker.",
+  "change": "Start with 20 minutes. Add three for a route with a bridge. Then subtract one because it is a quiet morning. You end up with 22 minutes.",
+  "idea": "XGBoost builds a series of question rules called trees. Each new tree learns a correction using the mistakes left by the earlier ones. Building a strong prediction through successive corrections is called boosting.",
+  "question": "If a bridge trip really takes 24 minutes and the first correction takes you from 20 to 23, how much more does the estimate need?",
+  "answer": "One minute. The next rule looks at what remains after the first correction.",
+  "visual": [
+    "Start at 20 minutes",
+    "Bridge adds 3",
+    "Quiet hour saves 1"
+  ],
+  "why": "Learning a long series of small forecast corrections can get slow when each rule has to search a large pile of example records. Chen and Guestrin wanted to reuse work during that search.",
+  "finding": "XGBoost makes several corrections in order and reuses sorted columns of training data. On a test involving a million simulated particle events, the authors measured about 0.68 seconds per tree versus 28.51 seconds for one earlier tool, while the two ranked test events about equally well.",
+  "limit": "The timing belongs to the hardware and tools used in that comparison. Training speed and how well a prediction holds up are separate results.",
+  "evidence": "step-5",
+  "cues": [
+    "Add the bridge correction, then the quiet one.",
+    "Raise the penalty. Watch the correction shrink.",
+    "Find the fee that makes the split stop paying.",
+    "Send the missing reading down each branch.",
+    "Switch between training time and ranking quality."
+  ]
+}

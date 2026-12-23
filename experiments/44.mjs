@@ -1,10 +1,10 @@
 export default {
-  heading:'Try counting answers after each new attempt',
-  text:'The apple problem has five invented sampled answers in this order, 13, 15, 15, 21, 15. Reveal the samples one at a time. The first rationale sounds confident and still ends at the wrong number.\nRead the colored bar for each ending as a count. At the first setting the bar for 13 leads because one answer has appeared. Before revealing the third answer, inspect what the second answer has done to that lead. The equality at two samples is a tied vote, not a preference for the answer that arrived first.',
+  heading:"When does the correct apple count take the lead?",
+  text:"Reveal the toy replies in order, 13, 15, 15, 21, and 15. At two answers there is a tie. At three, which number leads? In this simple selection rule, a neatly written explanation receives one vote like any other.",
   figure:{
     label:'Samples revealed',min:1,max:5,step:1,value:3,h:265,
-    alt:'Individual answer chips arrive in order and add length to their answer group’s tally bar.',
-    note:'The correct value is 15. A tie leaves several candidates and requires a separate tie-breaking choice.',
+    alt:"The bars count arrivals by extracted answer, with a tie when both leaders have equal votes.",
+    note:"The correct answer is 15. No tie-breaking rule is applied to the toy sequence.",
     draw(v,g){
       const stream=[13,15,15,21,15].slice(0,v), values=[13,15,21], colors=['#235cb4','#00796e','#6141c8'];
       let svg=g.text(320,28,'Sampled final answers',24);
@@ -21,5 +21,5 @@ export default {
     },
     readout(v){return ['13 leads with one vote.','13 and 15 are tied with one vote each.','15 leads with two of three votes.','15 still leads with two votes. 13 and 21 have one each.','15 wins with three votes out of five.'][v-1];}
   },
-  after:'Voting joins explanations with the same ending. The lead becomes correct in this example because those samples support the actual answer.\nAt four samples, 15 has two votes and still leads, though it has only half the total. At five it has an outright majority. A procedure that insists on a majority would respond differently from a procedure that always picks the largest group.'
+  after:"Fifteen pulls ahead at three tries and gets three votes out of five. The vote does not read the calculations. If several attempts share a wrong last number, they can make it win."
 };

@@ -1,0 +1,22 @@
+{
+  "start": "You’re making a booklet about bicycle repair. One saved web page starts with “Sign in,” a cookie notice and two menus. Halfway down you find the chain repair instructions.",
+  "change": "Cut out the instructions. On another website you find the same lesson with a different title. Printing both copies would make that one lesson take up twice the space.",
+  "idea": "A language model learns patterns by reading examples. FineWeb is a collection of web text for that practice. Its creators studied how to extract the lesson, spot copies and choose which pages to keep.",
+  "question": "If you compare only page titles, will you catch the second copy?",
+  "answer": "No. The titles changed. Comparing short stretches of the actual instructions can reveal how much the pages share.",
+  "visual": [
+    "Save a bike lesson",
+    "Remove menus",
+    "Spot a repost"
+  ],
+  "why": "Imagine learning to write by reading the whole web. How much time would you spend reading the same menus and copied articles?",
+  "finding": "The FineWeb team collected web pages and selected a smaller library of pages that seemed to teach something. Two programs read the same amount of text. On one science quiz the program that studied the selected pages got about 57% right, compared with 46% for the one that read the broader collection.",
+  "limit": "The quiz tested science questions. We still need other tests to know which library helps with tasks like writing dialogue.",
+  "evidence": "paper-3",
+  "cues": [
+    "What would you keep for the repair booklet?",
+    "Can two pages match after one word changes?",
+    "How many copies survive across both months?",
+    "Raise the cutoff from 3 to 4. What drops out?"
+  ]
+}

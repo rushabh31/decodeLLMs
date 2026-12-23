@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"Can a short mistake outweigh two longer solutions?",
       page:3,ref:"§2 · Equation 1 and Table 1",
-      text:"A model’s raw likelihood for a path multiplies the probability of every token. Give the two invented paths ending at 15 four tokens each, with every token probability 0.65 or 0.60 respectively. Their combined raw weight is about 0.308. Give a wrong path ending at 13 an average token probability of 0.70. Change its length and watch what happens to the raw likelihood vote.\nAt three tokens the wrong path weighs 0.70 × 0.70 × 0.70, or 0.343. When it grows to four tokens with the same per-token likelihood, it weighs 0.2401. That drop is enough to flip the raw winner in this example without changing any ending.",
+      text:"Two toy correct paths use four tokens with per-token probabilities 0.65 and 0.60. Combined their raw weights are 0.65⁴ + 0.60⁴ ≈ 0.308. A 13 path with three tokens each at 0.70 weighs 0.343. At length four it weighs 0.2401 and loses.",
       figure:{
  label:'Wrong path length',min:1,max:5,step:1,value:3,h:272,
  alt:'As a wrong answer path gets longer, its raw weight falls below the two correct paths, while majority vote and normalized weights are fixed.',
- note:'Toy token probabilities are held constant to isolate the effect of length. Paths with four tokens stand in for real written reasoning.',
+ note:"The probabilities are held constant within each toy path.",
  draw(v,g){
   const correct=.65**4+.60**4,wrong=.70**v;
   let svg=g.text(320,28,'Raw summed path weights',25);
@@ -20,11 +20,11 @@ export default {
  },
  readout(v){const p=.70**v;return 'Wrong path length '+v+' gives raw weight '+p.toFixed(3)+'. Raw weight favors '+(p>.65**4+.60**4?'13':'15')+'. The unweighted vote still gives 15 two of three.';}
 },
-      after:"The paper’s length-normalized weight takes the geometric mean of token probabilities per path. It can reduce the advantage that a short output gets merely because it contains fewer terms."
+      after:"This is a ranking reversal without new answers. The geometric mean normalizes the length effect so the shorter path does not win merely by having fewer factors."
     },
     {heading:"Why averaging each group loses its size",
       page:3,ref:"§2 · Table 1",
-      text:"Three invented solutions give two weights of 0.65 and 0.60 for answer 15 and one weight of 0.70 for answer 13. Summing by answer yields 1.25 versus 0.70. Dividing each group by its own count gives 0.625 versus 0.70 and changes the winner. An averaged group measures typical confidence among paths for that answer. A sum accumulates support across all its paths.\nTry tracing the second answer group when you move between the sum and the average. A group with a single path keeps the same score in both. The two-path group loses the contribution of having another agreeing path when you divide by its size.",
+      text:"Two paths to 15 have weights 0.65 and 0.60, and one to 13 has weight 0.70. Summing gives 1.25 versus 0.70. The within-answer averages are 0.625 versus 0.70. The average removes the advantage from having found two paths to the same number.",
       figure:{
   "kind": "bars",
   "label": "Aggregation rule",
@@ -47,17 +47,17 @@ export default {
     ]
   ],
   "captions": [
-    "Two samples reach fifteen and one sample reaches thirteen.",
-    "Add the normalized likelihood weights by final answer. Fifteen still leads.",
-    "Divide each sum by its count. Thirteen now leads on average path confidence."
+    "Answer 15 has two votes to one.",
+    "The summed weights are 1.25 and 0.70.",
+    "The mean weights favor 13, at 0.70 versus 0.625."
   ],
-  "note": "Numbers are invented and the reporting unit changes across frames. Compare the groups within each frame."
+  "note": "The toy score units change from count to sum to average across frames."
 },
-      after:"In the paper, weighted averaging performs worse than unweighted voting on Table 1. Its score can ignore how frequently a final answer is reached in a sample."
+      after:"In Table 1 weighted averaging does worse than plain voting. A path mean can favor an answer that appears far less often."
     },
     {heading:"Choose a search objective before decoding",
       page:7,ref:"§3.4 · Table 6 and Figure 3",
-      text:"Beam search keeps a fixed number of promising text prefixes and extends them together. If its strongest three prefixes all begin “18 − 7,” they may give diverse wording but similar arithmetic routes. Independent sampling can also propose a route beginning “−7 + 4.” Table 6 tests beam search against self-consistency. Figure 3 compares output selection by likelihood with answer voting under the same sample budget.\nA beam may keep three small variations of “subtract seven,” whereas three independent samples can include a later start with the total change. Diversity of wording only helps this decision if it gives the system chances to explore useful alternative arithmetic before the vote.",
+      text:"Several high-probability beam prefixes can all begin with 18 − 7. Independent samples can also try forming a net change first. Either pool may have multiple explanations using the same underlying operation. Table 6 and Figure 3 compare how the method builds a pool and chooses from it.",
       figure:{
   "kind": "tokens",
   "label": "Where paths branch",
@@ -88,17 +88,17 @@ export default {
     ]
   ],
   "captions": [
-    "A promising early prefix subtracts seven from the starting number.",
-    "A beam can keep variants of that prefix, with wording and supporting steps changed.",
-    "Sampling can also find net change first, allowing different paths to vote for fifteen together."
+    "One path starts with subtraction.",
+    "That path adds the delivery after subtracting the sales.",
+    "The net-change path uses different arithmetic but can still join the same answer bucket."
   ],
-  "note": "The displayed prefixes are invented. Search diversity changes how much alternative reasoning can enter the final vote."
+  "note": "The apple paths illustrate a difference in generation and selection."
 },
-      after:"A beam’s prefixes can cluster because they are scored by sequence probability. Counting completed answers makes a different decision after generation."
+      after:"Prefix selection can favor variants near the same path. Answer voting treats different completed paths as support for the same result when their normalized endings match."
     },
     {heading:"Why parsing can erase an otherwise correct answer",
       page:3,ref:"§2 · Arithmetic answer parser",
-      text:"Imagine three completions ending in “15,” “15 apples,” and “The total is fifteen.” They all mean the same number. A parser looking only for a digit after “The answer is” can miss them unless their exact preceding wording matches. The paper uses a task-specific marker followed by the first numeric part for arithmetic, and a string for commonsense choices.\nAn evaluation can record extra categories for outputs with no detectable answer and outputs with invalid formatting. That lets a poor parser show up as a source of loss, instead of silently merging it into a tally of mathematical errors.",
+      text:"“15”, “15 apples” and “fifteen” can represent the same answer. A strict parser that expects one cue and a digit may only recognize the first. The paper applies task-specific extraction for arithmetic and commonsense choices.",
       figure:{
   "kind": "tokens",
   "label": "Resolve the same total",
@@ -129,17 +129,17 @@ export default {
     ]
   ],
   "captions": [
-    "A clean numeric ending can be parsed without knowing the unit.",
-    "A numeric parser can strip an optional unit when it is allowed by format.",
-    "A normalization rule that knows number words can count all three in the same vote."
+    "Read the endings as generated.",
+    "Apply the answer extraction rule to standardize the number.",
+    "Unparseable text has to be handled before counting support."
   ],
-  "note": "The paper’s parser is task specific. The word-normalization rule here is a possible extension, not part of its reported arithmetic extraction."
+  "note": "The illustrated suffixes are invented forms of a common answer."
 },
-      after:"Output formatting can change the sample count entering each group. Standardize answers before counting and specify the fallback for unparseable outputs alongside the method."
+      after:"Preserve counts for failed parsing rather than implicitly turning them into wrong arithmetic. Changing extraction can otherwise change the vote without new generation."
     },
     {heading:"What thirty more attempts can actually buy",
-      page:6,ref:"§3.3 · Figure 2",
-      text:"Suppose the model returns the correct number independently with probability 0.7, and every mistake returns one competing wrong answer. A three-sample vote succeeds if at least two samples are right. Its probability is 3 × 0.7² × 0.3 + 0.7³, or 0.784. If the single-attempt probability were 0.3, the three-sample result would instead be 0.216.\nFor two right answers, either of three positions can hold the wrong one, which explains the multiplier of three. With all three right, there is only one arrangement. Independence lets us multiply the probabilities along each arrangement and then add the separate cases.",
+      page:6,ref:"§3.2 · Figure 2",
+      text:"With independent correctness probability 0.7 and one repeated wrong alternative, three draws win if two or three succeed. That gives 3 × 0.7² × 0.3 + 0.7³ = 0.784. At 0.3 instead, the same rule yields 0.216.",
       figure:{
   "kind": "bars",
   "label": "Toy voting accuracy",
@@ -162,13 +162,13 @@ export default {
     ]
   ],
   "captions": [
-    "When each path is right 70 percent of the time, voting helps.",
-    "With equally likely answers, more odd-numbered votes preserve the fifty-fifty split.",
-    "If each path is right only 30 percent of the time, voting reinforces the wrong answer."
+    "A single path at 70% becomes 78.4% under a three-path vote.",
+    "At 50%, voting leaves the success probability unchanged.",
+    "At 30%, voting drops the success probability to 21.6%."
   ],
-  "note": "Percentages are exact for independent draws, two answer options and no ties. The paper reports empirical trends on actual tasks."
+  "note": "The arithmetic is a toy two-answer binomial case. Figure 2 reports measured sample-count curves."
 },
-      after:"Figure 2 measures accuracy as more samples are taken, with measured curves that can differ from this toy two-answer model. Extra attempts help when the model’s vote distribution already favors the right answer."
+      after:"The vote helps when the answer is more common than its rival under those assumptions. More draws can amplify the wrong answer when the incorrect ending dominates."
     }
   ]
 };

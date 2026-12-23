@@ -1,11 +1,11 @@
 export default {
   id:'illustrated', title:'The Illustrated Transformer', authors:'Jay Alammar', year:2018,
   source:'https://jalammar.github.io/illustrated-transformer/',
-  intro:'In “Rosa missed her train,” whose train was it? This reading companion to Jay Alammar’s essay follows one word, **her**, from an English sentence to the Spanish translation “Rosa perdió su tren.”',
+  intro:"Follow Alammar’s explanation of how one English sentence becomes Spanish. We will keep coming back to the same draft while we take apart how the program reads the source.",
   sections:[
     {
-      heading:'Read once, then write a word at a time',
-      text:"Alammar opens the translator to reveal two jobs. An **encoder** gives each input word a description that takes its neighbors into account. A **decoder** uses those descriptions and the translation so far to choose what to write next.\nAdvance the translation. How much English is available when the decoder has written only “Rosa”?\n\nAfter “Rosa”, the decoder can already use the encoded descriptions of “missed”, “her” and “train”. Its Spanish prefix contains just the first word. Once it writes “perdió”, it can use that new word on the next pass. Follow the source row and the growing target row separately. They are two different inputs to the next decision.",
+      heading:"Which words can the decoder read after writing “Rosa”?",
+      text:"The English sentence has four words. The **encoder** is the part that makes a row of numbers for each word, including clues it gathered from the rest of the source. The **decoder** receives those rows and predicts the next Spanish word using its own draft. Pause after “Rosa.” The English “missed,” “her” and “train” can all inform the choice. Once the draft adds “perdió,” the next turn can also read that new word.",
       figure:{
         h:252,label:'Spanish words already written',min:0,max:4,step:1,value:2,
         alt:'All four English words stay visible while Spanish words appear one by one, followed by a stop decision.',
@@ -21,13 +21,13 @@ export default {
           }
           return a+text(320,236,v===4?'Next decision · end the sentence':'Next decision · word '+(v+1),23,'#4935a0')
         },
-        readout:v=>'The decoder can consult all four source words. Our example continues with '+['“Rosa”.','“perdió”.','“su”.','“tren”.','the end marker.'][v],
-        note:'A High-Level Look. These rows show reading and writing order. The arrows represent access to the source as a whole. Word positions need not line up across languages.'
+        readout:v=>'All four English words are available. The Spanish draft continues with '+['“Rosa”.','“perdió”.','“su”.','“tren”.','the end marker.'][v],
+        note:"Invented translation following the essay’s high-level route. Word positions need not align between languages."
       }
     },
     {
-      heading:'Give “her” an address',
-      text:"Each word starts with a learned list of numbers called an **embedding**. It says which token we looked up. A second list says where it occurs. Add them entry by entry.\nTry moving the same word to another position. What stays constant? The real model can divide words into smaller tokens. We use one word per token and just two numbers to keep the addition visible.\n\nAt position zero, the two-number position signal is [0, 1] because sin(0) = 0 and cos(0) = 1. Adding that to the toy embedding [1, 0] gives [1, 1]. Moving the word changes only the position signal in this step. A later layer receives the combined numbers and can learn to use both cues.",
+      heading:"What goes into the first row for “her”?",
+      text:"First look up a starter row for “her.” That learned row of numbers is its **embedding**. A second row describes its place in the sentence with numbers from repeating waves called sine and cosine. To see the addition, put a word at the first position, numbered zero, and use [0, 1] from the two waves. Add it to a tiny starter row [1, 0] to give [1, 1]. Move the word to a different slot and the position numbers change.\nThis exercise treats a whole word as one **token**, a piece the program reads. A real vocabulary can break some words into smaller pieces.",
       figure:{
         h:247,label:'Position of “her”, starting at zero',min:0,max:3,step:1,value:2,
         alt:'The same two embedding numbers receive different sine and cosine offsets as the word changes position.',
@@ -43,13 +43,13 @@ export default {
             +line(241,176,593,176)+text(417,211,'Input     ['+(1+a).toFixed(2)+',  '+b.toFixed(2)+']',24,'#00796e')
         },
         readout:v=>'Position '+v+' changes the offsets. The token still supplies [1, 0]. The first sum is '+(1+Math.sin(v)).toFixed(2)+'.',
-        note:'Representing The Order of The Sequence Using Positional Encoding. The dot’s height above the center gives sine and its horizontal displacement gives cosine, in units of one radius. We invented the embedding.'
+        note:"Two invented coordinates after the essay’s position illustration. The dot’s height represents sine and its horizontal offset represents cosine."
       },
-      after:'Only the bottom of the stack does this lookup. Higher layers receive the descriptions computed below them.'
+      after:"Only the first stage looks up the words to get their starting rows. Every later stage takes the rows its predecessor already changed."
     },
     {
-      heading:'Which word gets a larger share?',
-      text:"Now hold “her” in its original slot. **Self-attention** lets that position gather information from the other words. A learned projection turns its description into a query. Another turns every word’s description into a key. Compare the query with each key by multiplying corresponding entries and adding the products.\nAfter scaling these scores, the model applies **softmax**. It exponentiates each score to get a positive weight, then divides each by the total. Suppose the four positive weights are 2, 1, 1 and 1. How much of the available attention goes to Rosa?\n\nWith positive weights 2, 1, 1 and 1, the total is 5. Rosa takes 2/5 = 0.4 and the others get 1/5 = 0.2 apiece. If Rosa’s weight rises to 4, the new total is 7. Its share rises to 4/7 and the other three shrink, even though their own raw scores never changed.",
+      heading:"How does “her” choose how much to read?",
+      text:"In one attention calculation, use learned rules to make small rows of numbers. The **query** for “her” describes what clue we are looking for. The **key** for each word describes what clue it might offer. Compare each key with the query by multiplying corresponding coordinates and adding. The sum is the **dot product**. Divide by the square root of the number of entries in the row, then raise a number called e, about 2.72, to the new score. Suppose the resulting positive amounts are 2, 1, 1 and 1. Softmax divides each by their total. Rosa gets 2/5 = 40% and each other position gets 20%.\nRaise Rosa’s positive weight to 4. Its share becomes 4/7, while the other three each fall to 1/7 even though their own weights are unchanged.",
       figure:{
         h:256,label:'Positive weight for Rosa before normalization',min:1,max:9,step:1,value:2,
         alt:'Four links from “her” thicken in proportion to the normalized weights. Increasing the weight on Rosa reduces the other three shares.',
@@ -64,13 +64,13 @@ export default {
           return a
         },
         readout:v=>'Rosa gets '+v+' of '+(v+3)+' parts, or '+(100*v/(v+3)).toFixed(1)+'%. Each other word gets '+(100/(v+3)).toFixed(1)+'%.',
-        note:'Self-Attention in Detail. Our scaled scores are ln(weight), 0, 0 and 0. The weight control starts after exponentiation. These are invented matches.'
+        note:"Invented post-exponential attention weights. The corresponding scaled scores are ln(weight) for Rosa and zero for the other words."
       },
-      aside:{title:'Where did the scaling enter?',formula:'score = (query · key) / √(key width)',body:'The essay follows a head with 64 key entries. Divide by 8 before exponentiating. Without scaling, many products can accumulate into a score that makes almost every competing share tiny.',ref:'Self-Attention in Detail'}
+      aside:{title:'Where did the scaling enter?',formula:'score = (query · key) / √(key width)',body:"The head illustrated in the essay uses 64 key entries. The scaling divides its dot product by √64 = 8. It keeps one score from taking nearly the whole probability mass too early.",ref:'Self-Attention in Detail'}
     },
     {
-      heading:'Read the message that travels down each link',
-      text:"A third projection supplies a **value**, the message available at each position. Multiply each message by its share and add. Start again with Rosa receiving 40% and every other word 20%.\nOur four messages are [3, 0], [0, 1], [1, 1] and [0, 2]. Rosa supplies [1.2, 0]. Try removing that contribution without changing her share.\n\nCompute the second coordinate separately. Rosa contributes zero there, while “missed” and “her” each supply 0.2 and “train” supplies 0.4. Their total is 0.8. Set Rosa’s first value to zero and the first coordinate falls from 1.4 to 0.2. The second stays the same. The link specifies how much of a message to take, and its content determines which coordinates are affected.",
+      heading:"How much information does a 40% share carry?",
+      text:"Put the shares back at 40%, 20%, 20% and 20%. Rosa’s **value** [3, 0] contributes [1.2, 0] to the sum. The other values are [0, 1] for “missed,” [1, 1] for “her” and [0, 2] for “train.” The first output coordinate adds to 1.4 and the second to 0.8. Drop Rosa’s first value to zero without changing its share. The first result falls to 0.2 and the second stays at 0.8.",
       figure:{
         h:253,label:'First value coordinate at Rosa',min:0,max:5,step:.5,value:3,
         alt:'A stacked bar shows Rosa’s adjustable contribution to coordinate one. The other three contributions stay fixed.',
@@ -91,13 +91,13 @@ export default {
           return s+['Rosa','missed','her','train'].map((w,i)=>text(96+i*150,230,w,23,colors[i])).join('')
         },
         readout:v=>'Rosa supplies ['+(.4*v).toFixed(2)+', 0]. The sum is ['+(.4*v+.2).toFixed(2)+', 0.80]. Her attention share stays 40%.',
-        note:'Self-Attention in Detail. Both bars start at zero and use the same scale. Each colored segment follows the word order in the key.'
+        note:"Invented value rows. Both coordinate bars use the same scale. The colored parts add in source-word order."
       },
-      after:'At the starting value we get [1.4, 0.8]. Other heads can collect different clues. Their outputs are joined side by side and mixed into a new description. A shortcut preserves a route from the old description too.'
+      after:"Other heads can make different mixtures. The model joins and projects the mixtures, and a residual route carries the old row to the layer’s addition."
     },
     {
-      heading:'Turn the description into a Spanish word',
-      text:"The decoder has written “Rosa perdió”. Its next query can now draw on the encoded sentence, including our updated description of “her”. The decoder produces one score for each possible next token. A second softmax turns these scores into probabilities.\nThis time the choices are Spanish tokens. Suppose “su” has score 1 while two alternatives have score 0. Would simply taking the largest probability choose “su”?\n\nThe raw vocabulary scores are often called **logits**. Here the positive weights are e¹ ≈ 2.72, e⁰ = 1 and e⁰ = 1, so “su” gets about 2.72 out of 4.72. If its score were zero too, the candidates would tie at one third each. This softmax distributes guesses across the vocabulary. The earlier one distributed messages across source positions.",
+      heading:"Where do scores for Spanish tokens come from?",
+      text:"After “Rosa perdió,” the decoder can ask for clues from the English encoder’s updated rows. Asking across the two parts is called **cross-attention**. The resulting decoder row is projected to a score for each vocabulary item. A raw score is also called a **logit**. For “su” with raw score 1 and two alternatives at 0, softmax gives e/(e + 1 + 1) ≈ 58%. Set its logit to zero and all three tie.\nThe vocabulary softmax distributes probability over possible output tokens. The earlier softmax distributed shares over source positions. If “su” is chosen, it becomes another item in the prefix before the next prediction.",
       figure:{
         h:239,label:'Vocabulary score for “su”',min:-2,max:3,step:.5,value:1,
         alt:'Three Spanish candidates compete after “Rosa perdió”. Their probabilities always sum to one.',
@@ -111,11 +111,11 @@ export default {
           return s
         },
         readout:v=>'“Su” receives '+(100*Math.exp(v)/(Math.exp(v)+2)).toFixed(1)+'%. '+(v>0?'It leads.':v===0?'All three tie.':'The other two tie for first.'),
-        note:'The Final Linear and Softmax Layer. Three invented candidates make the comparison legible. A trained translator scores its full vocabulary.'
+        note:"Invented three-candidate scoring example for the essay’s final linear and softmax stage."
       },
-      after:'At score 1, “su” wins with about 58%. Feed it back to predict “tren”, then a stop symbol. We have traced one possible translation. A correct output on one familiar sentence cannot measure how well a translator handles unfamiliar ones.'
+      after:"Our example can continue to “tren,” then an end marker. One toy sentence explains the computation, while translation quality requires a held-out dataset and scoring procedure."
     }
   ],
-  takeaway:'Attention chooses how to combine information from positions, while the final vocabulary distribution lets the decoder choose what to write.',
-  check:{question:'Suppose Rosa and “train” get the same attention share. Must they contribute the same message? Does the Spanish word with the largest probability reveal which one mattered more?',answer:"No to both. At a quarter each, [3, 0] contributes [0.75, 0] and [0, 2] contributes [0, 0.5]. Multiple heads, shortcuts and later layers transform these messages before the vocabulary decision. Its winner cannot tell us how much each source word mattered.\n\nTry setting the share of both words to zero while holding the others fixed in a toy sum. You lose 0.75 from the first coordinate and 0.50 from the second. Which loss changes the next word depends on the model’s remaining computations."}
+  takeaway:"The encoder mixes clues across the whole source sentence. The decoder uses those clues and the words it has already written to choose what comes next.",
+  check:{question:"At equal 25% attention share, does [3, 0] for Rosa carry the same information as [0, 2] for “train”? Can the highest-scoring Spanish word identify which input was most influential?",answer:"Rosa contributes [0.75, 0] and train adds [0, 0.5]. Equal shares can deliver different coordinates. Other heads, residuals and later layers transform the result before the vocabulary output, so that ranking alone cannot establish the causal effect of either word."}
 }

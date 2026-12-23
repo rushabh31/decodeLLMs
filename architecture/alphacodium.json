@@ -1,0 +1,25 @@
+{
+  "title": "Why rerun old tests after one repair?",
+  "kind": "loop",
+  "labels": [
+    "Problem rules",
+    "Generate program",
+    "Run and revise",
+    "Pass anchors"
+  ],
+  "details": [
+    "Count distinct digits",
+    "First counts length",
+    "Repeat case fails",
+    "Old + new tests"
+  ],
+  "caption": "The invented repeated-digit case exposes a shortcut. A repair returns to the candidate stage, then the test loop checks both the new case and old anchors before exiting.",
+  "steps": [
+    1,
+    2,
+    3,
+    "paper-2"
+  ],
+  "page": 6,
+  "bridge": "retry if tests fail"
+}

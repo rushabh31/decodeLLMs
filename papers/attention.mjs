@@ -4,15 +4,15 @@ export default {
   authors: 'Ashish Vaswani et al.',
   source: 'https://arxiv.org/abs/1706.03762v5',
   year: 2017,
-  intro: 'In “New laws make voting more difficult,” the words “make” and “difficult” belong together. How can a translation model connect them across the sentence?',
+  intro: "In “New laws make voting more difficult,” the last word helps show that “make” means “cause.” Follow how the Transformer, a program that learns how to process text from examples, carries that clue into a row of numbers. A second part of the model uses the English rows to write a German translation.",
   sections: [
     {
-      heading: 'Read the whole sentence, then write one piece at a time',
-      text: 'Start with “New laws make voting more difficult.” We want “Neue Gesetze machen das Wählen schwieriger.” The **encoder** reads the whole English sentence and leaves behind one context-rich description for each piece of it. The **decoder** consults those descriptions while writing German. After “Neue Gesetze machen,” its immediate job is to predict the next piece.\nImagine a translator with a printed English sentence and a partly written German sentence. The translator can reread any English word, even the last one. On the German side, the page ends at the last word the translator has written. Watch which side stays fixed as the translation grows.',
+      heading: "Which words can a translator read?",
+      text: "Imagine the English sentence printed at the top and your German draft underneath. You have written “Neue Gesetze machen,” and you need one more word. All six English words are there to look at. The **encoder** is the part of the model that turns them into six rows of numbers. The **decoder** uses those rows and the words already in the German draft to give possible next words a score.\nMove the draft forward by one word. It adds “das,” giving the decoder one more German clue on its next turn. The English rows stay available throughout.",
       figure: {
         alt: 'The six source words stay visible. The decoder advances the German prefix one word at a time and stops after the last word.',
         h: 294, label:'Words written so far',min:0,max:6,value:3,
-        readout:v=>v===6?'The decoder now predicts the end marker. There is no seventh German word.':v===0?'A start marker prompts the first prediction. All six source words are already available.':'Append “'+['Neue','Gesetze','machen','das','Wählen','schwieriger'][v]+'” to the prefix. The encoder’s six rows stay the same.',
+        readout:v=>v===6?'The program predicts a stop sign after the sixth German word.':v===0?'Start with all six English words and an empty German draft.':'Add “'+['Neue','Gesetze','machen','das','Wählen','schwieriger'][v]+'” to the German draft. All six English clues stay available.',
         draw: (v, g) => {
           const {text, tag, arrow, flow, path} = g
           const tokens=['Neue','Gesetze','machen','das','Wählen','schwieriger']
@@ -29,16 +29,16 @@ export default {
             + flow(399, 194, 446, 194, '#6746ce', 3)
             + tag(537, 193, tokens[v]||'End', '#c8f2e6', '#00796e', 167, 46, 22)
             + (v===6?'':path('M537 222V241H109V226','#00796e',2)+arrow(109,241,109,226,'#00796e',2))
-            + text(320,278,v===6?'Stop here':'Append and repeat',21,'#00796e')
+            + text(320,278,v===6?'Stop here':'Add a word and repeat',21,'#00796e')
             + tokens.map((_,i)=>g.rect(467+i*24,137,18,9,i<v?'#6746ce':'#e6ddff',4)).join('')
         },
-        note: 'The toy translation uses whole words for clarity. Figure 1 shows the Transformer’s encoder and decoder.'
+        note: "Move the slider one click at a time. The English sentence stays put while the German draft grows. This example follows the two parts of Figure 1."
       },
-      after: 'The encoder runs once for this sentence. The decoder repeats its next-piece calculation until it reaches an end marker or the length limit. First, let’s see how the English descriptions get their context.'
+      after: "The translator works out the six English rows once and keeps them at hand for each German word. We’ll see how the English side collects clues about “make.”"
     },
     {
-      heading: 'Give each token a row and a position',
-      text: 'A **token** is one piece of text. It may be a whole word or a chunk of one. For this example, treat “make” as a single token. An **embedding** is a learned row of numbers attached to that token. Add another row of the same length that describes its position. The result carries both the identity of “make” and where it appears.',
+      heading: "What changes when “make” moves?",
+      text: "The model first looks up “make” and gets a row of learned numbers. That row is its **embedding**. Use only its first two numbers here, [0.80, 0.40] after multiplying the learned numbers by the same factor. Those two numbers identify the word’s starting features regardless of where it appears. A separate position row can tell the layer where to look for it.\nAt the third word, the position count starts from zero and gives index 2. The model gets position numbers from repeating waves called sine and cosine. At index 2, read the first pair of waves to get [sin(2), cos(2)] ≈ [0.91, −0.42]. Add corresponding entries to get [1.71, −0.02]. Move “make” to the first place and it gets position numbers [0, 1], making [0.80, 1.40]. The word stays the same while the input row changes.",
       figure: {
         alt: 'Toy rows show the same embedding for make plus a positional row. Changing the position changes the resulting row.',
         label: 'Position of “make” in the toy sequence', min: 1, max: 6, step: 1, value: 3,
@@ -63,18 +63,18 @@ export default {
             + text(320, 184, 'Add corresponding numbers', 23)
         },
         readout: v => 'At position ' + v + ', “make” starts with the row [' + (0.8 + Math.sin(v - 1)).toFixed(2) + ', ' + (0.4 + Math.cos(v - 1)).toFixed(2) + '].',
-        note: 'The first pair of the paper’s 512 position coordinates, counted from zero. The third word uses index 2. The token row is a toy example after scaling. On each short line, the dot moves from −2 at the left to 2 at the right.'
+        note: "The token coordinates are invented. The sine and cosine are the first pair of 512 position coordinates in §3.5. Each miniature scale runs from −2 to 2."
       },
-      after: 'Without position information, the encoder’s self-attention gives no special status to the third token. Changing the order while carrying along each token’s numbers would simply rearrange the rows. Adding positions lets the model distinguish sequences made of the same pieces.',
+      after: "If a layer received only embeddings, rearranging the English words would rearrange the corresponding outputs without telling the layer which came first. Adding position changes the numbers the layer sees.",
       aside: {
         title: 'Why use more than one position number?',
-        body: 'The paper uses sine and cosine pairs at several wavelengths, so some coordinates change rapidly across positions and others slowly. It also tested learned position rows and found nearly identical translation results in that comparison.',
+        body: "Sine and cosine come in pairs at several wavelengths. Coordinates that oscillate at different rates give the layer several cues about position. Table 3(E) shows nearly identical translation scores for learned positions in the authors’ comparison.",
         ref: 'Section 3.5 and Table 3(E)'
       }
     },
     {
-      heading: 'Let distant words share information',
-      text: '“Make” might describe building something or causing a change. Here, “voting more difficult” helps settle the meaning. In **self-attention**, each position gathers information from the same sentence it belongs to. It can read its own row and the row for “difficult” directly. A different position, such as “laws,” computes its own mixture.',
+      heading: "Which clues reach the row for “make”?",
+      text: "Watch the arc from “make” to “difficult.” It passes over two words without having to route through either one. Every encoder position can read every input row, including its own. This is **self-attention** because the readers and the sources are positions in the same sequence.\nSwitch the reader to “laws.” The same six words are present, but this time we want a new row for “laws,” so the strongest illustrated arc goes to “make.” Even the links between the same two words can differ with the direction. To see where a link comes from, we’ll calculate the one from “make” to “difficult.”",
       figure: {
         alt: 'The selected query turns purple. Four arcs of varying width change endpoints when the query moves.',
         h: 224,label:'Word sending the query',min:1,max:6,value:3,
@@ -98,12 +98,12 @@ export default {
             }).join('')
             + text(26, 39, 'One word’s view', 23, '#6746ce', 650, 'start')
         },
-        note: 'The four links for each query are invented. Thicker lines show larger shares. Figure 3 shows several heads attending from “making” to “more difficult” in a longer sentence. The next exercise uses a separate set of four words.'
+        note: "The widths and selected links in this six-word exercise are invented. Figure 3 shows real heads linking “making” with “more difficult” in a longer sentence."
       }
     },
     {
-      heading: 'Make three different rows for each position',
-      text: 'From the row for “make,” the layer builds a **query** for finding relevant information. From the row for “difficult,” it builds a **key** describing what a query might match and a **value** containing what that position can contribute. Every position makes all three. The same learned recipe for making queries is used everywhere, and keys and values have their own learned recipes.\nThink of each position as both a reader and a source of clues. When “make” is the reader, its query sets the question. Each other position offers a key for comparison. When “voting” becomes the reader, it supplies a different query, so the very same keys can receive different scores.\nFollow one comparison. Which of the three rows can we leave untouched until we know the shares?',
+      heading: "How does one pair get a score?",
+      text: "Start with the rows of numbers for “make” and “difficult.” The layer uses learned rules to turn them into smaller rows for three jobs. The **query** describes the clue “make” is looking for. The **key** describes the clue “difficult” might offer so the layer can score the match. The **value** carries the information “difficult” contributes after the layer knows how strong the match is. The same rules apply at every word.\nIn this example each row has two entries. The query is [2, 0] and the key is [√2, 1], where √2 is about 1.41. Multiply the first entries together, then the second entries together. The first pair gives 2√2 and the second gives 0. Their sum, the **dot product**, is about 2.83. Divide it by √2 for a scaled score of 2. The value [2, 0] for “difficult” is waiting off to the side.",
       figure: {
         alt: 'A query and a key are multiplied entry by entry. Their products are added and scaled, while a separate value row waits for a weight.',
         h: 352, label: 'Step in one match calculation', min: 1, max: 4, step: 1, value: 4,
@@ -131,13 +131,13 @@ export default {
           return a
         },
         readout:v=>['Pair the first entries. Two times √2 gives 2√2.','Pair the second entries. Zero times one gives zero.','Add both products. The raw match is 2√2, about 2.83.','Two key entries give a divisor of √2. The score is 2. The value [2, 0] never entered the score.'][v-1],
-        note:'Toy rows for the scaled dot product in Equation 1. Read each column downward. The value also comes from “difficult”. Only the query and key take part in this comparison.'
+        note:"One invented match calculation for Equation 1. Follow the query and key downward to the score. The value has its own route to the weighted sum."
       },
-      after: 'Compare “make” with “difficult” by multiplying corresponding numbers and adding, a calculation called a **dot product**. Here it is 2 × √2 + 0 × 1. Divide by √2, the square root of the number of key coordinates. The scaled score is 2. The scaling keeps typical scores from becoming too large for wide rows.'
+      after: "A row with 64 entries gives 64 products to add. To keep scores from getting extremely large just because the rows have more entries, the paper divides by the square root of that count. With 64 entries, that means dividing by 8. Large gaps between scores can give almost all the attention to one word."
     },
     {
-      heading: 'Turn a match into a share',
-      text: 'Repeat that comparison between the “make” query and every key. To keep the arithmetic readable we’ll show only “make,” “voting,” “more” and “difficult.” In the full sentence, “New” and “laws” would have scores too.\nThese four scores are 0, 1, 0.5 and 2. To get shares, **softmax** raises the fixed number e (about 2.72) to each score, then divides each result by their sum. At score 2, “difficult” gets e², about 7.39, out of a total of 12.76. That is about 58%.\nYou can check the denominator with a calculator. The four positive numbers are approximately 1, 2.72, 1.65 and 7.39. Every share uses their common total. Raise just one score and you also change the shares of all the other words, even though their scores stay fixed.',
+      heading: "What does a score of 2 buy?",
+      text: "A score of 2 doesn’t tell us its share on its own. Here we keep just “make,” “voting,” “more” and “difficult,” with scores 0, 1, 0.5 and 2. **Softmax** turns scores into shares in two steps. First, raise a number called e (about 2.72) to each score. A one-point rise in score makes this new number about 2.72 times as large. The four new numbers are about 1.00, 2.72, 1.65 and 7.39. Second, divide each one by their total, 12.76. That makes the shares add to 100%. “Difficult” gets 7.39 out of 12.76, or 57.9%. The full six-word row also includes “New” and “laws.” Their scores would change the denominator.\nDrop the last score to 0. Its numerator falls to 1 and the denominator falls to about 6.37. What happens to “voting,” whose numerator stays at 2.72? It now gets about 42.7%, up from 21.3%.",
       figure: {
         alt: 'Four example attention scores become percentages. The weight for difficult grows when its score increases.',
         label: 'Score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
@@ -166,12 +166,12 @@ export default {
           const share = Math.exp(v) / (1 + Math.exp(1) + Math.exp(0.5) + Math.exp(v))
           return '“Difficult” supplies ' + (100 * share).toFixed(1) + '% of this mix'
         },
-        note: 'Toy attention row with two positions left out. Raising the last score gives its value more weight and reduces the other shares.'
+        note: "Four invented scores normalized together for the “make” query. Watch the bars for the scores you leave untouched."
       }
     },
     {
-      heading: 'Use the shares to mix the value rows',
-      text: 'Each share tells us how much of that position’s value row to take. Start again at score 2. With “difficult” at 57.9% and its toy value [2, 0], it contributes about [1.16, 0]. “Voting” has value [0, 2] and a 21.3% share, contributing [0, 0.43]. Add the contributions from all four positions one coordinate at a time. This head’s output for “make” is about [1.24, 0.43].\nLower the score to 0. Can the share for “more” grow while its contribution stays exactly zero?',
+      heading: "What enters the new row?",
+      text: "Return to score 2. To use the 57.9% share, multiply every entry in the “difficult” value [2, 0] by 0.579. That contributes about [1.16, 0]. “Voting” contributes 0.213 × [0, 2] ≈ [0, 0.43]. “Make” adds about [0.08, 0] and “more” adds [0, 0]. Add along each column to get the new row, about [1.24, 0.43].\nTry the lower score again. “More” now claims a larger share, but its value row is [0, 0], so both contributions stay zero. You need the weight and the value to tell how much was carried.",
       figure: {
         alt: 'Four value rows are multiplied by their attention shares and then added to make a new two-number row.',
         h: 289, label: 'Mixing score for “difficult”', min: -2, max: 5, step: 0.5, value: 2,
@@ -218,13 +218,13 @@ export default {
           const total = 1+Math.E+Math.exp(.5)+Math.exp(v)
           return 'The new row is ['+((1+2*Math.exp(v))/total).toFixed(2)+', '+(2*Math.E/total).toFixed(2)+']. “More” gets '+(100*Math.exp(.5)/total).toFixed(1)+'% but carries [0, 0].'
         },
-        note: 'The bar below each share shows its size. Under each contribution, the upper bar shows the first entry and blue shows the second. Zero entries leave no bar. Values are invented. We round only after adding the contributions.'
+        note: "Invented values. The short upper bars show the first coordinate’s contribution and the blue bars show the second. The total uses unrounded values."
       },
-      after: '“Voting” and the other positions go through the same steps with their own queries. The layer can compute all those mixtures together. Each mixture reads from the same input rows before any row is updated.'
+      after: "Other queries, such as “voting,” build their own mixtures from the same input rows. Every query can finish its calculation before the next layer replaces any of those rows."
     },
     {
-      heading: 'Give each head its own way to look',
-      text: 'The calculation we just traced is one attention **head**. Another head starts with the same input rows but learns different recipes for queries, keys and values. One head might pair “make” with “difficult” while another pays more attention to “laws.” The Transformer puts all the heads’ outputs side by side for each position. A learned linear transformation mixes them back into one row of the model’s usual width.',
+      heading: "How do heads rejoin?",
+      text: "One **head**, a single set of rules for comparing and mixing word clues, has produced a new row for “make.” A second head learns its own rules. It can bring a different clue into the same word’s row. In our small drawing the first head brings 1.4 from “difficult” at 70% × 2. The second brings 1.0. Put the entries side by side, [1.4, 1.0], and apply a learned **output projection**. Combining them with [1, 1] gives 2.4 in this toy coordinate. The base Transformer instead joins eight 64-entry outputs and projects them back into the model’s 512-entry width.",
       figure: {
         alt: 'Two attention heads connect make to different words and produce separate rows. The rows are joined, then mixed.',
         h: 245, label:'Share on “difficult” in head 1 (%)',min:0,max:100,step:10,value:70,
@@ -245,18 +245,18 @@ export default {
             + rect(267, 220, 106, 17, '#dceaff', 4)+rect(267,220,106*(1+v/50)/3,17,'#285db5',4)
             + text(390, 236, 'One output entry', 21, '#285db5', 650, 'start')
         },
-        note: 'One entry of a toy output projection with weights [1, 1]. The two heads and their word links are illustrative. The paper used eight heads in the base model.'
+        note: "An invented two-head example. The heads read the same positions. Only the first head’s share on “difficult” changes."
       },
       aside: {
         title: 'How do the rows become a single matrix calculation?',
         formula: 'Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V',
-        body: 'Stack the query rows in Q, key rows in K and values in V. The matrix product QKᵀ contains one comparison per query–key pair. Apply softmax across the keys in each query row, then multiply by V to add the value rows in those proportions. Each head performs this calculation in its own learned representation.',
+        body: "Put all queries in Q and all keys in K; QKᵀ gives a matrix with one match per query–key pair. Scale each match, normalize across each row’s eligible keys, then multiply by V. The last multiplication adds the values in those proportions. Each head repeats that operation with different projected rows.",
         ref: 'Equation 1 and Section 3.2.2'
       }
     },
     {
-      heading: 'Build a block that can be repeated',
-      text: 'Attention is the part that shares information between positions. Around it is a **residual connection**. Add its output row to the original row, so the block can keep earlier information and add a change. Then **layer normalization** centers the row around its mean, divides by a measure of its spread and applies learned scales and shifts. A **feed-forward network** transforms each row on its own, followed by another addition and normalization.',
+      heading: "Where does the old row go?",
+      text: "The mixed row carries new information. Add it to the incoming row for the same position before normalizing. That **residual connection** gives earlier features a direct path through the block. To normalize the row, find its average and subtract it from every entry. Rescale those differences using how spread out the entries are. The block can also learn how much to stretch and shift each entry before the next step.\nThe **feed-forward network** works independently at each position on the result. It can change features inside “make” after attention has mixed in clues from “difficult.” A second residual addition and normalization completes the original encoder block.",
       figure: {
         alt: 'Each encoder block adds a shortcut around attention and around the feed-forward step. The diagram labels the two normalizations.',
         h: 262, label:'Operation in the block',min:1,max:4,value:1,
@@ -281,13 +281,13 @@ export default {
             + text(531, 253, 'To next block', 22, '#00796e')
             + g.rect([212,448,203,448][v-1],v<=2?13:133,[186,167,208,167][v-1],60,'none',14,'#6746ce',4)
         },
-        note: 'One encoder block from Figure 1. Both additions are followed by normalization in the original Transformer.'
+        note: "Figure 1 opened into two operations. Follow the shortcuts around attention and the feed-forward network to their separate additions."
       },
-      after: 'Stack six such encoder blocks, as the paper did. Each block can use the context built by the one below. The final English rows are the ones the German decoder can read.'
+      after: "The paper stacks six encoder blocks. The next block reads the rows changed by the previous one. Only after the last block does the encoder hand its completed English rows to the decoder."
     },
     {
-      heading: 'Read the source, write the translation',
-      text: 'The decoder starts with the German prefix on its own rows. Its **masked self-attention** gives each row access only to itself and earlier rows. Then **cross-attention** builds queries from the decoder rows, but takes keys and values from the encoder’s English rows. The decoder can use the whole English sentence at any step. A feed-forward network follows, with additions and normalizations around these three operations. The original model stacks six decoder blocks.',
+      heading: "Where can the decoder look next?",
+      text: "Pause after “machen.” The decoder first gathers clues from the German words that are already in the draft. It hides later German positions, which is why this is called **masked self-attention**. That row supplies the query in **cross-attention**. The English encoder rows supply the keys and values, and every English position is eligible. The block then applies a feed-forward operation. Each of these three operations has its own residual connection and normalization, and the original stacks six decoder blocks.",
       figure: {
         alt: 'The entire English source is visible while the German decoder grows its prefix and predicts one new word.',
         label: 'German words already written', min: 0, max: 5, step: 1, value: 3,
@@ -314,13 +314,13 @@ export default {
             }).join('')
         },
         readout: v => 'Next word in this example · ' + ['Neue', 'Gesetze', 'machen', 'das', 'Wählen', 'schwieriger'][v],
-        note: 'Follow an illustrative inference run. Blue lines indicate the available source positions. Purple marks the predicted token in this example, with later target positions hidden.'
+        note: "Toy inference trace for Figure 1. Blue links run to source positions. Purple marks the next German token, which is outside the current prefix."
       },
-      after: 'At the start, the decoder receives a beginning marker. As it generates, it appends each chosen token before asking for the next. The encoder’s output is reused at every step.'
+      after: "When writing a new translation, the program starts with just a sign that means “begin.” Each choice makes the German draft one piece longer. The same English rows stay available."
     },
     {
-      heading: 'Let training see the answer without giving it away',
-      text: 'During translation, future German tokens do not exist yet. During training, the entire answer is available. The model still has to practice predicting each token from its prefix. Use the known translation as decoder input, shifted by one position. The row whose last visible token is “machen” has to predict “das.” A **causal mask** makes later German positions unavailable to that row, even in a batch where those positions have already been supplied.',
+      heading: "Can we practice all predictions together?",
+      text: "At training time we have the reference translation. Put a beginning marker before it and shift the inputs by one place relative to the targets. The row at the beginning marker predicts “Neue.” The row at “machen” predicts “das.” Without a mask, the “machen” row could reach the “das” input lying one column over and give itself the answer.\nCount the visible positions in the drawing. A row may use what lies on or to the left of its diagonal. Cross-attention still has access to the English sentence.",
       figure: {
         alt: 'A triangular attention mask allows each position to read German input tokens up to itself but hides later inputs.',
         label: 'Prediction row', min: 1, max: 4, step: 1, value: 4,
@@ -346,13 +346,13 @@ export default {
             }).join('')
         },
         readout: v => ['Predict “Neue” from the start marker.', 'Predict “Gesetze” after “Neue”.', 'Predict “machen” after “Neue Gesetze”.', 'Predict “das” after “Neue Gesetze machen”.'][v - 1],
-        note: 'Only the first four positions are shown. Each row can still attend to the full English sentence in its separate cross-attention step.'
+        note: "First four target input positions from the invented translation. A blocked slot has zero softmax weight."
       },
-      after: 'Before the German self-attention softmax, the model sets blocked scores to negative infinity. Their weights are zero. The other positions share the available weight, so all four rows can be trained in parallel.'
+      after: "In the calculation a blocked German position gets a score of −∞, which gives it a share of zero. During practice we can calculate all the rows together, since each can only use the part of the draft it would have at that step."
     },
     {
-      heading: 'Turn one hidden row into a next-token prediction',
-      text: 'The last decoder row is another list of numbers. A learned output calculation turns it into one score, or **logit**, per token in the vocabulary. Another softmax turns these scores into probabilities.\nIf the vocabulary contained only “das,” “den” and “der” and their scores were 2, 1 and 0, their shares would be about 67%, 24% and 9%. Picking the highest gives “das.” The paper’s translation system uses **beam search**, which keeps several promising prefixes in play instead of picking just one at each step.',
+      heading: "Why is “das” the next choice?",
+      text: "Take the decoder’s output row after “machen.” A learned projection gives one **logit**, or score, for each vocabulary item. With only “das,” “den” and “der” in a toy vocabulary and scores 2, 1 and 0, repeat the softmax calculation from step 5. First get e² ≈ 7.39, e¹ ≈ 2.72 and e⁰ = 1. Then divide each by their total, 11.11, to get chances of about 67%, 24% and 9%. Here the shares are for words the program could write next. Earlier, each share told us how much clue to take from a word the program had already read.\nPicking the top choice would give “das.” The paper uses **beam search** at translation time, keeping several prefixes alive in case a lower-ranked first choice leads to a stronger continuation.",
       figure: {
         alt: 'A decoder row becomes three candidate logits and then three output probabilities. Increasing the das logit makes it more likely.',
         label: 'Output logit for “das”', min: -1, max: 4, step: 0.5, value: 2,
@@ -378,19 +378,19 @@ export default {
           const p = Math.exp(v) / (Math.exp(v) + Math.exp(1) + 1)
           return '“Das” gets ' + (p * 100).toFixed(1) + '% probability.' + (v === 1 ? ' It ties “den.”' : v > 1 ? ' It ranks first.' : ' “Den” ranks first.')
         },
-        note: 'Invented vocabulary and scores for the step after “Neue Gesetze machen.” These probabilities are over possible next tokens, while the earlier attention shares were over input positions.'
+        note: "Invented logits and a three-token vocabulary. Vary one logit to change how all possible next tokens share the total."
       },
-      after: 'Training compares each prediction with a target distribution. If “das” is the answer, the target gives it most of the probability and leaves a little for alternatives. The paper calls this label smoothing. The training signal works backward through the output layer, decoder and encoder to update their weights.',
+      after: "To train this step the paper gives “das” most of the target probability and leaves some for other options. That is label smoothing. The program compares those target chances with its own guesses. The resulting penalty gives both parts of the translator a number to reduce with practice.",
       aside: {
         title: 'See the one-token shift',
-        body: 'Inputs start with the beginning marker, followed by Neue, Gesetze, machen, das, and so on. The matching answers start with Neue, then Gesetze, machen, das, Wählen, and so on. Thus the training row with “machen” at the end of its visible prefix must predict “das.”',
+        body: "Shifting the training input lets a row ending in “machen” predict “das,” then the row ending in “das” predict “Wählen.” Each prediction uses its own masked row even though the inputs are packed into the same example.",
         ref: 'Sections 3.1, 3.4 and 6.1'
       }
     },
     {
-      heading: 'How well did it translate?',
-      text: 'Table 2 compares systems on the WMT 2014 English-to-German benchmark. The large Transformer reached 28.4 BLEU points, versus 26.36 for the ConvS2S ensemble, a system that combined several convolution-based models. BLEU rewards word sequences that match human reference translations. It can miss whether an individual sentence preserves its meaning.',
-      after: 'Table 1 also shows a cost of attending everywhere. A full self-attention layer compares every pair of positions, so doubling the sentence length gives roughly four times as many pairs.',
+      heading: "What did the benchmark measure?",
+      text: "In Table 2, the big Transformer scored 28.4 BLEU on WMT 2014 English-to-German. The ConvS2S ensemble scored 26.36, a gap of 2.04 BLEU points. BLEU compares sequences in the system’s output with human reference translations. You could mistranslate a word that changes the sense and still match much of the reference, so one sentence needs a different check.\nShort paths between English positions helped make training parallelizable. Table 1 shows the cost of those paths: every encoder position compares with every other. If a sentence doubles in length, how many more pair scores must a full-attention head calculate?",
+      after: "Twice as many queries each see twice as many keys, giving roughly four times as many pairs. The decoder can also practice rows in parallel, but writing an unknown translation still advances one token at a time.",
       figure: {
         alt: 'Three results on the English-to-German test show 26.36 BLEU for ConvS2S, 27.3 for base Transformer and 28.4 for big Transformer.',
         h: 266, label:'Translation system',min:1,max:3,value:3,
@@ -409,13 +409,13 @@ export default {
             }).join('')
             + text(559, 252, 'BLEU', 21)
         },
-        note: 'English-to-German scores from Table 2. Longer bars indicate more overlap with the reference translations.'
+        note: "Reported WMT 2014 English-to-German values from Table 2. The bars measure translation overlap rather than the correctness of any individual example."
       }
     }
   ],
-  takeaway: 'The Transformer writes a translation one token at a time by using learned comparisons to choose what information to carry forward.',
+  takeaway: "One attention head turns word matches into shares, then mixes word clues in those proportions. The decoder uses the resulting English descriptions as it adds one German word at a time.",
   check: {
-    question: 'While predicting “das,” should the decoder be allowed to read “Wählen” in the answer key? Could it read “voting” in the English sentence?',
-    answer: 'The decoder uses only the German prefix “Neue Gesetze machen” at that step. The mask keeps the later German word out. It can read “voting” through cross-attention because the entire English sentence is already available.\nNow move forward by one step. After the decoder writes “das,” it may use that word to predict “Wählen.” Letting it see “Wählen” during that prediction would let it copy the answer during practice, a shortcut unavailable when translating a new sentence.'
+    question: "While “das” is being predicted, can the decoder use “Wählen”? Can it use “voting”? Then suppose the prefix already ends in “das.” What changes?",
+    answer: "At the first step, German self-attention can use the prefix through “machen.” It cannot reach the later “Wählen” position. “Voting” is on the finished English side, so cross-attention can read its encoder row. At the next step “das” has joined the German prefix and helps predict “Wählen.” During training, opening that position one step too soon would let the model see the target it is meant to predict."
   }
 }

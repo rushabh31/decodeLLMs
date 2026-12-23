@@ -1,10 +1,10 @@
 export default {
-  heading:'Try rewarding the highest useful result',
-  text:'With one relevant passage, move its rank across the first five positions. The toy reward discounts later passages by the logarithm of one plus the rank. This isolates the rank discount in MTEB’s retrieval metric.\nRank one is best. At rank one, the discount is one divided by log base two of two, so the reward is one. At rank three the denominator is log base two of four, which is two. Check that the bar settles at one-half before moving on to rank five.',
+  heading:"How much does moving one relevant result cost?",
+  text:"Move one useful passage down the result list. The toy score gives full credit at rank one and then divides one by a growing number. That number is log₂(1 + rank), which asks what power of two gives one plus the rank. At rank three, 1 + 3 is 4, or two squared. The passage now gives half credit.",
   figure:{
     label:'Relevant passage rank',min:1,max:5,step:1,value:3,h:245,
-    alt:'A relevant result moves along a five-position list and its ranking reward shrinks.',
-    note:'This simplified normalized discounted gain uses one binary relevant passage and a perfect score of one at rank one.',
+    alt:"The gain bar falls as the relevant result moves down the list.",
+    note:"One binary relevant item means the ideal discounted gain is one in this toy normalization.",
     draw(v,g){
       const reward=1/Math.log2(v+1);
       let svg=g.text(320,27,'Same relevant passage, different rank',24);
@@ -18,5 +18,5 @@ export default {
     },
     readout(v){return 'At rank '+v+', the reward is 1 ÷ log₂('+String(v+1)+') = '+(1/Math.log2(v+1)).toFixed(3)+'.';}
   },
-  after:'Finding the same document can earn different credit if the ranking makes a reader scroll farther. Pairwise textual similarity does not measure this cost.\nThe result still exists in the list at every setting. What changes is how hard it is for a reader to reach it. In real retrieval evaluations several passages may each get credit, so returning the first one quickly and finding the rest are distinct parts of the score.'
+  after:"At rank one the useful passage gets full credit. At rank three it gets one half. A result can still be found after a few extra links, and a ranking score can give that later placement less credit."
 };

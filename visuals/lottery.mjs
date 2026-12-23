@@ -122,7 +122,7 @@ export default [
   note:'Schematic definition of the three measured conditions in Figure 14. The chart does not encode measured accuracy.'},
   {section:2,refs:[],label:'Training checkpoints revealed',min:1,max:5,step:1,value:3,h:235,
    alt:'The validation-loss points appear by training time. A ring shifts to the lowest revealed loss and marks the corresponding stopping checkpoint.',
-   note:'Illustrative losses for one candidate, measured on a validation set. The paper uses the iteration of minimum validation loss as a stopping proxy. Test accuracy is a separate measurement.',
+   note:"Invented validation curve. A checkpoint can arrive later without replacing the best-so-far minimum. On the original experiments, test accuracy is read at the validation-selected iteration.",
    readout:v=>`Lowest revealed validation loss ${[.80,.56,.44,.44,.42][v-1].toFixed(2)} at checkpoint ${[1,2,3,3,5][v-1]}.`,
    draw:(v,g)=>{
      const {text,circle,line,path}=g

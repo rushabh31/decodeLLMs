@@ -1,8 +1,8 @@
 export default {
-  heading:'Try matching the tutor’s probabilities',
-  text:"For “The library opens at,” our toy teacher assigns 70% to “noon” and 30% to “nine.” Change the student’s noon probability and watch its training loss.\n\nThe teacher’s two bars end at 70 and 30. Slide the student’s noon bar up and its nine bar necessarily shortens, because these two choices share the whole toy distribution. Predict whether the loss will still improve after crossing 70. Giving more confidence to the teacher’s favorite answer can hurt once the student has taken too much mass away from the other answer.",
+  heading:"Can the student become too sure of noon?",
+  text:"The toy teacher gives ‘noon’ 70 of 100 chances and ‘nine’ the other 30. Move the student’s noon chance. Its nine chance changes to keep the two totaling 100. Try 60%, 70%, and 80%. The cross-entropy score measures how closely the student matches the teacher, with lower better.",
   figure:{
-    label:'Student noon (%)',alt:'The two student bars change and the cross-entropy falls to its minimum at the teacher distribution.',note:'Two-token toy distribution. The teacher fixes the target probabilities throughout.',
+    label:'Student noon (%)',alt:"The student moves probability between two answers and reaches the lowest loss when it matches the teacher.",note:"This experiment uses two tokens only so the probabilities sum to one. The teacher targets stay fixed.",
     min:30,max:90,step:10,value:60,h:265,
     draw(v,{text,rect,line,circle}){
       const p=v/100,loss=-.7*Math.log(p)-.3*Math.log(1-p);
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){const p=v/100;return 'The student assigns '+v+'% to noon and '+(100-v)+'% to nine. Loss is '+(-.7*Math.log(p)-.3*Math.log(1-p)).toFixed(3)+'.';}
   },
-  after:"Matching the teacher at 70% minimizes the loss. Even then the loss is positive, because the training target intentionally leaves room for both continuations.\n\nWhen the student matches the teacher, the loss still charges for assigning probabilities less than one to outcomes the teacher considers possible. Its minimum is the value we compare across settings. A teacher that assigned all its weight to one word would have a different minimum."
+  after:"The score is lowest when both chances match the teacher’s 70/30 split. Going past 70% makes ‘noon’ too certain and gives ‘nine’ less room than the teacher did."
 };

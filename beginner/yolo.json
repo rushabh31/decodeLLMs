@@ -1,0 +1,23 @@
+{
+  "start": "You want to mark every bicycle in a busy street photo so a friend can count them. Two sticky rectangles can easily end up marking the same bike.",
+  "change": "Divide the picture into squares. Draw a rectangle around the whole bicycle and give it to the square containing the rectangle’s center. Keep looking across square edges for both wheels. If two rectangles cover almost all the same bike, keep the one you trust more.",
+  "idea": "YOLO is an object detector, a system that says where things are and what they are. It uses the whole image to predict boxes at the same time. A grid gives the picture’s different locations a place to report those guesses.",
+  "question": "If a wheel crosses into the next square and the middle stays put, which square still owns the bike in this exercise?",
+  "answer": "The original square. Its assignment came from the middle, even though the rectangle can reach well beyond it.",
+  "visual": [
+    "Draw the bike box",
+    "Find the box center",
+    "Assign its square"
+  ],
+  "why": "A slow detector can miss the moment something enters a live camera view. Redmon and colleagues wanted a system that could name and locate objects as frames arrived.",
+  "finding": "They used a single look at the whole image to predict rectangles and labels. On their photo test, YOLO handled 45 images a second versus 7 for Faster R-CNN, which found and located objects more accurately overall.",
+  "limit": "The original system was especially likely to draw a loose box or miss small objects whose centers were close together.",
+  "evidence": "step-5",
+  "cues": [
+    "Move the bike until its center changes squares.",
+    "Watch the shared area shrink as boxes move apart.",
+    "Change one bicycle chance. Both scores move.",
+    "Slide the second box until both can stay.",
+    "Compare the speed score and the detection score."
+  ]
+}

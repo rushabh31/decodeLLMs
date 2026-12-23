@@ -1,0 +1,24 @@
+{
+  "start": "Your bus stop gets delay updates from two stops on its route. One reports eight minutes and speaks about a closed road, and the other reports two minutes with no problem.",
+  "change": "Give the road-closure report more influence if it affects your route. Combine the delays with those different shares. A message from another route cannot enter if the stop has no connection to yours.",
+  "idea": "Graph attention gives different shares to messages that can travel along the drawing’s links. The share, called a weight, tells how strongly each report influences the result.",
+  "question": "Would a loud report of twenty minutes from an unconnected stop automatically get into the mix?",
+  "answer": "No. An allowed link comes before the choice of how much attention to give a report.",
+  "visual": [
+    "Get linked reports",
+    "Give each a share",
+    "Mix allowed delays"
+  ],
+  "why": "When a computer uses a map of links to make a guess, it often averages all the connected clues. One link can matter much more than the rest.",
+  "finding": "The authors built a method that learns how much to listen to each connected clue. When it guessed jobs proteins perform in two new networks, it scored about 97 out of 100 on a measure that rewards right labels and counts missed and extra ones against it. Giving every neighbor the same share scored about 93.",
+  "limit": "On one test of research paper topics, this method tied an earlier one. Useful clues depend on which links are available.",
+  "evidence": "paper-4",
+  "cues": [
+    "Check which stops can send a report.",
+    "Change North’s delay and keep its clue fixed.",
+    "Raise North’s score and see its share grow.",
+    "Trace each report into the combined delay.",
+    "Compare what the two scoring rules pick up.",
+    "Highlight the learned and equal-share rows."
+  ]
+}

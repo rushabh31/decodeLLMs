@@ -7,11 +7,11 @@ export default {
   sections:[
     {
       heading:'Follow a majority decision over sampled answers',page:14,ref:'§5.2.1 · Table 8',
-      text:"Gemini Ultra’s MMMU result is reported with pass@1 and with aggregation over 32 samples. These are two ways to use the same model. In an invented question about an axis, the observed votes arrive in order B, A, A, C, A. Reveal the samples to see why one response and an aggregated response can point to different options.\nLook at the case where B arrives before anything else. A single draw would report B. Counting five answers can favor A because it appears again, and the benchmark’s aggregate approach still requires extra model work.",
+      text:"The response draws are B, A, A, C, A. A single run gives B. Draw two ties A and B, and after draw three A leads. By draw five it has three of five votes. Table 8 reports the Gemini Ultra MMMU result both with one response and with aggregation across 32.",
       figure:{
         label:'Answers sampled',min:1,max:5,step:1,value:3,h:252,
         alt:'New sampled answer chips appear across the top and the tally bars underneath grow for options A, B, and C.',
-        note:'This five-sample toy example illustrates aggregation. The report’s Maj@32 row uses 32 samples.',
+        note:"The five draws are invented. The report calls its protocol Maj@32.",
         draw(v,g){
           const draws=['B','A','A','C','A'];
           let s=g.text(320,33,'Which axis is logarithmic?',25);
@@ -27,46 +27,62 @@ export default {
           return ['One answer gives B one vote.','A and B are tied at one vote each.','A leads two votes to one.','A leads with two votes, while B and C each have one.','A has three votes and an outright majority of the five samples.'][v-1];
         }
       },
-      after:'Aggregation uses additional inference and can reduce some sample variation. Shared mistakes can still lead several independent draws toward the same wrong answer.'
+      after:"Voting uses more inference and can absorb some variation between draws. If several answers make the same visual mistake, the vote can favor it too."
     },
     {
       heading:'Read the MMMU result across subjects',page:14,ref:'§5.2.1 · Table 8',
-      text:"Table 8 gives Gemini Ultra’s one-sample MMMU percentages separately by discipline. The report lists 70.0% in Art and Design, 48.0% in Science, and 47.1% in Technology and Engineering. A benchmark can mix chart reading, contextual facts, and calculation; the combined score will depend on how the test allocates questions. These three values stay within one reported inference protocol and make the subject differences visible.\nCompare the three subject bars under the same one-sample rule. A gap in accuracy can reflect different mixes of visual reading and disciplinary knowledge. The overall percentage does not tell you every domain has similar coverage.",
+      text:"Gemini Ultra’s pass@1 accuracy in Table 8 is 70.0% in Art and Design, 48.0% in Science, and 47.1% in Technology and Engineering. Keeping the model and sampling protocol fixed lets you see how results vary with the discipline.\n\nEach category tests different questions. A low score alone does not reveal whether visual interpretation, disciplinary facts, or calculation is the source of most errors.",
       figure:{
         label:'Disciplines shown',kind:'bars',names:['Art & Design','Science','Engineering'],
         frames:[[70,0,0],[70,48,0],[70,48,47.1]],
-        captions:['Art and Design gives 70.0% for Gemini Ultra at pass@1.','The Science subset gives 48.0% for the same system.','Technology and Engineering gives 47.1% under the same one-sample setting.'],
-        note:'The final bar abbreviates the report’s Technology and Engineering label. These percentages summarize different question sets.'
+        "captions": [
+          "Art and Design scores 70.0%.",
+          "Science scores 48.0%.",
+          "Technology and Engineering scores 47.1%."
+        ],
+        note:"These are measured one-response percentages. Engineering is an abbreviated axis label."
       }
     },
     {
       heading:'Follow a video question through time',page:16,ref:'§5.2.2 · Table 10',
-      text:"Video understanding can require ordering observations. For an invented clip of a pendulum, a frame shows it at the left, then a frame at the center, then a frame at the left again. One visible frame cannot establish the direction of motion. Compare adjacent representations as well as the repeated endpoints. The report evaluates video tasks including question answering on multiple frames and treats video as a distinct modality.\nA first frame and a later frame can reveal a change in position without showing the complete trajectory. The third frame makes the return visible. Be cautious about claiming an exact path or intervening event unless the clip supplies that evidence.",
+      text:"Look at the pendulum at the left, then at the center, and then at the left again. From the first still you can locate it. Two views establish a change in location. The third establishes a return at a later observation without showing the exact trajectory between the sampled frames.\n\nPreserve the ordering of the frames when evaluating video reasoning. A shuffle can destroy the direction cue while leaving every individual object recognizable.",
       figure:{
         label:'Video frames present',kind:'tokens',names:['Left','Center','Left again','Answer'],
         frames:[[2,0,0,0],[2,2,0,1],[2,2,2,4]],
-        captions:['The first image locates the pendulum at the left edge of its path.','The second suggests motion toward the center after the first observation.','A third frame back at the left shows a return between observed moments.'],
-        note:'The frame sequence is invented. Actual video benchmarks use different protocols and can test other capabilities.'
+        "captions": [
+          "The first frame locates the pendulum on the left.",
+          "A second frame puts it at the center.",
+          "A third frame shows it back on the left."
+        ],
+        note:"These video positions are invented. Table 10 reports benchmarks for video understanding."
       }
     },
     {
       heading:'Use common visual cues to align audio events',page:19,ref:'§5.2.5 · Table 13',
-      text:"The report demonstrates an exchange where audio and images provide complementary information. For a toy science setup, an image shows three unlabelled beakers, while a narrator says the one next to the red stand was warmed. A reader must link a location from the image to a short spoken condition. A transcript might preserve the words, but by itself it does not identify which beaker has the red stand beside it.\nThe words “next to the red stand” provide a rule for picking a beaker. The picture identifies which one satisfies it. Either input alone leaves part of the conclusion unresolved even if both are individually easy to read.",
+      text:"The image shows three beakers and a red stand. The narrator says the warmed one sits by the stand. Read the phrase as a selector and use the visual location to identify the beaker. Only the combination makes a conclusion possible in this example.\n\nA transcript preserves the selector, and the image grounds it. If either is ambiguous, the response should say what remains unresolved.",
       figure:{
         label:'Evidence combined',kind:'tokens',names:['Image','Speech','Location','Answer'],
         frames:[[2,0,1,0],[2,2,1,0],[2,2,2,4]],
-        captions:['The image gives three candidate beakers and a visible red stand.','The spoken clue says the warmed beaker is next to the stand.','Associate that clue with the beaker immediately beside the visible stand.'],
-        note:'This is an invented example of joint evidence. Table 13 provides a qualitative multi-turn audio-visual exchange.'
+        "captions": [
+          "Locate the red stand in the image.",
+          "Use the spoken description to decide which spatial relation matters.",
+          "Name the beaker immediately next to the stand."
+        ],
+        note:"The beakers are invented. The report’s audio-visual exchange is qualitative."
       }
     },
     {
       heading:'Separate claiming an answer from getting it right',page:12,ref:'§5.1.6 · Table 6',
-      text:"The factuality section considers inaccuracy, attribution, and model hedging. For an invented batch of ten factual questions, a cautious model may attempt seven and answer six correctly. A bolder model may attempt all ten and answer seven correctly. The bolder model provides one more correct answer, while its error rate among answered questions is higher. When a report changes coverage, its accuracy denominator matters.\nCount correct answers out of every attempt and then out of all ten questions. The cautious setting can look better on the answered subset and still leave more of the batch unresolved. Reporting both rates helps interpret a change in hedging.",
+      text:"Out of ten questions, one toy policy gives six correct answers in seven attempts and another gives seven in ten. Its attempted accuracy falls from 6/7 to 7/10 even as the number answered correctly grows. A third policy attempts five and gets all five right.\n\nReport accuracy among attempted answers alongside coverage. Both numbers are needed to compare a policy that always responds with one that sometimes hedges.",
       figure:{
         label:'Answering policy',kind:'shares',names:['Correct','Incorrect','Hedged'],
         frames:[[6,1,3],[7,3,0],[5,0,5]],
-        captions:['The cautious toy policy answers six correctly, one incorrectly, and hedges three.','The bolder policy answers all ten with three mistakes.','A stricter policy gives five correct answers and hedges on the other five.'],
-        note:'The toy outcomes demonstrate a denominator choice. The report’s factuality measures use particular evaluation criteria and samples.'
+        "captions": [
+          "6 correct, 1 incorrect, 3 hedged.",
+          "7 correct, 3 incorrect, none hedged.",
+          "5 correct, none incorrect, 5 hedged."
+        ],
+        note:"The counts illustrate denominators and are not the report’s factuality scores."
       }
     }
   ]

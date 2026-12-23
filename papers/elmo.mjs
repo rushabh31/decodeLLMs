@@ -4,17 +4,17 @@ export default {
   authors: 'Matthew E. Peters et al.',
   source: 'https://arxiv.org/abs/1802.05365v2',
   year: 2018,
-  intro: 'A shortstop makes a play. An actor rehearses a play. How can a model use the same spelling and still tell those meanings apart?',
+  intro: "Follow two occurrences of “play” into different scenes. ELMo can describe each one using words that a reader moving strictly from left to right has yet to reach.",
   sections: [
     {
-      heading: 'A word can move when its sentence changes',
-      text: "A **word vector** is a list of numbers that describes a word for a computer. A lookup table such as GloVe returns the same row for “play” in both sentences below. **ELMo** calculates a new vector at every position in the sentence. The shortstop’s “play” can land near similar baseball moves, while the actors’ “play” can land near other performances.\nThe spelling is one clue. Words like “shortstop,” “actors,” and “rehearsed” are other clues. Our aim is to follow those surrounding words into the numbers for one occurrence of “play.”\n\nTry pointing to just the printed word “play” in each sentence. If you cannot see the surrounding words, you have almost no way to tell which sense is intended. The two kinds of model make different things available here. A word table associates one learned description with the spelling. A contextual model prepares a description for the highlighted instance. That is why ELMo returns two potentially different lists even for the same spelling.",
+      heading: "What changes when “play” changes scenes?",
+      text: "A simple lookup table gives “play” the same row of numbers in any sentence. ELMo can change that row to describe each particular use. In the baseball sentence, “third base” can help its row describe a move in a game. In the theater sentence, “Broadway” can help it describe a show.\nSwitch sentences in the drawing. The spelling stays fixed while its neighboring clues change. Table 4 uses actual passages to test which words the new descriptions bring closer together.",
       figure: {
         alt: 'Changing the sentence moves the word play between a baseball neighborhood and a theater neighborhood on an illustrative map.',
         label: 'Sentence', min: 1, max: 2, step: 1, value: 1,
         h: 258,
         readout: v => v === 1 ? 'A baseball move' : 'A work for the stage',
-        note: 'The positions are illustrative. Table 4 compares real nearest neighbors of “play” in a baseball passage and a theater passage.',
+        note: "Invented feature locations. Table 4 compares real contextual nearest neighbors for baseball and theater uses of “play.”",
         draw: (v, g) => {
           const {text, tag, circle, flow, line} = g;
           const sports = v === 1;
@@ -32,12 +32,12 @@ export default {
       }
     },
     {
-      heading: 'Read in both directions',
-      text: "During training, one language model moves left to right. Given “ended with a,” it practices predicting the word that came next. A second language model goes right to left. Given “at third base” in reverse order, it practices predicting the word that came before. In this sentence the hidden answer for both exercises is “play.” Ordinary text provides the answer key.\nWhen we later want a vector for “play,” we let each model read through that word and keep its internal **state**, the numbers it has calculated so far. The forward state has seen “ended with a play.” The backward state has seen “base third at play.” That backward state carries a clue that the forward pass has yet to see.\n\nDuring next-word practice, the correct word is held outside the current direction’s input. Later, to describe an occurrence we read the word itself plus the material on that side. Keep those phases apart as you follow the arrows. The right-to-left model sees “third base” before reaching “play,” while the left-to-right model reaches it before seeing those words.",
+      heading: "Which model reads the later words first?",
+      text: "Train two text-reading programs. One reads left to right and learns that “ended with a” might continue with “play.” The other reads right to left and learns that “base third at,” seen in that order, might also lead to “play.” The real sentence supplies the answer in both cases.\nLater, read through “play” in each direction and keep the row of numbers each program has built at that point. That stored summary is its **state**. The right-to-left reader has already seen “third base,” so its part of the description can contain that clue.",
       figure: {
         alt: 'Reveal the forward state, then the backward state, then place both states end to end at play.',
         label:'How context reaches “play”',min:1,max:3,step:1,value:3,h:255,
-        note: 'This shows feature extraction after language-model training. The directional states are joined at the same word position.',
+        note: "Read to “play” from the left, then from the right. Keep the row each reading has built when it reaches that word.",
         readout:v=>['Forward state has read “ended with a play”','Backward state has read “base third at play”','The two states become consecutive parts of one feature vector'][v-1],
         draw: (v, g) => {
           const {text, tag, flow, rect, line} = g;
@@ -52,13 +52,13 @@ export default {
       }
     },
     {
-      heading: 'Join the states at the same word position',
-      text: "Each direction has two successive processing layers, each with its own state for “play.” At a matching layer, lay the two state lists end to end. For example, if the upper forward state contributed [0.3] and the upper backward state contributed [0.9], the joined state would be [0.3, 0.9]. Replace “at third base” with “on Broadway” and the backward part can change even though the left-hand text stays the same.\nDo that join at both processing layers. Along with a spelling-based vector, this produces three lists of the same length for the task model to combine.\n\nThe operation of attaching one vector after another is called **concatenation**. It gives the later task a way to keep the forward and backward evidence visible as different parts of a list. Adding [0.3] and [0.9] would give a single [1.2] and would throw away which number came from which direction. The figure shows the two slots kept side by side.",
+      heading: "How do you keep both views of one word?",
+      text: "A layer is one stage in the program’s calculation. In one stage, suppose the forward state for “play” supplies [0.3] and the backward state [0.9]. Put them side by side as [0.3, 0.9]. This **concatenation** keeps the directional clues in separate coordinates. Their sum, [1.2], would lose that distinction. Change “at third base” to “on Broadway” and the backward part can change while the forward input through “play” remains identical.\nGather the joined row at each of two layers and also keep the context-independent spelling row. Those are the three inputs to the task’s blend.",
       figure: {
         alt: 'With the left context fixed, choosing third base or Broadway changes the toy backward number and the second entry in the joined upper state.',
         label: 'Words after “play”', min: 1, max: 2, step: 1, value: 1,
         h: 270,
-        note: 'Toy values trace one number per direction. The learned states contain many numbers, whose individual meanings are generally mixed.',
+        note: "Toy states display one number from each direction. The same operation joins many coordinates in the actual model.",
         readout: v => v === 1 ? '“at third base” · joined state [0.3, 0.9]' : '“on Broadway” · joined state [0.3, 0.1]',
         draw: (v, g) => {
           const {text, tag, arrow, rect} = g;
@@ -74,14 +74,14 @@ export default {
       },
     },
     {
-      heading: 'Blend the three lists for the task at hand',
-      text: "A model that extracts answers can learn a different blend from a model that labels nouns and verbs. Imagine the task gives spelling 20%, the lower layer 30%, and the upper layer 50%. If their second entries are 0.5, 0.7, and 0.9, the blended entry is 0.20 × 0.5 + 0.30 × 0.7 + 0.50 × 0.9, or 0.76. Hold the first two entries fixed in the toy example and change the upper entry to 0.1 for “on Broadway.” The blend now gives 0.36.\nRepeat the weighted sum for every entry, then apply a learned overall scale. The task model receives the resulting ELMo vector alongside its existing inputs. The blend is learned from task examples. The pretrained language models stay fixed while learning this combination.\n\nTurn the layer-weight control and follow the second coordinate first. The displayed fractions matter because the upper coordinate differs sharply across the two toy sentences. If you give the upper layer most of the weight, changing 0.9 to 0.1 matters more. If the upper layer has near-zero weight, its change hardly affects the delivered feature.",
+      heading: "How much does the last layer influence the task?",
+      text: "A particular task can choose 20% spelling, 30% lower-layer and 50% upper-layer features. Compare one numbered entry, or coordinate, in the rows from each stage. The three values are 0.5, 0.7 and 0.9. The weighted sum is 0.10 + 0.21 + 0.45 = 0.76. With “on Broadway” the top coordinate becomes 0.1, taking the sum to 0.36. The blend changed because the state changed. Its weights stayed fixed.\nRepeat the sum for each coordinate and apply a learned scale. The task learns both the layer proportions and scale from its examples while the pretrained language models stay frozen.",
       figure: {
         alt: 'An adjustable stacked bar shows the mix of spelling features, lower contextual features, and upper contextual features.',
         label: 'Weight on the upper layer', min: 10, max: 70, step: 10, value: 50,
         h: 205,
         readout: v => `Spelling 20% · lower layer ${80 - v}% · upper layer ${v}%`,
-        note: 'The weights illustrate one possible blend. The paper’s Figure 2 shows mixes learned for real models.',
+        note: "Toy layer blend. Figure 2 reports weights learned by actual tasks. Vary the upper-layer share to see how a change there reaches the mixed vector.",
         draw: (v, g) => {
           const {text, rect, circle} = g;
           let svg = text(320, 31, 'One description of “play”', 25, '#202238', 700);
@@ -104,19 +104,19 @@ export default {
       aside: {
         title: 'Three layers, one vector',
         formula: 'ELMoₖ = γ (s₀hₖ,₀ + s₁hₖ,₁ + s₂hₖ,₂)',
-        body: 'At position k, each h is a vector from one layer. The task learns nonnegative weights s that sum to one, then scales the whole mixture by γ. The pretrained language model stays frozen when the task model learns this blend.',
+        body: "For each position, give the layer vectors softmax weights s that sum to one. Multiply their weighted sum by the task’s learned scalar γ, which controls the feature’s overall magnitude.",
         ref: 'Equation 1 and Section 3.3'
       }
     },
     {
-      heading: 'Does context help on a real task?',
-      text: "Table 4 puts the baseball and theater distinction to a real test. The closest contextual match to “play” in a Broadway sentence came from a passage about actors and their roles. When the query occurrence was about a ground ball, the closest match came from another baseball passage. Those examples illustrate what the learned vectors can capture. The paper also measures downstream performance on six separate tasks.\n\nThe closest-match example asks whether individual vectors behave sensibly. The performance comparison asks whether a complete system gets better at its assigned task after receiving those vectors. If the answer extractor adds an extra word, F1 can still give partial credit. Sentence-inference accuracy instead asks whether it chose the correct relation label, so the improvements have different meanings.",
-      after: 'In Table 1, a passage question-answering system rose from 81.1 to 85.8 on word-overlap F1, a score that balances extra words and missing ones in the predicted answer. On deciding whether one sentence follows from another, accuracy rose by 0.7 points. The size of the gain depended on what the task demanded and on the baseline that received the added vector.',
+      heading: "Did the extra features help real predictions?",
+      text: "In Table 4 the Broadway use of “play” lies near words in passages about performers. The ground-ball use finds baseball passages. Table 1 asks whether complete downstream systems improve. For SQuAD, adding ELMo raises answer overlap F1 from 81.1 to 85.8. On sentence inference the accuracy gain is 0.7 points. One metric gives partial credit to words in a span, while the other counts correct relation labels.\nDifferent gains can reflect the starting system and the task’s clues. Ask whether the vector behaves sensibly for a word, then use task evidence to check whether supplying it actually helped.",
+      after: "The “play” example shows which meanings land near each other. The scores show whether those descriptions help a program do other jobs, such as choosing an answer.",
       figure: {
         alt: 'Compare baseline and ELMo performance on passage questions or sentence inference. The amount of improvement changes with the task.',
         label:'Downstream test',min:1,max:2,step:1,value:1,h:224,
         readout:v=>v===1?'Passage questions · ELMo raises overlap F1 from 81.1 to 85.8.':'Sentence inference · ELMo raises accuracy from 88.0% to 88.7%.',
-        note: 'Two tasks from Table 1, each shown in its original metric. Filled dots represent the model with ELMo.',
+        note: "Two reported downstream tasks from Table 1 with their original units. Filled points include ELMo.",
         draw: (v, g) => {
           const {text, rect, circle} = g;
           const [name,base,elmo]=[['Passage questions · SQuAD F1',81.1,85.8],['Sentence inference · SNLI accuracy',88.0,88.7]][v-1];
@@ -131,8 +131,8 @@ export default {
     }
   ],
   check: {
-    question: 'Compare “the bat flew” with “the bat cracked.” Which directional state at “bat” picks up the changed word, and what happens if a task gives that layer more weight?',
-    answer: "The backward state picks up “flew” or “cracked” before reaching “bat.” The forward state and spelling are the same. A heavier weight gives the changed contextual features more influence in the final vector.\n\nTrace the two right-hand fragments separately. Reading from the right, one model reaches “bat” carrying a clue about flying and the other carrying a clue about breaking. Those different coordinates can then count toward the layer mixture. Increasing that layer’s weight gives those differences a larger share of the final features."
+    question: "Compare “the bat flew” with “the bat cracked.” Which state at “bat” changes with the last word? If the task drops one layer from the mix, can a change in that layer alone affect its final row?",
+    answer: "Only the backward model has read “flew” or “cracked” at that position. The forward state saw “the bat” in both. An omitted layer makes no contribution regardless of its changed values. Once the task gives it weight, the differing state can influence the mixture."
   },
-  takeaway: 'ELMo builds a word vector from its spelling and the context read from both directions.'
+  takeaway: "ELMo reads past a word from the left and the right to give it a description for that sentence. A new task can choose how much of each stage’s description to use."
 };

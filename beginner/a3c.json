@@ -1,0 +1,23 @@
+{
+  "start": "Two children teach robots to deliver parcels in different practice rooms. One robot finds a shelf. The other learns which turn reaches a delivery spot.",
+  "change": "Let both try short routes at the same time. Each sends its lesson back as soon as it has enough experience. The shared instructions can pick up clues from both routes.",
+  "idea": "A3C learns a move rule from several workers, each practicing in its own copy of the setting. An update is a change to the shared rule. A worker can send one without waiting for every other worker.",
+  "question": "Why might two robots learning the same route over and over give fewer new clues?",
+  "answer": "They are likely to see many of the same situations. Different routes can reveal different useful turns.",
+  "visual": [
+    "Two practice rooms",
+    "Collect different trips",
+    "Update one shared rule"
+  ],
+  "why": "A computer can learn a game by trying moves. One player supplies similar experiences for many turns in a row, and collecting enough of them can take days.",
+  "finding": "The team let several players practice separately and improve one shared rule for choosing moves. Across seven Atari games, 16 players reached the target score about 12.5 times as fast as one player on average.",
+  "limit": "That timing compares the time needed to reach those scores. It also depends on how fast each player can collect new moves.",
+  "evidence": "paper-4",
+  "cues": [
+    "Switch workers and follow a different route.",
+    "Change the draw and see which turn it picks.",
+    "Raise the estimate after drop-off.",
+    "Step through the separate worker updates.",
+    "Compare the speed with one and 16 workers."
+  ]
+}

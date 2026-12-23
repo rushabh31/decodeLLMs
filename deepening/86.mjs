@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Update the tree after a verified completion",
-      "text": "Three attempts descend from an invented two-branch search tree. A successful completion adds a value of one, a failure adds zero. Move through the attempts and keep the mean success score at every visited ancestor. This simple averaging illustration isolates the update operator described in the blueprint.\nWrite down which path was used before updating either branch. A rollout through A can affect the root and A but teaches nothing directly about the unvisited B. An ancestor’s updated mean can influence a later choice even when no text has changed in the reasoning nodes.",
+      "text": "The first rollout goes through A and passes. The root and A are both 1/1. Another A rollout fails and both become 1/2. The third rollout goes through B and passes, giving root 2/3 and B 1/1. A stays 1/2 because the third result did not visit it.",
       "page": 10,
       "ref": "§4.3.3 · Update operators",
       "figure": {
         "label": "Rollout observed",
         "alt": "The root and visited branch values update after successful and failed completions.",
-        "note": "This toy uses empirical means. The paper’s x1 algorithm uses its own weighted update.",
+        "note": "The printed ratios are empirical means for the toy tree. x1 uses its weighted update rule.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -39,11 +39,11 @@ export default {
           return ['One success visits A. Root 1/1, A 1/1, B unvisited.','A failure visits A. Root 1/2, A 1/2, B unvisited.','A success visits B. Root 2/3, A 1/2, B 1/1.'][v-1]
         }
       },
-      "after": "The traversal chooses a path. The update propagates information back along that path. A later selection can use the changed estimates. The third result changes the root average and the estimate for branch B. Branch A keeps its previous value because the search took a different route."
+      "after": "The update changes ancestor values while leaving their reasoning text intact. Later selection can respond to the new observations."
     },
     {
       "heading": "Combine two lines of reasoning into one node",
-      "text": "One branch checks that a garden path is 4 meters wide. A second adds that it is 9 meters long. If the next node contains both facts and multiplies them, it has two parents. The blueprint calls this an aggregate operator. Combining compatible conclusions lets a search share work across paths, and the result can be represented as a directed acyclic graph.\nAt the merge, identify why the two facts are compatible. Both describe the same garden path and use meters. Multiplication turns lengths into square meters. If one branch reports feet or a dimension of a different path, merging still produces a node, but its conclusion needs to be checked.",
+      "text": "One path verifies width 4 m and another verifies length 9 m. An aggregate operator can combine both facts in a single child with two parents. Once they are known to describe the same rectangular object, the child computes 4 × 9 = 36 m².",
       "page": 9,
       "ref": "§4.3.1 · Aggregate",
       "figure": {
@@ -76,17 +76,17 @@ export default {
           ]
         ],
         "captions": [
-          "A first branch records a four-meter width.",
-          "A second branch supplies the nine-meter length to the same join.",
-          "Merged facts give a 36 square-meter area."
+          "One branch establishes a 4 m width.",
+          "The other supplies the 9 m length.",
+          "The merged facts yield 36 m²."
         ],
-        "note": "The measurements and the path are invented."
+        "note": "The dimensions and area problem are invented."
       },
-      "after": "A join needs compatible assumptions. If the width and length describe different paths, even a valid multiplication produces an invalid conclusion."
+      "after": "A directed acyclic graph can express the dependence of a merged conclusion on both earlier paths."
     },
     {
       "heading": "Take the answer key out at deployment",
-      "text": "The x1 algorithm can blend a learned Q-value with the estimated success of rollouts checked against a golden answer during training. With a toy learned estimate 0.4 and verified rollout estimate 0.8, mixing them equally gives 0.6. During deployment the mixing weight for the golden-answer signal is set to zero, leaving the learned value to guide search.\nA Q-value is a prediction of future benefit conditional on a choice. The search can compare it to checked outcomes during training, when an answer key is available. At deployment, “no rollout reward” means it is missing as a signal, so a low learned estimate and a missing answer key should be kept distinct.",
+      "text": "During training a golden answer can score sampled continuations. Mix an invented rollout estimate of 0.8 half and half with a learned value of 0.4 to get 0.6. At inference set the golden-answer fraction to zero, so only 0.4 guides the search.",
       "page": 43,
       "ref": "Appendix C.1 · Algorithm 1",
       "figure": {
@@ -115,17 +115,17 @@ export default {
           ]
         ],
         "captions": [
-          "A full rollout weight would use the toy oracle score of 0.8.",
-          "Equal weights put the blended estimate at 0.6.",
-          "At deployment the oracle contributes zero and the learned estimate is 0.4."
+          "An all-rollout score would be 0.8.",
+          "Equal weights produce 0.6.",
+          "Removing the training-time oracle leaves 0.4."
         ],
-        "note": "Zero on the rollout row in the last view means the signal is unavailable."
+        "note": "The scores are toy numbers for the mixture described in x1."
       },
-      "after": "A solution cannot usually be checked against a hidden reference during deployment. A learned value can guide search and may still make mistakes."
+      "after": "Training-specific verification can improve the value model. At deployment the search must operate with evidence actually available then."
     },
     {
       "heading": "Flatten a search tree into a training trace",
-      "text": "A toy route planner starts by trying a shortcut, sees a blocked door, and returns to choose the longer walk. As a tree, shortcut and walk are sibling moves. A training example can write those events in order as a chain, with explicit words marking the reversal. The blueprint names both the restructure operation and the backtrack traversal.\nImagine learning from the sentence “The shortcut is blocked, so return to the fork and try the longer path.” That records both the observation and the intended change of direction. A trace that omits “return to the fork” could instead imply the walker keeps following the blocked route.",
+      "text": "Take a shortcut and encounter a blocked door. Return to the earlier decision and choose the longer route. In the tree the longer walk is a sibling alternative. A flattened trace can preserve the chronological failure and reversal before recording the second route.",
       "page": 9,
       "ref": "§4.3.1 · Restructure and §4.3.2 on page 10",
       "figure": {
@@ -162,17 +162,17 @@ export default {
           ]
         ],
         "captions": [
-          "A search starts with a plausible shortcut candidate.",
-          "Evidence of a blocked door pushes the traversal to revisit its earlier decision.",
-          "A flattened training trace can preserve the reversal before the longer walk."
+          "Begin with the shortcut proposal.",
+          "Find the door is blocked and return to the earlier decision.",
+          "Record that reversal and the alternative in sequence."
         ],
-        "note": "The path example illustrates structure versus traversal."
+        "note": "The blocked-door story illustrates backtracking and restructuring."
       },
-      "after": "Flattening records the chronology for a sequential model. It should keep enough context to identify the point that the planner revisits."
+      "after": "A training trace can teach recognition and recovery by retaining the reason a route was abandoned."
     },
     {
       "heading": "Train a next-step predictor and a value model separately",
-      "text": "In a toy x1-style training example a question and its partial solution are the input. The policy sees a target next line and trains to predict those completion tokens. The value model sees a resulting partial trajectory with a scalar training target estimated from later success. The same question therefore generates two examples with different outputs and purposes.\nSeparate the input that has already been written from the target that training evaluates. Completion-only tuning measures loss on the next reasoning line. A high-quality line can still begin an unlucky route, which is why learning to propose readable steps and learning to rank unfinished paths can require distinct examples.",
+      "text": "The same question and partial plan can yield two training items. For the policy, supply a target next statement and score the completion tokens. For the value model, attach a scalar target informed by later outcomes. The policy predicts text while the value model ranks or scores available trajectories.",
       "page": 43,
       "ref": "Appendix C.2.2–C.2.3 · Phase 1 training",
       "figure": {
@@ -205,13 +205,13 @@ export default {
           ]
         ],
         "captions": [
-          "Both datasets can contain the original question and partial answer.",
-          "Completion-only policy tuning supplies a target wording for the next reasoning step.",
-          "Value training instead supplies a scalar or class label about the trajectory."
+          "Both inputs contain the problem and partial work.",
+          "Policy training supplies the next reasoning text.",
+          "Value training supplies a target about the trajectory."
         ],
-        "note": "The exact target depends on the reward design."
+        "note": "The training items illustrate x1’s division of responsibilities."
       },
-      "after": "A generation target tells the policy what to say next. A value target measures how promising the resulting trajectory appears under the way labels were generated."
+      "after": "Inspect the intended output and target construction for each component, especially if a policy produces strong moves that the value model prunes."
     }
   ]
 }

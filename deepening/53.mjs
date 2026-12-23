@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"A frozen middle layer still carries gradients",
       page:7,ref:"§4 · Table 1",
-      text:"Consider three invented layers in order. Each multiplies its input by 2, 3 and 4 respectively. Train only the scalar multiplier in one layer, leaving the other multipliers fixed. Move the trainable choice along the chain. The first layer receives the gradient signal through multipliers 4 and 3. The last receives it directly at the output. During the forward pass all three multiplications are performed in every variant.\nThe reverse signal multiplies by four then three to reach the earliest trainable weight. Those frozen layers still affect the gradient even though their own stored multipliers do not change. Starting with the last layer shortens the reverse route while leaving the prediction path intact.",
+      text:"Three toy layers multiply by 2, 3 and 4. Their forward result uses all three multipliers. Train the first layer and a gradient from the output must be multiplied by 4 and 3 before reaching it. Train the last layer and its gradient arrives directly from the output.",
       figure:{
  label:'Trainable layer',min:1,max:3,step:1,value:2,h:261,
  alt:'The trainable card moves from layer one to three and the highlighted backward route to it shortens.',
- note:'All three layers still receive input and produce output in the forward pass. The scalar gradient multipliers differ by trainable layer.',
+ note:"The three fixed scalar multiplications isolate where the trainable parameter sits.",
  draw(v,g){
   let svg=g.text(320,30,'Forward pass uses every layer',24);
   [2,3,4].forEach((f,i)=>{
@@ -19,11 +19,11 @@ export default {
  },
  readout(v){return ['Layer one trains. The gradient signal travels backward through layers three and two.','Layer two trains. The gradient signal still travels backward through layer three.','Layer three trains. A backward pass through earlier frozen layers is unnecessary for this update.'][v-1];}
 },
-      after:"Real gradients are tensors, and their memory depends on what each backward operation needs to recover. The toy shows why a trainable fraction alone does not tell you how much backward work and saved state remain."
+      after:"The later frozen operations still pass the derivative along in the early-adapter case. Later placement can shorten that reverse route without removing forward work."
     },
     {heading:"How an adapter changes activations instead of weights",
       page:8,ref:"§5.1 · Adapters",
-      text:"A bottleneck adapter can project a one-hundred-coordinate activation to four coordinates, apply a nonlinear operation and expand back to one hundred. It adds the correction to the original activation. If an invented activation starts [1, 0, …] and the adapter supplies [0.1, −0.2, …], the combined result starts [1.1, −0.2, …]. The dense base layer remains in place.\nThe narrow middle is the bottleneck. It lets a small learned representation carry a useful correction and then maps it back into the original feature space. The base signal is still available through the addition even when the correction omits some detail.",
+      text:"A bottleneck adapter maps a 100-coordinate input to four values, applies its nonlinearity and expands a correction back to 100. For an activation starting [1, 0], an invented correction [0.1, −0.2] gives [1.1, −0.2].",
       figure:{
   "kind": "tokens",
   "label": "Read an adapter branch",
@@ -58,17 +58,17 @@ export default {
     ]
   ],
   "captions": [
-    "Project the existing hidden vector to four trainable bottleneck coordinates.",
-    "Apply the nonlinearity and expand its result to the original width.",
-    "Add the expanded correction to the existing hidden vector before passing it onward."
+    "Keep a path for the original activation.",
+    "Map the other path through the trained four-coordinate bottleneck.",
+    "Add the expanded update back to the original features."
   ],
-  "note": "The dimensions and values are schematic. The survey distinguishes placement and structure for added adapter modules."
+  "note": "The toy feature coordinates stand for the start of a 100-coordinate activation."
 },
-      after:"The new branch is small but introduces operations and intermediate values. Unless the whole branch is linear in a mergeable position, the trained adapter may still execute at inference."
+      after:"The short internal representation can be trained to capture task changes. The larger original activation still reaches the output through the residual connection."
     },
     {heading:"Why choosing parameters differs from choosing a rank",
       page:14,ref:"§8.1–8.2 · BitFit and DiffPruning",
-      text:"Suppose a two-by-two projection should add 0.5 to every output entry for a task’s usual inputs. A trainable bias can supply a fixed offset independently of input. A rank-one weight update instead changes the transformation of the incoming features. Training a mask over existing weights makes yet another choice. The same two changed values in storage can express very different functions.\nTry the two input values at the bottom of the example. An offset adds 0.5 for both. Changing a weight by 0.5 adds nothing for zero input and one for input two. Count parameters and also ask which function can represent the intended behavior.",
+      text:"For inputs zero and two, a bias update of 0.5 adds 0.5 to both output values. Changing the input weight by 0.5 adds zero at input zero and one at input two. Storage can be equally small while the functions behave differently.",
       figure:{
   "kind": "grid",
   "label": "Two forms of change",
@@ -109,21 +109,21 @@ export default {
     ]
   ],
   "captions": [
-    "Start with no change at either input under either update family.",
-    "A bias offset adds the same amount even if the input is zero.",
-    "A 0.5 linear weight change scales with the input and gives one extra unit at input two."
+    "Both change contributions start at zero.",
+    "A bias supplies a constant 0.5 for either input.",
+    "The weight change supplies 0 and 1 for the two inputs."
   ],
-  "note": "These are response deltas for two toy inputs. A bias and weight correction with similar storage costs do different work.",
+  "note": "The grid holds the two toy input values fixed and changes where the learned parameter lives.",
   "rows": [
     "Bias",
     "Weight"
   ]
 },
-      after:"BitFit selectively trains biases. DiffPruning learns a sparse difference to the base that has to be interpreted by its positions as well as its numerical values."
+      after:"If the repair form needs a constant offset, a bias is a direct choice. If the correction should grow with a feature, the weight update has that behavior instead."
     },
     {heading:"Why side tuning can save backward work",
       page:12,ref:"§7.1 · Ladder-Side Tuning",
-      text:"A side network can read intermediate features from a fixed backbone and perform task-specific computation in a separate stream. The trainable side can use features from each of three layers while treating those features as fixed inputs. In a toy branch from each layer, forward backbone computation still happens, but gradients to train the side network need not travel backward through all three backbone transformations.\nA ladder connection carries a backbone feature sideways into a trainable branch. The side branch needs to learn from its own computation, but sees the frozen feature as given. This differs from inserting trainable work between two backbone layers and passing gradients back across the later one.",
+      text:"A trainable side network can take inputs from multiple frozen layers and combine them to classify a ticket. Its training loss backpropagates through its own computations while treating the tapped features as fixed. The base model still runs forward to produce those features.",
       figure:{
   "kind": "tokens",
   "label": "Follow the side stream",
@@ -158,17 +158,17 @@ export default {
     ]
   ],
   "captions": [
-    "The fixed first backbone layer produces a feature for the small side path.",
-    "The next backbone layer supplies another feature while the side path continues adapting.",
-    "Train the side outputs without modifying the backbone or backpropagating through its transformations."
+    "Read a fixed feature from the first layer.",
+    "Gather several frozen feature outputs into the side branch.",
+    "Train the new branch using its own downstream computations."
   ],
-  "note": "The survey describes ladder connections that make multiple levels available to the trainable path."
+  "note": "The side connections represent inputs to a trainable task branch."
 },
-      after:"This buys a different memory profile from adapters interleaved early in the backbone. A side connection may add other costs, including storing or computing the side path at inference."
+      after:"An adapter inserted between base layers can require gradients through later layers. Keeping it in a separate stream changes which activations have to participate in backward."
     },
     {heading:"Read benchmark speed and quality together",
-      page:31,ref:"§12.1 · Efficiency comparison",
-      text:"In the measured T5-Large setup, full tuning uses 20.7 GB and Houlsby adapters use 12.1 GB. Its training throughput is 101.7 percent of the full-tuning baseline, while inference throughput is 70.1 percent. In the same table, Pfeiffer adapters use 14.0 GB, with normalized training and inference values of 108.6 and 76.8. Less peak memory can coexist with lower deployed throughput.\nThroughput measures how much work finishes per unit of time. These percentages describe relative throughput within each setup. A larger training rate and a smaller inference rate can coexist because mechanisms that save gradient bookkeeping during training do not necessarily remove extra operations at deployment.",
+      page:31,ref:"§11.3 · Table 5, Efficiency comparison",
+      text:"Full T5-Large tuning uses 20.7 GB. Houlsby uses 12.1 GB, with measured training throughput 101.7% of full and inference throughput 70.1%. Pfeiffer uses 14.0 GB and reaches 108.6% in training and 76.8% in inference.",
       figure:{
   "kind": "bars",
   "label": "Percent of full-tuning baseline",
@@ -195,13 +195,13 @@ export default {
     ]
   ],
   "captions": [
-    "The first frame gives training throughput as percent of full tuning.",
-    "The second compares inference throughput under the same normalization.",
-    "The last normalizes peak training memory to the full-tuning run’s 20.7 GB."
+    "Normalized training throughput is 100, 101.7 and 108.6%.",
+    "Normalized inference throughput is 100, 70.1 and 76.8%.",
+    "Normalized memory is 100, 58.5 and 67.6%."
   ],
-  "note": "All values are relative to full tuning. Training throughput, inference throughput and memory are still different resources."
+  "note": "Each ratio is normalized to the full-tuning baseline under its named condition."
 },
-      after:"The benchmark reports a particular model, batch setup and implementation. Compare along a resource dimension before combining it with score and task priorities."
+      after:"Lower peak memory can coincide with slower serving if a learned path still executes at inference. The reported throughput ratios require the same baseline and measurement setup."
     }
   ]
 };

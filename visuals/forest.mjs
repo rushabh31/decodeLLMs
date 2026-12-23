@@ -17,7 +17,7 @@ export default [
         +text(320,216,'Weighted impurity: '+(v===1?'0.000':'0.267'),24,'#00796e')
     },
     readout(v) {return v===1?'Firmness produces two pure leaves. The weighted impurity is zero.':'Speckles leaves one mixed group with three of five draws. Weighted impurity is about 0.267.'},
-    note:'Teaching example. Teal dots are keep labels and pink dots are reject labels. Lower weighted Gini impurity favors the split.'
+    note:"Invented counts for tree 1. Follow the duplicate A in each panel. Two pure branches give impurity zero, while the speckles split leaves a mixed group of three."
   },
   {
     section:2,refs:[],label:'Number of trees counted',min:3,max:13,step:2,value:7,h:218,
@@ -33,7 +33,7 @@ export default [
         +text(320,199,'Margin = (correct votes − wrong votes) ÷ '+v,22)
     },
     readout(v) {const n=[1,0,1,0,1,1,0,1,1,0,1,1,0].slice(0,v).filter(Boolean).length;return n+' correct, '+(v-n)+' wrong. Margin '+((2*n-v)/v).toFixed(2)+'.'},
-    note:'Teaching sequence of binary votes, not Breiman’s measured convergence curves.'
+    note:"The dots are invented votes for one known class. Step from 7 to 9 and then 11 trees to see why the finite margin can move in either direction."
   },
   {
     section:3,refs:[['1',30],['2',31],['3',32]],label:'Feature-budget experiment',min:1,max:3,step:1,value:1,h:290,
@@ -60,7 +60,7 @@ export default [
         +text(118,280,'1',22)+text(577,280,n,22)+text(365,280,'Candidate features',22)
     },
     readout(v) {return ['Sonar: strength levels off quickly, correlation continues rising and test error eventually rises.','Breast: strength is almost flat. Error is low with a small number of candidate combinations.','Satellite: strength increases modestly and test error trends down.'][v-1]},
-    note:'Sparse approximate readings from Figures 1–3, connected to emphasize trends. The vertical error range is specific to each source plot. Sonar uses single inputs, while the others use combinations.'
+    note:"Approximate readings from Figures 1–3. On Sonar, strength levels off while the correlation of errors continues to rise. Compare within each plot’s own error scale. Breast and Satellite use combinations of inputs."
   },
   {
     section:4,refs:[],label:'Training-label noise experiment',min:1,max:3,step:1,value:1,h:229,
@@ -80,7 +80,7 @@ export default [
         +text(260,220,'0',21)
     },
     readout(v) {return ['Breast cancer: AdaBoost error increased 43.2%, Forest-RI 1.8%, Forest-RC 11.1%.','Sonar: AdaBoost increased 15.1%, Forest-RI fell 6.6%, Forest-RC increased 4.2%.','E. coli: all three increases were about eight percent.'][v-1]},
-    note:'Selected reported measurements in Table 4. The percentages are relative to each model’s clean-label error.'
+    note:"Selected published Table 4 results. Starting from clean-label error as the denominator, breast cancer and E. coli show how differently the same 5% training-label corruption can affect test error."
   },
   {
     section:5,refs:[['4',19],['5',20],['6',21]],label:'Permutation experiment',min:1,max:3,step:1,value:1,h:268,
@@ -104,7 +104,7 @@ export default [
         }).join('')
     },
     readout(v) {return v===3?'The fourth vote stands out by a large margin. The figure uses a much taller scale.':'Variable 2 is most prominent. The importance ranking is similar across the two diabetes runs.'},
-    note:'Approximate visual readings of Figures 4–6. Each plot uses its own scale. Shuffling breaks the connection between a column and its case, and a rise in error measures reliance by the fitted forest.'
+    note:"Approximate readings from Figures 4–6. The ordinate tracks relative error after a feature is shuffled. Congressional vote 4 stands out on its own scale, which goes much higher than either diabetes scale."
   },
   {
     section:6,refs:[],label:'Regression trees averaged',min:1,max:5,step:1,value:3,h:219,
@@ -122,7 +122,7 @@ export default [
         +text(320,201,'Forest average: '+avg.toFixed(1)+' g',24,'#00796e')
     },
     readout(v) {return 'Mean of '+v+' included predictions is '+([140,160,150,148,152].slice(0,v).reduce((a,b)=>a+b)/v).toFixed(1)+' grams.'},
-    note:'Teaching exercise. Each selected tree returns a number. Their mean is the regression forecast.'
+    note:"The square is the running mean of the included toy predictions. The high and low estimates cancel after two trees, putting the square at 150 g."
   },
   {
     section:3,refs:[],h:262,label:'Apple to evaluate out of bag',min:1,max:5,step:1,value:4,
@@ -143,6 +143,6 @@ export default [
     readout(v){
       return ['Only tree 2 missed apple A. Its toy vote is reject.','Only tree 3 missed apple B. Its toy vote is reject.','Every displayed tree saw apple C. It has no out-of-bag vote here.','Trees 1 and 4 missed apple D. Two keep votes give keep.','Only tree 2 missed apple E. Its toy vote is reject.'][v-1]
     },
-    note:'The exclusion pattern comes from the four illustrated bootstrap samples. Leaf votes are invented separately for this exercise. In a real forest, an apple may have many eligible votes.'
+    note:"The mask follows the four earlier bootstrap lists. The votes shown here are invented. Choose D to see which two trees qualify; choose C to see an example with none."
   }
 ]

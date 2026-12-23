@@ -1,0 +1,25 @@
+{
+  "title": "Which square feeds the next denoising step?",
+  "kind": "loop",
+  "labels": [
+    "Start from noise",
+    "Predict noise",
+    "Sample next state",
+    "Finish at t = 0"
+  ],
+  "details": [
+    "Gaussian at t = 1000",
+    "Input: xₜ and t",
+    "Return xₜ₋₁ and t − 1",
+    "One fox drawing"
+  ],
+  "caption": "Algorithm 2 updates a noisy state and returns that state with a lower time index. The opening sampler is an eight-drawing toy. A separate estimate of the clean fox helps us inspect a frame; the loop uses the newly sampled state.",
+  "steps": [
+    "generation",
+    "practice",
+    "generation",
+    "evidence"
+  ],
+  "page": 4,
+  "bridge": "next state and time"
+}

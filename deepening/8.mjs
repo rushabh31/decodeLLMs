@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Choose what to show when the tests are unavailable",
-      "text": "Three harmless receipt functions have been sampled. The shortest ignores an empty input, the middle one handles the stated cases, and the longest includes extra checking but fails on a single-item list. Our toy candidates have lengths 10, 20 and 30 tokens and log probability sums of minus 8, minus 12 and minus 24. Try picking by the sum, by the average per token, or by looking at the tests afterward.",
+      "text": "Three candidates for the toy receipt function use 10, 20 and 30 tokens. Their sums of token log probabilities are −8, −12 and −24. The shortest wins by total because −8 is largest. Divide by length and read the averages: −0.8, −0.6 and −0.8. The middle candidate now ranks first.",
       "page": 6,
       "ref": "§3.3 · Figure 7",
-      "after": "The middle candidate does best by mean log probability, even though the shortest wins by the total. The test-aware oracle can identify the passing sample directly. On real tasks either probability-based heuristic can pick a wrong program.\n\nA total log score accumulates one usually negative term per token. A short routine can win that comparison simply by ending sooner. The mean score divides by token count, so it measures the average assigned probability in log units. Its ranking still cannot certify that the program handles the empty input.",
+      "after": "An oracle with the test outcomes can skip both guesses and select the middle candidate because it passed. Agreement between the average and the oracle in this invented case is no guarantee of a correct ranking. The empty-list condition is enforced only when a check looks at that behavior.",
       "figure": {
         "label": "Candidate ranking rule",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 241,
         "alt": "A selection outline moves among short, medium and long candidates as their displayed scores switch between total, mean and pass status.",
-        "note": "The paper’s Figure 7 reports that average token log probability outperformed random selection in its reported setup. These three candidates are invented.",
+        "note": "The length and likelihood numbers are invented. Switch rules to see which candidate would be displayed.",
         draw(v,g){
           const {text,rect,circle}=g
           const marked=v===1?0:1
@@ -40,10 +40,10 @@ export default {
     },
     {
       "heading": "Distinguish closeness to a reference from correctness",
-      "text": "Take a reference implementation that checks for an empty list before summing receipts. Candidate A copies the reference’s variable names but omits an exception for that empty list. Candidate B factors the calculation into a helper with different names, yet handles every supplied case correctly. BLEU is an overlap measure for text sequences. In Figure 8 the score distributions of correct and incorrect candidates overlap substantially for selected problems.",
+      "text": "The reference checks a boundary case before summing. Candidate A shares its names but loses that guard. Candidate B moves the calculation into a differently named helper. The displayed 90 and 40 are made-up similarity scores on a 0–100 scale. Figure 8 reports that correct and incorrect completions can have overlapping BLEU scores on particular HumanEval problems.",
       "page": 6,
       "ref": "§3.3 · Figure 8",
-      "after": "The overlap metric can still characterize textual resemblance. The pass result answers the different question of whether the program behaves as tested.\n\nTest the negative-adjustment case next to the positive cases. Three successful calls out of four can look promising, but the task’s contract may require the missing fourth behavior. The score used for HumanEval treats a failing test as a failing candidate. That makes the chosen edge cases particularly important.",
+      "after": "Add the negative-adjustment test to the ordinary cases. Candidate A can get three right out of four and still miss the required result. HumanEval grants the candidate credit only when every supplied test passes. Once you know the failed requirement, the binary outcome is easier to interpret than the string overlap.",
       "figure": {
         "label": "Two views of two programs",
         "kind": "bars",
@@ -66,19 +66,19 @@ export default {
           ]
         ],
         "captions": [
-          "Illustrative text overlap favors the similar-looking candidate.",
-          "Three of four supplied tests pass for the closer implementation.",
-          "All tests have to pass, so the candidate that failed an edge case earns zero."
+          "The closer-looking program leads on toy text similarity, 90 versus 40.",
+          "The programs pass 75% and 100% of the four toy checks.",
+          "On the all-pass rule only the helper receives full credit."
         ],
-        "note": "The bars use invented similarity scores and binary pass values expressed on a 0–100 scale. This is a teaching contrast inspired by Figure 8."
+        "note": "The three frames display invented similarity, test coverage and binary all-pass results as percentages."
       }
     },
     {
       "heading": "Read pass-at-k as a set property",
-      "text": "Suppose six of ten sampled candidates fail. If you select two distinct candidates, the first is a failure with probability 6 divided by 10, and the second is a failure with probability 5 divided by 9 after that first failure. Multiply to get one third. Subtract from one to obtain two thirds. The estimator avoids discarding useful information by leveraging all observed outcomes.",
+      "text": "Choose one sample position blindly from a pool with six failures. Its failure chance is 6/10. If that happened, five of the remaining nine positions still fail. For two choices, multiply to get 6/10 × 5/9 = 1/3. Three choices add a factor of 4/8, leaving one sixth. Subtract each value from one to find the chance of at least one pass.",
       "page": 3,
       "ref": "§2.1 · Figure 3",
-      "after": "A sample size such as 200 can support estimates for several k values from one set of test results. Each successive factor is a conditional probability for drawing another failure.\n\nThe missing probability becomes impossible once the chosen set is larger than the six failing candidates. Every such subset must include a pass. In a real evaluation, a larger set still has a cost because generating and checking each member takes time.",
+      "after": "Every set of seven must include a pass because there are only six failures. A large evaluation pool, such as 200 sampled answers to a question, lets the paper estimate several k values from the same recorded outcomes, while generation and testing still cost time for every sampled candidate.",
       "figure": {
         "label": "Probability all choices fail",
         "kind": "trace",
@@ -105,19 +105,19 @@ export default {
           ]
         ],
         "captions": [
-          "One pick fails six times out of ten in this toy pool.",
-          "For a failing pair the second chance is five ninths, given that the first failed.",
-          "The third pick brings the chance to about one sixth because four failures remain among eight."
+          "A single draw from the pool fails with 60% probability.",
+          "Two draws without replacement both fail about 33.3% of the time.",
+          "Three draws all fail about 16.7% of the time."
         ],
-        "note": "These are the complement events underlying the estimator. The plotted values are percentages."
+        "note": "The trace plots the invented probability that every selected candidate fails, rounded to one decimal place."
       }
     },
     {
       "heading": "Check whether a new benchmark matches the programming task",
-      "text": "HumanEval prompts have a function signature and tests that call the resulting function. Many APPS problems ask for a complete program, reading standard input and printing output. A program can add the numbers correctly and still fail because it parses the input format incorrectly. The paper formats prompts and compares strict accuracy, crediting an APPS example only when its supplied tests all pass.",
+      "text": "A HumanEval-style test imports the receipt function and passes a list as an argument. A full-program APPS task might supply those amounts through standard input and compare printed output. The same procedure for summing the list can work in both cases. A wrapper that reads the wrong separator can fail even when the arithmetic is correct.",
       "page": 8,
       "ref": "§3.5 · Table 2",
-      "after": "Synthesis evaluations depend on the interface and the acceptance tests. A pass rate from one benchmark does not transfer automatically to the other.\n\nIf a full program accepts a list from a text file, the judge can give the right numbers in a format the candidate ignores. Passing a unit test by calling an internal function would not catch that interface error. Keep test inputs representative of how the result will actually be called.",
+      "after": "The benchmark score belongs to a particular interface and acceptance rule. To reuse a function in a new task, trace how the values arrive and how the result leaves. A direct call to the core function never checks the parser or the printed output.",
       "figure": {
         "label": "Toy tests passed",
         "kind": "tiles",
@@ -144,19 +144,19 @@ export default {
           ]
         ],
         "captions": [
-          "A small receipt function returns the correct value on supplied examples.",
-          "The same logic needs a wrapper that reads input in an APPS-style task.",
-          "The complete program passes once its parsing, output formatting and core logic all agree with the tests."
+          "The underlying receipt function passes a direct call.",
+          "The full program also has to read the supplied input format.",
+          "Credit depends on passing the supplied input, output and logic checks."
         ],
-        "note": "Each tile stands for a simulated check, rather than test results reported in the paper."
+        "note": "The checks are illustrative steps toward a complete program. Table 2 reports the actual APPS evaluations."
       }
     },
     {
       "heading": "Try describing a program back into words",
-      "text": "The paper also trains a version that produces a docstring from code. This can be used to rerank implementations: generate a program, score how well that code implies the original description under the reverse model, then compare candidates. In a toy receipt example, a candidate that sums only positive amounts would ideally receive a lower reverse score for a description that says to sum all amounts.",
-      "page": 9,
+      "text": "Codex-D learns to predict documentation from code. After two solutions to the receipt prompt are generated, score how likely the original description is when each program is the input to that reverse model. One program skips negative amounts, and the other adds every entry. As you advance the toy ranking, the latter gets the stronger match.",
+      "page": 10,
       "ref": "§5 · Back-translation and Codex-D",
-      "after": "The reverse model’s judgment gives a proxy signal. A unit test that includes a negative adjustment gives direct evidence about the requirement.\n\nCheck what information each method observes. The reverse scorer sees the program and asks whether its wording fits the task description. The executor sees what the program returns on a particular input. They can disagree if a small-looking conditional changes the result beyond what the generated description notices.",
+      "after": "A higher reverse score makes the solution a more plausible candidate. It is possible for a subtle conditional to change the result without much effect on the generated description. In the paper, reverse ranking beats random selection but trails ranking by mean log probability. On [7, −2, 4], one direct call distinguishes 11 from 9.",
       "figure": {
         "label": "Toy reverse-model score",
         "kind": "bars",
@@ -179,11 +179,11 @@ export default {
           ]
         ],
         "captions": [
-          "An initial score based on code probability favors the shorter program.",
-          "The reverse model gives the better match to the all-receipts function.",
-          "A critical test with a negative adjustment directly separates the two implementations."
+          "The first ranking gives the positives-only code the advantage.",
+          "The reverse score now favors the code that sums all amounts.",
+          "The toy final comparison gives the full sum the highest score."
         ],
-        "note": "The first two frames depict different score types. The last uses a binary test outcome scaled to ten."
+        "note": "The reverse-model scores are invented and show one possible ranking change. The executor would inspect returned values separately."
       }
     }
   ]

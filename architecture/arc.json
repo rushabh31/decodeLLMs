@@ -1,0 +1,24 @@
+{
+  "title": "Which rule finishes the new grid?",
+  "kind": "chain",
+  "labels": [
+    "Two demo pairs",
+    "Infer operation",
+    "Apply to test",
+    "Exact grid check"
+  ],
+  "details": [
+    "Marks gain copies",
+    "Swap row and column",
+    "(2,4) → (4,2)",
+    "4 × 4 · all cells"
+  ],
+  "caption": "Invented main-diagonal reflection. The solver keeps original marks, adds the copied coordinates and submits every cell on the original canvas.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 47
+}

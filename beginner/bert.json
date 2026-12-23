@@ -1,0 +1,24 @@
+{
+  "start": "Someone smudged one word in “We sat on the ___ by the river.” You want to fill it in without changing the story.",
+  "change": "Read past the blank. “By the river” makes “bank” a good choice. Cover those last words and “bench” also sounds possible.",
+  "idea": "BERT practices guessing words using clues on both sides. This is called bidirectional reading. The practice helps its description of a word carry information from before and after it.",
+  "question": "Which clue might change “bank” from a riverside place to a building?",
+  "answer": "A phrase such as “to deposit some cash” would help. It gives the same word a different meaning.",
+  "visual": [
+    "Smudged word",
+    "Read “by the river”",
+    "Try “bank”"
+  ],
+  "why": "Understanding a sentence often depends on reading past the word you are trying to interpret. Devlin and colleagues wanted a text reader that could use later clues.",
+  "finding": "BERT practiced recovering hidden pieces of text using words on both sides. On one reading test, removing a sentence-pair exercise and switching to a one-way reader gave worse answers than the full training setup.",
+  "limit": "This pair of scores alone cannot tell which part of BERT made the largest difference.",
+  "evidence": "paper-3",
+  "cues": [
+    "Reveal “river” to help fill the blank.",
+    "Swap what BERT sees. Check the answer key.",
+    "Compare the two meanings of “bank.”",
+    "Follow which words the answer marks include.",
+    "Raise the “bank” score. Does it enter the answer?",
+    "Compare exact match with partial credit."
+  ]
+}

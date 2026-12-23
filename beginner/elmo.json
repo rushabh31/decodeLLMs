@@ -1,0 +1,23 @@
+{
+  "start": "You read “They watched a play at third base.” A friend who stopped at “play” drew a theater curtain.",
+  "change": "Keep reading until “third base.” Trade the theater sketch for a baseball field. In another sentence, “on Broadway” would send you back to the theater.",
+  "idea": "ELMo makes a new description for each time a word appears, using nearby text as clues. The surrounding words are its context. The method builds that description by reading the sentence in both directions.",
+  "question": "Do the two appearances of “play” need to have identical descriptions just because they are spelled the same?",
+  "answer": "No. The spelling is the same, and the surrounding phrases point to different meanings.",
+  "visual": [
+    "Read “a play”",
+    "See “third base”",
+    "Think baseball"
+  ],
+  "why": "A program that gives a word the same description every time can confuse the baseball “play” with the theater “play.” Peters and colleagues wanted each use to carry its own clues.",
+  "finding": "They trained readers in both directions and gave each task a way to mix their outputs. Adding ELMo raised a reading system’s answer-word overlap score from 81.1 to 85.8 on SQuAD.",
+  "limit": "The gain describes that reader on that test. Other tasks in the paper improved by different amounts.",
+  "evidence": "paper-5",
+  "cues": [
+    "Change the sentence without changing “play.”",
+    "Follow the clue that comes after the word.",
+    "Add the later words. Compare the two readers.",
+    "Change how much the upper layer contributes.",
+    "Switch tests and read each score in its own units."
+  ]
+}

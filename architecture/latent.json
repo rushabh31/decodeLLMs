@@ -1,0 +1,25 @@
+{
+  "title": "Where do the repeated updates happen?",
+  "kind": "loop",
+  "labels": [
+    "Gaussian latent",
+    "Predict noise",
+    "Update latent grid",
+    "Decode image"
+  ],
+  "details": [
+    "64 × 64 toy grid",
+    "U-Net + prompt",
+    "Return to denoiser",
+    "256 × 256 output"
+  ],
+  "caption": "A factor-four grid illustrates Figure 3. The prompt can guide each update through cross-attention. The sampled latent goes back through the loop, and the completed grid is decoded once.",
+  "steps": [
+    4,
+    5,
+    4,
+    1
+  ],
+  "page": 4,
+  "bridge": "updated latent"
+}

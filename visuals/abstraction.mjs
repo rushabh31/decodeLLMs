@@ -7,7 +7,7 @@ export default [
   value: 1,
   h: 211,
   alt: "A movable boundary expands from the booking rule to applications and the practical use of awarded rooms.",
-  note: "Fictional library process. An equal allocation is measured inside one boundary, while access depends on stages outside it.",
+  note: "Invented inquiry after §2.1. Follow how each wider frame adds evidence, from the rule’s recorded decision to the applicant and their eventual room access.",
   draw: (v,g)=>{
  const {text,rect,flow}=g;
  const starts=[22,231,440],labels=['Applications','Booking rule','Use the room'];
@@ -35,7 +35,7 @@ export default [
   value: 1,
   h: 211,
   alt: "The same 48-hour confirmation rule meets two different opening schedules.",
-  note: "Fictional policy and opening windows. Both branches issue notices at the same time.",
+  note: "Invented branch schedules. The notice and elapsed deadline are identical, and the usable days to confirm in person differ.",
   draw: (v,g)=>{
  const {text,rect,line,circle}=g;
  const open=v===1?[1,1,1,1]:[1,0,0,1];
@@ -62,7 +62,7 @@ export default [
   value: 1,
   h: 162,
   alt: "Stakeholders in the same booking system ask different questions about fairness.",
-  note: "Fictional exercise based on §3.3. No one view resolves all questions.",
+  note: "Invented questions following §3.3. Switch viewpoints to see which records are needed to measure each value.",
   draw: (v,g)=>{
   const {text,rect,line,circle}=g;
   const heads=[
@@ -158,7 +158,7 @@ export default [
   value: 2,
   h: 211,
   alt: "As speculative reservations rise, a dashboard still counts all awards while the number of occupied slots falls.",
-  note: "Fictional response to a new rule that rewards repeat bookings. The system awards eight slots in every setting.",
+  note: "Fictional pilot of repeat-booking priority. All settings make eight awards. Completed visits can move even while that total stays fixed.",
   draw: (v,g)=>{
  const {text,rect}=g;
  let art=text(18,33,'Eight room awards',24,'#202238',700,'start');
@@ -183,7 +183,7 @@ export default [
   value: 1,
   h: 218,
   alt: "Decision process examines the goal, alternative interventions and the evidence needed.",
-  note: "Original schematic of the inquiry proposed in §3.5 and the conclusion.",
+  note: "Schematic §3.5 inquiry. Start with a stage contributing to lost access and compare how the offered options change it.",
   draw: (v,g)=>{
   const {text,rect,circle,line}=g;
   const heads=["Social goal", "Alternatives", "Evaluation"], captions=["Improve usable access to rooms", "Compare new hours and allocation changes", "Measure entry, corrections and burden"];

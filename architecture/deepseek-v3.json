@@ -1,0 +1,24 @@
+{
+  "title": "Where does the routing bias stop?",
+  "kind": "chain",
+  "labels": [
+    "Raw affinities",
+    "Biased top two",
+    "Original scores",
+    "Blend outputs"
+  ],
+  "details": [
+    "A .60, B .55, C .50",
+    "C + .10 enters pair",
+    "A .60 and C .50",
+    "Shares .545 and .455"
+  ],
+  "caption": "Raising C’s bias changes which toy experts run. The mixture then returns to their original affinities, so another bias increase within the same pair leaves the blend unchanged.",
+  "steps": [
+    1,
+    1,
+    1,
+    "paper-5"
+  ],
+  "page": 9
+}

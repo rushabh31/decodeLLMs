@@ -4,11 +4,11 @@ export default {
   authors:'Jacob Devlin et al.',
   source:'https://arxiv.org/abs/1810.04805v2',
   year:2018,
-  intro:'What does “bank” mean when you’ve only read the first half of a sentence? BERT learns to build a representation of a word using clues from both sides.',
+  intro:"Mira passed the bank. The words “as the river rose” can tell us which kind of bank she passed. BERT learns to bring those later clues into the description it builds for the earlier word.",
   sections:[
     {
-      heading:'Read past the gap',
-      text:"“Mira passed the …” might lead to a shop, a house or a bank. Add “as the river rose” and the gap has a better clue. BERT is **bidirectional**, so a word’s representation can depend on words before and after it.\nIt uses **self-attention**, a way for each position to take a weighted mixture of information from other positions. Layers can build on the mixtures from previous layers. These layers make up the **Transformer encoder**, which returns an updated list of numbers for every token position.\n\nRead the sentence twice, first with the words after the gap covered and then with them visible. “River” is downstream of the blank in reading order but still enters the same encoder pass. The encoder has an output at the blank’s position, so it has somewhere to put the clue before making the prediction.",
+      heading:"Which clue can reach the blank?",
+      text:"Read “Mira passed the …” and then reveal “as the river rose.” A word on the right can help fill the blank. BERT uses an **encoder**, a part that builds a row of numbers at every word or word piece. The row for the blank can gather clues from other rows on both sides. Reading the clues in both directions is called **bidirectional**. Cover “river” again and more answers become plausible.",
       figure:{
         alt:'A hidden word receives clues from words on the left and a progressively revealed phrase on the right.',
         label:'Words visible after the gap',min:0,max:4,step:1,value:3,h:213,
@@ -31,12 +31,12 @@ export default {
           return out+text(320,193,v>=3?'“River” points toward bank':'What might fill the gap?',23);
         },
         readout:v=>['Only “Mira passed the” is visible.','“As” appears after the gap.','“As the” appears after the gap.','“River” appears and points toward “bank.”','The full clue is “as the river rose.”'][v],
-        note:'A teaching example of right context. The arrows show possible clues, with no measured attention weights.'
+        note:"Invented sentence and paths. The arrows represent permitted context, without claiming measured attention weights."
       }
     },
     {
-      heading:'Make the gap a practice problem',
-      text:"Once the network can look both ways, it could simply copy a visible word. During **pre-training**, BERT selects 15% of token positions for prediction. Tokens are words or word pieces. Of the selected positions, 80% become [MASK], 10% get a random token and 10% stay unchanged. The original token is always the target.\nIn our example, we can save “bank” before covering it up. BERT earns a better score by assigning that token more probability. The paper also trained BERT to decide whether a second sentence actually followed the first, using the first position, marked [CLS], to score the pair.\n\nThe 15% rate controls which positions receive a training target. The 80/10/10 split only controls what replaces the selected input. If the slot shows “road” after random replacement, keep “bank” in the hidden answer key. An unselected “river” enters as context but is not itself graded in this masked-word exercise.",
+      heading:"What happens to a selected word?",
+      text:"Keep “bank” as the answer key. BERT selects 15% of positions to check during practice. Of those, it covers 80% with [MASK], replaces 10% with a random piece of text and leaves 10% unchanged. We call this practice **masked language modeling**. Multiplying 15% by 80% gives about 12% of all input positions that show [MASK]. Switch to the random replacement. The model sees “road,” yet the answer key still says “bank.”\nA second practice exercise asks whether one passage really followed another. BERT gives that yes-or-no question its own special first position, [CLS], whose row carries the clues for the answer.",
       figure:{
         alt:'The input at a selected position changes between mask, replacement and unchanged. The answer key remains bank.',
         label:'Input at the selected position',min:1,max:3,step:1,value:1,h:254,
@@ -50,18 +50,18 @@ export default {
           out+=rect(100,181,440,19,'#f0edf7',6)+rect(100,181,4.4*share,19,ink,6);
           return out+text(320,224,`${share}% of selected positions`,22,'#61667a');
         },
-        note:'A toy sentence position under the three corruption rules in Section 3.1. The percentages describe only the 15% of positions selected for prediction.'
+        note:"First pick a word to practice predicting. Then, of every 100 such picks, replace about 80 with a blank, 10 with another word, and leave 10 as they were."
       },
       aside:{
         title:'What does one input position contain?',
         formula:'Input = token vector + segment vector + position vector',
-        body:'A vector is a list of numbers. The token vector carries the identity of the word piece, the segment vector marks which of the two texts it came from, and the position vector marks its place in the sequence. BERT learns all three.',
+        body:"The encoder input sums a token embedding, a position embedding and a segment embedding at each token. The first identifies its word piece, the second its position and the third whether it came from segment A or B.",
         ref:'Figure 2, Section 3'
       }
     },
     {
-      heading:'Keep the word, change what it carries',
-      text:"Now leave “bank” visible in “Mira passed the bank as the river rose.” Before attention, the word “bank” has a learned token vector. Add a separate vector for its position and another to mark which input sentence it is in. The result goes into the first encoder layer.\n\nIn that layer, attention can give nearby “river” a strong weight. This helps the output at the “bank” position carry a clue about water. In “Mira passed the bank to deposit cash,” the same token starts with the same token vector and can end up carrying clues about money instead.\n\nA vector is a list of numbers. In the toy two-sentence comparison, “bank” starts from the same word list, while its neighbors start from different lists. Position and segment information are added coordinate by coordinate. Later layers can put different amounts of river or money information into the contextual list for that occurrence.",
+      heading:"Can the same word get different rows?",
+      text:"Switch between “Mira passed the bank as the river rose” and “Mira passed the bank to deposit cash.” A token is one piece of text, such as a word or part of a word. The first token lookup for “bank” is identical when the word is visible in both. It occurs at the same position in the same segment, too. The input row is therefore identical. Elsewhere in the sentence there are different tokens and different rows.\n**Self-attention** lets rows in the same sentence combine clues from other rows. The “bank” row can give a large share to information from “river” in one sentence and “cash” in the other. Later layers transform those mixed rows again, leaving the “bank” position with information about this occurrence.",
       figure:{
         alt:'The same bank token takes on different contextual clues when its nearby words are about water or cash.',
         label:'Context sentence',min:1,max:2,step:1,value:1,h:234,
@@ -78,13 +78,13 @@ export default {
           return art;
         },
         readout:v=>v===1?'“Mira passed the bank as the river rose.”':'“Mira passed the bank to deposit cash.”',
-        note:'The thicker route illustrates greater attention to one clue. The routes and labels are designed examples.'
+        note:"Two invented contexts with identical token, position and segment at “bank.” Link widths show illustrative clue paths."
       },
-      after:'When the word is masked, BERT can use the contextual vector at that position to guess the missing token. When the word is visible, the same encoder can supply contextual vectors to another task.'
+      after:"If “bank” is hidden, the program can use that row to predict the missing text. The same rows can help it learn a new job, such as locating an answer in a paragraph."
     },
     {
-      heading:'Find the answer inside the passage',
-      text:"A little labeled practice can adapt the same network to another job. For question answering, BERT reads a question and a passage together. New output weights score where the answer begins and ends. During **fine-tuning**, those weights and the pre-trained network adjust together.\nFor “Where did Mira wait?” the answer is a span copied from “Mira waited on the river bank.” The token vectors for “river” and “bank” can already take account of the question because the question and the passage were provided together.\n\nThe question and passage share one pass through the encoder. The question can help a passage position represent whether it looks like a location. The two output heads score the boundaries. They do not need a separate class called “the river bank” for every possible phrase in the vocabulary.",
+      heading:"Where does the answer head look?",
+      text:"Ask “Where did Mira wait?” and feed the question together with “Mira waited on the river bank.” BERT encodes them as one sequence. Attention allows tokens in the passage to pick up information from the question. Add two learned rows of numbers, called output vectors, that score each token as a possible start and end.\nDuring **fine-tuning** the provided answer boundaries supervise those scores, updating both the encoder and the two new vectors. For a new question, find the best-scoring valid span in the passage.",
       figure:{
         alt:'A highlight in the passage marks a candidate answer span from the fixed starting word to a selectable end word.',
         label:'Words in the answer span',min:1,max:3,step:1,value:2,h:190,
@@ -100,13 +100,13 @@ export default {
           return out+line(319,138,edge,138,'#00796e',3)+circle(319,138,5,'#00796e')+circle(edge,138,5,'#00796e')+
             text((319+edge)/2,175,'Candidate span',22,'#00796e');
         },
-        note:'The starting token stays fixed in this demonstration. The real system scores many possible starts and ends.',
+        note:"Toy span. The diagram holds the starting token fixed, while the full model scores starts and ends across the passage.",
         readout:v=>['“the” leaves out the place','“the river” names the water','“the river bank” identifies the place'][v-1]
       }
     },
     {
-      heading:'Give a complete span a score',
-      text:"Suppose the start score for “the” is 1.7. With an end score of 0.8 for “river,” the span “the river” gets 2.5. With an end score of 2.0 for “bank,” “the river bank” gets 3.7 and wins between those two options.\n\nIn fine-tuning, the labeled start and end positions provide feedback. For a new question, the model scores the tokens with fixed weights and chooses the best span whose end is at or after its start.\n\nKeep your eye on the starting score of 1.7 while moving the end score for “bank.” Because both spans start at the same “the,” subtracting their scores cancels that shared part. A tie at end score 0.8 means these two spans are tied, though there can be other spans elsewhere in the passage.",
+      heading:"Why does a longer answer win?",
+      text:"Set the start score for “the” to 1.7. An end at “river” scores 0.8, so “the river” gets 1.7 + 0.8 = 2.5. At “bank” with end score 2.0, “the river bank” scores 3.7. Change the second end score to 0.8 and the two spans tie.\nThe same starting term enters both totals. For this pair, it drops out when we take their difference. If we compare another start as well, its change can affect the winner. The full model excludes endpoints that lie before their starts.",
       figure:{
         alt:'Vary the end score for bank while the start stays fixed. The highlighted span changes after the competing score is crossed.',
         label:'End score for “bank” in tenths',min:0,max:25,step:1,value:20,
@@ -122,12 +122,12 @@ export default {
           });
           return art+text(321,217,'Toy scores for two valid spans',23);
         },
-        note:'Section 4.2 adds the start and end scores for each valid span. The example fixes the starting token.'
+        note:"Invented span scores. Section 4.2 ranks valid endpoints by the sum of start and end scores."
       }
     },
     {
-      heading:'Check the answers from the real model',
-      text:"On SQuAD 1.1, a benchmark that asks questions about passages, a single BERT-Large reached 90.9 F1 on the development set. BERT-Base reached 88.5 and the single BiDAF+ELMo baseline reached 85.6 in **Table 2**. F1 rewards overlap between the predicted words and a reference answer. BERT-Large’s exact-match score was 84.1. That measure gives credit only when the full predicted answer matches a reference after basic cleanup, such as ignoring punctuation.\n\nThe diagram lets you switch the evaluation rule. An answer “river bank” can get overlap credit against “the river bank,” and the exact-match calculation applies the benchmark’s own cleanup rules. Try a phrase that omits a content word, such as “river,” to see why partial word overlap and a fully matching answer are distinct outcomes.",
+      heading:"How much of the answer matched?",
+      text:"On the SQuAD 1.1 development set, Table 2 reports 90.9 F1 for a single BERT-Large, 88.5 for BERT-Base and 85.6 for the single BiDAF+ELMo baseline. F1 recognizes partial word overlap with a reference. BERT-Large has 84.1 exact match, which checks for the full answer after normalization.\nTry predicting “bank” when the reference says “the river bank.” After normalizing away the article, only one of the two reference words appears. That still earns overlap credit, but loses the exact match. These published measures assess constrained passage answers rather than free-form generation.",
       figure:{
         alt:'Switch between SQuAD development answer overlap and exact match. The baseline does not report development exact match in the table.',
         label:'Answer scoring rule',min:1,max:2,step:1,value:1,h:264,
@@ -145,13 +145,13 @@ export default {
           });
           return out;
         },
-        note:'Table 2, single models. The dot plot focuses on scores from 80 to 92.'
+        note:"Reported single-model development results from Table 2. The visible scale is limited to scores from 80 to 92."
       }
     }
   ],
-  takeaway:'BERT learns to fill gaps using both sides of the text, then reuses those contextual word vectors to solve tasks such as finding an answer span.',
+  takeaway:"BERT builds a description for each word from clues on both sides. For a reading question, two learned rules choose where the answer starts and ends in the passage.",
   check:{
-    question:'For “Where did Mira wait?”, “the river” and “the river bank” start at the same token. What would make the longer span win?',
-    answer:"The model must give “bank” a higher end score than “river.” Both spans share the same start score, so that part cancels when we compare them.\n\nFor a numerical check, set the common start to 1.7 and end “river” at 0.8, giving 2.5. Put “bank” at 1.0 and its span becomes 2.7. Even changing the common start to 1.3 would leave that 0.2 gap. The decision here depends on the difference between the end scores."
+    question:"Fix end scores of 0.8 for “river” and 2.0 for “bank.” The start at “the” scores 1.7, but a proposed different start at “bank” scores 2.1. Which of “the river,” “the river bank” and “bank” wins?",
+    answer:"Their scores are 2.5, 3.7 and 4.1. “Bank” wins because it uses the same end as the longer answer but a stronger start. All three are valid spans, and the scoring rule gives no automatic preference to either the longest or shortest answer."
   }
 }

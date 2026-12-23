@@ -1,0 +1,22 @@
+{
+  "why": "A model may skip a step when it jumps straight to an answer. This study asks how much a short instruction can help before anyone supplies worked examples.",
+  "start": "A friend reads a problem about four packs of three snacks. They blurt out twelve even though you asked how many snacks are left after lunch.",
+  "change": "Ask them to write the starting total first. Next have them subtract the three snacks eaten. Ask for just the remaining number once both lines are on the page. The subtotal now has a job in the calculation.",
+  "idea": "The paper tests a short instruction asking a language model to think step by step before answering. Using no solved examples in that request is called zero-shot prompting. The produced steps then become part of a second request for the answer.",
+  "question": "If the first line correctly finds twelve snacks, is twelve already the final answer?",
+  "answer": "Only if none were eaten. With three gone, the subtotal is the starting point for 12 minus 3, which leaves nine.",
+  "visual": [
+    "Find the starting 12",
+    "Subtract 3 at lunch",
+    "Report 9 left"
+  ],
+  "finding": "The authors asked models to think step by step, then copied that working into a request for the final number. On their MultiArith test, scores rose from 17.7% with the direct request to 78.7% with the added steps.",
+  "limit": "The prompt helped these math items more than some other tasks. An extra working line can also introduce a mistake.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which branch asks for the working first?",
+    "Carry 12 from the first row into the next.",
+    "What does the second request ask for?",
+    "Spot the point where the question is asked again."
+  ]
+}

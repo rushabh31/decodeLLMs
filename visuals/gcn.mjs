@@ -3,7 +3,7 @@ export default [
     section:1,refs:[],
     label:'Polynomial degree',min:0,max:3,step:1,value:1,h:211,
     alt:'A polynomial of degree zero to three allows a graph signal to travel progressively farther from the target.',
-    note:'Schematic of the locality argument in §2.1. A multiplication uses only the current node and its immediate links.',
+    note:"Invented graph paths for the Laplacian polynomial. Track E through C and A. Degree three opens a three-link route, while the learned filter still determines how much of that clue appears.",
     draw:(v,g)=>{
       const {text,circle,line}=g;
       const nodes=[[320,101,'Target',0],[218,78,'Paper A',1],[422,78,'Paper B',1],[108,106,'Paper C',2],[532,106,'Paper D',2],[30,161,'E',3],[610,161,'F',3]];

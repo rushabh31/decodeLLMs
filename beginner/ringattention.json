@@ -1,0 +1,22 @@
+{
+  "why": "A long input can be too big for one chip to hold while it is working. Ring Attention asks how to divide that input across devices without cutting off useful pieces.",
+  "start": "Three friends each have one page of a school handbook. Each person has a different question and may need a detail from any page.",
+  "change": "Keep your question on your desk. Read the page you have, then pass it to the next desk and pick up the page coming from the other side. In two passes, each friend can see all three pages without anyone having to store extra copies.",
+  "idea": "Ring Attention asks several machines to keep their own reading questions and pass the source material between them. Each piece of the source is a block. The order of desks forms the ring, and each desk combines its answers across the blocks it sees.",
+  "question": "After one pass, how many of the three pages has a friend read?",
+  "answer": "Two. They read their own page and the one that arrived. One more pass brings the last page.",
+  "visual": [
+    "Read your own page",
+    "Pass around the desks",
+    "Read the last page"
+  ],
+  "finding": "The authors let each device keep its questions and pass blocks of source information around to the others. On their eight-chip setup, a 3-billion-setting model could handle 512,000 pieces of text, versus 64,000 for their comparison that also used blocks.",
+  "limit": "That result measures how much text fits on those chips. Finding an exact item or understanding how scattered evidence fits together need separate tests.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which blocks start on A, B and C?",
+    "Follow the block that arrives at A.",
+    "Which finishes first, sending or calculating?",
+    "Find where the waiting gap vanishes."
+  ]
+}

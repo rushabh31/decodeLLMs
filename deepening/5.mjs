@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Masking starts with selecting prediction targets",
-      "text": "A model sees the ferry notice “the ferry leaves from the north pier.” Assume the sampler has selected “north” for prediction. Now keep the correct target fixed and switch how it appears in the input. In the BERT recipe examined by RoBERTa, 80 percent of selected positions get the mask symbol, 10 percent get a randomly sampled vocabulary token and 10 percent stay unchanged.",
+      "text": "First select “north” as a target. Only then flip the input rule: show [MASK], substitute a random word such as “east,” or leave “north” visible. In the BERT procedure being replicated, the three cases occur at 80%, 10% and 10% of selected positions. About 15% of positions are selected in the first place.",
       "page": 2,
       "ref": "§2 · Masked Language Model",
-      "after": "All three versions contribute a prediction loss on the original “north”. Across the full corpus about 15 percent of positions are selected at all, so the 80 percent figure applies only to that subset.\n\nAt the unchanged setting the original word is visible, yet it still receives a loss because the sampler chose that position. This is why looking for the printed mask symbols cannot tell you every position on which the original method trains. Position selection and input replacement are two decisions.",
+      "after": "All three appearances are graded against “north.” When it stays visible the example can look ordinary even at the very position supplying the training target. That is why counting mask symbols undercounts the selected positions.",
       "figure": {
         "label": "Visible northern clue",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 219,
         "alt": "A single selected chip alternates between mask, replacement and original while a separate label displays the fixed target.",
-        "note": "The random replacement “east” is illustrative. All unselected positions in this example are excluded from this step’s masked-token loss.",
+        "note": "The replacement “east” is invented. The loss on neighboring, unselected positions is absent in this exercise.",
         draw(v,g){
           const {text,tag,line,flow}=g
           const names=['the','ferry','leaves','from','[mask]','pier']
@@ -38,10 +38,10 @@ export default {
     },
     {
       "heading": "Count changes in the direction each task cares about",
-      "text": "RoBERTa’s reimplementation compares dynamic and static masking under controlled conditions. The median SQuAD 2.0 F1 increases from 78.3 to 78.7 with dynamic masks. Matched MultiNLI accuracy drops from 84.3 to 84.0, and SST-2 rises from 92.5 to 92.9. A tenth of a point here is a reported difference between medians, without enough context to treat it as a decisive win.",
+      "text": "Open Table 1 and follow each dataset independently. Dynamic masking raises SQuAD 2.0 F1 from 78.3 to 78.7. It lowers matched MultiNLI accuracy from 84.3 to 84.0 and raises SST-2 accuracy from 92.5 to 92.9. Each comparison is between medians over the reported runs.",
       "page": 4,
       "ref": "§4.1 · Table 1",
-      "after": "The authors choose dynamic masks for their practicality and comparable results. One overall winner would conceal the variation across tasks.\n\nLook at the matched MultiNLI frame after SQuAD. The bars reverse their order even though the training intervention is identical. It is better to describe dynamic masking as comparable on these tests than to use the highest difference alone as evidence that it always improves accuracy.",
+      "after": "The sign switches when you advance to MultiNLI. With small changes in both directions, the study treats the schemes as comparable and uses dynamic masking for convenience. A new task might react differently, so these three medians are more informative than a best-looking single bar.",
       "figure": {
         "label": "Dynamic versus static masks",
         "kind": "bars",
@@ -64,19 +64,19 @@ export default {
           ]
         ],
         "captions": [
-          "SQuAD 2.0 F1 increases by four tenths of a point.",
-          "Matched MNLI accuracy drops by three tenths.",
-          "SST-2 accuracy increases by four tenths."
+          "SQuAD 2.0 F1 is 0.4 points higher with dynamic masking.",
+          "Matched MultiNLI accuracy is 0.3 points lower.",
+          "SST-2 accuracy is 0.4 points higher."
         ],
-        "note": "The study reports medians over five random seeds and uses distinct metrics across the three tasks."
+        "note": "The reported values are medians over five seeds. Accuracy and answer-overlap F1 are distinct metrics."
       }
     },
     {
       "heading": "Pack a batch without telling it which sentence follows",
-      "text": "The original method sometimes joins document segments from different documents to make negative next-sentence examples. RoBERTa compares that to using full contiguous sentences per input and dropping the auxiliary classifier. In a toy notice, preserve the order of “ferry leaves” and “pier opens” as inside one document. When the first notice ends, a full-sentences pack can continue with a new document marked off explicitly.",
+      "text": "Start with “ferry leaves” and preserve “pier opens” after it because they belong to the same toy notice. If a pack still has spare positions at the end of that document, the full-sentences format can append the start of a winter notice after a boundary marker. Document-only packing would stop there.",
       "page": 5,
       "ref": "§4.2 · Table 2",
-      "after": "The choice of which examples fit in the input can change what context the mask sees. Isolating an objective change takes a comparison that holds input formatting steady.\n\nMark the winter notice as a new document, even if it begins with the same word as the ferry notice. A source boundary distinguishes “another sentence nearby” from “another sentence in this notice.” That is the reason the two packing rules can give a masked position different kinds of context.",
+      "after": "A boundary makes the two sources identifiable. The surrounding tokens can still matter to the model’s prediction. To measure the isolated effect of removing the next-sentence classifier, compare two runs using the same packing rule and change the objective between them.",
       "figure": {
         "label": "Packing two notices",
         "kind": "tokens",
@@ -111,23 +111,23 @@ export default {
             2,
             2,
             4,
-            3
+            2
           ]
         ],
         "captions": [
-          "Start with the first sentence of a notice.",
-          "Keep a full second sentence in the same example.",
-          "A document boundary separates the next notice when packing continues."
+          "Begin with the ferry notice’s first sentence.",
+          "Preserve its second sentence in the same input.",
+          "Mark the boundary before appending the winter notice."
         ],
-        "note": "The colored boxes illustrate text boundaries. Actual packs can contain many more pieces."
+        "note": "Each colored pair stands for a longer sentence. The boundary separates documents within a toy pack."
       }
     },
     {
       "heading": "Match processed sequences instead of updates",
-      "text": "A million steps at 256 sequences process about 256 million sequences. The paper compares that with 125,000 steps at roughly two thousand sequences and 31,000 at roughly eight thousand, so all three budgets are in the same neighborhood. Learning rates are tuned for each batch size. The table therefore reports a combination of grouping and optimizer choices under a roughly fixed processing budget.",
+      "text": "Estimate the number of processed sequences by multiplying batch size and steps. The 256 configuration processes 256 million in one million steps. Roughly 2,000 times 125,000 and 8,000 times 31,000 yield about 250 million and 248 million. Since the learning rates are adjusted independently, the table compares complete schedules with similar amounts of processing.",
       "page": 6,
       "ref": "§4.3 · Table 3",
-      "after": "The middle setting gives the lowest held-out perplexity in this table. The largest batch is a practical choice for later experiments without dominating every small-scale result.\n\nThe largest batch makes many fewer adjustments for the same rough number of sequences. It also uses a different learning rate. This makes the reported comparison a choice among working schedules. It does not show what would happen if the batch changed and each other optimizer setting were frozen.",
+      "after": "The middle batch produces the lowest held-out perplexity, 3.68, and the best matched MultiNLI value of these three. The paper selects the largest batch for later experiments. That choice makes sense as a practical schedule decision even though the intermediate batch earns some of the higher numbers here.",
       "figure": {
         "label": "Matched-budget batch study",
         "kind": "bars",
@@ -154,19 +154,19 @@ export default {
           ]
         ],
         "captions": [
-          "Held-out perplexity. Lower is better and the middle batch wins here.",
-          "Matched MultiNLI accuracy. The middle batch is half a point above 256.",
-          "SST-2 has less spread across the three configurations."
+          "Perplexity is lowest for 2K at 3.68.",
+          "The 2K matched MultiNLI score, 85.2, is 0.5 points above 256.",
+          "SST-2 differs by at most 0.2 points across these runs."
         ],
-        "note": "The data come from Table 3. The first frame’s unit differs from the next two."
+        "note": "Table 3 reports held-out perplexity in the first frame and development accuracy in the next two."
       }
     },
     {
       "heading": "Follow unusual characters through byte fallback",
-      "text": "Imagine a ferry stop named “Café”. In UTF-8, the final accented letter uses two bytes. A byte-level tokenizer can represent each byte even if its vocabulary contains no whole “Café” piece. When training observes frequent byte sequences, it merges some into reusable subwords. At decoding, concatenating the original bytes before converting to text can recover the accent.",
+      "text": "In UTF-8, “Café” begins with the single-byte values 43, 61 and 66 in hexadecimal. The accent belongs to the last character, which is encoded as the pair C3 A9. A byte vocabulary can represent each member of that pair. Depending on what merges it learned, one subword could also cover several of those bytes.",
       "page": 6,
       "ref": "§4.4 · Text encoding",
-      "after": "The exact splits depend on the learned vocabulary. The sketch shows the raw bytes and an illustrative merge rather than claiming RoBERTa uses these exact pieces.\n\nA frequent byte pattern may become one vocabulary piece, while an unfamiliar pattern is represented by several pieces. You can verify the fallback by joining all five raw bytes in the diagram. The accent survives this round trip even if it has never been assigned a dedicated word-level token.",
+      "after": "Read the fifth number together with the fourth. Decoding the five joined bytes recovers the accented spelling. A learned vocabulary determines how many tokens are used to carry the bytes into the model. The drawing shows the byte sequence before that choice.",
       "figure": {
         "label": "How an accent survives",
         "kind": "tokens",
@@ -201,11 +201,11 @@ export default {
           ]
         ],
         "captions": [
-          "C, a and f each have a one-byte encoding.",
-          "The final accented letter has two UTF-8 bytes, C3 and A9.",
-          "Recover the spelling by decoding the joined sequence of byte values."
+          "C, a and f each take one byte.",
+          "Two more bytes, C3 and A9, represent é.",
+          "Join and decode all five bytes to recover the stop name."
         ],
-        "note": "The five illustrative byte values are hexadecimal."
+        "note": "The five values are UTF-8 bytes written in hexadecimal. They illustrate the underlying encoding rather than a learned split."
       }
     }
   ]

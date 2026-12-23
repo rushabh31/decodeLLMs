@@ -1,0 +1,24 @@
+{
+  "title": "What survives after the first score tile is gone?",
+  "kind": "chain",
+  "labels": [
+    "Query and KV tile",
+    "Score tile",
+    "Running row totals",
+    "Attention output"
+  ],
+  "details": [
+    "Toy values 2, 6, 10",
+    "Scores 0, 0, ln 2",
+    "Rescale, then 14 / 2",
+    "Final mix: 7"
+  ],
+  "caption": "The score grid stays tile-local. For this invented row, the new maximum halves the previous numerator and denominator before adding the last key, preserving exact full-row softmax. The drawing uses an equivalent numerator. The original kernel stores normalized output and row statistics between tiles.",
+  "steps": [
+    1,
+    1,
+    4,
+    4
+  ],
+  "page": 5
+}

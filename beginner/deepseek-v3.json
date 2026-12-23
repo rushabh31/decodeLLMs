@@ -1,0 +1,22 @@
+{
+  "why": "A model can give work to many specialists and still send too much of it to the same few. The DeepSeek-V3 team wanted to spread the work while keeping strong predictions.",
+  "start": "At a school fair, three volunteers check in visitors. Each ticket needs two people to check it, and one volunteer has a long line.",
+  "change": "Write down skill scores of 9, 8, and 7 for the volunteers. The second one is busy, so give the free third volunteer a temporary two-point bonus for getting assigned. The desk now picks volunteers one and three. Use their original skill scores to decide how much to rely on each answer.",
+  "idea": "DeepSeek-V3 uses a similar adjustment when sending model work to specialist parts called experts. The selector is called a router. It uses a temporary load adjustment to choose who runs and the original scores to blend the answers.",
+  "question": "If the third volunteer’s line also becomes crowded, should the two-point bonus stay there forever?",
+  "answer": "No. The bonus responds to how busy each person is. Move or reduce it when the queues change.",
+  "visual": [
+    "Second desk is busy",
+    "Route to desks 1 and 3",
+    "Keep skill scores"
+  ],
+  "finding": "They gave less busy specialists a temporary boost when picking who would work. They also trained the model to predict another piece of text farther ahead. In a controlled smaller run, that extra prediction lifted one general-knowledge test from 50.0 to 53.3.",
+  "limit": "The same test moved slightly the other way at the larger of the two comparison sizes. The small-run result does not mean the extra exercise improves every benchmark.",
+  "evidence": "paper-9",
+  "cues": [
+    "Which specialist has room for the new job?",
+    "Which word is shown to the extra reader?",
+    "Count shared work and chosen paths.",
+    "Follow the colored arrows to their new targets."
+  ]
+}

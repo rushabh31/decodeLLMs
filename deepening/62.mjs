@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"Find the exact token that hands off execution",
       page:4,ref:"§2 · Inference",
-      text:"The running sentence is about 18 bins with 27 tickets each. The model generates a tool start marker, a calculator expression and a separator arrow. At that point the runtime executes the calculator. It inserts both the result 486 and the closing marker. Only then does model decoding continue in the tone of the original stock report. Advance the trace to follow who writes each part.\nThe separator arrow is a protocol marker indicating that the result is expected next. It does not contain the product. The green result is supplied outside the model, and the closing marker returns control to ordinary generation. This boundary helps distinguish arithmetic execution from text prediction.",
+      text:"The running report mentions 18 bins of 27 tickets. The generator writes a tool opening, name, expression and result separator. At the separator the runtime supplies 486 and the closing marker before ordinary text returns.",
       figure:{
  label:'Call stage',min:1,max:4,step:1,value:2,h:264,
  alt:'Four trace states reveal an ordinary prefix, a model-generated calculator call, the inserted tool result and the resumed text.',
- note:'Simplified text markers. In the paper the arrow triggers execution, and the runtime appends the response and closing token.',
+ note:"The protocol trace and stock report are invented, illustrating the paper’s injected output.",
  draw(v,g){
   const names=['Bins × tickets','Calc(18 × 27)','→','486','tickets total'];
   const revealed=[1,3,4,5][v-1];
@@ -22,11 +22,11 @@ export default {
  },
  readout(v){return ['No tool call has begun. The model is reading the stock report prefix.','The model emits the expression and arrow. Decoding now pauses.','The tool returns 486 and the runtime inserts it with the closing marker.','The model continues with the result visible in its context.'][v-1];}
 },
-      after:"The boundary matters because a plausible token sequence containing a made-up number is different from a returned result. The model can still write an argument that fails to represent the question."
+      after:"The separator is the boundary, not the arithmetic result. Keeping that distinction visible lets the model learn to ask for an operation without having to predict the computed number internally."
     },
     {heading:"How candidate insertion positions are proposed",
       page:3,ref:"§2 · Sampling API Calls",
-      text:"A few-shot prompt demonstrates what it looks like to place a calculator tool inside text. For each candidate insertion position, the model predicts how likely a call-opening token is. Suppose three toy positions have probabilities 0.02, 0.25 and 0.12. A threshold of 0.10 keeps the last two. If the sampling budget allows just one position, the 0.25 candidate wins.\nThe 0.25 value measures whether the model tends to open a request at that position under the demonstrations. It says little about whether the expression is correct. Candidate filtering must still run the request and measure what its output contributes to the suffix.",
+      text:"Three candidate positions have opening-marker probabilities 0.02, 0.25 and 0.12 in the toy text. A threshold of 0.10 leaves the latter two. A one-position sampling limit chooses 0.25.",
       figure:{
   "kind": "bars",
   "label": "Position proposal probabilities",
@@ -53,17 +53,17 @@ export default {
     ]
   ],
   "captions": [
-    "Predict the chance of starting an API call at three positions in one example.",
-    "Pass a fixed threshold and discard the lowest-probability candidate.",
-    "Keep only the strongest eligible position when the sampling budget allows one."
+    "The model supplies a call-opening chance at each position.",
+    "The threshold drops the 0.02 position.",
+    "The position with 0.25 survives the one-location limit."
   ],
-  "note": "Invented probabilities. Passing this sampling stage does not demonstrate a useful tool response."
+  "note": "The threshold and probabilities are illustrative."
 },
-      after:"Choosing where to try a tool is separate from sampling its request and deciding whether its result helps. Many proposals can be removed before any useful call survives the full filter."
+      after:"The predicted opening chance only indicates a possible useful insertion location. The eventual expression and returned answer still need to survive the loss filter."
     },
     {heading:"Why the suffix has weights",
       page:3,ref:"§2 · Filtering API Calls",
-      text:"The result 486 is especially useful for predicting “486 tickets” immediately after the call. It can be irrelevant to a sentence about opening hours fifty words later. The filtering loss is a weighted sum over original continuation tokens. Give the nearby number weight 1 and the noun weight 0.5, then give a distant word weight zero. A loss reduction of 0.8 on the number matters more than a 0.8 reduction on the noun.\nUnder the described weights, a gain of 0.8 on a nearby token contributes all of its value if its weight is one. The same gain on a half-weight token contributes 0.4. The choice of weights helps decide which benefits are visible to the selection rule.",
+      text:"A toy gain of 0.8 on the immediately following number counts at its full weight. The same 0.8 gain on a half-weight noun contributes only 0.4. A distant contribution may receive little or no weight depending on the chosen decay.",
       figure:{
   "kind": "bars",
   "label": "Toy weighted gains",
@@ -90,17 +90,17 @@ export default {
     ]
   ],
   "captions": [
-    "An improvement of 0.8 on the next token gets full weight in this toy.",
-    "An equal raw gain on the next noun receives half weight and contributes 0.4.",
-    "As a comparison, giving a distant word a nonzero weight would add evidence from a broader context."
+    "The nearby number contributes a weighted gain of 0.8.",
+    "The half-weight noun adds 0.4.",
+    "Allowing a distant term gives another weighted gain of 0.25."
   ],
-  "note": "The final frame changes the weighting scheme on purpose. The paper weights original tokens rather than scoring returned text itself."
+  "note": "Weights and improvements illustrate the continuation loss rather than specifying the exact training schedule."
 },
-      after:"The paper’s default schedule has limited scope around the insertion, so a call can be accepted for helping locally without explaining every token in a long passage."
+      after:"In the last example frame a distant term of weighted value 0.25 is included to show the effect of allowing it to count. The weight schedule determines what the filter treats as improving the suffix."
     },
     {heading:"General language modeling without calls is a distinct test",
       page:8,ref:"§4.3 · Table 8",
-      text:"The authors compare perplexity on WikiText and a held-out CCNet subset. GPT-J adapted on original CCNet scores 10.3 and 10.5, and Toolformer with API calls disabled scores 10.3 and 10.5 as well. Original GPT-J scores 9.9 and 10.6. When the retrieval or calculator gains are removed, this test isolates whether tool-interleaved training harmed prediction on the original kinds of text.\nPerplexity asks how well the model predicts held-out text. Lower values mean the observed next tokens were less surprising on average. This test disables calls so it can focus on ordinary language prediction. The task benchmarks answer a separate question about performance when tools are allowed.",
+      text:"WikiText perplexity is 9.9 for GPT-J, 10.3 for the CCNet-adapted model and 10.3 for Toolformer with calls disabled. The same order on held-out CCNet is 10.6, 10.5 and 10.5. The first two plot frames keep the dataset fixed within each case.",
       figure:{
   "kind": "bars",
   "label": "Perplexity by corpus",
@@ -127,17 +127,17 @@ export default {
     ]
   ],
   "captions": [
-    "On WikiText, both fine-tuned variants report 10.3 perplexity versus 9.9 for GPT-J.",
-    "On held-out CCNet the two fine-tuned variants score 10.5, compared with 10.6.",
-    "The last frame shows absolute differences between the two corpus scores for each row."
+    "WikiText scores are 9.9, 10.3 and 10.3.",
+    "CCNet scores are 10.6, 10.5 and 10.5.",
+    "The corresponding absolute gaps are 0.7, 0.2 and 0.2."
   ],
-  "note": "Values in the first two frames are Table 8. The final frame computes absolute changes from the rounded reported scores."
+  "note": "The last frame gives absolute differences between dataset scores for the three models."
 },
-      after:"Perplexity lives on a different scale from question-answering accuracy. Here lower is better, and close scores under the tested corpora do not imply identical behavior on arbitrary prompts."
+      after:"These perplexities concern text prediction without calling a tool. The ASDiv and SVAMP comparisons also test whether the runtime handles and supplies useful results when enabled."
     },
     {heading:"A find-the-date call cannot solve a second lookup",
       page:8,ref:"§4.2 · Temporal Datasets and Table 7",
-      text:"On DATESET, Toolformer calls the calendar for 54.8 percent of examples. Its gain is much clearer there than in TEMPLAMA, where it calls the calendar for only 0.2 percent. A toy temporal question can require learning today’s date and then using that result to look up who held a role at that date. One permitted call cannot perform both steps as separate requests.\nA dependent call cannot prepare its complete input before the previous result arrives. For the calendar example, the roster query needs a specific date from the first request. The two tasks may each be easy separately yet impossible under the experiment’s one-call limit.",
+      text:"For DATESET, the study calls the calendar on 54.8% of examples. For TEMPLAMA the rate is 0.2%. A toy question about who held a role on today’s date first needs the date and then a roster lookup using it.",
       figure:{
   "kind": "tokens",
   "label": "Two requests compete",
@@ -168,13 +168,13 @@ export default {
     ]
   ],
   "captions": [
-    "The calendar can answer the first question about the current date.",
-    "A second request could use that returned date to query a record.",
-    "The benchmark’s one-call limit prevents this particular two-tool plan from finishing."
+    "A temporal question first needs a reference date.",
+    "The calendar result supplies that date.",
+    "The one-call limit blocks the additional roster request."
   ],
-  "note": "Toy dependency between calls. TEMPLAMA gains often come from the question-answering and search tools instead."
+  "note": "The nested calendar-to-roster task is invented. The calling rates come from the reported datasets."
 },
-      after:"The paper also samples candidate calls independently during preparation. Learning to chain calls that depend on earlier results would require examples and execution behind a richer protocol."
+      after:"A one-call budget can answer the first part but leaves no separate call for the dependent lookup. The difficulty concerns the sequence of tool results, even if both tools individually work."
     }
   ]
 };

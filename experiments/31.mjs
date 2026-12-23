@@ -1,8 +1,8 @@
 export default {
-  heading:'Try carrying a gate code past filler',
-  text:"Start our toy state at 7 for gate B7. Each filler token contributes zero. Compare a fixed update that keeps 80% of the old state with one that recognizes filler and keeps 98%.\n\nBefore increasing the filler count, notice that the two updates begin with the same gate state and get the same zero input. Only the retained fraction changes. Each additional filler token multiplies whatever state is left, so the two bars should pull steadily apart as you continue.",
+  heading:"How quickly does filler erode the old gate feature?",
+  text:"Both toy memories start at 7. A filler word adds nothing, but each rule keeps only a fraction of its previous number. One keeps 80% each time and the other keeps 98%. Advance four filler words and compare what remains. Each step multiplies the amount that is already left.",
   figure:{
-    label:'Filler tokens read',alt:'The fixed-update bar shrinks faster than the selective-update bar as more filler tokens pass.',note:'Toy scalar retentions illustrate the selective recurrence. The paper’s learned state has many entries.',
+    label:'Filler tokens read',alt:"The retention factors multiply repeatedly, making the higher-retention state decay more slowly.",note:"The numbers illustrate a scalar state. Mamba learns a richer recurrent representation.",
     min:0,max:8,step:2,value:4,h:236,
     draw(v,{text,rect}){
       let art=text(320,29,'Stored gate feature began at 7',26);
@@ -12,7 +12,7 @@ export default {
       }
       return art+text(320,213,v+' filler '+(v===1?'token':'tokens')+' seen',24);
     },
-    readout(v){return 'After '+v+' filler tokens, fixed retention leaves '+(7*.8**v).toFixed(2)+' and selective retention leaves '+(7*.98**v).toFixed(2)+'.';}
+    readout(v){return 'After '+v+' filler '+(v===1?'token':'tokens')+', fixed retention leaves '+(7*.8**v).toFixed(2)+' and selective retention leaves '+(7*.98**v).toFixed(2)+'.';}
   },
-  after:"Near-one retention preserves the clue through filler. If the announcement names a new gate, the learned update can change direction and write new information.\n\nAt four tokens, the 80% rule retains 0.8 multiplied by itself four times, about 41% of the original gate feature. The 98% rule retains about 92%. When a genuine new gate arrives, higher retention may be a disadvantage. The model needs a way to make enough room for the corrected information."
+  after:"Both rules start at 7 and add nothing on each filler word. They shrink what is left by different amounts, so the rule that keeps 98% preserves more over several steps. This is why always using the same shrink rate can be a problem."
 };

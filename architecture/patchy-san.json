@@ -1,0 +1,24 @@
+{
+  "title": "How does H become an ordered filter field?",
+  "kind": "chain",
+  "labels": [
+    "Select center",
+    "Grow neighborhood",
+    "Order and pad",
+    "Apply filter"
+  ],
+  "details": [
+    "Toy hub H",
+    "Distance 1: A and B",
+    "H, A, B, C, 0",
+    "Shared slot weights"
+  ],
+  "caption": "The invented component reaches C after two links, then exhausts its nodes. A dummy zero fills the fifth slot without creating a real edge.",
+  "steps": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "page": 4
+}

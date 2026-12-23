@@ -1,0 +1,24 @@
+{
+  "title": "When does a short read trigger the full file?",
+  "kind": "choice",
+  "labels": [
+    "Query + 5 chunks",
+    "Enough evidence",
+    "Missing evidence",
+    "Answer"
+  ],
+  "details": [
+    "Read minutes extract",
+    "Use the short reply",
+    "Run full-context pass",
+    "Return route’s reply"
+  ],
+  "caption": "The invented meeting yields an immediate answer to the time question. A missing reason can trigger a second pass only if the first reader marks it unanswerable.",
+  "steps": [
+    1,
+    3,
+    2,
+    "paper-7"
+  ],
+  "page": 5
+}

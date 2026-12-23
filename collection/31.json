@@ -4,13 +4,13 @@
   "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
   "authors": "Albert Gu and Tri Dao",
   "concept": "Selective state spaces",
-  "headline": "Which words should a running memory keep?",
-  "intro": "Imagine reading “Gate B7” in a long station announcement, then hearing weather and timetable details. When someone asks which gate, you need B7 and very little of the intervening speech. Mamba makes the current input help decide what survives in a running memory.",
+  "headline": "What makes a gate number survive an announcement full of filler?",
+  "intro": "Mamba reads a stream using a running record. It can treat a new clue differently from a word that should leave the earlier information mostly alone.",
   "sections": [
     [
       "Replace the growing history with a state",
-      "A state is a set of numbers that carries useful information forward. A simple toy reader stores the gate code as one scalar, with 7 standing for B7. Each new word gets an opportunity to update the number. The model can read from that state to predict the next token without carrying an individually addressable key and value for every earlier token.\n\nA language model works through a sequence one piece of text at a time. One way to let it revisit earlier details is to keep the representations of the words that came before. The running-state approach uses a compact summary. Think of the gate state as a note that travels with the reader as the station announcement continues. The note can keep B7 after the original sentence is out of sight.\n\nIn a real **state-space model**, the note is a list of learned feature values that gets updated at every position. A **scalar**, like our 7, is a single number. It stands in for one entry so we can do the update by hand. A state of the same size can summarize a short or long announcement, but it has finite capacity to keep different facts apart.",
-      "A real state holds many learned features, and a fixed-size representation can lose details. The exercise isolates its running update.",
+      "Imagine a fixed set of boxes passed between readers as a long announcement goes by. One box holds a number for the last gate, and others can hold different information. Each incoming word sees the record and can change what will reach the next reader. In Mamba the record is a set of numbers called the state, so the system can work without a separate note for each earlier piece of text.",
+      "The same small record travels forward as each part of the text arrives.",
       "loop",
       [
         "Gate B7",
@@ -18,15 +18,15 @@
         "Next word"
       ],
       [
-        "Encode a useful part of the announcement in the running state.",
-        "Carry that state forward as the next piece of input arrives.",
-        "Use the current state to produce features for the next prediction."
+        "Read the first gate announcement.",
+        "Save a number representing that gate.",
+        "Give the next word access to the record."
       ]
     ],
     [
       "Choose when a new word can write",
-      "In a toy update, suppose the stored state contributes with weight 0.9 and the current input with weight 0.1. An intervening word with input zero leaves 6.3 of a stored 7. Repeating that rule through a long list would erode the gate clue. A selective update can recognize likely filler and use a weight close to one on the state instead.\n\nWrite 7 on the note and let a filler word with value zero update it. Keeping 90% gives 6.3. Doing the same again gives 5.67. The clue fades even though nobody announced a new gate. If another update keeps 99% each time, the first two filler words leave about 6.86, much nearer the original 7. The multiplier controls how much of the old state survives each step.\n\nNow imagine an announcement that changes the gate to C2. A reader that always retains almost everything would keep carrying the old gate into the new one. Mamba makes some coefficients depend on the current input, allowing the model to treat a weather phrase and a clear gate correction differently. It learns those distinctions by practicing sequence prediction.",
-      "A new gate assignment could do the opposite and rewrite the state quickly. Mamba learns those input-dependent choices from its training objective.",
+      "In a toy setup suppose 7 is the gate information and every new word retains nine tenths of it. A weather word that adds zero still turns 7 into 6.3. More filler words shrink it further. Mamba’s selective update lets the current input affect retention and new writing, so filler and a fresh gate announcement can produce different changes.",
+      "A word can change the record, or mostly leave it alone.",
       "fork",
       [
         "State 7",
@@ -34,15 +34,15 @@
         "New gate"
       ],
       [
-        "Start from the gate code saved by the previous meaningful input.",
-        "Keep nearly all of the state when the next word adds little.",
-        "Replace old features more quickly when the announcement clearly gives a new gate."
+        "Start with 7 stored from the earlier gate.",
+        "A filler word adds no gate number.",
+        "A real gate change gives the record a reason to write something new."
       ]
     ],
     [
       "Let the next word choose what to read",
-      "The same state could contain information about the gate and the departure time. Reading out the gate should emphasize a different group of entries than reading out the time. A state-space layer uses an output projection to mix entries into features. Mamba allows that projection to change with the current input, so a gate-related token can pull a different mix.\n\nSuppose a tiny state actually had two entries. The first is the gate feature 7 and the second is a departure-hour feature 9. A readout of [1, 0] keeps only the gate feature, and [0, 1] keeps the departure hour. A readout of [0.5, 0.5] returns 8, which by itself does not identify either detail. The readout tells the layer how to combine what the state already contains to form one output feature.\n\nA set of such combinations is a **projection**. In Mamba the coefficients for reading can vary with the current input, just as some of the update coefficients vary. The readout changes the output of this step. Deciding how to update the stored state is a separate operation even though both are driven by the same token.",
-      "The model does not expose a named gate register. Gate and time are examples of information the features can learn to represent.",
+      "The record can hold information about both the gate and the departure time. If the next input asks for the time, it should read the time box more strongly. Mamba changes the readout weights based on that input. The paper calls that readout part C. Reading a different mix of the record does not require discarding the gate information.",
+      "The next input affects which numbers the model reads back.",
       "merge",
       [
         "State",
@@ -50,15 +50,15 @@
         "Output"
       ],
       [
-        "The compact state holds several learned features from the previous inputs.",
-        "The current input helps choose how strongly to read each feature.",
-        "The resulting mixture becomes this layer’s output for the current token."
+        "The record can keep several clues.",
+        "Find the part that answers the current question.",
+        "Use that part when producing the output."
       ]
     ],
     [
       "Compute selective coefficients from the input",
-      "Mamba uses a learned transition matrix A with input-dependent quantities named B, C and delta. B controls what the current input writes and C controls the readout. Delta sets an effective step size. Before applying the recurrence, discretization turns the continuous transition into a discrete one. In a scalar negative-A example, exp(delta times A) is near one when delta is small.\n\nSeparate the three jobs. B shapes the contribution written by the current input, C chooses how to read the resulting state, and delta adjusts how far the learned dynamics move in one discrete token step. **Discretization** here means turning a rule written for continuous changes over time into a rule applied once for each token. If delta is tiny and A is negative, exp(delta times A) stays near one. That can preserve the old state through a token that carries little useful new information.",
-      "A larger delta reduces retention for that negative scalar transition. Algorithm 2 spells out which coefficients depend on the input, and the gate analogy is formalized in the paper’s scalar special case.",
+      "The learned transition A is shared across positions. The input provides B, C and Δ. B affects what is written, C reads out the state and Δ helps set the discretized transition. For scalar A = −1, exp(−Δ) is close to one at small steps. A larger Δ turns down old-state retention in that simple case.",
+      "Algorithm 2 lets the token change the discrete recurrence by supplying selective coefficients.",
       "flow",
       [
         "Input token",
@@ -66,17 +66,17 @@
         "New state"
       ],
       [
-        "Learned projections derive input, readout and step-size coefficients from the current token.",
-        "Discretization converts the continuous dynamics into a transition for this particular step.",
-        "Apply that transition to the carried state, then read the resulting state."
+        "Read the current token representation.",
+        "Project it to write, read and step-size quantities.",
+        "Apply the resulting discrete state update."
       ],
       6,
       "§3.2, Algorithm 2 and Figure 2"
     ],
     [
       "Combine neighboring updates for parallel training",
-      "A transition of the form state out equals a times state in plus b can be combined with the next transition. If the first maps h to 0.5h + 2 and the second maps it to 0.25h + 1, together they map it to 0.125h + 1.5. A parallel scan combines these summaries in a tree to recover the state at every prefix.\n\nTreat a pair of updates as one instruction to a calculator. If you pass in h, the second step multiplies the first result, so its factor of 0.25 also multiplies the first step’s added 2. Then add the second step’s 1. That accounts for both terms in 0.125h + 1.5. A **scan** recovers the state after each prefix. It can compute parts of its tree in parallel because the effect of a whole segment can be stored as a small composed instruction.",
-      "Mamba fuses the scan and related operations to avoid writing the expanded state for every token to large GPU memory. During generation it updates the state one token at a time.",
+      "One recurrence can summarize two steps. Apply h ↦ 0.5h + 2, then h ↦ 0.25h + 1. Substitute the first output into the second map to get h ↦ 0.125h + 1.5. Since adjacent operations combine associatively, a parallel scan can summarize subsequences and recover states for every prefix while preserving their order.",
+      "The grouped map preserves the same two-step computation. Reversing the original updates could change it.",
       "tree",
       [
         "All prefixes",
@@ -84,17 +84,17 @@
         "Second pair"
       ],
       [
-        "Represent each recurrence step as a small composable affine transformation.",
-        "Combine neighboring transformations while preserving their order in the sequence.",
-        "Reuse those summaries to compute the states needed at all training positions."
+        "Write the first state update as a linear coefficient and bias.",
+        "Compose the next update with it in time order.",
+        "Use the combined map in a parallel prefix scan."
       ],
       7,
       "§3.3.2, hardware-aware state expansion"
     ],
     [
       "Remove selection and try the same copying test",
-      "Selective Copying hides useful symbols at irregular positions among fillers. The test checks whether a model reproduces the meaningful symbols. In Table 1 the Mamba block with S6, its selective state-space layer, reaches 99.8% accuracy. In the same block, replacing that layer with a time-invariant S4 gives 56.4%, and replacing it with Hyena gives 28.4%.\n\nCopying at regular spacings could be solved partly by learning a timing pattern. Selective copying places the symbols irregularly, making the method choose which inputs should be committed to state and retained across filler. An **ablation** compares models with a particular part changed. Here keeping the block and changing its internal layer helps separate the role of the selective update from the larger Mamba architecture. The percentages apply to the controlled symbol-copying rule.",
-      "This controlled toy task probes the selection mechanism. It does not measure general question answering or open-ended writing.",
+      "Selective Copying asks a model to recover meaningful symbols planted at irregular gaps among filler. With the Mamba block and its selective S6 layer, Table 1 gives 99.8%. Using time-invariant S4 in the same block gives 56.4%, and Hyena gives 28.4%. This artificial task makes the difference between writing content and reading filler easy to measure.",
+      "The block structure is shared in the three comparisons, with the sequence transformation varied.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Mamba Hyena"
       ],
       [
-        "The Mamba architecture with selection reaches 99.8 percent copying accuracy.",
-        "Putting S4 inside the same architecture yields 56.4 percent copying accuracy.",
-        "Putting Hyena inside the architecture yields 28.4 percent on this task."
+        "The selective S6 layer reaches 99.8%.",
+        "Time-invariant S4 reaches 56.4%.",
+        "The Hyena comparison reaches 28.4%."
       ],
       11,
       "§4.1, Table 1"
     ],
     [
       "Account for work as the sequence grows",
-      "At each inference step Mamba updates a fixed-size state per layer. Doubling a sequence from 1,000 tokens to 2,000 requires about twice as many updates of that same kind. With dense attention, moving across the whole sequence introduces many more token pairs. Mamba’s hardware-aware scan is designed to keep its linear operation count useful in practice.\n\nFor a dense four-token attention sequence, all four positions comparing to all four keys would make a 16-cell grid before a mask. An eight-token sequence would have 64 potential cells. In the simple recurrent count the number of individual update steps goes from four to eight. Those counts explain the difference in how work scales with length. The wall-clock comparison also depends on whether the implementation can make its recurrent calculations efficiently on the available GPU.",
-      "Figure 8 measures training kernels and generation throughput in specific setups. Linear work is a scaling statement about sequence length and does not guarantee accuracy on arbitrary long documents.",
+      "At inference, one more token applies one more update per layer. The state size does not grow with the number of previous tokens. Training parallelizes the recurrence with a hardware-aware scan. Dense attention compares many token pairs, so doubling sequence length generally has a different effect on its comparison count than on recurrent updates.",
+      "Figure 8 reports actual hardware measurements. Linear growth in recurrent steps describes the work as the sequence length changes.",
       "stack",
       [
         "One step",
@@ -127,19 +127,19 @@
         "More tokens"
       ],
       [
-        "Carry only the state the recurrence requires for the next token.",
-        "Keep the same state size as more tokens pass through the model.",
-        "Run more updates as the sequence grows without opening a square grid."
+        "An inference step consumes one token and the previous state.",
+        "The state update keeps the same dimensions over time.",
+        "The hardware-aware scan coordinates many updates during training."
       ],
       15,
       "§4.5, Figure 8"
     ]
   ],
   "aside": [
-    "Check the composed update",
-    "Start at h = 8. Applying 0.5h + 2 gives 6, then 0.25h + 1 gives 2.5. The combined update 0.125h + 1.5 also gives 2.5."
+    "Verify a two-step composition",
+    "From h = 8, the first map gives 0.5 × 8 + 2 = 6. The next gives 0.25 × 6 + 1 = 2.5. The composed map gives 0.125 × 8 + 1.5 = 2.5 as well."
   ],
-  "takeaway": "Mamba uses input-dependent state updates and a hardware-aware scan to process long sequences with work that grows linearly in sequence length.",
+  "takeaway": "Mamba uses a small record that can change with each word. The current input can help decide whether to keep a fact, replace it, or read it out.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "What should you write down during a station announcement?",
-    "Write the gate and departure time, ignore the weather, then revise the gate only when the announcer changes it.",
-    "The note is like the running state. Each new input can tell Mamba what to retain, change or read."
+    "Can you remember a gate through the weather report?",
+    "You note Gate B7 at the start of the announcement and hold on to it through irrelevant details.",
+    "When the speaker announces C2, you replace that one useful fact rather than treating every line as a new gate."
   ],
   "tile": [
     "loop",
@@ -175,13 +175,13 @@
       "Gate C2"
     ],
     [
-      "Write the first gate",
-      "Carry the gate past filler",
-      "Update only on a gate change"
+      "Remember the first gate",
+      "Keep it through the weather",
+      "Update when the gate changes"
     ]
   ],
   "check": [
-    "What happens if every meaningless token forces the same rapid overwrite as a gate change?",
-    "The gate clue can be erased before the answer is needed. Selective transitions let the model distinguish an update-worthy cue from filler.\n\nFor example, if each filler overwrites the gate feature with its own value, the first weather word removes what the announcement said about B7. A selective update can preserve B7 through irrelevant input and move toward C2 if the announcer actually issues an update."
+    "Is keeping as much of B7 as possible useful after a real change to C2?",
+    "It is useful during an unrelated weather line. When the flight actually changes gates, replacing the old value makes the record more useful."
   ]
 }

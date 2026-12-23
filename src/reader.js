@@ -175,7 +175,9 @@
     })
     document.addEventListener('visibilitychange',schedule)
     if('IntersectionObserver' in window){
-      new IntersectionObserver(([entry])=>{
+      new IntersectionObserver(entries=>{
+        // A fragment jump can queue the offscreen and visible states together.
+        const entry=entries[entries.length-1]
         visible=entry.intersectionRatio>=.6
         schedule()
       },{threshold:.6,rootMargin:'-74px 0px 0px'}).observe(scene)
@@ -344,7 +346,9 @@
     })
     document.addEventListener('visibilitychange',schedule)
     if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(([entry])=>{
+      const observer=new IntersectionObserver(entries=>{
+        // A fragment jump can queue the offscreen and visible states together.
+        const entry=entries[entries.length-1]
         inView=entry.isIntersecting
         visible=inView&&entry.intersectionRatio>=.42
         schedule()

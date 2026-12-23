@@ -1,0 +1,24 @@
+{
+  "title": "Why does position move but the score stay the same?",
+  "kind": "join",
+  "labels": [
+    "Earlier key",
+    "Later query",
+    "Relative rotation",
+    "Dot product"
+  ],
+  "details": [
+    "1: 30° → 5: 150°",
+    "3: 90° → 7: 210°",
+    "Separation: 60°",
+    "cos 60° = 0.5"
+  ],
+  "caption": "Move both invented token positions four places to the right. Both arrows turn another 120°. The signed relative angle stays fixed, so the cosine score remains 0.5 in this identical-content example.",
+  "steps": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "page": 5
+}

@@ -1,0 +1,24 @@
+{
+  "title": "How do two selected experts make one token update?",
+  "kind": "fork",
+  "labels": [
+    "Router scores",
+    "Expert A",
+    "Expert B",
+    "Weighted sum"
+  ],
+  "details": [
+    "Top 2 of 8 experts",
+    "0.75 × 4 = 3",
+    "0.25 × 8 = 2",
+    "3 + 2 = 5"
+  ],
+  "caption": "The invented coordinate follows two winning experts only. Each branch carries a softmax share times the corresponding output, and the merge adds the two contributions.",
+  "steps": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "page": 2
+}

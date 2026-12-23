@@ -1,0 +1,22 @@
+{
+  "why": "Attention can make a huge table comparing words with earlier words. FlashAttention asks how to get the same answer without shuffling that whole table in and out of slower memory.",
+  "start": "You need the average of the points from three booths. The first two booths have 2 and 6. A friend brings the last booth’s result later.",
+  "change": "Add the first two numbers and save the sum 8 and the count 2. The last result is 10. Add 10 to the saved sum and one to the count, then divide 18 by 3 to get 6.",
+  "idea": "FlashAttention computes comparisons a small block at a time. A small block of rows and columns is called a tile. It keeps short running records so later tiles can finish the same computation without storing the entire table.",
+  "question": "If you kept only the average 4 for the first two booths, could you finish after getting 10?",
+  "answer": "You also need to know that 4 represents two booth results. The count tells you that they have twice the total influence of the one arriving result.",
+  "visual": [
+    "Booths score 2 and 6",
+    "Save sum 8 · count 2",
+    "Add 10 · 18 ÷ 3 = 6"
+  ],
+  "finding": "The authors cut the table into small blocks and kept running totals on the chip. In one matched GPT-2 training setup, their version took 6.9 days compared with 11.5 days for Megatron-LM.",
+  "limit": "The measured speed comes from a particular device and setup. It does not come from skipping any comparisons the original attention would make.",
+  "evidence": "paper-3",
+  "cues": [
+    "How many scores come from two rows and two keys?",
+    "Save both the sum and the weight.",
+    "Which totals stay in faster memory?",
+    "Raise the weight of 10 and track the mix."
+  ]
+}

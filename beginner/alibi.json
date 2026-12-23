@@ -1,0 +1,22 @@
+{
+  "start": "Two neighbors tell you which gate is locked. One saw the lock yesterday. The other heard a rumor today. How much should the age of a clue count?",
+  "change": "Give a direct observation four points and a rumor two. Subtract one from yesterday’s observation. It still wins, three to two. Charge three instead and the choice flips. These are made-up points so we can see the tradeoff.",
+  "idea": "A text model can compare earlier words to decide which clues to use. ALiBi subtracts points for distance. A faraway word can still matter if it was a much better match to begin with.",
+  "question": "With a two-point charge, which report wins?",
+  "answer": "Neither. Four minus two gives two, so the older observation and today’s rumor tie.",
+  "visual": [
+    "Fresh clue scores 2",
+    "Old clue scores 4",
+    "Lose 1 for age"
+  ],
+  "why": "Training a program on long passages takes memory. Could it practise on shorter passages and still know which words to use when it reads something longer?",
+  "finding": "The researchers made distant words lose a few points when competing for attention. In one comparison they practised on pieces of text half as long as the other system used. They reached similar prediction scores about 11% faster on average and used 3.1 GB less memory.",
+  "limit": "A clue can be far away and still be essential. Favoring nearby words is a useful guess that can sometimes hurt.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which score comes before the distance charge?",
+    "Subtract half a point for every step back.",
+    "Which head charges more for the same trip?",
+    "Move back four steps. Is there a winner?"
+  ]
+}

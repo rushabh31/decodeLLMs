@@ -1,8 +1,8 @@
 export default {
-  heading:'Try reading the reward with a second judge',
-  text:"Move between toy training checkpoints. One preference model gives the reward used to train the assistant. The other is trained on a separate set of human comparisons.\n\nSet the plot to an early checkpoint and see whether the two lines move together. At that stage, improving the score of the training judge also appears to improve the second judge’s rating. Now slide to the last checkpoint. The relevant observation is the growing gap, not that a particular toy score is inherently good or bad.",
+  heading:"Compare two judges as the writer trains",
+  text:"Two reviewers score each saved version in this toy training run. The writer practices with feedback from the first reviewer. A second reviewer checks the results separately. At the start their scores rise together. Keep moving and find where the second starts to disagree.",
   figure:{
-    label:'Training checkpoint',alt:'The training score keeps rising while the held-out score peaks and then falls.',note:'Invented scores illustrate divergence. The paper measures actual train and test preference models in Figure 4.',
+    label:'Training checkpoint',alt:"The reward used to train the model continues improving after the independent measure turns down.",note:"The plotted scores are invented. Figure 4 compares preference models trained on separate data splits.",
     min:1,max:5,step:1,value:3,h:252,
     draw(v,{text,line,path,circle}){
       const a=[174,143,115,85,59],b=[175,148,127,128,144],x=83+117*(v-1);
@@ -14,5 +14,5 @@ export default {
     },
     readout(v){const a=[.41,.56,.70,.85,.98],b=[.40,.54,.64,.63,.55];return 'Checkpoint '+v+' earns '+a[v-1].toFixed(2)+' from the training judge and '+b[v-1].toFixed(2)+' from the held-out judge.';}
   },
-  after:"At the final checkpoint, the training scorer sees improvement while the held-out scorer sees a drop from its peak. Human evaluation is still needed to check whether behavior really got better.\n\nIf people also prefer the earlier checkpoint on new conversations, that gives a reason to reconsider the later update. If they prefer the later checkpoint, the second scorer might have missed some real change. Its disagreement is a prompt to test, not a final verdict."
+  after:"At first both grades rise. When they separate, the gain only tells you what pleased the training grader. Reading fresh answers helps decide whether they actually got more useful."
 };

@@ -1,0 +1,24 @@
+{
+  "title": "Why does a fan shell’s closest match lose?",
+  "kind": "join",
+  "labels": [
+    "Embed new shell",
+    "Average references",
+    "Compare distances",
+    "Choose a class"
+  ],
+  "details": [
+    "Query at 4",
+    "Fan 2 · spiral 5",
+    "Square gaps: 4 and 1",
+    "Spiral wins"
+  ],
+  "caption": "The invented query sits at the same coordinate as one fan example. Its class center is farther away than the spiral center, which wins the prototype comparison.",
+  "steps": [
+    3,
+    2,
+    3,
+    4
+  ],
+  "page": 3
+}

@@ -1,0 +1,25 @@
+{
+  "title": "How does an old preference re-enter the prompt?",
+  "kind": "loop",
+  "labels": [
+    "User request",
+    "Bounded context",
+    "Recall search",
+    "Grounded reply"
+  ],
+  "details": [
+    "Favorite tea?",
+    "Old turn absent",
+    "Find jasmine excerpt",
+    "Jasmine, from old turn"
+  ],
+  "caption": "The invented recall function returns an earlier preference into the bounded prompt, which enables another inference. The answer depends on interpreting that retrieved message in its original context.",
+  "steps": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "page": 3,
+  "bridge": "append tool result"
+}

@@ -4,13 +4,13 @@
   "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
   "authors": "Kimi Team",
   "concept": "Long-context reinforcement learning",
-  "headline": "How does more room change reasoning?",
-  "intro": "A model sees a floor plan and must derive its perimeter. More scratch space lets it consider another route, but how can training make that extra space useful?\nThink of tracing the outer edge with a pencil. A quick glance can miss a small indentation. A second route around the perimeter can reveal it, but that requires knowing what to compare. The report studies how to encourage such extended work and how to preserve useful parts when responses must be short.",
+  "headline": "When is a longer solution worth the wait?",
+  "intro": "The distance around an object is called its perimeter. On an awkward floor plan, keeping track of every turn is harder than it was on the rug.",
   "sections": [
     [
       "Give the model room to backtrack",
-      "The model starts adding the visible lengths on a floor plan, then realizes that one edge has been counted twice. A longer reasoning window permits it to draw a different decomposition, check the total and return an answer. Kimi k1.5 trains models that can use such long trajectories on inputs that include text and images. The extra tokens are useful when they let the model repair an earlier choice.\nGive the floor plan a missing side. A long trace can compute that side from labeled lengths and then add each boundary segment exactly once. It may also try a different decomposition and compare totals. Chain of thought, abbreviated CoT in the report, means the intermediate reasoning text the model generates while looking for the answer.\nA longer context window sets an upper allowance for text carried in a model call. Response length describes what the model actually writes. Adding room does not require the model to use it. A training recipe decides which behaviors are rewarded so that the room available has a chance to become useful work.",
-      "The model still earns credit through the task’s verifier.",
+      "Follow the outside wall until you reach your starting point. Mark each edge once. A model can write down the lengths, notice a repeated edge, then go back and repair the sum. Researchers call that whole sequence of steps a trajectory.",
+      "Marking each outside edge once gives you a way to check the sum.",
       "loop",
       [
         "Floor plan",
@@ -18,15 +18,15 @@
         "Correction"
       ],
       [
-        "Read the dimensions and choose an initial way to split the shape.",
-        "Compute the answer using the first decomposition of the diagram.",
-        "Recheck shared edges and revise the perimeter if the calculation fails."
+        "Read the floor plan.",
+        "Try adding the outside lengths.",
+        "Trace the boundary again to catch a repeated edge."
       ]
     ],
     [
       "Practice with answers you can verify",
-      "Training starts with problems whose answers can be checked. The model generates several trajectories, meaning sequences of reasoning and an answer. A checker then scores the outcome. If a perimeter problem has a checkable number, attempts with the same plausible style can still receive different credit. The authors filter out prompts that can easily be answered by guessing, because lucky answers are a weak signal about reasoning.\nSuppose four attempts return 38, 42, 42, and 45 meters when the key is 42. An outcome verifier can mark two of four as successful. The training process can give a higher reward to both completed attempts that end in 42. Each trajectory links that reward to the prompt and the sequence of steps that led to the answer. It can still be difficult to know which intermediate steps were helpful.\nA prompt that includes a predictable answer in its wording would sometimes give a point for a guess. Filtering such prompts tries to make correct outcomes more informative. Reinforcement learning uses repeated generation and feedback to shift the probabilities of future outputs toward more successful behaviors.",
-      "The checker need not grade every sentence in the trace.",
+      "Give the same problem to the model several times. Compare each final total with a known answer and award points for a match. These points are a reward. Training uses them to make successful replies more likely. Problems that are easy to guess can reward a lucky mistake.",
+      "A correct final total can earn credit even if one step got lucky.",
       "filter",
       [
         "Prompts",
@@ -34,15 +34,15 @@
         "Reward"
       ],
       [
-        "Choose problems with outcomes that can be checked reliably.",
-        "Sample multiple attempts from the model on each prompt.",
-        "Reward solutions whose final answers pass the applicable verification."
+        "Give the writer a problem.",
+        "Try several ways to solve it.",
+        "Check the answers and award points for a match."
       ]
     ],
     [
-      "Continue from work already done",
-      "Suppose one attempt has already identified the outer edges, but the remaining token budget is expensive to generate again. Kimi’s partial rollout system can save a portion of a trajectory and continue it later in training. It avoids generating every prefix again from an empty response. A saved prefix is computational reuse, while the choice of what reward to assign still depends on the resulting full answer.\nIn a toy rollout, the model has already written “outer edge equals both long horizontal sides plus four vertical segments.” Save those tokens along with the original plan. Later generation can use them as the prefix from which it predicts the next token. If the continuation changes the count of vertical segments, the saved reasoning remains visible as the thing that needs correction.\nA rollout is one sampled realization of a model’s behavior. A long rollout can span training iterations even while the policy itself changes. Keeping a prefix available for context is different from treating every older token as newly sampled evidence. The report’s system can handle those roles separately.",
-      "Reusing a prefix introduces data generated by an earlier model policy.",
+      "Can you reuse a half-finished solution?",
+      "Imagine the program pauses after recording the first two walls. It can save the words so far, called a prefix, and continue with the third wall later. In the meantime training may have changed the rule for choosing the next words. That rule is the model’s policy.",
+      "The beginning already written is called the prefix. Reusing it avoids doing that work twice.",
       "route",
       [
         "Saved prefix",
@@ -50,15 +50,15 @@
         "Check result"
       ],
       [
-        "Retain the reasoning already produced before a trajectory is cut off.",
-        "Generate a new continuation from that partial trajectory later on.",
-        "Evaluate the completed response and use it as a training signal."
+        "Save the notes so far.",
+        "Continue from the stopping point.",
+        "Check the completed calculation."
       ]
     ],
     [
       "Keep policy updates anchored",
-      "Kimi uses a variant of online policy mirror descent. Give successful sampled trajectories higher weight while penalizing a large change from a reference policy, which is the model at the start of the iteration. The penalty is based on relative entropy, a measure of how far two probability distributions differ. This aims to improve the model’s choices without abruptly abandoning behaviors it already performs well.\nIf the old policy consistently handles the straightforward perimeter examples, a new update should retain those valuable behaviors while giving better solutions a larger probability. Relative entropy compares the policies’ output distributions so more drastic changes cost more in the objective. In a toy case, doubling the chance of a successful detour in one step may be useful, while making the model ignore every familiar route produces a larger shift. The reference is refreshed as training progresses, facilitating incremental improvement rather than binding the system to its original behavior forever.",
-      "The report treats the reference policy as an implementation part of training.",
+      "At iteration i, hold the start-of-iteration policy as the reference. The online policy mirror-descent objective increases expected correctness reward while subtracting a weighted KL divergence between the new and reference distributions. The report builds a surrogate around the response likelihood ratio and the sampled reward. Relative entropy keeps large policy shifts costly even when a sampled result is good.",
+      "Equation 2 regulates policy drift against an iteration-specific reference.",
       "merge",
       [
         "Reward",
@@ -66,17 +66,17 @@
         "Update"
       ],
       [
-        "Measure which sampled responses solve the task under its verifier.",
-        "Compare the new response probabilities with a recent reference policy.",
-        "Raise rewarded behavior while discouraging a sudden distributional shift."
+        "Give useful verified trajectories a stronger reward signal.",
+        "Compare the updated distribution against the reference policy.",
+        "Optimize reward with the relative-entropy term applied."
       ],
       5,
       "§2.3.2, Equation 2"
     ],
     [
       "Turn long traces into shorter useful ones",
-      "The report compares several long-to-short methods. One can select short successful responses from the long model, learn preferences over answers, merge models, or use reinforcement learning with a length incentive. On the floor-plan task a good short trace might justify counting only outer edges and report the answer. The objective is retaining successful steps while spending fewer tokens, rather than mechanically deleting the end of a long trace.\nThe shortest successful trace might be “missing side is 6, exterior lengths sum to 42.” That works if the first claim follows from the diagram. A length reward can encourage that compression while a checker continues to prefer success. In shortest rejection sampling, complete many attempts, drop the incorrect ones, and keep the briefest remaining trajectory. A preference pair can instead compare the brief result against a verbose one. These are different ways to transmit evidence from a long-trace teacher, and each can preserve or discard different reasoning habits.",
-      "A length signal needs to be balanced against the correctness signal.",
+      "To get shorter answers, generate multiple completions and choose the shortest verified one as a supervised target. The report also studies preference training, combining checkpoints and reinforcement learning with a length incentive. The 16-token answer in the depth exercise is eligible only after it has passed, so a nine-token wrong guess cannot win by brevity.",
+      "Long-to-short work compares multiple training recipes, each with its own definition of which answers should be preferred.",
       "fork",
       [
         "Long solver",
@@ -84,17 +84,17 @@
         "Train short"
       ],
       [
-        "Generate strong completed solutions with the longer reasoning model.",
-        "Keep a concise answer only when its result still verifies.",
-        "Train or combine models to improve correctness per generated token."
+        "Start from a model capable of extended verified reasoning.",
+        "Identify short answers that remain correct.",
+        "Train a shortened model using an evaluated transfer method."
       ],
       13,
       "§3.4, with Figure 7 on p. 14"
     ],
     [
       "Compare reported reasoning at two lengths",
-      "The reported long-CoT model scores 77.5% pass at one on AIME 2024 and 96.2% on MATH500. The short model reports 60.8% and 94.6% respectively. The long-to-short RL experiment also reports an average of 3,272 tokens at 60.8% on AIME 2024 across eight runs. The difference depends on which task is measured and how the report chooses a configuration.\nPass at one asks whether one sampled answer succeeds. Taking eight runs for a more stable estimate does not mean an oracle chooses the best of eight per question. A report with both accuracy and length tells you that the math contest tasks lose much more measured accuracy between these two settings than MATH500 does. This is an example of a cost and quality trade-off, with different training and decoding ingredients confounded across some rows. It is more precise to compare each task under its stated setup than to say extra tokens buy a fixed gain.",
-      "These are the authors’ reported runs, with different generation budgets and systems.",
+      "The long model reports 77.5% pass@1 on AIME 2024 and 96.2% on MATH500. The short model gives 60.8% and 94.6%. In §3.4 (p. 13), the long-to-short RL run reaches 60.8% over eight AIME 2024 runs with 3,272 tokens on average. The larger AIME difference points to a task-sensitive tradeoff.",
+      "Keep answer length and performance from the same reported procedure together.",
       "route",
       [
         "AIME long",
@@ -102,17 +102,17 @@
         "Token use"
       ],
       [
-        "The long model reports 77.5 percent on AIME 2024.",
-        "The short configuration reports 60.8 percent on the same benchmark.",
-        "The long-to-short experiment averages 3272 generated tokens on AIME."
+        "Read 77.5% for the long model on AIME 2024.",
+        "Read 60.8% for the short model under the reported comparison.",
+        "The shortened RL result uses 3,272 tokens on average over eight runs."
       ],
       12,
       "Tables 2–3"
     ],
     [
       "Choose the budget for a new workload",
-      "A short budget might suffice for floor plans with clearly labeled edges. A high budget can be worth testing on plans with missing dimensions and several possible decompositions. Compare both on equivalent problems, and record correctness together with actual generated length. The paper’s scaling plots describe runs with these data and training decisions. A larger context allowance by itself cannot supply reliable verification or ensure continued improvements.\nCreate two groups of floor plans. In one, all side lengths are plainly visible. In the other, some require calculating missing lengths. Give both groups the short and long configurations and record lengths as well as success. If the long model only repeats the visible arithmetic on the easy group, that is a poor use of time. If the hard group gets far more correct answers, its extra computation may be justified. Disaggregate the results so a gain on hard questions does not hide a loss or cost on easier requests.",
-      "The usable reasoning budget is a system and training question.",
+      "When perimeter labels are complete, a short addition might suffice. When an unlabeled edge requires reconstructing the shape, compare budgets on a set of equivalent problems and check actual generated lengths. The scaling plots combine the specific training data, verification and inference choices of the report.",
+      "Choose the workable cost with accuracy measurements at comparable task difficulty.",
       "stack",
       [
         "Correctness",
@@ -120,19 +120,19 @@
         "Budget fit"
       ],
       [
-        "Check final answers on problems from the same target task.",
-        "Record the average response length and when generations hit the cap.",
-        "Choose the configuration based on benefit for its observed token cost."
+        "Use a reliable perimeter check on the evaluation problems.",
+        "Record generated length with the accuracy for each setting.",
+        "Choose which setting meets the workload’s accuracy and cost needs."
       ],
       14,
       "Figures 6–7"
     ]
   ],
   "aside": [
-    "A toy reward trade-off",
-    "If two responses both verify, their correctness rewards tie. A small length penalty can prefer a ten-step response over a twenty-step response, but too much penalty could favor prematurely ending an attempt."
+    "What does the length bonus compare?",
+    "In the laboratory group, length two gets +0.5 for a correct answer and zero for an incorrect answer before applying its weight. The matching correctness reward is accounted for separately."
   ],
-  "takeaway": "Kimi k1.5 pairs verifiable tasks, long reinforcement-learning trajectories and prefix reuse to train reasoning at several token budgets.",
+  "takeaway": "Long solutions can serve as examples for teaching shorter ones. Check how often those shorter solutions still get the answer right on the kinds of questions you care about.",
   "evidence": [
     [
       "Metric",
@@ -156,9 +156,9 @@
     ]
   ],
   "everyday": [
-    "Do you redo an entire jigsaw puzzle?",
-    "You have assembled the outer border but put the wrong picture pieces in a corner.",
-    "Keep the completed border and continue from it. The finished puzzle still has to pass the visual check."
+    "Can you show only the useful work on a floor plan?",
+    "Walk around the outer edge and check that any notches have been counted once.",
+    "A short write-up can show the checked total after exploratory calculations have resolved the geometry."
   ],
   "tile": [
     "route",
@@ -168,13 +168,13 @@
       "Check"
     ],
     [
-      "Save the finished border",
-      "Continue with the center",
-      "Check the complete picture"
+      "Trace the outer perimeter",
+      "Check any double count",
+      "Keep the shortest sound proof"
     ]
   ],
   "check": [
-    "If a long response finds the correct perimeter only by guessing, does a final exact checker necessarily detect that?",
-    "No. An exact checker can verify the number without validating intermediate work. Filtering easy-to-guess problems reduces this failure mode.\nA checked perimeter of 42 can be right by chance. To test the reasoning, change one side length and see whether the answer and explanation change consistently, or check whether the intermediate steps count each external segment exactly once. A verifier with the correct final number alone cannot distinguish those cases."
+    "The two writers do almost equally well on one test. Is it safe to expect the same gap on harder problems?",
+    "No. The contest scores were almost 17 percentage points apart. You need a test that resembles the real job."
   ]
 }

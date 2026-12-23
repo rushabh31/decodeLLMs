@@ -1,0 +1,24 @@
+{
+  "start": "You are asked to mark every bike in a large photo. Naming what appears inside every possible rectangle would take a lot of time.",
+  "change": "Draw a few likely rectangles after spotting shapes like two wheels. Use those same wheel clues when you check what each rectangle contains. Refine the rectangle once you decide it holds a bicycle.",
+  "idea": "Faster R-CNN uses an early stage to suggest regions, called proposals. A later stage checks those regions and adjusts the boxes. Both stages can reuse the same clues from the full photo.",
+  "question": "If the first stage entirely misses one bicycle, can the second stage give that bicycle a name in the chosen shortlist?",
+  "answer": "No. The second stage checks the boxes it is given, so a missed region can hide the object.",
+  "visual": [
+    "Spot both wheels",
+    "Suggest likely boxes",
+    "Check and refine"
+  ],
+  "why": "Spotting every object in a photo takes two jobs. A program first needs places worth looking, then it needs to check what each place contains.",
+  "finding": "The authors shared early image calculations between the box finder and the checker. In their timed test, suggesting boxes dropped from about 1,510 milliseconds to 10. The whole system went from about 1,830 milliseconds per photo to 198.",
+  "limit": "The older box finder used the computer’s main processor in that comparison. The times depend on how the two programs and their hardware were set up.",
+  "evidence": "paper-6",
+  "cues": [
+    "Follow the image clues into both jobs.",
+    "Slide the center across the same three shapes.",
+    "Move the suggested box 20 pixels to the right.",
+    "Change the overlap and see which box gets graded.",
+    "Follow one crop into the fixed-size grid.",
+    "Compare time suggesting boxes and checking them."
+  ]
+}

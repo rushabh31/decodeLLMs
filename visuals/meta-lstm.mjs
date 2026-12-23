@@ -13,7 +13,7 @@ export default [
       return svg+g.text(539,87,'Support',22,'#285db5')+g.text(539,155,'Query',22,'#00796e')+g.text(320,203,'Five local labels, different classes per split',22);
     },
     readout(v){return ['Train the optimizer on sampled episodes.','Evaluate choices of optimizer settings on validation classes.','Keep the optimizer frozen on held-out classes.'][v-1];},
-    note:'Original interpretation of Figure 1. The row values are within-episode labels. The held-out classes themselves are different.'
+    note:"Figure 1 redrawn. Episode labels are local to the current classes, and the classes themselves come from disjoint training, validation and test lists."
   },
   {
     section:2,refs:[],label:'Input gate strength (%)',min:0,max:100,step:5,value:50,h:212,
@@ -25,7 +25,7 @@ export default [
         +g.text(472,142,'Add '+n.toFixed(2),23,'#00796e')+g.text(320,197,'New weight '+(.6+n).toFixed(2),24);
     },
     readout(v){return 'The input gate scales the correction from a negative gradient of −0.6.';},
-    note:'Toy inputs to the gated update in Section 3.1. The forget gate is held fixed.'
+    note:"Invented one-coordinate update for Equations 1–2. Change the input gate to scale the negative-gradient term independently of what the retention gate keeps."
   },
   {
     section:3,refs:[['2',5]],label:'Episode pass',min:1,max:3,step:1,value:3,h:217,
@@ -42,7 +42,7 @@ export default [
       return svg+g.text(320,203,v===3?'Backpropagate to the update rule':'Run the learner on the current examples',22);
     },
     readout(v){return ['Obtain loss and gradient from support photos.','The optimizer updates the learner cell.','The held-out loss trains recurrent steps and the initialization.'][v-1];},
-    note:'Figure 2 traced the forward episode and marked where gradients are dropped. This original view separates the support and query routes.'
+    note:"Figure 2. The support step computes the gradients for adaptation. The query step scores the adapted learner and sends an outer training signal through the updates."
   },
   {
     section:4,refs:[],label:'Normalization stage',min:1,max:3,step:1,value:2,h:202,
@@ -57,7 +57,7 @@ export default [
       return svg+g.text(320,180,['Average builds toward 0.7','Use 0.7 without using query labels','Discard the old average'][v-1],24);
     },
     readout(v){return ['Learn statistics on the episode’s labeled support batches.','Apply the within-episode statistics to query images.','Reset before processing a different task.'][v-1];},
-    note:'Invented activation mean, based on the meta-test procedure in Section 3.4.'
+    note:"Invented running means illustrating §3.4. The current episode’s support images determine the statistics used when scoring its queries."
   },
   {
     section:5,refs:[],label:'Examples per class setting',min:1,max:2,step:1,value:2,h:230,
@@ -72,7 +72,7 @@ export default [
       return svg;
     },
     readout(v){return v===1?'The one-shot matching and LSTM confidence intervals overlap.':'The meta-learner leads these five-shot results.';},
-    note:'Selected exact point estimates from Table 1. Intervals and additional baselines are in the companion table.'
+    note:"Exact selected Table 1 estimates. Confidence intervals and the separate training settings matter to the one-shot and five-shot comparison."
   },
   {
     section:6,refs:[['3',9]],label:'Gate and shot setting',min:1,max:4,step:1,value:2,h:224,
@@ -85,7 +85,7 @@ export default [
       return svg+g.text(320,207,'Successive learner updates →',22);
     },
     readout(v){return v%2?'Retention traces can look similar across settings.':'The strength of the gradient update can vary with the task history.';},
-    note:'Original schematic of all four Figure 3 panel types. Heights and traces are invented to illustrate the authors’ qualitative interpretation.'
+    note:"Invented traces illustrate the four Figure 3 panels. The paper plots selected coordinates and uses ten displayed updates for the one-shot trajectories."
   },
   {
     section:4,refs:[],label:'Mean used to normalize the query',min:1,max:2,step:1,value:2,h:272,

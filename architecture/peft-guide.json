@@ -1,0 +1,24 @@
+{
+  "title": "Where can a small task-specific change alter the model?",
+  "kind": "choice",
+  "labels": [
+    "Frozen backbone",
+    "New module",
+    "Weight update",
+    "Task output"
+  ],
+  "details": [
+    "Shared repair model",
+    "Bottleneck adapter",
+    "Selected or low-rank",
+    "Ticket classification"
+  ],
+  "caption": "Two adaptation families in the invented repair classifier illustrate a choice about where trainable numbers sit. Compare their training and inference paths separately before using the number of learned values as a budget.",
+  "steps": [
+    1,
+    1,
+    1,
+    3
+  ],
+  "page": 4
+}

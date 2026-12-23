@@ -4,13 +4,13 @@
   "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
   "authors": "Hao Liu, Matei Zaharia and Pieter Abbeel",
   "concept": "Distributed attention",
-  "headline": "Can attention pass a long book around?",
-  "intro": "Three readers each hold a different chapter of a book. Every reader must compare their own chapter with all the others. Passing one chapter at a time lets each reader finish without keeping three copies on their desk.",
+  "headline": "Can every query read a long sequence without every GPU storing it?",
+  "intro": "Ring Attention splits a long input across machines. Each machine computes its own part of the output while the records it needs to read travel around the group.",
   "sections": [
     [
       "Split the sequence across devices",
-      "A query block is a group of positions that will each produce an attention result. Three devices can each hold one query block from a long book, along with the corresponding keys and values. Keys let a query measure a match. Values supply information for its weighted mix. Each device first compares its queries with its local key and value block.\n\nStart with a book split across three accelerator chips. Chip A owns the introduction, B owns the middle and C owns the appendix. Each position begins a **query**, a representation of what information it wants from the current sequence. Every position also supplies a **key** to compare with queries and a **value** to include if the comparison gives it some weight.\n\nFor a query in the introduction, a footnote in the appendix might matter. The query’s device needs access to that remote key and value to compute the same result as a single-device run. Gathering all three chapters on every chip would defeat the point of using separate chips to fit the book. Ring Attention works out when those remote blocks are needed and passes them around instead.",
-      "Dividing by positions spreads the sequence’s activations, the intermediate results held between layers. It also creates a need for remote comparisons.",
+      "Split the text into A, B and C. Each device keeps the queries, the questions it asks from its own positions. It also starts with keys and values for that part. Keys help it decide which earlier positions match, and values supply the information a match brings back. Blocks from the other devices arrive one at a time.",
+      "Each device starts with one group of questions and source information.",
       "stack",
       [
         "Device A",
@@ -18,15 +18,15 @@
         "Device C"
       ],
       [
-        "Put each sequence chunk and its projections on its own device.",
-        "Assign output query positions to the device holding their original chunk.",
-        "Start scoring the current queries against locally available keys and values."
+        "Put the first part on device A.",
+        "Put the second part on B.",
+        "Put the third part on C and prepare to pass the source blocks."
       ]
     ],
     [
       "Leave the questions and rotate the sources",
-      "Once device A has started comparing its local chunk, send those keys and values to device B. B sends its own chunk to C, and C sends its chunk to A. At the next round, every device computes against the newly arrived chunk. After a full circuit each set of queries has considered all three blocks.\n\nFollow one specific source, the appendix’s key and value block. It begins on C. At the first transfer it moves from C to A, so the introduction queries can use it. The next transfer sends it from A to B, where the middle queries can use it. Apart from mask restrictions, every query owner has now had a turn to consider that source.\n\nAt the same time, follow the introduction’s question about the footnote. It remains on A through every round. A keeps that question’s running numerator and denominator while its available sources change. Once the visit is complete, it can divide its totals and deliver that query’s result. No device needs to keep all the earlier source blocks just to remember their contributions.",
-      "Each device keeps its own queries and accumulator. Moving just the key and value blocks avoids storing a complete copy of every chunk everywhere.",
+      "Pass A’s keys and values to B, B’s to C and C’s to A. A receives its own block first, then C and B. Its queries never leave A. Unlike the handbook readers, device A can receive a later block without being allowed to use its future words. The system still checks whether every source position is allowed, because a model that writes in order cannot use future text to predict its current word.",
+      "The questions stay put while the source records travel.",
       "loop",
       [
         "A to B",
@@ -34,15 +34,15 @@
         "C to A"
       ],
       [
-        "A sends the sources it is using toward the next neighboring device.",
-        "B passes onward a different block in that same exchange round.",
-        "C sends to A so the path closes into a repeating ring."
+        "Send A’s source records to B.",
+        "Send B’s records to C.",
+        "Send C’s records to A. Each device still reads only the positions its question allows."
       ]
     ],
     [
       "Start passing while the current block works",
-      "Local multiplication and data transfer use different resources. Suppose a toy block takes six milliseconds to process and the exchange takes four. Begin the exchange while the six-millisecond computation runs. The next source block is ready when the device needs it, so the four milliseconds do not add to that round. A slower link can make the device wait.\n\nAt the start of a round, each device has a current source block to calculate with. The **interconnect**, the link between devices, can send that block onward while arithmetic on the device is still in progress. It can also arrange for the device to have the next incoming block ready at the end. These two jobs need enough independent bandwidth and compute resources to run side by side.\n\nIf work takes six milliseconds and transfer four, a device finishing the work has the next data lined up. Reverse the numbers and the device finishes arithmetic while the exchange still needs two milliseconds. The drawing helps explain where the wait goes. Passing data in a circle keeps the buffer small, and overlapping it with calculation is what attempts to hide its cost.",
-      "Overlap hides transfer time only when the local operation lasts long enough. Bookkeeping and the initial and final rounds also matter in implementations.",
+      "Imagine working with a received block takes six milliseconds, while passing it and receiving the next takes four. Start both together. By the end of the six milliseconds the next one is ready. If the exchange takes eight, computation finishes first and exposes a two-millisecond wait. Doing both at once is called overlapping computation and transfer.",
+      "Start the next handoff while the device is doing its current calculation.",
       "merge",
       [
         "Compute 6ms",
@@ -50,15 +50,15 @@
         "Next block"
       ],
       [
-        "Start the current query and key calculation on the local device.",
-        "Pass the current source block while the device is still busy with arithmetic.",
-        "Prepare the incoming block for the next round without a long idle gap."
+        "The calculation takes six milliseconds in this example.",
+        "Sending and receiving takes four and starts at the same time.",
+        "The next block is already ready when the calculation finishes."
       ]
     ],
     [
       "Keep one softmax across the whole ring",
-      "Attention weights for a query must add up across every eligible key. Device A can see its local chunk first, then the chunk from C, then the chunk from B. Each round updates an unnormalized weighted sum and total weight on a shared exponential scale. If a new largest score appears, rescale the earlier totals before adding the new ones.\n\nA **softmax** turns scores for one query into weights that sum to one. If A gives the introduction two strong matches and the appendix gives it one weak match, each block should contribute a different amount of mass. Normalizing each source block alone would make its weights add to one even when all its matches are weak. Keep unnormalized sums until the whole row is available. Rescaling both running terms keeps them comparable when the arrival of a stronger score changes the reference scale.",
-      "This is why visiting key blocks in ring order preserves exact attention. An independent softmax per block would assign too much weight to some blocks.",
+      "A query on A must normalize across all eligible keys, including those arriving from C and B. For each new source block add its mass and weighted sum on the same reference max. A higher score changes that reference and requires rescaling accumulated totals. Only after the last block does their ratio become the finished attention output.",
+      "Figure 2 uses a running exact attention result across tiles arriving at different times.",
       "loop",
       [
         "Local chunk",
@@ -66,17 +66,17 @@
         "Global mix"
       ],
       [
-        "Start the accumulator with the query’s scores against the local block.",
-        "Merge a remote block’s evidence through a shared denominator and running maximum.",
-        "Finish after every key block that can contribute has passed the query."
+        "Keep row statistics from the local source.",
+        "Merge the next block’s contributions on a shared scale.",
+        "After the last block, obtain the final weighted result."
       ],
       4,
       "§3, Figure 2"
     ],
     [
       "Estimate when the communication can hide",
-      "For block length c and hidden width d, the paper estimates about 4dc² operations to score and mix one block and 4cd bytes to exchange two bfloat16 arrays. Dividing leaves c operations per byte. If usable arithmetic throughput is F operations per second and interconnect bandwidth is B bytes per second, the model predicts overlap once c is at least F divided by B.\n\nEach source block contains two arrays of numbers, keys and values. **Bfloat16** represents each number using two bytes, which is where the four bytes per pair of corresponding key and value entries come from in the traffic estimate. Doubling the block length doubles those arrays’ traffic. The tile now compares twice as many queries with twice as many keys, so its arithmetic grows roughly fourfold. That is why a bigger local block can give the next transfer more time to finish.",
-      "Bigger blocks help hide transfer but need more local memory. The bound is a simplified design estimate with sustained compute and bandwidth values.",
+      "For a block of c tokens and hidden width d, the paper approximates arithmetic by 4dc² operations and a BF16 key plus value exchange by 4cd bytes. Dividing gives c operations per byte. If sustained compute is F and usable bandwidth is B, the simple steady-state overlap condition is c ≥ F/B in these units.",
+      "The smaller the effective link bandwidth, the larger the approximate block needed to cover the exchange with arithmetic.",
       "flow",
       [
         "Block work",
@@ -84,17 +84,17 @@
         "Threshold"
       ],
       [
-        "Increase block size and the amount of pairwise arithmetic grows quadratically.",
-        "Key and value exchange grows only linearly with the block’s length.",
-        "Choose a block large enough for the current transfer to finish during calculation."
+        "Compute the operations in one tile.",
+        "Compute the bytes sent for keys and values.",
+        "Compare the arithmetic intensity with the measured rate ratio."
       ],
       4,
       "§3, arithmetic intensity analysis"
     ],
     [
       "Ask how much prompt fits on one setup",
-      "With a 3-billion-parameter model and eight A100s linked by NVLink, Table 3 reports maximum training contexts of 32,000 tokens with memory-efficient attention, 64,000 with memory-efficient attention and feedforward layers, and 512,000 with Ring Attention. Sharding the long activation along the position dimension is what frees enough capacity to test larger inputs.\n\nAn **activation** is a computed value, such as a position’s output representation used by the next layer. **Sharding** divides those values across devices. If one chip only keeps outputs for the introduction, it can devote more of its memory to that piece. The model in Table 3 still has the same nominal size when the system fits many more tokens. The measured maximum shows what can fit and run in that configuration, while the separate line-retrieval experiment asks how well the model uses a long input.",
-      "Maximum supported context is a memory and execution measurement. It does not show that a model can answer a hard question about any part of a 512,000-token book.",
+      "Table 3’s 3B run on eight NVLink A100s fits 4,000 tokens in the vanilla baseline or 32,000 with memory-efficient attention. Tiling the feed-forward layer as well reaches 64,000. Ring Attention fits 512,000 in the reported configuration. Keeping a shard of the activation sequence on each device makes the larger context possible.",
+      "All context values are maximum training lengths for the paper’s 3B experiment on eight A100s.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Ring"
       ],
       [
-        "Memory-efficient attention fits a context of 32,000 tokens in this setup.",
-        "Memory-efficient feedforward layers bring the reported maximum to 64,000 tokens.",
-        "Ring Attention reaches 512,000 tokens for the same model and devices."
+        "Memory-efficient attention alone fits 32,000 tokens.",
+        "Tiled attention and feed-forward layers fit 64,000.",
+        "Ring Attention fits 512,000."
       ],
       7,
-      "§4.1, Table 3"
+      "§5.1, Table 3"
     ],
     [
       "Separate storing the sequence from scoring it",
-      "Ring Attention changes who stores each sequence block and how its comparisons are scheduled. Feedforward layers transform each block once its local attention result is ready. Doubling the number of blocks adds more trips around the ring with more positions to compare. For dense attention the total pair work still increases quadratically with the number of tokens.\n\nA feedforward layer transforms each position using the same learned operations without comparing it with other positions. After its attention result arrives, the introduction can pass through that layer locally. Attention is where the full comparison workload occurs. With six positions and dense unmasked attention you have 36 potential pairs. With twelve you have 144. Moving blocks between devices changes where the work and storage happen. It does not turn those dense comparisons into a fixed number of per-token updates.",
-      "The architecture removes a per-device memory barrier under its assumptions. Actual cost also depends on device count, mask, block sizes and links.",
+      "Saving activation memory changes how many positions the system can train on. Dense attention still computes every allowed query–key pair across the full sequence. The feed-forward block transforms local outputs once the necessary attention data has reached each device. Doubling sequence length brings many more comparisons even though keeping each local shard can be feasible.",
+      "The ring changes placement and communication. A larger supported context still increases the required attention work.",
       "route",
       [
         "Own block",
@@ -127,19 +127,19 @@
         "Local FFN"
       ],
       [
-        "Keep the layer input for this device’s positions in local memory.",
-        "Visit the other blocks while their data rotates through the device ring.",
-        "Apply the positionwise feedforward work to this device’s completed query outputs."
+        "Hold local positions on separate devices.",
+        "Move keys and values to the query owners.",
+        "Finish each shard’s following feed-forward operation locally."
       ],
       6,
       "§3, Algorithm 1"
     ]
   ],
   "aside": [
-    "Estimate an overlap threshold",
-    "At a toy sustained rate of 100 billion operations per second and 1 billion bytes per second, the paper’s simple ratio gives a threshold of 100 tokens per block. Real rates can be lower than hardware peaks."
+    "What if compute is 100 billion operations per second?",
+    "With 1 billion bytes per second of effective link bandwidth, the simplified ratio F/B gives 100 operations per byte. Under the paper’s block model that corresponds to a threshold near 100 tokens. Sustained rates on an actual system can be different."
   ],
-  "takeaway": "Ring Attention distributes sequence blocks and overlaps passing keys and values with the computation of exact blockwise attention.",
+  "takeaway": "Ring Attention divides the stored text across devices, then passes the source records around while each device builds its own answers.",
   "evidence": [
     [
       "Metric",
@@ -163,9 +163,9 @@
     ]
   ],
   "everyday": [
-    "Can three proofreaders share one book?",
-    "Each keeps a list of questions about their chapter. They pass the pages one seat over while reviewing the ones in hand.",
-    "The pages are rotating keys and values. The lists of questions and their written answers stay with each reader."
+    "How can three readers compare a book without three private copies?",
+    "Every desk keeps its question list and starts from the chapter it has.",
+    "The chapters circulate one seat forward after each round. Each desk updates its notes while the next chapter is on the way."
   ],
   "tile": [
     "loop",
@@ -175,13 +175,13 @@
       "Desk C"
     ],
     [
-      "Pass the pages one seat along",
-      "Read the pages already in hand",
-      "Every set of pages comes around"
+      "Exchange chapters one seat along",
+      "Read the chapter already in hand",
+      "Build notes across all chapters"
     ]
   ],
   "check": [
-    "A device averages its three per-block outputs without tracking any weights. Will it match dense attention?",
-    "Generally no. The blocks may carry different total probability mass. The device needs its running weighted sum and denominator on one shared scale.\n\nFor example, a source block of mass two with value four and another of mass one with value ten produce 18 divided by 3, or 6. Averaging the values four and ten gives 7 instead. Passing them around the ring can change their arrival order, but the weighted numerator and denominator have to include both."
+    "One block gives an average of 4 from two equal values and another gives 10 from one. Is their joint average 7?",
+    "No. The first block counts twice. Combine 2 × 4 with 1 × 10 and divide by the total of three to get 6."
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "title": "Which summary remembers the extra devices?",
+  "kind": "compare",
+  "labels": [
+    "Mean aggregation",
+    "Same summary",
+    "Sum aggregation",
+    "Distinct summaries"
+  ],
+  "details": [
+    "2 A and 4 A",
+    "1 and 1",
+    "2 A and 4 A",
+    "2 and 4"
+  ],
+  "caption": "Both paths read the same invented bags. The mean loses the multiplicity while the sum keeps it here. A general count-preserving sum needs a suitable encoding.",
+  "steps": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "page": 5
+}

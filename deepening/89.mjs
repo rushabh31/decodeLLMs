@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Reconstruct the score used to rank candidate traces",
-      "text": "The authors weighted four proxies for reasoning trace quality. In this invented comparison, one solution uses frequent validation words, another has more connective phrases, and a third scores evenly across dimensions. Move between traces to track how the weighted components produce different totals. Scores for the four inputs are simplified values from zero to one.\nCalculate one trace’s weighted score by multiplying each subscore by its weight and adding contributions. Two candidates can have the same total even when one emphasizes explanatory links and the other distributes its strengths evenly. A tie leaves room to inspect which has the clearer mathematical justification.",
+      "text": "Multiply each trace proxy by its weight, then add the four contributions. For the second trace, compute 0.70 × 0.30 + 0.30 × 0.20 + 0.40 × 0.25 + 1.00 × 0.25 = 0.62. A trace scoring 0.62 on every component also totals 0.62 because the weights sum to one.",
       "page": 5,
       "ref": "§3.1.2 · Reasoning chain construction",
       "figure": {
         "label": "Candidate trace",
         "alt": "Four weighted subscore bars change for each candidate.",
-        "note": "The four weights reproduce the paper’s scoring scheme. The subscore inputs are invented.",
+        "note": "The weights are reported. The subscores are invented normalized inputs.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -39,11 +39,11 @@ export default {
           return `Candidate ${v} has total ${totals[v-1].toFixed(2)}. ${v===1 ? 'Validation alone does not win.' : 'Candidates 2 and 3 tie with different component profiles.'}`
         }
       },
-      "after": "The calculation prioritizes candidates for review. Words such as “verify” can occur even when the actual algebra is wrong. The second and third candidates tie. One reaches that score through strong connective language, and the other earns the same score by distributing its strengths more evenly."
+      "after": "A tie in heuristics can hide different strengths. Inspect whether the proof actually uses a clear derivation and a useful check."
     },
     {
       "heading": "Separate a problem’s difficulty from a trace’s quality",
-      "text": "A toy problem asks for the sum of the first ten odd numbers. A shallow model tries four times and fails each time. A stronger reference model succeeds in two of 32 draws, so the problem meets the paper’s two-pass rule for one pool. A candidate trace still needs a sound argument, such as showing how each odd number enlarges a perfect square.\nThe two stages answer different questions. The first removes prompts a smaller model solves quickly. The second looks for a few successful advanced attempts that could supply useful demonstrations. Reaching the review stage means a question qualifies for closer inspection. It says nothing yet about the correctness of any particular generated proof.",
+      "text": "For the first ten odd numbers, the weak model fails all four tries and the stronger model succeeds twice in 32. This lets the prompt into the toy pool. A useful trace can show why each odd layer changes one square into the next, giving 100 after ten layers.",
       "page": 4,
       "ref": "§3.1.1 · Two difficulty filters",
       "figure": {
@@ -76,17 +76,17 @@ export default {
           ]
         ],
         "captions": [
-          "The candidate enters the pool without a quality label.",
-          "Zero successes out of four means it survives the weak-model filter.",
-          "Two strong successes place it in the difficult band for review."
+          "Start with a candidate that has not been tested.",
+          "Four unsuccessful weak attempts allow it to survive.",
+          "Two stronger successes put it in the reported difficulty band."
         ],
-        "note": "Counts used in the figure are invented. The paper retains 1–3 stronger successes in 32."
+        "note": "The odd-number question and attempt outcomes are illustrative."
       },
-      "after": "The filter identifies problems a particular weaker model rarely solves while allowing the stronger model to provide successful examples. This says little about whether any specific trace is instructive."
+      "after": "Question selection measures sampled difficulty. Trace selection then asks whether an example constructed for the question exhibits desirable reasoning behavior."
     },
     {
       "heading": "Vary the backbone with the same fine-tuning data",
-      "text": "In Figure 6 the paper trains different sizes of the Qwen2.5-Instruct family on the same 800 examples. Reported AIME24 accuracy rises from 2.5% at 3B to 63.3% at 32B and 68.3% at 72B. For MATH500 the reported 32B and 72B values are 95.6% and 94.8%.\nChanging the backbone means changing the model to which the same fine-tuning examples are applied. The AIME curve shows a broad improvement across the displayed sizes. MATH500 can have a different shape once values approach the top of its scale. Read the two tests as different measures of the resulting skill.",
+      "text": "The Figure 6 comparison uses the same 800 demonstrations to tune Qwen2.5-Instruct models of different sizes. AIME24 scores are 2.5%, 63.3%, and 68.3% at 3B, 32B, and 72B. On MATH500, 32B scores 95.6% and 72B scores 94.8%, so the direction varies by benchmark.",
       "page": 9,
       "ref": "§6.3.4 · Figure 6",
       "figure": {
@@ -115,17 +115,17 @@ export default {
           ]
         ],
         "captions": [
-          "The 3B backbone gives 2.5% on AIME24.",
-          "The same training recipe gives 63.3% at 32B.",
-          "The 72B model reaches 68.3% on this exam."
+          "The 3B model scores 2.5% on AIME24.",
+          "The 32B model reaches 63.3%.",
+          "The 72B model reaches 68.3%."
         ],
-        "note": "The graph follows reported AIME24 percentages for three selected sizes."
+        "note": "The scores come from the reported backbone ablation."
       },
-      "after": "A fixed fine-tuning set does not make the models identical before adaptation. These comparisons measure how the entire recipe works for each backbone."
+      "after": "The curves show interaction with the base model under this recipe. Parameter count alone cannot explain how a particular foundation will respond to a demonstration."
     },
     {
       "heading": "Read a curation ablation under controlled size",
-      "text": "The authors compare 500-example sets at differing difficulty levels and generate solutions with DeepSeek-R1 for each. Their Advanced-500 run reaches 51.5% on AIME2024 and 91.2% on MATH500. If an imagined larger archive mixes easy answers with difficult examples, its raw size alone does not predict whether it supplies the useful reasoning patterns.\nKeeping all three training sets at 500 examples prevents the largest batch from automatically having the most data. The advanced-set result suggests the kind of mathematics exercised also matters. There can still be differences in topic mix or the teacher traces, so this comparison is informative without being a perfect single-variable experiment.",
+      "text": "The paper compares 500-example collections differing in problem difficulty with DeepSeek-R1 generating the solutions. Advanced-500 gets 51.5% AIME2024 and 91.2% MATH500. Matching data count makes the examples’ difficulty a more direct experimental contrast.",
       "page": 8,
       "ref": "§6.3.2 · Figure 4",
       "figure": {
@@ -150,17 +150,17 @@ export default {
           ]
         ],
         "captions": [
-          "Both benchmark outcomes start hidden so the training condition stays fixed.",
-          "Reveal the reported AIME2024 result of 51.5%.",
-          "Reveal 91.2% on MATH500 from the same trained model."
+          "Keep the 500-example training setting fixed.",
+          "Reveal the reported 51.5% AIME2024 score.",
+          "Reveal the 91.2% MATH500 score."
         ],
-        "note": "Zero in a hidden row means unrevealed, before the reported value appears."
+        "note": "The two scores are for the measured Advanced-500 model."
       },
-      "after": "The three real training sets each have 500 problems. The difference in outcomes supports problem selection within this experiment, with benchmark specificity still relevant."
+      "after": "A curated set can change math coverage and trace complexity at the same sample count. These results describe the specific ablation."
     },
     {
       "heading": "Spot an overlap a text filter could miss",
-      "text": "The paper removes benchmark overlaps using n-gram matching, where an n-gram is a short sequence of adjacent words. An invented benchmark item asks for the product of two integers listed in a certain order. A verbatim copy can have strong overlap. A paraphrase with reversed order can ask the same mathematical question despite sharing fewer word sequences.\nAn n-gram is a run of adjacent words or tokens. Reordering the same problem can break many matches even when its underlying equation is unchanged. For checking independence in a research evaluation, use textual deduplication and also ask whether benchmark questions can be reconstructed from very similar sources.",
+      "text": "A benchmark asks for the product of two integers. A literal duplicate produces many matching word runs. Swapping the operands and rewriting the sentence can preserve the task and reduce those matches. N-gram decontamination catches counted overlap, and semantic equivalence needs another check.",
       "page": 4,
       "ref": "§3.1.1 · Deduplication against evaluation benchmarks",
       "figure": {
@@ -185,13 +185,13 @@ export default {
           ]
         ],
         "captions": [
-          "Verbatim reuse can light up all eight toy shared word spans.",
-          "A small wording and ordering change reduces hits while retaining the task.",
-          "A paraphrase can leave a single matching span behind."
+          "A verbatim copy shares all eight toy spans.",
+          "A light rewrite removes some exact runs.",
+          "A paraphrase can retain just one exact span."
         ],
-        "note": "The span counts are invented. The unit is a short word sequence."
+        "note": "The overlap counts are illustrative. The paper uses n-gram checks on benchmarks."
       },
-      "after": "A string check is useful for copy removal. Broader semantic or mathematical equivalence requires separate analysis, so the reported procedure does not certify all kinds of independence."
+      "after": "Interpret deduplication with the matching rule in mind. An absence of matched spans establishes only what that rule found."
     }
   ]
 }

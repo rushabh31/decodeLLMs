@@ -1,0 +1,24 @@
+{
+  "start": "A library gives four room bookings to people who signed up online and four to people who signed up at the desk. Fewer people from the desk group reach the room.",
+  "change": "Trace one desk booking from the notice to the visit. Check whether the desk was open when the person had to confirm. Count completed visits alongside the initial bookings.",
+  "idea": "Selbst and colleagues ask what can disappear when a fairness review looks only at the software. A framing trap is leaving a part of the process outside the review when it affects the result. The room can be hard to use even when booking counts match.",
+  "question": "If both groups got four bookings, could one still have fewer chances to use them?",
+  "answer": "Yes. A closed desk, an inaccessible entrance or another later step might prevent people from entering. Check what happened between the booking and the visit.",
+  "visual": [
+    "Four bookings each",
+    "Count actual visits",
+    "Check desk hours"
+  ],
+  "why": "An organization can make one step of its process fairer and still leave some people unable to use it. The authors wanted teams to look at what happens before and after an automated decision.",
+  "finding": "The authors examined scores officials can use to make decisions about people before trial. They argued that studying the score alone overlooks the rules officials use around it, who can act on it and what those actions change.",
+  "limit": "The review offers questions to ask about a real process. The library numbers here illustrate one possible failure.",
+  "evidence": "paper-5",
+  "cues": [
+    "Expand the review beyond the assignment rule.",
+    "Compare awards with rooms actually used.",
+    "Check the branch hours before the deadline.",
+    "Switch goals and see which facts you need.",
+    "Add unused rooms and watch the tally diverge.",
+    "Compare fixes for the actual bottleneck."
+  ]
+}

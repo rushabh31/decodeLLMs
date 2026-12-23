@@ -1,0 +1,22 @@
+{
+  "start": "A child asks for a train poem, a train riddle and another train poem. Later they say, “Read me the second train poem again.” Which page do you turn to?",
+  "change": "Cross out the riddle. Number just the poems in the order they appeared. The second poem is on the third page. Read that page aloud, keeping the original words.",
+  "idea": "Michelangelo includes a test called MRCR. It checks whether a program can find a particular earlier reply among similar requests in a long conversation and copy it accurately.",
+  "question": "Put a poem about a boat before all three requests. Which page holds the second train poem now?",
+  "answer": "Page four. The boat poem shifts the page numbers, but it doesn’t count as a train poem.",
+  "visual": [
+    "Poem, riddle, poem",
+    "Keep only poems",
+    "Copy the third reply"
+  ],
+  "why": "Finding a word is easy when it appears once. What if your question points to one particular reply among dozens that use the same words?",
+  "finding": "The team tested whether programs could copy the right reply as chats got longer. In one test the Gemini programs led the comparison through about 128,000 pieces of text. Their scores initially fell as the team tested still longer chats, then levelled off.",
+  "limit": "The score combines chats up to each length. It doesn’t tell you how often the program got a chat of exactly that length right.",
+  "evidence": "paper-3",
+  "cues": [
+    "Why does turn B get skipped?",
+    "Which reply belongs to the chosen request?",
+    "What has to come before the copied text?",
+    "Skip snow. Which turn has rain poem two?"
+  ]
+}

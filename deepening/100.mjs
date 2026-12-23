@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Choose what counts as one object",
-      "text": "A toy four-by-four ARC grid has two adjacent purple cells and a third purple cell separated from them. Under side-connected grouping there are two objects. Treat all purple cells as a single object and there is one. Move between grouping rules and choose which count would match a demonstration whose output shows two marks.\nUnder the one-color interpretation the gap has no effect on the group count. Under side-connected grouping the isolated cell is a separate object. A third grouping could count each pixel independently. Compare the candidate counts with the supplied demonstration before claiming which interpretation the task needs.",
+      "text": "A new invented grid holds two touching purple cells and a separated purple cell. If one object is all marks of the same color, the count is one. If an object is a side-connected component, the count is two. Counting individual marked positions would give three. Ask which grouping predicts an output with two markers.",
       "page": 48,
       "ref": "§III.1.2 · Objectness priors, Figure 5",
       "figure": {
         "label": "Grouping rule",
         "alt": "Different outlines group grid cells by individual pixel, color, or side connection.",
-        "note": "The grid and its candidate outputs are invented.",
+        "note": "Invented grouping comparison after the objectness discussion of Figure 5.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -34,11 +34,11 @@ export default {
           return ['Common-color grouping gives one object, even across the gap.','Side-connected grouping gives two objects, matching the toy demonstration.','Treating each occupied cell as its own object gives three.'][v-1]
         }
       },
-      "after": "ARC makes spatial contiguity and common color available as useful concepts. Demonstrations tell the solver which object interpretation supports the intended rule. The separated mark belongs to the purple set under color grouping and forms a different component under contiguity. An asymmetric example distinguishes rules that produce the same count elsewhere."
+      "after": "Treating connected cells as an object can generalize to different sizes and positions. A demonstration using multiple separated components helps distinguish it from same-color grouping."
     },
     {
       "heading": "Use exact shape as part of the answer",
-      "text": "A toy rule crops a grid to fit the smallest rectangle containing all purple marks. The correct output is two rows by three columns. One candidate preserves all the marks in a four-by-four canvas. Another produces the right dimensions but changes one mark’s location. Both fail. The original task protocol requires both matching dimensions and cell values.\nThe output must match the rectangle dimensions before the marks can be compared cell for cell. A row or column of extra background can break equality even if all marked points appear. Think of the output as an array whose shape is tested along with its contents.",
+      "text": "A crop operation asks for the smallest rectangle enclosing the purple marks. The reference is two rows by three columns. Keeping the right color pattern inside a four-by-four canvas still fails. Switching to two by three and misplacing one marked cell also fails. The required output is both the right dimensions and each expected value.",
       "page": 47,
       "ref": "§III.1.1 · Exact output and trials",
       "figure": {
@@ -88,21 +88,21 @@ export default {
           ]
         ],
         "captions": [
-          "Keeping the input dimensions preserves cells but misses the target shape.",
-          "A correctly cropped shape with one moved cell still fails.",
-          "With both dimensions and cells correct, the candidate earns a pass."
+          "The first guess keeps the wrong 4 × 4 canvas.",
+          "The second has the right shape with one mismatched value.",
+          "The final output matches both shape and contents."
         ],
-        "note": "One and zero encode exact match in the last column.",
+        "note": "Invented crop with a 2 × 3 expected matrix.",
         "rows": [
           "Proposed",
           "Target"
         ]
       },
-      "after": "The answer is an entire grid. Within the original paper’s evaluation design a solver can try up to three times per test input, with only a yes or no for each attempt."
+      "after": "The original protocol allows three attempts per test input and gives binary feedback. It does not reveal the location of a bad cell."
     },
     {
       "heading": "Use a demonstration that disambiguates two rules",
-      "text": "Suppose a demo shows a point in the upper left and asks the solver to place a copy at the lower right. A transpose across the opposite diagonal and a half-turn both fit that specific case. Give a new demonstration with a mark in the upper-right corner. The half-turn moves it to the lower left, while the diagonal reflection keeps it in place.\nUse a marked cell on the diagonal that a reflection keeps fixed. A half-turn based on the center of the grid can move that cell elsewhere. A demonstration that forces the choice between those outcomes gives more useful evidence than another example on which both rules agree.",
+      "text": "Starting at (1,1), both a half-turn and a reflection across the opposite diagonal produce (4,4). One demonstration gives no way to distinguish the two. Try a mark on that diagonal at (1,4). The half-turn makes (4,1), whereas reflection leaves (1,4) unchanged. The extra example supplies evidence that the first one could not supply.",
       "page": 48,
       "ref": "§III.1.2 · Figure 4, symmetry from demonstrations",
       "figure": {
@@ -139,17 +139,17 @@ export default {
           ]
         ],
         "captions": [
-          "On the first corner, both rules place the copy in the same position.",
-          "Introduce a mark on the reflection axis to create a discriminating demonstration.",
-          "The new output can now rule out the rotation hypothesis."
+          "One corner case fits both candidate rules.",
+          "Offer a new input where the operators might disagree.",
+          "The half-turn moves the mark and reflection keeps it."
         ],
-        "note": "The example uses reflection across the upper-right to lower-left diagonal."
+        "note": "Invented disambiguation inspired by discussion of symmetry priors."
       },
-      "after": "Additional examples are valuable when predictions diverge. When all demonstrations lie in a symmetric special case, an apparently correct transformation may fail a new test."
+      "after": "This comparison uses the opposite diagonal, separate from the main-diagonal rule in the opening. The choice of an informative example depends on the candidate rules still under consideration."
     },
     {
       "heading": "Count what a new solution must learn",
-      "text": "In the paper’s theoretical definition, generalization difficulty compares the information needed to transform a training-time solution into a sufficient evaluation solution with the size of that evaluation solution. In an invented coding-language example, a ten-instruction evaluation program might need four new instructions once the training program is supplied as a helper. Its toy relative complexity would be about 0.4.\nA helper made from the training solution can shorten the instructions needed to solve the evaluation task. If none of the new task’s operations are already available, more instructions remain to be learned. The paper formalizes that intuition using shortest description length, rather than directly counting a person’s written steps.",
+      "text": "Imagine the shortest evaluation program in a toy vocabulary has ten instructions. If starting with a training solution lets the writer describe the new program in only four instructions, the new part is four tenths of its standalone size. If little can be reused, the fraction rises. Chollet’s formal difficulty measure uses shortest program lengths with stated priors and the training information supplied.",
       "page": 35,
       "ref": "§II.2.1 · Relative algorithmic complexity and difficulty",
       "figure": {
@@ -174,17 +174,17 @@ export default {
           ]
         ],
         "captions": [
-          "If the training program already works, only a negligible adapter might be needed.",
-          "A toy ten-instruction solution with four new instructions illustrates relative complexity 0.4.",
-          "A substantially different evaluation rule could require nearly an entire new program."
+          "Already having the right solution can leave no new instructions.",
+          "Four new instructions out of a standalone ten give a fraction of 0.4.",
+          "When only one instruction is reusable, nine remain."
         ],
-        "note": "Instruction counts are invented pedagogical stand-ins for description lengths."
+        "note": "Invented program lengths after the generalization-difficulty definition."
       },
-      "after": "The paper’s formula refers to shortest programs in a fixed universal language. These countable descriptions convey the idea and should not be treated as exact ARC difficulty measurements."
+      "after": "These instruction counts illustrate conditional description length. They are not calculated measures of a real task or a particular solver."
     },
     {
       "heading": "Check how a private set can remove a shortcut",
-      "text": "Three invented solvers have access to the training tasks and the same grid examples at test time. One developer has previously seen the ten scored evaluation items and encodes their answers. A second uses only public training tasks and general tools. A fresh private evaluation removes the first developer’s privileged preview while still providing each task’s demonstrations.\nA private set withholds exact test tasks before evaluation, while leaving their demonstration pairs visible during the evaluation. That balance reduces incentives to hard-code outcomes and supports measuring fast adaptation. Tasks from a familiar transformation family can still be easier because knowledge built on prior tasks remains usable.",
+      "text": "One invented developer saw the scored grids and stored their outputs. Another learned operations from the public training set. Both can solve the already known cases, but only the second practice supports an independent held-out comparison. In a private test, hide the exact keys and evaluation puzzle set from both teams beforehand. Show the specific puzzle’s demonstrations when testing each solver.",
       "page": 45,
       "ref": "§II.3.2 · Developer-aware generalization checklist",
       "figure": {
@@ -204,19 +204,7 @@ export default {
             ],
             [
               1,
-              1,
-              0
-            ]
-          ],
-          [
-            [
-              1,
-              1,
-              0
-            ],
-            [
-              1,
-              1,
+              0,
               0
             ]
           ],
@@ -228,23 +216,35 @@ export default {
             ],
             [
               1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
               1,
               0
             ]
           ]
         ],
         "captions": [
-          "Seeing the hidden target can let one developer encode a shortcut.",
-          "A private protocol gives neither solver the answer key.",
-          "Removing task demonstrations from one solver creates another unfair comparison."
+          "A preview supplies one developer with the hidden answer.",
+          "Withhold exact puzzles and keys before the evaluation.",
+          "A valid attempt still sees its own demonstration pairs."
         ],
-        "note": "In this toy diagram a one means information is available to the solver or its developer.",
+        "note": "Invented access patterns after the developer-aware evaluation proposal.",
         "rows": [
           "Solver A",
           "Solver B"
         ]
       },
-      "after": "The private set helps ask whether the system can infer a new rule at test time. It still tests only capabilities represented by its sample of tasks and declared priors."
+      "after": "A private split reduces the ability to embed answers to those tasks. Performance still depends on general priors and the range of skills sampled by the private puzzles."
     }
   ]
 }

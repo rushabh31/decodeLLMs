@@ -1,0 +1,22 @@
+{
+  "why": "Even after cutting attention into small blocks, several chip workers sometimes compute parts of the same result and have to trade subtotals. FlashAttention-2 asks how to divide work with fewer handoffs.",
+  "start": "Four volunteers need totals for four sets of raffle tickets. You could give everyone a few tickets from every set, or give one whole set to each volunteer.",
+  "change": "Split the first set across two people and ask them to add their subtotals together before handing it in. Now give the whole set to one person. They can add all its tickets and hand in a single total without waiting for another subtotal.",
+  "idea": "FlashAttention-2 changes which group of workers on the graphics chip owns each part of the calculation. A group that operates together is called a warp. In one part of the new method, each warp can finish its own rows independently.",
+  "question": "If every worker owns a whole set, who has to exchange subtotals before handing in a result?",
+  "answer": "No one for that set. Each worker can finish its total alone because all its tickets are already in one place.",
+  "visual": [
+    "Four ticket sets",
+    "One per volunteer",
+    "Hand in four totals"
+  ],
+  "finding": "The authors gave more groups their own rows and delayed some divisions. In a matched long-text training test using eight A100 chips, the rate rose from 175 to 225 trillion arithmetic operations per second per chip, using the paper’s counting method.",
+  "limit": "Those rates describe that chip and training setup. Some work in training still uses a different split and combines partial results.",
+  "evidence": "paper-3",
+  "cues": [
+    "Who takes the upper and lower rows?",
+    "Can one worker finish the whole row?",
+    "Find the division at the end.",
+    "Count the colors in one row before and after."
+  ]
+}

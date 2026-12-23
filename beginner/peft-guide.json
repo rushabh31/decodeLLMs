@@ -1,0 +1,22 @@
+{
+  "why": "Changing all a model’s learned numbers for every new job can take more memory and effort than a task needs. This survey compares ways to teach a small change instead.",
+  "start": "Two school clubs use the same bulletin board. One posts repairs and the other posts announcements. You want to change how each club lays out a note without replacing the entire board.",
+  "change": "Give one club a small stencil and let the other use a set of removable tabs. Both are easy to store. The stencil takes extra time to hold in place each time someone writes. Check storage and writing time separately before picking a method.",
+  "idea": "Parameter-efficient fine-tuning changes a small part of an already trained model to teach a new task. A parameter is one of the learned numbers it uses. The tutorials compare how much must change and what extra work is still required.",
+  "question": "Does a tool that fits in a tiny drawer always make posting faster?",
+  "answer": "No. It can still take time to use. Storage size and work per announcement are separate measurements.",
+  "visual": [
+    "Share one board",
+    "Add stencil or tabs",
+    "Time the posting"
+  ],
+  "finding": "The authors compare several ways to adapt the same models. On their set of T5-3B tasks, a small added correction averaged 75.49 with variation between runs, versus 74.83 by changing all the weights.",
+  "limit": "The scores are close and the methods differ in memory and speed. Fewer adjustable settings alone do not tell you what the model costs to train or run.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which parts can move in each option?",
+    "Find the costs besides the small task file.",
+    "Can the correction join the original model?",
+    "Widen the middle and count learned numbers."
+  ]
+}

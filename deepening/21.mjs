@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Compare the two route sets for neighboring tokens",
-      "text": "Hold token one’s route fixed at experts A and B. Token two can select C and D, B and D, or A and B. The first pair shares no expert with the first token, the second shares B alone, and the third repeats the whole pair. Mixtral’s researchers count first-choice repetitions separately from overlap in either of the two choices.",
+      "text": "Fix the first route at A and B. Compare it with C and D, then B and D, then A and B. The shared set grows from none to B to both. A first-choice match uses order. An overlap in either top-two position uses membership.",
       "page": 8,
       "ref": "§5 · Table 5 and Figure 8",
-      "after": "Two neighboring tokens sharing one expert can still differ in both first choice and weighting. Routing locality can help a scheduler reuse weights while also risking a burst of requests to the same device.\n\nInspect the shared highlight before treating one repeated route as identical work. Both tokens can select expert B and still have different partners and weights. A repeated first expert is a stronger kind of repetition than simply finding one overlap among the two choices.",
+      "after": "The two statistics have different random baselines. Sharing B anywhere in the route can be common even for largely random assignments.",
       "figure": {
         "label": "Next token route",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 241,
         "alt": "Two colored rows show the expert selections for adjacent tokens and selected experts receive an overlap highlight.",
-        "note": "These are invented assignments. Table 5 reports how often the actual routing repeats under multiple dataset domains and layers.",
+        "note": "The four expert names are toy labels. The paper’s overlap comparison uses eight experts.",
         draw(v,g){
          const {text,rect,tag}=g
          const next=[['C','D'],['B','D'],['A','B']][v-1]
@@ -43,10 +43,10 @@ export default {
     },
     {
       "heading": "Calculate what random routing would already repeat",
-      "text": "If each token uniformly chooses one of eight experts, the next token matches the first choice with probability one eighth, or 12.5 percent. For top-two routing, fix one ordered pair. A second pair avoids both first experts with probability six eighths times five sevenths, around 53.6 percent. Its complement, about 46.4 percent, already has at least one shared expert by chance.",
+      "text": "A random first choice matches a particular expert with probability 1/8. For a second pair to avoid both members of the first, its first pick has six options out of eight and its next five out of seven. Multiply and subtract from one to get about 46.4% overlap.",
       "page": 8,
       "ref": "§5 · Table 5",
-      "after": "Observed locality is easier to interpret against the right reference. Table 5 reports much higher matching rates than these chance values at some deeper layers.\n\nRandom overlap between two pairs is larger than 12.5 percent because there are more ways to share any one expert. Compare a first-choice measurement only with its own chance line and a pair-overlap measurement with the other. The deeper layer rises above both references in the cited row.",
+      "after": "In Table 5’s GitHub row, layer 0 gives 14.9% and 49.9%. Layer 15 gives 28.1% and 66.9%. Layer 31 reports lower overlap, so the change from 0 to 15 does not imply a continuing rise. Read the two bars on each frame as different definitions of repetition.",
       "figure": {
         "label": "Random and observed repeats",
         "kind": "bars",
@@ -69,19 +69,19 @@ export default {
           ]
         ],
         "captions": [
-          "The independent uniform rule gives the two different chance rates.",
-          "On GitHub text layer zero shows relatively small increases over chance.",
-          "Layer fifteen has substantially more overlap on GitHub text."
+          "Uniform random gives 12.5% first-choice matches and 46.4% overlap.",
+          "GitHub layer 0 gives 14.9% and 49.9%.",
+          "GitHub layer 15 gives 28.1% and 66.9%."
         ],
-        "note": "The first frame is computed chance. The latter two reproduce the GitHub row in Table 5."
+        "note": "Both statistics use the same adjacent token pairs in each condition. The criterion for a match changes."
       }
     },
     {
       "heading": "Keep shared parameters in the active count",
-      "text": "Suppose one toy expert layer has sixteen million parameters spread across eight equally sized experts, and it uses two. Four million expert parameters then run per token. If two million shared parameters also run for attention and other common operations, the active budget is six million and the stored model has eighteen million. That is larger than simply two eighths of eighteen million.",
+      "text": "Eight equal experts hold 16M weights. With two active experts their share is 4M. Add 2M always-active weights to get 6M active out of 18M stored. Moving to one or three active experts changes the split inside the expert pool.",
       "page": 4,
       "ref": "§3 · Figure 3 and parameter discussion",
-      "after": "Mixtral’s roughly 47B total and 13B active similarly include a component that all tokens use. Device placement depends on total weights, while activated weights are closer to arithmetic cost.\n\nAt the three-expert setting, another two million learned weights become active but the stored roster stays the same. Comparing those quantities answers separate budget questions. You may afford the stored model and still need fewer expert calls per token to meet your speed target.",
+      "after": "The share excludes shared weights only until you add them back. Counting two eighths of the entire stored model would yield 4.5M, below the actual toy active count.",
       "figure": {
         "label": "Which parameters run?",
         "kind": "shares",
@@ -108,19 +108,19 @@ export default {
           ]
         ],
         "captions": [
-          "Two active experts contribute four million parameters on top of the common path.",
-          "A one-expert toy variant would run even fewer parameters per token.",
-          "A hypothetical three-expert variant would activate another two million parameters."
+          "Two experts use 4M weights in addition to 2M shared.",
+          "With one expert, 2M routed weights run and 14M stay idle.",
+          "With three, 6M routed weights run and 10M stay idle."
         ],
-        "note": "These invented numbers hold total storage fixed. Mixtral’s published router normally uses exactly two experts."
+        "note": "The million-parameter counts illustrate a fixed pool and shared weights."
       }
     },
     {
       "heading": "Read multilingual benchmarks within each language",
-      "text": "Table 4 presents ARC Challenge, HellaSwag and MMLU for four languages. On French MMLU, Mixtral reports 70.9 percent while Llama 2 70B reports 64.3 percent. On German MMLU those become 71.5 and 64.2. Spanish MMLU gives 72.5 and 66.0. The multilingual comparison reflects the benchmark’s translations, evaluation procedures and training mixtures.",
+      "text": "Compare multilingual MMLU within each language. French gives Mixtral 70.9% and Llama 2 70B 64.3%. German gives 71.5% and 64.2%, while Spanish gives 72.5% and 66.0%. These are evaluations on their respective language versions.",
       "page": 5,
       "ref": "§3.1 · Table 4",
-      "after": "An improvement across these language tests does not measure assistants’ performance in every language or domain. It gives reproducible comparisons for the slices shown.\n\nLook at the score gap within French first, then check whether it recurs within German and Spanish. The benchmark translation can affect absolute scores between languages, so the within-language comparison is the more direct way to read the model differences in the table.",
+      "after": "A gap between models on the same language has a clearer interpretation than comparing scores from differently translated versions. The study also evaluates other tasks in the same language table.",
       "figure": {
         "label": "Reported multilingual MMLU",
         "kind": "bars",
@@ -143,19 +143,19 @@ export default {
           ]
         ],
         "captions": [
-          "French MMLU gives a gap of 6.6 percentage points.",
-          "German MMLU gives a gap of 7.3 points.",
-          "Spanish MMLU gives a gap of 6.5 points."
+          "French MMLU gives 70.9% versus 64.3%.",
+          "German MMLU gives 71.5% versus 64.2%.",
+          "Spanish MMLU gives 72.5% versus 66.0%."
         ],
-        "note": "All three frames reproduce the MMLU columns of Table 4."
+        "note": "Table 4 supplies the MMLU pair for each named language."
       }
     },
     {
       "heading": "Test a different demand than finding a passkey",
-      "text": "The reported passkey assay asks the model to retrieve a particular short string placed in a long context. A toy case says “the gate key is blue seven”. Recovery of blue seven is straightforward to grade exactly. A second case includes a replacement notice saying the gate key was changed. A model then has to choose which passage covers the time asked about, beyond simple retrieval.",
+      "text": "“The gate key is blue seven” gives one exact string to find. A replacement notice can leave that first sentence present but make a different answer appropriate for a later date. Recovering both statements is evidence for retrieval, and choosing the one relevant to the date is a second operation.",
       "page": 5,
       "ref": "§3.2 · Figure 4",
-      "after": "Figure 4 varies the context length and the placement of the key. It also reports proof-pile perplexity as a different test of how useful more context can be.\n\nAdd a date to the question and allow both phrases to be genuinely present in the prompt. Now direct copying is not enough. The reader must determine which clause is effective at that time, making it possible to diagnose a reasoning error separately from failure to find the text.",
+      "after": "The study’s passkey test isolates exact recovery, so adding temporal scope changes the evaluation question. Keep the retrieval ability visible when testing the more complex behavior.",
       "figure": {
         "label": "Toy context challenge",
         "kind": "tokens",
@@ -186,11 +186,11 @@ export default {
           ]
         ],
         "captions": [
-          "With one planted key, a retrieval query specifies an unambiguous target.",
-          "Two passages can now contain plausible keys.",
-          "A time condition decides which passage the reader has to use."
+          "Retrieve the planted key text.",
+          "Keep both the old and replacement records available.",
+          "Use the question’s timing to select the governing record."
         ],
-        "note": "The revisions are invented harder tasks, separate from Mixtral’s measured passkey test."
+        "note": "The example strings and notices are invented to distinguish finding a phrase from using it."
       }
     }
   ]

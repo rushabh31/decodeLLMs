@@ -1,0 +1,27 @@
+{
+  "start": "You want to find the outline of a star through frosted glass. At first you can see a few points. Through thicker glass even the points seem lost.",
+  "change": "Practice with a clear star and a sheet of speckled plastic. Lay the plastic over the star and save a photo of the plastic alone. Use that photo to check which light and dark spots came from the plastic.",
+  "idea": "Ho, Jain and Abbeel make practice pictures by mixing in random flecks. They call those added random changes noise. A learned rule practices guessing the added noise, then uses that skill to make a picture in many small steps.",
+  "question": "Would you expect it to be easier to locate a star point under a lightly speckled sheet or a very cloudy one?",
+  "answer": "Under a lightly speckled sheet. Nearby parts of the point are still visible, giving you a pattern to use when you guess.",
+  "visual": [
+    "Clean star",
+    "Lay on speckles",
+    "Check saved speckles"
+  ],
+  "why": "Making a convincing new picture requires many related details to fit together. The authors asked whether a program could build that picture one small correction at a time.",
+  "finding": "Ho, Jain and Abbeel taught a program to identify random changes they had added to small photos. With a simpler way to grade its guesses, a score called FID fell from 13.51 to 3.17. A lower score here means the generated pictures look more like the real ones as a collection.",
+  "limit": "Their original method took 1,000 updates per picture. Our fox demonstration only works with eight possible clean drawings.",
+  "evidence": "paper-5",
+  "cues": [
+    "Watch the ear vanish as the speckles grow.",
+    "Compare the guess with the saved noise.",
+    "Move the guess closer to +0.80.",
+    "Cross the light peak. Watch the arrow turn.",
+    "Compare the same error at 120 and 675.",
+    "Follow the grid back around the loop.",
+    "Compare the current grid and the clean guess.",
+    "Switch the score and compare both training rules.",
+    "Try new dots and look for a different fox."
+  ]
+}

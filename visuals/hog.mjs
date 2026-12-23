@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',2]],h:244,label:'Descriptor stage',min:1,max:5,step:1,value:2,
     alt:'The same window progresses from a sleeve edge to gradients, a histogram, contrast scaling, and a person score.',
-    note:'Figure 1, grouped into five stages. Toy marks and values illustrate the feature route.',
+    note:"Figure 1 traced from contrast to window score. A gradient casts magnitude into orientation and spatial bins. After normalization, the classifier still retains each block’s position.",
     draw(v,g){
       const {text,rect,arrow,path,line}=g;
       let out=text(320,33,['Read the window','Compute gradients','Vote into cells','Normalize each block','Apply the learned SVM'][v-1],25);

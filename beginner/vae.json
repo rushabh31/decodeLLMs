@@ -1,0 +1,24 @@
+{
+  "start": "You want to describe a handwritten zero in a short note. “Wide and tilted left” may be enough for a friend to draw something similar.",
+  "change": "Write a width and tilt on the note. Ask your friend to practice drawing from that pair and from a nearby pair. The two notes should still help them draw a zero.",
+  "idea": "Kingma and Welling use an encoder to make a short description and a decoder to draw from it. Their encoder supplies a range of likely descriptions for one picture. The decoder learns to work with nearby guesses drawn from that range.",
+  "question": "If a note changes the tilt slightly while the width stays fixed, would you hope to see a different digit or a tilted version of the same digit?",
+  "answer": "A tilted version of the same digit. Learning from nearby notes helps changes to the description produce useful changes to the picture.",
+  "visual": [
+    "Describe the zero",
+    "Vary its tilt slightly",
+    "Draw another zero"
+  ],
+  "why": "A program can turn a photograph into a short description and use it to redraw that same photo. Kingma and Welling asked how to make such descriptions useful for drawing new examples as well.",
+  "finding": "They trained the drawer using a range of slightly different descriptions for each image. In Figure 4, walking between nearby points on a two-dimensional map of handwritten digits often produces related shapes with gradual changes.",
+  "limit": "The map shows selected nearby drawings. It cannot tell how well the model describes every digit it did not train on.",
+  "evidence": "paper-6",
+  "cues": [
+    "Change the zero’s width and compare the redraw.",
+    "Widen the cloud. Watch the point move.",
+    "Keep the center fixed while changing the draw.",
+    "Give the correct dark pixel a higher chance.",
+    "Move the middle of the cloud away from zero.",
+    "Follow the stroke on the way to an eight."
+  ]
+}

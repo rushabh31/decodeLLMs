@@ -40,6 +40,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
   t.goto(root+name+'.html')
   t.evaluate("localStorage.removeItem('decodeLLMs.motion')")
   t.reload()
+  # The sampler inserts controls after decoding its images. Center the
+  # illustration only after those controls and the web fonts have settled.
+  t.evaluate('document.fonts.ready')
+  if name=='diffusion':t.wait_for_selector('#column[aria-valuetext]')
   fig=t.locator('.study figure[data-widget]').first
   fig.evaluate("el=>el.scrollIntoView({block:'center'})")
   first=fig.locator('input').input_value()

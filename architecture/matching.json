@@ -1,0 +1,24 @@
+{
+  "title": "Can two weaker tiles win together?",
+  "kind": "join",
+  "labels": [
+    "Unlabeled query",
+    "Labeled references",
+    "Vote by similarity",
+    "Add votes by label"
+  ],
+  "details": [
+    "Unsigned museum tile",
+    "2 Reed · 1 Cove",
+    "31.6% · 25.8% · 42.6%",
+    "Reed totals 57.4%"
+  ],
+  "caption": "One Cove tile is individually closest in the invented example. The two Reed support tiles each contribute a vote, so the sum over studio labels favors Reed.",
+  "steps": [
+    1,
+    3,
+    2,
+    3
+  ],
+  "page": 2
+}

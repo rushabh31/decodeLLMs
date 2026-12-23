@@ -1,0 +1,22 @@
+{
+  "start": "A ticket costs 100 cents. A coupon saves 10 cents. The cashier asks how much to charge. Which number should go on the receipt?",
+  "change": "The coupon gives the saving, 10. Subtract it from 100 to get the charge, 90. If a button on the till says “discount,” you need its instructions to tell whether it displays 10 or 90.",
+  "idea": "Qwen2.5-Coder learns to write computer instructions. A project can split those instructions across files. Reading the file that defines the discount tells the writer whether it still needs to subtract anything.",
+  "question": "Suppose the discount button already displays 90 as the final price. Should you subtract 10 again?",
+  "answer": "No. The customer would pay 80 and receive the same discount twice.",
+  "visual": [
+    "Original price 100",
+    "Discount 10",
+    "Amount due 90"
+  ],
+  "why": "A program might charge the wrong price by subtracting a discount twice. To catch the mistake a coding assistant needs to know what the other parts already did.",
+  "finding": "Qwen2.5-Coder practised on individual files, gaps in code and whole projects. On a test using clues from other files, a larger version matched the expected code exactly 57.1% of the time. A smaller one matched 49.3%.",
+  "limit": "These AI writers have different numbers of learned settings. Their scores can’t tell us how much project practice alone helped.",
+  "evidence": "paper-3",
+  "cues": [
+    "Where does the writer pick up the pattern?",
+    "Which clues surround the missing line?",
+    "Who already took off the discount?",
+    "Move away from 100 cents. Do the prices agree?"
+  ]
+}

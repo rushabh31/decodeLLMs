@@ -1,0 +1,22 @@
+{
+  "why": "Making a model larger can make every answer cost more. The LLaMA team asked if extra reading during training could let a smaller model do comparable work afterward.",
+  "start": "A shop prepares a price sheet once and answers the same questions all year. The clerk can spend an afternoon making a pocket guide or keep opening a big binder for each customer.",
+  "change": "Put the ten most requested prices on one card and check it against the binder. Then try answering five common questions from the card. A little more work preparing the card saves a lookup each time it covers the item.",
+  "idea": "LLaMA studies how much a smaller model can learn from reading more examples. Using the trained model to answer a new question is called inference. The paper compares spending effort on the learning stage with paying to run a larger system on every request.",
+  "question": "If the pocket guide answers every common question correctly, what might still justify bringing out the binder?",
+  "answer": "A customer may ask about an item the card never covered. Test on the questions it actually needs to handle.",
+  "visual": [
+    "Gather common prices",
+    "Make a pocket guide",
+    "Answer five questions"
+  ],
+  "finding": "The authors trained models with several sizes on large collections of text. In one test of everyday questions, their 65-billion-setting model scored 39.9%, close to the 39.6% reported for PaLM with 540 billion settings.",
+  "limit": "That comparison used the same style of question and many examples in the request. It does not predict every task or measure the cost of running both models on the same machine.",
+  "evidence": "paper-3",
+  "cues": [
+    "Training happens once. What keeps running?",
+    "Which extra shelves add unfamiliar text?",
+    "Read two examples before the new question.",
+    "Double size and watch the text budget."
+  ]
+}

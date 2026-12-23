@@ -1,0 +1,22 @@
+{
+  "why": "Long documents can place a crucial exception hundreds of pages after the rule it changes. The Llama 3 team wanted models that could read farther while retaining their skill on short questions.",
+  "start": "You have to check whether a field trip is allowed. Page 2 of a handbook lists the rule and page 90 gives an exception. The first answer needs both pages, while a second question needs just one short paragraph.",
+  "change": "Give a reader the whole handbook so they can find both pages and decide which rule applies. Then try the short question again on its own. You want them to do both without overlooking the late exception or getting worse at the easy lookup.",
+  "idea": "Llama 3 trains its model to handle more text at once while checking that it still does well on short examples. The amount of material a model can read at once is called its context window.",
+  "question": "If you give someone both pages and they only quote page 2, what did the larger packet solve?",
+  "answer": "Both pieces of evidence were available. The reader still needs to find the exception and work out whether it applies.",
+  "visual": [
+    "Rule on page 2",
+    "Exception on page 90",
+    "Keep both in view"
+  ],
+  "finding": "They expanded the reading limit during later training. At each new stage they checked whether the model could find an exact clue in a long passage and whether its scores on short tasks had recovered. Their final limit was 128,000 pieces of text.",
+  "limit": "Finding a planted clue shows that it can recover something at that length. Applying several distant clues to a new question is a separate test.",
+  "evidence": "paper-7",
+  "cues": [
+    "Compare the model sizes before choosing.",
+    "Watch one short block grow to sixteen.",
+    "What detail should the chosen reply include?",
+    "Match the same number at both ends."
+  ]
+}

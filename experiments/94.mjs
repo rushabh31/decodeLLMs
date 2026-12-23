@@ -1,10 +1,10 @@
 export default {
-  heading: "Watch rejected probability move",
-  text: "The target assigns 60% probability to A and 40% to B. In this two-token example, change the draft’s probability of A in ten-point steps.\nStart with the draft at 70% A. Compare the boundary between A and B in the draft bar with the fixed boundary in the output. Predict where the extra ten percentage points must go. Move down to 60 and see the outlined gap disappear. Then move below 60 and check which direction the correction reverses. The target distribution stays 60/40 throughout.",
+  heading: "What if the helper suggests A too often?",
+  text: "Imagine 100 replies. The main writer would choose A about 60 times and B about 40. Change how often the helper suggests A. Watch how many suggestions can stay and which ones need replacing.",
   figure: {
     label: "Draft A (×10%)",
-    alt: "The split in the draft bar shifts, while the output split stays fixed.",
-    note: "The outlined center segment marks draft mass that needs correction.",
+    alt: "The draft split changes. The output split shows 60/40 for every setting.",
+    note: "After a rejection, only choices short of their target share can gain the missing chance.",
     min: 2, max: 9, step: 1, value: 7, h: 248,
     draw(v, PI) {
 const qa = v / 10
@@ -26,5 +26,5 @@ const rejected = Math.abs(10 * v - 60)
       return `Draft A is ${10 * v}%. ${rejected}% of draft mass is ${rejected ? 'redirected to ' + (v > 6 ? 'B.' : 'A.') : 'rejected. Draft and target agree.'}`
     }
   },
-  after: "Verification accepts the shared part of each distribution. Rejected mass fills the target’s shortfall, keeping the final output at 60% A even when the draft varies.\nWhen the draft proposes A 70% of the time, the target only needs 60 points of A. Ten points of proposals are rejected and filled in as B. At draft A = 50%, the rejected extra instead comes from B and fills A. Equal distributions need no correction, though they still differ from a guarantee that a particular random seed produces the same sentence."
+  after: "Out of 100 suggestions, 70 A’s leave only 30 B’s. Switch 10 A’s to B to reach 60 and 40. If the helper suggests only 50 A’s, make the opposite switch. The real method makes these corrections by chance."
 }

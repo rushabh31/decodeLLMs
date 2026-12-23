@@ -1,0 +1,24 @@
+{
+  "start": "You have a bird photo cut into equal squares. One square shows a wing and another shows a beak. A friend needs clues from both to identify the bird.",
+  "change": "Number the pieces in order from the top left. Summarize what you see on each piece, then compare notes across pieces. Keep their numbers so you can tell a beak near the top from a similar shape at the bottom.",
+  "idea": "The Vision Transformer uses small squares called patches. It turns each patch into a row of numbers and compares those rows across the picture. That comparison lets distant pieces contribute to the same guess.",
+  "question": "If you cut each square edge in half, how many smaller squares replace one old square?",
+  "answer": "Four. Two fit across and two fit down, so making smaller patches also raises the number of pieces the model reads.",
+  "visual": [
+    "Cut the bird photo",
+    "Number each patch",
+    "Combine wing and beak"
+  ],
+  "why": "Image readers often started by checking small, nearby areas. Dosovitskiy and colleagues asked whether a method that compares pieces across the whole picture could learn to recognize objects well.",
+  "finding": "They divided pictures into small squares and trained a model to combine clues across them. With about 303 million training images, their large model beat their base model by roughly 3 points in a controlled comparison. With the smallest image collection, large fell behind by about 1.4 points.",
+  "limit": "Those comparisons use particular training collections and picture sizes. They do not say how much data every large image model will need.",
+  "evidence": "paper-3",
+  "cues": [
+    "Compare how many squares fit at each size.",
+    "Change the upper-right pixel. Which number moves?",
+    "Move the same wing. Find the changed position clue.",
+    "Follow the wing to a distant patch.",
+    "Raise the wing’s share and see its contribution.",
+    "Compare the label accuracy and training data."
+  ]
+}

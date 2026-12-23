@@ -4,13 +4,13 @@
   "title": "DeepSeek-V3 Technical Report",
   "authors": "DeepSeek-AI",
   "concept": "Expert balancing and efficient training",
-  "headline": "What keeps a huge routed model moving?",
-  "intro": "A set of specialists can be fast until most incoming work is routed to two already crowded desks. How does a language model route its own internal work, train efficiently and still learn to anticipate later words?\n\nDeepSeek-V3’s report follows the same problem at two levels. The model chooses which expert should handle an incoming token, while the training system tries to keep devices busy and messages moving.",
+  "headline": "How does DeepSeek-V3 balance experts without changing their output weights?",
+  "intro": "DeepSeek-V3 gives each piece of text a few specialized paths through the model. If many pieces take the same path, one part can receive much more work than the others. The paper changes how those paths are picked and gives the learner an extra word to predict during training.",
   "sections": [
     [
       "Let one crowded expert receive fewer requests",
-      "A router decides which experts handle a token. Imagine two experts have similar affinity scores for an invoice phrase, but one already has a queue. During V3 training, an extra score offset nudges future selections toward less loaded experts. The selected outputs are still weighted using the original affinity scores, so the load adjustment affects selection separately.\n\nA token is a piece of text, such as a word or part of one. The router assigns a score for how well each expert fits its current numeric representation. An expert is a set of learned weights that transforms a token. Left unchecked, several words or a whole batch can favor the same few experts. Those devices can have a longer queue while other devices remain underused.\n\nA bias is an extra number added to the router’s selection score. If an expert gets too many tokens, V3 decreases that extra number to make it less likely to win later selections. If its queue is light, the adjustment goes in the opposite direction. The model still uses the underlying affinity scores to combine whichever outputs were selected.",
-      "Keeping those two operations distinct lets the model train the routing balance without directly blending the offset into the selected output weights.",
+      "Each specialist part, called an expert, receives a score for how well it matches the current token, a piece of text. Suppose A and B lead, while C is close and has spare capacity. The router, the part deciding where work goes, raises C’s selection score so that it can replace B in the group that runs.\n\nThe original match scores still determine how much A and C each contribute to the answer. Choosing which paths run and blending their answers use different numbers.",
+      "One score helps choose a specialist. The original score sets its share of the answer.",
       "fork",
       [
         "token",
@@ -18,15 +18,15 @@
         "open expert"
       ],
       [
-        "Start with each expert’s learned score for the current token.",
-        "Lower a crowded expert’s routing bias after measuring batch load.",
-        "Raise an underused expert’s bias so it can win future routes."
+        "Start with one piece of text and the specialists’ match scores.",
+        "The favored specialist already has a long line.",
+        "Temporarily raise the selection score for the free one."
       ]
     ],
     [
       "Give a representation another prediction task",
-      "For the sequence “the red train arrives”, a representation after “the red” predicts “train” in the main objective. The extra module combines that representation with the observed “train” during training and predicts “arrives”. It therefore gives the shared model another learning signal about near-future context while preserving the order of the causal chain.\n\nThe ordinary next-token task asks a model to continue a prefix with the piece of text the writer actually used. At “the red,” the model’s own prediction must hide “train” while deciding what follows. The additional task receives the computed representation of “red” and the observed next word, “train.” It then predicts the word after it, “arrives.”\n\nThe actual training sequence already contains those later words, so it can supply two targets without human labeling. A loss is the penalty for assigning them low probabilities. The extra module contributes another loss beyond the base model’s next-word practice. It does not let the ordinary cause-and-effect order run backward when the model is generating a new sequence.",
-      "V3 uses one additional prediction depth. The ordinary model can generate without keeping the extra training module active.",
+      "Read ‘the red train arrives.’ After ‘red,’ the normal exercise asks the model to guess ‘train.’ During training a separate part can take the same working information, see that ‘train’ was indeed written, and predict ‘arrives.’ That extra prediction tests one more piece of the sentence. The main next-word task still guesses ‘train’ without seeing it.",
+      "The extra exercise receives the true next word before predicting the one after it.",
       "tokens",
       [
         "the red",
@@ -34,15 +34,15 @@
         "arrives"
       ],
       [
-        "The main model tries to predict the next observed token.",
-        "Use the observed next token to condition the extra module.",
-        "The auxiliary target is the following token in the sequence."
+        "Start the normal guess just after ‘red.’",
+        "Give the extra reader the actual next word, ‘train.’",
+        "Ask that reader to predict ‘arrives.’"
       ]
     ],
     [
       "Split full capacity from work per token",
-      "V3 keeps one shared expert in each expert layer and can choose eight of 256 routed ones. A single token uses a fraction of the available model, plus shared components. The report counts 671 billion total parameters and 37 billion active per token. The stored roster and the work available per token thus have different scales.\n\nThe total parameter count includes all the stored learned numbers, whether or not a given token uses them. The active count includes the ones that actually take part in that calculation. A token enters the shared expert as well as its eight chosen routes. The next token can use a different set, which is why the system needs to be ready to reach the entire inventory of experts.\n\nRead the numbers with their units. 671 billion parameters describes the complete model, while 37 billion active describes a typical token’s activated work in the report’s accounting. Reducing the work per token does not automatically make the stored weights fit on a single device.",
-      "DeepSeek-V3 retains compressed MLA attention from V2. Smaller attention memory does not change how many experts are stored.",
+      "At each routed layer one shared expert processes every token and eight of 256 other experts can run for that token. The whole reported model holds about 671 billion learned settings, called parameters. About 37 billion take part when it processes one token, including shared work. A different token can use another group of experts.",
+      "All the specialists are stored even when only a few help with one word.",
       "merge",
       [
         "shared path",
@@ -50,15 +50,15 @@
         "token update"
       ],
       [
-        "Every token entering an expert layer visits the shared expert.",
-        "The router selects eight of the possible expert branches for it.",
-        "Combine the shared and weighted routed outputs into the next representation."
+        "Run the shared part for every word.",
+        "Choose eight of the 256 routed specialists.",
+        "Combine their results into the word’s updated information."
       ]
     ],
     [
       "Check how balancing changes selection and weights",
-      "The router computes affinities with a sigmoid. During selection it adds a dynamic bias per expert, decreased for overload and increased for underuse. Once winners are chosen, the selected original affinities are normalized for output mixing. The report also uses a complementary sequence-level balancing loss to prevent extreme imbalance inside a single sequence.\n\nAffinity measures a router’s learned preference for a token-expert pairing. Imagine one expert already scores 0.60 for a token and a quieter one scores 0.55. A routing bias of 0.10 on the quieter expert can change which marks make the top group.\n\nOnce the selection step finishes, its blend weight is calculated from 0.55 again. The bias influences where the system sends work, while the original affinity describes its contribution compared with the other chosen responses. The complementary sequence-level loss addresses unevenness within an individual sequence as well as across a larger batch.",
-      "The name auxiliary-loss-free describes the primary bias-based balancing strategy. The small sequence-level loss is explicitly part of the actual recipe.",
+      "Compute affinities with a sigmoid. For the top-k decision, add a dynamic bias that decreases for an overloaded expert and increases for underuse. Once selected, use normalized original affinities to weigh the expert outputs. The sequence-level balance term remains as a separate safeguard against heavy concentration within one sequence.",
+      "Equations 16–19 show where the bias enters and how it is updated.",
       "filter",
       [
         "affinities",
@@ -66,17 +66,17 @@
         "mix weights"
       ],
       [
-        "Compute the original affinity from the token and expert vectors.",
-        "Add the current bias when selecting the experts that run.",
-        "Normalize their original affinities to weight their resulting features."
+        "Compute the raw affinity for each token–expert pair.",
+        "Use the bias to move an expert above or below the selection boundary.",
+        "Normalize unadjusted affinities only within the winner set."
       ],
       9,
       "§2.1.2, Equations 16–19"
     ],
     [
       "Overlap communication and use numerical formats selectively",
-      "Expert dispatch moves token states across devices. DualPipe schedules portions of the forward and backward passes so useful arithmetic can overlap some waiting for messages. Mixed precision also puts many matrix multiplications in FP8 while retaining higher precision for selected operations and accumulations. Fine-grained scaling helps groups of values fit in a compact number format.\n\nA training pipeline divides successive operations among workers. Each can keep processing a different piece of a batch as intermediate results move between devices. If one worker calculates while another device transfer is underway, some of the transfer time is hidden from the overall run.\n\nDualPipe plans overlapping forward calculations and backward calculations, the latter of which send learning signals back through the network. FP8 is a floating-point format using eight bits per value. Using it for many expensive operations saves traffic and math, while retaining more precision in selected steps helps keep accumulated numerical errors under control.",
-      "These are hardware and software co-design choices. Benefits depend on the actual network links, arithmetic kernels and balance among tasks.",
+      "DualPipe overlaps part of a transfer with computation on another microbatch, which can reduce waiting when experts live on different nodes. Mixed precision saves additional work in many matrix multiplies by using FP8 where appropriate. Tile and block scales help small groups of numbers use the available range, and selected operations retain higher precision.",
+      "The pipeline and numeric format address different costs in the same training run.",
       "merge",
       [
         "computation",
@@ -84,17 +84,17 @@
         "overlap"
       ],
       [
-        "Schedule forward and backward chunks across the participating pipeline ranks.",
-        "Send routed token states between devices during selected computation windows.",
-        "Use reduced precision where appropriate to lower work and movement."
+        "Dispatch the token representations to the relevant experts.",
+        "Overlap ready arithmetic with communication where the schedule permits.",
+        "Use fine-grained low-precision scaling selectively."
       ],
       13,
       "§3.2.1, Figure 5 and §3.3, Figure 6 on p. 15"
     ],
     [
       "Read benchmark quality and compute with their labels",
-      "The released chat model reports 88.5 on MMLU and 75.9 on MMLU-Pro. The report separately accounts for 2.788 million H800 GPU hours across official pretraining, context extension and post-training. It estimates 5.576 million dollars at two dollars an hour, excluding preceding research and ablation runs. These figures answer different questions from one another.\n\nA GPU hour is one accelerator working for one hour. Two devices working simultaneously for two hours consume four GPU hours. The paper gives a total for the stages of official training and converts it into a rental-cost estimate.\n\nThat conversion does not tell you the cost of every related experiment or what another lab would actually pay for equipment. MMLU and MMLU-Pro measure the resulting model on sets of subject questions, using their test setups. They do not change the reporting boundary for the training budget.",
-      "The dollar figure uses an assumed rental rate and cost boundary. A benchmark score has its own evaluation protocol and baselines.",
+      "The chat model reports 88.5 on MMLU and 75.9 on MMLU-Pro. The compute table reports 2.788 million H800 GPU hours for official pretraining, context extension and post-training. At two dollars an hour the estimate is $5.576 million. The report excludes earlier research runs and ablations from that amount.",
+      "Bars measure thousands of H800 GPU hours per official training stage in Table 1. Table 6 supplies the separate chat benchmark results.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "post-train"
       ],
       [
-        "Official pretraining accounts for 2,664 thousand H800 GPU hours.",
-        "Context extension adds 119 thousand H800 GPU hours afterward.",
-        "The reported post-training phase uses five thousand H800 GPU hours."
+        "Pretraining uses 2,664 thousand H800 GPU hours.",
+        "Context extension uses 119 thousand H800 GPU hours.",
+        "Post-training uses 5 thousand H800 GPU hours."
       ],
       5,
       "Table 1, with chat benchmark results in Table 6 on p. 31"
     ],
     [
       "Isolate the extra prediction objective with smaller runs",
-      "To see whether another target helps, the authors train model variants with and without the extra prediction module at smaller scales. Table 4 shows improvements on several tests, with much larger changes on some than others. The result supports the training choice while leaving the larger system’s gains distributed among several changes. The extra module can also be used for speculative drafting at inference.\n\nTo isolate the extra target, compare two models of the same scale using the same training data, with one trained without the supplemental prediction module. That is an ablation, an experiment that changes one component. The paper removes the extra module for the matched inference comparisons.\n\nThe later score difference can therefore reflect what was learned from the extra training loss, without requiring the test system to do that additional computation. The optional use of the module for speculative drafting is a separate inference design.",
-      "Training improvement and generation speed are measured separately. Keeping a speculative proposer is an optional use of the module.",
+      "At two smaller model scales, the authors train with or without the extra prediction module and remove it for the main benchmark comparison. Most of the displayed results improve by different amounts, and a result can fall. This is evidence about the training objective under those controls. The extra module can also be reused as a speculative draft predictor in a different serving configuration.",
+      "The ablation separates the training benefit from keeping the draft module at inference.",
       "fork",
       [
         "same recipe",
@@ -127,17 +127,17 @@
         "extra target"
       ],
       [
-        "Match the comparison models while changing the extra prediction objective.",
-        "The control learns from the usual next-token prediction target.",
-        "The experimental system trains against one additional future token as well."
+        "Choose a model scale with both controlled runs.",
+        "Compare the same benchmark with and without the extra objective.",
+        "Read the outcome under the reported inference configuration."
       ],
       26,
       "§4.5, Table 4"
     ]
   ],
   "aside": [
-    "Add training stages before estimating cost",
-    "2.664 million plus 0.119 million plus 0.005 million GPU hours gives 2.788 million. At the stated two dollars per hour this is 5.576 million dollars."
+    "Add the official training stages",
+    "The table gives 2.664M, 0.119M and 0.005M H800 GPU hours for the three stages. Add them to get 2.788M hours. Multiplying by the report’s assumed $2 per hour gives $5.576M."
   ],
   "evidence": [
     [
@@ -161,11 +161,11 @@
       "75.9"
     ]
   ],
-  "takeaway": "DeepSeek-V3 improves routed-model training with load-adjusted expert selection, an extra causal prediction target and communication-aware execution.",
+  "takeaway": "DeepSeek-V3 balances who gets the work without using that bonus to decide how much their answer counts. It also adds a farther-ahead word exercise during training.",
   "everyday": [
-    "How could a warehouse prevent two stations from clogging?",
-    "A dispatcher monitors station queues and favors an open station when two can handle a parcel.",
-    "Each station still does its own processing, while queue-aware dispatch spreads the workload."
+    "Could a depot route a parcel to an open station?",
+    "Two stations can process a parcel, but one already has enough packages for several workers.",
+    "The depot routes to the available eligible station while leaving the original handling requirements attached to the parcel."
   ],
   "tile": [
     "fork",
@@ -176,12 +176,12 @@
     ],
     [
       "Score stations for the parcel",
-      "Notice the growing backlog",
-      "Route to an eligible open desk"
+      "Check each station’s backlog",
+      "Choose an eligible open station"
     ]
   ],
   "check": [
-    "If a routing bias changes which expert wins, must it also change the weights used to combine the selected results?",
-    "No. V3 uses the bias for choosing the winners. It determines the mixing weights from the original affinities of the selected experts.\n\nA simple check is to increase a selected expert’s bias without changing which two experts win. The normalized output strengths from their original affinities will remain identical. Only a different selected set changes which raw affinities go into that calculation."
+    "If C is already selected, does a bigger availability bonus give its answer a larger share?",
+    "No. The bonus changes who is selected. The same selected pair keeps the same shares if their original matching scores stay fixed."
   ]
 }

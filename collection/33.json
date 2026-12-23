@@ -4,13 +4,13 @@
   "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
   "authors": "Benjamin Warner et al.",
   "concept": "Efficient bidirectional encoders",
-  "headline": "How can BERT read an entire manual?",
-  "intro": "A maintenance manual explains the symptom near the beginning and gives a replacement part in an appendix. ModernBERT reads the whole passage as an encoder, a model that turns each token into a contextual representation for jobs such as search.",
+  "headline": "How can an encoder read the appendix without computing on blank slots?",
+  "intro": "ModernBERT learns to read words in context. It can connect far-apart information in a manual, while avoiding work on slots that do not hold actual text.",
   "sections": [
     [
       "Give each word a representation from both sides",
-      "To create retrieval features for a search engine, encode the manual and the search query. A bidirectional encoder can use both earlier and later words when representing each position. In pretraining, the model’s initial stage of learning from text, some input words are hidden and the encoder predicts the original word. The same ability later helps distinguish a part number from an unrelated digit.\n\nSuppose a manual says “Replace [missing word] if the pressure drops” and later names the valve. During pretraining the encoder can use the instruction before the missing position and the clues after it. A decoder predicting the next word could only see the text written so far. ModernBERT learns a **representation**, a list of numbers for each piece of text, using its bidirectional view.\n\nFor search, you can feed it an unmasked query such as “stuck valve” and a manual containing “jammed valve.” The search system can compare their representations to find a match even when the strings differ. How you turn those representations into a ranking is a separate decision, explored later. The encoder supplies the contextual clues that make such a comparison possible.",
-      "The encoder supplies features for later classification or search. The paper uses a masked-word training objective, in contrast to the next-token task of a decoder.",
+      "Read ‘replace the [MASK] if the valve jams.’ The words before the blank tell you that it names a thing to replace. The words after it describe when. An encoder, a model built to produce useful descriptions of what it reads, can use both sides to guess the hidden word. That practice helps a search system later compare a manual with a question.",
+      "Clues on both sides can help recover one missing word.",
       "tokens",
       [
         "Symptom",
@@ -18,15 +18,15 @@
         "Clue after"
       ],
       [
-        "Read preceding terms that describe which kind of failure occurred.",
-        "Practice recovering the missing text from the rest of this input.",
-        "A later specification can help disambiguate an earlier reference or abbreviation."
+        "Start from the reported symptom.",
+        "Hide the part name the model has to guess.",
+        "Use the later words about the jam to help make that guess."
       ]
     ],
     [
       "Use local windows and reopen the whole manual",
-      "A global attention layer compares every position in a manual with every other position. Local attention restricts comparisons to a moving neighborhood, so most layers spend their time on nearby clues. ModernBERT uses global attention every third layer, with local layers in between. A distant appendix can affect the symptom representation during a global step.\n\nAn **attention layer** builds a new representation by finding relevant token positions and combining information from them. In a local layer, the word “valve” might compare itself only with nearby words such as “jammed” and “pressure.” It can use neighbors on both sides because this is an encoder. A global layer gives that same position permission to inspect the whole sequence, including an appendix with a part number far from the original symptom.\n\nThe next local layer reads those globally updated representations. A representation for “valve” can now carry a clue from the appendix even while the local layer only reads nearby positions. A long route therefore survives the change back to a short window. The existence of that route alone does not guarantee the model noticed the right part number.",
-      "Local layers can then refine that representation using nearby context. This layout preserves long-distance routes while concentrating many calculations on small windows.",
+      "Most words can learn plenty from neighbors. A layer is one processing pass the model makes. A layer using local attention compares each position with nearby positions only. A global layer can compare across the whole current manual and link a symptom to a part number in the appendix. In ModernBERT, global attention appears every third layer, so the local reads can make use of information passed along from those wider reads.",
+      "The schedule alternates a wide view with shorter ones.",
       "stack",
       [
         "Global read",
@@ -34,15 +34,15 @@
         "Local read"
       ],
       [
-        "A global layer connects distant parts of the same manual directly.",
-        "A local layer updates each representation using its immediate token neighbors.",
-        "Another local layer refines nearby clues before the next global pass."
+        "A wide pass can compare across this manual.",
+        "A nearby pass compares a smaller stretch.",
+        "Another nearby pass can use information already passed forward."
       ]
     ],
     [
       "Remove blanks before running the model",
-      "A four-token search query and a six-token query are often padded into two rows of six so they fit a rectangular tensor. ModernBERT removes the two blank tokens before embedding the batch. It concatenates the ten real tokens and keeps boundaries, so the two queries remain separate even though their tokens now sit next to each other in memory.\n\nA **batch** is a group of inputs processed together. Computers often prefer a rectangular grid of numbers, so shorter inputs can get placeholders at the end to reach a common row length. Padding makes the rows easy to organize but uses space and can make the model perform work on positions that contain no text.\n\nAfter dropping the empty slots, ModernBERT places the real tokens together in one buffer. It also records where each original row starts and ends. For the four-token query, stop attention at its fourth word, and restart the next query’s position counting at its own first piece. Think of the boundary as a divider that can be represented by offsets instead of a whole row of placeholder tokens. This is why concatenation preserves separate searches.",
-      "The attention kernel and positional encoding receive the sequence boundaries. Optional repadding happens after the encoder when a caller needs the original shape.",
+      "Call each piece of text a token. Give a four-token manual and a six-token manual equally long rows of six. Two slots in the first row are padding, meaning they stand for no text. Put the ten real pieces together instead of filling twelve slots. Keep each manual’s start and end recorded so a position in one cannot read the next manual.",
+      "Cut out blanks without losing the boundary between documents.",
       "filter",
       [
         "12 slots",
@@ -50,33 +50,33 @@
         "2 sequences"
       ],
       [
-        "A fixed-size batch places the shorter query alongside two padding slots.",
-        "Unpadding drops the empty placeholders before any token embedding is calculated.",
-        "Boundary information keeps the two packed queries from attending to each other."
+        "Start with 12 equal-length slots.",
+        "Pack the ten text pieces without the empty spaces.",
+        "The model still treats them as two separate documents."
       ]
     ],
     [
       "Tell global and local layers apart by scale",
-      "ModernBERT uses rotary positions, which rotate pairs of query and key entries by angles related to their positions. A base called theta determines the range of frequencies. The paper uses theta 160,000 for global attention and 10,000 for local attention, where each layer’s sliding window limits how far it looks. Layer normalization is placed before the attention and feedforward blocks.\n\nRotary position encoding, or **RoPE**, lets the similarity between two token positions depend on their separation. It turns pairs of entries in their lists at different rates. The larger theta used for the global layers changes those rates so the layer can handle its longer distances. The window governs which tokens can interact, independently of which rotation rates apply inside that window. **Layer normalization** adjusts the scale of a token’s feature values before the next transformation, making them easier to handle consistently during training.",
-      "The design combines several architectural changes. The global cadence is what creates direct paths to distant passages inside the full sequence.",
+      "Rotary position embeddings give query and key coordinates position-dependent turns. A larger theta changes the range of rotation frequencies. ModernBERT uses theta 160,000 for the global layers and 10,000 for the local layers, whose window limits the positions they can read. Layer normalization comes before attention and the feed-forward network.",
+      "Window eligibility and the positional frequency setting do different jobs.",
       "flow",
       [
-        "Position",
-        "Local scale",
-        "Global scale"
+        "Choose scope",
+        "RoPE base",
+        "Apply mask"
       ],
       [
-        "Turn query and key features using the positions of real input tokens.",
-        "Use the local layer’s RoPE scale for comparisons inside a sliding window.",
-        "Use the global layer’s larger scale when looking across the entire input."
+        "Pick the layer’s global or local scope.",
+        "Use its matching rotary frequency base.",
+        "Compute attention within the allowed mask."
       ],
       2,
       "§§2.1.1–2.1.2, alternating attention"
     ],
     [
       "Extend context late in pretraining",
-      "The authors first train on a mix of web text, code and other sources at shorter lengths. They extend positional capacity and continue training at 8,192 tokens for the long-context phase. Code-aware tokenization helps represent the kinds of strings used in programming, alongside ordinary words. A short-input encoder initialized from the same process can reuse much of what earlier training learned.\n\nTraining first on shorter sequences allows more tokens to pass through the early training stages without paying the costs of the full context every time. The length expansion stage then gives global attention actual examples that need farther-away positions. **Tokenization** is how the model chops a string into reusable pieces. Training on code and using code-aware pieces matters because a function name or a block of punctuation can otherwise be split inefficiently. These changes help produce an encoder usable on manuals, code or ordinary search text.",
-      "Part of the long phase uses longer documents. Positional capacity alone does not guarantee skill on text that exercises the whole length.",
+      "Most initial training uses sequences of up to 1,024 tokens. Once the model knows basic vocabulary and local context patterns, the extension phase increases the sequence length to 8,192 and continues updating at a lower learning rate. A final decay phase changes the data mix. Web text and code contribute different strings that the model’s tokenizer can represent.",
+      "The later work builds on shorter-context weights and adds sustained practice on longer inputs.",
       "route",
       [
         "Short data",
@@ -84,17 +84,17 @@
         "8,192 tokens"
       ],
       [
-        "Start by practicing on shorter input sequences drawn from a broad mixture.",
-        "Adjust position handling so the encoder can process a much longer span.",
-        "Continue training on sequences that exercise the new 8,192-token context."
+        "Learn general text patterns from shorter packed sequences.",
+        "Extend rotary settings and train on longer inputs.",
+        "Use a final decay schedule and higher-quality text mixture."
       ],
       4,
       "§2.2.3, context extension and decay"
     ],
     [
       "Measure the long-document throughput",
-      "The authors time synthetic sets of 8,192-token documents on a single RTX 4090. The paper reports 46,801 tokens per second for ModernBERT-large and 16,532 for GTE-en-MLM-large in its comparison. It lists 47,507 tokens per second for the smaller GTE-en-MLM-base. The authors also create variable-length sets to see when skipping blank positions has more room to help.\n\nThroughput is how many pieces of input the model processes per second. A benchmark where every manual fills the full window leaves little padding to remove. A benchmark mixing a short quick-start guide with an instruction book can leave large stretches of unused slots in a rectangular batch. When reading the results, look for whether a batch has fixed or variable lengths and whether the comparison uses the same class of hardware. Throughput does not directly measure the time for one specific user’s query.",
-      "These speeds apply to the reported benchmark and configurations. They compare encoder inference rates, and are distinct from retrieval quality.",
+      "The authors run fixed 8,192-token synthetic inputs on an RTX 4090. ModernBERT-large reaches 46,801 tokens/s and GTE-en-MLM-large with xFormers 16,532. The smaller GTE-en-MLM-base with xFormers reaches 47,507. The separate variable-length benchmarks expose the cost of padding when many rows are shorter than the maximum.",
+      "The measured condition fixes input length and hardware. Track model size alongside throughput.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "GTE Base"
       ],
       [
-        "ModernBERT-large processed 46,801 tokens per second on the long-document benchmark.",
-        "GTE-en-MLM-large processed 16,532 tokens per second in the authors’ comparison.",
-        "GTE-en-MLM-base processed 47,507 tokens per second on the reported test."
+        "ModernBERT-large processes 46,801 tokens per second.",
+        "GTE-en-MLM-large with xFormers processes 16,532 tokens per second.",
+        "GTE-en-MLM-base with xFormers processes 47,507 tokens per second."
       ],
       8,
       "§4.2, Table 2 discussion"
     ],
     [
       "Choose a retrieval representation to match the task",
-      "One retrieval setup compresses a whole manual into one vector and compares it with a query vector. Another stores many token vectors. It finds the best matching manual token for each query token, then adds the matches. That makes a rare part number easier to match explicitly, at the cost of a larger index and more search work.\n\nWith one vector per manual the index stores a compact summary, and retrieving candidates mainly compares that summary with the query vector. With many vectors per manual, a precise term such as a model number can have a very strong local match even if the rest of the manual discusses another topic. In the second design the system must store and search many more numbers. Choose the setup based on which kinds of misranked documents matter as well as the available memory.",
-      "The paper’s long-context results distinguish this multi-vector comparison from single-vector retrieval. Training on long retrieval examples also changes the single-vector benchmarks.",
+      "A single-vector retriever compresses a manual into one vector. A multi-vector system stores token features and finds each query token’s strongest match in the manual. A part number can then contribute a strong match even when most of the manual covers something else. The fine-grained match uses more stored vectors and comparisons.",
+      "The retrieval setup changes how the contextual token features become a ranking.",
       "fork",
       [
         "Manual",
@@ -127,19 +127,19 @@
         "Token vecs"
       ],
       [
-        "Start from the contextual representations of the tokens in the manual.",
-        "Compress the document into one vector for a compact search index.",
-        "Or keep token representations so each query token can find its strongest local match."
+        "A single vector summarizes the whole manual.",
+        "Multi-vector retrieval compares query terms with many document tokens.",
+        "Add the best matching scores to rank the manuals."
       ],
       6,
       "§3.1.3 and Table 1"
     ]
   ],
   "aside": [
-    "Count wasted input slots",
-    "Two queries with four and six tokens need 12 slots if both are padded to length six. The unpadded encoder sees ten real tokens. It keeps boundaries so removing padding never combines the two queries into one attention distribution."
+    "How much padding can two documents create?",
+    "A four-token and a six-token document occupy 12 slots after padding to a common length of six. Packing leaves 10 tokens and a boundary at offset four, so the two sequences stay distinct."
   ],
-  "takeaway": "ModernBERT combines bidirectional encoding with local and global attention, longer-context training and end-to-end unpadding.",
+  "takeaway": "ModernBERT sometimes reads across the whole document and otherwise looks nearby. It can keep two packed manuals separate even after removing blank slots.",
   "evidence": [
     [
       "Metric",
@@ -153,19 +153,19 @@
     ],
     [
       "Fixed long-input throughput",
-      "GTE-en-MLM-large on an RTX 4090",
+      "GTE-en-MLM-large on an RTX 4090 with xFormers",
       "16,532 tokens/s"
     ],
     [
       "Fixed long-input throughput",
-      "GTE-en-MLM-base on an RTX 4090",
+      "GTE-en-MLM-base on an RTX 4090 with xFormers",
       "47,507 tokens/s"
     ]
   ],
   "everyday": [
-    "How do you scan a long troubleshooting booklet?",
-    "Read each cluster of lines closely, sometimes jump to the appendix, and skip blank pages.",
-    "Close reading resembles local attention. The occasional jump resembles global attention, and skipping blanks resembles unpadding."
+    "How can mechanics skip blank pages while finding an appendix?",
+    "Two workers mark the beginning and end of each manual before putting their useful pages in one tray.",
+    "Each worker reads the nearby instructions, then looks up the part in that manual’s appendix without mixing the books."
   ],
   "tile": [
     "route",
@@ -175,13 +175,13 @@
       "Next page"
     ],
     [
-      "Read the lines close by",
-      "Check a distant clue",
-      "Skip empty pages"
+      "Read the nearby repair notes",
+      "Find the same manual’s appendix",
+      "Skip blank slots in the tray"
     ]
   ],
   "check": [
-    "If two manuals are concatenated after removing padding, why keep their boundaries?",
-    "Without a boundary-aware mask, one manual could attend to words in another unrelated manual. Unpadding only removes unused computation. It should preserve each document’s context.\n\nIf “valve” ends the first manual and “leak” begins the second, those tokens lie side by side in memory only because we packed the inputs. The boundary-aware mask prevents the first manual from being indexed as though the second supplied its context."
+    "Does moving one manual next to another let a word in the first read the other manual?",
+    "No. The recorded boundary tells each word which document it belongs to. Packing saves space without mixing their evidence."
   ]
 }

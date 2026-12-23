@@ -4,13 +4,13 @@
   "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
   "authors": "Guilherme Penedo et al.",
   "concept": "Web corpus curation",
-  "headline": "What should survive a web crawl?",
-  "intro": "A website about repairing a bicycle contains an explanation, a navigation bar, cookie boilerplate, and a printed copy of the same article. A language model would learn from whatever enters the training corpus. FineWeb asks which operations actually give a better training mixture when they are applied to many Common Crawl snapshots.\nImagine building a reading collection from years of the open web. One excellent repair guide can appear again and again, while a thousand unique pages might be little more than advertisements. FineWeb follows the decisions that turn an archive into training text and tests whether each choice helps under a specific learning setup.",
+  "headline": "Which parts of the web make good study material?",
+  "intro": "Our booklet had two pages. How do you make the same decisions for billions of saved web pages?",
   "sections": [
     [
-      "Extract the main text",
-      "A web crawl archives documents as pages. The archived HTML includes article paragraphs and signals about page layout, alongside menus and other site controls. FineWeb extracts text starting from the archived HTML using Trafilatura. For a bike repair article this might retain instructions about the chain while excluding links to the website’s privacy and account pages.\nOpen a bicycle repair page in your imagination. The human eye separates the paragraph beginning “remove the rear wheel” from a button for the cookie notice. On disk the page is a mixture of text and markup, the annotations that make it display and behave as a web page. A text extractor looks for the main content and discards many surrounding parts.\nThe cleaner output is then ready for other decisions, such as language filtering and duplicate detection. If the extraction step keeps a repeated menu, two unrelated pages on the same website could appear unusually similar. Changing what you extract changes what later stages think they are comparing.",
-      "The extraction step changes which tokens exist for the later filters to inspect.",
+      "Find the article inside the web page",
+      "Common Crawl periodically saves copies of the web. Each collection is a snapshot. Open one record from a web archive (WARC) file. Its page code, called HTML, contains both the article and directions for displaying the page. A program called Trafilatura tries to pull out just the readable article.",
+      "Look for the instructions a reader could actually use.",
       "flow",
       [
         "Raw HTML",
@@ -18,15 +18,15 @@
         "Plain text"
       ],
       [
-        "Archived pages contain document content alongside markup and repeated site chrome.",
-        "The extractor uses structural cues to identify the likely main text.",
-        "Cleaned text carries the procedural explanation onward to document filtering."
+        "The saved page includes menus and code.",
+        "Find the part that explains the repair.",
+        "Save the readable instructions."
       ]
     ],
     [
-      "Spot copies that survived extraction",
-      "A blog may repost the repair instructions with two lines changed. FineWeb uses approximate deduplication to catch similar text. One way to see it is to move a short window through the article and record the consecutive word groups. A copy preserves many groups even when a few lines differ. MinHash compresses each set into a comparison signature.\nTake the sentence “Turn the bicycle upside down before removing the chain.” Five-word windows begin with “Turn the bicycle upside down” and “the bicycle upside down before.” If someone edits the last word, many earlier windows still match. Exact whole-page comparison would miss that relationship, while a comparison of shared windows can detect it.\nMinHash calculates a smaller signature for the window set. For a chosen hash function, assign each window a repeatable number and save only the smallest number. When two documents share many windows, they have more chances to save the same smallest value. FineWeb uses many such hashes to make the comparison more informative.",
-      "Repeated sites and pages can change how often a model sees a passage or writing style.",
+      "Spot a copy after a small edit",
+      "Read “Turn the bicycle upside down before removing the chain.” Copy the first five words, then move one word along and copy “the bicycle upside down before.” Repeat to the end. Even if a repost changes one word, many of these short groups will still match.",
+      "Try comparing groups of five words. Most groups survive a small edit.",
       "merge",
       [
         "Bike site",
@@ -34,15 +34,15 @@
         "Near copies"
       ],
       [
-        "A window over the repair guide gathers short consecutive word groups.",
-        "The repost shares many of those groups despite changing its introduction.",
-        "Near-duplicate signatures make candidate copies practical to find at scale."
+        "Start with the repair guide.",
+        "Another site posts an edited copy.",
+        "Many matching groups give the copy away."
       ]
     ],
     [
-      "Treat each crawl as a collection",
-      "FineWeb deduplicates within each crawl snapshot. Imagine older repair articles are visited again in a recent crawl. A cross-snapshot algorithm could assign many recurring articles to one snapshot and leave mostly short-lived pages in others. A per-snapshot pass limits repetition within that crawl while allowing some version of the article to appear again in another period.\nA snapshot records a crawl from a particular period. Suppose a repair site appears in a January archive and a March archive. Within January, the same guide may appear at two URLs, and removing one reduces repetition in that period. Across January and March, the article could be kept only once, which forces the system to decide which snapshot receives it.\nThat decision affects more than counts. If the nearest surviving version is always taken from a newer crawl, older collections lose many stable guides but retain odd pages that never reappear. Evaluating trained models helps assess whether that new mixture is useful.",
-      "That choice intentionally leaves cross-snapshot copies. The authors compare which data mixture trains a more capable model.",
+      "Check for copies one month at a time",
+      "Removing copies is called deduplication. FineWeb does this separately within each snapshot. Two copies from January can become one. A March copy can still remain. Removing a repeated article across every month would change the mix of pages left in later months.",
+      "The count starts again each time the web is saved.",
       "stack",
       [
         "Older crawl",
@@ -50,15 +50,15 @@
         "Keep mix"
       ],
       [
-        "The older crawl includes repair instructions and that month’s fresh pages.",
-        "The newer crawl keeps a revived repair article and updated stories.",
-        "Each crawl is cleaned separately before its documents join the mixture."
+        "January has two copies.",
+        "March brings another copy.",
+        "One survives from January and one from March."
       ]
     ],
     [
       "Use downstream evaluation to choose filters",
-      "The authors trained comparison models to evaluate filtering decisions as a data ablation. For example, they tried global and per-snapshot deduplication and looked at how the kept pages and downstream scores changed. The article reports a drawback of global deduplication: snapshots that lost large amounts of content were left with a less useful mixture in their experiments.\nAn ablation is a comparison that changes a component and measures its effect. Train one model on an invented older archive after within-crawl deduplication, then another after globally assigning duplicates away from it. If the second model performs worse, inspect which documents vanished. In the actual FineWeb study, a slice of pages removed from an older crawl supported better performance than the surviving slice. That result challenges the assumption that deleting more copies always improves the data. It also depends on how duplicates were assigned and which model capabilities were tested.",
-      "The result depends on which duplicate is kept, how snapshots differ, and which capabilities are tested.",
+      "Which older pages disappear when global deduplication keeps newer copies? FineWeb trains small-model ablations on corpus slices and measures performance. In Figure 4, pages removed from the old 2013-48 snapshot gave a better training signal than pages retained there. A toy archive that keeps one persistent guide and five fleeting ads loses the guide from its older slice if its later copy stands for both. Counting fewer tokens is insufficient to tell which content the procedure removed.",
+      "The comparison is about specific snapshot composition and downstream tests, not a guarantee that retaining all repeats helps.",
       "fork",
       [
         "Web mixture",
@@ -66,17 +66,17 @@
         "Within date"
       ],
       [
-        "The raw set mixes persistent pages with newly published documents.",
-        "Cross-date deduplication shifts which types of documents remain per snapshot.",
-        "Within-date deduplication reduces copies while preserving more snapshot composition."
+        "The original mixture contains persistent and temporary pages.",
+        "Cross-date deduplication can remove persistent pages from an earlier slice.",
+        "Within-date deduplication preserves both categories in that slice."
       ],
       5,
       "§3.4, Figures 3 and 4"
     ],
     [
       "Scale one costly educational judgment",
-      "For FineWeb-Edu the team prompted Llama-3-70B-Instruct to assign education scores to a sample. They fit a cheaper model on top of frozen text embeddings to reproduce those judgments, rounding its output to an integer from zero to five. A score of at least three passed the selected filter. This kept about 1.3 trillion tokens from the full collection.\nA text embedding is a vector, a list of numbers representing a page for the scoring model. Frozen means the representation model’s learned parameters stay fixed while the team trains a smaller component to predict the teacher’s score. The teacher labels examples, the student scorer learns from those labels, and the cheaper scorer processes more of the corpus. Disagreement with an expert educator is still possible, even when the student agrees well with the teacher. A score threshold implements the annotator’s definition of usefulness and changes which language enters training.",
-      "Its validation F1 measures agreement with generated labels. That labels a particular operational definition of educational material.",
+      "Teach a large instruction model to judge a sample’s educational value on a 0–5 scale. FineWeb uses Llama-3-70B-Instruct for those labels, then trains a lower-cost scorer on frozen text embeddings to approximate them. Apply the student to the remaining text, round to an integer and keep scores at least three. About 1.3 trillion tokens pass. This scales a particular notion of educational content, and the student verification measures how much it agrees with the generated labels.",
+      "FineWeb-Edu is a filtered subset that implements this rubric.",
       "filter",
       [
         "Web page",
@@ -84,17 +84,17 @@
         "Keep ≥3"
       ],
       [
-        "A sampled page receives a judgment about its educational value.",
-        "Generated scores supervise an inexpensive embedding-based scoring model for all pages.",
-        "A threshold of three selects a narrower subset for training."
+        "A sample page receives a teacher score from zero to five.",
+        "The trained embedding-based student can score much more text.",
+        "Retain the pages whose rounded scores are at least three."
       ],
       8,
       "§4, FineWeb-Edu filtering"
     ],
     [
       "Compare equal training budgets",
-      "The authors trained 1.71 billion parameter models for 350 billion tokens to compare FineWeb-Edu and FineWeb under a matched token budget. On MMLU, the reported scores were about 37% and 33% respectively, a four point increase. The ARC multiple-choice reasoning benchmark rose from 46% to 57%. The improvements describe those models and benchmark choices.\nA token budget measures the amount of text consumed during training, in the tokenizer’s units. At a matched budget, a gain is harder to explain simply by one model reading more tokens. It could still reflect several features of the new mixture, such as fewer conversational fragments and more explanatory material. MMLU covers many subjects with scored multiple-choice questions. ARC here is the AI2 Reasoning Challenge, a science-question benchmark. A four-point MMLU gain can matter while a different test of dialogue or informal writing remains unchanged or moves the other way.",
-      "Filtering may favor textbook-like material and can change the balance with other tasks.",
+      "Train 1.71B-parameter models on 350 billion tokens from FineWeb or FineWeb-Edu using the paper’s comparison. Approximate MMLU scores are 33% and 37%. On the reported ARC multiple-choice test the scores move from 46% to 57%. Both runs see equal token budgets, so the educational filtering defines the mixture being compared, while the outcome depends on the model and benchmarks.",
+      "The bars show approximate MMLU outcomes under the stated comparison. Four-choice guessing is a reference, at 25%.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "4-way chance"
       ],
       [
-        "FineWeb yielded about thirty three percent on the reported MMLU run.",
-        "The education-focused subset yielded about thirty seven percent in that comparison.",
-        "Uniform guessing on four choices corresponds to a twenty five percent reference."
+        "FineWeb reaches roughly 33% on MMLU here.",
+        "FineWeb-Edu gives about 37% with the same token budget.",
+        "Uniform guesses among four choices give 25% in expectation."
       ],
       9,
       "§4, Figure 11"
     ],
     [
       "Audit a failure that survives the recipe",
-      "Documentation should tell a user what the filter targets and what it misses. A bicycle guide written as a long casual conversation may be valuable, yet get a low educational score if the labeler favors explicit instructional prose. A polished, confidently incorrect guide could pass. Score filters and deduplication can change the mix without verifying every passage.\nAn educational filter has no direct way to distinguish a bad repair recommendation from a good one if both look instructional. It may also remove some practical knowledge that only occurs in informal forums. A useful audit follows a page from archive through the extractor, duplicate filter and optional education filter. Note where the rejection occurred and what type of language was lost. The paper’s per-domain measurements help diagnose coverage at scale. A ranking for getting better exam scores might be a poor guide for a service intended to understand how people actually discuss repairs.",
-      "The dataset’s model training evaluation complements document checks. A corpus user still needs evaluation tailored to their goal.",
+      "One repair discussion uses fragments, side comments and shorthand but still offers the correct trick. A polished manual could contain an incorrect explanation. The teacher-student filter can score the first below threshold and the second above it. Compare held-out performance on language close to each domain, and inspect the filtered pages for overlooked languages, communities and writing styles. An aggregate benchmark gain cannot show what was lost in every part of the mixture.",
+      "The document score tests an annotation rubric and supplies no factual guarantee.",
       "fork",
       [
         "Teach a task",
@@ -127,9 +127,9 @@
         "High score"
       ],
       [
-        "Two guides can explain the same task in different styles.",
-        "A useful conversational explanation may fail the chosen educational rubric.",
-        "A well-formatted page may pass while containing errors or omissions."
+        "The underlying repair lesson may appear in either style.",
+        "Useful conversational text can fall below the educational cutoff.",
+        "A high score can coexist with a factual error."
       ],
       9,
       "§4, Domain fit"
@@ -137,9 +137,9 @@
   ],
   "aside": [
     "Why compare signatures?",
-    "If two toy documents share eight short word windows out of ten distinct windows in their union, their overlap is 0.8. A short randomized signature makes strong overlap easier to look for across many documents."
+    "With eight shared windows in a union of ten, Jaccard similarity is 0.8. Each MinHash match has probability 0.8 under the idealized calculation. Matching bands of several such signatures helps find pages worth comparing."
   ],
-  "takeaway": "FineWeb demonstrates a reproducible extraction, filtering, and deduplication recipe and measures what happens when that recipe prioritizes educational text.",
+  "takeaway": "Choosing pages changes what a program gets to practise, even when it spends just as long reading.",
   "evidence": [
     [
       "Metric",
@@ -168,9 +168,9 @@
     ]
   ],
   "everyday": [
-    "How would you archive a repair forum?",
-    "Years of archived forum pages contain copied tutorials, site menus, and newly written advice.",
-    "Clean the menus first, reduce copies within each year, then check whether the remaining advice covers useful repairs."
+    "What would you keep from a repair forum archive?",
+    "A repair guide appears several times in one archive and again months later. Many posts also copy the forum menus.",
+    "Remove the navigation, cut repeated pages within each period and inspect which kinds of repair advice survive the final filter."
   ],
   "tile": [
     "filter",
@@ -180,13 +180,13 @@
       "Sample"
     ],
     [
-      "Collect several years of posts",
-      "Remove clutter and near copies",
-      "Check coverage of useful advice"
+      "Find the repair article",
+      "Merge copies within each crawl",
+      "Sample the retained advice"
     ]
   ],
   "check": [
-    "Why could a stricter educational threshold hurt a different benchmark?",
-    "It raises agreement with one definition of educational writing and removes other language the model might need, such as dialogue or ordinary narratives.\nA stricter cutoff can overrepresent textbooks and remove conversations, personal stories, or practical advice written informally. For a benchmark based on realistic repair forum questions, that lost style may be part of the necessary training signal. Compare candidate thresholds on that intended task as well as the original educational benchmarks."
+    "Why give both programs the same amount to read?",
+    "If one read twice as much, a better score could come from extra practice. Equal amounts make it easier to compare the page choices."
   ]
 }

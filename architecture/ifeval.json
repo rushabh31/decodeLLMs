@@ -1,0 +1,24 @@
+{
+  "title": "Did this library notice pass both checks?",
+  "kind": "fork",
+  "labels": [
+    "Draft notice",
+    "Count bullets",
+    "Check ending",
+    "Full prompt"
+  ],
+  "details": [
+    "4 bullets · right end",
+    "Needs 3 → fail",
+    "Last line matches",
+    "1 of 2 → fail"
+  ],
+  "caption": "Invented notice with one passing condition. Prompt accuracy requires the entire bundle, while instruction accuracy counts each condition separately.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 2
+}

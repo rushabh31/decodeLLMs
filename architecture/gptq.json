@@ -1,0 +1,24 @@
+{
+  "title": "How does rounding one weight change the next?",
+  "kind": "chain",
+  "labels": [
+    "Calibration input",
+    "Round first weight",
+    "Correct next term",
+    "Compare output"
+  ],
+  "details": [
+    "Input [1, 1]",
+    "1.4 → 1.0",
+    "0.6 → 1.0",
+    "1.6 → original 2.0"
+  ],
+  "caption": "The single invented example shows the compensation direction. GPTQ chooses actual updates from all calibration columns and fixes rounded weights as it goes.",
+  "steps": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "page": 4
+}

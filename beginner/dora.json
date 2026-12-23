@@ -1,0 +1,22 @@
+{
+  "why": "An easy way to adapt a model should change enough to help on the new task without having to relearn everything. DoRA asks whether separating strength from direction makes a small update more useful.",
+  "start": "A stage light reaches a singer near the edge of the stage. You need either to move the bright spot to the drummer or make the singer’s spot brighter.",
+  "change": "Keep the light aimed at the singer and turn the brightness dial up. Now return to its first brightness and turn the light toward the drummer. You have changed the strength and the direction separately.",
+  "idea": "DoRA gives an adapting model separate ways to change the length and the direction of a set of numbers. The length is called its magnitude. Describing both parts lets the method change one without requiring the same change in the other.",
+  "question": "If you keep the light aimed at the singer and double its brightness, where does the bright spot move?",
+  "answer": "It stays in the same place. You changed its strength while keeping the direction fixed.",
+  "visual": [
+    "Light on the singer",
+    "Brighter, same spot",
+    "Aim at the drummer"
+  ],
+  "finding": "The authors gave each group of learned numbers its own strength and used a compact update to change the direction. On their tested reasoning tasks, an adapted 7-billion-setting LLaMA model scored 78.4% with DoRA versus 74.7% with LoRA at nearly the same number of adjustable settings.",
+  "limit": "That advantage came from particular tasks and model settings. The two-number arrow only shows what this adjustment can do, not how much it helps another task.",
+  "evidence": "paper-3",
+  "cues": [
+    "Trace the arrow from zero to [3, 4].",
+    "Which change turns the arrow?",
+    "Find where direction and length meet.",
+    "Change length without turning the arrow."
+  ]
+}

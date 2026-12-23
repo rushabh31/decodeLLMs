@@ -1,8 +1,8 @@
 export default {
-  heading:'Try closing the volunteer rota early',
-  text:"In this invented trace, the model proposes Mia for Tuesday, notices a clash, then switches to Jo. Select how far the thinking section is allowed to go before the reply starts.\n\nLook at the three cards before and after the conflict enters the prefix. At one step, Mia is the only proposal the final reply can reuse from the work. At two steps, the note about her clash is visible, but Jo’s availability has not arrived. Make a prediction before revealing the third step.",
+  heading:"Which note has reached the answer?",
+  text:"Set the number of working steps allowed for the volunteer rota. At one step the notes name Mia. At two, they mention her class. At three, Jo is available as the replacement. At each stop, look at what the final reply has to work with.",
   figure:{
-    label:'Working steps allowed',alt:'As more steps enter the thinking prefix, a conflict becomes visible and the proposed assignment changes.',note:'Illustrative steps represent amounts of text. The report’s actual budget is measured in generated tokens.',
+    label:'Working steps allowed',alt:"The prefix reveals a tentative assignment, then its clash and replacement as more work is allowed.",note:"The report budgets generated tokens. The cards are illustrative writing steps.",
     min:0,max:3,step:1,value:2,h:255,
     draw(v,{text,tag,flow,line}){
       const labels=['Mia is free','Mia has a clash','Jo can cover'];
@@ -16,5 +16,5 @@ export default {
     },
     readout(v){return ['The reply starts without a written work trace.','The prefix contains the first tentative assignment.','The prefix now contains the clash, but no replacement.','The prefix contains the correction to Jo.'][v];}
   },
-  after:"Closing the thinking section changes what the model has already written when it starts the reply. The outcome from a real model can vary even with a fixed budget.\n\nA model might still infer Jo’s availability from the original question after a two-step cutoff. The diagram illustrates which notes it has explicitly written, while its final reply can also draw on the original information supplied by the user."
+  after:"Three steps let the example write down Jo. At two steps the model still receives the original schedule. The difference is what it has managed to put in its own notes before answering."
 };

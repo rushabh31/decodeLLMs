@@ -7,289 +7,289 @@ import './graphics.js'
 export const examples = {
   ...Object.fromEntries([...newGuides].map(([id,g])=>[id,g.everyday])),
   attention: [
-    'Whose tail is it?',
-    '“The cat chased its tail.” To picture the scene, you have to connect “its” to a word you already read. Which one gives you the best clue?',
-    'In this example, “cat” gets 70% of the attention. That gives it more say in how the model reads “its”. That percentage describes one clue’s share in the mix. The model could still get the meaning wrong.'
+    'Which word helps you picture “its”?',
+    'Read “The cat chased its tail.” Pause on “its” and imagine distributing ten counters among possible clues. In this toy attention head, seven land on “cat.”',
+    'Multiply the cat’s value by 0.70 before adding the other contributions. The other clues still contribute three counters between them. Another head could distribute the same ten counters differently, and this split alone can’t tell us whether the final prediction is right.'
   ],
   diffusion: [
-    'Could you draw a fox from static?',
-    'Imagine practicing on hundreds of fox drawings. Each time, someone adds a different amount of speckled noise and asks you to spot the speckles.',
-    'After practice, start with pure static. Make a small correction, look again and repeat. A new fox can take shape even though there was never a picture hidden under the dots.'
+    'What’s hiding in the static?',
+    'A student practices on fox sketches. You scatter speckles across each sketch, then ask the student to estimate the speckles you added. For the last exercise, hand over a square made entirely of random dots.',
+    'There’s no original fox to uncover this time. Each estimate guides a small change to the noisy square. Feed that new square back in and repeat. A different starting square can produce a different fox.'
   ],
   forest: [
-    'Would you keep this apple?',
-    'Three fruit sorters inspect the same apple. One checks the color, another notices a bruise and the third checks how firm it feels. Two say keep it. One says toss it.',
-    'The apple stays. Each tree in a random forest learns its own set of questions from a different sample of past cases. Taking a vote can keep one misleading clue from deciding the whole case.'
+    'Which bin gets the apple?',
+    'Your apple feels firm, has speckles and weighs enough to pass inspection. Give the three sorters one vote each. The first keeps it. The second rejects it. What must the third vote for the apple to stay?',
+    'Weight breaks the tie in favor of keeping it. A forest trains its trees on different samples and offers different choices at splits. If every sorter relied on the same misleading clue, adding more votes would do little good.'
   ],
   rag: [
-    'Which planet has a moon with methane lakes?',
-    'One page in a library says methane lakes exist on Titan. Another says Titan is a moon of Saturn. You need both pages to answer the question.',
-    'The search finds the pages. The writer uses them to answer “Saturn.” That division of work is the idea behind RAG. If the search misses the second page, the writer loses a key piece of evidence.'
+    'Which moon has methane lakes, and which planet does it orbit?',
+    'One library page places methane lakes on Titan. Close the book there. You have a moon’s name, but the question asks for a planet. What would a second page need to tell you?',
+    'Titan orbits Saturn. Search supplied the passages and the writer had to connect them. Remove the second page and “Saturn” loses its support in this pair, even if the writer happens to guess correctly.'
   ],
   yolo: [
-    'Can you spot the bike and the tree at once?',
-    'Lay a clear grid over a street photo. Ask each square to report any object whose center falls inside it, even if the object stretches across several squares.',
-    'One square reports a bike and another reports a tree. Each also estimates a box around the whole object. The original YOLO makes these predictions together in one look at the photo.'
+    'Which square gets a bicycle that crosses several squares?',
+    'Draw a grid over a photo of a bike beside a tree. Mark each object’s center. The square under the bicycle’s center has to describe the whole bicycle, including the wheels outside its borders.',
+    'The tree’s center can give another square a different job. Original YOLO processes the whole picture in one pass, so the grid divides responsibility while the predicted boxes can cross grid lines.'
   ],
   ppo: [
-    'How much should one good catch change your game?',
-    'A cart moves right 40 times in 100 tries. Going right helps it catch a parcel. Should it now go right 52 times out of 100?',
-    'In this example the training rule stops giving extra credit for this success after 48. The cart can still go above 48. The limit controls how strongly one lucky catch pushes the next change.'
+    'Would one good catch justify a jump to 52%?',
+    'At the same spot, a cart used to nudge right with probability 40%. One nudge paid off. A proposed rule raises that probability to 52%. Divide 52 by 40 to see how much more likely the move becomes.',
+    'A ratio of 1.30 passes the example’s 1.20 threshold. For this successful move, the reward in the objective stops improving at 40% × 1.20 = 48%. The new policy can still reach 52% because other examples shape the update too.'
   ],
   shannon: [
-    'How can a weather station send shorter reports?',
-    'Suppose half the days are sunny. Give sunshine the one-tap code 0. Start all the other reports with 1, then use more taps to tell rain from snow.',
-    'The most common report now takes the least time. A rare storm can cost three taps and the station still saves time on average. The same idea helps compress everyday messages.'
+    'How many taps should sunshine cost?',
+    'At this weather station half the reports are sunny. Reserve 0 for sunshine. Start every other forecast with 1 and use later taps to distinguish cloud, rain and snow.',
+    'On half the days the receiver can stop after a single tap. A rare report can cost three taps and still leave the average below two if cloudy days also occur. Frequency determines how much the station saves.'
   ],
   backprop: [
-    'Which knob should you turn?',
-    'A sound mixer sends a singer’s voice through several volume knobs. The final recording is too quiet. Turning every knob up by the same amount might make the next recording much too loud.',
-    'Work backward from the shortfall. Estimate how much a tiny turn of each knob would change the final error. Backpropagation calculates those sensitivities so the learning rule can choose the adjustments.'
+    'How far should you turn each volume knob?',
+    'A singer sounds too quiet in the final mix. Several knobs lie between the microphone and the recording. A tiny turn of one can have a larger effect than a full turn of another.',
+    'Start at the recording error and trace how strongly it responds to each knob along the path. Backpropagation computes those sensitivities. The learning rule uses them to decide how far to turn each knob.'
   ],
   svm: [
-    'Where would you paint a dividing line?',
-    'Two teams leave their bags on a gym floor. You can draw several straight lines between the teams without touching a bag. Tomorrow the bags may shift a little.',
-    'Choose the line with the widest empty strip on both sides. The bags closest to that strip determine where it fits. Those boundary cases are the support vectors.'
+    'Where can the teams leave room to move?',
+    'Two teams leave their bags on opposite sides of a gym. Several chalk lines could separate them today. Tomorrow someone might nudge a bag. Which line gives both teams the most clearance?',
+    'Slide the line until the nearest bags leave the widest possible empty strip. Those bags are the support vectors in this separable example. Moving a bag far behind them may leave the line untouched.'
   ],
   xgboost: [
-    'Why did the delivery estimate change twice?',
-    'Your usual trip takes 20 minutes. Past deliveries suggest adding three minutes for the bridge. At this quiet hour, trips that cross the bridge still arrive one minute earlier than that estimate.',
-    'The revised estimate is 22 minutes. Each new tree learns a correction to the mistakes left by the previous estimate. The corrections add up in order.'
+    'What time should the driver promise?',
+    'Start with the usual 20 minutes. Bridge trips tend to run three minutes late. After including that delay, quiet-hour trips on this route arrive one minute early.',
+    'The revised estimate is 20 + 3 − 1 = 22 minutes. The second tree corrects a mistake that remains after the first. Applying a second bridge correction alone would count the delay twice.'
   ],
   bert: [
-    'What word did the rain wash away?',
-    'A wet sign reads “The river ___ was covered in water.” The words before the gap tell you the setting. The words after it help you decide what could be covered.',
-    '“Bank” fits. BERT practices by hiding words in complete sentences and using clues on both sides to predict them. That practice helps it interpret new sentences later.'
+    'What word disappeared from the sign?',
+    'Rain has erased one word from “The river ___ was covered in water.” Cover the second half too. Now uncover it. Which clue tells you what could be submerged?',
+    '“Bank” fits both sides. During masked language training BERT can use the surrounding words on either side of a selected position. The rest of the sentence helps distinguish a riverbank from other meanings of bank.'
   ],
   word2vec: [
-    'Could you learn two words without a dictionary?',
-    'You keep hearing “feed the dog” and “feed the cat”, then “the dog sleeps” and “the cat sleeps.” Even without seeing either animal, you can guess the words often fill similar roles.',
-    'A model that practices predicting nearby words can give “dog” and “cat” similar positions on its word map. Nearby positions suggest similar uses, even when the words mean different things.'
+    'Could you group two animals by the verbs around them?',
+    'You hear “feed the dog” and “feed the cat.” Later you hear that dogs and cats both chase things and both sleep. Would you put the two words near one another before seeing either animal?',
+    'Predicting nearby words gives both rows similar training signals. “Dog” and “cat” can end up close on the word map because their uses overlap. They still name different animals.'
   ],
   glove: [
-    'Why does “solid” help distinguish ice from steam?',
-    'In a small cookbook, “solid” appears near “ice” eight times and near “steam” twice. A word like “water” might appear near both just as often.',
-    'Those counts give “solid” a four-to-one tilt toward ice. GloVe learns a word map from many such tallies. It compresses very large counts so the busiest words do not drown out the rest.'
+    'Which word tells ice and steam apart?',
+    'Give ice and steam equal numbers of context observations in a toy cookbook. “Solid” appears near ice eight times and near steam twice. Suppose “water” occurs beside both equally often. Which clue would you keep?',
+    '“Solid” has a four-to-one count advantage for ice. GloVe learns from many such counts together. Taking logarithms compresses the range so very common pairs don’t set the scale of every comparison.'
   ],
   elmo: [
-    'What does “play” mean tonight?',
-    '“We saw a great play at the ballpark.” Now replace “ballpark” with “theater.” The letters in “play” stay the same, but you probably picture a very different event.',
-    'ELMo reads the surrounding sentence before describing a word. The same word can therefore get a different set of numbers in each sentence, giving the next program a clue about its meaning.'
+    'Are we watching a game or a show?',
+    '“We saw a great play at the ballpark.” Swap only the last word for “theater.” Notice how late the clue arrives, several words after “play.”',
+    'ELMo can carry that clue backward from the end of the sentence. A program reading its output gets different numbers for the same spelling in the two settings.'
   ],
   lora: [
-    'Can you customize a cookbook without reprinting it?',
-    'A school kitchen owns a thick cookbook. To adapt it for larger groups, the cook keeps the book intact and adds two small tables. One groups recipes by type. The other gives portion adjustments for each type.',
-    'Together the tables change many recipes without a separate edit for every page. LoRA learns two small tables of numbers whose product adjusts a much larger table of model weights. The original weights stay fixed.'
+    'How would a school adapt a whole cookbook?',
+    'Keep each printed recipe intact. Make one small table connecting recipes to groups and another describing portion changes for each group. Look up the recipe’s group in the first table, then find that group’s adjustment in the second.',
+    'A single group change can affect many recipes. LoRA trains two small matrices whose product adjusts a larger weight matrix. The original entries stay fixed while the two smaller tables learn together.'
   ],
   gpt3: [
-    'What belongs after “fox”?',
-    'A friend writes “sun → soleil” and “cat → chat”, then hands you the card with “fox →” on the next line. You can infer the task without being told to translate into French.',
-    'If you already know the word, you can write “renard.” GPT-3 can use examples in the current prompt to pick up a pattern this way. The examples guide this answer without changing the model’s stored weights.'
+    'What job does the card give you?',
+    'The card reads “sun → soleil” and “cat → chat.” The third line says “fox →”. Nobody has written an instruction. What language would you choose?',
+    'The examples suggest French. If you already know the word, “renard” completes the pattern. GPT-3 can use examples in a prompt to choose a task while its stored weights stay fixed.'
   ],
   gpt2: [
-    'How does a phone finish a sentence?',
-    'Type “The sky is” and pause. The keyboard might suggest “blue.” Accept it and the next suggestion now depends on “The sky is blue.”',
-    'GPT-2 also extends a passage one piece at a time. Once it chooses a piece, that choice becomes part of the input for the next prediction. Choosing “dark” instead can send the rest of the sentence in a different direction.'
+    'What changes when you tap a suggestion?',
+    'Type “The sky is” on your phone. Accept “blue” and read the next suggestions. Go back, choose “dark” and check them again.',
+    'GPT-2 adds each chosen piece to the passage. The next prediction gets to use that choice, so one word can change how the rest of a sentence unfolds.'
   ],
   cot: [
-    'How many cupcakes should you pack?',
-    'Three boxes hold four cupcakes each. There are two more on the counter. Before giving the total, write down how many are already in boxes.',
-    'Three times four gives 12. Adding the two loose cupcakes gives 14. Showing a model examples with intermediate steps can help it tackle similar problems. You can still check each step for mistakes.'
+    'How many cupcakes are ready to pack?',
+    'Three boxes hold four cupcakes apiece. Two loose cupcakes sit on the counter. Write the boxed count on one line and the full count on the next.',
+    'First 3 × 4 = 12, then 12 + 2 = 14. Showing worked steps in a prompt can help a model carry the method to a similar problem. Check both lines against the new quantities.'
   ],
   react: [
-    'What happens when the library shelf is empty?',
-    'You want a travel guide. The catalog points you to shelf six, but the book is gone. A note on the shelf says new editions are on display downstairs.',
-    'The empty shelf changes your plan. ReAct alternates deciding what to do, taking an action and reading the result. Each observation can change the next action, just as the note sends you downstairs.'
+    'What would send you downstairs for a book?',
+    'The catalog says your travel guide is on shelf six. You find an empty space and a note directing readers to a display of new editions downstairs.',
+    'ReAct alternates planning, acting and inspecting what comes back. A new observation can redirect the next action, much as the note changes where you look.'
   ],
   dpo: [
-    'Which help-desk reply would you rather receive?',
-    'Two replies explain how to return a parcel. Reply A gives the address and deadline. Reply B says to check the website. A reviewer picks A.',
-    'Training makes A more likely relative to B, using the original model’s preferences as a starting point. With many such choices, the model can learn what people find helpful without anyone assigning each reply a score.'
+    'Which reply gets the parcel back on time?',
+    'A customer needs to return a parcel. A gives the address and deadline. B sends the reader back to the website. A reviewer chooses A without giving either reply a numerical grade.',
+    'Training favors A relative to B compared with the starting model. Repeating that comparison over many pairs can teach the model which details readers find useful.'
   ],
   flamingo: [
-    'What fills the gap under a photo?',
-    'A child’s picture book shows a yellow animal on a branch. The caption begins “I see a …”. The words alone could lead to hundreds of endings.',
-    'The beak and wings make “bird” a good choice. Flamingo lets a language model consult visual clues as it reads, so an earlier picture can influence the next word.'
+    'Which word belongs below the picture?',
+    'Read “I see a …” with the page covered. Then reveal a yellow animal perched on a branch. A beak and a pair of wings narrow the choices to a natural ending, “bird.”',
+    'Flamingo gives the language model a way to consult earlier pictures while choosing the next piece of text.'
   ],
   illustrated: [
-    'Why ask two readers about the same word?',
-    'In “Maya picked up her bag”, one reader might look for who “her” refers to. Another might look at what belongs to that person. Each writes a short note.',
-    'Imagine clipping the notes together, then writing one summary. A Transformer’s attention heads also contribute separate sets of numbers. It joins and mixes them into one description. The heads learn which clues to use.'
+    'What can two readers tell you about “her”?',
+    'In “Maya picked up her bag,” one reader links “her” to Maya. Another points out the bag she owns. Put both notes together and write one account of the word.',
+    'Attention heads supply separate sets of numbers. A Transformer joins and mixes them into one description. The model learns what each head attends to.'
   ],
   resnet: [
-    'Would you rewrite the whole shopping list?',
-    'You already wrote down five apples. Two more guests call. Instead of starting a fresh list, you keep the original five and add a note for two more.',
-    'The result is seven. A residual block gives the original signal a shortcut and learns what to add to it. When nothing needs to change, the extra part can simply contribute zero.'
+    'How many apples go on the new list?',
+    'The shopping list says five apples. Two guests call, so you pencil “+2” beside the original entry. What would you write if the first count were already right?',
+    'The shortcut carries five, the extra note adds two and the total is seven. A residual block learns the adjustment. A zero adjustment lets the original five through unchanged at the addition.'
   ],
   gan: [
-    'Could a handwriting game teach someone to draw?',
-    'One player invents handwritten sevens. Another sees a mix of real and invented digits and tries to tell them apart. At first, an awkward angle gives the imitations away.',
-    'The judge learns to spot better clues. The artist learns from the judge’s reactions and changes the next batch. In a GAN, two networks practice those competing jobs together.'
+    'How does a judge teach an artist to draw a seven?',
+    'Mix a beginner’s invented sevens with real handwriting. A judge spots the imitations by an awkward angle. The artist changes that angle for the next round.',
+    'The old clue becomes less useful, so the judge looks for another difference. A GAN trains two networks in this competition. Feedback from one changes the examples the other will see next.'
   ],
   nerf: [
-    'What would the mug look like from the other side?',
-    'You photograph a mug from several seats around a table. A friend asks for the view from a seat between two of them. You never took that exact picture.',
-    'For each spot in the new picture, imagine looking along a thin line from that seat. NeRF estimates the colors along the line and how much each point blocks the view. Combining them gives the color at that spot.'
+    'Can you see the mug from an empty chair?',
+    'You photographed a mug from several chairs. A friend wants the view from a seat between two of them. Pick a single pixel in that missing photograph and trace a line out from the empty seat.',
+    'NeRF estimates colors and how strongly points along that line block what lies behind them. Blending gives one pixel. Repeating that calculation fills in the new view.'
   ],
   vit: [
-    'Can you recognize a bird from puzzle pieces?',
-    'Cut a photograph into equal squares. One square shows a beak. Another shows a piece of a wing. Keep the position of each piece so you know how they fit together.',
-    'A Vision Transformer turns each square into a short list of numbers and adds a clue about its location. Pieces can then share information, letting a distant wing help make sense of the beak.'
+    'How does a beak find a wing?',
+    'Cut a bird photo into squares. The beak lands near one edge and a wing near the other. Number the squares before mixing them up. What information will help put the bird back together?',
+    'A Vision Transformer turns each patch into numbers and adds a position cue. Attention lets the square with the beak use evidence from a distant wing, even when the two squares share no edge.'
   ],
   vae: [
-    'Why do two handwritten zeros look different?',
-    'You need to describe a handwritten zero to a friend. You could say roughly how wide it is and how far it leans. Your friend chooses values near those estimates and draws a slightly different zero.',
-    'A variational autoencoder learns a range of likely descriptions for an example. It picks one point in that range and turns the point back into a drawing. The useful features are learned from the examples.'
+    'How would you describe a zero to a friend?',
+    'Give a rough width and tilt for a handwritten zero. Ask a friend to choose nearby values and draw it twice. Both marks can look like zeros without matching stroke for stroke.',
+    'A variational autoencoder learns a distribution of possible descriptions for an example. Its decoder turns a sampled point into a drawing. The model learns its own features, which may mix width, tilt and other traits.'
   ],
   clip: [
-    'Which caption belongs in the photo album?',
-    'A vacation picture shows a white sail above blue water. Someone offers two labels, “a car” and “a boat.” You compare what each phrase suggests with what you see.',
-    'CLIP learns from pictures paired with text. It gives the picture and each label a numerical description that can be compared. Here, the description for “a boat” lands closer to the picture.'
+    'Which caption would you put under the sail?',
+    'A white sail stands out against blue water. Two album labels say “a car” and “a boat.” Suppose you could compare each label with the same picture on one scale.',
+    'CLIP learns to align pictures with paired text. The picture and the two labels each become a vector. In this example “a boat” points closer to the picture’s direction and wins the comparison.'
   ],
   latent: [
-    'Why start a mural with a small sketch?',
-    'Moving a mountain a little to the left takes seconds on a sketch and hours on a wall. A small working space can make repeated changes much cheaper.',
-    'Latent diffusion makes repeated noise-removal steps on a compact set of picture features. A decoder turns that result into pixels at the end. The small grid stores patterns the model has learned to recognize.'
+    'Where would you move the mountain?',
+    'A mural’s mountain needs to shift left. Repainting the wall after every suggestion takes hours. On a working sketch you can try several positions before committing to one.',
+    'Latent diffusion makes repeated corrections on a compact grid of learned image features. A decoder turns that grid into pixels at the end. The sketch analogy captures where the work happens.'
   ],
   alexnet: [
-    'How do little lines turn into a landscape?',
-    'Look through a tiny square cut out of a postcard. At one spot you see a slanting edge. Farther along, two slants meet in a peak. Several peaks form a ridge.',
-    'AlexNet learns small pattern detectors that scan many places in an image. Later layers combine their responses to recognize larger shapes. Together those clues can help the model choose a label for the whole scene.'
+    'What can a tiny window tell you about a mountain?',
+    'Slide a cutout over a postcard. One patch shows a slant. Two slants meet in a peak. Farther along, a line of similar peaks suggests a ridge.',
+    'AlexNet reuses small filters at many positions. Later layers combine the responses over larger regions, giving the classifier evidence about the scene as a whole.'
   ],
   hog: [
-    'Can you recognize a walker in a silhouette?',
-    'Imagine a person wearing a different shirt every day. The colors change, but the outline still has upright sides, sloping shoulders and angled legs.',
-    'Divide the image into small areas and tally the directions in which brightness changes most sharply. Keeping those tallies in their original positions gives a detector a useful description of the person’s shape.'
+    'How do you spot the same walker in a new shirt?',
+    'Ignore the shirt color and follow the slant of the shoulders, the upright torso and the angles of the legs. Which features of the silhouette survive the change of clothes?',
+    'A detector can tally the directions of sharp brightness changes in each small region. Keeping the tallies in place preserves clues to the person’s shape.'
   ],
   'faster-rcnn': [
-    'Where should you look for the sun?',
-    'In a crowded landscape photo, you first circle a few promising spots. Then you inspect each circle, decide what is inside it and tighten the outline around the object.',
-    'Faster R-CNN does both jobs using the same set of image clues. One part suggests regions worth inspecting. The next identifies the objects and adjusts their boxes.'
+    'Where would you look for the sun?',
+    'Study a busy landscape. Circle the bright patches first. Inspect each one, pick out the sun and tighten the circle around it.',
+    'Faster R-CNN uses one set of visual clues twice. A proposal network picks regions worth a look. A second stage identifies objects and refines the boxes.'
   ],
   dqn: [
-    'Which turn should the delivery robot take?',
-    'One corridor has a small prize right away. The other takes longer but leads to a much bigger prize. From past trips the robot estimates the two turns are worth two and eight points overall.',
-    'On a trip where it follows its best estimate, the robot picks eight. A deep Q-network learns to score each available move by what it could earn over the rest of the trip, with less weight on distant rewards.'
+    'Would you pass up the nearer prize?',
+    'A delivery robot must turn now. One route offers a small prize immediately. A longer route leads to a larger one. Earlier trips put the two turns at two and eight points after accounting for delay.',
+    'Following its current best estimate sends the robot toward eight. A deep Q-network scores the future return of each possible move, giving distant rewards less weight.'
   ],
   dreamer: [
-    'Can a robot practice without moving?',
-    'A robot has made a few trips through a kitchen. Before trying another, it imagines rolling forward, turning and stopping near a mug. It also imagines what could happen if it turns too soon.',
-    'Dreamer learns to predict how situations change. It uses imagined trips and their predicted rewards to improve the choices it makes on real trips. Mistakes in its predictions can also mislead it.'
+    'Can the robot rehearse a turn while parked?',
+    'After a few real trips through the kitchen, the robot predicts what would happen if it rolled toward a mug, turned and stopped. It also tries an earlier turn in its learned model.',
+    'Dreamer uses predicted rewards from these imagined trips to improve real decisions. If the model routinely misses a chair in the path, extra rehearsal could reinforce a poor route.'
   ],
   a3c: [
-    'Can three couriers teach each other on the go?',
-    'Three couriers try different routes in separate practice towns. One finds a useful shortcut while the other two are still driving. She can send her lesson to a shared guide immediately.',
-    'A3C lets several workers practice at once. Each estimates whether a choice turned out better than expected and updates the shared model without waiting for the others to finish.'
+    'Can a shortcut help a courier who’s still driving?',
+    'Three couriers practice in separate towns. One finds a faster route and sends a correction to their shared guide while the others are still on the road.',
+    'A3C workers compare the outcome of a choice with what they expected. Each can update the shared model as soon as its own lesson is ready.'
   ],
   alphago: [
-    'Which move deserves a closer look?',
-    'You see two promising moves in a board game. You try each in your head, consider the opponent’s replies and spend more time exploring the move that keeps looking good.',
-    'AlphaGo uses learned judgments to choose which possibilities to explore and to estimate how promising positions are. In the example, one move gets 12 visits and the other gets four. The search favors the more visited move.'
+    'Which move deserves the next minute of thought?',
+    'You see two promising moves. Try a reply for each opponent response you can foresee. As the search develops, one move earns twelve visits and the other four.',
+    'AlphaGo uses learned estimates to guide exploration and judge positions. The more visited move wins this example. A visit counts a search through that branch, even if it ends badly.'
   ],
   matching: [
-    'Which workshop made the mystery tile?',
-    'You have one labeled tile from workshop A and one from B. A new tile has the same green pattern as B. You give B’s example nine times as much say as A’s.',
-    'That makes B the stronger guess. Matching Networks compare a new item with labeled examples and let closer matches contribute more to the answer. A new workshop can join the comparison with a sample.'
+    'Which workshop gets the stronger vote?',
+    'A museum has one labeled tile from workshop A and one from B. The mystery tile shares B’s green pattern. Give B’s example twice the weight of A’s. Which label wins?',
+    'B gets two of three shares. Matching Networks weight labeled examples by how closely they match a new item. To include another workshop in this comparison, supply a labeled tile from it.'
   ],
   proto: [
-    'Which family does this seashell belong to?',
-    'You arrange shells on a table by width and curl. For each known family, mark the average position of its shells with a star. Now put a mystery shell on the same map.',
-    'The closest star gives your guess. Prototypical Networks learn how to position the examples so that comparing a new item with each group’s center becomes useful.'
+    'Which star sits nearest the mystery shell?',
+    'Arrange shells by width and curl. Put a star at each known family’s average position. Now place the mystery shell without moving any stars.',
+    'The nearest star supplies the prediction. Prototypical Networks learn a map where a group’s center is useful for identifying an unfamiliar member.'
   ],
   maml: [
-    'Where should a sailing school keep its boat?',
-    'Lessons start at different docks. The best place to leave the boat overnight might be somewhere from which a short morning trip reaches either dock easily.',
-    'MAML looks for a similarly useful starting point. It tries a small adjustment for each practice task and judges the starting point by how well those adjustments work on fresh examples.'
+    'Where should the boat spend the night?',
+    'Morning lessons begin at different docks. Try an overnight berth, allow a short trip toward each day’s dock and measure the distance left to go. Which berth works well across mornings?',
+    'MAML tries a shared starting point, makes a small adjustment for each training task and tests the result on fresh examples. The useful start is the one that makes those later adjustments effective.'
   ],
   l2l: [
-    'How far should you turn the brightness dial?',
-    'A photo looks too dark. A large turn helps at first, but another turn that size could wash out the highlights. Near the right setting, a smaller nudge works better.',
-    'One model can learn how to adjust another model’s settings. It sees clues about which way the error is changing and learns from how well a whole sequence of adjustments works.'
+    'How far should the brightness dial move?',
+    'A dark picture needs a generous turn of the dial. Repeat that turn and the highlights may wash out. As the picture improves, a small nudge can be enough.',
+    'A learned optimizer uses information about the error to adjust another model’s settings. It learns by seeing how a whole series of adjustments turns out.'
   ],
   'meta-lstm': [
-    'What should you remember after seeing two leaves?',
-    'You see one labeled oak leaf and one labeled maple leaf. Shape is useful. A brown spot on one particular leaf may be a distraction. How much should each detail change your rule?',
-    'Across many practice tasks, a small learning system learns what to keep from its previous rule and how much to change after each new clue. That helps it adapt when only a few labeled examples are available.'
+    'Which details will help with the next leaf?',
+    'You have a labeled oak leaf and a labeled maple leaf. The outline may help you identify a third leaf. A stray brown spot could lead you astray.',
+    'Across practice tasks a learner discovers how much of its previous rule to retain and how strongly to respond to a fresh clue. That matters when only a few labeled examples are available.'
   ],
   gcn: [
-    'Can a citation help you classify a paper?',
-    'Two papers cite related work. You give the first a topic score of one and the second a score of three. Imagine that the pair is linked only to each other and each paper also keeps its own signal.',
-    'With equal shares, the second paper now gets two. A graph convolution combines clues from an item and its neighbors. In larger networks the share can depend on how many links each item has.'
+    'What can two linked papers tell each other?',
+    'Give one paper a topic score of 1 and its neighbor a score of 3. Each keeps its own signal too. With no other links, each has two equally weighted inputs.',
+    'Both receive (1 + 3) ÷ 2 = 2 before the learned transformation. In a larger graph the weights also depend on the number of links at each end.'
   ],
   sage: [
-    'How would you tag a brand-new post?',
-    'A new post has four replies. You sample two. One mentions cycling and the other does not, so half of the sample gives you a cycling clue.',
-    'GraphSAGE combines a sample of nearby clues with information from the post itself. It can apply that same recipe to a post it has never seen, even when the post has thousands of replies.'
+    'How would you label a post you’ve never seen?',
+    'Four people reply to a new post. Read just two replies. One mentions cycling and the other doesn’t. That puts the cycling clue at one half for this sample.',
+    'GraphSAGE combines neighborhood evidence with the post’s own features. The same learned rule works for a new post even if there are thousands of replies to sample from.'
   ],
   gat: [
-    'Which delay matters most for your train?',
-    'The train that supplies your carriages is eight minutes late. A nearby train is two minutes late. Your platform is ready on time. Those three reports may have very different effects on your departure.',
-    'Give the first report about 58% of the say and split the rest evenly. The combined estimate is about five minutes. Graph attention learns how much each nearby report should count for this particular destination.'
+    'Whose delay affects your platform most?',
+    'Your carriages arrive on a train running eight minutes late. Another train is two minutes late and your platform is ready. Give the first report 58% of the weight and split the rest equally.',
+    'The estimate is 0.58 × 8 + 0.21 × 2 + 0.21 × 0 = 5.06 minutes. Graph attention learns weights for the station receiving those reports. Another platform may rely on different trains.'
   ],
   gin: [
-    'How many people brought a chair?',
-    'Two guests at one table bring one chair each. Four guests at another do the same. Both tables average one chair per guest. Can that average tell you how many chairs are there?',
-    'Adding gives two chairs at one table and four at the other. A Graph Isomorphism Network sums messages from neighbors so repeated clues can still affect the result.'
+    'Can an average count the chairs?',
+    'Everyone brings one chair. Two guests sit at the first table and four at the second. Ask each table for its average and both report one.',
+    'The totals tell the tables apart. A Graph Isomorphism Network adds its neighbors’ messages so a repeated clue can change the total.'
   ],
   'patchy-san': [
-    'How can you compare two different street maps?',
-    'Pick a shop and two nearby stops. Put the shop first and order the stops by the same rule on every map. Mark each place 1 if it is open and 0 if it is closed.',
-    'Now the same scoring rule can compare neighborhoods. In the picture the shop counts twice, the first stop adds one and the closed stop contributes zero. PATCHY-SAN gives each neighborhood a consistent order before scoring it.'
+    'How do you line up two neighborhoods?',
+    'On each street map, put a shop first and list two nearby stops in the same order. Write 1 for open and 0 for closed. Now the same position means the same thing on either list.',
+    'Count the open shop twice, add one for the first stop and get zero from the closed stop. PATCHY-SAN puts local graph features in a consistent order so one filter can score many neighborhoods.'
   ],
   shades: [
-    'Can a 90% success rate hide a problem?',
-    'Imagine a scanner reading 100 white labels and 100 brown ones. It reads 98 white labels correctly and 82 brown ones correctly. Together that is 180 out of 200.',
-    'The overall score hides a gap of 16 percentage points. Gender Shades applied this kind of breakdown to commercial gender classification systems, comparing results across groups defined by both skin type and gender. The label counts here are invented.'
+    'Who disappears inside a 90% average?',
+    'A toy scanner reads 98 of 100 white labels and 82 of 100 brown labels. Pool the scans and it gets 180 of 200 right. How wide is the gap between groups?',
+    'The two rates differ by 16 percentage points. Gender Shades examined commercial gender classification across groups defined jointly by skin type and gender. The invented labels illustrate how aggregation can conceal a gap.'
   ],
   datasheets: [
-    'Where did all the owls go?',
-    'A folder of thousands of woodland photos contains almost no owls. Before concluding the forest has few owls, you learn the cameras ran only during daylight.',
-    'A datasheet records choices like camera hours, locations and which photos were removed. That information helps you spot questions the collection cannot answer reliably, such as how many birds come out at night.'
+    'Can daylight photos tell us about owls at night?',
+    'A woodland archive contains thousands of photos and almost no owls. The camera log adds one detail missing from the folder. Recording stopped at dusk.',
+    'A datasheet records camera hours, locations and discarded photos. Knowing how the archive was built changes what you can infer from it. Nighttime owl activity lies outside this collection’s coverage.'
   ],
   cards: [
-    'Would this parcel scanner work on the night shift?',
-    'A scanner flags crushed boxes in a bright warehouse. Your depot uses dim lights at night. A single accuracy score from the first warehouse leaves you guessing about the second.',
-    'A model card tells you what the scanner was built for, where it was tested and when it struggled. If dim lighting was never tested, the night crew knows what to check before relying on it.'
+    'Should the night crew use the parcel scanner?',
+    'A scanner flags crushed boxes in a brightly lit warehouse. Your night shift works under dim lamps. Before comparing scores, check whether the test ever included those conditions.',
+    'A model card describes intended uses, test conditions and known limitations. If the card contains no dim-light result, the crew has identified a specific test to run before relying on the scanner.'
   ],
   dartmouth: [
-    'Could a machine fetch your library book?',
-    '“Bring me the green book” sounds like one job. A helper must understand your words, recognize a book, decide which green one you mean and plan a route to the shelf.',
-    'The Dartmouth proposal asked whether abilities like using language and solving problems could be described precisely enough for a machine to imitate them. Breaking the errand into smaller questions shows what the researchers wanted to investigate.'
+    'What does “bring me the green book” require?',
+    'Walk into a library with a helper. It hears the request, spots two green covers and pauses. Which book should it fetch, and how can it reach the right shelf?',
+    'Each pause reveals a separate problem in language, recognition or planning. The Dartmouth proposal asked how precisely we could describe such abilities for a machine to imitate them.'
   ],
   mythos: [
-    'Should you trust a frost warning?',
-    'A garden app recommends covering your tomatoes. It says the warning came from a low temperature reading. Then you learn that the sensor was sitting against an icy pipe.',
-    'Knowing what triggered the alert answers one question. Checking the sensor and testing the app on past nights answers another. When someone asks for an explanation, first find out which decision they need to make.'
+    'What would settle a frost warning?',
+    'Your app says to cover the tomatoes. The temperature reading explains why. Then you spot the sensor touching an icy pipe. Would you still act on that reading?',
+    'Check the sensor to decide what to do tonight. Check a season of past warnings to decide whether to keep the app. The decision determines what a useful explanation must cover.'
   ],
   lottery: [
-    'Could a smaller band learn the same song?',
-    'A big band rehearses a song. You identify a few musicians who carried the tune. Now imagine rewinding time and asking just those musicians to learn the song again from their original starting skills.',
-    'The lottery ticket experiment does something similar with a network. It keeps selected connections, resets them to their original values and trains again. The question is whether that particular smaller network can learn just as well.'
+    'Could a few players learn the whole tune?',
+    'Listen to a large band rehearse and pick out the players carrying the melody. Wind back to the first day. Give just those players their starting skills and the same song.',
+    'The lottery ticket experiment keeps a subset of connections, restores their initial values and trains them again. Can that small network match the full one?'
   ],
   chinchilla: [
-    'How would you spend a fixed study budget?',
-    'You can buy an enormous workbook and have little time left for practice, or use a smaller book and work through many more questions. The best choice depends on both capacity and practice.',
-    'At a similar training cost, Chinchilla had a quarter as many adjustable numbers as Gopher but read over four times as many pieces of text. It scored higher on a broad knowledge test. A larger model can miss out on useful practice.'
+    'How much time is left to practice?',
+    'With one study budget you can buy a huge workbook and finish a few questions, or use a smaller book and work through many more. Which would leave you better prepared?',
+    'Chinchilla had a quarter of Gopher’s adjustable numbers and read over four times as much text at a similar training cost. It scored higher on a broad knowledge test.'
   ],
   abstraction: [
-    'Do equal room bookings mean equal access?',
-    'A library gives five rooms to online bookings and five to the front desk. The desk opens only during working hours. Someone without internet access who works all day cannot use either route.',
-    'Counting bookings alone makes the two routes look balanced. To judge access, include the opening hours, the rules and the people who never managed to book. Those choices shape what the fairness check can reveal.'
+    'Who never got to book a room?',
+    'Five rooms go to online requests and five to the library desk. A worker without internet access finishes work after the desk closes. Where does that person appear in the totals?',
+    'Evenly split bookings can hide barriers. Include desk hours, eligibility rules and people who couldn’t apply when deciding what counts as fair access.'
   ],
   perceptron: [
-    'Should you pack an umbrella?',
-    'Your rule gives one point for dark clouds and takes away two for a dry forecast. Pack an umbrella only if the score is positive. Today the score is minus one, so you leave it behind and get soaked.',
-    'Suppose your correction gives clouds three points next time. Now the same clues add up to one, and you pack the umbrella. A perceptron adjusts how strongly its clues count after a wrong decision.'
+    'How much should dark clouds count?',
+    'Give dark clouds one point and a dry forecast minus two. You pack an umbrella only for a positive score. At −1 you leave it home and get soaked.',
+    'Give the clouds three points next time. The same forecast now leaves you at +1, so you pack the umbrella. A perceptron learns by changing the weights of clues after a mistake.'
   ],
   scaling: [
-    'Is another hour of practice worth it?',
-    'A pianist makes fewer mistakes after an hour of practice. A second hour helps too, but by a smaller amount. You might record mistakes after several practice sessions to estimate the benefit of a longer one.',
-    'The paper tracks prediction errors across different amounts of computer work. A smooth trend can help estimate the benefit of spending more. It also shows why the next small improvement may cost much more than the last.'
+    'How much could one more hour help?',
+    'A pianist records mistakes after each hour of practice. The next hour still helps, but fewer errors disappear. Several sessions give a better basis for planning tomorrow’s practice.',
+    'The authors track prediction loss against computing work. A smooth trend lets them estimate how much extra work a small improvement could take.'
   ],
   esl: [
-    'How many bikes should the shop prepare?',
-    'A rental shop finds that warmer days usually bring more customers. One forecast follows the general trend. Another copies the busiest day with almost the same temperature. Which should the shop trust?',
-    'Set aside several days before building either rule. Compare their forecasts with the rentals on those unseen days. A rule that remembers every unusual rush can look excellent on old records and still plan poorly for tomorrow.'
+    'How many bikes should be ready tomorrow?',
+    'Warmer days usually bring more riders. One forecast follows the overall trend. Another copies a busy day at nearly tomorrow’s temperature. How could the owner choose?',
+    'Reserve some days before fitting either rule. Check the forecasts against those days’ rentals. A rule can recall every unusual rush in the old records and still make poor plans for tomorrow.'
   ]
 }
 

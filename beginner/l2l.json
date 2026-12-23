@@ -1,0 +1,23 @@
+{
+  "start": "You are adjusting a lamp so it matches a reading light. Small turns have been improving it. A large turn just made it too bright.",
+  "change": "Try a smaller turn back rather than repeating the large move. Remember which way the last few changes went. That history can tell you when to move quickly and when to slow down.",
+  "idea": "Andrychowicz and colleagues train an optimizer, a rule for changing numbers to make a result better. Their rule remembers earlier clues about which directions improved the result. It learns how far to move from practice problems.",
+  "question": "If two lamps are too dim by the same amount, could they need different turns if one just passed its target and came back?",
+  "answer": "Possibly. The size of the current miss is the same, and the history gives an extra clue about whether the previous step was too large.",
+  "visual": [
+    "Lamp misses target",
+    "Try a small turn",
+    "Remember what helped"
+  ],
+  "why": "A program can learn by changing its numbers a little at a time. Choosing how big a change to make often takes a person a lot of trial and error.",
+  "finding": "The team taught a second program to choose each small change after seeing a history of earlier attempts. In image styling, that learned rule still helped with a new style and with pictures twice as wide and twice as tall. Changing the kind of calculation inside a digit reader was harder for it.",
+  "limit": "It learned a way to adjust numbers for certain jobs. A new job may produce patterns of errors it never practiced with.",
+  "evidence": "paper-4",
+  "cues": [
+    "Start above and below the target brightness.",
+    "Change step size and see where the dial lands.",
+    "Compare histories with the same final slope.",
+    "Extend practice and see which errors count.",
+    "Compare the original and larger image sizes."
+  ]
+}

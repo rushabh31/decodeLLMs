@@ -1,8 +1,8 @@
 export default {
-  heading:'Try raising the maximum after a tile',
-  text:"The first toy tile has two scores of zero and values of 2 and 6. Add a final key with value 10 and the selected score. Watch how the earlier weights shrink on the new scale.\n\nBefore moving the slider, work out the initial saved numerator and denominator. Values 2 and 6 at equal weight give 8 over 2. Now imagine that the new score is ln 2, the number whose exponential equals two. Ask how to express all three weights if we measure them relative to that new largest weight.",
+  heading:"Adjust the maximum without rereading earlier scores",
+  text:"Start with values 2 and 6, with one vote each. Their weighted sum is 8 and their total weight is 2. Move the control to make the next value, 10, more important. A score increase of ln 2 (about 0.693) makes its original weight twice as big. The drawing can divide every weight by two and get the same average, so it shows one for the new value and half each for the old ones.",
   figure:{
-    label:'New score in ln 2s',alt:'The old weights lose mass as the new score raises the maximum. All three weights still enter the sum.',note:'The scale shift leaves the exact softmax output unchanged compared with normalizing all three scores together.',
+    label:'New score in ln 2s',alt:"Raising the maximum rescales earlier weights while keeping the incoming largest weight at one.",note:"The reference shift preserves the same answer as normalizing all three scores in a single step.",
     min:0,max:3,step:1,value:1,h:253,
     draw(v,{text,rect}){
       const old=2**(-v);
@@ -15,5 +15,5 @@ export default {
     },
     readout(v){const a=2**(-v);return 'Old weights become '+a.toFixed(3)+' each while the new weight is 1. Divide '+(8*a+10).toFixed(2)+' by '+(2*a+1).toFixed(2)+'.';}
   },
-  after:"Reduce both saved totals together when the maximum rises. The forward pass can finish the calculation without reopening the older tiles.\n\nOnly the representation of the old contributions has changed at this point. Their ratio remains 4. When you add in the new value of 10, the output shifts toward it because it brings more mass than either old key did on its own."
+  after:"When 10 gets twice the weight of each earlier value, you can divide everybody’s weight by two. The first block then brings sum 4 and weight 1, and the new value brings 10 and weight 1. The result is 14 ÷ 2 = 7."
 };

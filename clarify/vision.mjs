@@ -1,199 +1,199 @@
 export default [
   {
-    id:'hog',at:'step-1',heading:'How can one window cover people of different sizes?',
-    text:'The classifier expects a window of fixed width and height. A person close to the camera can be much larger than that window in the original photograph. The detector makes a smaller copy of the image and scans its usual window again. This collection of copies is often called an **image pyramid**.\nSuppose the window is 64 pixels wide. On the original image it covers 64 original pixels. If the whole image is reduced to half size, each pixel in the working copy covers two original pixels across. The same window now spans 128 original pixels. Predict the original span if each side of the working image is one quarter of its starting size.',
+    id:'hog',at:'step-1',heading:'How wide is a 64-pixel window?',
+    text:'Hold the detector’s window still and shrink the photograph behind it. On a half-size copy, every pixel spans two original pixels across. A 64-pixel window now takes in 128 pixels of the original scene. A nearby pedestrian who was too large may fit.\nThe stack of resized copies is an **image pyramid**. Try the quarter-size level. Divide 64 by 0.25 to get 256 original pixels. Apply the same conversion to the window’s position.',
     figure:{kind:'bars',label:'Width across scales',names:['Scan pixels','Photo pixels'],frames:[[64,64],[64,128],[64,256]],
       captions:['At full scale the working window and its original footprint both measure 64 pixels.','At half scale each working pixel covers two original pixels across, so the window spans 128.','At quarter scale the scan window is still 64 pixels and spans 256 original pixels.'],
       note:'The chart measures width. The same conversion applies to height and to the window’s position.'},
-    after:'Before drawing a detection on the original image, convert its window coordinates back to the original scale. Boxes from separate pyramid levels can then overlap one pedestrian and be compared for suppression.'
+    after:'Bring the boxes back to the original photograph before comparing them. Two hits on different levels may describe the same walker, so the detector can suppress a duplicate.'
   },
   {
-    id:'alexnet',at:'step-2',heading:'What changes when the filter skips positions?',
-    text:'The **stride** tells us how far the filter moves between measurements. Imagine a row of eleven pixels and a filter that is three pixels wide. Its left edge can sit at positions zero through eight without hanging outside. Taking steps of one gives nine measured responses. Taking steps of two visits positions zero, two, four, six, and eight.\nSuppose a mark matches the filter exactly when its left edge starts at position three. Look at the number of measured positions and consider which settings measure the exact alignment. A skipped alignment can still affect a nearby patch, but that patch includes a different combination of pixels.',
+    id:'alexnet',at:'step-2',heading:'Which stride lands on pixel 3?',
+    text:'Move a three-pixel filter across eleven pixels without padding. Its left edge can start at 0 through 8. A **stride** of one visits all nine starts. A stride of two visits 0, 2, 4, 6 and 8.\nSuppose a mark lines up perfectly at start 3. Increase the stride to three. Which of the two larger strides measures that exact alignment?',
     figure:{kind:'tiles',label:'Filter moves along the row',names:['Start sites','Hits start 3'],frames:[[9,1],[5,0],[3,1]],
       captions:['Stride one checks all nine available starts, including the exact start at three.','Stride two checks five starts. Three lies between the measured positions.','Stride three checks zero, three and six. One of those happens to match the mark exactly.'],
       note:'Invented one-dimensional example without padding. A hit is one exact alignment, not an object prediction.'},
-    after:'A larger stride gives a smaller output map and less work downstream. Whether it misses a particular clue depends on where the clue lands, so a stride of three can sample an alignment that a stride of two happens to skip.'
+    after:'Three lands on it and two skips it. Nearby windows may still see part of the mark. Increasing stride reduces the output size and work downstream, while the particular clues it skips depend on alignment.'
   },
   {
-    id:'resnet',at:'step-1',heading:'Which numbers actually meet at the shortcut?',
-    text:'A feature map can hold one value per place for a rim detector and another value per place for a spoke detector. These separate maps are called **channels**. Copying and refining the image features preserves both the grid of places and the list of channels the block is working with.\nFocus on two positions and one channel. At the upper rim the shortcut carries 5 and the branch supplies a change of 2. At the hub the shortcut carries 1 and the branch supplies 3. Add within each row. The block also performs separate additions for the other channels, so the spoke change at a location is never mixed into the rim score by this sum itself.',
+    id:'resnet',at:'step-1',heading:'Which two entries should you add?',
+    text:'Picture a grid over the bicycle. Each position has a list of features called **channels**. Select the rim channel and mark the upper rim and the hub. The shortcut carries 5 at the rim and 1 at the hub.\nThe branch supplies changes of 2 and 3 at those same positions. Add across each row to get 7 and 4. Follow the spoke channel separately. Its change never enters the rim sum.',
     figure:{kind:'grid',label:'Values paired before the sum',names:['Copy','Change','Output'],rows:['Upper rim','Hub'],
       frames:[[[5,null,null],[1,null,null]],[[5,2,null],[1,3,null]],[[5,2,7],[1,3,4]]],
       captions:['Start with the copied values at two places in one invented feature channel.','The learned branch proposes a separate adjustment at each of those places.','Add the matching entries. The upper-rim value becomes seven and the hub value becomes four.'],
       note:'The table isolates one channel before the final activation. Blank cells have not been calculated yet.'},
-    after:'If one branch changes the grid size or channel count, the other branch needs a compatible shape before these pairings make sense. Padding or projection supplies that matching layout later in the guide.'
+    after:'Each sum needs a matching position and channel. If a branch changes the grid or channel count, the shortcut must match that shape. Watch for padding or a projection when the dimensions change.'
   },
   {
-    id:'faster-rcnn',at:'step-2',heading:'Can two anchor shapes cover the same area?',
-    text:'Size and shape are different choices. An anchor’s **area** is its width multiplied by its height. Its **aspect ratio** is width divided by height. Keeping the area fixed can therefore still give a square, a wide rectangle, or a tall one. Each begins at the same point of the feature grid.\nStart with an invented reference 12 pixels wide and 12 pixels high. Increase the width to 18 and reduce the height to 8. The new reference still covers 144 square pixels, though it now spreads farther to both sides of the center. Swap those two lengths for a tall reference and decide which template better covers a bicycle lying across the street.',
+    id:'faster-rcnn',at:'step-2',heading:'Three boxes, each covering 144 pixels',
+    text:'Place a 12 × 12 square over a point on the feature grid. Leave its center pinned. Now stretch it to 18 pixels across and squeeze it to 8 high. Both anchors have **area** 144 because width times height stays fixed.\nTheir **aspect ratios** differ. Dividing width by height gives 1 for the square and 2.25 for the wide box. Turn the latter upright to get 8 × 18. Which would you start with for a bicycle lying across the road?',
     figure:{kind:'bars',label:'Width and height at one area',names:['Width','Height'],frames:[[12,12],[18,8],[8,18]],
       captions:['The square reference is twelve pixels on both sides and has area 144.','The wider reference multiplies eighteen by eight for the same area.','Swapping the two lengths preserves area and stretches the reference vertically.'],
       note:'Toy dimensions chosen for easy products. The paper’s anchor ratios and scales use different exact values.'},
-    after:'Changing the area chooses how large a footprint to start with. Changing the ratio changes the direction in which that footprint reaches. The proposal head can predict finer changes to either afterward.'
+    after:'Area sets how much ground the anchor covers. The ratio sets how far it reaches in each direction. The proposal head can then shift and resize the box to fit the object.'
   },
   {
-    id:'yolo',at:'step-1',heading:'What if two objects land in the same cell?',
-    text:'Original YOLO assigns an object to the cell containing its center. In a street scene, a parked bicycle and a person walking beside it can overlap in the image while having different centers. If their centers fall in separate cells, each cell gets its own class prediction.\nNow move the person beside the bike so both centers land in the left cell. That cell has two box slots, but they share one set of class probabilities. The slots can have different confidence and geometry. They cannot give one rectangle its own bicycle preference and the other an independent person preference. Place the two centers in separate cells again and compare how many independent class predictions are available for them.',
+    id:'yolo',at:'step-1',heading:'Can two boxes in a cell prefer different classes?',
+    text:'Mark the center of a bicycle and the center of a pedestrian. Start with both marks in the left cell. In the original YOLO, this cell predicts two rectangles with separate coordinates and confidence scores. Look for the class probabilities. There’s only one set for the cell.\nMove just one center across the grid line. Each cell now has its own class prediction. One can favor bicycle while the other favors person, even if the boxes overlap.',
     figure:{kind:'tiles',label:'Centers inside neighboring cells',names:['Left cell','Right cell'],frames:[[2,0],[1,1],[0,2]],
       captions:['Both centers occupy the left cell, sharing that cell’s class scores.','With one center per cell, the two sets of class scores can specialize separately.','Both centers move into the right cell and share its class scores instead.'],
       note:'The squares count assigned centers in a toy grid. They do not predict whether either object will be detected.'},
-    after:'Changing the overlap between the candidate rectangles alone leaves the center assignments unchanged. The difficulty here comes from which cell owns the objects, before suppression compares any boxes.'
+    after:'Move both centers into the right cell. They share its class scores again. Changing only the edges of a rectangle won’t fix that constraint. It arises at assignment time, before any overlapping predictions are suppressed.'
   },
   {
-    id:'vit',at:'step-2',heading:'Do identical brightness values always make the same patch?',
-    text:'Flattening a patch keeps a fixed reading order. The projection applies a different weight to each position in that list. In the toy projection above, the first output is top-left brightness minus top-right brightness. The second output makes the same comparison across the bottom row.\nBegin with the patch containing 9 and 2 in its top row and 7 and 1 below. Exchange the top-right 2 with the bottom-left 7. All four brightness values are still present, so their average stays at 4.75. Predict how the two contrast features change now that the positions within each row differ. Then try exchanging just the right-hand pixels from the original patch.',
+    id:'vit',at:'step-2',heading:'Can two patches have the same average and different features?',
+    text:'Flatten the patch in row order. Start with 9 and 2 above 7 and 1. A toy projection subtracts right from left in each row, giving [7, 6]. Swap the top-right 2 with the bottom-left 7. What changes?\nThe mean is still 19 ÷ 4 = 4.75. The projection now sees [9 − 7, 2 − 1] = [2, 1]. Return to the original and swap just the right-hand entries.',
     figure:{kind:'grid',label:'Rearrange pixels inside one patch',names:['Left','Right','Difference'],rows:['Top','Bottom'],
       frames:[[[9,2,7],[7,1,6]],[[9,7,2],[2,1,1]],[[9,1,8],[7,2,5]]],
       captions:['The original patch produces row differences of seven and six.','Exchanging the diagonal values gives differences of two and one.','Exchanging the two original right-hand values gives differences of eight and five.'],
       note:'Only pixel placement changes. The toy linear projection and the total brightness stay fixed.'},
-    after:'Patch projection can preserve evidence about the arrangement inside one patch. The position embedding in the next step supplies a different clue, the location of that whole patch in the larger image.'
+    after:'That last swap gives [8, 5]. Different weights on list positions can encode an arrangement within a patch. The next position embedding tells the model where the entire patch sits in the image.'
   },
   {
-    id:'nerf',at:'step-3',heading:'How can a second camera constrain depth?',
-    text:'One photo determines a ray from the camera through a pixel, and several different 3D points can sit on that line. Think of a mark on the mug rim. A nearby point and a distant point can both land on column 80 in camera A, so that photograph alone cannot choose their depth.\nCamera B watches from the side. In this invented projection the nearby point moves to column 30 for B, while the far point moves to column 55. Suppose the mark actually appears near column 30 in B. Predict which arrangement can put bright color in the observed pixels of both photos while using one shared place in the field.',
+    id:'nerf',at:'step-3',heading:'Which depth can explain both photographs?',
+    text:'Camera A sees a bright mark on a mug rim at column 80. Place a near point and a distant point along the ray through that pixel. Both fit the first photo.\nMove sideways to camera B. In this example the near point projects to column 30 and the distant point to 55. The second photo shows the mark at 30. Which point survives both views?',
     figure:{kind:'grid',label:'Same point from two cameras',names:['Photo A','Photo B'],rows:['Near','Far'],
       frames:[[[80,null],[80,null]],[[80,30],[80,null]],[[80,30],[80,55]]],
       captions:['A single camera puts both candidate points in the same image column.','The tested near point projects to column thirty in camera B, where the mark appears.','The far point projects farther right in camera B, so it fits A but misses the mark in B.'],
       note:'Numbers are invented image columns. Moving the camera changes where a fixed scene point projects.'},
-    after:'NeRF fits colors after blending along rays, rather than being given a list of matched marks and depths. One learned field must explain many views, so a depth that looks convincing in one photo can still produce a rendering error in another.'
+    after:'The near point fits. NeRF has to explain both photos with one field. It learns from discrepancies in colors blended along rays, without a supplied list of corresponding marks or their depths.'
   },
   {
-    id:'vae',at:'step-2',heading:'Why can the center hide what nearby draws do?',
-    text:'The encoder’s center is a coordinate in the latent map, while the decoder turns a coordinate into a visible drawing. A small change in position need not cause the same-sized change in the drawing everywhere. Imagine a toy decoder that makes a zero of width 1 + z² from an address z. At the center z = 2, the width is five.\nNow keep that center fixed and compare two equally likely illustrative draws, one a step below and one a step above. Their addresses are 1 and 3, so the widths are two and ten. Predict what happens to the average width when the two draws are moved twice as far from the center.',
+    id:'vae',at:'step-2',heading:'Does decoding the average give the average zero?',
+    text:'Let a toy decoder draw a zero of width 1 + z² at address z. At the center, z = 2, the width is 5. Sample equally from 1 and 3. The address still averages 2, but the widths are 2 and 10, averaging 6.\nDouble the distance of both draws from the center. Predict the width at addresses 0 and 4.',
     figure:{kind:'bars',label:'Oval widths around one center',names:['At center','Lower draw','Upper draw'],frames:[[5,5,5],[5,2,10],[5,1,17]],
       captions:['Both draws begin at address two, so all three decoded widths equal five.','Addresses one and three yield widths two and ten, whose mean is six.','Addresses zero and four give widths one and seventeen, whose mean is nine.'],
       note:'Two symmetric toy draws make the decoder’s curvature visible. The VAE samples from a continuous cloud.'},
-    after:'Decoding the center still gives width five in every case. A nonlinear decoder can make the average appearance of sampled digits differ from what you see at the average address. Inspecting only the center can hide what changing the spread does.'
+    after:'The widths become 1 and 17, averaging 9. Decoding the center still gives 5. A nonlinear decoder can turn a wider spread of addresses into a different average appearance, even with the center held still.'
   },
   {
-    id:'gan',at:'step-1',heading:'How can the reader win for the wrong reason?',
-    text:'The discriminator is trained to tell which source produced a card. It will use any pattern that reliably predicts that label. Suppose an invented training batch contains real cards photographed on pale paper, while the generator draws on a dark border. Even a very convincing generated seven can now be easy to spot.\nCheck what a border-only rule learns. It predicts “generated” for a dark edge regardless of the digit. Now give some handwritten cards the same dark edge and some generated cards pale edges. Both decks contain a mixture. Predict what happens to the accuracy of that rule as the edge becomes equally likely for either source.',
+    id:'gan',at:'step-1',heading:'Can the judge win without looking at the digit?',
+    text:'Cover the center of every card. In this invented batch real cards have pale edges and generated cards have dark ones. Even a flawless imitation of a seven will lose if the discriminator learns to inspect the border.\nNow swap some borders between the decks. Keep the digit shapes fixed. Predict the verdict for a real seven with a dark edge.',
     figure:{kind:'shares',label:'Source among dark-edge cards',names:['Real','Generated'],frames:[[0,8],[2,6],[4,4]],
       captions:['All eight toy cards with dark edges come from the generator. The border is a perfect clue here.','Two real cards share the edge. Relying on that clue already misidentifies some real samples.','Both sources now supply four dark-edge cards. That edge gives no advantage in this group.'],
       note:'Invented counts isolate a shortcut. The experiment makes no claim that the original GAN learned a border rule.'},
-    after:'When a spurious cue stops separating the decks, the discriminator has a reason to use another clue. Its learned feedback depends on the differences actually present in its real and generated training examples.'
+    after:'The border rule calls it generated. Once both decks have the same mix of borders, this cue alone can’t separate their sources. The artist’s feedback depends on which differences the judge can exploit in training.'
   },
   {
-    id:'diffusion',at:'paper-1',heading:'Why does a noise coefficient get squared?',
-    text:'In the forward step, a noisy coordinate combines a scaled signal and a scaled random draw. The standard deviation measures a typical distance from the center. Multiplying a variable by 0.6 makes that distance 0.6 as big. Its **variance**, the average squared distance, instead becomes 0.6² as big.\nImagine the clean training coordinates have variance one across the dataset and the independent noise also has variance one. Mix the signal at scale 0.8 and noise at scale 0.6. The two contributions to total variance are 0.64 and 0.36, so together they still sum to one. Now exchange the two scales and predict which source supplies more of that variance.',
+    id:'diffusion',at:'paper-1',heading:'Why does a noise scale of 0.6 contribute 0.36?',
+    text:'Pick one coordinate across many training pictures. Measure how far each value lies from the mean, square those distances and average them. That average is the **variance**. Scaling every distance by 0.6 multiplies each square by 0.6 × 0.6. The standard deviation, measured in the original units, shrinks by 0.6.\nGive the clean coordinate and an independent noise draw variance 1 each. Mix 0.8 times the signal with 0.6 times the noise. Now swap the two scales. Which part of the bar grows?',
     figure:{kind:'shares',label:'Signal and noise variance',names:['Signal','Noise'],frames:[[100,0],[64,36],[36,64]],
       captions:['With scale one for the clean signal and zero for noise, all the variance comes from the signal.','Scales 0.8 and 0.6 split the variance into sixty-four and thirty-six percent.','Scales 0.6 and 0.8 reverse that division while the total stays one.'],
       note:'The example assumes independently varying unit-variance signal and noise. For one fixed clean input, only the random noise supplies conditional variance.'},
-    after:'The forward schedule keeps track of these squared coefficients so it knows the distribution at each time. A coefficient of 0.6 scales the noise draw itself, while 0.36 describes how much variance that scaled draw contributes.'
+    after:'The noise share rises from 0.36 to 0.64 while the total stays at 1. Independence lets us add the two variances. The forward schedule uses these squares to track the distribution even though the sampler multiplies each draw by the unsquared scale.'
   },
   {
-    id:'latent',at:'step-2',heading:'What gets smaller when a latent cell has more features?',
-    text:'An image stores a red, green, and blue value at each position. These three lists of values are its channels. A latent grid can store a different number of channels per position. The encoder might use several features at one location to describe clues about nearby edges and colors.\nStart with a toy 16 by 16 image. Its 256 positions with three channels contain 768 numbers. A compact 8 by 8 grid contains 64 positions. Even if it stores four features at each, there are only 256 numbers. Try another reduction to a 4 by 4 grid with eight features per position and work out whether the number of stored entries still falls.',
+    id:'latent',at:'step-2',heading:'Can more channels mean fewer numbers?',
+    text:'Count locations first. A 16 × 16 picture has 256. With red, green and blue at each location, it holds 768 numbers. An encoder can replace pixel colors with learned features of nearby edges and colors.\nThe 8 × 8 grid has only 64 locations. Four channels at each use 256 numbers. Halve both sides again and double the channels. Which change wins?',
     figure:{kind:'grid',label:'Positions and entries in each grid',names:['Positions','Channels','Entries'],rows:['Pixels','Latent A','Latent B'],
       frames:[[[256,3,768],[null,null,null],[null,null,null]],[[256,3,768],[64,4,256],[null,null,null]],[[256,3,768],[64,4,256],[16,8,128]]],
       captions:['A sixteen-square RGB image stores three numbers at each of 256 positions.','The eight-square latent stores four numbers per position. It still has fewer entries in total.','The four-square latent uses eight features per position and stores 128 entries across the grid.'],
       note:'Invented sizes. Feature counts and the operations inside the denoiser both affect actual sampling cost.'},
-    after:'The number of positions controls the spatial layout on which the model repeats its corrections. The number of channels controls how many feature values each of those positions can hold. Reducing the first can more than offset increasing the second.'
+    after:'The 4 × 4 grid stores 16 × 8 = 128 entries. Each location has more room for features, but there are fewer places for the denoiser to visit on each pass.'
   },
   {
-    id:'clip',at:'step-2',heading:'Can the longer arrow win for the wrong reason?',
-    text:'A raw **dot product** multiplies matching coordinates and adds the results. It grows when one arrow gets longer, even if it still points in the same direction. In a toy sailboat example, the image arrow is [3, 4], the boat caption arrow is [9, 0], and the kite arrow is [0, 2]. The raw dot products are 27 for boat and 8 for kite.\nFor angular similarity, also divide by the lengths of both arrows. The image length is five, and the caption lengths are nine and two. Before revealing the last column, predict which caption is closer in direction. The large raw boat score includes a big contribution from the boat arrow’s length.',
+    id:'clip',at:'step-2',heading:'Can a longer arrow change the winning caption?',
+    text:'Compare a picture vector [3, 4] with boat [9, 0] and kite [0, 2]. A **dot product** adds the products of corresponding coordinates. Boat scores 27, kite just 8.\nNow account for length. The picture arrow has length 5. Boat has length 9 and kite 2. Divide each score by the product of the two lengths before choosing again.',
     figure:{kind:'grid',label:'Raw and length-adjusted scores',names:['Dot product','Length','Cosine'],rows:['Boat','Kite'],
       frames:[[[27,null,null],[8,null,null]],[[27,9,null],[8,2,null]],[[27,9,0.6],[8,2,0.8]]],
       captions:['The raw dot product favors boat, with twenty-seven versus eight.','The caption arrows have different lengths. Boat is nine units and kite is two.','Dividing by both lengths gives 27 ÷ 45 = 0.6 for boat and 8 ÷ 10 = 0.8 for kite.'],
       note:'The image arrow has length five throughout. The invented arrows illustrate the ranking change under normalization.'},
-    after:'Scaling the boat arrow without turning it would change its raw dot product again and leave its cosine fixed. Length normalization makes the comparison depend on the alignment learned by the two encoders.'
+    after:'Kite wins this invented direction test, 8 ÷ 10 = 0.8 versus 27 ÷ 45 = 0.6. Stretching the boat arrow again changes its raw score but leaves its cosine unchanged. The encoders must learn directions that make the right pairs line up.'
   },
   {
-    id:'flamingo',at:'step-2',heading:'Can more visual tokens recover a missing instant?',
-    text:'Flamingo samples a video into still frames before it compresses their features into visual tokens. Picture a hand briefly bending a leaf at 0.3 seconds. If the sampled pictures come from times zero, one, and two seconds, all three may show an unbent leaf. The encoder receives no image of the brief bend.\nCompare two hypothetical changes. One gives the resampler more output slots while keeping the same three pictures. The other includes the extra frame at 0.3 seconds while keeping the usual 64 output slots. Predict which change makes the bend visible to the image encoder, and which merely allows more space to describe the pictures it already received.',
+    id:'flamingo',at:'step-2',heading:'Where did the bend disappear?',
+    text:'At 0.3 seconds a hand bends a leaf and lets go. Freeze the video at 0, 1 and 2 seconds. The leaf looks straight every time. Which change would let the image encoder see what happened?\nFirst expand the space available to describe those three frames. Even a perfect description would show three straight leaves. Now restore the resampler’s 64 slots and add the frame from 0.3 seconds. The encoder finally sees the bend.',
     figure:{kind:'bars',label:'Sampled frames and token slots',names:['Sampled','Bend frames','Slots'],frames:[[3,0,64],[3,0,96],[4,1,64]],
       captions:['Three sampled frames miss the bend, even with the usual 64 slots available.','Ninety-six hypothetical slots still receive the same three frames and no view of the bend.','Adding a fourth frame makes one picture of the bend available with 64 slots.'],
       note:'The extra frame and 96-slot comparison are invented teaching cases. The paper uses 64 visual tokens per item.'},
-    after:'A sampled frame must capture evidence before the resampler can preserve it. Adding a useful frame does not guarantee a correct answer, but changing the compression budget alone cannot recover an unseen event.'
+    after:'Sampling determines what evidence enters the system. Compression can still discard a useful clue, and the language model can misread one that survives.'
   },
   {
-    id:'llava',at:'step-2',heading:'What can the teacher infer from rectangles alone?',
-    text:'Imagine that the text model receives only the object names and the left and right edges of their boxes. The bicycle spans image columns 11 to 39, the storefront window spans 37 to 67, and the door spans 70 to 94. These numbers describe a two-dimensional image, with columns increasing from left to right.\nThe bicycle’s box ends before the door begins, which supports a question about which object is left of the door. The bike and window overlap by two columns. Predict what that overlap tells the teacher. It shows that their horizontal ranges meet. The actual bike and glass could still be separated in height or depth, or just framed by generous boxes.',
+    id:'llava',at:'step-2',heading:'Can the boxes prove that the bicycle touches glass?',
+    text:'Give a text-only teacher three horizontal spans. The bicycle runs from 11 to 39, the storefront window from 37 to 67 and the door from 70 to 94. Columns increase to the right. Which object ends well before the door begins?\nThe bike is to the left of the door. The bike and window spans overlap by two units, from 37 to 39. Their heights and depths could still differ, and the boxes may include spare room around each object.',
     figure:{kind:'grid',label:'Horizontal clues from object boxes',names:['Left edge','Right edge'],rows:['Bicycle','Window','Door'],
       frames:[[[11,39],[null,null],[null,null]],[[11,39],[37,67],[null,null]],[[11,39],[37,67],[70,94]]],
       captions:['The bicycle’s horizontal box spans image columns eleven through thirty-nine.','The added window box overlaps it slightly in the horizontal direction.','With the door box present, compare its left edge with the right edges of the other boxes.'],
       note:'Invented image coordinates. A caption can supply relationships the box geometry alone cannot verify.'},
-    after:'A reliable generated question can ask about the visible ordering. A claim that the bike physically touches the window needs more evidence, such as an original caption describing contact.'
+    after:'The teacher can ask a grounded question about left and right. Physical contact needs more evidence, perhaps a caption that describes the bicycle leaning against the window.'
   },
   {
-    id:'gemini',at:'step-1',heading:'Which part of the prompt makes a force negative?',
-    text:'The arrow in a picture supplies a direction and its label can give a magnitude. The sign comes from a convention stated in the written question. Suppose the drawing shows a 3-newton arrow to the left and a 2-newton arrow to the right. If the worksheet says right is positive, the two numbers used in the sum are −3 and +2.\nNow keep the drawing fixed and replace just that line with “left is positive.” Predict both signed numbers and the sum under the new convention. The cart still has the same forces acting on it. Reading the alternative text is needed to decide which sign should appear in the answer.',
+    id:'gemini',at:'step-1',heading:'Where does the minus sign come from?',
+    text:'The picture shows 3 newtons toward the left and 2 toward the right. With right defined as positive, the signed sum is −3 + 2 = −1 newton. Point to the part of the question that supplied the sign convention.\nKeep the arrows in place and change the text to “left is positive.” The sum becomes +3 − 2 = +1 newton. Which way does the net force point now?',
     figure:{kind:'trace',label:'Signs under the chosen convention',names:['Left force','Right force','Net'],
       frames:[[-3,null,null],[-3,2,-1],[3,-2,1]],
       captions:['With right positive, the left-pointing arrow supplies minus three newtons.','The second arrow supplies plus two. Their sum is minus one, so the net force points left.','Name left as positive instead. The net is plus one and still points in the same physical direction.'],
       note:'Invented forces on one axis. The final view changes the wording, not the pictured arrows.'},
-    after:'This is a way to test whether a model used both inputs. A grounded answer changes its numerical signs when the convention changes and preserves the physical direction described by the unchanged picture.'
+    after:'Both answers describe one newton to the left. Changing just the written convention tests whether a model can revise the signs while keeping the physical direction grounded in the picture.'
   },
   {
-    id:'colpali',at:'step-2',heading:'How can one extra query word reorder the pages?',
-    text:'The page pictures can stay fixed while the search changes. Give each query token one contribution, the largest similarity it finds anywhere on a page. In this toy comparison Page A has a better match to “travel” and also to “2024.” Add the two maximum scores for each page and A should appear first.\nNow search for “travel 2024 Paris.” Page B has a patch matching Paris strongly, while Page A has only a weak match for that word. Predict whether A still leads when you include a third column in the sum. All the original best scores are held fixed so you can see the separate effect of the added clue.',
+    id:'colpali',at:'step-2',heading:'What did “Paris” add to the search?',
+    text:'Start with “travel 2024.” On each page find the strongest patch match for each query token and add those two scores. A wins both comparisons, so it leads the search. Keep both page images and those four scores in place.\nAdd “Paris” to the query. B has a strong match and A has a weak one. Compare the gap in the new column with A’s earlier lead. Is it enough to reverse the order?',
     figure:{kind:'grid',label:'Best scores before ranking',names:['Travel','2024','Paris','Total'],rows:['Page A','Page B'],
       frames:[[[0.9,null,null,0.9],[0.8,null,null,0.8]],[[0.9,0.8,null,1.7],[0.8,0.7,null,1.5]],[[0.9,0.8,0.1,1.8],[0.8,0.7,0.9,2.4]]],
       captions:['With only travel active, Page A leads by a tenth.','Adding 2024 raises both scores and keeps Page A in front.','The stronger Paris match lets Page B overtake Page A for the newly specified query.'],
       note:'Invented best-patch similarities. The total is useful for comparing pages for the same query.'},
-    after:'Adding a token can change what the search asks for and how many scores are added. Interpret the page order within each search. A high Paris match still does not prove the table’s travel figure refers to Paris.'
+    after:'Compare pages within a search. The longer query adds a term to each total. Even if Paris lifts B to the top, inspect the table to make sure the travel figure actually belongs to Paris.'
   },
   {
-    id:'pixtral',at:'step-1',heading:'How do shape and pixel detail affect the patch count?',
-    text:'Shape and resolution can change independently. Imagine a wide price chart that measures 96 pixels across and 32 down. Using square patches 16 pixels on a side gives six columns and two rows. Double the picture’s resolution along both axes and it keeps the same three-to-one shape. There are now twelve columns and four rows, so it uses four times as many patch positions.\nCompare that with squeezing the first picture into a 64-pixel square instead. This produces a four-by-four patch grid and makes the original letters taller relative to their width. Predict which of the three grids preserves the original proportions while giving the text the most pixels.',
+    id:'pixtral',at:'step-1',heading:'What quadruples when the picture doubles?',
+    text:'A 96 × 32 price chart fits six columns and two rows of 16-pixel square patches. Double both dimensions. The chart keeps its 3-to-1 shape, but the new 12 × 4 grid uses 48 positions in place of 12.\nNow squeeze the original into a 64-pixel square. Its 4 × 4 grid uses 16 positions and the letters stretch vertically relative to their width. Which grid gives the type the most pixels while preserving its proportions?',
     figure:{kind:'grid',label:'Image size and patch positions',names:['Width','Height','Patches'],rows:['Wide','Wide HD','Square'],
       frames:[[[96,32,12],[null,null,null],[null,null,null]],[[96,32,12],[192,64,48],[null,null,null]],[[96,32,12],[192,64,48],[64,64,16]]],
       captions:['The first wide chart gives a six-by-two grid with twelve patch positions.','Doubling both dimensions keeps the aspect ratio and increases the count to forty-eight.','A forced square resize gives sixteen positions and changes the aspect ratio.'],
       note:'Toy dimensions before any row or end markers. Actual preprocessing can also impose size limits.'},
-    after:'Letting the grid keep a wide shape avoids a forced change of proportions. The larger wide image costs more patch positions. If it is only an upsampled copy, those extra positions do not magically recover text detail missed by the original camera.'
+    after:'The larger wide image does both, at the cost of more patches. Enlarging an already blurry copy still leaves the camera’s missing detail out of reach.'
   },
   {
-    id:'molmo',at:'step-3',heading:'Can two crops point to the same carton?',
-    text:'A coordinate within a crop might use the crop’s left edge as zero. A displayed point on the whole shelf uses the picture’s left edge instead. Suppose the first crop starts 80 pixels from the left of the whole photo. A carton 40 pixels from that crop’s left edge appears at position 120 on the full picture.\nAn overlapping crop starts at position 100. The same carton is now only 20 pixels from its crop edge. Add the offset for each and predict how many separate objects the two local observations establish. In this invented row there is one carton at the resulting full-image point.',
+    id:'molmo',at:'step-3',heading:'Did the camera find a second carton?',
+    text:'The first crop starts 80 pixels from the left edge of the shelf photo. A carton sits 40 pixels inside that crop. Mark it on the full image at 80 + 40 = 120.\nThe overlapping crop starts at 100 and shows a carton 20 pixels from its own edge. Before counting, add the offset. Both marks land at 120. In this row the two observations describe one package.',
     figure:{kind:'grid',label:'From crop positions to picture positions',names:['Crop start','Local x','Photo x'],rows:['Crop A','Crop B'],
       frames:[[[80,40,null],[null,null,null]],[[80,40,120],[100,20,null]],[[80,40,120],[100,20,120]]],
       captions:['Crop A sees the carton forty pixels to the right of its own starting position.','Its picture position is 120. Crop B sees a carton twenty pixels from a different start.','Both sums give the same picture position. In this example the observations describe one object.'],
       note:'Only the horizontal dimension is shown. Molmo reports points relative to the full image in its answer.'},
-    after:'The toy conversion explains why overlapping crop observations cannot be counted independently. Use the full-photo placement of the final marks to check for repeated objects, including when two marks are slightly apart on the same package.'
+    after:'Use a common coordinate system to inspect possible duplicates. Even slightly separated marks may land on different parts of the same carton.'
   },
   {
-    id:'word2vec',at:'step-1',heading:'When does the same neighbor count twice?',
-    text:'A context window gives the model exercises from word positions. The same written word can occupy two positions and therefore supply two exercises. Imagine a tiny sentence, “dogs chase dogs.” With “chase” as the center and a radius of one, the first “dogs” is the observed answer from the left. The second “dogs” supplies another exercise from the right.\nNow read “cats chase mice” the same way. The model sees two new positions and receives a different target from each. Predict how many times each neighbor has been supplied for “chase” across the two sentences. The center word has the same input row whenever it appears, so all these examples shape a shared representation.',
+    id:'word2vec',at:'step-1',heading:'How many training pairs hide in “dogs chase dogs”?',
+    text:'Set the context radius to one and place “chase” in the middle. Look left to get one training pair with “dogs.” Look right to get another. The spelling repeats, but the two target positions each supply an exercise.\nMove to “cats chase mice.” Keep the same center row and tally its two new neighbors.',
     figure:{kind:'tiles',label:'Exercises for the center word chase',names:['Dogs','Cats','Mice'],frames:[[1,0,0],[2,0,0],[2,1,1]],
       captions:['The first dogs position supplies one context example for chase.','The other dogs position is another observation and uses the same spelling as its target.','The second sentence adds one cats observation and one mice observation.'],
       note:'Toy sentences with radius one. The diagram tallies exercises for a reader and does not imply that skip-gram stores this table.'},
-    after:'A repeated target can influence training more often. That does not force “chase” to predict only that word, because other occurrences supply different answers and the model has to account for them too.'
+    after:'Across the two sentences, “dogs” appears twice, “cats” once and “mice” once. All four examples update a shared representation of “chase.” A frequent target has more chances to influence it, while the other contexts keep supplying alternatives.'
   },
   {
-    id:'glove',at:'step-3',heading:'Can improving one count prediction hurt another?',
-    text:'The target vector for “ice” is shared by every ice row comparison, so a coordinate change has consequences outside one cell. Take the toy vector [1, 0.5]. Use [0.5, 1] for “solid” and [1, 1] for “water,” with both offsets set to zero. The raw predictions are 1 for solid and 1.5 for water. Suppose both cells have the same teaching target, log 4, approximately 1.39.\nRaise the second ice coordinate to 0.7 and then 0.9. Both context vectors have a second coordinate of one, so each prediction rises by the same amount. Before moving the control, decide which error becomes smaller and which becomes larger.',
+    id:'glove',at:'step-3',heading:'Can one adjustment fix both counts?',
+    text:'Start with ice [1, 0.5], solid [0.5, 1] and water [1, 1]. Set both offsets to zero. Multiplying matching coordinates and adding predicts 1 for solid and 1.5 for water. Give each pair the same target, log 4 ≈ 1.39.\nMove ice’s second coordinate to 0.7 and then 0.9. Both context vectors end in 1. That makes every 0.2 step raise both predictions by 0.2.',
     figure:{kind:'bars',label:'Two scores sharing the ice vector',names:['Solid score','Water score','Target'],frames:[[1,1.5,1.39],[1.2,1.7,1.39],[1.4,1.9,1.39]],
       captions:['Solid starts below its target. Water is already a little above the same target.','Increasing the shared coordinate moves solid closer while taking water farther away.','Solid is now about on target, and water has the larger miss.'],
       note:'Invented counts and coordinates. Real training can also change context vectors and offsets.'},
-    after:'One shared coordinate cannot behave like a separate dial for every pair. The training objective balances errors across many rows and columns, giving repeated observations a stronger voice through the weighting rule introduced next.'
+    after:'Solid reaches 1.4, almost on target. Water reaches 1.9, farther away. A shared row couples these errors. GloVe balances them with a weighting rule that gives more influence to well-supported counts.'
   },
   {
-    id:'elmo',at:'step-2',heading:'How can a clue survive several intervening words?',
-    text:'A recurrent model passes a learned state from one position to the next. The state is a list of numbers carrying evidence from the text it has already read. Thus “shortstop” can influence the forward description at “play” even when “ended with a” appears between them. The current step receives the previous state along with the current word.\nFor a toy calculation, give one coordinate a baseball clue of 8 at “shortstop.” At each following word let that coordinate keep half its old value, and suppose none of those words contributes new evidence to it. Follow the clue through the middle words and predict its strength at “play” after four updates.',
+    id:'elmo',at:'step-2',heading:'How much of “shortstop” reaches “play”?',
+    text:'A recurrent reader passes a list of numbers, its **state**, to the next word. Start one entry at 8 for “shortstop.” In this toy rule each new word keeps half that clue and adds nothing else.\nAdvance through “ended with a play.” At “ended” the clue is 4. At “with” it’s 2. How many more halvings are left?',
     figure:{kind:'trace',label:'A clue in the forward state',names:['Shortstop','Ended','With','A','Play'],
       frames:[[8,null,null,null,null],[8,4,2,null,null],[8,4,2,1,0.5]],
       captions:['The first word puts an eight in one invented state coordinate.','The next two words each keep half of what arrived, leaving two after with.','Two more updates leave a half at play. The distant clue remains, but is weaker.'],
       note:'One toy coordinate with a constant retention rule. ELMo learns gates that vary with the word and the current state.'},
-    after:'A real state can retain an important clue much longer or abandon it quickly. The backward state obtains the clues on the other side by carrying information along the same sentence in reverse.'
+    after:'The clue reaches 1 at “a” and 0.5 at “play.” A learned state can hold a useful clue longer or discard it sooner. The backward reader carries clues from the other side of “play” by following the sentence in reverse.'
   },
   {
-    id:'attention',at:'step-3',heading:'If one word looks at another, must it look back?',
-    text:'The arcs have a direction. The row for “make” can borrow information from “difficult,” while the row for “difficult” computes a separate mixture. Every position produces a **query** that asks about other positions and a **key** that offers something to match. Comparing a query from A with a key from B is a different operation from comparing the query from B with the key from A.\nFor this direction test, use two numbers per list. Give “make” the query [2, 0] and “difficult” the key [1, 1]. Pair up the first numbers, then the second numbers. Multiply each pair and add the products. This gives 2 × 1 + 0 × 1 = 2. The sum is called a **dot product**.\nNow switch direction. Use the “difficult” query [0, 2] and the “make” key [0.5, 0]. What does 0 × 0.5 + 2 × 0 give you?',
+    id:'attention',at:'step-3',heading:'Can two words disagree about a match?',
+    text:'Read across the “make” row to the “difficult” column. In this separate two-word example the query is [2, 0] and the key is [1, 1]. Pair the entries, multiply, then add. This **dot product** is 2 × 1 + 0 × 1 = 2, before scaling.\nNow cross the diagonal of the table. The row supplies the query, so we need the query of “difficult” [0, 2] and the key of “make” [0.5, 0]. Try predicting the lower-left cell before revealing it.',
     figure:{kind:'grid',label:'Direction of the raw word score',names:['Make','Difficult'],rows:['Make','Difficult'],
       frames:[[[1,null],[null,null]],[[1,2],[null,null]],[[1,2],[0,2]]],
       captions:['The query from make scores its own key at one.','The same query scores the key from difficult at two.','The reverse match has score zero even though the outward match had score two.'],
       note:'Rows supply queries and columns supply keys. These invented scores show direction only. The next example uses a different key to explain scaling.'},
-    after:'Both products are zero in the reverse direction. Compare the top-right and bottom-left cells. Looking from “make” toward “difficult” gives 2, while looking back gives 0. Each word can pick up a different set of clues.'
+    after:'Both products vanish. The reverse score is 0. Multiplication itself works in either order, but changing the row changed both vectors. That’s why a strong match in one direction can have a weak partner in the other.'
   },
   {
-    id:'illustrated',at:'step-1',heading:'Why do the guesses change when the English stays fixed?',
-    text:'Start with the English sentence “Rosa missed her train.” Once encoded, those English descriptions stay available while the translation is written. The decoder gets a second source of evidence that changes on every turn, the Spanish words already written. At the beginning only a start marker fills that role.\nAfter the decoder selects “Rosa,” that word joins the Spanish prefix, and the next decision can favor “perdió.” Once it has “Rosa perdió,” the translation is ready for a word introducing the object, such as “su.” Check which guess rises as the prefix grows. None of those rises needs a change to the original English input.',
+    id:'illustrated',at:'step-1',heading:'What changed after “Rosa”?',
+    text:'Encode “Rosa missed her train” once. Leave the English representations in place and watch the other input to the decoder. At first the Spanish side holds just a start marker. What will the decoder know on its second turn?\nChoosing “Rosa” adds a name to the Spanish prefix. Now “perdió” can rise. With “Rosa perdió” in place, a word such as “su” can introduce the object. Compare the next-word guesses after each addition.',
     figure:{kind:'grid',label:'Next-word guesses as Spanish grows',names:['Rosa','Perdió','Su','Other'],rows:['Start','Rosa','Two words'],
       frames:[[[80,5,5,10],[null,null,null,null],[null,null,null,null]],[[80,5,5,10],[3,84,4,9],[null,null,null,null]],[[80,5,5,10],[3,84,4,9],[2,6,78,14]]],
       captions:['With only the start marker on the Spanish side, Rosa is the leading invented guess.','After Rosa is part of the prefix, perdió receives the largest next-word share.','After Rosa perdió, the same English supports su as the leading next word.'],
       note:'Invented percentages. Each completed row sums to 100 and represents a separate next-token prediction.'},
-    after:'English describes what to translate. The Spanish prefix tells the decoder which part it has written and what can come next. English and Spanish positions need not correspond one for one.'
+    after:'The source gives the meaning to convey. The growing prefix records how much the decoder has written. The two languages can express the same idea in different numbers of words.'
   },
 ]

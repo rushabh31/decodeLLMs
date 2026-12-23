@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['2',3]],h:243,label:'Shared route to trace',min:1,max:3,step:1,value:2,
     alt:'A feature grid branches toward proposals and the final detector, with proposals pointing into the detector.',
-    note:'Figure 2. Follow shared features to either head, then follow proposed locations to region-of-interest pooling.',
+    note:"Figure 2 follows features into both heads. The proposal locations tell the detector which cells of the same feature map to pool.",
     draw(v,g){
       const {text,rect,line,path,arrow}=g;
       let out=text(320,32,'One grid, two jobs',26)+rect(40,75,150,123,'#dceaff',10);
@@ -19,7 +19,7 @@ export default [
   {
     section:2,refs:[['1',2]],h:235,label:'Multiscale strategy',min:1,max:3,step:1,value:3,
     alt:'Resize the image, vary spatial filters, or attach different anchors to a single feature position.',
-    note:'Figure 1a–c, original schematic. All strategies address object size. The movement selects what changes scale.',
+    note:"Figure 1a–c redrawn. Select whether image size, filter size or the anchor rectangles change how the detector covers an object.",
     draw(v,g){
       const {text,rect,line,circle}=g;
       let out=text(320,33,['Pyramid of images','Pyramid of filters','Pyramid of anchors'][v-1],25);
@@ -53,7 +53,7 @@ export default [
   {
     section:4,refs:[],h:230,label:'Alternating training step',min:1,max:4,step:1,value:3,
     alt:'The proposal head, detection head, and backbone are marked as trainable or fixed in each of four steps.',
-    note:'§3.2 four-step training, schematic. Highlighted boxes are updated in the selected step.',
+    note:"The highlighted layers move in the selected §3.2 training step. The final two steps keep the now-shared backbone fixed.",
     draw(v,g){
       const {text,rect,arrow}=g;
       const items=['Backbone','RPN head','Detector head'],on=[[1,1,0],[1,0,1],[0,1,0],[0,0,1]][v-1];
@@ -69,7 +69,7 @@ export default [
   {
     section:5,refs:[['4',10]],h:257,label:'Proposal budget setting',min:1,max:3,step:1,value:1,
     alt:'Schematic recall curves compare the RPN and older proposal methods as the number of proposals changes.',
-    note:'Figure 4, qualitative tracing. The original contains separate Selective Search, EdgeBoxes, ZF-RPN and VGG-RPN curves. No numerical recall is read from this sketch.',
+    note:"Qualitative Figure 4 trends. The source separates ZF- and VGG-based RPN from the Selective Search and EdgeBoxes curves.",
     draw(v,g){
       const {text,line,path}=g;const q=[300,1000,2000][v-1],gap=[48,29,20][v-1];
       let out=text(322,32,q.toLocaleString('en-US')+' proposals per image',25)+line(79,194,589,194)+line(79,64,79,194)+text(95,58,'Recall',20);
@@ -82,7 +82,7 @@ export default [
   {
     section:6,refs:[['5',12],['6',13]],h:239,label:'Example dataset',min:1,max:2,step:1,value:1,
     alt:'An original sparse or crowded street sketch shows how detected boxes can be displayed with predicted object labels.',
-    note:'Figures 5 and 6 display selected VOC and COCO results with predictions. These sketches are independent diagrams, not transcriptions of model output.',
+    note:"Independent sketches illustrating how Figures 5 and 6 show selected predictions from the VOC and COCO evaluations.",
     draw(v,g){
       const {text,rect,circle,path,line}=g;
       let out=text(320,31,v===1?'VOC 2007 test examples':'COCO test-dev examples',25)+rect(51,51,538,144,'#eef3fa',9)+line(56,183,583,183,'#8490a5',2);
@@ -97,7 +97,7 @@ export default [
   {
     section:1,refs:[],h:296,label:'Proposal width (feature cells)',min:3,max:4,step:1,value:3,
     alt:'The highlighted proposal width changes the feature values assigned to four pooling bins while the pooled output stays two by two.',
-    note:'Toy region-of-interest max pooling. This diagram splits the horizontal extent at floor(width ÷ 2). The actual implementation rounds feature-grid bin boundaries and uses multiple channels.',
+    note:"Invented region pooling. Growing the input box adds feature cells but pooling still returns the same fixed number of bins.",
     draw(v,g){
       const {text,rect,arrow}=g;
       const a=[[2,8,3,4],[1,5,6,9]],k=Math.floor(v/2),colors=['#dceaff','#c8f2e6','#ffdeeb','#e6ddff'];

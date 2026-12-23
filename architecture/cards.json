@@ -1,0 +1,24 @@
+{
+  "title": "What did changing the threshold cost?",
+  "kind": "compare",
+  "labels": [
+    "Route at 50%",
+    "Count test errors",
+    "Route at 60%",
+    "Count test errors"
+  ],
+  "details": [
+    "Review scores ≥ 0.50",
+    "1 missed · 2 extra",
+    "Review scores ≥ 0.60",
+    "2 missed · 1 extra"
+  ],
+  "caption": "Both thresholds use the same invented five dented and five intact parcels. Moving the line saves one unnecessary inspection while adding one missed dent. The card records that trade-off and the test conditions.",
+  "steps": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "page": 5
+}

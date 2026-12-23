@@ -1,0 +1,24 @@
+{
+  "title": "Why might width two find the expression width one misses?",
+  "kind": "fork",
+  "labels": [
+    "2, 3, 4, 9",
+    "Rank 1: 9 + 2",
+    "Rank 2: 9 + 3",
+    "Verify winner"
+  ],
+  "details": [
+    "Target is 24",
+    "11, 3, 4: dead end",
+    "12, 2, 4: solvable",
+    "(9 + 3) × (4 − 2)"
+  ],
+  "caption": "The invented heuristic mistakenly ranks the dead end first. Keeping the second branch allows a subtraction and a multiplication to reach a verified expression using all four numbers.",
+  "steps": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "page": 5
+}

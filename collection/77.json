@@ -4,12 +4,12 @@
   "title": "ColPali: Efficient Document Retrieval with Vision Language Models",
   "authors": "Manuel Faysse et al.",
   "concept": "Visual document retrieval",
-  "headline": "Can a Search Engine Read Page Layout?",
+  "headline": "How can a search tool find a number inside a table?",
   "sections": [
     [
-      "Render each page before searching it",
-      "A document page often combines words, images, and placement. A plain text export may find “travel” and “staff” while losing which cost belongs under each year. ColPali renders each PDF page as an image and encodes that image directly. The retrieval model can learn from the same visible headings, table cells, and spacing that guide a person scanning the page.\nOptical character recognition, or OCR, turns image content into text. That can be useful for finding a word. A table can still become difficult to reconstruct if the output puts its labels and numbers in one flat sequence. You might see “travel,” “2024,” and “£800” without knowing which figures are connected.\nRendering a PDF page means drawing it as a person would see it on a screen. The rows, headings, and charts remain visible together. ColPali divides this image into small regions and produces features for those patches. The search system can compare a query with the patch features rather than requiring an extracted text document first.",
-      "The page image retains visual layout at the chosen resolution. Very small print can still become hard to resolve.",
+      "Turn each page into a picture",
+      "Take a picture of each page and divide it into small regions called patches. A model trained on both pictures and language describes each patch with a list of numbers, or vector. Save those lists so the pages can be searched again.",
+      "A patch is one small area of the page. Keeping separate patches preserves clues about its layout.",
       "flow",
       [
         "PDF page",
@@ -17,15 +17,15 @@
         "Patch cues"
       ],
       [
-        "Start with the PDF page containing a table and several headings.",
-        "Render it to a page image that preserves the visible arrangement.",
-        "Encode image regions into patch vectors for later comparison with queries."
+        "Start with a page in a PDF.",
+        "Make a picture of the page.",
+        "Keep clues from small patches of that picture."
       ]
     ],
     [
-      "Match different query words to different places",
-      "A whole-page vector can blur the details of a long report. ColPali keeps separate vectors for many image patches. It also keeps token vectors for the query. A token representing “travel” can prefer the patch near the row heading, while a token representing “2024” can prefer the column heading elsewhere. The score combines their strongest matches on the page.\nAn embedding is a list of numbers representing a piece of text or image. An embedding for an entire page is compact, but it has to summarize many unrelated elements. Separate embeddings allow the query word “travel” to match one patch and “2024” to match another.\nStart with a budget page whose heading and table labels are well separated. Its year might have the strongest match at the top of the page, while the expense term matches a row lower down. A second page can have a strong match for the word travel and no relevant year. Combining per-token matches can move the first page above it.",
-      "Patch matches can provide clues about what was retrieved. They alone cannot guarantee that a cell sits at the correct row-column intersection.",
+      "Where do “travel” and “2024” match?",
+      "Give each part of “travel 2024” a list of numbers too. To compare two lists, multiply matching entries and add the products. This gives one similarity score, called a dot product. Keep the best score for “travel” and the best for “2024.” In our example the two winners contribute 0.8 + 0.6 = 1.4.",
+      "The year and the expense label can help identify the same page from different places.",
       "search",
       [
         "Travel 2024",
@@ -33,15 +33,15 @@
         "Page score"
       ],
       [
-        "Encode travel and the year as separate pieces of the question.",
-        "Let each question token find its strongest matching visual patch separately.",
-        "Combine those strongest matches to give the page a ranking score."
+        "Read “travel” and “2024.”",
+        "Find the best spot for each clue.",
+        "Add the two best scores to grade this page."
       ]
     ],
     [
-      "Keep ranking and reading as distinct jobs",
-      "A retrieval system chooses a small group of pages likely to contain the evidence. It can move the budget page above a page with a different chart. A later step still has to read the right cell and explain what it means. Search evaluation measures whether the page was found. A promising retrieval score tells a reader where to look next.\nAn index stores the available page representations so they can be compared with new searches. At query time the system ranks candidates and returns the best-scoring pages to a reader or an answering model. The highest-ranked page is a place to investigate further rather than a completed interpretation.\nSuppose two columns are headed 2023 and 2024 and the same table contains multiple expenses. Use the retrieved page to trace down from 2024 and across from travel. Only the cell at their intersection supports the value. A ranking system can do its part correctly while a later answer misreads the column or rounds the wrong number.",
-      "A page can rank well and a later answering system can still quote the wrong number. Page ranking is independently worth measuring.",
+      "Finding a page is only the first step",
+      "Repeat the calculation for every page, then put the best-scoring pages first. Open the top page and follow the travel row across to the 2024 column. Check the units too. A table headed “thousands of dollars” changes the meaning of every number below it.",
+      "The highest-ranked page is a place to start reading. You still need the right row and column.",
       "filter",
       [
         "Page corpus",
@@ -49,15 +49,15 @@
         "Read table"
       ],
       [
-        "Start with hundreds of rendered pages from the document collection.",
-        "Rank them by learned similarity to the user's budget question.",
-        "Inspect the retrieved page to locate the exact row and column."
+        "Start with all the pages.",
+        "Put the strongest matches first.",
+        "Follow the travel row to the 2024 column."
       ]
     ],
     [
       "Compute a late interaction score by hand",
-      "ColPali uses PaliGemma to produce visual embeddings and projects them into the same comparison space as query embeddings. The final comparison happens after both inputs have been encoded, so it is called late interaction. For each query token, compare its vector to all page patch vectors with dot products. Keep the maximum and sum the maxima across tokens. A page can score well by supplying several separate clues.\nA dot product compares two vectors by multiplying corresponding entries and adding the products. For a particular query token, doing this with every page patch yields one row of possible matches. Taking that row’s maximum keeps the strongest signal for the token.\nRun the same calculation for each token. If travel finds its largest value on a row label and the year finds its largest value on a heading, the formula adds those two values. Late interaction allows this fine-grained comparison while keeping page encodings precomputed and reusable across new queries.",
-      "The selected patch can differ across query tokens. One patch can also win for multiple tokens in the same query.",
+      "Take a small similarity grid. ‘Travel’ sees 0.8 at the label and 0.2 at the heading. ‘2024’ sees 0.4 at the label and 0.6 at the heading. The maxima are 0.8 and 0.6, giving 1.4. A stronger match at the already winning label can raise the first term’s contribution. Improving another match that stays below the maximum leaves the sum unchanged.",
+      "Read across each query row for a maximum and then add down the two selected results. Values in this example are invented.",
       "grid",
       [
         "Travel",
@@ -65,17 +65,17 @@
         "Add maxima"
       ],
       [
-        "Create one row of similarities from the travel token to page patches.",
-        "Create another row for the query token referring to the year.",
-        "Take each row's maximum independently, then add those values for ranking."
+        "Travel takes 0.8 from the label.",
+        "2024 takes 0.6 from the heading.",
+        "The two maxima add to 1.4."
       ],
       6,
       "§4.1, scoring function"
     ],
     [
       "Learn from matched pages and other pages in the batch",
-      "Training pairs a textual query with a relevant page. In the same batch, other examples supply competing pages. A contrastive objective encourages the relevant page to receive a higher score than a difficult competing page. The authors adapt a pretrained model with low-rank updates, training a smaller set of parameters. A question about travel could teach the scorer to favor the matching report over a visually similar agenda.\nA batch is a group of examples processed together during training. A correct query-page pair can treat the other pages in the group as competitors. A near-relevant wrong page is a harder negative than an unrelated blank page, because its score is close to the matching page’s score.\nThe contrastive loss reflects that difference. If the query’s correct page ranks below an apparently similar one, a larger error provides training signal to improve the ordering. Low-rank adaptation updates a smaller trainable representation of selected weight changes, allowing the model to adjust without retraining every parameter from scratch.",
-      "The training pairs include examples drawn from public sources and synthetic queries. Their distribution shapes what counts as a useful match.",
+      "In training, the query has a known matched page. Score that page and the other pages in the batch. The strongest competing page provides the negative score for the loss. If the true expense page scores 2.0 and the strongest other page scores 0.7, the model already has a margin of 1.3. A better-looking distractor raises the loss when it erodes that margin.",
+      "The batch selects one strongest negative for the illustrated training objective.",
       "merge",
       [
         "Question",
@@ -83,17 +83,17 @@
         "Ranking loss"
       ],
       [
-        "Encode a query describing the page a reader is trying to find.",
-        "Compare the matched page with candidate distractors from the training batch.",
-        "Adjust the model so the relevant page tends to score higher."
+        "Start with a query with a known correct page.",
+        "Compare its score with the hardest competing page from the batch.",
+        "Apply the loss for the gap between the two scores."
       ],
       6,
-      "§4.2, Training"
+      "§4.1, Equation 2 and §4.2, Training"
     ],
     [
       "Measure performance across visual retrieval datasets",
-      "Table 2 reports average nDCG@5 across the ViDoRe benchmark tasks. This ranking metric rewards bringing relevant pages toward the top five results. Fine-tuned BiSigLIP scores 58.6 and BiPali 58.8, while ColPali reaches 81.3 on the paper's displayed scale. The authors compare successive choices in a document retrieval pipeline, including late interaction.\nViDoRe is a collection of document retrieval tasks with varied page types. Normalized discounted cumulative gain, abbreviated nDCG, gives more credit when relevant results appear near the top. The @5 in the table tells you the cutoff is the first five results. That captures why the right page at rank one is easier for a reader or later model to use.\nThe reported scores cover the task mixture in the table. If a new corpus is dominated by tiny densely printed text, saving image-patch features might have a different effect. Compare recall or ranking quality on representative queries before assuming that the benchmark gap will transfer unchanged.",
-      "The benchmark measures page ranking in its dataset mixture. It does not score the factual accuracy of text generated after retrieval.",
+      "The mean ViDoRe nDCG@5 in Table 2 is 58.6 for fine-tuned BiSigLIP, 58.8 for BiPali, and 81.3 for ColPali. The global-embedding baselines compress the page to one vector; ColPali keeps separate patch matches. The measurement rewards placing relevant pages near the top five across the benchmark. It does not grade a final amount extracted from a document.",
+      "Report the quality of page ranking under this benchmark’s normalization and cutoff.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "ColPali"
       ],
       [
-        "Fine-tuned BiSigLIP averages 58.6 nDCG@5 on the paper's displayed scale.",
-        "BiPali averages 58.8 nDCG@5 over the same retrieval benchmark mixture.",
-        "ColPali averages 81.3 nDCG@5 with separate token-to-patch comparison at search time."
+        "Fine-tuned BiSigLIP scores 58.6.",
+        "BiPali scores 58.8.",
+        "ColPali scores 81.3."
       ],
       7,
       "§5.1, Table 2"
     ],
     [
       "Trade index size for fine-grained matches",
-      "Keeping many patch vectors per page demands more index space than keeping one vector. The authors investigate pooling, which combines groups of vectors so fewer remain for matching. Figure 3 shows measured retrieval quality as representations are pooled. On the budget page, the tradeoff depends on whether combining regions retains the clue in a small heading next to a large set of numbers.\nPooling combines representations so fewer need to be stored. Similar adjacent features on a white margin can offer little beyond one representative. Combining a tiny date label with a larger undifferentiated region can lose a specific match that matters.\nThe reported curve connects how aggressively features are pooled with retrieval quality on multiple datasets. It is a way to reason about a storage and accuracy tradeoff rather than an instruction to use one setting in every deployment. Check whether searches still recover the kinds of small clues your users rely on.",
-      "Compression changes the candidate matches each query token can use. The throughput and storage value depends on your corpus, hardware, and accuracy target.",
+      "A large archive can store many more patches than global page vectors. ColPali’s pooling experiment reduces the number of stored vectors by combining similar ones. Measure the resulting storage and ranking difference together. If the archive usually requires finding a small printed year, a pooling setting that performs well on average can still deserve a check on those fine-detail queries.",
+      "Figure 3 varies the number of retained patch vectors and measures the ranking cost of pooling.",
       "filter",
       [
         "All patches",
@@ -126,9 +126,9 @@
         "Retrieve"
       ],
       [
-        "Store each page as a set of visual patch vectors.",
-        "Pool nearby representations to reduce the number of vectors kept in storage.",
-        "Measure whether the compressed representation still finds the intended page reliably."
+        "Begin with the full page representation.",
+        "Pool multiple patch vectors into fewer entries.",
+        "Check how many correct pages still reach the top ranks."
       ],
       9,
       "Figure 3 (left), token pooling"
@@ -156,16 +156,16 @@
       "81.3"
     ]
   ],
-  "intro": "You want the page showing how a grant budget changed, but the evidence sits inside a colorful table. A plain text extraction drops the column alignment. Could a search engine compare your question with the page as it appears?\nFor travel expenses in 2024, a search can bring back a page containing both the expense label and the year. The final amount still requires tracing the correct row and column to their intersection. The guide follows that distinction from search to reading.",
+  "intro": "Imagine copying all the words from a table into a single line. Which price belongs to which year? ColPali keeps the page layout and searches for each clue separately.",
   "aside": [
-    "MaxSim in a toy table",
-    "Suppose travel matches two patches with scores 0.8 and 0.2, and 2024 matches them with 0.3 and 0.6. Keep 0.8 and 0.6 for a page score of 1.4."
+    "Why can two words choose the same patch?",
+    "Each query token takes a maximum over all page vectors. There is no allocation constraint. If a patch contains both the category and year, it can contribute to both MaxSim rows."
   ],
-  "takeaway": "ColPali ranks rendered document pages by combining each query token's strongest match to the page's visual patches.",
+  "takeaway": "ColPali lets each part of a search find its best spot on the page. The combined matches tell you which page to open.",
   "everyday": [
-    "How do you find a receipt in a crowded folder?",
-    "You remember a blue logo, the word rental, and a bold date in the corner of a receipt.",
-    "Scan each page for distinct clues in different places and prefer the page that matches the set."
+    "How would you find a line in a stack of scanned forms?",
+    "Look for the name on one part of the sheet and the reporting year on another.",
+    "Those two clues help choose the page. Confirm the actual value at the right row and column."
   ],
   "tile": [
     "search",
@@ -175,13 +175,13 @@
       "Best page"
     ],
     [
-      "Recall the date and rental label",
-      "Match each clue in a new place",
-      "Move the strongest match to top"
+      "Read the row label",
+      "Find the date heading",
+      "Check the cell on this page"
     ]
   ],
   "check": [
-    "A page has the right year and the right expense label, but the year appears in an unrelated footnote. Could it rank highly?",
-    "Yes. Separate token matches can give both words a high score. A reader or downstream model still has to verify that they relate to the same table cell.\nOpen the result and confirm that the year actually labels the correct column. A query with more specific terms can improve the ranking, but careful reading of the returned page is still the test for an exact expense amount."
+    "The heading’s score goes from 0.2 to 0.3. The row still scores 0.4 for the year. Does the page score rise?",
+    "No. Only the best match for each clue counts. The same 0.4 still wins."
   ]
 }

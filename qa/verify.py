@@ -4,7 +4,8 @@ from shutil import which
 from playwright.sync_api import sync_playwright
 from collections import Counter
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
+from asset_server import AssetServer
 from threading import Thread
 import json,os,sys
 class Handler(SimpleHTTPRequestHandler):
@@ -57,7 +58,7 @@ if([...document.querySelectorAll('details')].some(d=>d.scrollWidth>d.offsetWidth
 return [issues,values]
 }'''
 errors=[];issues=[];states=0
-with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as server,sync_playwright() as p:
+with AssetServer(('127.0.0.1',0),partial(Handler,directory=folder)) as server,sync_playwright() as p:
  Thread(target=server.serve_forever,daemon=True).start()
  url='http://127.0.0.1:%d/'%server.server_port
  browser=p.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox'])
@@ -78,7 +79,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
   assert t.locator('#mark').count()==1
   assert t.locator('audio,video,iframe').count()==0
   if slug=='diffusion':
-   t.wait_for_selector('#loupe canvas')
+   t.wait_for_selector('#column[aria-valuetext]')
+   custom=t.evaluate(Path(__file__).with_name('pilot.js').read_text())
+   assert custom=={'amount':1000,'practice-amount':1000,'prediction':201,'shade':231,'miss':36,'iteration':40,'column':20,'metric':3},custom
    t.locator('#amount').fill('500')
    assert t.inner_text('#inputStep')=='Step 500'
    assert t.input_value('#practice-amount')=='500'
@@ -115,7 +118,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
   t.locator('#mark').click()
   assert t.locator('#mark').get_attribute('aria-pressed')=='true'
   assert t.locator('.related a').count()>=4
-  for href in t.eval_on_selector_all('a[href]','els=>els.map(e=>e.href)'):
+  for href in t.eval_on_selector_all('a[href]','els=>els.map(e=>new URL(e.getAttribute("href"),document.baseURI).href)'):
    if href.startswith(url): assert (root/href.split(url)[1].split('?')[0].split('#')[0]).exists(),href
  t.goto(url+'?saved=1&size=all')
  assert t.locator('article:visible').count()==len(docs)
@@ -126,6 +129,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=folder)) as s
  t.wait_for_selector('article:visible')
  assert t.locator('article:visible').count()==len(docs)-1
  print('Guides',len(docs),'Figures',sum(d['figures'] for d in docs),'Slider settings checked for SVG guides',states)
+ print('Diffusion custom settings checked',sum(custom.values()),'Total slider settings',states+sum(custom.values()))
  print('Issues',issues,'Errors',errors[:10])
  assert not errors and not issues
  server.shutdown()

@@ -1,0 +1,25 @@
+{
+  "title": "Why can the lower-prior move earn another look?",
+  "kind": "loop",
+  "labels": [
+    "Root statistics",
+    "Choose branch",
+    "Evaluate and store",
+    "Read visit counts"
+  ],
+  "details": [
+    "A: 9 visits · B: 1",
+    "Toy priority: B",
+    "Leaf mix −0.30",
+    "Play most-visited"
+  ],
+  "caption": "Each invented evaluation updates visits and average values, then another simulation uses the new statistics. The final decision is made from root visits when the budget ends.",
+  "steps": [
+    3,
+    3,
+    4,
+    4
+  ],
+  "page": 7,
+  "bridge": "updated statistics"
+}

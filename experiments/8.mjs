@@ -1,9 +1,9 @@
 export default {
-  heading:'Try counting the chance of a passing sample',
-  text:"An invented run produced ten candidate programs. Four passed the full test suite. Change the number of distinct candidates sampled uniformly from those ten and see the chance that at least one passes.\n\nSet the control to two candidates and trace the complement. A failed pair must select a failure twice, with five failing choices left after the first one. The panel plots the chance of finding any passing program. It uses the same ten original programs at every setting.",
+  heading:"How many subsets contain at least one pass?",
+  text:"Ten toy programs sit in a pool, and four pass all the tests. Pick two different programs. To get no pass, you first need one of six failures out of ten, then one of five failures from nine remaining. Multiply 6/10 by 5/9 to get one third. The rest of the time, about 66.7%, your pair includes a pass.",
   figure:{
     label:'Candidates sampled',min:1,max:6,step:1,value:3,h:219,
-    alt:'A plot highlights the estimated probability that a randomly chosen candidate set contains a passing program.',
+    alt:"The trace plots the chance of finding any passing program as the size of a random subset increases.",
     draw(v,g){
       const {text,line,circle,path}=g
       let miss=1
@@ -20,7 +20,7 @@ export default {
       for(let i=0;i<v;i++) miss*=(6-i)/(10-i)
       return `Sampling ${v} distinct candidates gives a ${((1-miss)*100).toFixed(1)}% chance of at least one pass.`
     },
-    note:'Equivalent to one minus the probability of drawing only failures without replacement, as used by the pass-at-k estimator.'
+    note:"The empirical-pool calculation illustrates the paper’s pass-at-k estimator by subtracting the all-failure fraction."
   },
-  after:"At two samples the passing chance is 30 out of 45. A real user still needs a test or another way to recognize a passing program.\n\nIncreasing the sample budget lets you include more successful sets. The slope gradually flattens because there are fewer ways for a larger set to consist entirely of failures. Look at the five-candidate point and ask how much a sixth candidate can help when many of the five-member sets already contain a pass."
+  after:"Thirty of the 45 possible pairs contain a pass. Adding more drafts makes it harder to avoid all four passing ones. This tells you how likely you are to have a good option, before deciding which one to keep."
 }

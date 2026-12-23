@@ -3,11 +3,11 @@ export default {
   sections:[
     {heading:"The same ticket can become different training targets",
       page:4,ref:"§4.2 · Data Worker and Table 3",
-      text:"Take an invented support exchange with a user asking about hours and an assistant answering nine. A tokenizer gets the role-marked text. A supervised recipe can mask the prefix so the loss grades reply tokens only, or can include both the prompt and reply in the training objective. Step through the same sequence and see which tokens contribute loss. The input format can be identical while the set of targets changes.\nMasking a token for loss means skipping its contribution to the training grade. It can still influence what the model predicts next because it remains present as input context. Track that difference when the user’s question stops contributing loss but continues to guide the assistant reply.",
+      text:"Serialize the toy question and answer with role markers. Then choose whether training grades the reply alone or both the question and reply content. Both procedures can pass the same token IDs through the model.",
       figure:{
  label:'Mask walkthrough',min:1,max:3,step:1,value:2,h:247,
  alt:'A role-tagged support exchange shifts from serialized tokens to reply-only loss and then all-content training loss.',
- note:'Invented formatting and simplified token boundaries. The toy illustrates a choice in supervised training, rather than a claim about one tokenizer.',
+ note:"The highlighted positions mark which tokens supply supervised loss.",
  draw(v,g){
   const names=['User','Hours?','Assistant','Nine','End'];
   let svg=g.text(320,31,'One ticket, same serialized text',24);
@@ -20,11 +20,11 @@ export default {
  },
  readout(v){return ['The model’s template maps the two conversation roles into a shared sequence.','Two positions contribute loss here. The prompt provides context without its words becoming targets.','Three positions contribute loss, including the question content. The actual token sequence is unchanged.'][v-1];}
 },
-      after:"Changing the mask changes the signal even when the base model, optimizer and dataset records match. For fair comparisons, record the template and the training target convention."
+      after:"Masking the user’s question for loss leaves it available as context. The reply can still depend on the question and the special tokens."
     },
     {heading:"Why pairwise training stores both replies",
       page:4,ref:"§4.2 · Table 3, Pairwise data",
-      text:"A ticket asks when the library opens. One reply answers nine directly. A second gives an unrelated postcode. A paired-preference example stores both responses under the same question so the training method can judge relative preference. In supervised fine-tuning a chosen response could instead be a single target. Saving only the preferred reply removes information about the particular contrast.\nThe preferred answer and rejected answer can contain the same tone and many of the same words. What gives the pair value is the shared question plus the agreement that one continues it more usefully. A reversed label changes the direction of that learning signal.",
+      text:"The chosen reply says the library opens at nine. The rejected one gives a postcode unrelated to the question. Store both beneath the same prompt so the trainer can learn from their order.",
       figure:{
   "kind": "tokens",
   "label": "Pairwise record",
@@ -55,17 +55,17 @@ export default {
     ]
   ],
   "captions": [
-    "Duplicate the same user question as context for both candidate replies.",
-    "Record a helpful hours answer and a less helpful location detail.",
-    "Label which reply is preferred and supply both to the training routine."
+    "Keep the library’s question with speaker roles intact.",
+    "Place two alternatives under the same request.",
+    "Record which one the preference loss should favor."
   ],
-  "note": "The contents are invented. Table 3 illustrates distinct dataset structure for preference and supervised objectives."
+  "note": "The invented messages show a paired preference record."
 },
-      after:"Normalizing the data is consequential because a reversed chosen and rejected field trains the opposite quality preference. The trainer’s data type has to match the objective."
+      after:"A single supervised target can reproduce the opening hour. It no longer says how the chosen answer compares with the particular postcode reply."
     },
     {heading:"What GaLore compresses is different from QLoRA",
-      page:5,ref:"§4.2 · Parameter-efficient fine-tuning",
-      text:"In LoRA, trainable factors describe a weight correction while a base matrix is frozen. QLoRA also compresses the frozen base. GaLore projects a large gradient into fewer coordinates for optimizer state and updates, then projects an update back to model weights. For an invented gradient of size 1,000 by 1,000, keeping one dimension at rank 32 changes where the saved state lives.\nA gradient describes how the loss would change if weights moved. Compressing its representation for the optimizer changes the working state of training. Compressing a frozen weight matrix changes how the pretrained values are stored and read. These can save memory in different parts of the run.",
+      page:5,ref:"§4.3 · Trainer, parameter-efficient fine-tuning",
+      text:"LoRA trains factors while keeping the pretrained base matrix frozen. QLoRA additionally compresses that base. GaLore can project a full 1,000 × 1,000 gradient into a subspace of rank 32 for optimizer work, then bring the update back to the original weights.",
       figure:{
   "kind": "tokens",
   "label": "What the recipe compresses",
@@ -92,17 +92,17 @@ export default {
     ]
   ],
   "captions": [
-    "LoRA learns a compact correction and keeps the large base weights fixed.",
-    "QLoRA stores those fixed base weights in a lower-precision representation as well.",
-    "GaLore preserves dense weight updates while using low-dimensional projections in the optimizer."
+    "Begin with a base matrix and its update needs.",
+    "LoRA and QLoRA change how selected weights and corrections are stored.",
+    "GaLore compresses the gradient representation used by the optimizer."
   ],
-  "note": "The colors point to different parts of the training pipeline rather than representing a shared memory measurement."
+  "note": "The gradient shape and rank are a toy illustration of projection."
 },
-      after:"Table 4 shows GaLore with a full model’s trainable count even while its memory cost is below full tuning. The number of trained weights and the size of gradient-related state measure different things."
+      after:"The changed representation in GaLore belongs to gradient and optimizer state rather than to a compressed fixed backbone. Both save memory where different tensors would otherwise be costly."
     },
     {heading:"Read the benchmark conditions before comparing memory",
       page:6,ref:"§5.1 · Table 4",
-      text:"The framework compares training memory and throughput across Gemma-2B, Llama2-7B and Llama2-13B. For the 7B column, LoRA’s 16.32 GB is larger than QLoRA’s 7.52 GB, yet its reported throughput is about 1,954 versus 1,579 tokens a second. With the 13B model, QLoRA uses 12.61 GB and LoRA 30.09 GB. Your batch and checkpointing policy can change the gap.\nStart each frame by checking which model size or resource it shows. The bar lengths compare the two methods within that frame. A six-gigabyte difference and a throughput ratio describe different outcomes of the recipe, even when both values are normalized to a baseline.",
+      text:"Relative to LoRA, QLoRA uses 46.1% of the memory and gives 80.8% of the throughput for 7B. At 13B, 12.61 GB versus 30.09 GB gives 41.9% of the memory. Compare within a frame’s model size and unit.",
       figure:{
   "kind": "bars",
   "label": "Percent of LoRA baseline",
@@ -125,17 +125,17 @@ export default {
     ]
   ],
   "captions": [
-    "At seven billion, the two peak memory measurements are 16.32 and 7.52 GB.",
-    "Those two runs process about 1,954 and 1,579 training tokens per second.",
-    "At thirteen billion the two peak memory measurements are 30.09 and 12.61 GB."
+    "At 7B the QLoRA memory is 46.1% of LoRA’s.",
+    "At 7B the relative throughput is 80.8%.",
+    "At 13B the relative memory is 41.9%."
   ],
-  "note": "Normalized to the LoRA result in each Table 4 comparison. The same percentage unit describes different resources."
+  "note": "Bars use LoRA as 100% within each reported comparison."
 },
-      after:"The table gives a matched comparison of specific recipes. It cannot say that the same precision change improves both memory and speed."
+      after:"Peak memory and throughput can move differently. Settings such as effective batching, precision and checkpointing can change the practical difference for another run."
     },
     {heading:"One adaptation can win a metric and lose another job",
       page:7,ref:"§5.2 · Table 5",
-      text:"Table 5 averages ROUGE-1, ROUGE-2 and ROUGE-L on the evaluated generation tasks. For Llama3-8B, QLoRA leads LoRA on CNN/Daily Mail and XSum by 0.64 and 0.31 points. On AdGen, LoRA scores 21.44 and QLoRA 21.20. The tasks ask for different kinds of generation, and averaging overlap measures does not make their scores interchangeable.\nAverages over ROUGE variants combine several kinds of wording overlap for one task. They do not convert the three test datasets into interchangeable measures of reply quality. Choose which result matters by matching the held-out task to the use case.",
+      text:"The Llama3-8B comparisons average ROUGE-1, ROUGE-2 and ROUGE-L for each task. LoRA and QLoRA score 23.48/24.12 on CNN/Daily Mail, 30.63/30.94 on XSum, and 21.44/21.20 on AdGen.",
       figure:{
   "kind": "bars",
   "label": "Reported mean ROUGE",
@@ -158,13 +158,13 @@ export default {
     ]
   ],
   "captions": [
-    "On CNN/Daily Mail summarization, QLoRA is ahead by 0.64 points.",
-    "On XSum summarization, QLoRA leads by 0.31 points.",
-    "On advertisement generation, LoRA is higher by 0.24 points."
+    "CNN/Daily Mail favors QLoRA by 0.64.",
+    "XSum favors QLoRA by 0.31.",
+    "AdGen favors LoRA by 0.24."
   ],
-  "note": "All values are for Llama3-8B in Table 5. Compare recipe differences within the named task."
+  "note": "These are reported within-task ROUGE averages in LoRA, QLoRA order."
 },
-      after:"A common training framework can hold the recipe visible across tasks without erasing those task differences. Inspect examples when overlap misses something users care about."
+      after:"The last row reverses the method ordering. Evaluate with the generation task most like the intended job, since aggregating ROUGE variants within a row does not equate different tasks."
     }
   ]
 };

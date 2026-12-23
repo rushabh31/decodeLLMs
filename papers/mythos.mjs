@@ -4,11 +4,11 @@ export default {
   authors: "Zachary C. Lipton",
   source: "https://arxiv.org/abs/1606.03490v3",
   year: 2017,
-  intro: "Two systems send the same frost alert. Can a grower tell which reading drove it, whether the equipment is working and what the score can support?",
+  intro: "Two alerts can say the same thing and give a grower different reasons to act. Lipton’s survey helps distinguish what you can check in the score from what still needs evidence about the greenhouse.",
   sections: [
 {
-  heading: "Two greenhouses get the same alert",
-  text: "A grower receives two frost alerts. Both say “check tonight,” but only one means the thermometer is unusually low. The other may depend on a heater log or an image of wet leaves. A test of past alerts can tell her how many matched the morning inspection. It takes a different kind of evidence to tell her what to check now.\nSay the field notes show frost on ten mornings. A good alerting model might catch nine of the ten. Another might collect many points by correctly staying quiet on warm mornings, while missing several actual frost events. Both could display the same percentage correct. To choose what to rely on, the grower first needs the errors separated by outcome.",
+  heading: "What does a correct-alert count answer?",
+  text: "Compare alerts from two greenhouses. One rule uses the lowest temperature, and another also uses a heater log and a picture of the leaves. Check both against morning inspections. Count missed frost and false alarms separately. If frost rarely happens, mostly saying “all clear” can look accurate and still miss nearly every frozen morning.\nThose counts say how the alerts matched past outcomes. The grower may also need to know which measurement to check or whether covering the plants would help.",
   figure: {
   label: "Alert path",
   min: 1,
@@ -17,7 +17,7 @@ export default {
   value: 1,
   h: 218,
   alt: "Trace readings through a frost alert to a human decision. “A model predicts frost” appears after the observations.",
-  note: "Fictional greenhouse alert. The grower adds local knowledge at the decision stage.",
+  note: "Invented greenhouse workflow. Compare the prediction with the action a grower takes after receiving it.",
   draw: (v,g)=>{
   const {text,rect,circle,line}=g;
   const heads=["Conditions", "Alert", "Action"], captions=["Temperature, leaf wetness and heater log", "A model predicts frost", "A grower decides which greenhouse to check"];
@@ -35,8 +35,8 @@ export default {
 }
 },
 {
-  heading: "Work the point rule by hand",
-  text: "Take one greenhouse and give it six minus the expected minimum temperature in degrees Celsius, plus one point if leaves are wet. The model issues a check alert at four points. At 2°C with wet leaves, it gives 4 + 1 = 5. At 4°C with wet leaves, it gives 2 + 1 = 3. Try sliding between those temperatures before looking at the action.\nTake the slider to 3°C and leave the wet-leaf flag set. Six minus three gives three temperature points, and moisture adds one. The total exactly meets the rule’s alert boundary. At 4°C the same wet leaves give one fewer point, so the action changes. You can check the boundary because limited inputs and computations fit into one trace.",
+  heading: "Can you reproduce the score at the boundary?",
+  text: "Try the whole calculation yourself. Subtract the overnight temperature from 6 and add one if the leaves are wet. At 2°C with wet leaves, 6 − 2 + 1 = 5. At 3°C the result is 4, our dividing score, so it still alerts. At 4°C the result is 3 and the rule returns to routine checks. The two inputs and this rule are enough to reproduce the score. A separate check can establish whether those inputs are reliable.",
   figure: {
   label: "Overnight minimum (°C)",
   min: 0,
@@ -45,7 +45,7 @@ export default {
   value: 2,
   h: 211,
   alt: "A two-term frost score changes as overnight minimum changes while wet leaves stay fixed.",
-  note: "Fictional point rule. A score of 4 or more means check the greenhouse. It is not a probability.",
+  note: "Invented point rule and threshold at four. The points are an internal score.",
   draw: (v,g)=>{
  const {text,rect,flow}=g;
  const t=6-v,w=1,total=t+w;
@@ -58,17 +58,17 @@ export default {
 },
   readout: v=>((7-v)+" points. "+(7-v>=4?"Check the greenhouse.":"Keep routine monitoring."))
 },
-  after: "A person can reproduce the prediction with the readings and the rule. Lipton calls this sort of whole-model tracing **simulatability**. A rule can also be decomposable if the features and operations each have a clear meaning.",
+  after: "If you can do every step yourself and get the same alert, you can replay the whole rule. Lipton calls that **simulatability**. He uses **decomposability** for being able to say what each separate piece means, such as why a temperature reading adds points.",
   aside: {
   title: "Open the toy rule",
   formula: "score = (6 − minimum °C) + wet-leaf indicator",
-  body: "The indicator is one for wet leaves and zero otherwise. A temperature increase of one degree removes one point while the other input is fixed.",
+  body: "Wet leaves is a binary field. At fixed wetness, an increase of one degree subtracts one point from the decision score.",
   ref: "§3.1"
 }
 },
 {
-  heading: "A reason can come after the alert",
-  text: "Suppose another model uses a full image and produces a frost score. A diagnostic view can ask which nearby pixel changes move that score most. Marking a region creates one kind of **post-hoc explanation**. The explanation comes from examining the fitted model at this particular image. It may help the grower check whether the camera was pointing at a leaf.\nThe selected region is perturbed, meaning it is edited slightly for a model probe. The chart lets you compare the score before and after touching that region. If editing one patch changes the score more than editing a neighboring patch, the model is locally sensitive to the first. The operation is performed on an input image, apart from changing greenhouse equipment or the weather.",
+  heading: "What does highlighting a leaf tell us?",
+  text: "Now suppose a program that reads pictures gives the same kind of alert. Edit a small patch and see how much its score changes. A patch near the leaf edge gives the largest change in the invented example, so a display highlights that region. This **post-hoc** probe tells us how the fitted model responds around this input.\nTry a nearby patch. A smaller change means less local sensitivity there under that perturbation. These edits happen to the input picture, so they estimate no effect of changing the physical leaf.",
   figure: {
   label: "Perturbed image region",
   min: 1,
@@ -77,7 +77,7 @@ export default {
   value: 2,
   h: 198,
   alt: "A fictional leaf image has different local sensitivity at the leaf edge, center and background.",
-  note: "Schematic inspired by Figure 2. This is a constructed score response to a small edit, not a plant image or an empirical heatmap.",
+  note: "Constructed score response inspired by Figure 2. The highlighted region is schematic rather than an empirical heatmap.",
   draw: (v,g)=>{
  const {text,rect,path,circle}=g;
  const ops=[[151,98,.30],[235,90,.12],[333,47,.02]], [x,y,n]=ops[v-1];
@@ -88,11 +88,11 @@ export default {
 },
   readout: v=>["The selected leaf-edge edit gives the largest toy score change.","This central edit changes the score less.","This background edit barely changes the score."][v-1]
 },
-  after: "The same edit can behave differently in another image. A bright highlight tells us where the score is locally sensitive. It cannot show that changing a real leaf in that spot would prevent frost."
+  after: "A different image or perturbation can change what the probe highlights. The result is evidence about the specified input and model."
 },
 {
-  heading: "Try the alert in a changed greenhouse",
-  text: "Staff already switch backup heaters on when they expect a risky night. In the fictional records, greenhouses with their heaters on often escape frost. A model might use the heater log as a protective clue. If someone unplugs that heater but the log still says “on,” the score can remain low as the greenhouse loses protection.\nA heater flag and a functioning heater are different fields of evidence. In the past logs, “on” usually accompanied a working intervention. After the unplugging, the model sees the familiar flag but the greenhouse no longer receives the corresponding heat. Compare those two cases in the panel and ask which observation would reveal the broken connection.",
+  heading: "What happens when the heater log stops tracking heat?",
+  text: "Historically, staff turn on backup heaters before frosty nights, and greenhouses with working heaters often escape frost. The model might learn to reduce the alert when it sees “on” in the log. Now unplug the heater while leaving the logged setting on. The prediction receives the old proxy without the corresponding physical heating.\nCompare the equipment state with the data field. A good score in the historical workflow would not by itself expose this new mismatch.",
   figure: {
   label: "Heater situation",
   min: 1,
@@ -101,7 +101,7 @@ export default {
   value: 1,
   h: 208,
   alt: "The heater log stays fixed while the heater’s actual condition and the action change.",
-  note: "Fictional deployment change. A good prediction on earlier nights cannot establish a causal effect for its input fields.",
+  note: "Invented change of deployment condition. The recorded field stays fixed while heater operation changes.",
   draw: (v,g)=>{
   const {text,rect,line,circle}=g;
   const heads=[
@@ -182,8 +182,8 @@ export default {
 }
 },
 {
-  heading: "Match the evidence to the grower’s question",
-  text: "Lipton uses examples from medicine, recommendations and image recognition to separate two families of explanation. **Transparency** concerns how a model works. **Post-hoc interpretation** provides useful information after a model has been trained. A locally informative picture and a hand-checkable rule answer different questions. For deployment, the grower also needs prospective evidence about changing equipment, and a way to report an incorrect input.\nIf the question is “why did this photograph’s score change,” compare the same model’s responses to controlled local edits. If the question is “should I install a heater,” compare actual heating conditions and subsequent frost. If a reading is wrong, ask how it can be corrected. Each evidence choice follows from the decision you want to make.",
+  heading: "Which question calls for which evidence?",
+  text: "If a grower wants to understand the score for one image, a test can compare scores before and after a deliberate change to one part of the image. If she wants to verify the point rule, use the recorded fields to replay it. If she wants to detect why the same model fails after a deployment change, test it under the changed conditions. To estimate the effect of installing a heater, measure actual heating rather than just its proxy.\nThe paper contrasts transparency and post-hoc interpretation and asks what practical objective either serves in areas such as medical risk and recommendations. It is a conceptual analysis, with no experiment that endorses one explanation for all readers.",
   figure: {
   label: "Question to answer",
   min: 1,
@@ -192,7 +192,7 @@ export default {
   value: 1,
   h: 162,
   alt: "Choose among three questions and see the distinct evidence needed for each.",
-  note: "Teaching comparison based on Lipton’s taxonomy and motivating examples. The paper is a conceptual critique.",
+  note: "Teaching comparison using Lipton’s taxonomy. Each evidence choice answers one concrete question.",
   draw: (v,g)=>{
   const {text,rect,line,circle}=g;
   const heads=[
@@ -278,9 +278,9 @@ export default {
 }
 }
 ],
-  takeaway: "Name the decision an explanation should support, then check whether its evidence answers that question.",
+  takeaway: "To check an alert, replay the rule. To see whether a heater prevents frost, collect readings of actual heating and check what happens to the plants.",
   check: {
-  question: "A frost model’s saliency map highlights the heater indicator. What would you ask for before concluding that installing a heater prevents frost?",
-  answer: "The highlight shows local sensitivity of the score. A causal claim needs evidence about what happens when comparable greenhouses receive different heating, plus knowledge of whether and how their heaters operated.\nTrace whether the indicator records a command, physical heater operation or an actual temperature increase. A saliency map can highlight a field common in the historical data even if it is a poor guide after a repair. To estimate a causal effect, compare outcomes in conditions that separate actual heating from that recorded proxy."
+  question: "The saliency map highlights the heater indicator. How could the grower test whether it matters to the score, and what would it take to show turning on a real heater changes frost risk?",
+  answer: "For the first question, compare model scores with the indicator changed while holding the other input fields fixed. To study frost risk, verify whether the heaters actually operate and compare outcomes under differing heating with comparable conditions. A field recording a command can be predictive without accurately measuring delivered heat."
 }
 };

@@ -1,0 +1,24 @@
+{
+  "title": "What does the model see before filling the gap?",
+  "kind": "chain",
+  "labels": [
+    "Prefix",
+    "Suffix",
+    "Middle marker",
+    "Generated code"
+  ],
+  "details": [
+    "def clean_value(…):",
+    "return clean_key",
+    "Both sides visible",
+    "Assign clean_key"
+  ],
+  "caption": "The invented source shows its suffix to the causal decoder before the missing line is generated. The completed file retains the original order, with only the new assignment inserted.",
+  "steps": [
+    1,
+    1,
+    "paper-1",
+    4
+  ],
+  "page": 16
+}

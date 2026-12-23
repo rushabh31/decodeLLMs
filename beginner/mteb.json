@@ -1,0 +1,22 @@
+{
+  "why": "Making a good map of related sentences can help a search, a grouping task or a sorting task in different ways. MTEB asks how to check the same text representations on all those jobs.",
+  "start": "A lost-property room wants to find ‘small blue backpack’ when someone writes ‘navy school bag.’ It also wants to keep bags apart from gloves and umbrellas.",
+  "change": "Make each description a marker on a map. Put the two bag descriptions close because they refer to similar things. Use the map once to find the closest item to a new description and again to see whether bags naturally form a separate group.",
+  "idea": "MTEB tests how well models turn text into lists of numbers useful for different jobs. Each list is called an embedding. Nearby lists can help with searching or grouping, and those tasks need different tests.",
+  "question": "If the bag descriptions group together, does the map necessarily put the exact missing bag first?",
+  "answer": "No. Several similar bags can form a useful group. A search also has to order them so the matching item comes near the top.",
+  "visual": [
+    "Blue backpack",
+    "Navy bag is nearby",
+    "Rank the exact match"
+  ],
+  "finding": "The authors collected 58 datasets for eight kinds of tasks. In one comparison, SimCSE-BERT scored higher on ranking pairs by meaning, 79.12 versus 76.51, while Contriever did much better at finding and ranking relevant material, 41.88 versus 21.82.",
+  "limit": "The scores grade different jobs and cannot be compared across rows as though they used one scale. An average can hide a weakness on your own kind of search.",
+  "evidence": "paper-3",
+  "cues": [
+    "How does the report become an address?",
+    "Which branch starts without labels?",
+    "Compare judging pairs with ranking results.",
+    "Slide the useful passage down the list."
+  ]
+}

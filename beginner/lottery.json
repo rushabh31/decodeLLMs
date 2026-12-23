@@ -1,0 +1,23 @@
+{
+  "start": "A club practices reading hard handwriting. It has five clue cards, but two turn out to be least useful. The club wants to see if it can practice well with three.",
+  "change": "Save a copy of all five cards before practice. Choose which three to keep afterward and use those same three for both tests. Compare practicing from those originals with practicing from three newly written versions.",
+  "idea": "Frankle and Carbin ask a related question about a network of linked calculations. Removing some of its connections is called pruning. They compare training the same smaller network from its original numbers and from fresh random numbers.",
+  "question": "What should stay exactly the same in both practice runs to compare the starting numbers fairly?",
+  "answer": "Keep the same connections. Otherwise a difference might come from what was removed instead of the starting values.",
+  "visual": [
+    "Save original values",
+    "Remove two weak links",
+    "Restart the same three"
+  ],
+  "why": "A system made of millions of number-based connections can cost a lot to train. The authors asked whether some smaller part already present at the start could learn just as well.",
+  "finding": "The team trained a digit reader, cut weak connections, and restored the surviving connections to the numbers they started with. Keeping about one fifth of the eligible connections cut the number of practice steps to the best score. The same small reader took about two and a half times as many steps when it got fresh starting numbers.",
+  "limit": "Finding that smaller reader required training the larger one first. That work is outside the smaller reader’s measured time.",
+  "evidence": "step-5",
+  "cues": [
+    "Check when you save the starting numbers.",
+    "Remove two and count the surviving links.",
+    "Compare restored numbers and fresh ones.",
+    "Repeat the cut and read the remaining share.",
+    "Swap the starting numbers and check the time."
+  ]
+}

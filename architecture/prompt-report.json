@@ -1,0 +1,24 @@
+{
+  "title": "Where does the ticket become a department label?",
+  "kind": "chain",
+  "labels": [
+    "Prompt template",
+    "Insert ticket",
+    "Model reply",
+    "Answer extraction"
+  ],
+  "details": [
+    "Facilities / Borrowing",
+    "Book drop won’t open",
+    "Repair · Facilities",
+    "Facilities"
+  ],
+  "caption": "The invented ticket stays fixed. Track the template and exemplars before generation, then the extraction rule that turns its response into a routable value.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 18
+}

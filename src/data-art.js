@@ -2,7 +2,7 @@
 // as the reader moves between them, even if a row disappears or becomes zero.
 ;(()=>{
  const {rect,circle,line,text,path}=PI
- const ink='#252443',violet='#6540ce',green='#087d70',grey='#dfdfef'
+ const ink='#202437',violet='#4f40b8',green='#087d70',grey='#dfdfef'
  const colors=[violet,green,'#d26138','#4773c5','#ad4888','#b07d1b']
  const focus=(changed,art)=>changed?'<g class="checkpoint">'+art+'</g>':art
  // Only animate geometry. The displayed values are always actual readings.
@@ -32,7 +32,7 @@
          return label(left-8,y+31,rows[i],left-14,23,ink,'end')+
            draw(n,j=>{
              const x=left+j*w,v=values[i][j],share=v/high
-             return focus(v!==null&&before?.[i][j]!==v,rect(x,y,w-6,48,v==null?'#efeff7':'#eae6fe',9)+
+             return focus(v!==null&&before?.[i][j]!==v,rect(x,y,w-6,48,v==null?'#efeff7':'#e6e1ff',9)+
                (v===null?'':'<g opacity="'+share+'">'+rect(x,y,w-6,48,violet,9)+'</g>'+
                  label(x+w/2-3,y+32,v,w-15,24,share>.62?'white':ink)))
            })
@@ -44,7 +44,7 @@
        const second=wrap&&i>=3
        const x=15+(i+.5-(second?n/2:0))*w,state=values[i]
        const color=['#8785a5',violet,green,'#c74736','#ae7600'][state]
-       const fill=['#f4f3fa','#e5dcff','#ccf3e8','#ffe2dc','#ffedb6'][state]
+       const fill=['#f4f3fa','#e6e1ff','#c9f1e6','#ffd8cf','#ffebb8'][state]
        let mark=''
        if(state===1)mark=PI.arrow(x,34,x,63,color,5)
        if(state===2)mark=path('M'+(x-11)+' 45l8 9 17-19',color,5)

@@ -1,0 +1,25 @@
+{
+  "title": "How can one pass verify both continuations?",
+  "kind": "loop",
+  "labels": [
+    "Existing prefix",
+    "Draft tree",
+    "Verify and commit",
+    "Generated text"
+  ],
+  "details": [
+    "the blue",
+    "shirt fits / bag costs",
+    "Keep shirt fits",
+    "the blue shirt fits"
+  ],
+  "caption": "Invented continuations. The tree mask scores each proposed word using the prefix and its branch ancestors. The winning accepted prefix becomes the next input.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 2,
+  "bridge": "reuse accepted prefix"
+}

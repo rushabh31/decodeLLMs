@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Why extract from the second response instead of the scratch work?",
-      "text": "In the toy library problem, the scratch work first mentions 3 packs and later concludes that 7 labels remain. The numeric parser in Appendix A.6 takes the first number it finds in the text it receives. If you feed it the whole scratch response, it may extract 3. Instead, the original method copies the prefix and reasoning into a second prompt and asks the model to continue with the answer. The parser then acts on that short new suffix. Switch which text reaches the parser.\n\nThe original number rule in the appendix scans what it is given. In the raw trace the first digit belongs to the number of packs. The shorter final completion restricts what that simple rule encounters.",
+      "text": "The generated trace starts with three packs and ends with seven labels left. Appendix A.6’s numerical rule takes the first number in the text it receives. Given the whole scratch response, it can select three. Given the short second completion, its first number can instead be seven.",
       "page": 18,
       "ref": "Appendix A.6 · Table 11",
       "figure": {
         "label": "Text sent to parser",
         "alt": "The first highlighted number and extracted answer change as the parser gets a different piece of text.",
-        "note": "Toy completions. The original protocol asks the model to generate a new answer suffix before applying its task-specific parser.",
+        "note": "The labels and numbers in the trace are invented. The answer parser follows the described rule.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -30,11 +30,11 @@ export default {
         },
         readout(v){return ['The first number in the scratch work is 3, so passing the whole trace gives the wrong parsed answer.','The clean suffix starts with 7, so the parser returns 7.','The new suffix includes a step number before the answer, so the parser returns 2 instead.'][v-1];}
       },
-      "after": "The parser is separate from reasoning. A malformed suffix can lose credit despite valid work, and a clean suffix can preserve an incorrect calculation."
+      "after": "The extraction prompt reads the trace as context. The parser acts on the new suffix without inheriting the input numbers from the previous pass."
     },
     {
       "heading": "Keep the second prompt’s answer format aligned with the task",
-      "text": "The first cue can remain “Let’s think step by step,” while the second cue changes to match the answer format. A numeric answer trigger asks the model to finish with an Arabic numeral. Multiple choice can name the admissible letters. A yes-or-no question can ask for one of those words. Appendix A.5 gives the paper’s actual prompt variants, and Appendix A.6 states how each output type is cleaned for scoring.\n\nThe first prompt asks for work in every case. The second prompt tells the model what answer shape the task expects. Those two controls can improve different things, such as reasoning trace length and ease of evaluating the result.",
+      "text": "Use the first reasoning cue unchanged. In the second prompt ask for a numeral, a letter from an allowed set, or a yes-or-no response depending on the task. Each trigger supplies a requested answer shape so the cleaning step knows what to extract.",
       "page": 18,
       "ref": "Appendix A.5–A.6 · Tables 10–11",
       "figure": {
@@ -67,17 +67,17 @@ export default {
           ]
         ],
         "captions": [
-          "Keep the reasoning cue but request a numeral in the final-completion prompt.",
-          "For a multiple-choice question, confine the answer cue to the expected option labels.",
-          "For a yes-or-no task, look for the corresponding answer word in the suffix."
+          "For arithmetic, request a numeral.",
+          "For multiple choice, ask for an allowed letter.",
+          "For a binary question, request yes or no."
         ],
-        "note": "Protocol illustration. The exact triggers and parser rules differ across datasets."
+        "note": "The prompt shapes illustrate the formats in Appendices A.5–A.6."
       },
-      "after": "A single reusable reasoning instruction reduces the need for demonstrations, but reproducing reported accuracy still requires the expected output normalization."
+      "after": "Changing the answer cue need not change how intermediate steps are elicited. The final judged score still reflects both the earlier trace and the ability to return its answer in the requested format."
     },
     {
       "heading": "Find an unnecessary last step that spoils correct work",
-      "text": "In a MultiArith error example, a model gets the useful intermediate result, then adds an operation that the question never asked for. A similar invented trace computes twelve labels bought and seven left, then adds the five used labels back and returns twelve. More tokens made a correct intermediate result available but also gave the model another opportunity to misuse it.\n\nMark the point before the extra addition. The correct answer already exists there. Continuing the text can lower measured accuracy if the extra step replaces that answer with one solving a different question.",
+      "text": "The model writes twelve bought and seven left. Then it adds back the five used labels, ending at twelve. The extra operation replaces a result that already answered the question. The paper gives a comparable MultiArith error where unnecessary work follows a useful intermediate number.",
       "page": 39,
       "ref": "Appendix C.2 · Table 24",
       "figure": {
@@ -114,17 +114,17 @@ export default {
           ]
         ],
         "captions": [
-          "Multiplication finds how many labels were bought.",
-          "Subtraction gives seven, exactly what “remaining” asks for.",
-          "An unnecessary addition reverses the useful subtraction and produces the wrong answer."
+          "Compute the number bought.",
+          "Subtract the used labels and reach seven.",
+          "An unnecessary addition returns to twelve and spoils the answer."
         ],
-        "note": "Invented trace based on the paper’s unnecessary-step error class."
+        "note": "The label trace illustrates an unneeded final operation rather than reproducing a paper example."
       },
-      "after": "Check that the last operation still answers the original question. The longer prompt can help the model carry state forward, and it can also generate a plausible-looking extra operation."
+      "after": "Check what each arithmetic operation refers to. Adding back the used labels answers how many existed before use, a different question from how many remain."
     },
     {
       "heading": "Separate the cue’s effect from the judge’s formatting dependence",
-      "text": "Table 1 reports two answer-extraction settings on MultiArith. With a task-specific extraction cue, direct prompting gives 17.7% and zero-shot CoT gives 78.7%. With the generic answer trigger, they give 22.7% and 79.3%. The reasoning cue helps under both conditions, though the size of the gain depends on how the final completion is elicited and parsed.\n\nWithin each frame the reasoning condition changes while the extraction rule is shared between the two bars. Comparing across frames asks how sensitive the reported benefit is to the final cue, rather than redoing the model training.",
+      "text": "Under task-specific extraction, MultiArith goes from 17.7 to 78.7. Under a generic cue it goes from 22.7 to 79.3. The third frame shows GSM8K task-specific extraction changing from 10.4 to 40.7. These comparisons keep one parser protocol within each pair.",
       "page": 6,
       "ref": "§4 · Table 1",
       "figure": {
@@ -149,17 +149,17 @@ export default {
           ]
         ],
         "captions": [
-          "Task-specific extraction shows a large MultiArith improvement from the reasoning cue.",
-          "Generic extraction also shows a large improvement on MultiArith, with a different baseline.",
-          "GSM8K with task-specific extraction also improves, although the absolute solve rate is lower."
+          "Task-specific MultiArith extraction gives 17.7 and 78.7.",
+          "Generic MultiArith extraction gives 22.7 and 79.3.",
+          "Task-specific GSM8K extraction gives 10.4 and 40.7."
         ],
-        "note": "Reported accuracies using text-davinci-002. The third frame changes the task as stated in the caption."
+        "note": "The values are reported accuracies in percent."
       },
-      "after": "Report both the reasoning prompt and extraction setup with the score. Raw answers like “7 labels” and “seven” can carry the same meaning but interact differently with the evaluation script."
+      "after": "Changing the final cue is its own experiment. Comparing across extraction conditions asks a formatting question, while comparing within a condition measures the full reasoning-trigger procedure."
     },
     {
       "heading": "Add a vote across many reasoning paths",
-      "text": "Appendix D tries PaLM-540B with self-consistency, sampling forty reasoning paths and returning the most frequent extracted answer. On GSM8K the direct zero-shot baseline is 12.5%, single-path zero-shot CoT reaches 43.0% and the forty-path vote reaches 70.1%. On SVAMP, single-path CoT exactly ties the direct 63.1%, while voting raises the result to 80.5%. The two settings test additional reasoning tokens and additional attempts at different budgets.\n\nSelf-consistency spends more generation by sampling many chains for one test problem and voting on their answers. If a systematic mistake appears in most chains, the vote can still favor it.",
+      "text": "Appendix D uses PaLM-540B with forty sampled paths. The single-path GSM8K result is 43.0%, against a 12.5% direct baseline, and voting gives 70.1%. On SVAMP the direct and single-path settings both reach 63.1%, while voting gives 80.5%.",
       "page": 42,
       "ref": "Appendix D · Table 25",
       "figure": {
@@ -188,13 +188,13 @@ export default {
           ]
         ],
         "captions": [
-          "GSM8K improves in the single-path condition and improves again when voting over forty samples.",
-          "SVAMP’s direct and single-path results tie, while the larger search improves accuracy.",
-          "MultiArith improves in both reasoning conditions under the tested PaLM setup."
+          "On GSM8K the reported results are 12.5, 43.0 and 70.1%.",
+          "On SVAMP the first two tie at 63.1% and the vote reaches 80.5%.",
+          "MultiArith gives 25.5, 66.1 and 89.0%."
         ],
-        "note": "Table 25 percentages. One path and forty paths spend different amounts of generation work."
+        "note": "The three bars keep the direct, single-path and forty-path voting order."
       },
-      "after": "A majority vote can use several routes through the same problem. It does not verify the winning reasoning, and repeated mistakes can still dominate an answer histogram."
+      "after": "Sampling and voting spend more inference on a problem. If most paths share a mistake, the vote can keep it, so the experiment measures another procedure rather than an automatic guarantee."
     }
   ]
 };

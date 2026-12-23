@@ -1,0 +1,22 @@
+{
+  "start": "You are helping a friend finish a party invitation. You can make “Please come to my party” sound warmer. Can you also tell guests when the last bus leaves?",
+  "change": "Use the words already on the page for the greeting. For the bus time, open the timetable. Check that it covers the party date, then check that you copied the last departure correctly. Those are two different ways to catch a mistake.",
+  "idea": "Self-RAG teaches a program that writes text to make decisions like these as it writes. It can produce a special marker that means “look this up.” The system then brings back passages, a step called retrieval.",
+  "question": "A friend sends the correct timetable but you copy the first departure. Which check catches it?",
+  "answer": "Checking the date alone would pass. Comparing your sentence about the last bus with the final row would catch it.",
+  "visual": [
+    "Last bus home",
+    "Check the right day",
+    "Read the final row"
+  ],
+  "why": "An assistant can write a friendly sentence on its own. A wrong departure time could leave someone stranded. Can the assistant learn when to check?",
+  "finding": "The team taught Self-RAG to ask for sources and grade possible replies. On a factual quiz called PopQA, the larger version got 55.8% right. Another assistant of similar size that also looked things up got 51.8%.",
+  "limit": "Checking a source helps only if the program finds the right passage and reads it correctly.",
+  "evidence": "paper-3",
+  "cues": [
+    "Where does the writer stop to ask for help?",
+    "Which page covers a holiday?",
+    "Does the page back up the time?",
+    "Raise the weight. When does the winner switch?"
+  ]
+}

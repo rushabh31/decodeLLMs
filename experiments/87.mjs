@@ -1,10 +1,10 @@
 export default {
-  heading: "Force one more check of the answer",
-  text: "An invented model starts solving 18 × 7. Change how many times an early ending gets replaced by “Wait.” The extra text extends the same reasoning trace.\nStart with 18 × 7 = 116 and decide how you would disprove it. Try replacing 18 by 20 − 2. The follow-up has enough room to multiply both terms by 7 and subtract. Move the slider once and check that the displayed tokens continue below the previous guess. Move it again to see a different check rather than a new independent solution.",
+  heading: "Can “Wait” change a multiplication answer?",
+  text: "The toy model first writes 18 × 7 = 116. Extending the trace lets it try 20 × 7 − 2 × 7, giving 126. A second continuation checks 126 ÷ 7 = 18. Use the control to see where each check enters the same history.",
   figure: {
     label: "Waits inserted",
-    alt: "Each additional allowed pass extends the visible trace and advances its endpoint.",
-    note: "The invented arithmetic trace illustrates the operation, not a measured success rate.",
+    alt: "One wait changes the answer. A second adds an inverse check while leaving the corrected result in place.",
+    note: "This sum is made up. The researchers inserted “Wait” where the program would normally end its working notes.",
     min: 0, max: 2, step: 1, value: 1, h: 248,
     draw(v, PI) {
 const lines = ['18 × 7 = 116?', 'Wait. 20 × 7 − 2 × 7 = 126.', 'Wait. 126 ÷ 7 = 18.']
@@ -22,5 +22,5 @@ const lines = ['18 × 7 = 116?', 'Wait. 20 × 7 − 2 × 7 = 126.', 'Wait. 126 �
 return ['Ends with an incorrect guess of 116.', 'One Wait prompt opens a correction to 126.', 'Two Wait prompts leave 126 and add an inverse-operation check.'][v]
     }
   },
-  after: "In this example the first continuation detects the error and the second checks the correction. The paper reports that additional budget can help, though extra text does not guarantee better reasoning.\nTwenty sevens give 140, and removing two sevens gives 126. Dividing 126 by seven recovers 18, which independently checks the corrected value. At two waits the output is still 126. The extra text proves useful only if that second check catches an error or increases trust enough to justify its cost."
+  after: "Twenty groups of seven make 140. Remove two groups, or 14, to get 126. Dividing 126 by seven gives 18, so the corrected answer checks out."
 }

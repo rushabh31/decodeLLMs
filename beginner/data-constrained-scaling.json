@@ -1,0 +1,22 @@
+{
+  "why": "Useful text takes time to collect. The authors asked when repeated practice on the text you already have is nearly as good as finding more.",
+  "start": "You have one workbook with 20 questions and enough time for 80 attempts. A neighbor could also lend you a different workbook.",
+  "change": "Do the first 20 questions, mark what you missed, and do them again. You have now made 40 attempts at 20 distinct questions. If you use the neighbor’s book on the next round, the extra attempts can introduce problems you have never seen.",
+  "idea": "The paper asks how a model learns when it has a limited set of text to study. One complete trip through the training collection is called an epoch. The researchers compare the benefit of more trips with changes such as using a larger model.",
+  "question": "After four trips through your single book, how many distinct questions have you practiced?",
+  "answer": "Twenty. You made 80 attempts, and 60 of them were visits to questions you had already seen.",
+  "visual": [
+    "One book, 20 questions",
+    "Read twice, 40 attempts",
+    "Still 20 distinct"
+  ],
+  "finding": "The authors trained models with comparable amounts of work but different numbers of trips through the same text. In one large comparison, nearly four trips through a smaller collection led to a penalty for guesses on unseen text just 0.5% higher than one pass through more distinct text.",
+  "limit": "The result does not say repeats always work this well. The paper reports diminishing gains and worse results with very heavy repetition.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which number counts repeat visits?",
+    "Who can afford to read more with the budget?",
+    "Look for a source that adds new material.",
+    "Compare total visits with credited text."
+  ]
+}

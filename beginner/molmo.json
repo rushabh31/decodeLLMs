@@ -1,0 +1,22 @@
+{
+  "start": "A class votes by raising hands. You count five. A friend also counts five, but you saw them point at one hand twice. Can both totals be right?",
+  "change": "Suppose your friend skipped a hand at the back. One extra count cancels one omission. Put a dot over each hand in a photo and you can see the duplicate and the gap even though the total looks fine.",
+  "idea": "Molmo is a system that answers questions about pictures. It can give a location for each object before reporting a number. That makes it possible to check which objects it counted.",
+  "question": "Would five dots on five different people prove that five hands were raised?",
+  "answer": "Only if the dots actually mark raised hands and no raised hand was missed. A distinct location can still mark the wrong thing.",
+  "visual": [
+    "Five votes",
+    "Point at each hand",
+    "One hand counted twice"
+  ],
+  "why": "When a program says there are five objects in a picture, you can’t tell from that number alone if it skipped one or counted the same object twice.",
+  "finding": "The Molmo team collected spoken descriptions and examples of pointing. Their largest system averaged 81.2 across eleven tests, compared with 78.5 for one version of GPT-4o. In separate ratings by people the two were almost tied.",
+  "limit": "The average includes many kinds of questions. It doesn’t tell us how accurately Molmo counted any one shelf.",
+  "evidence": "paper-3",
+  "cues": [
+    "How does a spoken description become text?",
+    "What can a close view add?",
+    "Count the marked cartons, one by one.",
+    "How much overlap saves the whole label?"
+  ]
+}

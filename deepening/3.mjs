@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Make similarity independent of sentence order",
-      "text": "Take two notices about the same morning train. In entailment, their order matters because one claim is the premise and the other is the hypothesis. For similarity there is no preferred order. GPT-1 runs both formatted orders through the same decoder, takes the final representation of each, and adds them coordinate by coordinate before reading the similarity score. Here each made-up representation has only two coordinates.",
+      "text": "Call two made-up dispatch notices A and B. GPT-1 treats their order as meaningful in entailment, where the premise has a special role. For similarity, either notice can come first. Run A then B through the decoder to get the toy end vector [2, 1]. Run B then A through the very same weights to get [3, 3].",
       "page": 4,
       "ref": "§3.3 · Figure 1",
-      "after": "Reverse the source pair and the two rows exchange places, so the sum remains [5, 4]. The classifier above the sum therefore sees identical input either way, even if the decoder’s two intermediate vectors differ.\n\nTry sentences A and B in each order before opening the combined state. In the first coordinate, the classifier will eventually receive 2 plus 3, or 5. If you started with the reverse order, that same calculation would be 3 plus 2. The symmetry comes from the addition rule.",
+      "after": "The first coordinate is 2 + 3 = 5, and the second is 1 + 3 = 4. Starting with the other order swaps the vectors, so the classifier still receives [5, 4]. The individual decoder passes can be sensitive to order while the operation joining their outputs is symmetric.",
       "figure": {
         "label": "Sentence pair passes",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 231,
         "alt": "Two ordered vectors appear from separate decoder runs and meet at a row containing their coordinate-wise sum.",
-        "note": "The letters stand for complete notices. Real coordinates are learned features and can have either sign.",
+        "note": "Each arrow carries a made-up two-coordinate state taken at the end marker. The real decoder states are larger learned vectors.",
         draw(v,g){
           const {text,tag,flow,line}=g
           const a=tag(183,58,'A → B   [2, 1]','#dceaff','#285db5',228,52,24)
@@ -36,16 +36,17 @@ export default {
     },
     {
       "heading": "Give the classifier a place to read",
-      "text": "Put a start marker, a premise, a separator, a hypothesis and an end marker in one row. Even within this small row a causal position can read only itself and earlier tokens. A position inside the premise cannot carry evidence from the hypothesis. By the last marker, every earlier token is available. The classifier reads the representation associated with that final position.",
+      "text": "In the five-position shorthand, put the start marker first, followed by the premise, a separator, the hypothesis and the end marker. Count the positions in scope at each marked stop. The premise can see the start marker and itself. The hypothesis can see four positions, including the separator. The end marker has five.",
       "page": 4,
       "ref": "§3.3 · Figure 1",
-      "after": "The mask makes the destination of the classifier important. A token can have an informative representation while still knowing only part of the example.\n\nFollow the tile count from one to five. It counts positions that can contribute, without saying which one carries the strongest clue. That distinction recurs in modern decoders. A word can sit inside a mask’s allowed region and still receive very little attention from the learned reader.",
+      "after": "This is a count of possible information paths. A trained decoder can still assign a tiny attention weight to an allowed word. The mask explains why the final state can carry evidence from both claims, while the model’s learned weights decide how it uses the available evidence.",
       "figure": {
         "label": "Visible input positions",
         "kind": "tiles",
         "names": [
           "Start",
           "Premise",
+          "Separator",
           "Hypothesis",
           "[end]"
         ],
@@ -54,35 +55,38 @@ export default {
             1,
             0,
             0,
-            0
-          ],
-          [
-            1,
-            2,
             0,
             0
           ],
           [
             1,
             2,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
             4,
             5
           ]
         ],
         "captions": [
-          "Start has only itself available.",
-          "The premise can read earlier tokens and itself.",
-          "The final marker can consult all five positions including the separator."
+          "The first slot is the only one available at the start marker.",
+          "The premise has two visible slots, and the separator has three.",
+          "The hypothesis has four visible slots, and the end marker has five."
         ],
-        "note": "Tile counts show available positions, rather than attention strengths."
+        "note": "Counts include the current position. Each of the complete claims occupies one illustrative slot."
       }
     },
     {
       "heading": "Add two objectives on a common scale",
-      "text": "Say the correct task label has probability 0.8 and one observed next token is assigned probability 0.5. Turn each log-likelihood maximization term into a loss by negating its logarithm. The two losses are about 0.223 and 0.693. Scale the language loss by lambda before adding it. At the paper’s usual lambda of 0.5 the example contributes about 0.570 overall.",
+      "text": "For a correct label with probability 0.8, −ln(0.8) is about 0.223. For one observed word with probability 0.5, −ln(0.5) is about 0.693. Hold those probabilities fixed and choose the multiplier on the second term. The study generally uses 0.5, making that term 0.347 after rounding, and the total about 0.570.",
       "page": 3,
       "ref": "§3.2 · Equations 3–5",
-      "after": "The observed token comes from the task text itself. The extra loss can shape the shared decoder even though the classifier’s immediate output is a task label.\n\nLambda sets the influence of the token loss during the update. The token probability used to calculate that loss is already fixed for this example. At lambda zero, the model still reads the same task input. Only the extra token-prediction feedback disappears. This makes the table’s comparison with no auxiliary objective meaningful.",
+      "after": "At zero the classifier learns from the same annotations with no auxiliary token feedback. At one, every unit of token loss counts as much as a unit of task loss in this sum. Over many examples that multiplier governs training pressure on the decoder, even though the label head still has only the classification job.",
       "figure": {
         "label": "Relative auxiliary weight",
         "kind": "bars",
@@ -109,19 +113,19 @@ export default {
           ]
         ],
         "captions": [
-          "With zero weight only the label loss contributes.",
-          "At one half, add approximately 0.347 from language prediction.",
-          "At one, the token loss contributes its full 0.693."
+          "Zero weight leaves the 0.223 label loss by itself.",
+          "Half weight adds about 0.347 from the word target.",
+          "Full weight contributes 0.693 and brings the toy sum to 0.916."
         ],
-        "note": "The figure uses one toy token prediction. The paper sums objectives over its training examples."
+        "note": "The arithmetic illustrates one observed token and one label. The paper sums the objectives over the examples."
       }
     },
     {
       "heading": "Read a pretraining gain without forcing another conclusion",
-      "text": "The paper removes pretraining or the auxiliary term and then reports results on eight tasks. On this set, the full model averages 74.7 and the Transformer trained without pretraining averages 59.9. Removing the auxiliary term while retaining pretraining gives 75.0 on the same average. That average combines percentages and scaled correlation metrics, so read the individual rows and columns as well as their mean.",
+      "text": "Table 5 takes the reader through two removals. The full recipe averages 74.7 across the eight tasks in the ablation. With the text objective removed during adaptation, the model retains the book-trained initialization. Starting without pretraining removes that initialization and drops the average to 59.9.",
       "page": 8,
       "ref": "§5 · Table 5",
-      "after": "The pretraining comparison has a clear gap in this table. The auxiliary objective’s effects differ by task, so the small aggregate change does not tell a uniform story.\n\nIn the QNLI frame the full model and the no-pretraining model differ by 16.9 percentage points. Read that as about 17 more correct answers per 100 questions from that dataset. The gap across mixed tasks addresses a broader comparison, with some metrics that cannot be read as questions right.",
+      "after": "The two removals answer different questions. A run can benefit from the knowledge already in its weights even when task updates are guided only by the label. Read the table by column to see how much the differences vary by task before attributing the aggregate change to any one benchmark.",
       "figure": {
         "label": "Metrics across ablations",
         "kind": "bars",
@@ -148,19 +152,19 @@ export default {
           ]
         ],
         "captions": [
-          "Average over eight tasks. Removing pretraining has the largest effect.",
-          "QNLI accuracy. Retaining the auxiliary loss helps in this comparison.",
-          "RTE accuracy. The measured spread is much smaller than for QNLI."
+          "Across eight tasks the full run averages 74.7, with 59.9 from scratch and 75.0 without the auxiliary term.",
+          "On QNLI, 88.1 in the full run compares with 71.2 from scratch and 86.9 without the extra term.",
+          "On RTE the same comparison gives 56.0, 53.8 and 54.4."
         ],
-        "note": "The three frames show different reported metrics. Compare columns within each frame."
+        "note": "The ablation average combines the paper’s task metrics. Metric scales and test conditions differ by column."
       }
     },
     {
       "heading": "Score even before adding a task head",
-      "text": "To probe what the pretrained decoder already knew, the authors designed task-specific heuristics. For linguistic acceptability they score examples by their average token log probability. Imagine two five-token sentences with total log probabilities of minus five and minus nine. Dividing by five gives minus one and minus 1.8. The first sentence looks more likely under this toy model and the heuristic ranks it higher.",
+      "text": "A pretrained decoder can compare plausible continuations before any label classifier is fitted. Give it the notice and attach a candidate ending. Read the predicted log probability of each token given the earlier text and compute the mean for that ending. A larger mean log score corresponds to a smaller average negative log loss.",
       "page": 8,
       "ref": "§5 · Zero-shot behaviors",
-      "after": "A language model may reward a frequent construction for reasons unrelated to grammar. The probe tests one accessible signal without assigning a learned classifier for the task.\n\nFor intuition, roughly the same per-token score can produce a more negative total on a longer sentence. Divide both totals by their own lengths before comparing them. Familiar phrases can increase the score even when grammar plays little role. Read it as evidence about what the model expects to see.",
+      "after": "A total log score usually becomes more negative with more tokens, since each log probability is at most zero. Averaging separates that counting effect from the typical surprise per token. Different sequences can still have the same average and vary sharply in whether they answer the intended question.",
       "figure": {
         "label": "Average token log score",
         "kind": "trace",
@@ -187,11 +191,11 @@ export default {
           ]
         ],
         "captions": [
-          "The first sentence has total log probability minus five over five tokens.",
-          "The next contains ten tokens and totals minus twelve, or minus 1.2 per token.",
-          "The last totals minus nine over five tokens, giving minus 1.8 per token."
+          "A score of −5 over five tokens gives a mean of −1.",
+          "A score of −12 over ten tokens gives a mean of −1.2.",
+          "The new phrase scores −1.8 per token. The first ending still has the highest mean."
         ],
-        "note": "Normalizing per token reduces the direct penalty for a sentence having more terms in its sum."
+        "note": "The figure’s made-up scores illustrate the paper’s use of language-modeling signals to probe zero-shot behavior."
       }
     }
   ]

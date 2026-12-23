@@ -1,0 +1,24 @@
+{
+  "title": "When is a step check worth more than a final check?",
+  "kind": "fork",
+  "labels": [
+    "Proposed schedule",
+    "Outcome signal",
+    "Process signal",
+    "Use the feedback"
+  ],
+  "details": [
+    "Tuesday candidate",
+    "Third person busy",
+    "Find skipped calendar",
+    "Select, repair, learn"
+  ],
+  "caption": "The invented schedule makes two reward scopes concrete. A final checker identifies an invalid candidate, and a reliable process checker can locate the overlooked step.",
+  "steps": [
+    1,
+    2,
+    2,
+    "paper-2"
+  ],
+  "page": 9
+}

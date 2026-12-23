@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',2]],label:'Example to follow',min:1,max:3,step:1,value:1,h:244,
     alt:'A query is compared with three support images. The highlighted example’s attention weight flows to its studio label.',
-    note:'Figure 1 traced an unlabeled image to weighted support labels. The tiles and weights here are illustrative.',
+    note:"Invented attention weights. Move the highlight across the labeled tiles, then add both Reed contributions before comparing with Cove.",
     draw:(v,g)=>{
       const {text,rect,path,circle,flow}=g;
       const rows=[['Reed A','0.30'],['Reed B','0.25'],['Cove A','0.45']];
@@ -21,7 +21,7 @@ export default [
   {
     section:2,refs:[],label:'Context read',min:1,max:3,step:1,value:2,h:232,
     alt:'Three successive query states are linked to a support row, highlighting that each read revises the next state.',
-    note:'Original schematic of Appendix A. The read emphasis illustrates a possible sequence and is not measured attention.',
+    note:"Invented Appendix A read. The recurrent query uses each weighted set of support features to choose a new state for the following read.",
     draw:(v,g)=>{
       const {text,rect,flow,path,circle}=g;
       let svg=text(320,26,'A query revisits its references',24);
@@ -39,7 +39,7 @@ export default [
   {
     section:3,refs:[],label:'Vote for the correct label (%)',min:5,max:95,step:5,value:25,h:210,
     alt:'A support-based prediction earns a larger log loss when its probability for the correct label is small.',
-    note:'Toy values for the negative of Equation 2. A higher vote for the correct label decreases its negative log probability.',
+    note:"Toy negative log loss from Equation 2. Compare a vote of 25% with 75% and observe the change in penalty.",
     draw:(v,g)=>{
       const {text,rect,line}=g;
       const loss=-Math.log(v/100);
@@ -53,7 +53,7 @@ export default [
   {
     section:4,refs:[['2',6]],label:'Held-out image example',min:1,max:2,step:1,value:1,h:237,
     alt:'In a five-choice comparison, arrows show that Matching Networks and Inception can select different support images.',
-    note:'Schematic of the two selected examples in Figure 2. The colored cards stand for support images, and preserve the original positions of the chosen references. Both examples use classes held out from training.',
+    note:"Schematic support cards preserve the chosen reference positions in two Figure 2 examples. They illustrate some disagreements between methods.",
     draw:(v,g)=>{
       const {text,rect,path,circle,flow}=g;
       const winner=v===1?4:0, baseline=v===1?1:3;
@@ -73,7 +73,7 @@ export default [
   {
     section:4,refs:[],label:'ImageNet evaluation split',min:1,max:2,step:1,value:1,h:221,
     alt:'Switch between random held-out ImageNet categories and held-out dog breeds to see matching and Inception accuracies.',
-    note:'Table 3 gives the held-out evaluations for the larger ImageNet study. Compare the measured split results behind the selected examples.',
+    note:"Exact Table 3 random and fine-grained held-out comparisons. A split with related dog breeds asks the embedding to resolve closer classes.",
     draw:(v,g)=>{
       const {text,rect}=g;
       const scores=v===1?[93.2,87.6]:[58.8,59.8];
@@ -90,7 +90,7 @@ export default [
   {
     section:5,refs:[],label:'Support sentences per word',min:1,max:3,step:1,value:2,h:214,
     alt:'A blank in a toy query sentence is linked to daily contexts, with measured accuracy shown for one, two or three support examples.',
-    note:'Original query sentence for the Penn Treebank task described in Section 4.1.3. The accuracy beneath it is the measured five-way result.',
+    note:"Invented query for Section 4.1.3. Increase support size and compare the measured accuracy in the readout.",
     draw:(v,g)=>{
       const {text,rect,circle}=g;
       const score=[32.4,36.1,38.2][v-1];

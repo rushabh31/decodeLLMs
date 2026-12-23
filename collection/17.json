@@ -4,13 +4,13 @@
   "title": "LLaMA: Open and Efficient Foundation Language Models",
   "authors": "Hugo Touvron et al.",
   "concept": "Training and inference trade-offs",
-  "headline": "Can a smaller reader learn from more text?",
-  "intro": "A local archive wants a model to answer questions repeatedly without paying for the largest machine every time. Could extra training time make a smaller model useful enough to run on more modest hardware?\n\nThe archive faces a choice about where to spend effort. Learning from text uses computing resources during training, while answering a reader’s question uses them again after the model is ready. The best balance depends on how often people will use it.",
+  "headline": "When does longer training pay for a smaller model?",
+  "intro": "Training a model is a cost you pay to teach it. Running it is a cost you pay whenever someone asks a question. LLaMA investigates how putting more text into training can improve the answers from a model with fewer learned settings.",
   "sections": [
     [
       "Separate the cost to learn from the cost to answer",
-      "Training a language model processes large quantities of text and adjusts the model’s weights. Once those weights are learned, every question still needs inference, a run through the model to produce an answer. The LLaMA team asks what happens if it invests more in training a model that is smaller at inference time.\n\nA parameter is one adjustable number inside the neural network. Training nudges these numbers using examples from a collection of text. Inference is what happens with the finished weights when a reader asks a particular question. The model still performs calculations with those weights to generate the reply, but it normally keeps their values fixed.\n\nImagine two archive desks with similar accuracy for common questions. If one takes longer to prepare but needs less computing work for every visit, its preparation can pay off over many visits. A model’s parameter count is one part of that ongoing cost. The machine, memory available and amount of text to process also affect how fast and cheaply it can serve an answer.",
-      "An archive that answers many questions will pay inference costs repeatedly. The two budgets can favor different choices.",
+      "During training, the model guesses pieces of text and adjusts learned numerical settings called weights. Later a reader asks a question and the system uses those settings to generate an answer without rereading its whole library. That second stage is inference. Helping a smaller system learn more earlier can save work on each later request when it meets the required quality.",
+      "Learning and answering are different costs.",
       "flow",
       [
         "train once",
@@ -18,15 +18,15 @@
         "answer many"
       ],
       [
-        "Train the model to predict tokens using a large text collection.",
-        "Store the resulting weights as the reusable model for future queries.",
-        "Run the smaller network each time the archive asks another question."
+        "Train the model by checking its predictions on text.",
+        "Keep the numbers it learned.",
+        "Use those numbers each time a new reader asks a question."
       ]
     ],
     [
       "Mix kinds of text before predicting",
-      "An archive model must recognize the style of a technical paper as well as ordinary prose. LLaMA draws its training examples from a mixture including filtered web pages, code, Wikipedia, books, arXiv papers and Stack Exchange. The network predicts the next token in streams from these sources, using only the preceding tokens as visible context.\n\nA token is the model’s unit for reading and writing text, sometimes a whole word and sometimes part of one. In a scanned archive, the phrase “first published in 1904” may be divided into several pieces.\n\nThe model practices predicting each next piece, using the text immediately available before it. A similar pattern in a book may teach how titles and dates tend to appear, while question-and-answer sources can show how people refer to those facts.\n\nThe mixture gives the learner many such patterns. See which sources feed the diagram before assuming all the training came from one web scrape. Different sources can contain different mixes of styles, languages and reliable information.",
-      "The source proportions belong to the design. The word count alone cannot tell how often the model encounters a particular kind of writing.",
+      "A question about a river and a question about a program call for different kinds of language. LLaMA’s training material includes filtered web pages, code, Wikipedia, books, arXiv and Stack Exchange. Every example supports the same exercise: read the preceding pieces of text and give the next one a high chance. Each piece, or token, can be a word or only part of a word. The next item might be a word or a symbol.",
+      "Different sources teach different uses of words and symbols.",
       "merge",
       [
         "web prose",
@@ -34,15 +34,15 @@
         "token guess"
       ],
       [
-        "Filtered web sources provide much of the ordinary language text.",
-        "Selected repositories, books and technical collections add other kinds of records.",
-        "Every source turns into token prediction examples with the same objective."
+        "Start with filtered pages from the web.",
+        "Mix in material such as books, programs and research papers.",
+        "Grade its guess using the next piece actually printed."
       ]
     ],
     [
       "Use examples at question time without retraining",
-      "To ask where a river begins, put a few sample question and answer pairs before the new question. The model generates a continuation that follows the examples. In the few-shot setting these examples form part of the input, and the model’s weights remain fixed. The same reader can use different formats by changing those initial examples.\n\nA shot is one worked example in the prompt. Give an example that asks where a river begins and answers in a short named place. A second example reinforces the format. For a new river, the model uses those examples as context while it tries to generate an answer. The examples can change behavior without altering the parameter values the way fine-tuning does.\n\nSome questions come with a passage that contains the answer. Others ask for a fact based on the model’s prior learning. Keep this choice visible, along with the number and content of examples, when comparing models. A short correct answer can depend on any of those conditions.",
-      "For a fair comparison, use the same benchmark setup and count of examples for each model.",
+      "Give the model two archive questions answered in a short format. Then add a third, asking where the river begins. The model can use the two demonstrations immediately to infer how to write its next reply. This is called few-shot prompting because you provide a few examples in the question itself. Changing those examples does not retrain the model.",
+      "The examples change what the model sees on this request.",
       "tokens",
       [
         "example Q&A",
@@ -50,15 +50,15 @@
         "new query"
       ],
       [
-        "A stored example demonstrates how to word the answer briefly.",
-        "A second example makes the expected response pattern clearer.",
-        "The language model continues the prompt with an answer to the new query."
+        "Read one question with its short answer.",
+        "Read a second pair so the requested format is clear.",
+        "Ask the model to give the answer to the new question."
       ]
     ],
     [
       "Follow a token through the chosen decoder",
-      "Each block mixes context using self-attention and then transforms each position through a feed-forward network. LLaMA uses RMSNorm before these sublayers to control the numerical scale of activations. It uses rotary position embeddings in attention, so relative position affects comparisons, and a gated feed-forward activation called SwiGLU. These choices are adaptations of the decoder design.\n\nAttention lets the reader score how much information to collect from each earlier token. A feed-forward network then transforms each position’s feature record, a row of learned numbers describing that token in context. Before these operations, root mean square normalization, or RMSNorm, rescales the record so the calculations work with comparable magnitudes.\n\nRoPE, short for rotary position embeddings, uses rotations to make relative position affect token comparisons. The SwiGLU gate multiplies a learned update by a second learned signal, which can let one feature through while weakening another.",
-      "The paper does not isolate each change in a complete ablation. Treat the design as a package used in this set of runs.",
+      "Before attention or the feed-forward sublayer, RMSNorm controls the incoming activation scale. Attention applies rotary position information to query and key coordinates so relative positions change their dot products. The feed-forward sublayer uses SwiGLU: one projection supplies values and another, after a smooth activation, gates them by multiplication.",
+      "These operations belong to one decoder block. Rotations affect attention scores, while SwiGLU changes position-wise activations.",
       "stack",
       [
         "normalize",
@@ -66,17 +66,17 @@
         "gated update"
       ],
       [
-        "Normalize the activation scale before the next sublayer processes it.",
-        "Use position-aware attention to connect the current token to context.",
-        "A gated feed-forward update transforms each position after attention."
+        "Normalize the incoming activations with RMSNorm.",
+        "Mix allowable context with position-dependent attention.",
+        "Update each position using a gated feed-forward layer."
       ],
       3,
       "§2.2 and Table 2"
     ],
     [
       "Watch training loss fall with more visits",
-      "Table 2 describes four sizes from 7B through 65B. The smaller pair sees one trillion training tokens, and the larger pair sees 1.4 trillion. Figure 1 plots training loss against tokens processed. The trajectories show improvement as each model sees more text. Figure 2 checks selected answer and reasoning tasks during training.\n\nA falling training loss means the model places more probability on the observed next tokens as the run continues. Watching that trend measures whether prediction is improving on the training process. Question answering puts the learned patterns to use on a separate task.\n\nA checkpoint, a saved copy of the model during training, allows the researchers to check that transfer before the full run is done. Tracking both measurements matters because a change in prediction loss need not arrive at the same step as a change in a small task score.",
-      "Better average prediction is a useful training signal, while an individual benchmark may improve unevenly or respond to different portions of the data.",
+      "Table 2 gives one trillion tokens to the 7B and 13B runs and 1.4 trillion to the 33B and 65B runs. In Figure 1, follow a single line as more training tokens are processed. Its falling loss shows progress at predicting the observed text. Figure 2 checks selected question-answering and reasoning results over training, where the curves can answer a different question than training loss.",
+      "Figure 1 measures next-token training loss. Figure 2 follows downstream evaluations.",
       "flow",
       [
         "first tokens",
@@ -84,17 +84,17 @@
         "task checks"
       ],
       [
-        "Record the next-token loss as the model learns from text.",
-        "Follow the curve as the same run processes more tokens.",
-        "Check a separate benchmark to see whether prediction gains transfer."
+        "Read the amount of training text from the horizontal axis.",
+        "Track the same model as the processed token count rises.",
+        "Check a downstream task separately from prediction loss."
       ],
       3,
       "§2 and Figure 1"
     ],
     [
       "Check natural questions at several model sizes",
-      "In the 64-shot NaturalQuestions evaluation, LLaMA-13B answers 31.9 percent exactly and LLaMA-65B reaches 39.9 percent. Table 4 shows PaLM-540B at 39.6 percent in the same reported column. The comparison demonstrates how competitive a smaller model can be under a particular test protocol, while other tasks have different model rankings.\n\nThe cited NaturalQuestions column uses 64-shot prompting, meaning 64 worked examples before the question in the evaluation setup. It is a specific condition alongside zero, one and five examples elsewhere in the table. Exact match asks whether the generated answer matches the accepted answer text under that benchmark’s comparison rules.\n\nA near-synonym can be a useful answer in a library but still be treated differently by an exact grading rule. That is why the benchmark provides a fairer comparison only when we hold its rules and prompting format fixed.",
-      "Exact match also depends on the expected wording. Benchmark comparisons do not measure all the possible archive questions or available input context.",
+      "On the reported 64-shot NaturalQuestions test, LLaMA-13B reaches 31.9% exact match and LLaMA-65B reaches 39.9%. The PaLM-540B comparison is 39.6%. Here the 65B model is competitive despite a smaller parameter count. Tally exact matches under the named prompt format, and check other tasks separately before making a broader serving decision.",
+      "All three bars use the NaturalQuestions row in Table 4.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "PaLM 540B"
       ],
       [
-        "LLaMA 13B reports 31.9 percent exact match with 64 examples.",
-        "LLaMA 65B reaches 39.9 percent in the same benchmark column.",
-        "PaLM 540B reports 39.6 percent in the 64-shot comparison."
+        "LLaMA-13B gets 31.9% exact match.",
+        "LLaMA-65B gets 39.9%.",
+        "The PaLM-540B result shown is 39.6%."
       ],
       4,
       "§3.2, Table 4"
     ],
     [
       "Look beyond the task list to risk measurements",
-      "The paper evaluates toxicity, social biases and truthfulness separately. TruthfulQA asks questions where a plausible common answer can be false. CrowS-Pairs and WinoGender probe specific kinds of bias through paired examples. These tasks each measure a narrow behavior under their chosen input and scoring rules. Generating a convincing answer is a different test from knowing it is true.\n\nA toxicity test asks a grader to characterize a generated continuation or another model output. A bias test can change a social descriptor in otherwise similar examples and check whether the model’s response also changes.\n\nA truthfulness test checks factual answers, including prompts that might elicit common false claims. Those are different skills. A strong subject-question score offers some evidence about answering performance, but it cannot resolve how the same system behaves under a stereotype probe or when it has learned a widespread misconception.",
-      "A foundation model is a starting point for further adaptation. The reported scores do not establish broad deployment reliability.",
+      "If an archive answer sounds right, ask whether the test actually checks what you care about. TruthfulQA asks questions with tempting misconceptions. CrowS-Pairs and WinoGender probe specified forms of bias with paired inputs. The paper also evaluates toxicity. No single question-answering score substitutes for those distinct tests.",
+      "Each risk evaluation has its own examples and decision rule.",
       "filter",
       [
         "plausible",
@@ -127,17 +127,17 @@
         "bias probes"
       ],
       [
-        "Collect ordinary language answers generated by the pretrained model.",
-        "Test questions that distinguish popular claims from factual answers.",
-        "Use separate paired probes to measure particular kinds of bias."
+        "Start with the text generated under the test prompt.",
+        "Check whether the claim agrees with the facts.",
+        "Use paired inputs to probe specific biases."
       ],
       10,
-      "§4, Tables 13–14"
+      "§5, Tables 11–14"
     ]
   ],
   "aside": [
-    "Read input cost and model cost separately",
-    "A toy 10-billion-parameter model run over 200 tokens invokes about twice as many parameter-token products as the same model over 100 tokens. Doubling width in parameter count roughly doubles that term again."
+    "Which parts of serving cost scale with tokens and weights?",
+    "A toy 10B-parameter model processing 200 tokens has twice the parameter-token product of the same model processing 100. Increasing the parameters from 10B to 20B doubles that rough term again. Attention and the serving system contribute other costs."
   ],
   "evidence": [
     [
@@ -161,11 +161,11 @@
       "39.6%"
     ]
   ],
-  "takeaway": "LLaMA showed that training compact foundation models on more text can pay off when performance is compared at inference time.",
+  "takeaway": "LLaMA spends more training work on smaller models so they can handle useful tasks without needing as much work for every later reply.",
   "everyday": [
-    "Should a library rehearse a smaller reference desk?",
-    "The library can spend more time training a compact desk team before opening a busy branch.",
-    "Longer preparation costs once, while the smaller team answers many later questions."
+    "Would an archive rehearse before opening a small help desk?",
+    "A clerk studies many collections in advance so a compact desk can handle common requests.",
+    "Readers return every day, making the cost of filling each new request count more than it would for a single visit."
   ],
   "tile": [
     "flow",
@@ -175,13 +175,13 @@
       "serve"
     ],
     [
-      "Rehearse before opening",
-      "Set up a compact desk",
-      "Answer many reader questions"
+      "Study the collection in advance",
+      "Open a compact reference desk",
+      "Answer repeated reader questions"
     ]
   ],
   "check": [
-    "Why might a model choice change if it only answers one question ever?",
-    "There is little repeated inference cost to amortize. The value of spending more training to make inferences cheaper is much smaller.\n\nA one-time user would trade little ongoing saving against the extra effort of a training strategy designed for reuse. For a long-running archive desk, even a modest saving per query can grow into a substantial operational difference."
+    "Why might a library choose a different model for a million requests than for one?",
+    "A small saving per request matters more when it happens a million times. First check that the cheaper model gives reliable answers to the questions the library actually receives."
   ]
 }

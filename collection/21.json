@@ -4,13 +4,13 @@
   "title": "Mixtral of Experts",
   "authors": "Albert Q. Jiang et al.",
   "concept": "Sparse expert routing",
-  "headline": "Can different tokens use different groups of weights?",
-  "intro": "An assistant reads a French hotel address and then calculates a bill. Could it use one set of transformations for some tokens and another set for the rest without running every available weight on every token?\n\nMixtral’s answer is to give each layer several possible transforms and let individual tokens choose among them. Which weights are used for one word can differ from which weights are used for the next.",
+  "headline": "Which two experts does a token actually use?",
+  "intro": "Mixtral gives each piece of text a choice of processing paths. A small selector picks two out of eight alternatives and gives each winner a share in the result.",
   "sections": [
     [
       "Give each feed-forward block several alternatives",
-      "A dense Transformer’s feed-forward block transforms every token with the same weights. Mixtral gives that block eight alternative networks called experts. For a token in the hotel address, only two experts run in that layer. Another token can choose a different pair. The surrounding attention block still helps the token incorporate its conversational context.\n\nA token is a piece of the phrase, such as a word or part of one. As the model reads the hotel address, attention lets each token pick up nearby clues like the city and street number. A feed-forward block is another calculation inside the layer. It takes the resulting features at one position and transforms them, even if the position is part of the same word as its neighbor.\n\nMixtral replaces a single transform with a set of eight learned alternatives in those blocks. A router scores the current token and selects two alternatives, called experts. “Expert” means a set of weights assigned to that operation, without implying that anyone told it which language or knowledge domain to specialize in.",
-      "The experts are learned transformations inside each layer. Their names need not correspond to subjects like languages or arithmetic.",
+      "After the model has gathered information from surrounding text, a feed-forward part changes the working numbers for the current token, the piece of text it is reading. Mixtral learns which alternatives to choose during training. Nobody assigns one to a particular topic. Mixtral gives that part eight alternatives called experts. A selector, or router, can send one street-name token to A and B and the next number to B and D. The choice uses the information the token has collected up to this layer.",
+      "The model chooses on each piece of text, so the next one can use a different pair.",
       "fork",
       [
         "token state",
@@ -18,15 +18,15 @@
         "expert B"
       ],
       [
-        "Take one context-aware token representation into the feed-forward stage.",
-        "One selected expert computes a learned transformation of the token.",
-        "A second selected expert processes that same incoming representation."
+        "Start from the current piece of text and what it has learned from its neighbors.",
+        "Compare scores for all eight specialists.",
+        "Run only the two with the highest scores."
       ]
     ],
     [
       "Turn routing scores into a weighted average",
-      "A small router turns the token representation into scores for the eight experts. Keep the two largest scores and normalize them. Suppose the resulting weights are 0.75 and 0.25. If the chosen experts return 4 and 8 along one feature coordinate, the combined coordinate becomes 0.75 times 4 plus 0.25 times 8, which is 5.\n\nThe router starts with raw scores that rank its options. It converts the winners’ scores into shares afterward. Imagine C ranks narrowly above B for a token. B can be excluded completely even though its raw score is nearly as high. The two winners then contribute their results in fractions that sum to one. A larger score difference makes the stronger winner dominate more of that blend.\n\nFor a single feature, the diagram shows how quarters make the arithmetic. The heavier contribution is three quarters of 4, which is 3. The other is one quarter of 8, which is 2. Adding gives 5, which lies closer to the first value because the first transform had the larger weight.",
-      "The router decides what runs and how much each selected result contributes. The token goes through a new routing choice at the next layer.",
+      "Suppose A and B win and the selector assigns them shares of 0.75 and 0.25. One output number is 4 from A and 8 from B. Three quarters of 4 is 3, and a quarter of 8 is 2. Adding produces 5. Repeat the same weighted calculation for every number in their outputs.",
+      "The chosen parts each contribute a share to the one result.",
       "merge",
       [
         "expert A",
@@ -34,15 +34,15 @@
         "token update"
       ],
       [
-        "The router gives the first selected expert three quarters of the weight.",
-        "The second selected expert contributes one quarter of the weight.",
-        "The weighted outputs combine into a single updated token representation."
+        "Expert A has the first share.",
+        "Expert B has the other share.",
+        "Multiply each output by its share, then add the two contributions."
       ]
     ],
     [
       "Count stored weights and active weights separately",
-      "The system stores all eight alternatives for every expert layer so it can route different tokens to them. At inference for a particular token, the feed-forward computation only uses the selected pair. The report describes about 47 billion total stored parameters and 13 billion active parameters per token, including shared parts such as attention.\n\nDuring generation every expert needs to be available for the next routing decision, but each token only runs a few. If one token uses A and B and its neighbor uses C and D, both pairs still need to be stored somewhere in the system.\n\nThe active parameter count tells you how many learned numbers participate in one token’s calculations. The stored count tells you how many learned numbers the system must be ready to fetch for future tokens.\n\nThe attention layers and other shared pieces still do work for all tokens. That is why dividing total parameters by four, based on using two of eight experts, would give the wrong active count.",
-      "This distinction matters for deployment. The active number is closer to arithmetic work, while the total number affects storage and placement.",
+      "Storing the model means keeping all eight experts available even when only two work on a token. The report describes about 47 billion stored parameters, the numbers learned during training, with about 13 billion used per token, counting the components used in common. A group of tokens can activate many different experts even though each token only uses two at an expert layer.",
+      "Compare how many settings are stored with the smaller number used on a single piece.",
       "fork",
       [
         "model store",
@@ -50,15 +50,15 @@
         "active pair"
       ],
       [
-        "Load all expert weights so any eligible route remains available.",
-        "The storage budget includes experts skipped by this specific token.",
-        "A token activates a smaller subset plus the shared components."
+        "Make the entire roster available.",
+        "Run the selected pair for this particular piece of text.",
+        "Count the settings used by every piece as well as the chosen experts."
       ]
     ],
     [
       "Read where the softmax goes in the router",
-      "For each token the router multiplies its vector by a learned matrix to produce one score per expert. It uses a top-two operation that masks the other six before softmax. Softmax converts the two surviving scores into positive fractions summing to one. The block then multiplies each chosen expert’s output by its fraction.\n\nSoftmax turns a collection of scores into fractions. It applies the exponential to each remaining score, adds them, then divides each result by the total. With only two equal scores selected, the denominator is exactly twice either contribution, so each share is one half.\n\nWith scores 4 and 2, the share of the first is about 88 percent. Masking all other experts before normalizing keeps their scores out of the denominator as well as their outputs out of the calculation.",
-      "With a larger score gap, one expert contributes more heavily. Equal scores for the selected pair give each half of the output.",
+      "Project the incoming token vector to eight raw scores. Keep two scores and treat the other six as masked. The softmax over the two winners turns them into positive shares with a sum of one. If one winning score rises without changing the chosen set, its share grows and the blended output moves toward its expert.",
+      "Equations 1–3 define a top-two selection followed by normalization.",
       "filter",
       [
         "8 raw scores",
@@ -66,17 +66,17 @@
         "weighted sum"
       ],
       [
-        "Compute a score for each of the eight expert transformations.",
-        "Keep the two largest scores and remove the rest from softmax.",
-        "Use the resulting weights to blend the two expert outputs."
+        "The router produces expert scores from the current vector.",
+        "Top-two selection keeps the largest scores.",
+        "Softmax allocates the whole mixture across the surviving pair."
       ],
       2,
       "§2.1, Figure 1 and Equations 1–3"
     ],
     [
       "Track a route across nearby tokens",
-      "The authors inspect routing across text sources and mark tokens with their assigned experts. They find limited domain specialization in the chosen samples, and neighboring tokens often share assignments more than a simple random comparison would suggest. This can happen when related fragments, formatting or syntactic roles give the router similar inputs. Whole documents need not be sent to one expert.\n\nLocality is the tendency of nearby tokens to repeat some of the same routing choices. In the address, two adjoining pieces of a city name can share a route, while the jump to a calculation may change the token features and the selected experts.\n\nThe paper looks at repetitions within and across text sources and layers. Some patterns are useful to a system that might reuse a loaded expert for adjacent tokens. The same patterns can also overload one expert temporarily if many neighboring tokens request it at once.",
-      "This is an observation about routes, rather than proof of what a network’s expert internally represents.",
+      "Neighboring tokens often route to some of the same experts. In the paper’s analyses, the amount of overlap varies by layer. Whole topic categories show limited specialization in the examined samples. A phrase fragment and its punctuation can still yield nearby representations and repeated routes within a particular layer.",
+      "Compare route overlap across neighboring tokens with the random baseline before interpreting a repeated expert as specialization.",
       "grid",
       [
         "word piece",
@@ -84,17 +84,17 @@
         "next phrase"
       ],
       [
-        "Inspect which expert the router picks for one token representation.",
-        "Look at whether a neighboring token uses the same first choice.",
-        "Compare assignment frequencies across text domains and model layers."
+        "Read the expert set for one token.",
+        "Compare its set with the next token’s set.",
+        "Measure repeated choices against the expected random overlap."
       ],
       8,
       "§5, Figure 8 and Table 5"
     ],
     [
       "Compare MMLU and practical code tests separately",
-      "Mixtral reports 70.6 percent MMLU, compared with 69.9 percent for Llama 2 70B. The reported HumanEval scores are 40.2 percent and 29.3 percent, respectively. GSM8K shows 74.4 percent and 69.6 percent. These are benchmarks under the paper’s evaluation settings, and data, architecture, and active size differ between the systems.\n\nHumanEval asks for code that passes function tests, while GSM8K asks for solutions to grade-school math word problems. MMLU uses multiple-choice questions over varied subjects. The results show that a routed model with a relatively small active count can be competitive under these measures.\n\nA real serving machine might spend time moving activations to the devices that host the experts, which those benchmark columns do not capture. To compare the cost of a deployment, measure token throughput and response time under its actual batching and memory conditions.",
-      "Table 2 lists active sizes. It does not convert this benchmark table into a claim about actual latency on any particular machine.",
+      "Mixtral scores 70.6% on MMLU versus 69.9% for Llama 2 70B, and 40.2% versus 29.3% on HumanEval. The GSM8K row reads 74.4% versus 69.6%. The codes, questions and grading rules differ by benchmark. The two systems also differ in factors such as data and architecture, so this evaluates complete models.",
+      "Table 2 compares the models under the named benchmark protocols.",
       [
         "bars",
         [
@@ -109,17 +109,17 @@
         "Mixtral"
       ],
       [
-        "Mistral 7B scores 62.5 percent in the reported MMLU table.",
-        "Llama 2 70B reaches 69.9 percent in the same comparison.",
-        "Mixtral scores 70.6 percent with roughly 13 billion active parameters."
+        "Mistral 7B reports 62.5% MMLU.",
+        "Llama 2 70B reports 69.9% MMLU.",
+        "Mixtral reports 70.6% under the same comparison."
       ],
       4,
       "§3, Table 2"
     ],
     [
       "Check memory reach with a deliberately simple test",
-      "The 32K-token model is tested on placing a short passkey at varying positions in a long prompt and asking it to retrieve that string. Figure 4 reports 100 percent retrieval accuracy on the tested grid. The test controls the position and length to check access. Recognizing and integrating several ambiguous clues in the same long prompt is a different requirement.\n\nA passkey is a planted string, such as “blue seven,” that appears somewhere inside a much longer prompt. The experiment asks the model to repeat it, then tries different positions and input lengths to see where retrieval works. This keeps the correct answer easy to check.\n\nOther long-context tasks can require applying a date, detecting disagreement among passages or connecting clues separated by many pages. A clean passkey result shows that retrieval can work across the tested range, without measuring all the reasoning that might follow retrieval.",
-      "The paper also measures perplexity as more context becomes available. This gives a separate view alongside the clean retrieval task.",
+      "Figure 4 inserts a passkey at varying depths and asks the model to repeat the short string. Across the tested setup out to 32K context, the paper shows 100% retrieval on the displayed grid. An archival prompt with an original date and a later correction adds a new requirement. The model has to find both and decide which record governs the question.",
+      "The passkey result measures controlled retrieval of a short target. Resolving conflicting passages needs a different test.",
       "search",
       [
         "query",
@@ -127,17 +127,17 @@
         "retrieve"
       ],
       [
-        "Plant a short secret token sequence inside the synthetic context.",
-        "Move its location and change the total length of the prompt.",
-        "Ask the model to reproduce the value and score exact recovery."
+        "Plant a known string at one depth in the prompt.",
+        "Ask the model to reproduce the string.",
+        "Compare the answer exactly with the planted target."
       ],
       5,
       "§3.2, Figure 4"
     ]
   ],
   "aside": [
-    "Blend only the chosen experts",
-    "If selected experts produce 10 and 2, with weights 0.4 and 0.6, the combination is 4 plus 1.2, or 5.2."
+    "How do two outputs make 5.2?",
+    "For invented expert outputs 10 and 2 and blend weights 0.4 and 0.6, the contributions are 4 and 1.2. Add to get 5.2. The two weights count toward the full unit of mixture mass."
   ],
   "evidence": [
     [
@@ -161,11 +161,11 @@
       "74.4% versus 69.6%"
     ]
   ],
-  "takeaway": "Mixtral increases available feed-forward capacity while activating two of eight expert blocks per token and per expert layer.",
+  "takeaway": "Mixtral can keep many learned parts available without running all of them for every word. It selects two specialists and mixes their outputs.",
   "everyday": [
-    "Must every technician inspect each repair ticket?",
-    "A supervisor reads one ticket, picks two available technicians and weights their recommendations.",
-    "The shop needs the whole roster on hand, while each ticket takes only some of their time."
+    "How does a repair shop handle an unfamiliar request?",
+    "A dispatcher finds two technicians whose work fits the repair ticket.",
+    "The two specialists inspect it and the dispatcher weighs their opinions before sending an answer."
   ],
   "tile": [
     "fork",
@@ -175,13 +175,13 @@
       "tech B"
     ],
     [
-      "Read the repair request",
-      "Choose one technician",
-      "Blend with a second opinion"
+      "Read the repair ticket",
+      "Choose the first technician",
+      "Blend two specialist opinions"
     ]
   ],
   "check": [
-    "If the model has enough arithmetic capacity for the active weights but insufficient memory for the whole expert roster, what does the active parameter count miss?",
-    "It omits the stored weights of experts that other tokens could choose. A deployment also has to provide those weights from device memory or another storage tier.\n\nFor a realistic hardware decision, size memory and bandwidth for both the resident roster and changes in which experts the devices need to activate. Enough arithmetic for two branches is useful only if the right branches can be reached promptly."
+    "A and B still win. Can their combined result nevertheless change?",
+    "Yes. A can give 4 and B can give 8. If A’s share falls from three quarters to half, the result moves from 5 to 6 even though the same pair still works on the word."
   ]
 }

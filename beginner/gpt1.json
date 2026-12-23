@@ -1,0 +1,22 @@
+{
+  "why": "Teaching a computer to understand sentences usually takes examples that people have marked by hand. The GPT-1 team asked whether ordinary books could do some of that teaching first.",
+  "start": "A friend wants to know whether a claim follows from a delivery notice. A practice book has plenty of sentences, but very few pairs with the answer already marked.",
+  "change": "Cover the last word of ‘Leave the parcel by the gate.’ Guess a place, then lift the cover to see ‘gate.’ Once your friend has practiced with many sentences, give them two notices and show them how to mark whether the second is supported by the first.",
+  "idea": "GPT-1 learns from written text first by predicting its next piece. This first stage is called pretraining. The researchers then give it labeled examples of one particular job, such as comparing two statements.",
+  "question": "The first notice says “Leave the parcel by the gate.” Does that support a second notice saying “The parcel goes by the gate”?",
+  "answer": "Yes, if both notices concern the same parcel. The second notice keeps the instruction about where it goes.",
+  "visual": [
+    "Cover gate",
+    "Guess the last word",
+    "Practice notice pairs"
+  ],
+  "finding": "The authors taught a model to guess what came next in books, then gave it marked examples of each job. It beat earlier published scores on nine of the twelve tasks they studied.",
+  "limit": "The reading practice still had to be followed by examples with the right answers marked for each task.",
+  "evidence": "paper-3",
+  "cues": [
+    "What might come after ‘left before’?",
+    "Which claim are we checking?",
+    "Compare ‘morning’ with ‘evening’.",
+    "Raise the chance of the printed word."
+  ]
+}

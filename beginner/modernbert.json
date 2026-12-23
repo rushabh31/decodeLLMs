@@ -1,0 +1,22 @@
+{
+  "why": "Readers often need words on both sides of a clue, and sometimes need a whole manual. ModernBERT tries to keep that kind of reading practical on long text.",
+  "start": "You are reading a repair booklet. One page tells you what a jam looks like. An appendix lists the part to replace. You also have a second booklet with blank space at the end.",
+  "change": "Read nearby lines to learn what problem the page discusses. Look in the appendix when you need the exact part. Before sorting the two booklets into one stack, remove blank sheets and put a divider between titles so you can tell where each booklet ends.",
+  "idea": "ModernBERT learns descriptions of text that use nearby clues and periodically look farther away. A layer that can read across the whole input uses global attention. The system also packs real text together while keeping document boundaries visible.",
+  "question": "Should a line from booklet two help fill a missing word in booklet one just because you stacked them together?",
+  "answer": "No. The divider keeps each booklet separate. Packing them into one stack only saves space.",
+  "visual": [
+    "Read nearby lines",
+    "Find part in appendix",
+    "Remove blank sheets"
+  ],
+  "finding": "The authors combined nearby and whole-document reading passes and avoided processing blank slots. In their test with long inputs on an RTX 4090, the large model processed 46,801 pieces of text per second, versus 16,532 for the large GTE-en-MLM comparison using xFormers.",
+  "limit": "The speed comparison was measured on particular software, fixed long inputs and one chip. The result can change with shorter inputs or another implementation.",
+  "evidence": "paper-3",
+  "cues": [
+    "Look before and after the hidden word.",
+    "When does the view cover the whole text?",
+    "Count real text pieces after removing blanks.",
+    "Which packed row belongs to which manual?"
+  ]
+}

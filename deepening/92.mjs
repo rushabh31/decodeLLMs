@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Watch a shared quantization group absorb a scale change",
-      "text": "For a toy pair of positive weights 0.6 and 1, use four intervals across the group’s largest weight. Scale the first channel by 1, 2, or 3 and divide its input by the same factor. The first weight may round closer in original units. Once it determines the group range, the second weight’s quantization steps change too.\nFollow the blue and green positions together. When the first scaled weight becomes the group maximum, it changes the spacing even for the unchanged second input term. Recover each weight in original units before comparing the errors. The extra resolution intended for one channel need not help every term in the group.",
+      "text": "Two weights start at 0.6 and 1. The ruler has four intervals. Scaling the first from 1× to 2× makes its transformed weight 1.2, the new group maximum, so the step grows from 0.25 to 0.30. At 3× it becomes 1.8 and the step grows to 0.45. Undo the first scale to compare all restored weights in original units.",
       "page": 4,
       "ref": "§3.2 · Equation 3 and Table 2",
       "figure": {
         "label": "First-channel scale",
         "alt": "The group’s grid expands and both raw and rounded weights shift.",
-        "note": "The toy uses a four-interval unsigned grid. Real grouped quantizers can use offsets and other bit widths.",
+        "note": "The toy uses an unsigned group with four intervals. Practical grouped quantizers include their own bit widths and offsets.",
         "min": 1,
         "max": 3,
         "step": 1,
@@ -37,11 +37,11 @@ export default {
           return `Scale ${v}: step ${step.toFixed(2)}, recovered weights A ${aq.toFixed(3)} and B ${bq.toFixed(3)}.`
         }
       },
-      "after": "Scaling a salient input channel can protect it from rounding. The shared grid may grow coarser for neighbors, which is why AWQ searches for a compromise."
+      "after": "Better precision for the salient channel can cost resolution elsewhere. The error check needs every affected output contribution."
     },
     {
       "heading": "Find salience by watching activations",
-      "text": "Two weights have identical rounding errors of 0.1. The first input channel often has magnitude 8 in an invented calibration sample, while the second is usually around 1. On a sample with magnitudes 8 and 1, the corresponding absolute output changes from those individual terms are 0.8 and 0.1. Equal weight errors produce different effects.\nFor equal weight errors, the ratio of magnitudes eight to one predicts the same eightfold ratio in isolated term error on these inputs. Real layer output adds terms, so different errors can partly cancel. This is why typical activation helps choose scales and the procedure still checks the layer output itself.",
+      "text": "Two weights are both off by 0.1. In the invented calibration example their inputs have magnitudes eight and one. The individual term errors are 0.8 and 0.1. The same number of rounding steps can therefore cause very different output shifts.",
       "page": 3,
       "ref": "§3.1 · Figure 2",
       "figure": {
@@ -66,19 +66,19 @@ export default {
           ]
         ],
         "captions": [
-          "Each stored coefficient changes by a tenth in this toy layer.",
-          "Sample activation magnitudes differ eightfold across the two input channels.",
-          "Multiplying the errors by the activations shows a larger impact from A."
+          "Both weight errors are equal to 0.1.",
+          "Inputs of magnitudes 8 and 1 differ eightfold.",
+          "The term errors have magnitudes 0.8 and 0.1."
         ],
-        "note": "The step labels distinguish weight error, activation magnitude, and output change."
+        "note": "The magnitudes are chosen for the toy example."
       },
-      "after": "The AWQ study compared selecting salient channels by weight magnitude and by activation magnitude. Its recipe uses average absolute input activation per channel."
+      "after": "Salience estimates which changes are likely to matter on the calibration inputs. Joint output error can depend on signs and correlations too."
     },
     {
       "heading": "Tune scales using the whole layer output",
-      "text": "Assume two channels have calibration magnitudes 4 and 1. In the paper’s stated search family, α equal to zero leaves both scales at 1. At α equal to one half, they become 2 and 1. At one, they become 4 and 1. Each option is tried after quantization and scored for resulting layer output error.\nA zero exponent makes any positive average magnitude into scale one. At one half, four becomes two. At one, four stays four. Treat this as a small set of testable interventions. The candidate exponent matters through quantized predictions, because changing scales by itself preserves the unrounded linear product.",
+      "text": "Take activation magnitudes 4 and 1. An exponent of zero gives scales 1 and 1. One half gives 2 and 1; one gives 4 and 1. Quantize each choice and evaluate the reconstructed layer. The size of the first scale alone does not decide what wins.",
       "page": 5,
-      "ref": "§3.3 · Equations 4 and 5",
+      "ref": "§3.2 · Equations 4 and 5",
       "figure": {
         "label": "Scale exponent",
         "kind": "bars",
@@ -101,17 +101,17 @@ export default {
           ]
         ],
         "captions": [
-          "An exponent of zero neutralizes the activation-based scale.",
-          "At one half, square-root scaling gives factors 2 and 1.",
-          "At exponent one the more active channel receives scale 4."
+          "At α = 0 both factors are 1.",
+          "At α = 0.5 the factors are 2 and 1.",
+          "At α = 1 the factors are 4 and 1."
         ],
-        "note": "These illustrative activation magnitudes are inputs to the paper’s scaling formula."
+        "note": "These are toy activation statistics in the paper’s stated search family."
       },
-      "after": "The largest scale is simply an endpoint of the search. Shared quantizer effects can make a less aggressive setting best on representative inputs."
+      "after": "Use the output error after reciprocal rescaling and grouped rounding, including the effects on neighbors."
     },
     {
       "heading": "Follow a packed weight into the matrix product",
-      "text": "Four 4-bit values use 16 bits in a toy packed block. If they were each saved as FP16, the four values would use 64 bits. The runtime unpacks the small integers, applies the appropriate scale and offset, and feeds the recovered values to its arithmetic. A SIMD layout can recover several values in parallel on supported processors.\nA nibble is four bits. Four nibbles fit into sixteen bits before grouping metadata, compared with sixty-four bits for four FP16 values. The hardware layout decides how easily those codes can be read as several values and combined with their scale while computing.",
+      "text": "A pack of four 4-bit weights fits into 16 bits, versus 64 bits for four half-precision values. Efficient kernels can extract codes together, apply scaling and any offset, then multiply by the higher-precision activation. Unpacking costs compute while loading fewer bits reduces data movement.",
       "page": 6,
       "ref": "§4.2 · Figure 4, SIMD-aware packing",
       "figure": {
@@ -148,17 +148,17 @@ export default {
           ]
         ],
         "captions": [
-          "Four toy four-bit weights fit in one 16-bit container.",
-          "Shift and mask operations extract the individual values for scaling.",
-          "The scaled values enter the computation while activations retain their precision."
+          "Store four codes in one 16-bit group.",
+          "Extract their integer representatives and convert with scale data.",
+          "Use those reconstructed coefficients in the matrix product."
         ],
-        "note": "This toy container illustrates packing, while the paper discusses 128-bit SIMD layouts."
+        "note": "The four-weight block illustrates the packed representation."
       },
-      "after": "Packing compresses stored weights. Practical kernels try to avoid writing a large intermediate array of dequantized values back to memory."
+      "after": "That tradeoff depends on memory bandwidth, arithmetic units and working-set size. The code widths alone do not fix latency."
     },
     {
       "heading": "Locate a potential bandwidth win",
-      "text": "Figure 3 uses the RTX 4090’s 1 TB/s memory bandwidth and 165 TFLOP/s peak to explain why arithmetic intensity matters. In the bandwidth-limited region, one operation per byte offers about 1 TFLOP/s, and four operations per byte offer about 4 TFLOP/s. Both lie well below the peak compute rate.\nA roofline is an upper bound on compute rate from the device’s throughput and memory bandwidth. Arithmetic intensity is operations per byte moved. In the memory-limited part, multiplying that intensity by available bytes per second gives attainable operations per second in the idealized account.",
+      "text": "The RTX 4090 roofline illustration uses 1 TB/s bandwidth and a 165 TFLOP/s peak. At one FLOP/byte the bandwidth bound is 1 TFLOP/s. At four FLOPs/byte it is 4 TFLOP/s. The sloped part reaches the ideal compute cap near 165 FLOPs/byte.",
       "page": 5,
       "ref": "§4.1 · Figure 3, RTX 4090 roofline",
       "figure": {
@@ -187,13 +187,13 @@ export default {
           ]
         ],
         "captions": [
-          "Weight-heavy decoding at intensity one offers a one-teraflop bandwidth ceiling.",
-          "Reducing weight traffic ideally moves the bound to four teraflops at intensity four.",
-          "The roofline meets peak compute near 165 FLOPs per byte."
+          "One FLOP/byte supports up to 1 TFLOP/s under the bandwidth ceiling.",
+          "Four FLOPs/byte gives 4 TFLOP/s.",
+          "The ideal lines meet around 165 FLOPs/byte."
         ],
-        "note": "These ceiling values follow the paper’s stated ideal RTX 4090 parameters."
+        "note": "The hardware numbers follow Figure 3. The intermediate points are roofline calculations."
       },
-      "after": "A roofline gives an upper bound given an intensity and device, while the measured application includes unpacking, activations, attention, and other overhead."
+      "after": "Packing can shift the intensity by lowering weight traffic. The idealized ceiling does not measure a particular kernel’s achieved throughput."
     }
   ]
 }

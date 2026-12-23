@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Let calibration inputs decide the compensation",
-      "text": "Consider a toy row with weights (1.4, 0.6) and round the first to 1. On one calibration input, (1, 1), the remaining weight should rise to 1 to match the original output. Add an equally weighted input (1, −1) and moving the second weight in either direction sacrifices one of the examples. Vary the balance between the two input patterns.\nAt the middle setting there are as many aligned as opposed patterns. An upward second-weight change benefits one half and hurts the other. In this symmetric example their average ideal adjustment is zero. The model can be unable to repair a rounded term on all inputs with one global weight.",
+      "text": "Round 1.4 to 1. On [1, 1] the best free correction to the other coefficient is +0.4. On [1, −1] it is −0.4. With two inputs of each kind the average recommendation is zero. If three align and one opposes, the toy optimum is +0.2.",
       "page": 4,
       "ref": "§3 · Equation 2, with the layer objective on page 3",
       "figure": {
         "label": "Positive-pattern count",
         "alt": "The two patterns gain and lose calibration weight, changing the recommended compensation.",
-        "note": "An unquantized second weight remains free in this least-squares example.",
+        "note": "The second weight is still free and the four input pairs are invented.",
         "min": 0,
         "max": 4,
         "step": 1,
@@ -34,13 +34,13 @@ export default {
           return `${v} aligned and ${4-v} opposed inputs. Best second-weight adjustment ${delta>=0?'+':''}${delta.toFixed(2)}.`
         }
       },
-      "after": "The direction of compensation depends on activation co-occurrence. GPTQ measures this structure across a calibration batch and uses the inverse curvature to make the update. When two patterns occur equally often, their suggested adjustments have opposite signs and cancel. The best least-squares update for the remaining weight is then zero."
+      "after": "One replacement coefficient cannot preserve both outputs exactly. Calibration determines which errors matter in the least-squares compromise."
     },
     {
       "heading": "Delay many tiny writes into one block update",
-      "text": "Imagine a row of six weights processed two columns at a time. Rounding within the first two columns immediately updates the undecided partner so its next choice uses current information. Corrections to the four distant columns can be accumulated and written together at the block boundary. This improves how data moves around memory while preserving the mathematical sequence of effects.\nWithin a block, the next rounding decision should see changes from earlier columns. Beyond the block, several corrections can be accumulated before being written. Grouping reduces frequent short memory writes while preserving the intended update for the later weights.",
+      "text": "Six toy columns are processed in blocks of two. Round column zero and immediately correct column one before rounding it. Store the contributions from both rounded columns to the later four, then apply them jointly at the block boundary.",
       "page": 5,
-      "ref": "§3 · Algorithm 1, lazy batch updates",
+      "ref": "§4 · Algorithm 1, lazy batch updates",
       "figure": {
         "label": "Column schedule",
         "kind": "tokens",
@@ -79,19 +79,19 @@ export default {
           ]
         ],
         "captions": [
-          "Round column zero while its undecided block partner can still move.",
-          "Column one uses the local correction before it rounds.",
-          "Apply both errors together to update the remaining columns."
+          "Round column zero.",
+          "Correct column one locally before its rounding.",
+          "Update the remaining columns with accumulated block errors."
         ],
-        "note": "The diagram highlights where changes are applied at each stage."
+        "note": "The block and model dimensions are toy values. Algorithm 1 uses this update ordering."
       },
-      "after": "The two-column block is for illustration. The algorithm stores local quantization errors and applies their combined effect to columns after the block."
+      "after": "The nearer update must be visible to the next rounding decision. The latter update can wait until the next block is ready."
     },
     {
       "heading": "Stabilize the inverse when inputs are redundant",
-      "text": "Suppose two input features are exactly the same. A toy curvature matrix with all four entries equal to 2 has a zero direction, so it cannot be inverted. Add 0.02 to each diagonal entry, as a toy version of damping by one percent of the mean diagonal. The flat direction now has curvature 0.02 and the inverse becomes well defined.\nA flat direction is like a handle the calibration loss cannot feel. Changing two exactly redundant coefficients in opposite directions leaves the measured outputs intact. Adding a tiny amount to the diagonal makes the computation better behaved and discourages relying on such nearly unconstrained adjustments.",
+      "text": "Use a curvature matrix [[2, 2], [2, 2]] for two identical features. In direction [1, −1] the result is zero, so the matrix is singular. Add 0.02 to each diagonal entry and the same direction now has eigenvalue 0.02, allowing an inverse.",
       "page": 5,
-      "ref": "§3 · Cholesky reformulation",
+      "ref": "§4 · Cholesky reformulation",
       "figure": {
         "label": "Curvature matrix",
         "kind": "grid",
@@ -132,21 +132,21 @@ export default {
           ]
         ],
         "captions": [
-          "Identical input features produce a singular matrix.",
-          "Adding a little diagonal curvature changes the inverse problem.",
-          "At one percent damping the diagonal is 2.02 and off-diagonal entries stay at 2."
+          "The starting matrix has redundant directions.",
+          "Introduce a positive diagonal term.",
+          "The result has 2.02 on each diagonal and 2 elsewhere."
         ],
-        "note": "The matrix is invented. The final damping amount follows the cited recipe.",
+        "note": "The matrix is invented. The damping amount is one percent of its mean diagonal.",
         "rows": [
           "Feature 1",
           "Feature 2"
         ]
       },
-      "after": "The paper combines mild damping with a Cholesky-based implementation to reduce numerical problems when shrinking the unquantized part of a large matrix."
+      "after": "Damping changes the compensation problem slightly to avoid extreme numerical sensitivity from redundant calibration signals."
     },
     {
       "heading": "Use grouping to change the quantization ruler",
-      "text": "A single 3-bit ruler shared across a long row may spend much of its range on a few large coefficients. Splitting that row into groups gives each group its own scale and zero point. In an invented symmetric toy ruler with four intervals, ranges of 8 and 2 yield steps of 2 and 0.5, respectively.\nThe number of groups determines which weights share numerical marks. An extreme value in one group expands that local scale. Smaller groups can isolate it, though their scales and offsets take storage too. Quantization formats trade those metadata costs against the error they prevent.",
+      "text": "With a four-interval toy ruler, a group range of eight yields step two. A local range of four gives step one, and range two gives step 0.5. Real grouped quantizers store extra scale and zero-point data, so the change affects both spacing and storage.",
       "page": 8,
       "ref": "Table 5 · Groups of 128 and 1024 weights",
       "figure": {
@@ -171,17 +171,17 @@ export default {
           ]
         ],
         "captions": [
-          "One shared range gives both groups a toy step of two.",
-          "A narrower group range decreases its step to one.",
-          "A still narrower local range of two yields step 0.5."
+          "A shared ruler with range eight has step two.",
+          "A local range of four halves the step.",
+          "A local range of two gives step 0.5."
         ],
-        "note": "Only the toy step sizes are shown. The paper’s group sizes describe weights per scale."
+        "note": "The interval and range values are invented. The paper evaluates grouped quantization at low bit widths."
       },
-      "after": "Smaller groups can represent local variations more precisely, and they need additional metadata. The real experiment compares several group sizes and model families."
+      "after": "Grouping can represent small-valued channels more precisely when they no longer share a wide ruler with outliers."
     },
     {
       "heading": "Distinguish bytes saved from time saved",
-      "text": "For single-sequence OPT-175B generation, GPTQ reports 230 milliseconds per token for FP16 across five A100 GPUs and 71 milliseconds for 3-bit on one A100. Consider ten tokens at those average rates. The arithmetic gives 2.30 seconds and 0.71 seconds. This rough calculation excludes any separate request setup or serving delay.\nAt 71 milliseconds per token, ten tokens take about 710 milliseconds under a simple constant-rate extrapolation. That calculation excludes initial prompt processing and scheduling. A user measuring time to the first token would need both the per-token rates and the earlier work.",
+      "text": "At the reported A100 rates, ten generated tokens take about 2.30 seconds at 230 ms per token or 0.71 seconds at 71 ms per token. The difference is 1.59 seconds under the constant-rate extrapolation.",
       "page": 8,
       "ref": "§5 · Table 6",
       "figure": {
@@ -210,13 +210,13 @@ export default {
           ]
         ],
         "captions": [
-          "Extrapolate the reported FP16 per-token mean across one, five, and ten tokens.",
-          "Repeat with the measured 3-bit per-token mean of 71 milliseconds.",
-          "Subtract the two estimates for a 1,590 millisecond toy ten-token saving."
+          "Apply 230 ms per token to the FP16 totals.",
+          "Apply 71 ms per token to the GPTQ totals.",
+          "At ten tokens the difference is 1,590 ms."
         ],
-        "note": "The slopes use measured means. The extrapolated totals are arithmetic examples."
+        "note": "Slopes are reported per-token results. The one-, five-, and ten-token graph extrapolations are calculated."
       },
-      "after": "A kernel that dequantizes only while using weights saves bandwidth. The measured gain pertains to these batch-one implementations and device configurations."
+      "after": "The benchmark has batch size one and generates sequences of length 128. This illustrative ten-token arithmetic leaves out setup, queueing and any workload change."
     }
   ]
 }

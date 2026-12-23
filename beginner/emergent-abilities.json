@@ -1,0 +1,22 @@
+{
+  "why": "When several smaller models seem unable to do a task, it is hard to plan how big a future model needs to be. The authors asked which new skills were visible only at larger tested sizes.",
+  "start": "A basketball coach gives three groups the same ten-shot challenge, starting with the group that practiced least. The first two groups make one shot each. The third makes seven.",
+  "change": "Write 1, 1, and 7 beside the teams in order. If you had seen only the first two results, a third score of seven would be a surprise. Repeat the challenge with the same basket and rules to see how much of the pattern holds.",
+  "idea": "The paper asks whether a larger model performs an ability that scores near the usual starting level on smaller models. The starting level you compare against, such as performance from guessing, is called a baseline.",
+  "question": "Could you be sure the third group would score seven after seeing only the first two groups score one?",
+  "answer": "No. Those two points give little evidence of a large jump. Seeing and testing more groups would make a forecast easier to judge.",
+  "visual": [
+    "First group makes 1",
+    "Next group makes 1",
+    "Third group makes 7"
+  ],
+  "finding": "They compared models of different sizes on the same quizzes. Some smaller models scored near guessing, while larger models did much better. Longer arithmetic problems needed larger tested versions of GPT-3 than shorter ones did.",
+  "limit": "The reported jump depends on the model sizes sampled and the grading rule. Measurements between those sizes can reveal progress that the first graph misses.",
+  "evidence": "paper-3",
+  "cues": [
+    "Which sum still needs an answer?",
+    "Check all three sizes under the same grading rule.",
+    "Does the question stay the same?",
+    "Reveal a missing point between the ends."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "why": "A model needs records of earlier words to answer from a long document. DeepSeek-V2 asks how to make those records smaller while still using both the content and where it appeared.",
+  "start": "An office keeps eight different indexes for the same set of letters. Much of each index repeats basic information. Staff also need to know which folder holds the original.",
+  "change": "Make one card per letter with its shared facts. Leave the folder number in a small separate field. Now the billing clerk and the deadline clerk can read the same card for different clues without each storing a full copy.",
+  "idea": "DeepSeek-V2 keeps a compact shared record of an earlier piece of text that several attention groups can use. That compact set of numbers is called a latent representation. A separate short record preserves position information.",
+  "question": "If two letters use the same words but arrive in different folders, which field tells the records apart?",
+  "answer": "The folder field keeps their locations separate. The shared description can remain useful to both clerks.",
+  "visual": [
+    "Shared letter facts",
+    "Separate folder number",
+    "Two clerks read it"
+  ],
+  "finding": "The authors stored one compact set of content numbers for several readers and kept a short location record beside it. Their system used 93.3% less memory for these saved records than the earlier DeepSeek 67B comparison.",
+  "limit": "The percentage describes memory for earlier text records. It does not say the whole model, or the whole machine, shrank by that amount.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the compact record shared by readers.",
+    "Which record keeps the word’s location?",
+    "Watch general and chosen specialists join.",
+    "Compare the totals from both paths."
+  ]
+}

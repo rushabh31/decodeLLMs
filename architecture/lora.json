@@ -1,0 +1,24 @@
+{
+  "title": "What does a rank-one adapter add?",
+  "kind": "fork",
+  "labels": [
+    "Layer input",
+    "Frozen base",
+    "LoRA correction",
+    "Add both outputs"
+  ],
+  "details": [
+    "x = [2, 1]",
+    "W₀x = [2, 1]",
+    "BAx = [0.5, −0.5]",
+    "[2.5, 0.5]"
+  ],
+  "caption": "The invented base copies its input. A reduces the same input to 1 and B expands that into the correction. The two vectors meet at addition.",
+  "steps": [
+    2,
+    1,
+    2,
+    4
+  ],
+  "page": 4
+}

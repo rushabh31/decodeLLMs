@@ -64,7 +64,7 @@ export default [
         +text(320,191,v?'Dot or dash only':'Dot, dash, letter space, or word space',24,'#00796e')
     },
     readout(v) {return v?'A space must be followed by dot or dash.':'Dot or dash stays in this state. A space switches to the other state.'},
-    note:'Figure 2 redrawn. When symbols are constrained, count legal strings of a given duration rather than all imaginable strings.'
+    note:"Figure 2 redrawn. The previous choice changes which symbol the next arrow permits. Count legal paths across an entire interval to compute the noiseless information rate."
   },
   {
     section:3, refs:[['1',2],['8',21]], label:'Turn on the correction link',min:0,max:1,step:1,value:1,h:257,
@@ -82,7 +82,7 @@ export default [
         +text(320,227,v?'Side message says “flip the middle bit.”':'Noise changed the middle bit.',23)
     },
     readout(v) {return v?'The observer compares both strings, identifies the middle flip and corrects 100 to 110.':'The receiver only has 100 and cannot tell which bit changed.'},
-    note:'A toy trace of the general channel in Figure 1 and the correction channel in Figure 8. Shannon measures the average extra information the side link must carry over long messages.'
+    note:"An invented example after Figures 1 and 8. The side link uses information about both ends to describe what the main channel left uncertain."
   },
   {
     section:3, refs:[['9',22],['10',23]], label:'Input rate (bits per use)',min:0,max:1.8,step:.1,value:1.3,h:257,
@@ -104,7 +104,7 @@ export default [
         +text(474,213,'Plausible causes',22,'#6746ce')
     },
     readout(v) {return 'At rate '+v.toFixed(1)+', at least '+Math.max(0,v-1).toFixed(1)+' bits per use remain uncertain in this example.'},
-    note:'Figure 9 is redrawn for a capacity of one. Figure 10 motivates the possibility of several messages for one output. The dots in the fan are schematic, not a count implied by this short example.'
+    note:"Figure 9 rescaled to one bit of capacity. Figure 10’s fan shows how several possible inputs can be consistent with one output. Its drawn dots are schematic."
   },
   {
     section:3, refs:[['11',25],['12',27]], label:'Channel example',min:1,max:4,step:1,value:1,h:271,
@@ -123,7 +123,7 @@ export default [
         +text(320,264,['Symbol 1 is immune to noise','Choose inputs 1 and 3 to avoid overlap','Two inputs and four outputs','Three outputs with equal row entropies'][v-1],21)
     },
     readout(v) {return ['With cross-over 0.20, the noiseless symbol optimally gets more input weight than either noisy symbol.','Pattern 12a carries one bit per use. Inputs 1 and 3 have disjoint outputs.','Pattern 12b carries about 0.082 bits per use. Its two input distributions overlap heavily.','Pattern 12c carries about 0.13 bits per use.'][v-1]},
-    note:'Figure 11 uses an illustrative cross-over probability of 0.20. Figure 12’s patterns reproduce the probability structure up to relabeling of outputs. For the symmetric cases, capacity equals log₂ of the output count minus a row’s entropy.'
+    note:"Figure 11 uses illustrative 0.20 crossover probability. The Figure 12 cases show the same output-probability patterns up to relabeling. Average noise uncertainty reduces the usable output entropy."
   },
   {
     section:5, refs:[], label:'Samples per cycle of the illustrated wave',min:2,max:10,step:1,value:4,h:227,
@@ -138,7 +138,7 @@ export default [
         +text(320,209,(2*v+1)+' dots including both endpoints',23,'#00796e')
     },
     readout(v) {return v===2?'These dots land on zero crossings. This edge case shows why sampling at the limit needs care.':v+' samples per cycle are shown, with the last endpoint included.'},
-    note:'Teaching exercise using a sine wave. Sampling at a band edge needs the conditions of the sampling theorem. The example illustrates signal samples, not reconstruction software.'
+    note:"Invented sine wave and sample times. Raising the sample count adds points the wave must pass through. Exact reconstruction requires the assumptions of the sampling theorem."
   },
   {
     section:6,refs:[],label:'Signal power ÷ noise power',min:0,max:15,step:1,value:3,h:244,
@@ -154,7 +154,7 @@ export default [
         +circle(x(v),y(v),9,'#6746ce','#fff',2)
     },
     readout(v) {return 'A 3,000 Hz channel has capacity '+Math.round(3000*Math.log2(1+v))+' bits per second at this power ratio.'},
-    note:'Teaching graph of Theorem 17 for white Gaussian noise and a fixed 3,000 Hz bandwidth.'
+    note:"Theorem 17 for the invented 3,000 Hz white Gaussian radio. Double the ratio from 3 to 6 and compare the resulting capacities."
   },
   {
     section:7,refs:[],label:'Allowed mean squared error',min:1,max:16,step:1,value:4,h:221,
@@ -170,7 +170,7 @@ export default [
         +[0,2,4].map(n=>text(124,170-n*112/4,n,21,'#202238',600,'end')).join('')
     },
     readout(v) {return 'The minimum rate is '+Math.log2(16/v).toFixed(2)+' times the bandwidth.'},
-    note:'Teaching graph for a white Gaussian source of power 16 under squared error, from Theorem 22.'
+    note:"Teaching graph of Theorem 22 for a white Gaussian source with power 16. Tightening the error budget from 4 to 2 adds W bits per second."
   },
   {
     section:1,refs:[],label:'Reports encoded in this eight-report sample',min:1,max:8,step:1,value:8,h:332,
@@ -187,12 +187,12 @@ export default [
       }
       const n=codes.slice(0,v).join('').length
       return s+line(19,273,x(v-1)+34,273,'#6141c8',3)
-        +text(320,310,'Prefix code · '+n+' bits sent',23,'#4935a0')
+        +text(320,310,'Prefix code · '+n+(n===1?' bit sent':' bits sent'),23,'#4935a0')
     },
     readout(v){
       const n=[1,2,3,4,6,8,11,14][v-1]
-      return 'After '+v+' reports the prefix code costs '+n+' ÷ '+v+' = '+(n/v).toFixed(2)+' bits per report on average. The fixed code costs 2.'
+      return 'After '+v+ (v===1?' report':' reports') + ' the prefix code costs '+n+' ÷ '+v+' = '+(n/v).toFixed(2)+' bits per report on average. The fixed code costs 2.'
     },
-    note:'Read each column downward. The eight reports are arranged to match the opening probabilities exactly, with “Cloud” standing for cloudy. This demonstration encodes reports individually before considering a code for a whole block.'
+    note:"Invented report order using §10’s probabilities. Each additional report adds the length of its assigned codeword. At eight reports, the total 14 gives 1.75 bits per report."
   }
 ]

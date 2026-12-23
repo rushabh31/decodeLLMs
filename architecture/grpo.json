@@ -1,0 +1,24 @@
+{
+  "title": "Where does the baseline come from in GRPO?",
+  "kind": "chain",
+  "labels": [
+    "One prompt",
+    "Sampled answers",
+    "Group statistics",
+    "Policy update"
+  ],
+  "details": [
+    "Area of 5 × 8",
+    "Rewards 0, 0, 1, 1",
+    "Mean .5, spread .5",
+    "Advantages −1 or +1"
+  ],
+  "caption": "All four invented solutions share one prompt. The group mean and spread define a relative baseline, after which the optimizer applies its probability-ratio and reference terms.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 13
+}

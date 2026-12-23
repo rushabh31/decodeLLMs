@@ -48,7 +48,7 @@ export default [
       return svg+g.text(198,225,'Candidate replies to the root',21);
     },
     readout(v){return ['Choose by action value plus exploration bonus.','Expose the legal continuations and fill their priors.','Mix the value estimate with a simulated terminal outcome.','Update averages and visits along the selected route.'][v-1];},
-    note:'Original abstract tree from Figure 3, with candidate nodes in place of any game position.'
+    note:"Figure 3 traced through one invented traversal. An evaluated leaf changes the counts and averages on the path that reached it. The next traversal uses those updated statistics."
   },
   {
     section:4,refs:[['4',4]],label:'Hardware configuration',min:1,max:5,step:1,value:3,h:211,
@@ -60,7 +60,7 @@ export default [
         +g.circle(x,99,13,'#6746ce','white',3)+g.text(320,154,'Reported Elo '+elo,25,'#4935a0')
         +g.text(321,193,v===5?'Distributed configuration':'Single-machine configuration',22);
     },
-    readout(v){return 'The measured rating changes with available search resources and the tournament setting.';},
+    readout(v){return ['One search thread with eight GPUs: reported Elo 2203.','Eight search threads with eight GPUs: reported Elo 2665.','Forty search threads with eight GPUs: reported Elo 2890.','Forty search threads with one GPU: reported Elo 2181.','Distributed search with 64 threads and 280 GPUs: reported Elo 3168.'][v-1];},
     note:'Exact selected Extended Data Table 8 rows underpin Figure 4c. Figure 4a compares programs and 4b compares ablations, discussed separately in the guide.'
   },
   {

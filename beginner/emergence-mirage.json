@@ -1,0 +1,22 @@
+{
+  "why": "A jump in test scores can look as though a skill appeared all at once. The authors asked whether the way researchers grade the answers creates some of those jumps.",
+  "start": "A teacher grades a spelling quiz with five-letter words. One pupil writes ‘brick’ for ‘brink,’ and another writes ‘apple.’ Both get a red mark on the quiz.",
+  "change": "Put ‘brink’ beside both replies. Changing the c in ‘brick’ to n repairs the word in one step. Turning ‘apple’ into ‘brink’ takes several changes. Write down the number of changes beside each red mark.",
+  "idea": "The paper grades the same model answers in more than one way. A rule for turning an answer into a score is called a metric. Counting changes can reveal progress hidden by a grade that gives credit only for an exact match.",
+  "question": "If the first pupil starts getting four letters right more often, will the red-mark score always improve?",
+  "answer": "Only when an answer gets all five right. A grade that counts edits can recognize some progress earlier.",
+  "visual": [
+    "Target brink",
+    "Brick needs one edit",
+    "Apple needs more edits"
+  ],
+  "finding": "They graded the same generated numbers both by exact matches and by how many changes would fix them. Some abrupt-looking jumps became more gradual when near misses earned credit.",
+  "limit": "Changing the grade explains some of the paper’s examples. A sudden improvement that survives several grading rules still needs to be explained.",
+  "evidence": "paper-1",
+  "cues": [
+    "Count the digits that already match.",
+    "Which row needs all five digits right?",
+    "Where could a short test miss a rare hit?",
+    "Watch one score move before the other."
+  ]
+}

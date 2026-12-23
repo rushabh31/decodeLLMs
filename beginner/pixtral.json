@@ -1,0 +1,22 @@
+{
+  "start": "A friend sends you twelve colored squares in a long strip. They came from a rectangular picture. Was it two rows of six or three rows of four?",
+  "change": "Put a mark after square six and a final mark after square twelve. Now the first mark tells you to start a new row and the last tells you to stop. For three rows you would mark breaks after four and eight instead.",
+  "idea": "Pixtral reads a picture as small square patches. It adds special markers so a program reading a single sequence can tell where rows end. This lets the picture keep its shape.",
+  "question": "If the twelve squares form four rows of three, how many breaks go between rows?",
+  "answer": "Three, after squares three, six and nine. A separate end marker follows the last row.",
+  "visual": [
+    "12 squares",
+    "Two rows of six",
+    "One row break"
+  ],
+  "why": "Computers often read information in one long sequence. If a picture becomes one long list of squares, how can a program tell which ones sat next to each other?",
+  "finding": "Pixtral marks where a row ends as it reads pictures of different shapes. In the team’s chart quiz it scored 81.8 with strict grading. The researchers also tried changing what the grader would accept.",
+  "limit": "A loose check can accept “6000” when the correct answer is “6.” How you grade the response matters as well as how you read the picture.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow one row as it becomes a list.",
+    "Find the break after square six.",
+    "Which picture supplies each clue?",
+    "Keep twelve squares. Change the row count."
+  ]
+}

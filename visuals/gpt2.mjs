@@ -83,7 +83,7 @@ export default [
     value:2,
     h:310,
     alt:"A causal attention matrix highlights the selected query row, with visible words before or at the query and masked words beyond it.",
-    note:"Toy word-level view of “The library opens at noon.” A training batch can contain all four shifted targets while each query sees only its own prefix.",
+    note:"Toy causal attention. The target to the right is available to the loss. Once it becomes part of a later prefix, it can support that later prediction.",
     draw(v,g){
     const {text,rect,tag}=g;
     const words=['The','library','opens','at','noon'];

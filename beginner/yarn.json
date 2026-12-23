@@ -1,0 +1,22 @@
+{
+  "start": "A hiking map needs to show a trail twice as long on the same page. If you shrink everything, two turns near the campsite almost touch. Which details could you keep clear?",
+  "change": "Use a small overview to show how far you are from the lake. Keep a close view at the old scale for the turns. The two views describe the same walk at different distances.",
+  "idea": "A text model needs to tell neighboring words apart and connect clues far away. YaRN changes the way it represents distance. Like our two views, some measurements keep fine detail while others cover more ground.",
+  "question": "If you shrink every distance by half, what happens to two turns drawn a centimeter apart?",
+  "answer": "They move to half a centimeter apart. The saving in space also makes small differences harder to see.",
+  "visual": [
+    "Trail twice as long",
+    "Squeeze every mark",
+    "Keep local detail"
+  ],
+  "why": "If a program practised on short pages, word positions near the end of a long book may be unfamiliar. Can you give it more room without losing track of the difference between one word and the next?",
+  "finding": "The YaRN team changed how a program tracks distance and gave it extra practice in stages. At the longest test length, a measure of how surprised it was by the next word fell from above 10 to 2.37. Lower was better.",
+  "limit": "At a shorter length that score got slightly worse. Predicting the next word also doesn’t prove the reader remembers every detail.",
+  "evidence": "paper-3",
+  "cues": [
+    "Count the gap from “the” to “door”.",
+    "Fit sixteen places where eight used to fit.",
+    "Which hand slows down the most?",
+    "Follow the right hand from 1 to 32 turns."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "start": "You are trying to draw a new letter that looks as if it came from a stack of handwritten cards. Your friend has seen the real stack and can guess which cards you made.",
+  "change": "Hand your friend either a real card or one of yours. Tell them where it came from after they guess so they can get better at judging. Then use their updated judgment to practice a different stroke in your next drawing.",
+  "idea": "Goodfellow and colleagues train two learned systems in turns. The generator makes new examples and the discriminator tries to tell them from real examples. Its judgment gives the generator a direction for improving its next drawings.",
+  "question": "Would your friend’s score alone tell you whether you can draw every kind of letter in the real stack?",
+  "answer": "No. You might draw a convincing A repeatedly and never make a convincing B. The whole stack includes a range of drawings.",
+  "visual": [
+    "Draw a new card",
+    "Friend checks the card",
+    "Practice a new stroke"
+  ],
+  "why": "A program that can draw a convincing digit should also be able to draw a variety of digits. Goodfellow and colleagues wanted to learn that ability from examples without writing drawing rules for each digit.",
+  "finding": "The authors trained a drawer and a judge against each other. Their digit experiments produced fresh-looking handwritten marks, and moving between two starting inputs changed the strokes gradually in the examples shown.",
+  "limit": "A selected gallery can show a range of marks without proving that the system draws every kind of example at the right frequency.",
+  "evidence": "paper-4",
+  "cues": [
+    "Check what the judge sees on the card.",
+    "Switch turns. Which program gets to learn?",
+    "Follow the new stroke and the judge’s score.",
+    "Give the drawer a new starting number.",
+    "Compare the number of 1s in both decks.",
+    "Slide between two starts. Watch the stroke."
+  ]
+}

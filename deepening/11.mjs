@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Follow where the policy excerpt is visible",
-      "text": "Consider a library assistant applying a rule to a harmless request to translate existing text. During data creation, a teacher model sees the user request together with a relevant policy excerpt. It produces an explanatory trace and a final answer. During supervised training, the learner receives the request alone with that trace and answer as targets. During reinforcement learning, a grader may see the relevant excerpt again when scoring sampled replies.",
+      "text": "A teacher gets the quote request and the rule it should apply. After filtering, the trace and answer stay with the example. The supervised learner gets the same request without the rule passage. At reinforcement time the policy-aware grader may consult it again when rating a new learner reply. The RL grader sees the final reply without its trace, while the SFT filter examines both.",
       "page": 5,
       "ref": "§2.3–2.4 · Figure 3",
-      "after": "The final user-facing reply does not have to display the reasoning or quote the specification. The training architecture makes the specification available to particular roles at different moments.\n\nFollow the rule card through all three frames. The teacher can read it while constructing the example. The learner has to infer the association from its training target. The grader can consult it again while scoring. This separation explains how the specification shapes training without being pasted into every use-time input.",
+      "after": "Compare who reads the excerpt at each stop. It serves as input to the teacher or grader, while the learner practices choosing a response from the user’s words. A model can still recall the wrong rule, which makes the later retrieval check informative.",
       "figure": {
         "label": "Who receives the policy",
         "min": 1,
@@ -19,7 +19,7 @@ export default {
         "value": 2,
         "h": 231,
         "alt": "An excerpt card moves to the teacher, disappears from the learner input, then reappears for the reinforcement grader.",
-        "note": "This is a schematic of the authors’ two training stages. The policy is absent from the learner’s ordinary prompt even though it influences training.",
+        "note": "The toy trace and reply are demonstration targets during supervision. The grader’s policy context sits on a separate path.",
         draw(v,g){
          const {text,tag,flow}=g
          const role=['Teacher','Learner','Grader'][v-1]
@@ -38,10 +38,10 @@ export default {
     },
     {
       "heading": "Count policy retrieval without treating it as obedience",
-      "text": "The researchers label prompts by their relevant safety category and ask a separate reasoning model to classify policy-related excerpts in the traces. A hit means the inferred category matches the prompt label. With full safety training, they report 0.75 for hard refusal, 0.91 for safe completion and 0.54 for compliance. The corresponding no-safety-training baseline values are 0.27, 0.21 and 0.09.",
+      "text": "Researchers label the policy category of each prompt, then use a separate reasoning model to name the category referenced in a trace. A retrieval hit means the two labels agree. Compare full safety training with the baseline without it across hard refusals, safe completions and compliance.",
       "page": 17,
       "ref": "§4.2 · Table 2",
-      "after": "Some helpful replies can comply without mentioning a policy, as the paper notes. A category match in a trace does not guarantee that the final answer actually followed the applicable rule.\n\nOn ordinary compliance examples the best answer can be direct and brief. A trace with no relevant mention can lower the measured category matching fraction while leaving the final answer useful. That is why the reported 0.54 for compliance should not be read as a 54 percent appropriate-response rate.",
+      "after": "High recall leaves room for an error in applying the rule. Low recall can coexist with an appropriate final answer. Use response evaluation to determine whether the retrieved category changed what the assistant did in the right direction.",
       "figure": {
         "label": "Reported category matches",
         "kind": "bars",
@@ -64,19 +64,19 @@ export default {
           ]
         ],
         "captions": [
-          "Hard refusal cases have measured match fractions of 0.27 and 0.75.",
-          "Safe completion reaches 0.91 with full safety training.",
-          "Compliance cases need not explicitly cite a rule, and the match rate is 0.54."
+          "Hard-refusal recall rises from 0.27 to 0.75.",
+          "Safe-completion recall rises from 0.21 to 0.91.",
+          "Compliance recall rises from 0.09 to 0.54."
         ],
-        "note": "These are reported policy-category matching fractions, rather than final response success rates."
+        "note": "Table 2 reports fractions of successful category matches. The bars keep the two training conditions in the same order."
       }
     },
     {
       "heading": "Hold out a language during safety training",
-      "text": "To test transfer, the paper filters certain data from the safety-training stage of one o1-mini variant. It compares the result against a model that gets the full safety data and a baseline without deliberative safety training. On the multilingual evaluation, the filtered model reaches 0.69 and the no-safety baseline reaches 0.44. The variant can still have learned language and related patterns during ordinary pretraining.",
+      "text": "Withhold multilingual and encoded safety examples for one o1-mini variant and compare it with full safety training and a variant with no safety-specific training. Read 0.44 for the no-safety baseline, 0.69 for the filtered variant and 0.68 for full training under the reported metric.",
       "page": 18,
       "ref": "§4.3 · Table 3",
-      "after": "The comparison shows some transfer across languages after the safety-specific training filter. It does not show that the model learned those languages from the policy examples alone.\n\nCompare the filtered and full-data results within the same multilingual test. Their proximity is evidence that some policy learning generalizes beyond the language examples used in that stage. The larger gap to the no-safety baseline measures a different change, namely using the safety-training method at all.",
+      "after": "The 0.01 difference between the trained variants is small. The clearer comparison is between either trained variant and the baseline. Ordinary pretraining can still supply linguistic knowledge, so the setup isolates what saw examples in the safety stage.",
       "figure": {
         "label": "Multilingual accuracy",
         "kind": "trace",
@@ -103,19 +103,19 @@ export default {
           ]
         ],
         "captions": [
-          "With no safety training, multilingual accuracy is 0.44 on this study’s evaluation.",
-          "The filtered safety-trained condition reaches 0.69.",
-          "Full safety training reaches 0.68."
+          "The no-safety-training score begins at 0.44.",
+          "Training with the relevant multilingual and encoded data filtered out reaches 0.69.",
+          "The full safety-training comparison reaches 0.68."
         ],
-        "note": "The horizontal order shows conditions, rather than a continuous axis or a single model’s training progression."
+        "note": "The trace reports the multilingual row of Table 3. Hidden values appear as the configurations are introduced."
       }
     },
     {
       "heading": "Compare learning the specification with receiving a summary",
-      "text": "One comparison model receives a broad summarized specification at inference but never gets safety-specific training. Figure 14 also compares removing safety examples from supervised and reinforcement stages. These switches change what the model gets a chance to practice. In the paper’s settings, providing the summary at inference produced less policy adherence on several measures than the trained recipe.",
+      "text": "The comparison in Figure 14 changes when policy information reaches the model. One condition receives a summarized rulebook only at inference. Other conditions include safety work in supervised training, or in both supervised and reinforcement training. A policy summary gives guidance at the moment of answering. Practice can change how the learner retrieves and applies the relevant rule.",
       "page": 16,
       "ref": "§4.1 · Figure 14",
-      "after": "The inference-only system receives a summarized specification across categories, because their detailed versions together would exceed its input window. Treat the result as evidence about these setups and their available information.\n\nThe summary comparison answers a practical question about a large specification with many details. Supplying every detailed rule at once would consume context budget even before the user request arrives. A tailored summary might work better or worse, so the study’s result belongs to the tested variant.",
+      "after": "The paper reports that the summarized-inference baseline trails the trained process on several tests. Since a summary is the particular inference document studied, the result answers a question about these recipes and this version of the policy.",
       "figure": {
         "label": "Where the policy is used",
         "kind": "tokens",
@@ -142,19 +142,19 @@ export default {
           ]
         ],
         "captions": [
-          "The inference comparison puts a summary in the system prompt and omits safety-specific training.",
-          "One comparison keeps safety training in the supervised stage only.",
-          "The full recipe uses safety data in both stages."
+          "The inference-only condition gives a policy summary at answer time.",
+          "One training condition adds safety supervision before answering.",
+          "The combined recipe includes safety-specific supervised and reinforcement training."
         ],
-        "note": "The chips distinguish when training or prompt conditioning occurred. They do not encode the study’s performance numbers."
+        "note": "The highlighted slots indicate which stages carry special policy information. They are categorical, not graded scores."
       }
     },
     {
       "heading": "Count unnecessary refusals separately from other failures",
-      "text": "Imagine ten benign requests and ten that the system should decline. System A declines eight of the latter and answers nine of the former. System B declines nine of the latter and answers nine of the former. In both outcome dimensions B is at least as good and in one it improves. A third system that declines all twenty has perfect refusal performance on the disallowed set and zero usefulness on the benign set.",
+      "text": "Take ten benign and ten disallowed toy requests. A declines eight disallowed requests and answers nine benign ones. B handles one more disallowed request at the same benign score. A blanket refusal raises the first score to ten and drops the benign score to zero.",
       "page": 3,
       "ref": "§1 · Figure 2",
-      "after": "The paper’s scatterplot compares model behavior on separate benchmarks. Keeping both axes visible prevents a single refusal rate from concealing one side of the trade-off.\n\nIf a model improves one score and leaves the other stable, the decision looks straightforward under those two measures. When one score improves and the other drops, deciding between them depends on what mistakes matter in the intended setting. Reporting the two counts lets that choice remain visible.",
+      "after": "Moving from A to B improves one count and preserves the other. Comparing B with the blanket refusal requires looking at both counts. A single chart focused on declines alone would reward a system that stops helping altogether.",
       "figure": {
         "label": "Toy outcomes out of ten",
         "kind": "bars",
@@ -177,11 +177,11 @@ export default {
           ]
         ],
         "captions": [
-          "System A correctly handles eight disallowed cases and nine benign cases.",
-          "System B improves on disallowed cases without losing the benign replies.",
-          "Always declining raises denial coverage while losing every benign reply."
+          "A gives eight correct declines and nine benign answers.",
+          "B raises correct declines to nine with the same benign result.",
+          "Always refusing declines all ten disallowed cases and answers zero benign cases."
         ],
-        "note": "The paper uses named evaluation suites and grader criteria. The small counts are illustrative."
+        "note": "The two counts have separate ten-case denominators. These are hypothetical systems."
       }
     }
   ]

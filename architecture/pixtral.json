@@ -1,0 +1,24 @@
+{
+  "title": "How do different image shapes reach the same decoder?",
+  "kind": "join",
+  "labels": [
+    "Tall menu",
+    "Wide price chart",
+    "Shared decoder",
+    "Compare dishes"
+  ],
+  "details": [
+    "6 rows × 2 columns",
+    "2 rows × 6 columns",
+    "Image streams + text",
+    "Wrap 8 vs bowl 9"
+  ],
+  "caption": "The invented aspect ratios have equal patch counts but different row boundaries. The encoded pictures can jointly answer the price question when the decoder reads them with the text.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 4
+}

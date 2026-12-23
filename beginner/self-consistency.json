@@ -1,0 +1,22 @@
+{
+  "why": "One good model can take an unlucky route through a problem. Self-consistency asks whether several tries can make the answer more reliable.",
+  "start": "You ask classmates how many apples remain at a stall. Some subtract the sale first. Others work out the total change. You want one number even though their working is different.",
+  "change": "Read five final answers: 13, 15, 15, 21, and 15. Put a counter in a pile for each final number. There are three counters for 15 and one each for the others, so choose 15.",
+  "idea": "Self-consistency asks a language model for several separate attempts and counts their final answers. Taking several draws from the model’s possible responses is called sampling. Different solution steps can vote for the same number.",
+  "question": "If two classmates write ‘15 apples’ and ‘15,’ should they make two piles?",
+  "answer": "No. Both give the same count. Read the answer in the same format before adding each vote.",
+  "visual": [
+    "Read five answers",
+    "Make piles by number",
+    "15 gets three votes"
+  ],
+  "finding": "The authors generated different worked replies and voted using the last answer from each one. On their GSM8K math test, the same model improved from 56.5% with one reply built by choosing the likeliest next word every time to 74.4% with the vote.",
+  "limit": "A vote combines agreement among outputs from the same model. If its replies repeat one mistake, agreement can make the wrong answer win.",
+  "evidence": "paper-3",
+  "cues": [
+    "How do the two ways of counting differ?",
+    "Read the last answer, not the subtotal.",
+    "Count the replies that end at 15.",
+    "Where does the tie first break?"
+  ]
+}

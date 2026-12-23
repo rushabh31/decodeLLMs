@@ -15,7 +15,7 @@ export default [
    return s+text(336,282,'Resource relative to starting amount',22)
   },
   readout:v=>'Loss remaining after '+2**v+'× growth, relative to each starting loss. Model '+(100*2**(-.076*v)).toFixed(1)+'%, data '+(100*2**(-.095*v)).toFixed(1)+'%, adjusted compute '+(100*2**(-.05*v)).toFixed(1)+'%.',
-  note:'Figures 1 and 23. Table 5 powers on a common relative scale. The starred logarithmic alternative matches the first model doubling by construction, then subtracts a fixed amount each time. It illustrates the competing shape.'
+  note:"Table 5 exponents on a common relative scale, after Figures 1 and 23. The comparison curve matches the first model doubling by construction then subtracts a fixed amount per doubling."
  },
  {
   section:2,refs:[['5',8],['6',8]],h:271,label:'Depth and width choice',min:1,max:3,step:1,value:2,
@@ -28,7 +28,7 @@ export default [
     +rect(58,190,251.66,35,'#6141c8',4)+rect(310,190,51281*d/2e5,35,'#235cb4',4)+line(58,231,58,186)+text(320,257,'Parameter count',21)
   },
   readout:v=>'Counting embeddings gives '+((50331648+51281*[1024,512,256][v-1])/1e6).toFixed(1)+'M parameters even though 12 × depth × width² stays constant.',
-  note:'Figures 5–6. The top sketch encodes width and relative density schematically. The lower strip counts layer weights plus the token and position lookups. These are constructed shapes, without assigned test scores.'
+  note:"Invented layer shapes after Figures 5–6. The lower section counts repeated block weights and the separate token and position lookups."
  },
  {
   section:2,refs:[['17',24]],h:209,label:'Applications of the same stored block',min:1,max:4,step:1,value:2,
@@ -44,7 +44,7 @@ export default [
    return s+text(320,197,'Sequential applications',22)
   },
   readout:v=>'One stored block, '+v+' application'+(v===1?'':'s')+'. Its matrix work is approximately '+v+'× the one-call cost.',
-  note:'Figure 17. A toy repeated block explains why recurrent Transformers looked slightly better per stored parameter but slightly worse when counted by work.'
+  note:"Toy blocks after Figure 17. Repeated use keeps saved weights fixed and still performs extra computation."
  },
  {
   section:3,refs:[['7',9],['20',25],['21',25]],h:259,label:'Position in a 1,024-token context',min:1,max:11,step:1,value:8,
@@ -61,7 +61,7 @@ export default [
    return s
   },
   readout:v=>'Token '+2**(v-1)+' has '+(2**(v-1)-1)+' preceding tokens. '+(v<=4?'A model trained on length eight could also be evaluated here.':v<=7?'This is beyond the short context.':'Past roughly 100 tokens the LSTM gains flattened in these runs.'),
-  note:'Figures 7, 20 and 21. Schematic late-training comparison. Equal horizontal steps double the position. Curves illustrate the plateau and continued improvement, without inferring numerical loss values.'
+  note:"Schematic Figures 7, 20 and 21. Equal steps on the control double the position. Compare the LSTM plateau with the Transformer’s later improvement."
  },
  {
   section:4,refs:[['8',10],['24',27]],label:'Held-out WebText2 loss in the exercise',min:2.5,max:4,step:.1,value:3.2,h:239,
@@ -77,7 +77,7 @@ export default [
    return s
   },
   readout:v=>'At '+v.toFixed(2)+' nats on the training distribution, the toy transfer loss is '+(v+.35).toFixed(2)+' for either depth.',
-  note:'Figures 8 and 24. The 0.35-nat offset is invented. Actual offsets differed by dataset and varied slightly. Compare two depths by matching their source loss.'
+  note:"Invented 0.35-nat offset after Figures 8 and 24. Match starting source loss before comparing another collection."
  },
  {
   section:5,refs:[['4',5],['9',11]],h:274,label:'Distinct tokens in billions',min:1,max:20,step:1,value:3,
@@ -96,7 +96,7 @@ export default [
    return s
   },
   readout:v=>'At 400M parameters the marked fit with '+v+'B distinct tokens gives '+((160000**(.076/.103)+18000/v)**.103).toFixed(3)+' nats per token.',
-  note:'Figure 4 left and Figure 9. Horizontal position doubles model size each step. The vertical axis shows held-out nats from Table 2’s fitted relationship. Increasing the library pushes the plateau down.'
+  note:"Table 2’s fitted held-out losses, after Figures 4 and 9. Increasing distinct text lowers the data penalty at each examined model size."
  },
  {
   section:5,refs:[['16',23]],h:271,label:'Training checkpoint',min:1,max:10,step:1,value:6,
@@ -112,7 +112,7 @@ export default [
    return s
   },
   readout:v=>v<5?'The test curves nearly coincide.':v<7?'The small-data test loss approaches its minimum.':'The small-data test loss has turned upward even though training loss is falling.',
-  note:'Figure 16. The two test curves use the same evaluation distribution and different training set sizes. Positions are illustrative. Compare the test curves with each other to estimate the data penalty.'
+  note:"Invented positions after Figure 16. Compare test loss from runs trained on different-sized subsets, evaluated on the same distribution."
  },
  {
   section:6,refs:[['10',12],['18',24]],h:235,label:'Batch size relative to critical (%)',min:25,max:400,step:25,value:100,
@@ -127,7 +127,7 @@ export default [
     return s+line(230,52,230,189,'#202238')+text(230,220,'1×',21)
   },
   readout:v=>'At '+(v/100).toFixed(2)+'× critical batch, use '+(1+100/v).toFixed(2)+'× minimum steps and '+(1+v/100).toFixed(2)+'× minimum tokens.',
-  note:'Figures 10 and 18. The fixed-target batch scans motivate Equation 5.1. The critical size itself rises as the target loss falls.'
+  note:"Equations motivated by Figures 10 and 18. Watch the step count decrease and token count increase above the fitted critical batch."
  },
  {
   section:7,refs:[['2',4],['4',5],['19',24]],h:261,label:'Model size in millions of parameters',min:100,max:900,step:50,value:400,
@@ -140,7 +140,7 @@ export default [
     return s+path(Array.from({length:221},(_,j)=>(j?'L':'M')+x(2+j/10)+' '+y(b+(2.1/(2+j/10))**.76)).join(''),'#6141c8',4)+circle(x(t),y(3.1),10,'#00796e','#fff')+text(320,244,'Adjusted updates',20)
   },
   readout:v=>'Table 3 predicts roughly '+Math.round(2100/(3.1-(6.5e7/v)**.077)**(1/.76)).toLocaleString('en-US')+' minimum serial updates to reach 3.1 nats.',
-  note:'Figures 2, 4 right and 19. Read the crossing with the horizontal target. This is the fitted post-warmup relation. Each larger update can cost more work.'
+  note:"Post-warmup fit from Figures 2, 4 and 19. Find where each size reaches the target and separately account for the larger step cost."
  },
  {
   section:7,refs:[['22',26]],label:'Schedule shape',min:1,max:3,step:1,value:2,h:231,
@@ -154,7 +154,7 @@ export default [
       +text(102,217,'Start',21)+text(545,217,'Finish',21)
   },
   readout:v=>['The rate falls by equal amounts per step.','The decline is gentle near either endpoint.','Little update size remains late in this schedule.'][v-1],
-  note:'Figure 22. Relative learning rate against training progress. Normalized examples use stylized warmup and decay to zero. The figure’s 3M comparison kept a nonzero endpoint.'
+  note:"Stylized learning-rate schedules after Figure 22. The published 3M comparison ended at a nonzero rate."
  },
  {
   section:8,refs:[['11',14],['12',15]],label:'Size relative to the efficient model (%)',min:60,max:220,step:10,value:100,h:261,
@@ -224,7 +224,7 @@ export default [
     return s
   },
   readout:v=>'Toy compute prediction '+(3*10**(-.05*v)).toFixed(2)+' nats, data limit '+(2.45*10**(-.03*v)).toFixed(2)+'. '+(v>=5?'Both extrapolations cannot hold here.':'The predictions are still compatible.'),
-  note:'Figure 15. We chose starting losses of 3 and 2.45 nats to make the crossing easy to inspect. Only the approximate slopes come from §6.3. This is not a forecast.'
+  note:"Figure 15’s approximate slopes start at invented losses of 3 and 2.45 nats here. Compare the extrapolations to see where their ordering breaks."
  },
   {
     section:8,refs:[],h:297,label:'Parameters in millions at a fixed work budget',min:50,max:250,step:10,value:100,
@@ -248,6 +248,6 @@ export default [
       const b=(6.5e7/v)**.077,e=(2100*v/1e6)**.76
       return 'Size limit '+b.toFixed(3)+' + unfinished training '+e.toFixed(3)+' ≈ '+(b+e).toFixed(3)+' nats per token. '+(v>100?'The training gap has grown since 100M.':'The vertical gap is the cost of stopping before convergence.')
     },
-    note:'A simplified Table 3 exercise. Hold batch and its adjustment factor fixed. Doubling 100M parameters to 200M halves adjusted steps from 10,000 to 5,000. This illustration assumes abundant data and omits changes to the critical batch.'
+    note:"Invented allocation across a fixed compute product. More parameters lower the size-limited floor and reduce the available steps, raising the unfinished-training term."
   }
 ]

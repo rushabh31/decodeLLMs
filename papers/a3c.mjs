@@ -4,11 +4,11 @@ export default {
   authors:'Volodymyr Mnih et al.',
   source:'https://arxiv.org/abs/1602.01783v2',
   year:2016,
-  intro:'Three delivery robots practice in separate warehouse simulations. One finds a useful turn while the others are elsewhere. How can they teach the same model without waiting for one another?',
+  intro:"One practice robot sees a shelf from several steps away while another finishes a delivery. Follow their two lessons into a single set of shared instructions for the next attempt.",
   sections:[
     {
-      heading:'Let several robots practice at once',
-      text:'Each robot sees a view of its own simulated warehouse, takes an action and earns a **reward**, a number that says how the move went. One robot is near a shelf while another approaches a delivery point. Their experiences help train one shared model. Each **worker** has its own warehouse simulation and holds a temporary copy of the model.\nFollow two robots for a moment. The first moves one step closer to a shelf, then sees almost the same shelf again. The second passes a doorway and sees a parcel. Learning from both trips gives the shared network a chance to adjust to different views between repetitions of any one scene. The robots share what they learn as changes to the model’s numerical weights.',
+      heading:"Which experience reaches the shared model?",
+      text:"Run two copies of a warehouse. Each **worker** starts a short trip with a copy of the shared move rule. Record the views, moves and rewards. One worker gets practice around the shelf, the other around a doorway. Each works out a small change to the shared rule using its own recent trip. It sends that change when it is ready, so several streams of new experience can teach the same rule.",
       figure:{
         label:'Worker to follow',min:1,max:3,step:1,value:2,h:232,
         alt:'Three simulated robots each follow a separate route and send feedback to one shared model.',
@@ -24,13 +24,13 @@ export default {
           return svg+g.text(320,219,'One shared model',24);
         },
         readout(v){return 'Worker '+v+' learns from a different sequence of moves.'},
-        note:'Toy warehouses. The paper ran parallel copies of the environment on one multi-core CPU.'
+        note:"Each practice room gives a worker its own set of moves to learn from. In the paper, different parts of one processor run several copies of the game at once."
       },
-      after:'Consecutive frames from one robot often look nearly identical. The shared model now gets signals from several parts of the task. The authors use this to train directly on recent interactions.'
+      after:"Parallel interaction provides a more varied sequence of gradients to the shared model."
     },
     {
-      heading:'Ask the actor to choose and the critic to predict',
-      text:'At one fork, the **actor** gives a chance of taking each possible turn. The robot samples from those chances. The **critic** estimates how much reward it can still earn from that view. The actor can sample the upper route even if it gives that route a smaller chance. The critic’s estimate supplies a point of comparison once the robot sees how the choice turns out.\nThink of the actor as drawing one ticket from a stack numbered 1 through 100. Tickets 1 through 40 select the upper turn, and the remaining tickets choose the lower one. Move the draw past 40 and watch the selected path switch. The critic still predicts two points for starting at this fork because it estimates the reward the current policy tends to get from here, averaging over the choices that policy makes.',
+      heading:"How does the actor choose a turn?",
+      text:"The **actor**, the part choosing actions, gives the upper turn 40 chances out of 100 and the lower turn 60. Draw from 1 to 100. Numbers 1–40 choose upper and 41–100 choose lower. Picking 40 or 41 changes the move without changing the rule. The **critic** forecasts how many points the robot can still expect using this move rule. It gives 2 at the fork in our toy, before the robot picks a turn.",
       figure:{
         label: 'Draw from 1 to 100', min: 1, max: 100, step: 1, value: 28, h: 278,
         alt: 'A random draw picks the upper route for the first 40 of 100 equally likely outcomes, or otherwise the lower route. The critic estimate stays at 2.',
@@ -49,12 +49,12 @@ export default {
             +text(320,263,'Both predictions start from the same view.',22);
         },
         readout: v => 'Draw '+v+' selects the '+(v<=40?'upper':'lower')+' turn. The estimated return from this view stays at 2.',
-        note: 'Toy sampling with two legal actions. A draw near 40 can switch the move without changing either probability or the critic’s estimate.'
+        note: "The two turns keep the same chances and the expected points stay at 2. Only the number drawn changes."
       }
     },
     {
-      heading:'Compare an actual trip with the prediction',
-      text:'The robot takes the upper turn for zero reward, then drops off a parcel for one point while the trip continues. The critic expects two more points from the view after the drop-off. With a discount of 0.9 per move, work back from that view. The second move has target 1 + 0.9 × 2 = 2.8. The turn has target 0 + 0.9 × 2.8 = 2.52. The turn beat the original prediction of 2 by 0.52. That difference is an estimate of its **advantage**.\nWork backward because the last observation supplies the first available estimate. Multiply its two predicted points by 0.9 to get 1.8, then add the actual one-point drop-off reward. Moving back across the upper turn discounts that combined 2.8 again. The reward immediately after the turn was zero, but the useful outcome happened later. Comparing the final 2.52 with the old prediction tells the actor how to adjust the chance of this particular choice.',
+      heading:"What return does the upper turn earn?",
+      text:"The upper turn pays zero. The next action delivers a parcel for one point and the episode continues. At the end of that short practice trip, or rollout, the critic estimates two more points. With discount 0.9, the drop-off return target is 1 + 0.9 × 2 = 2.8. Work back across the turn to get 0 + 0.9 × 2.8 = 2.52. This beats the initial estimate of 2 by +0.52, an estimate of **advantage**.\nIncrease or decrease the critic estimate after the drop-off and see how much of that change reaches the earlier turn.",
       figure:{
         label:'Critic estimate after drop-off',min:0,max:4,step:.5,value:2,h:253,
         alt:'A two-move warehouse return is worked out backward from the later critic forecast.',
@@ -70,18 +70,18 @@ export default {
             +g.text(320,236,'Add each reward and 0.9 × the number after it',23);
         },
         readout(v){const a=.9*(1+.9*v)-2;return 'Estimated advantage for the turn: '+a.toFixed(2)+'.'},
-        note:'Toy rewards at discount 0.9. If the trip ends at the drop-off, start the backward calculation from zero instead of a forecast.'
+        note:"Invented rewards and endpoint value. A true terminal transition ends the sum at zero future value."
       },
       aside:{
         title:'Why both outputs learn from the same trip',
         formula:'R ← r + γR     A = R − V(s)',
-        body:'Run backward from the end of the worker’s short segment. The actor uses A to change the probability of the sampled action. The critic reduces its squared error against R. The actor uses the difference to judge the move rather than treating every positive reward as a reason to repeat it.',
+        body:"The critic reduces its error against R, the return computed backward from the segment endpoint. The actor’s gradient multiplies log action probability by R minus the state value. The paper also adds an entropy term to encourage exploration.",
         ref:'Section 4 and Algorithm S3'
       }
     },
     {
-      heading:'Send the update while the others keep working',
-      text:'The robot adds up its learning signals over the short trip and applies them to the shared weights. It can do so while the other robots are still using earlier copies. That is what **asynchronous** means here. Before collecting its next stretch of experience, the worker copies the latest shared weights. A later worker might already have changed those weights while its current trip was in progress.\nMove through the update events and track the gaps between worker visits. A worker can finish its short trip and apply an update while another is still acting with an earlier copy in the toy timeline. The second worker keeps that copy to finish the trip, then sends a correction calculated from it. The correction adds to the current shared weights without resetting their starting value.',
+      heading:"Can both workers send gradients from the same starting copy?",
+      text:"A worker copies shared weights at the start of a segment. While it acts, another worker can finish and update the shared parameters. The first worker eventually applies its own gradients, calculated from the copy it used, to the latest shared weights. It takes a new copy before the next segment. That gap between its own collection and the global model’s timing is the **asynchronous** part.",
       figure:{
         label:'Worker update event',min:1,max:4,step:1,value:3,h:211,
         alt:'Three differently timed worker rollouts update the shared model without waiting for one another.',
@@ -97,13 +97,13 @@ export default {
           return svg+g.line(570,52,570,159,'#6746ce',3)+g.text(511,197,'Shared weights',22,'#4935a0');
         },
         readout(v){return v===4?'All three updates have arrived.':'Worker '+v+' applies its own update now.'},
-        note:'Toy timing. Algorithm S3 uses short rollouts and applies each set of gradients to the shared weights as a worker completes its segment.'
+        note:"Toy update timing from Algorithm S3. The worker’s local copy can lag changes to the shared weights."
       },
-      after:'The next copy may give a better turn a higher chance. At deployment a single trained actor can choose actions. The parallel workers are how the paper trained it.'
+      after:"At deployment the resulting actor can choose moves by itself. Parallel experience was a way to train it."
     },
     {
-      heading:'Measure time and score separately',
-      text:'On seven Atari games, 16 A3C workers reached a fixed score in 12.5 times less time on average than one worker. On 57 games, the four-day recurrent A3C model had a higher mean human-normalized score than Prioritized DQN, but its median was lower. Human-normalized scores compare a result with a random agent and an expert human. Means can move a long way when a few games produce unusually high scores.\nA 12.5× speedup would turn a toy 125-minute training run to the same target score into a 10-minute run. Some of that gain could come from gathering warehouse experience simultaneously, and some could come from what the resulting mixture of experience teaches. A separate comparison against total environment steps can help distinguish the two. For scores across games, the median describes the middle game, which can stay modest even when extreme successes lift the mean.',
+      heading:"What did the two benchmarks count?",
+      text:"Across seven Atari games, Table 2 reports an average 12.5× speedup to a fixed score with 16 A3C workers versus one. At that ratio an invented 125-minute run would take ten minutes. This metric includes the rate of gathering experience and the trajectory of learning from it.\nAcross 57 games, the four-day recurrent A3C model has a higher mean human-normalized score than Prioritized DQN, but a lower median. Each game’s normalized score uses random and human reference results. A few high scores can lift the mean without changing which method succeeds in the middle game.",
       figure:{
         label:'Number of worker settings',min:1,max:5,step:1,value:5,h:206,
         alt:'A3C speedups for 1, 2, 4, 8 and 16 workers, compared with one worker.',
@@ -116,11 +116,11 @@ export default {
           });
           return svg;
         },
-        readout(v){return [1,2,4,8,16][v-1]+' workers: '+[1,2.1,3.7,6.9,12.5][v-1]+'× average speedup.'},
-        note:'Exact Table 2 values. Speedup measures time to a reference score, so behavior is part of the comparison.'
+        readout(v){return [1,2,4,8,16][v-1]+(v===1?' worker: ':' workers: ')+[1,2.1,3.7,6.9,12.5][v-1]+'× average speedup.'},
+        note:"Reported Table 2 speedups by worker count. The 57-game mean and median measure scores separately in Table 1."
       }
     }
   ],
-  takeaway:'A3C learns one policy from many short trips that workers collect and update independently.',
-  check:{question:'At the fork the critic predicts 2. Suppose the drop-off ends the trip and the rewards are still 0 then 1. Does the actor now increase or decrease the upper turn’s chance?',answer:'The turn’s target becomes 0.9 because there is no future value after a terminal drop-off. Its estimated advantage is 0.9 − 2 = −1.1, giving the actor a signal to decrease that turn’s chance.\nStart from zero after the drop-off. The last move gets 1 + 0.9 × 0 = 1, and the earlier turn gets 0 + 0.9 × 1 = 0.9. This is still a positive reward estimate. The negative learning signal comes from how far below the expected two points it lands.'}
+  takeaway:"Several workers practice different routes and improve the same move rule. Each sends a change when it is ready.",
+  check:{question:"Suppose the parcel drop-off ends the episode. The rewards are still zero then one, the discount is 0.9 and the critic at the fork predicts 2. What signal trains the upper turn?",answer:"The drop-off target is 1 with no future value. The turn target is 0 + 0.9 × 1 = 0.9. Its advantage is 0.9 − 2 = −1.1. The actor is pushed to take upper less often even though the trip delivered a parcel."}
 };

@@ -1,0 +1,24 @@
+{
+  "title": "How does one embedding support different evaluations?",
+  "kind": "fork",
+  "labels": [
+    "Text embeddings",
+    "Rank passages",
+    "Group passages",
+    "Task scores"
+  ],
+  "details": [
+    "Ramp repair notes",
+    "Relevant note first",
+    "Doors or wiring",
+    "nDCG or clustering"
+  ],
+  "caption": "The toy archive reuses the same vectors under different operations. Retrieval rewards the position of relevant notes, while clustering rewards correspondence to meaningful groups.",
+  "steps": [
+    1,
+    3,
+    2,
+    3
+  ],
+  "page": 3
+}

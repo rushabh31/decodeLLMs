@@ -1,0 +1,25 @@
+{
+  "title": "How can a remembered event cause a later action?",
+  "kind": "update",
+  "labels": [
+    "Observe event",
+    "Retrieve memory",
+    "Plan and act",
+    "New observation"
+  ],
+  "details": [
+    "Party at seven",
+    "Recall invitation",
+    "Move the errand",
+    "Arrival becomes memory"
+  ],
+  "caption": "The invented invitation is stored, retrieved during planning and can change the resident’s next action. The simulator feeds the consequences of the action back into later memory.",
+  "steps": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "page": 10,
+  "bridge": "log another observation"
+}

@@ -1,0 +1,23 @@
+{
+  "start": "You make a light-up guessing board. A square and a circle light some of the same sensors, and the board needs to choose a shape.",
+  "change": "Join pairs of sensors to small switches. Suppose one switch turns on only if both its sensors light. Connect that switch to the square answer and make that link stronger after a correct practice example.",
+  "idea": "Rosenblatt’s perceptron connects light sensors to groups of little detectors and then to answer signals. Practice can make a signal to one answer stronger or weaker. New shapes can benefit if they share clues the board already learned.",
+  "question": "If a switch needs two lit sensors, what happens when a shifted shape lights only one of that switch’s pair?",
+  "answer": "That switch stays off. Other switches may turn on for the shifted shape.",
+  "visual": [
+    "Light two sensors",
+    "Middle switch fires",
+    "Send a shape signal"
+  ],
+  "why": "How can a machine remember a pattern and recognize something similar later? In the 1950s researchers wanted to test that question with simple circuits and patterns of light.",
+  "finding": "Rosenblatt described how a circuit could listen to several sensors at once and strengthen the connections that helped it make a correct guess. He calculated how the chances of learning a category change when its examples connect to some of the same internal units.",
+  "limit": "His calculations make assumptions about the wiring and the patterns. The toy board here illustrates the idea with only two shapes.",
+  "evidence": "paper-5",
+  "cues": [
+    "Follow the lights into the square response.",
+    "Pick a pair and see which unit turns on.",
+    "Change the square signal and compare totals.",
+    "Repeat the reward and check which link changes.",
+    "Compare overlap within and across shapes."
+  ]
+}

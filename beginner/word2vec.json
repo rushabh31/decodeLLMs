@@ -1,0 +1,24 @@
+{
+  "start": "You find an unfamiliar word in three notes about pets. You want a clue to what it means without a dictionary.",
+  "change": "In two notes, the word sits next to “leash.” In the third it sits next to “barks.” Those neighbors make “puppy” a stronger guess than “cabinet.”",
+  "idea": "Mikolov and colleagues train a program to predict words near one another. Each word starts with a row of numbers called a word vector. The practice can give words with similar surroundings related rows.",
+  "question": "If an unfamiliar word often appears with “tail,” “treat” and “fetch,” might its row end up closer to “dog” or to “clock”?",
+  "answer": "Closer to “dog” is plausible. Similar neighbors give the two words similar prediction exercises.",
+  "visual": [
+    "An unfamiliar word",
+    "Leash and barks nearby",
+    "Probably a pet"
+  ],
+  "why": "Reading a new term in several sentences can tell you more about it than its spelling. Mikolov and colleagues wanted a quick way for a program to learn from many such encounters.",
+  "finding": "The authors trained two simple word guessing games. In one comparison on the same text, guessing neighbors from a center word solved 55% of meaning questions, while guessing the center from its neighbors solved 24%. The second game did better on grammar questions.",
+  "limit": "Both methods give one row of numbers to a spelling, so different meanings of the same word share that row.",
+  "evidence": "step-6",
+  "cues": [
+    "Grow the window. Which neighbors enter?",
+    "Reverse the arrow to change the guessing game.",
+    "Change one number. Compare the two word scores.",
+    "Turn the arrows apart and compare similarity.",
+    "Reuse the “dog” to “dogs” move on “cat.”",
+    "Switch from meaning questions to grammar."
+  ]
+}

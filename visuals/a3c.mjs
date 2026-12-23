@@ -16,7 +16,7 @@ export default [
       return svg+g.text(320,220,'Highlight one simultaneous training step',22);
     },
     readout(v){return 'At time '+v+', the central model receives evidence from different routes.'},
-    note:'Schematic of parallel data collection in Section 4. Workers explore independently and send gradients to one shared model.'
+    note:"Invented parallel routes after Section 4. Different views and actions arrive at the shared model from each local policy."
   },
   {
     section:2,refs:[],label:'Learning update',min:1,max:4,step:1,value:4,h:221,
@@ -29,7 +29,7 @@ export default [
         +g.text(320,197,v===4?'Subtract the critic to get the advantage':'Use the result to update the action value',22);
     },
     readout(v){return ['From the next view choose the largest Q estimate.','Look up the value for the move the worker sampled.','Add a segment of rewards and a best-action estimate.','Use the advantage for the actor and the return for the critic.'][v-1];},
-    note:'Schematic comparison of the four variants in Section 4 and the supplementary algorithms.'
+    note:"Source algorithms compared using their distinct future terms. One-step Q uses the largest estimated value, Sarsa uses the chosen move’s value, and A3C uses a sampled return and a state baseline."
   },
   {
     section:3,refs:[['2',7],['S11',18]],label:'Runs to inspect',min:1,max:3,step:1,value:2,h:224,
@@ -44,7 +44,7 @@ export default [
       return svg+g.text(339,202,'Sampled learning rate →',22)+g.text(58,67,'Score',21);
     },
     readout(v){return 'Each point represents a run. Compare how broadly useful scores appear across settings.'},
-    note:'Schematic reading of the hyperparameter scatter plots in Figures 2 and S11. Dots are illustrative and carry no reported scores.'
+    note:"Schematic Figures 2 and S11. The dots illustrate comparisons across rates and worker settings, without encoding the reported scores."
   },
   {
     section:3,refs:[['S5',15]],label:'RMSProp statistics',min:1,max:2,step:1,value:2,h:214,
@@ -61,14 +61,14 @@ export default [
       return svg;
     },
     readout(v){return v===1?'Each worker estimates gradient scale separately.':'The combined scale statistics help workers interpret gradients on a common scale.';},
-    note:'Original explanation of the RMSProp comparison behind Figure S5. The source also compares momentum SGD and evaluates the final scores across 50 ranked runs.'
+    note:"Figure S5 compares methods across 50 ranked runs and includes momentum SGD. These pictures trace where private and shared scale estimates are stored."
   },
   {
     section:4,refs:[['3',8],['4',8],['S9',17],['S10',18]],label:'Worker count setting',min:1,max:5,step:1,value:4,h:227,
     alt:'As thread count changes, four bars show the reported speedup in reaching a fixed score.',
     draw(v,g){
       const data=[[1,3,6.3,13.3,24.1],[1,2.8,5.9,13.1,22.1],[1,2.7,5.9,10.7,17.2],[1,2.1,3.7,6.9,12.5]];
-      let svg=g.text(323,27,[1,2,4,8,16][v-1]+' workers · relative time to score',24);
+      let svg=g.text(323,27,[1,2,4,8,16][v-1]+(v===1?' worker':' workers')+' · time-to-score speedup',24);
       ['Q','Sarsa','n-step Q','A3C'].forEach((name,i)=>{
         const y=54+i*39,n=data[i][v-1];
         svg+=g.text(137,y+20,name,21,'#4935a0',600,'end')+g.rect(154,y,n*15.4,25,i===3?'#00796e':'#6746ce',5)
@@ -77,7 +77,7 @@ export default [
       return svg;
     },
     readout(v){return 'For A3C the reported speedup was '+[1,2.1,3.7,6.9,12.5][v-1]+'×.';},
-    note:'Exact Table 2 time-to-score ratios complement the curve families in Figures 3–4 and S9–S10. Figure 3 and S9 measure data in steps. Figure 4 and S10 measure clock time.'
+    note:"Exact Table 2 time-to-score ratios. Figures 3 and S9 plot environment steps, while Figures 4 and S10 show elapsed time."
   },
   {
     section:5,refs:[['1',5]],label:'Reported comparison',min:1,max:4,step:1,value:3,h:213,
@@ -90,7 +90,7 @@ export default [
         +g.text(320,192,'Human-normalized score',23);
     },
     readout(v){return v<3?'This variation uses a different learner and compute setup.':'The high mean and the lower median describe different parts of the score distribution.';},
-    note:'Companion comparison to Figure 1. Exact Table 1 results use human starts on 57 games. Figure 1 itself plots learning curves on five games and uses a different selection protocol.'
+    note:"Table 1 values from 57 human-starts games. Figure 1’s learning curves cover five games using a separate run-selection procedure."
   },
   {
     section:5,refs:[['S6',15],['S7',16],['S8',17]],label:'Task condition',min:1,max:7,step:1,value:3,h:218,
@@ -108,7 +108,7 @@ export default [
       return svg+g.text(320,190,goal,24);
     },
     readout(v){return v<=4?'The driving study changes speed and other traffic.':'The continuous-control study included versions with pixel observations.';},
-    note:'Original condition sketches for Figures S6–S8. TORCS compares all four learning methods. MuJoCo tests A3C and includes additional physical-state tasks as well as the three pictured pixel tasks.'
+    note:"Invented condition sketches accompanying Figures S6–S8. They show the observations and control differences across TORCS, MuJoCo and Labyrinth."
   },
   {
     section:3,refs:[],label:'Which worker event has happened',min:1,max:4,step:1,value:2,h:284,

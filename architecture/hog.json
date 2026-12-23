@@ -1,0 +1,24 @@
+{
+  "title": "How does a sleeve edge become part of a person score?",
+  "kind": "chain",
+  "labels": [
+    "Pixel contrast",
+    "Orientation votes",
+    "Normalize block",
+    "Score the window"
+  ],
+  "details": [
+    "60 − 20 = 40",
+    "9 bins per cell",
+    "[3, 4] → [0.6, 0.8]",
+    "3,780 SVM inputs"
+  ],
+  "caption": "The pixel and normalization values are separate toy steps. The paper’s window geometry yields a 3,780-entry descriptor where the order of cells and blocks preserves layout.",
+  "steps": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "page": 2
+}

@@ -1,0 +1,24 @@
+{
+  "title": "How does one candidate become a passing task?",
+  "kind": "chain",
+  "labels": [
+    "Function prompt",
+    "Sample a body",
+    "Execute tests",
+    "All tests pass?"
+  ],
+  "details": [
+    "total_receipts",
+    "Loop or built-in sum",
+    "[7, −2, 4] → 9",
+    "Credit this sample"
+  ],
+  "caption": "Follow the invented receipt candidate from the docstring to a unit test. The model samples code. The separate harness checks it, and pass at k asks whether any of k samples passes the whole suite.",
+  "steps": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page": 3
+}

@@ -1,3 +1,5 @@
+import {staticDiffusion} from './src/static-reading.mjs'
+import {addMap,maps,poster} from './src/architecture.mjs'
 import {clarification} from './src/clarify.mjs'
 import {compile} from './src/guide.mjs'
 import {newGuides,listMap} from './src/collection.mjs'
@@ -13,7 +15,7 @@ import {home,mark} from './src/home.mjs'
 import {header,crumb,end,article,addOutline,illustrations} from './src/article.mjs'
 import catalog from './catalog.mjs'
 import {everyday,examples} from './src/everyday.mjs'
-import {previews,render} from './src/previews/index.mjs'
+import {cards as previews,posters,render} from './src/previews/index.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
 const dist='dist/'
 const files=new Map()
@@ -23,17 +25,22 @@ for(const f of fs.readdirSync('assets')){
  if(!['article.css','reader.js','graphics.js'].includes(f))files.set(f,fs.readFileSync('assets/'+f))
 }
 for(const f of ['home.css','home.js','article.css','graphics.js','reader.js'])files.set(f,read('src/'+f))
-files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/story.js'))
+files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/mechanisms.js')+'\n'+read('src/story.js'))
 files.set('graphics.js',files.get('graphics.js')+'\n'+read('src/data-art.js'))
 files.set('home.css', files.get('home.css')+'\n'+read('src/fox.css'))
 for (const f of ['article.css','home.css']) files.set(f,files.get(f)+'\n'+read('src/previews/timeline.css')+'\n'+read('src/stack.css')+'\n'+read('src/identity.css')+'\n'+read('src/theme.css'))
 files.set('home.css',files.get('home.css')+'\n'+read('src/previews/preview.css'))
 files.set('home.js',files.get('home.js')+'\n'+read('src/previews/preview.js'))
+if(maps.size!==catalog.length)throw Error('Expected one architecture diagram per guide')
 for(const {id} of catalog){
+ if(!maps.has(id))throw Error('Missing architecture diagram '+id)
+ if(posters.has(id))files.set(id+".svg",posters.get(id))
+ files.set(id+'.map.svg',poster(id))
  if (!previews[id]) throw Error('Missing hover preview '+id)
  files.set(id+'.preview.svg',render(id,previews[id]))
 }
 for (const f of ['home.js','reader.js']) files.set(f,files.get(f)+'\n'+read('src/identity.js'))
+for(const sheet of ['article.css','home.css'])files.set(sheet,files.get(sheet)+'\n'+read('src/edition.css'))
 const runs=JSON.parse(read('pilot/runs.json'))
 // Sample the early, ambiguous predictions more densely. Ship only the
 // frames used by the teaching diagram alongside the full noisy sequences.
@@ -51,7 +58,7 @@ for(const [name,data] of files) fs.writeFileSync(dist+assets+name,typeof data===
 const DDPM={title:'Denoising Diffusion Probabilistic Models',authors:'Jonathan Ho, Ajay Jain and Pieter Abbeel',source:'https://arxiv.org/abs/2006.11239v2',year:2020,id:'diffusion'}
 function diffusion(c,depth,reading,example){
  const {figure,scripts}=illustrations({...DDPM,reading})
- return read('pilot/article.html')
+ return staticDiffusion(read('pilot/article.html'),runs)
  .replace(/<style>[\s\S]*?<\/style>/,'<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/article.css"><meta name="description" content="Experiment with a denoising model and see how predicted noise helps create a picture of a fox.">')
  .replace(/<header[\s\S]*?<\/header>/,header(c,DDPM))
  .replace('<body>','<body data-paper="diffusion">')
@@ -75,14 +82,14 @@ for(const c of catalog){
  const reading=addition?.reading??readings[c.id]
  const example=everyday(c.id)
  const page=pilot?diffusion(c,depth,reading,example):article({...p,reading},depth,example)
- const html=addOutline(page).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
+ const html=addMap(addOutline(page),p).replace('</head>',favicon+'</head>').replaceAll('../assets/','../'+assets)
  validateReading(c.id,reading,html)
  const {at,heading,figure:detail}=clarification(c.id)
  if(html.split('id="closer-look"').length!==2||!html.includes('href="#closer-look"'))throw Error('Check clarification location for '+c.id)
  const anchor=depth.flatMap(s=>s.art).find(f=>f.label===reading.label)?.anchor||'worked-example'
  fs.writeFileSync(dist+'papers/'+p.id+'.html',html)
  meta.push({...c,title:p.title,authors:p.authors,source:p.source})
- coverage.push({id:p.id,clarification:{at,heading,anchor:'closer-look',label:detail.label},everyday:{anchor:'everyday',question:examples[p.id][0]},reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
+ coverage.push({id:p.id,architecture:maps.get(p.id),clarification:{at,heading,anchor:'closer-look',label:detail.label},everyday:{anchor:'everyday',question:examples[p.id][0]},reading:{...reading,anchor},tables:depth.filter(s=>s.table).length,topics:depth.map((s,i)=>({heading:s.heading,anchor:'paper-'+(i+1),animations:record(p,s),ref:s.ref,source:reference(p,s)})),figures:(html.match(/<figure[ >]/g)||[]).length,controls:(html.match(/type="range"/g)||[]).length})
 }
 const cats={}
 for(const c of catalog) (cats[c.category]??=[]).push(c)

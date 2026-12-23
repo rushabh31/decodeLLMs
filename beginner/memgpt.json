@@ -1,0 +1,22 @@
+{
+  "start": "Your desk fits three postcards. Four friends send you one each. Can you keep all four messages without piling up the desk?",
+  "change": "Put the oldest in a drawer, leaving the newest three in sight. When you need the address on the first card, put another card away and fetch the first one. It was safe in the drawer, but you couldn’t read it from there.",
+  "idea": "A chat program also has a limit on how much text it can read at once. That visible text is its context. MemGPT gives it a way to search older conversations and bring useful pieces back into view.",
+  "question": "If you file a card and never fetch it, can you copy an address you only wrote there?",
+  "answer": "No. Keeping information and having it available at the moment you need it are different.",
+  "visual": [
+    "Desk holds three",
+    "File the oldest",
+    "Look it up again"
+  ],
+  "why": "A chat can get too long for an assistant to read in one go. How could it answer a question about an old message it can’t see anymore?",
+  "finding": "The team gave GPT-4 a searchable record of earlier chats and a way to bring old messages back. On questions about five previous conversations, its score rose from 32.1% correct with a fixed reading space to 92.5% with MemGPT.",
+  "limit": "The record has to contain the right fact, and the assistant still has to pick it out.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find where the old tea preference went.",
+    "Trace the question out to storage and back.",
+    "Which detail belongs in the lasting note?",
+    "Add message four. Where is message one?"
+  ]
+}

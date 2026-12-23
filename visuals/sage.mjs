@@ -147,7 +147,7 @@ export default [
   value: 3,
   h: 252,
   alt: "A two-coordinate hidden vector is divided by its length. A unit-circle plot displays the normalized direction.",
-  note: "Toy GraphSAGE post-activation output [x, 4]. The second coordinate is fixed. At x = 3 the input length is five.",
+  note: "Toy final step of a shared layer. Moving the first coordinate can change direction. Scaling both coordinates together would preserve the normalized row.",
   draw: (v,g)=>{
 
   const {text,line,circle,arrow}=g;

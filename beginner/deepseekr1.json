@@ -1,0 +1,22 @@
+{
+  "why": "It is easier to check a correct math answer than to write a good worked solution for every question. DeepSeek-R1 asks how much a model can learn from such checks and what other practice it still needs.",
+  "start": "The hall manager asks three pupils how many chairs fill six rows of eight. Two pupils write 48. One writes 42.",
+  "change": "Give one point to each 48 and zero to 42. The average is two points divided among three answers, or two thirds. The first two answers did better than this group’s average, and the third did worse. Ask each pupil to check how they arrived at their number.",
+  "idea": "DeepSeek-R1 uses a checkable result to reward some of a model’s answers to the same question. That score is called a reward. The researchers can compare each reward with the other rewards in its group, even when answers reach 48 in different ways.",
+  "question": "Would a final-answer checker prefer multiplication over adding six eights if both produce 48?",
+  "answer": "No. Both get the same correctness reward. You would need another check to compare how the pupils worked it out.",
+  "visual": [
+    "Six rows of eight",
+    "48, 48, and 42",
+    "Rewards 1, 1, and 0"
+  ],
+  "finding": "The authors compared a model trained with rewards alone with one that began with worked examples and used other feedback. The final model scored 79.8% on AIME 2024, versus 77.9% for R1-Zero. It also followed more test instructions exactly, scoring 83.3% versus 46.6%.",
+  "limit": "An answer check can mark the right number without verifying the explanation. The final model’s gains combine several training changes.",
+  "evidence": "paper-3",
+  "cues": [
+    "Count the correct tries and the wrong one.",
+    "Compare each score with its group average.",
+    "Can different routes reach the same 48?",
+    "Find which draft earns only the format point."
+  ]
+}

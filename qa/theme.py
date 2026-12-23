@@ -35,7 +35,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=str(dist))) as
   assert art.locator('.brand-letters path').count()==10,path
   assert art.locator('.token-stack rect').count()==3,path
   assert art.locator('.brand-letters path').last.evaluate("el=>getComputedStyle(el).fill")=='rgb(193, 173, 255)',path
-  assert art.locator('.front').evaluate("el=>getComputedStyle(el).fill")=='rgb(255, 196, 71)',path
+  assert art.locator('.front').evaluate("el=>getComputedStyle(el).fill")=='rgb(255, 235, 184)',path
   assert art.evaluate("el=>el.getAnimations({subtree:true}).length===0"),path
   for w in (320,390,768,1280):
    t.set_viewport_size({'width':w,'height':768})

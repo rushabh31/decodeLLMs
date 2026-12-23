@@ -1,0 +1,22 @@
+{
+  "why": "A broad question about years of notes can need more than the first few search hits. GraphRAG asks if mapping relationships before a question arrives can make an archive-wide answer easier.",
+  "start": "You want to know what problems keep affecting your neighborhood. One meeting note says a bridge project diverted the bus. Another says the same project closed a path to the park.",
+  "change": "Circle the bridge in both notes. Draw a line from the bridge to the bus detour and another to the park closure. Read the two lines together. The notes now show a shared cause that neither note describes alone.",
+  "idea": "GraphRAG makes a map of people, places and things named in a collection and the ways they are connected. The map is called a graph. The system makes short reports about groups in the map to help answer broad questions across the collection.",
+  "question": "Would reading just the bus note tell you that the park route was affected by the same project?",
+  "answer": "It would leave out the park. Matching the bridge across both notes gives evidence for the connection.",
+  "visual": [
+    "Bridge diverts bus",
+    "Bridge closes path",
+    "Join notes at bridge"
+  ],
+  "finding": "The authors turned notes into connected groups and wrote short reports about them. For the podcast and news questions, their answer grader preferred GraphRAG for coverage over ordinary passage search in roughly 72–79% of comparisons across the four graph levels.",
+  "limit": "That result uses one set of generated questions and a model grader. A broad report can also leave out a detail that a local search finds.",
+  "evidence": "paper-3",
+  "cues": [
+    "Follow both notes to the one bridge.",
+    "What changes when related items form a group?",
+    "Which partial reports feed the final answer?",
+    "Open reports until the shared bridge appears."
+  ]
+}

@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Fill a batch with comparisons that can teach",
-      "text": "Imagine a buffer targeting two usable prompts. A sampler produces four replies per prompt and checks their answers. First it finds a question with four correct samples, then a question with one correct and three wrong, then one with all wrong, then one with two correct and two wrong. DAPO rejects the uniform groups and keeps all samples from the two mixed groups. Move the control to inspect what the buffer contains after each prompt.\n\nThe second group stays intact even though three of its replies are wrong. Those wrong answers give the policy something to compare with its one success. Dropping all failures would also remove that contrast.",
+      "text": "Fill a buffer of two prompts. The first yields four successes and is filtered. The second yields one success and three misses, so all four replies enter. A third prompt fails completely and a fourth gives [1, 1, 0, 0], finishing the buffer.",
       "page": 7,
       "ref": "§3.2 and Algorithm 1 · Dynamic sampling",
       "figure": {
         "label": "Groups checked",
         "alt": "Four rows display each checked group and retain the correct and incorrect samples only when both kinds are present.",
-        "note": "Invented groups of four. The actual rollout setting reports sixteen responses for each sampled prompt.",
+        "note": "The toy buffer uses groups of four, with a target of two mixed prompts.",
         "min": 1,
         "max": 4,
         "step": 1,
@@ -32,11 +32,11 @@ export default {
         },
         readout(v){return ['All four are correct, so there is no relative correctness signal.','Group two has one success and three misses. Keep all four replies.','Group three has four misses, so the buffer still has only one group.','The second mixed group brings the buffer to eight usable replies across two prompts.'][v-1];}
       },
-      "after": "Dynamic sampling increases the amount of raw generation needed when many prompts tie. The paper’s Figure 6 checks actual convergence so the sampling cost is weighed against wasted optimizer steps."
+      "after": "Only the prompt-level groups are rejected. Retaining the wrong replies from a mixed group preserves the differences the learning objective needs."
     },
     {
       "heading": "Check how much influence a long reply gains",
-      "text": "In a toy group, one completion has two tokens and another has eight. A per-reply average gives all of the short reply 50% of the group contribution, so each token has weight 25%. An average over all tokens gives that reply only 20%, and each of its tokens gets 10%. This difference changes how strongly the optimizer reacts to the many tokens within a long completion.\n\nThe fraction of the objective assigned to a reply now follows its number of tokens in the group. This can give a long, high-quality explanation useful weight and also penalize repeated weak patterns in long attempts.",
+      "text": "Two replies have two and eight tokens. Taking the mean of each reply and then averaging gives each reply half the mass. Taking one mean over all tokens gives 20% to the short reply and 80% to the long one. The toy third frame shows an even more lopsided length split.",
       "page": 6,
       "ref": "§3.3 · Equation 12",
       "figure": {
@@ -61,17 +61,17 @@ export default {
           ]
         ],
         "captions": [
-          "A per-reply mean gives each complete response half of the total weight.",
-          "With DAPO’s token mean, a two-token reply and an eight-token reply contribute 20% and 80%.",
-          "If lengths change to one and nine, the same rule contributes 10% and 90%."
+          "Per-reply averaging gives an even 50% split.",
+          "Token averaging assigns 20% and 80%.",
+          "A more uneven length split assigns 10% and 90%."
         ],
-        "note": "Invented token-count groups. Advantages and clipping determine the value of each token’s loss contribution."
+        "note": "The percentages count loss weights assigned by length, before per-token reward terms."
       },
-      "after": "When individual tokens repeat in a long response, their aggregate effect depends on the reduction rule. This is distinct from adding a numerical penalty to the response’s reward itself."
+      "after": "Under token averaging, each extra token has the same base contribution before weighting by its advantage and clip term. This can amplify either useful detail or mistakes in long explanations."
     },
     {
       "heading": "Raise only the profitable upper boundary",
-      "text": "With positive advantage one, a clipped update whose probability ratio rose from 1 to 1.25 contributes a value of 1.20 under symmetric clipping at 0.20. Move the upper bound to 1.28, and it contributes 1.25 instead. A ratio of 1.40 stops gaining at 1.28. The lower boundary remains 0.80, preserving its role for moves that lower probabilities.\n\nRatios above the upper cutoff can still occur. Read the chart as a cap on the profitable contribution to the training rule, rather than an instruction that clips the probability of the token itself.",
+      "text": "For advantage +1, compare a ratio of 1.25 with an old upper bound of 1.20 and a raised one of 1.28. The first caps the product at 1.20. The second still earns 1.25. At ratio 1.40 the new maximum contribution is 1.28.",
       "page": 5,
       "ref": "§3.1 · Equation 10 and Figure 3",
       "figure": {
@@ -96,17 +96,17 @@ export default {
           ]
         ],
         "captions": [
-          "Neither rule caps the gain at a ratio of 1.15.",
-          "At 1.25, the symmetric rule stops at 1.20 and Clip-Higher preserves the increase.",
-          "At 1.40, both cap the gain, with Clip-Higher reaching 1.28."
+          "At 1.15 both objectives agree.",
+          "At 1.25 the widened edge keeps the larger value.",
+          "At 1.40 the contributions stop at 1.20 and 1.28."
         ],
-        "note": "Toy policy terms for a positive advantage of one. The bounds match the reported training settings."
+        "note": "The toy advantages and clipping bounds let the upper edge be read directly."
       },
-      "after": "Clip-Higher can keep useful but rare token choices from being suppressed too quickly. It opens the upper profitable range instead of eliminating the whole clipping mechanism."
+      "after": "Those caps modify the loss, while the actual ratio can exceed them. The lower ratio boundary stays at 0.80 in this illustration."
     },
     {
       "heading": "Preserve comparable probabilities without a frozen KL penalty",
-      "text": "DAPO removes the additional KL-to-reference term used in the original GRPO objective. It still compares each token probability with the snapshot that sampled the current completions, which supplies the importance ratio for clipping. For example, a token moves from 0.20 in the sampler to 0.24 in the live policy, producing ratio 1.20. That local comparison remains even after dropping the separate long-term regularizer.\n\nThe sampling snapshot answers how likely this token was when the attempt was made. A frozen initial reference asks how far the current system has moved overall. DAPO removes the latter comparison while retaining the former.",
+      "text": "The rollout snapshot assigns a token probability of 0.20. Under the live policy it becomes 0.24. Their ratio is 1.20. The DAPO objective keeps this comparison while omitting the extra KL term to a separate reference policy.",
       "page": 3,
       "ref": "§2.3 · Removing KL divergence",
       "figure": {
@@ -139,17 +139,17 @@ export default {
           ]
         ],
         "captions": [
-          "A sampling policy supplies the old token probabilities for the generated batch.",
-          "The current-to-sampler ratio supplies the clipping calculation.",
-          "DAPO excludes the separate reference KL term while keeping the ratio."
+          "Keep the sampling and live policies in view.",
+          "Read the ratio between their token probabilities.",
+          "Remove the separate reference penalty while retaining the ratio."
         ],
-        "note": "Schematic objective components. The original long reasoning setting permits more drift from the initial distribution."
+        "note": "The probabilities are invented and the comparison tracks two roles for old policy information."
       },
-      "after": "An objective without a reference KL can still control how much improvement it credits within an update. The authors motivate removal because long reasoning behavior can differ greatly from the base model’s outputs."
+      "after": "Clipping reads how much a sampled action moved relative to the policy that generated it. A KL term would penalize broader change from a reference probability distribution. Dropping the latter leaves the former in place."
     },
     {
       "heading": "Rewrite the question so automatic checking can be precise",
-      "text": "The report builds DAPO-Math-17K by selecting or reformulating questions so their answers are integers. For a toy radical problem, the original solution might be 4 + √5/2 with a stipulated representation a + √b/c with integer a, square-free b and positive integer c. A rewritten question gives a unique representation convention and asks for a + b + c. The checker receives 11 and can verify that integer directly. The reasoning still has to recover the underlying expression.\n\nThe reformulation makes it easier to score successful work because the extracted result has a fixed form. A clear question still has to state which representation determines a, b and c so several correct derivations agree.",
+      "text": "Take a problem whose result is 4 + √5/2. State a canonical form a + √b/c where b is square-free and the coefficients follow the question’s conditions. The answer request becomes a + b + c, so the checker expects 4 + 5 + 2 = 11.",
       "page": 8,
       "ref": "§3.5 · Dataset transformation",
       "figure": {
@@ -186,13 +186,13 @@ export default {
           ]
         ],
         "captions": [
-          "Start with a problem whose solution has a stated standard form.",
-          "Recover the coefficients from that form using the question’s chosen representation.",
-          "Return the integer 11 for a simpler final-answer check."
+          "Start with a symbolic math target.",
+          "Identify a = 4, b = 5 and c = 2.",
+          "Check the single requested integer, 11."
         ],
-        "note": "Invented checkable exercise. Real transformed questions must specify a unique target answer."
+        "note": "The exercise illustrates the mathematical reformatting used to build DAPO-Math-17K."
       },
-      "after": "An easier parser reduces false reward from mismatched formatting. It changes the task distribution and still checks only the final outcome, so intermediate steps remain outside that grading rule."
+      "after": "The model still has to derive the expression, but checking an integer avoids mistakes in comparing equivalent symbolic forms. The construction needs a unique representation under the stated constraints."
     }
   ]
 };

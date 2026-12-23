@@ -1,0 +1,24 @@
+{
+  "title": "How does the sailboat beat “kite”?",
+  "kind": "join",
+  "labels": [
+    "Encode photograph",
+    "Encode class text",
+    "Compare vectors",
+    "Choose top label"
+  ],
+  "details": [
+    "Sailboat image",
+    "Boat and kite prompts",
+    "Toy scores 0.8 / 0.3",
+    "Boat"
+  ],
+  "caption": "At inference, both encoders stay fixed. The invented similarities rank only the provided descriptions. Add a new class by encoding another phrase.",
+  "steps": [
+    2,
+    6,
+    3,
+    6
+  ],
+  "page": 2
+}

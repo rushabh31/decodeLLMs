@@ -1,4 +1,4 @@
-export default function learning(h){
+export default function learning(h,library=false){
  const {P,R,C,T,A,G,dot,arrow,vote,label,star,goldStar,robot,boat,wave,quilt,shell,bike,sheet,
    ink,pur,light,teal,coral,gold,blue,white,mint,lav,step,show,move,trace,pop}=h
  const o={}
@@ -42,7 +42,7 @@ export default function learning(h){
    quilt(329,38,pur,.72)+quilt(329,112,teal,.72)+
    trace(.65,.9,P('M124 74L293 38','none',pur,3))+
    trace(1.64,.9,P('M124 74L293 112','none','#00796e',7))+
-   pop(1.82,tag(217,37,81,'10%'))+pop(2.34,tag(217,111,81,'90%',gold))+
+   pop(1.82,tag(217,37,81,library?'10%':'1/3'))+pop(2.34,tag(217,111,81,library?'90%':'2/3',gold))+
    T(378,46,'A',22)+T(378,121,'B',22)+pop(3.24,vote(131,114))+pop(3.38,T(77,140,'B',22)),
    'Compare one example per class','Weight labels by similarity','The strongest vote goes to B']
  {

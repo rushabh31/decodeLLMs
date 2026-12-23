@@ -1,0 +1,23 @@
+{
+  "start": "Two children send weather reports using a flashlight. A long signal for every kind of weather would take all morning.",
+  "change": "Use 0 for clear and 10 for cloudy. Give the rare reports 110 and 111. As soon as the reader sees 0 at the start of a report, they can read “clear” and start the next report. No other report starts with 0.",
+  "idea": "Shannon asks how briefly a sender can describe a message, and how much information a noisy line can carry. A bit is one two-way choice, such as 0 or 1. Shorter codes for frequent reports can save bits.",
+  "question": "How would the reader split 100 into two complete reports?",
+  "answer": "They read 10 as cloudy, then 0 as clear. There is no code for 1 alone, so the reader must keep going until 10 is complete.",
+  "visual": [
+    "Read 100",
+    "10 means cloudy",
+    "0 means clear"
+  ],
+  "why": "Telegraph and radio lines can only carry so many signals a second, and some signals arrive changed. Shannon wanted to know how much useful information can get through.",
+  "finding": "Shannon showed how frequent messages can take less space and how to calculate a noisy line’s limit. In one paper example, a line sending 1,000 bits a second with a 1% chance of flipping each bit can carry about 919 bits of useful information per second with suitable coding.",
+  "limit": "That rate describes a long-run limit for the stated noise pattern. A short code or a different kind of noise changes what a receiver can recover.",
+  "evidence": "paper-3",
+  "cues": [
+    "Flip the middle bit. Read the new reports.",
+    "Count the bits used by the most common report.",
+    "Watch where each complete code breaks off.",
+    "Flip one copy, then two. Check the vote.",
+    "Raise the flip chance. Watch the capacity drop."
+  ]
+}

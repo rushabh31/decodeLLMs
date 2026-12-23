@@ -1,11 +1,11 @@
 export default {
   id:'meta-lstm',title:'Optimization as a Model for Few-Shot Learning',authors:'Sachin Ravi and Hugo Larochelle',
   source:'https://arquivo.pt/noFrame/replay/20251224102050id_/https://openreview.net/pdf?id=rJY0-Kcll',year:2017,
-  intro:'You have one jagged leaf and one smooth leaf with labels, plus an unmarked photo. Can an optimizer learn how much those two examples should change a classifier?',
+  intro:"Two labeled leaf photos teach the classifier how to adjust for a new pair of classes. A different photo then tells the authors whether their learned adjustment rule was useful.",
   sections:[
     {
-      heading:'Give the classifier just a few labeled leaves',
-      text:'A **learner** is the classifier that will label the unmarked leaf. An **optimizer** adjusts its weights. In this toy two-class task, one labeled example of each leaf type becomes the support set. A separate photo is the query. Instead of adapting the learner with a fixed recipe, Ravi and Larochelle train another network to decide how to update its weights.\nMove through the three panels in order. First the learner gets the answer “jagged” or “smooth” for each support photo. Next the optimizer uses those known answers to adjust the classification rule. Only then does a separate photo move through the adapted learner. A **few-shot episode** is this small task, with a handful of labeled examples and a query whose label is withheld during adaptation.',
+      heading:"Which photographs can adjust the classifier?",
+      text:"Set out one photo of each leaf with a label. These examples are the **support set**. Keep another photo as the **query**, the one we want to name after using the examples. The **classifier** is the program that sorts leaves into classes. Compare its guesses on the support photos with their labels. The update rule, or **optimizer**, adjusts the classifier’s learned numbers. Then ask for a prediction on the query photo without showing its answer. This little task is called an **episode**.",
       figure:{
         label: 'Stage in the leaf episode', min: 1, max: 3, step: 1, value: 2, h: 276,
         alt: 'A learned optimizer uses two labeled leaves to adapt a classifier, then the classifier reads an unmarked leaf.',
@@ -26,13 +26,13 @@ export default {
             +leaf(533,117,leafA,'#00796e')+(c?text(534,169,'Predict jagged',22,'#00796e'):'')
             +text(320,246,['Supply the labeled examples.','Use them to change the learner’s weights.','Use adapted weights to label a new leaf.'][v-1],23);
         },
-        readout: v => ['The support set gives the classifier one labeled example of each leaf type.','The trained optimizer uses support feedback to adapt the classifier.','The adapted classifier predicts the query label. No query answer enters adaptation.'][v-1],
-        note: 'Invented two-class episode. The paper evaluates five candidate classes per episode in miniImageNet.'
+        readout: v => ['The leaf sorter gets one labeled practice leaf of each type.','A learned rule adjusts the leaf sorter after it checks the practice leaves.','Now the adjusted sorter guesses the label of a fresh leaf. It sees the answer only when we check the guess.'][v-1],
+        note: "Invented two-way leaf episode. The miniImageNet evaluation uses five candidate classes per episode."
       }
     },
     {
-      heading:'Use the support mistakes to update a weight',
-      text:'Suppose the learner has one weight for the evidence from a jagged edge. Its starting weight is 0.8. An incorrect prediction on a labeled support photo produces a gradient of −0.6 for this weight. A gradient is the direction and rate of change of the error as a weight moves. An ordinary step of size 0.5 would subtract 0.5 × (−0.6), increasing the weight to 1.1.\nA weight tells the classifier how much to emphasize one piece of evidence. The negative gradient means raising the weight slightly should lower the loss on the given support example. The update subtracts that negative number times the step size, which turns the change into an addition. At a zero step the new weight stays 0.8. At full step size, subtracting the whole −0.6 makes the new weight 1.4.',
+      heading:"What does ordinary descent do with a support gradient?",
+      text:"Suppose the classifier gives the jagged-edge clue a multiplier of 0.8. From one labeled leaf, the slope of its error near this setting is −0.6. That slope, called a **gradient**, says a slightly larger multiplier should reduce the error. Subtract the step size times the gradient. At step size 0.5, subtracting 0.5 × (−0.6) adds 0.3, so the new multiplier is 1.1. At step size zero it stays 0.8 and at step size one it reaches 1.4.",
       figure:{
         label:'Ordinary step size (%)',min:0,max:100,step:5,value:50,h:202,
         alt:'A dot moves from the starting weight along the direction that reduces support error.',
@@ -43,12 +43,12 @@ export default {
             +g.text(320,170,'New weight '+(.8+.006*v).toFixed(2),25,'#00796e');
         },
         readout(v){return 'The ordinary update adds '+(.006*v).toFixed(2)+' to the old weight.';},
-        note:'Toy comparison using ordinary gradient descent to show where the learned update enters.'
+        note:"Invented fixed-rate comparison. The real update rule is learned."
       }
     },
     {
-      heading:'Learn how much to keep and how far to move',
-      text:'The authors put the learner’s weight into the memory of an adapted long short-term memory network, or **LSTM**. One learned gate scales how much of the old weight survives. Another scales the new gradient. If the first gate keeps 75% of the old 0.8, it keeps 0.6. If the second gate is 0.5, subtracting half the gradient adds 0.3. The new weight is 0.9. Vary the retention to see when it is larger or smaller than the old weight.\nUse the two bars to separate the operations. At 50% retention, the purple part is 0.8 × .5 = .4. The green part still adds .3, giving .7 overall. This can make the total smaller than the old weight even when the gradient contribution is positive. A gate is a learned multiplier that controls how much a quantity passes through, so the two gates can favor preservation and learning to different degrees.',
+      heading:"Why can a helpful gradient still lower the weight?",
+      text:"Store the leaf sorter’s old multiplier in the memory of a program called a long short-term memory network, abbreviated **LSTM**. The retention gate scales the old weight and the input gate scales the negative gradient. At 75% retention, 0.8 × 0.75 = 0.6. At input gate 0.5 the gradient contributes +0.3. The new weight is 0.9. Lower retention to 50% and the old weight brings only 0.4, so the combined coefficient falls to 0.7 despite the positive correction.",
       figure:{
         label:'Old weight retained (%)',min:0,max:100,step:5,value:75,h:223,
         alt:'Two stacked components show the retained old weight and the constant gradient contribution.',
@@ -59,13 +59,13 @@ export default {
             +g.text(157,204,'Keep '+old.toFixed(2),23,'#6746ce')+g.text(479,204,'Gradient adds 0.30',23,'#00796e');
         },
         readout(v){return 'New learner weight: '+(.8*v/100+.3).toFixed(2)+'.';},
-        note:'Invented gates and gradients. In the meta-learner, the gates respond to the task’s loss, gradient and recurrent state.'
+        note:"Invented loss gradient and gate values. The learned gates receive loss, gradient and recurrent information."
       },
-      aside:{title:'How the LSTM stores the learner',formula:'θₜ = fₜ ⊙ θₜ₋₁ − iₜ ⊙ ∇Lₜ',body:'The forget gate f scales the previous weights and the input gate i scales the gradient. The multiplication is coordinate by coordinate. The learner reads the next weights back from the cell state. When retention is one and the input gate is a fixed step size, this reduces to a gradient-descent update.',ref:'Meta-learner LSTM'}
+      aside:{title:'How the LSTM stores the learner',formula:'θₜ = fₜ ⊙ θₜ₋₁ − iₜ ⊙ ∇Lₜ',body:"The previous cell state is the learner’s weight row. The forget gate f multiplies that row coordinatewise. The input gate i multiplies the negative gradient coordinatewise. With full retention and constant i the expression reduces to gradient descent.",ref:'Meta-learner LSTM'}
     },
     {
-      heading:'Grade the rule on a different photograph',
-      text:'During training, the optimizer starts each practice episode with a learned set of classifier weights. It adapts using the support examples. Then it makes predictions on separate query images of the same classes. The outer loss on those fresh images trains both the update rule and the starting weights. A rule that simply drives the support error down can still do poorly when the same species is photographed in different light.\nImagine a practice episode with a support leaf under an unusually bright lamp. A rule that learns only the lamp color could classify that support photo correctly but struggle on a jagged query leaf in shadow. Using a held-out query result gives the meta-learner a way to favor steps that transfer within the task. During testing the answer to that query is hidden from the optimizer, so it cannot repair the model by reading the correct label.',
+      heading:"How does a fresh leaf train the optimizer?",
+      text:"Start a practice episode at the learned initial weights. Adapt with the support leaves, then grade an independent query leaf. Suppose the bright lamp in one support photo accidentally predicts “jagged.” A large update tied to that lamp might fit the support labels and fail on a jagged leaf in shade. The query loss can train both the rule and the initial weights to avoid such updates.\nIn a test episode the query’s correct label is unavailable to the optimizer. It only sees support labels.",
       figure:{
         label:'Episode stage',min:1,max:3,step:1,value:2,h:213,
         alt:'Follow an episode from labeled support to adaptation and a separate query loss.',
@@ -79,12 +79,12 @@ export default {
           return svg+g.text(320,190,v===3?'Query loss trains the shared rule':'Learner weights stay local to the episode',22);
         },
         readout(v){return ['Start with the learned initialization.','Use support losses and gradients to adapt.','Compare query predictions with their held-out labels.'][v-1];},
-        note:'Original episode schematic. At evaluation only the learner adapts on the new support photos, while the update rule is frozen.'
+        note:"Toy training and evaluation episode roles. In a new task the classifier adapts and the shared update rule remains fixed."
       }
     },
     {
-      heading:'Compare one label and five labels per class',
-      text:'On five-way miniImageNet tasks, the meta-learner LSTM achieved 43.44% accuracy with one example per class and 60.60% with five. In each episode the unmarked query must be assigned to one of five supplied classes. The change reflects how the method was evaluated at these two support sizes. It does not mean that any five labeled pictures would guarantee a correct prediction.\nA five-way task has five candidate labels. One-shot means one supplied example per label, totaling five support photos. Five-shot provides 25. The difference between 60.60% and 43.44% is 17.16 percentage points under the reported setup, averaged over tasks. The stronger result tells us how the five-shot condition did under its training and update settings. It does not isolate how many extra photos alone were responsible for the gain.',
+      heading:"What did one and five shots measure?",
+      text:"In five-way miniImageNet tasks, Table 1 reports 43.44% one-shot accuracy and 60.60% five-shot accuracy for the meta-learner LSTM. Support sets contain five photos versus 25. The 17.16-point gain compares the full trained setups for these support sizes. It includes their adaptation schedules and how the update rule was trained.\nEach model is evaluated on held-out classes with separate queries. More test support photos can give a better learning signal, while this comparison does not isolate extra photos from the rest of the training configuration.",
       figure:{
         label:'Support-size setting',min:1,max:2,step:1,value:2,h:185,
         alt:'A measured accuracy bar switches between one-shot and five-shot miniImageNet evaluation.',
@@ -95,10 +95,10 @@ export default {
             +g.text(320,155,v===1?'One support photo per class':'Five support photos per class',23);
         },
         readout(v){return v===1?'One-shot accuracy: 43.44%.':'Five-shot accuracy: 60.60%.';},
-        note:'Reported optimizer-based learner accuracy from Table 1. Five test classes are sampled per episode.'
+        note:"Reported Table 1 test accuracy. Every episode supplies five candidate class labels."
       }
     }
   ],
-  takeaway:'The meta-learner learns which parts of the classifier to preserve and how much to change from a few labeled examples.',
-  check:{question:'A new five-way episode gives you unfamiliar leaf categories with labeled examples. Do you train the optimizer again on these photos, or use it to adapt the classifier?',answer:'Use the trained optimizer to adapt a fresh classifier from the learned starting weights. The new support examples change that episode’s classifier weights while the shared optimizer remains fixed.\nInitialize the learner freshly, compute loss from each supplied support label, and let the trained recurrent rule produce the weight changes. Use those adapted weights to predict the query without using its answer. Updating the shared optimizer on these examples would turn this into another meta-training procedure and change what evidence is available during testing.'}
+  takeaway:"A learned update rule decides how much of a classifier’s old settings to keep and how far to move them. Labeled practice photos drive the changes, then fresh photos check whether they helped.",
+  check:{question:"A new five-way episode has unfamiliar leaf classes. Does the test use its support labels to train the optimizer, or to change only the learner’s weights?",answer:"Make a fresh learner copy from the learned initialization and adapt it with gradients from the new support labels. The shared optimizer uses its existing gates to produce changes. The adapted learner predicts the query before seeing its label."}
 };

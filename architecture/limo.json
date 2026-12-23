@@ -1,0 +1,24 @@
+{
+  "title": "How does a hard question make it into the 800?",
+  "kind": "chain",
+  "labels": [
+    "Candidate problem",
+    "Four short tries",
+    "32 stronger tries",
+    "Rank one trace"
+  ],
+  "details": [
+    "Choose construction",
+    "0 correct → keep",
+    "1–3 correct → keep",
+    "Top 800 prompt pairs"
+  ],
+  "caption": "The invented geometry question passes both relative difficulty filters. LIMO then ranks a candidate explanation for each retained problem before final selection.",
+  "steps": [
+    1,
+    4,
+    4,
+    "paper-2"
+  ],
+  "page": 4
+}

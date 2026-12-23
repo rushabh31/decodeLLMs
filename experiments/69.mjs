@@ -1,10 +1,10 @@
 export default {
-  heading:'Try filling a gap with the suffix visible',
-  text:"Reveal the formatted prompt for an invented StarCoder infill example. The prefix starts a key-cleaning function. The suffix returns clean_key. Only the generated middle should become new source code.\nRead the left panel as model input and the right panel as the original file. After revealing the suffix, predict which name the generated assignment must define. The middle marker tells the model what kind of source to produce next.",
+  heading:"Which name must the missing assignment create?",
+  text:"The line above the blank introduces the job. The line below says “return clean_key.” Reveal each clue. Which name does the missing instruction need to create?",
   figure:{
     label:'Prompt pieces shown',min:1,max:4,step:1,value:2,h:252,
-    alt:'Marked prompt rows are revealed in model reading order, then an arrow places the new assignment into the file gap.',
-    note:'This demonstrates prefix-suffix-middle formatting. The paper also presents other formatting orders and ordinary continuation.',
+    alt:"The prompt puts the unchanged suffix before the marker that starts middle generation.",
+    note:"The lines here are made up. The writer sees the code on both sides of the gap.",
     draw(v,g){
       const pieces=['def clean(key):','return clean_key','clean_key = key.strip()'];
       const labels=['PREFIX','SUFFIX','MIDDLE'];
@@ -24,5 +24,5 @@ export default {
       return ['The prefix describes the function and its input.','The suffix is already available. It names the variable the missing code should assign.','The model proposes a middle that defines clean_key.','Insert only the middle between the function header and the existing return.'][v-1];
     }
   },
-  after:"The language model generates its answer after seeing the suffix in the prompt. Inserting that answer into the file restores ordinary source order.\nThe last arrow represents an editor operation. If you instead pasted the prompt marker and the whole suffix into the gap, the existing return would be duplicated. The prompt’s order is a convention for reading and prediction."
+  after:"“Return clean_key” means “give back the value named clean_key.” The missing line has to create that name first. The line above alone may never mention it."
 };

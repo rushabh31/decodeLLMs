@@ -20,7 +20,7 @@ Use the guide’s own examples, artwork and palette. Keep numbers simple and ide
 4. Use `step(n, art)` for one stage and `show(n, art)` to keep a change visible. Stages start at 1. Use `pop(t, art)`, `trace(t, duration, path)` and `move(t, duration, dx, dy, art)` for individual actions. Times are absolute seconds from playback start. Translate an object to show where it goes or trace the connection a reader should follow.
 5. Run `npm run build` then `python3 qa/previews.py`. Inspect the animation at phone and desktop widths in both themes. Verify the title, guide link and bookmark remain usable and that the final state holds. Check re-entry, keyboard focus, Escape, the touch preview button and reduced motion.
 
-The build produces one versioned SVG per guide. The client loads the selected drawing on demand, reuses it on repeat visits to that tile and plays one preview at a time. Captions are also available as the link’s accessible description.
+The build writes the library poster as `<id>.svg`, the title animation as `<id>.preview.svg` and the separate brand kit diagram as `<id>.map.svg`. [The preview registry](../src/previews/index.mjs) keeps the original library cards separate from the everyday figures inside guides. Existing collection cards use [their saved labels and captions](../src/previews/library.json). When editing a lesson, preserve the library artwork, caption timing and poster. The client loads the selected drawing on demand, reuses it on repeat visits to that tile and plays one preview at a time. Captions are also available as the link’s accessible description.
 
 ## Mobile playback
 
@@ -30,7 +30,7 @@ Keep the guide link and the stop or replay button separate. Test a quick swipe, 
 
 ## Turn the preview into an everyday example
 
-Before **Try it yourself**, give the reader one last chance to follow the idea from start to finish. The library tile introduces the picture. The guide lets readers inspect it one step at a time. Use the same objects and values in both places.
+Before **Try it yourself**, give the reader one last chance to follow the idea from start to finish. The library tile introduces the picture. The guide lets readers inspect it one step at a time. Keep all objects and values consistent within each sequence. A guide may use a longer example with different numbers. Explain its assumptions on the page.
 
 Add an entry under the guide ID in `src/everyday.mjs`. Its three strings have distinct jobs.
 
@@ -42,7 +42,9 @@ Keep the whole story visible and readable without motion. The question appears i
 
 ### Playback inside the guide
 
-Use the shared reader in `src/reader.js`. It plays the same SVG once when at least 60% of the drawing is visible below the header. Each caption gets three seconds. Finish the visual change within the first 2.2 seconds and hold the result for the remaining 0.8 seconds. Keep the caption and numbered step in sync. Leave the third drawing visible when playback ends.
+Use the shared reader in `src/reader.js`. It plays the guide’s SVG once when at least 60% of the drawing is visible below the header. Each caption gets three seconds. Finish the visual change within the first 2.2 seconds and hold the result for the remaining 0.8 seconds. Keep the caption and numbered step in sync. Leave the third drawing visible when playback ends.
+
+When a direct link jumps to a figure, the browser can report several visibility changes together. Use the last observation to decide whether to play. This applies to both everyday examples and the main illustrations.
 
 Pause holds the current frame. Resume continues from it, and Replay starts at step one. A numbered step holds its finished drawing until the reader chooses another action. Scrolling away or hiding the tab freezes playback. A deliberate pause must survive scrolling back. Respect reduced motion and the guide's motion setting. Keep the native step controls usable without JavaScript and show the final drawing in print.
 

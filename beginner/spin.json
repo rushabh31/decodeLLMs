@@ -1,0 +1,22 @@
+{
+  "why": "Good example answers are expensive to write again for every round of training. SPIN asks if a model’s latest mistakes can make the same good examples more useful.",
+  "start": "A librarian has saved a clear guide to borrowing an ebook. Your first draft leaves out the library card. Your second includes it but says books expire after seven days instead of fourteen.",
+  "change": "Put the first draft next to the saved guide and circle the missing card. Then compare the second draft against the same guide. The easier mistake is gone, and the unchanged guide still helps you find the next one.",
+  "idea": "SPIN uses fresh replies from the current model as rivals for a saved good example. The paper calls that repeated practice self-play. As the model improves, it generates different alternatives to compare with the same reference answer.",
+  "question": "Does the librarian need to write a new good example every time your draft changes?",
+  "answer": "No. The saved guide still contains the card and the loan period. A fresh draft creates a new comparison.",
+  "visual": [
+    "Read the ebook guide",
+    "Draft misses the card",
+    "New draft says 7 days"
+  ],
+  "finding": "The authors had the current model generate rivals for saved demonstrations and trained the next version to favor the demonstrations. Across six tests, the reported average rose from 58.14 to 63.16 by the third round.",
+  "limit": "Individual tests did not all improve. The general knowledge score in the report fell slightly, and the method still needs good saved examples to compare with.",
+  "evidence": "paper-3",
+  "cues": [
+    "Find the example kept for later rounds.",
+    "Compare the saved reply with the fresh one.",
+    "Which model supplies the next rivals?",
+    "Watch the lead shrink as the old model gains."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "why": "A solution can land on the right number by accident. This study asks whether checking each step makes it easier to choose a sound solution.",
+  "start": "Two pupils solve a sticker problem and both write seven in the answer box. One gets both steps right. The other says three packs of four stickers contain thirteen.",
+  "change": "First check the multiplication: three times four is twelve. Then subtract five and get seven. Now read the other pupil’s line, ‘13 minus 5 equals 7.’ The final answer agrees, though both written steps have mistakes.",
+  "idea": "The researchers teach a model to check a solution line by line. A system that scores intermediate work is called a process reward model. It can help pick a good solution when the final number alone hides what happened.",
+  "question": "If both answer boxes say seven, can an answer-box check tell which pupil multiplied correctly?",
+  "answer": "No. It only sees the final number. You need to read the multiplication line to distinguish them.",
+  "visual": [
+    "Both answers say 7",
+    "3 × 4 gives 12",
+    "Find the wrong step"
+  ],
+  "finding": "The authors trained one grader on each step and another on the final answer. Among 1,860 attempts per problem, the step grader selected a correct solution for 78.2% of the paper’s math subset, compared with 72.4% for the final-answer grader.",
+  "limit": "The step labels cost human work to collect. The tested grader could still miss an error, especially on problems unlike the ones it had practiced.",
+  "evidence": "paper-3",
+  "cues": [
+    "Compare the boxes for valid and lucky working.",
+    "Check the multiplication before subtracting.",
+    "How do the step scores become one score?",
+    "Lower the first step and watch the total."
+  ]
+}

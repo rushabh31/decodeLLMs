@@ -4,15 +4,15 @@ export default {
   authors:'Jean-Baptiste Alayrac et al.',
   source:'https://arxiv.org/abs/2204.14198v1',
   year:2022,
-  intro:'Show a model a leaf photo with “rounded,” then a pointed leaf with “pointed.” Can it follow the same answer format for a new leaf without changing its weights?',
+  intro:"The first two leaf cards show what to look for. The last photo supplies the leaf we still need to describe. Follow the pictures and words as they reach Flamingo.",
   sections:[
     {
-      heading:'Give examples inside the question',
-      text:"Show two answered cards, then a new photo with only the question. A **shot** is one worked example. A two-shot prompt tells the model what to inspect and shows the desired answer format. Flamingo reads photos and words in the order they appear, then generates the missing response. The prompt changes between tasks while the trained weights stay fixed.\nAn example connects the type of task with the kind of answer you want. In the leaf cards, a photo and question followed by “rounded” teach the format as well as what to examine. If both demonstrations answer with a single shape word, a similarly short response is natural on the final card.\n\nThe last photo has no answer attached. The model uses the earlier pattern to continue the sequence. This is **in-context learning**, where the examples are part of the current prompt rather than an additional round of weight updates.",
+      heading:"What does a worked card demonstrate?",
+      text:"Show a leaf and ask about its shape. Supply “rounded” on a completed card. Give another answered card, then put a new photo and question at the end without an answer. Each completed card is one **shot**. The completed cards can show both what detail matters and how short the answer should be. Flamingo continues the text after the last question. Its learned numbers stay fixed as the examples change.",
       figure:{
         h:245,label:'Worked cards to reveal',min:0,max:2,step:1,value:2,
         alt:'Two possible demonstration leaf cards sit before a new, unanswered leaf question.',
-        note:'Constructed example of the visual question-answering format in Figure 8. It does not report a model prediction.',
+        note:"Invented few-shot recognition prompt after Figure 8. The final leaf is new and has no answer attached.",
         draw(v,g){
           const {text,rect,path}=g;
           let out=text(320,32,'What shape is the leaf?',25);
@@ -20,23 +20,23 @@ export default {
             const show=i<v||i===2,c=i===2?'#6141c8':'#00796e';
             out+=rect(x-78,61,156,132,show?'#ecf7f1':'#f2eff7',9,c,show?2:0);
             if(show){
-              out+=path(i===0?'M76 138 Q73 93 124 97 Q170 107 119 145 Q94 155 76 138Z':'M'+(x-39)+' 143 Q'+(x-30)+' 100 '+(x+38)+' 83 Q'+(x+31)+' 143 '+(x-39)+' 143Z',c,2,'#c8f2e6')+
+              out+=path(['M76 138 Q73 93 124 97 Q170 107 119 145 Q94 155 76 138Z','M281 143 Q290 100 358 83 Q351 143 281 143Z','M485 138 Q515 99 536 89 L578 98 Q556 110 550 122 Q528 155 485 138Z'][i],c,2,'#c8f2e6')+
                 path('M'+(x-34)+' 145 Q'+x+' 127 '+(x+24)+' 103',c,2);
             }
             out+=text(x,178,show?[ 'Rounded','Pointed','Answer: …'][i]:'Hidden example',21,c);
           });
           return out+text(525,224,'New photo',22,'#6141c8');
         },
-        readout(v){return v+' answered cards precede the unanswered leaf question.';}
+        readout(v){return v===1?'One answered card precedes the unanswered leaf question.':v+' answered cards precede the unanswered leaf question.';}
       }
     },
     {
-      heading:'Compress the leaf photo into 64 visual tokens',
-      text:"A frozen image encoder turns a photo into a grid of feature vectors. A video produces one grid per sampled frame. Flamingo uses a **Perceiver Resampler** to turn all of an image’s or video’s features into a fixed set of 64 visual tokens. A learned set of 64 queries gathers information from the grid. Those outputs are the information about this photo that the language model can read.\nA visual token is a list of learned features that can carry information about a region or combination of regions. One leaf photo can have many such input locations. Adding frames from a clip multiplies the available visual locations before the resampler.\n\nUse the frame control and follow where the square grid grows. The 64 outputs stay the same in number. Their contents can change as the resampler attends to different areas and times. An unusually brief motion can still disappear if no sampled frame shows it.",
+      heading:"Why do extra frames still give 64 rows?",
+      text:"The picture-reading part turns each photo or chosen frame of a video into a grid of visual clues. The next part, which the authors call a **Perceiver Resampler**, uses 64 learned requests for clues and returns exactly 64 rows of numbers for the image or clip. With more frames there is more information to gather, and the output still contains 64 rows.\nThe paper samples one frame each second from a video. A motion that happens entirely between those snapshots might never get into the visual evidence.",
       figure:{
         h:227,label:'Visual input frames',min:1,max:4,step:1,value:2,
         alt:'Increasing the number of sample frames makes more visual grids but leaves 64 output tokens.',
-        note:'Toy frames and grid sizes, based on Figure 4. The displayed visual token count of 64 is the paper’s setting.',
+        note:"Illustrative frames and feature maps. The 64-token count is Flamingo’s actual setting.",
         draw(v,g){
           const {text,rect,path,arrow}=g;
           let out=text(142,32,'Frame features',24)+text(483,32,'Visual tokens',24);
@@ -48,17 +48,17 @@ export default {
           for(let k=0;k<64;k++)out+=rect(403+k%8*20,57+Math.floor(k/8)*15,15,11,'#e6ddff',3);
           return out+text(481,210,'Always 64 per input',22,'#6141c8');
         },
-        readout(v){return 'This input has '+v+' frame'+(v===1?'':'s')+' and still produces 64 visual tokens.';}
+        readout(v){return 'This input has '+v+' frame'+(v===1?'':'s')+' and still produces 64 rows of picture clues.';}
       },
-      after:'The model samples a video at one frame per second before processing it. This can preserve a slow movement but miss an event between frames.'
+      after:"The number of rows stays fixed. Their numbers can still describe a different part of the picture or a change across frames."
     },
     {
-      heading:'Open a route from vision to language',
-      text:"Flamingo starts from a pretrained language model that already knows how to form an answer. During multimodal pre-training the vision and language backbones stay frozen. Newly inserted **cross-attention** layers let text positions query visual tokens. A learned gate multiplies the new response before it is added to the existing text state. At zero, it leaves that text state exactly as it was.\nFreeze means hold the existing learned numbers fixed during training. Flamingo can learn to add a useful visual correction without overwriting the language model’s previous ability to generate text.\n\nUse a gain of zero and notice that the added contribution is zero even if the picture representation itself is populated. A larger gain lets the new route influence the text state. For example, the language model may know the words pointed and rounded, and the visual route supplies evidence that favors one of them for the current leaf.",
+      heading:"How can an image nudge the text state?",
+      text:"Keep the text-writing program’s original settings fixed. Between its stages, let the current word’s row ask for clues from the picture’s rows. This mixing across two sets of information is **cross-attention**. A learned multiplier, or gate, scales the resulting residual before adding it to the text. In the toy, the text number is 2 and the response from vision is 4. At gain 0, the sum stays 2. At gain 0.5, it reaches 4. At negative gain, the correction subtracts.\nThe paper initializes this gate to zero. The newly added route can learn to alter the text model while the pretrained language and vision backbones stay fixed.",
       figure:{
         h:269,label:'Toy gate gain (%)',min:-100,max:100,step:10,value:50,
         alt:'An existing text value of 2 receives a gated visual update of 4, changing the sum as gain moves.',
-        note:'Toy scalar addition that isolates a residual gate in Figure 5. The real network uses tanh of a learned parameter and adds a vector.',
+        note:"Toy scalar gain and addition for Figure 5. Actual residuals are vectors, and tanh just approaches the displayed ±100% endpoints.",
         draw(v,g){
           const {text,rect,arrow,line,circle}=g,n=2+4*v/100,x=320+1.94*v;
           return text(95,32,'Text state',23)+text(316,32,'Visual update',23)+text(535,32,'Combined',23)+
@@ -71,15 +71,15 @@ export default {
         },
         readout(v){return 'Text 2 plus a gated update of '+(4*v/100).toFixed(1)+' gives '+(2+4*v/100).toFixed(1)+'.';}
       },
-      aside:{title:'Which weights learn?',formula:'new state = state + tanh(α) × update',body:'The gate starts with α = 0. Flamingo learns the resampler and inserted visual-conditioning layers, including gates, while the pretrained vision and language backbones stay frozen for the main multimodal training phase.',ref:'§3.1.2 · Figure 5, PDF p. 12'}
+      aside:{title:'Which weights learn?',formula:'new state = state + tanh(α) × update',body:"The gain is tanh(α), so α = 0 makes the initial residual zero. The training updates the resampler and inserted conditioning modules, including their gates.",ref:'§3.1.2 · Figure 5, PDF p. 12'}
     },
     {
-      heading:'Follow the last photo while keeping the earlier words',
-      text:"At the final leaf question, the cross-attention layer can directly read the new photo’s visual tokens. Earlier text still provides context through the language model’s self-attention. Earlier images may affect that text’s representations, so their information can reach later tokens indirectly. The mask prevents text from looking ahead to future photos.\nCompare asking “what shape was the earlier example?” before and after adding the new leaf. The permitted visual tokens change when a new image enters. A later turn can still use the example’s answered text, and that earlier text state may reflect evidence from its own photo.\n\nA **mask** specifies which positions a layer is allowed to read. Here it gives the most recent image a direct route and excludes both other images at that link and future images the prompt has not reached.",
+      heading:"Which leaf can the final question directly read?",
+      text:"At the third card, the newest photo supplies the visual tokens to cross-attention. The final question can still see earlier words through the text reader’s left-to-right self-attention. Earlier images can influence answer words and hidden text representations at their own points in the prompt, and later text can read those earlier states.\nMove the question back to before the most recent photo. The permitted visual input changes. Before the first visual, there are no earlier image tokens to read.",
       figure:{
         h:240,label:'Question position',min:1,max:3,step:1,value:3,
         alt:'A selected question links only to its most recent preceding leaf photo, while earlier text remains on the language route.',
-        note:'Toy text positions based on Figure 6. In a text segment before any photo, the mask provides no direct visual input.',
+        note:"Toy interleaved positions for Figure 6. At a text position, direct cross-attention sees only the most recent preceding visual.",
         draw(v,g){
           const {text,rect,path,arrow,line}=g;let out=text(320,32,'Which photo can this text position see?',24);
           const labels=['Example A','Example B','New photo'],xs=[116,320,524];
@@ -91,16 +91,16 @@ export default {
           });
           return out+text(320,227,'Past text can still carry earlier clues',21);
         },
-        readout(v){return 'Question '+v+' directly cross-attends to '+['example photo A','example photo B','the new photo'][v-1]+'.';}
+        readout(v){return 'Question '+v+' looks directly at clues from '+['example photo A','example photo B','the new photo'][v-1]+'.';}
       }
     },
     {
-      heading:'Generate an answer or compare fixed options',
-      text:"The model was trained to predict the next text token from prior text and visuals. On a new task it can generate an answer up to an end marker. If the task offers a fixed list, the paper instead appends one candidate answer at a time and compares their sequence log-likelihoods. If “pointed” scores −0.5 and “rounded” scores −1.3, “pointed” wins because a less negative log-likelihood is higher.\nA likelihood estimates how strongly the model predicts an answer sequence in context. Add log probabilities for successive tokens to score a complete answer without multiplying many small numbers directly. That makes a less negative score the larger one when both come from the same prompt.\n\nGenerating freely gives the model opportunities to add words the choices never mention. With a fixed list you can compare the named outputs directly. The alternatives must still cover the correct response for this rule to find it.",
+      heading:"Can we score two fixed labels?",
+      text:"Flamingo can produce an answer one token at a time or score a short list of complete candidates. In the toy, append “pointed” and sum its conditional log probabilities to score −0.5. Append “rounded” separately and get −1.3. The higher score is −0.5, so the fixed-choice rule returns “pointed.”\nGenerating freely could introduce another shape word. Fixed scoring reaches only those choices that the user supplies.",
       figure:{
         h:217,label:'Answering mode',min:1,max:2,step:1,value:2,
         alt:'The same leaf question can yield a generated answer or a ranking of two candidate answers.',
-        note:'Toy answer and likelihoods. The drawing represents the two evaluation routes in §3.3, not a run of Flamingo.',
+        note:"Invented answers and log scores showing the two evaluation procedures in §3.3.",
         draw(v,g){
           const {text,rect,arrow}=g;
           let out=text(320,32,'Question: What shape is the new leaf?',24)+arrow(321,47,321,75,'#6141c8',3);
@@ -113,12 +113,12 @@ export default {
       }
     },
     {
-      heading:'More examples can help, but the task still matters',
-      text:"Table 3 reports the same 80-billion-parameter model at different shot counts. On OK-VQA, which asks questions that often need world knowledge, it scores 50.6 with no visual demonstrations, 57.4 with four and 57.8 with 32. On VQAv2 it rises from 56.3 to 67.6 across the same settings, still below the cited task-fine-tuned result of 80.2.\nA demonstration can teach both a skill and a response convention. Extra cards can help when the task needs a particular format and the examples represent the new cases well. Their visual tokens and text also take up room. An unhelpful example can distract from the task or replace context that matters more.\n\nRead the two reported task rows separately. The same model and shot count do not make those datasets interchangeable. They ask different questions and their task-trained references use a different source of supervision.",
+      heading:"What did adding demonstrations buy?",
+      text:"For Flamingo 80B on OK-VQA, Table 3 moves from 50.6 at zero examples to 57.4 at four and 57.8 at 32. On VQAv2 the same model rises from 56.3 to 67.6 from zero to 32 shots, still below the cited task-tuned 80.2. These rows ask different questions. Extra demonstrations can show a useful format and examples, and they take up prompt context.\nThe zero-shot experiment uses a text-only formatting convention instead of visual demonstrations. The benchmark rates evaluate many questions without telling us whether any particular leaf answer is grounded.",
       figure:{
         h:218,label:'Shot setting',min:1,max:3,step:1,value:2,
         alt:'Two exact score bars update as the number of examples changes from zero to four to thirty-two.',
-        note:'Table 3 for the 80B model. Bars compare the same model without task fine-tuning. Zero-shot follows the paper’s text-only formatting convention.',
+        note:"Reported Table 3 results for the same 80B model. No version has task-specific weight updates for these shot settings.",
         draw(v,g){
           const {text,rect}=g;const [shots,a,b]=[[0,50.6,56.3],[4,57.4,63.1],[32,57.8,67.6]][v-1];
           return text(320,32,shots+' visual demonstrations',25)+text(128,94,'OK-VQA',21,'#00796e',650,'end')+rect(148,69,a*5.7,30,'#00796e',5)+text(160+a*5.7,93,a.toFixed(1),22,'#00796e',700,'start')+
@@ -126,9 +126,9 @@ export default {
         },
         readout(v){return ['Zero visual demonstrations: OK-VQA 50.6 and VQAv2 56.3.','Four examples: OK-VQA 57.4 and VQAv2 63.1.','Thirty-two examples: OK-VQA 57.8 and VQAv2 67.6.'][v-1];}
       },
-      after:'A plausible reply can still name details that are absent. The benchmarks measure performance on collections of questions, not whether a generated answer about one leaf is grounded.'
+      after:"A convincing answer can still name a detail the photograph does not show."
     }
   ],
-  takeaway:'Flamingo adds a learned route from a photo or video into a frozen language model, then uses worked examples in the prompt to shape its answer.',
-  check:{question:'The prompt shows a circular leaf, then a new pointed leaf and asks, “What shape is this?” Which image can the final question directly cross-attend to?',answer:"It directly reads the pointed leaf because that is the latest image before the question. The earlier example can still inform the answer through the text representations.\nThe earlier card can still teach that “circular” is a valid style of answer through its words. The last leaf supplies the visual evidence for the new answer, so its pointed edge can matter even though the earlier demonstration had a different shape."}
+  takeaway:"Flamingo turns pictures into a fixed number of rows of clues. While writing text, it combines clues from the most recent picture with clues carried by the earlier words.",
+  check:{question:"The first example shows a circular leaf, the next shows a pointed one. After the second photo, what can the question see directly? How could the first photo still shape the answer?",answer:"The directly eligible visual tokens come from the pointed leaf, the most recent image. The first card can still influence the earlier text states, which later text reads through self-attention. The visual mask lets each new question use its own last photo while retaining those prior textual clues."}
 };

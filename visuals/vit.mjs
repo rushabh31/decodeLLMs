@@ -2,7 +2,7 @@ export default [
   {
     section:1,refs:[['1',3]],label:'Vision Transformer stage',min:1,max:4,step:1,value:1,h:240,
     alt:'A gridded bird scene becomes patch tokens, enters the encoder with a class token, and yields a bird label.',
-    note:'Figure 1, with a teaching bird scene and compressed encoder block. The highlighted stage follows the same patch through the model.',
+    note:"Figure 1 compressed around the invented bird. Follow one patch vector into an encoder block and then inspect which output the classifier uses.",
     draw(v,g){
       const {text,rect,line,circle,path,arrow}=g;
       const labels=['Patch grid','Token sequence','Encoder','Prediction'];
@@ -23,7 +23,7 @@ export default [
   {
     section:2,refs:[['12',19]],label:'Input resolution',min:1,max:3,step:1,value:2,h:353,
     alt:'Increasing input image resolution expands the patch grid and its pairwise attention map.',
-    note:'Exact patch counts for 16-pixel patches. Figure 12 separately benchmarks real runtime and the largest batch that fits. Its ViTs ran at similar speed to comparable ResNets and fit larger per-core batches. Counts here do not estimate that measured runtime.',
+    note:"Paper’s patch-size rule traced across resolutions. Class-token count stays at one. Position embeddings are interpolated on the old two-dimensional patch grid.",
     draw(v,g){
       const {text,rect,line,arrow}=g;
       const n=[14,24,32][v-1],px=n*16;
@@ -42,7 +42,7 @@ export default [
   {
     section:3,refs:[['3',7],['4',7]],label:'Pre-training data scale',min:1,max:3,step:1,value:2,h:252,
     alt:'Exact ViT-Base and ViT-Large ImageNet transfer accuracies are paired with a schematic few-shot curve comparison.',
-    note:'Figure 3’s transfer task uses the numerical values supplied in Table 5. The few-shot branch summarizes Figure 4 qualitatively; curve heights and crossing positions are schematic.',
+    note:"Figure 3 uses the Table 5 numbers for transfer after fine-tuning. Figure 4’s few-shot view sketches the trend with fixed features and a fitted linear classifier.",
     draw(v,g){
       const {text,rect,line,path,circle}=g;
       const [dataset,b,l]=[['ImageNet',77.91,76.53],['ImageNet-21k',83.97,85.15],['JFT-300M',84.15,87.12]][v-1];
@@ -60,7 +60,7 @@ export default [
   {
     section:3,refs:[['8',16]],label:'Scaling choice',min:1,max:4,step:1,value:1,h:230,
     alt:'A schematic plot highlights reported few-shot trends for depth, patch size, width and increasing all dimensions.',
-    note:'Figure 8, trend schematic. Eight layers, hidden width 1,024, MLP width 2,048 and 32-pixel patches define the common starting point. Curves indicate qualitative trends.',
+    note:"Figure 8’s qualitative comparisons use a common start of eight layers, width 1,024, MLP width 2,048 and 32-pixel patches. Change one scaling choice and see the trend.",
     draw(v,g){
       const {text,line,path,circle}=g;
       const curves=[
@@ -78,7 +78,7 @@ export default [
   {
     section:4,refs:[['2',6]],label:'VTAB group',min:1,max:3,step:1,value:3,h:235,
     alt:'Three bars compare Vision Transformer variants on the chosen group of VTAB tasks.',
-    note:'Figure 2, using group averages recomputed from the rounded per-task results in Table 9. Minor differences from plotted averages are possible.',
+    note:"Group averages recomputed from rounded Table 9 results after Figure 2. Rounding may account for small differences from the published plot.",
     draw(v,g){
       const {text,rect}=g;
       const groups=[
@@ -99,7 +99,7 @@ export default [
   {
     section:4,refs:[['5',7],['13',20]],label:'Efficiency comparison',min:1,max:3,step:1,value:1,h:243,
     alt:'Schematic model frontier plots contrast total pre-training compute, axial compute, and measured inference speed.',
-    note:'Figures 5 and 13. These frontier shapes encode the qualitative comparisons. The horizontal scales and plotted heights are schematic.',
+    note:"Schematic Figures 5 and 13 frontiers. Compare which model reaches a certain height with less compute, within each experiment.",
     draw(v,g){
       const {text,line,path}=g;
       const curves=[
@@ -117,7 +117,7 @@ export default [
   {
     section:5,refs:[['6',8],['14',21]],label:'Attention map example',min:1,max:3,step:1,value:1,h:239,
     alt:'A heat map over an original illustration moves its strongest region with the pictured object.',
-    note:'Figures 6 and 14, teaching schematics of attention rollout back to input space. The colored cells are hand assigned and illustrate the visual comparison only.',
+    note:"Invented colored cells illustrate rollout back toward the input for Figures 6 and 14. The paper’s maps show learned weights.",
     draw(v,g){
       const {text,rect,circle,path}=g;const x=[115,170,124][v-1],y=[118,127,150][v-1];
       let out=text(167,31,'Input scene',24)+text(476,31,'Output-token rollout',24);
@@ -138,7 +138,7 @@ export default [
   {
     section:5,refs:[['7',9],['10',18],['11',18]],label:'Learned representation view',min:1,max:3,step:1,value:2,h:247,
     alt:'Toggle among schematic projection filters, learned position similarities, and attention distances by layer.',
-    note:'Figures 7, 10 and 11. The plotted filter patterns, similarity tiles, and distance values are hand-built schematics. The paper displays actual learned components and per-head averages.',
+    note:"Schematic summaries of the component filters, position similarity and attention distances in Figures 7, 10 and 11.",
     draw(v,g){
       const {text,rect,line,circle,path}=g;
       let out=text(322,32,['Patch embedding filters','Position similarity','Attention distance by layer'][v-1],24);
@@ -168,7 +168,7 @@ export default [
   {
     section:5,refs:[['9',17]],label:'Classifier readout',min:1,max:2,step:1,value:1,h:203,
     alt:'The final classifier reads either only the class token or an average of the patch vectors.',
-    note:'Figure 9. Class-token and average-pooling heads can work similarly well at their respective learning rates. The diagram explains the difference in input to the classifier.',
+    note:"Figure 9 compares using a dedicated class token with pooling all patches. Each readout has its own better learning-rate setting.",
     draw(v,g){
       const {text,rect,arrow,circle}=g;
       let out=text(320,31,v===1?'Class-token head':'Global average pooling',25);

@@ -1,10 +1,10 @@
 export default {
-  heading: "See which validator votes admit an item",
-  text: "Three invented items each have two expert votes and three nonexpert votes. Move between them to test the raw vote thresholds from Table 2.\nRead the expert row separately from the nonexpert row. A fill means the validator matched the key. Predict which candidate crosses the harder threshold before moving the control. At one expert and two nonexperts, compare the Main and Diamond boxes and count which test the candidate fails. At two experts and one nonexpert, both boxes should light up under the raw procedure.",
+  heading: "Which votes get a question into both sets?",
+  text: "Main and Diamond are two sets of questions in GPQA. Each filled circle means someone agreed with the answer key. For this first count, Main needs at least one of two experts and no more than two of three people outside the field. Diamond needs both experts and at most one outsider. Try each question.",
   figure: {
     label: "Candidate item",
-    alt: "Vote counts and the highlighted subset membership change from item to item.",
-    note: "A filled dot is an answer that agrees with the question’s key. Post-hoc expert corrections can change the final inclusion decision.",
+    alt: "Two expert votes and three nonexpert votes are compared with the raw Main and Diamond thresholds.",
+    note: "These votes are made up. They show the first decisions before anyone reviews mistakes.",
     min: 1, max: 3, step: 1, value: 2, h: 248,
     draw(v, PI) {
 const [experts, nonexperts] = [[0, 1], [1, 2], [2, 1]][v - 1]
@@ -21,5 +21,5 @@ const [experts, nonexperts] = [[0, 1], [1, 2], [2, 1]][v - 1]
 return ['Item 1 has zero initial expert agreements, so it meets neither raw threshold.', 'Item 2 passes main with one expert agreement, but fails Diamond.', 'Item 3 passes both sets with two expert agreements and one nonexpert agreement.'][v - 1]
     }
   },
-  after: "A strong reference item should show expert agreement and pose difficulty to people outside the specialty. The paper also reviewed selected disagreements after showing the author’s explanation.\nThese are raw eligibility cases. In the paper’s actual curation, disagreement could prompt a closer look, and a clear correction by the second expert could alter eligibility. The experiment leaves that review aside so you can practice the vote thresholds first. The deeper exercise restores the missing adjudication step."
+  after: "With two specialists and one outsider agreeing with the key, the question clears both sets of rules here. With one specialist and two outsiders it clears only Main. Later review can change the final decision."
 }

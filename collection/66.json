@@ -4,12 +4,12 @@
   "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
   "authors": "John Yang et al.",
   "concept": "Agent interfaces",
-  "headline": "Can Better Tools Help a Coding Model?",
+  "headline": "What tools help an AI fix a program?",
   "sections": [
     [
       "Treat editing as a conversation with tools",
-      "SWE-agent lets a language model operate on a checked-out repository in rounds. It reads the maintenance issue, chooses an action such as a file search, and sees the result. A simple shell can do this in principle. The authors design an agent-computer interface that gives the model short, predictable outputs and operations that do common jobs directly.\nAn agent-computer interface, or ACI, is the set of commands the model can issue and the observations it gets back. Imagine an issue reporting that a chart still shows its legend, the key explaining the colors, when the user switches it off. The report describes the problem, but the model still needs to find the part of the program responsible. A search command gives it a first look at promising files.\nEach round has a consequence for the next one. If the previous response contains project paths and concise match counts, the model can pick a file to inspect. If it instead contains thousands of repeated lines, much of the next input is spent on observations the model may never use.",
-      "This moves some mechanics into the interface instead of requiring the language model to reproduce them in every command.",
+      "Start with the complaint. The assistant can ask a tool to find a word, show some lines, edit them or run a test. The result becomes part of what the assistant reads before choosing its next move. The tool can return a short answer even when a project contains thousands of files.",
+      "Each tool reports what happened so the assistant can decide what to try next.",
       "loop",
       [
         "Read issue",
@@ -17,15 +17,15 @@
         "Inspect"
       ],
       [
-        "Start with the issue and the software checkout it concerns.",
-        "Choose a search, inspection, edit, or test action each turn.",
-        "Use the result to decide what the next turn should do."
+        "Read the problem report.",
+        "Choose a tool and give it a job.",
+        "Read what the tool returns."
       ]
     ],
     [
       "Show enough lines to make an edit",
-      "When the problem concerns a chart legend, a search may match many files. A summarized result tells the model which paths contain the term and roughly where. After choosing a file, a viewer shows a limited window with line numbers. These numbers help the model identify the intended edit range without putting the entire file in every prompt.\nThe viewer is like a sliding rectangle over a source file. It makes the position of each visible line explicit, so the model can ask the editor to change a particular range. Scroll far enough to read both the condition that checks the legend option and the call it is supposed to guard.\nA short slice keeps unrelated code out of the prompt. It can also hide a nearby definition that explains what the option means. The model may need to move the window again or open another file before proposing a change. Choosing what to show has a cost as well as a benefit.",
-      "A window that is too narrow hides important definitions. In the tested settings, showing every line also hurt.",
+      "Search for “kilometers.” The word might appear in help text, tests and the code that draws the screen. A count beside each filename helps the assistant choose where to look. A window of numbered lines then shows the number being printed alongside the label.",
+      "Seeing a few lines around a match can reveal which number gets the wrong unit.",
       "filter",
       [
         "Many hits",
@@ -33,15 +33,15 @@
         "Edit lines"
       ],
       [
-        "Summarize search matches rather than streaming every line from every file.",
-        "Open the relevant region with numbers the model can reference.",
-        "Reuse those numbers to apply the intended change in context."
+        "Search for the unit name.",
+        "Find the file that draws the label.",
+        "Inspect the lines that supply the distance."
       ]
     ],
     [
-      "Detect syntax mistakes before moving on",
-      "An edit can introduce an unmatched parenthesis or invalid indentation. SWE-agent's editor integrates a check for certain errors and displays the problem. A rejected edit can be retried before the agent builds further changes on a broken file. Passing this check only means the code clears that check. The model still needs tests for the actual issue.\nA linter is a checker that can flag problems such as invalid indentation or uses of a variable that the program has never defined. SWE-agent can temporarily try a proposed edit, run selected checks, and show the diagnostic if it rejects the edit. The previous working file is restored before another attempt is made.\nCompare two mistakes on the legend task. Removing a required closing parenthesis can prevent the program from parsing. Changing a condition so the legend always shows can leave perfectly valid syntax and still violate the issue. A test covering plotting with legends disabled can expose the latter mistake.",
-      "The tool gives immediate feedback about syntax and selected errors, while the benchmark still makes the final decision.",
+      "Catch mistakes before running the program",
+      "What if the edit leaves spaces in the wrong place? In Python, spacing can change which lines belong together. A check called linting can catch certain mistakes and undo a rejected edit. To check the arithmetic too, try a walk of 1,000 meters and look for one kilometer on screen.",
+      "The quick check, called lint, catches some writing mistakes in code. It can miss a wrong calculation.",
       "loop",
       [
         "Edit",
@@ -49,15 +49,15 @@
         "Retry"
       ],
       [
-        "Select a bounded range of lines for the candidate edit.",
-        "Check whether the new text introduces a detectable code error.",
-        "Repair the failed edit before proceeding to behavior tests."
+        "Try changing the file.",
+        "Check for mistakes in how the code is written.",
+        "If the tool rejects the edit, use its message to try again."
       ]
     ],
     [
       "Build an interface around concise observations",
-      "The interface joins the file viewer and editor so a successful change is immediately visible in the region it touched. Limiting outputs helps preserve room for the reasoning and code snippets the model needs. The paper also restricts detailed observation history and supplies a demonstration trajectory to show how a repair proceeds. These choices shape what can be seen at each turn.\nThe paper deliberately shapes state across turns. Updated source is shown after a successful edit, instead of forcing the model to run a separate command to locate the modified lines. Recent detailed observations are preserved while earlier ones occupy less room. This leaves more input space for a current search, test failure, or source region.\nThe demonstration trajectory shows what a tool call, response, and eventual submission look like. It can teach the model the format of an action without choosing the actual repair. An example of how to edit a file is useful across issues even when its code would never apply to the legend task.",
-      "Commands remain grounded in the repository state because the runtime returns their actual results.",
+      "The viewer and editor share a notion of current file and recent edit location. After an accepted edit the model can inspect what changed immediately. The interface bounds tool outputs and detailed observation history, and gives a demonstration trajectory in its prompts. That makes consistency of the next observation an explicit design choice.",
+      "Figure 3 shows a model interacting with a repository through actions and concise feedback.",
       "route",
       [
         "Search",
@@ -65,17 +65,17 @@
         "Edit"
       ],
       [
-        "Find a promising place to inspect without exhausting the context.",
-        "Read the selected file window with stable line numbers.",
-        "See the edited context immediately after the action succeeds."
+        "Choose a tool command in the current state.",
+        "Return a focused observation from the interface.",
+        "Use the refreshed state to choose the next command."
       ],
       4,
       "§3, Figure 3"
     ],
     [
       "Reduce one feature and test the effect",
-      "The authors remove or alter interface features, then compare performance on SWE-bench Lite. Iterative search supplies matches one at a time. In the observed traces, agents sometimes open almost every match, spending their action budget on browsing. The summarized search makes it easier to select promising files. Likewise, the editor and linting comparisons test whether tailored feedback matters in the chosen setup.\nAn ablation changes one part of a system and runs the task again to see how that part affects the result. Here, a search that opens one match at a time can require the model to use several turns just to find the important file. A summarized result gives fewer lines and the option to choose which candidate to inspect.\nA gain in the study supports the usefulness of that feature in this agent setup. A project with only one possible match may benefit less. An issue whose important clues are hidden in long match lines can also favor a more detailed view before the edit.",
-      "An ablation measures the system with one changed part. It does not establish that the same interface will work best for every model.",
+      "Table 3 changes the interface in several ways. An iterative search may expose one match at a time and encourage opening almost every result. A summary enables a more deliberate first choice. Window sizes that are too small can hide relevant local code, while a full file can flood the prompt. Lint checks change whether an agent notices a bad edit right away.",
+      "The ablations test tool observations and editing affordances under the stated configuration.",
       "fork",
       [
         "Same task",
@@ -83,17 +83,17 @@
         "Ablation"
       ],
       [
-        "Keep the benchmark fixed while varying one piece of the interface.",
-        "Compare summarized search to a mode that exposes matches one at a time.",
-        "Inspect traces to understand how changed feedback affects the next decision."
+        "Alter one interface feature for the trial.",
+        "Compare its solve rate on the same benchmark.",
+        "Read action traces to understand the changed behavior."
       ],
       6,
       "§5.1, Table 3; Figures 5–6 on sheet 7"
     ],
     [
       "Separate better tools from larger budgets",
-      "With GPT-4 Turbo on the 300-task Lite split, the retrieval baseline resolves 2.67%, the shell-only agent resolves 11.00%, and SWE-agent resolves 18.00%. On the full benchmark the same SWE-agent configuration resolves 12.47%, or 286 of 2,294. The shell-only and designed interface baselines have different average costs, so this table should not be read as a cost-matched comparison.\nThe number of resolved issues counts cases where the submitted patch passes the relevant tests. It is a stronger outcome than producing something that looks like a patch. The table compares a model given retrieved files, a model agent that uses a standard shell, and an agent that uses the designed commands.\nThe Lite split and full benchmark are different collections. A score from the 300-task Lite split should not be compared directly with a full-set percentage to infer the effect of one command. Use the matched rows to see the interface effect and the full row to see the breadth of the evaluation.",
-      "The results measure the interface contribution in this experiment. The low resolution rates show how often maintenance still needed more work.",
+      "On Lite’s 300 tasks, GPT-4 Turbo with retrieval baseline resolves 2.67%, shell-only resolves 11.00%, and SWE-agent reaches 18.00%. The full benchmark gives 286 out of 2,294, or 12.47%, for that SWE-agent setup. Timing and average expenditure differ across configurations, so the paper evaluates an overall performance comparison rather than equating cost.",
+      "Table 1 records distinct input, action and interface configurations.",
       [
         "bars",
         [
@@ -108,17 +108,17 @@
         "SWE-agent"
       ],
       [
-        "The GPT-4 Turbo retrieval baseline resolves 2.67% of Lite tasks.",
-        "The shell-only GPT-4 Turbo agent resolves 11.00% on Lite.",
-        "SWE-agent with GPT-4 Turbo reaches 18.00% on the same split."
+        "The retrieval baseline resolves 2.67% on Lite.",
+        "The shell-only agent reaches 11.00%.",
+        "The designed interface reaches 18.00%."
       ],
       6,
       "§5, Table 1"
     ],
     [
       "Recognize failures after localization",
-      "Finding the relevant file is only part of the job. The paper's behavior analysis also examines incorrect implementations, long trajectories, and cases where the run exhausts its available time or budget. A model can use search successfully and still misunderstand the requirement or make a brittle change. Interface design reduces some friction while leaving these reasoning limits.\nA trajectory is the sequence of actions and observations from one run. A model may locate the right setting and then swap a condition incorrectly. Another run may spend almost the entire budget browsing search matches and never edit. Both show up in the headline statistic as unresolved.\nIn the first case you would inspect how the model interpreted the option and what its tests covered. In the second case you would inspect the search and action budget. Separate failure categories help explain why stronger localization alone cannot make all repairs pass.",
-      "A submitted patch is always tested outside the model's explanation. That separates confidence in the answer from actual success.",
+      "An agent can locate the distance formatter and still use the wrong unit conversion. Another can fail to locate it before the budget ends. Behavior analysis distinguishes failed search, incorrect changes and long trajectories. An interface can remove some friction without supplying the reasoning needed for the fix.",
+      "Inspect the trajectory in addition to the final test outcome.",
       "tree",
       [
         "Found file",
@@ -126,9 +126,9 @@
         "Good fix"
       ],
       [
-        "Even a correct file is only the start of a repair.",
-        "An agent can misread the requirement and change the wrong behavior.",
-        "The verification stage checks the submitted patch against observable outcomes."
+        "Find the last useful observation in the failed run.",
+        "Check whether an applied edit addresses the requirement.",
+        "Check whether testing and submission finished within the budget."
       ],
       8,
       "§5.2, Figures 7–8"
@@ -156,32 +156,32 @@
       "18.00%"
     ]
   ],
-  "intro": "A model takes six turns to find the right function before it can fix a display bug. Could better tools make the same model more effective?\nIf the display setting has the same name in thirty files, a long search listing leaves the model to sift through all thirty. A compact file list and an editor that shows the affected lines can leave more of the run available for testing the fix.",
+  "intro": "A screen reports a one-kilometer walk as 1,000 kilometers. The program has printed the number of meters beside the wrong unit. How can a coding assistant track down the mistake?",
   "aside": [
-    "Why the file window has a trade-off",
-    "Inspecting a 30-line view takes little context but may omit a definition used nearby. Table 3 compares 30 lines, 100 lines, and full files. The 100-line setting does best among those three in that configuration."
+    "Why does a small viewer sometimes hide the answer?",
+    "A 30-line window can omit a definition referenced nearby. A full file can include much more irrelevant code. The 100-line setting performs best among those three in the report’s tested configuration."
   ],
-  "takeaway": "SWE-agent improves repository repair by giving a model concise search, viewing, editing, and validation feedback.",
+  "takeaway": "A coding assistant needs a way to find the right lines, change them and check what the program does afterward.",
   "everyday": [
-    "Would clearer directions help you fix a cabinet?",
-    "One guide shows the whole building plan. Another highlights only the drawer assembly and its screw positions.",
-    "A focused view makes the next change easier to choose, similar to the agent's bounded file viewer."
+    "What makes a repair manual easy to work from?",
+    "An index points to the relevant page, while an enlarged window shows the surrounding instructions.",
+    "A correction checker catches a missing symbol before the operator tests whether the new process actually works."
   ],
   "tile": [
     "filter",
     [
-      "Cabinet",
-      "Drawer",
-      "Screw"
+      "File",
+      "Lines",
+      "Edit"
     ],
     [
-      "Start with a broad plan",
-      "Focus on the relevant assembly",
-      "Make one clear adjustment"
+      "Choose a file from search",
+      "Inspect the relevant lines",
+      "Check edits before testing"
     ]
   ],
   "check": [
-    "The editor accepts a change and lints it successfully. Why should the agent still run a test for the reported issue?",
-    "Linting can catch invalid code and selected mistakes. It cannot tell whether valid code implements the desired behavior. The test checks the relevant output.\nFor example, the code can successfully parse while treating 1000 meters as 1000 kilometers. A test with a known input and its expected formatted output can expose that semantic error."
+    "The quick code check passes, but a walk of 1,000 meters still appears as 1,000 kilometers. What went wrong?",
+    "The instructions can be written correctly and still do the wrong maths. A test that expects one kilometer would catch the mistake."
   ]
 }

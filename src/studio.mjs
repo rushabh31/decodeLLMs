@@ -1,8 +1,10 @@
+import {readingFox} from './fox.mjs'
 import {themeButton,themeHead} from './theme.mjs'
 import fs from 'node:fs'
 import {crc32,deflateRawSync} from 'node:zlib'
-import {wordSvg,icon,iconSvg,logo,intro,line,drawing} from './identity.mjs'
-import {readingFox} from './fox.mjs'
+import {wordSvg,icon,iconSvg,logo,intro,invitation} from './identity.mjs'
+import {feature} from './feature.mjs'
+import {maps,poster} from './architecture.mjs'
 
 const read=file=>fs.readFileSync(file,'utf8')
 const b64=s=>Buffer.from(s).toString('base64')
@@ -11,26 +13,11 @@ const root='https://decodellms.com'
 const arrow='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 const download='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
 const replay='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6L4 9m0-6v6h6"/></svg>'
-const colors=[['Ink','#202238'],['Iris','#6141C8'],['Lilac','#E6DDFF'],['Mint','#00796E'],['Marigold','#FFC447'],['Fox','#FF832D']]
+const colors=[['Ink','#202437'],['Annotation','#4F40B8'],['Secondary','#555F75'],['Input','#DCEBFF'],['Model','#E6E1FF'],['Operation','#FFEBB8'],['Result','#C9F1E6'],['Addition','#FFD8CF']]
 const fox=readingFox.replace('aria-hidden="true"','width="980" height="506" role="img" aria-label="A fox in glasses reading a book"')
- .replace(/<text x="86".*?<\/text>/,'<g transform="rotate(-10 86 48)">'+line('Aha!',86,48,59,'#6340cc')+'</g>')
-// The animation is self-contained in the download. Keep social posters still.
 const animatedFox=fox.replace('</svg>', '<style>'+read('src/fox.css')+'</style></svg>')
-const foxArt=fox.slice(fox.indexOf('>')+1,fox.lastIndexOf('</svg>'))
-function social(w,h){
- const square=h>=w
- const sign=square?164:70
- const y=square?Math.round(h*.21):278
- const scale=square?1.1:.821
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="decodeLLMs. AI papers, illustrated. decodellms.com">
- <rect width="${w}" height="${h}" fill="#f2efff"/>
- <path d="M-14 ${h-130}Q${w/3} ${h-185} ${w*.61} ${h-124}T${w+65} ${h-121}V${h}H-14Z" fill="#e4dcff"/>
- <g transform="translate(${sign} ${y-95}) scale(${scale*.97})">${drawing(false,false,'#f2efff')}</g>
- ${line('AI papers, illustrated.',square?(w-513*scale)/2:sign+3,y+60,513*scale,'#453a74')}
- <g transform="translate(${square?96:670} ${square?(h-435)/2+95:168}) scale(${square?1.81:1.01})">${foxArt}</g>
- ${line('decodellms.com',square?(w-300)/2:74,h-48,300,'#6141c8')}</svg>`
-}
-
+const social=(w,h)=>invitation(w,h)
+const edition=read('src/edition.css').split('body[data-paper]')[0].replace(/url\(([^)]+\.woff2)\)/g,(_,file)=>'url(data:font/woff2;base64,'+b64(fs.readFileSync('assets/'+file))+')')
 // Build a small, deterministic ZIP in memory. No network or third-party scripts in the HTML files.
 function archive(files){
  const body=[],directory=[]
@@ -68,18 +55,33 @@ const marks={
  'icon-motion.svg':iconSvg(false,true), 'icon-dark-motion.svg':iconSvg(true,true)
 }
 const art={
- ...marks,'reading-fox.svg':animatedFox,
+ ...marks,'attention.svg':feature.replace('viewBox=', 'width="968" height="484" viewBox='),
  'intro.svg':intro(), 'poster.svg':intro(false),
  'share-wide.svg':social(1200,630), 'share-square.svg':social(1080,1080), 'share-portrait.svg':social(1080,1350)
 }
 const image=(file,alt)=>`<img src="${svgData(art[file])}" alt="${alt}">`
 const save=(file,label='SVG')=>`<a class="save" download="decodeLLMs-${file}" href="${svgData(art[file])}">${download} ${label}</a>`
-const kit=archive({...art,'colors.txt':[...colors,['Middle token','#8866DF'],['Dark background','#151522'],['Dark theme lettering','#F3F1FC'],['Dark theme iris','#C1ADFF'],['Dark theme middle token','#C0ADFF']].map(c=>c.join(' ')).join('\n'),'DM-Sans-OFL.txt':read('assets/dmsans.txt'),'Caveat-OFL.txt':read('assets/caveat.txt')})
+const covers=Object.fromEntries([...maps.keys()].sort().map(id=>['covers/'+id+'.svg',poster(id)]))
+const fonts=Object.fromEntries(['public-sans400','public-sans700','ibm-plex-mono500','pen'].map(file=>
+ ['fonts/'+file+'.woff2',fs.readFileSync('assets/'+file+'.woff2')]))
+const kit=archive({...art,...covers,...fonts,
+ 'covers/index.txt':[...maps].map(([id,graph])=>[id+'.svg',graph.title,root+'/papers/'+id].join('  ')).join('\n'),
+ 'colors.txt':[...colors,['Middle token','#978CDE'],['Dark background','#151522'],['Dark theme lettering','#F3F1FC'],['Dark theme iris','#C1ADFF'],['Dark theme middle token','#C0ADFF']].map(c=>c.join(' ')).join('\n'),'Caveat-OFL.txt':read('assets/caveat.txt'),'Public-Sans-OFL.txt':read('assets/public-sans.LICENSE'),'IBM-Plex-Mono-OFL.txt':read('assets/ibm-plex-mono.LICENSE')})
 
 function layout(page,title,desc,main){
  const brand=page==='branding'
- const fonts=read('assets/fonts.css').replace(/url\(([^)]+\.woff2)\)/g,(_,file)=>'url(data:font/woff2;base64,'+b64(fs.readFileSync('assets/'+file))+')')
- const css=fonts+read('src/stack.css')+read('src/identity.css')+read('src/studio.css')+read('src/theme.css')+(brand?'':read('src/marketing.css'))
+ const pen=read('assets/fonts.css').split('\n').find(rule=>rule.includes('font-family:Pen;'))
+   .replace('pen.woff2','data:font/woff2;base64,'+b64(fonts['fonts/pen.woff2']))
+ const css=edition+pen+read('src/stack.css')+read('src/identity.css')+read('src/studio.css')+read('src/theme.css')+(brand?'':read('src/marketing.css'))+`
+ body,button,.syntax{font-family:Public,Arial,sans-serif}
+ :root:not([data-theme=dark]){--ink:#202437;--iris:#4f40b8;--muted:#555f75;--paper:#f2f4fa}
+ .typegrid .example.mono,.swatches small{font-family:Plex,monospace;font-weight:500}
+ .typegrid .example.mono{font-size:clamp(20px,2.5vw,31px);color:var(--iris)}
+ @media(min-width:960px){.typegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+ .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+ @media(max-width:600px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ `
  const link=(id,title)=>`<a href="${id}.html" ${id===page?'aria-current="page"':''}>${title}</a>`
  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,38 +101,38 @@ function layout(page,title,desc,main){
 }
 
 function branding(){
- const files=[['wordmark','On light backgrounds'],['wordmark-dark','On dark backgrounds'],['icon','App icon'],['reading-fox','Reading fox']]
+ const files=[['wordmark','On light backgrounds'],['wordmark-dark','On dark backgrounds'],['icon','App icon'],['attention','A worked attention head']]
  const resource=([id,title],i)=>{
    const still=id+'.svg',motion=id+'-motion.svg'
    const preview=i===3?image(still,title):art[motion]
-   const links=i===3?save(still,'Animated SVG'):save(motion,'Animated SVG')+save(still,'Still SVG')
+   const links=i===3?save(still,'Diagram SVG'):save(motion,'Animated SVG')+save(still,'Still SVG')
    return `<figure><div class="piece asset-${i}">${preview}</div><figcaption><strong>${title}</strong><div class="actions">${links}</div></figcaption></figure>`
  }
  return layout('branding','Brand kit','Download the decodeLLMs logo, animated introduction, illustrations and social artwork.',`
- <section class="lead"><div><h1>Brand <span>kit</span></h1><p>One gold token opens into three layers. Download the logo, reading fox and social artwork.</p></div>
+ <section class="lead"><div><h1>Brand <span>kit</span></h1><p>Start with a question. Show the calculation that answers it. Download the wordmark, campaign artwork, web fonts and all ${maps.size} illustrated guide covers.</p></div>
  <a class="primary" download="decodeLLMs-brand.zip" href="data:application/zip;base64,${b64(kit)}">${download} Download kit</a></section>
  <figure class="reveal">
  <div id="intro">${art['intro.svg']}</div>
- <figcaption><strong>Logo animation</strong><div class="actions"><a class="playlink" href="launch.html">Open intro ↗</a><button id="replay" type="button">${replay} Replay</button>${save('intro.svg','Animated SVG')}${save('poster.svg','Still SVG')}</div></figcaption></figure>
+ <figcaption><strong>From words to a row</strong><div class="actions"><a class="playlink" href="launch.html">Open intro ↗</a><button id="replay" type="button">${replay} Replay</button>${save('intro.svg','Animated SVG')}${save('poster.svg','Still SVG')}</div></figcaption></figure>
  <section class="block"><h2>Logos and illustrations</h2><p>Keep a full stack of space around the logo. The kit includes light and dark versions of the wordmark and icon.</p>
  <button id="replay-logos" type="button">${replay} Replay logos</button>
  <div class="resources">${files.map(resource).join('')}</div></section>
  <section class="block"><h2>Color palette</h2><p>Select a swatch to copy its hex code.</p>
  <div class="swatches">${colors.map(([name,value])=>`<button type="button" data-copy="${value}" aria-label="Copy ${name} ${value}"><span style="background:${value}"></span><strong>${name}</strong><small>${value}</small></button>`).join('')}</div></section>
- <section class="block"><h2>Typography</h2><div class="typegrid"><div><div class="example">AI papers, illustrated.</div><strong>DM Sans</strong><p>Headings, explanations and controls</p></div><div><div class="example pen">Follow this word.</div><strong>Caveat</strong><p>Notes and prompts inside illustrations</p></div></div></section>
+ <section class="block"><h2>Typography</h2><div class="typegrid"><div><div class="example">AI papers, illustrated.</div><strong>Public Sans</strong><p>Headings, explanations and controls</p></div><div><div class="example pen">Follow this word.</div><strong>Caveat</strong><p>Notes and prompts inside illustrations</p></div><div><div class="example mono">01 / 57.9%</div><strong>IBM Plex Mono</strong><p>Step numbers, values and source notes</p></div></div></section>
  <section class="block"><h2>Social artwork</h2><p>Choose a size for your post. Each layout uses the same vector artwork.</p>
  <div class="share"><div class="preview" id="preview">${image('share-wide.svg','decodeLLMs campaign graphic')}</div>
  <div class="formats"><label for="size">Image size</label>
  <select id="size">${[['wide','Wide · 1200 × 630'],['square','Square · 1080 × 1080'],['portrait','Portrait · 1080 × 1350']].map(([id,label])=>`<option value="${id}" data-src="${svgData(art['share-'+id+'.svg'])}">${label}</option>`).join('')}</select>
  <button id="png" class="primary" type="button">${download} Download PNG</button>
- <button type="button" data-copy="See how attention connects words, change the numbers, and follow the result. Explore illustrated AI papers at https://decodellms.com/marketing">Copy caption</button>
+ <button type="button" data-copy="Which words can “fly” use in “Birds fly”? Follow one row through self-attention and try the calculation at https://decodellms.com/papers/attention#step-4">Copy caption</button>
  </div></div></section>`)
 }
 function marketing(guides){
  const features=[
    ['attention','The Transformer','How can two words share information from opposite ends of a sentence?'],
    ['diffusion','Diffusion models','Follow a drawing of a fox from a field of dots to a pair of pointed ears.'],
-   ['forest','Random forests','Why might five trees make a better decision about a speckled apple?']]
+   ['forest','Random forests','Why might three trees make a better decision about a speckled apple?']]
  const topicCount=new Set(guides.map(g=>g.category)).size
  return layout('marketing','AI papers, illustrated','See how AI works by moving a slider, following a drawing and tracing the evidence back to the original paper.',`
  <section class="pitch">
@@ -145,34 +147,26 @@ function marketing(guides){
  <div role="group" aria-label="Last word" class="toggle"><button type="button" data-pick="heavy" aria-pressed="true">Heavy</button><button type="button" data-pick="tired" aria-pressed="false">Tired</button></div>
  </div>
  <div class="demo" data-target="book">
- <svg class="syntax" viewBox="0 0 376 215" aria-hidden="true" focusable="false">
- <g transform="translate(88 36)"><g class="mini-fox">
- <path fill="#fa882e" d="M-20 7Q-24-3-20-19L-8-11Q0-14 8-11L20-19Q24-2 20 7Q0 26-20 7Z"/>
- <path fill="#a84725" d="M-18-13L-12-9L-18-5ZM18-13L12-9L18-5Z"/>
- <path fill="#fff5e4" d="M-21 6Q-13 0-4 7Q0 2 4 7Q13 0 21 6Q0 27-21 6Z"/>
- <g fill="none" stroke="#252443" stroke-width="1.9"><circle cx="-8" cy="2" r="7"/><circle cx="8" cy="2" r="7"/><path d="M-1 2H1"/></g>
- <g fill="#252443"><circle cx="-7" cy="2" r="1.7"/><circle cx="7" cy="2" r="1.7"/><path d="M-3 9Q0 7 3 9Q0 14-3 9Z"/></g></g></g>
- <g transform="translate(254 36)"><g class="mini-book" stroke-linejoin="round" stroke-width="2">
- <path d="M-23-11L0-6L23-11V15L0 19L-23 15Z" fill="#6841c9" stroke="#442d91"/>
- <path d="M0-9Q-8-15-20-13V10Q-7 9 0 15Q7 9 20 10V-13Q8-15 0-9Z" fill="#fff" stroke="#8462cf"/>
- <path d="M0-8V14M-16-6L-5-4M-16-1L-5 1M16-6L5-4M16-1L5 1" stroke="#bca5fa"/>
- <path d="M10-12V1L13-2L16 0V-13" fill="#ffc447"/></g></g>
- <rect id="fox-bg" x="61" y="60" width="54" height="39" rx="10" fill="#e6ddff" opacity="0"/>
- <rect id="book-bg" x="218" y="60" width="72" height="39" rx="10" fill="#e6ddff" opacity="1"/>
- <rect x="89" y="159" width="38" height="39" rx="10" fill="#ffdd87"/>
- <g fill="none" stroke="#7046d0" stroke-linecap="round" stroke-linejoin="round">
- <path id="fox-link" d="M108 152C68 152 62 123 88 107" pathLength="1" stroke-width="2" opacity=".23"/>
- <path id="book-link" d="M108 152C132 116 252 154 254 107" pathLength="1" stroke-width="6" opacity="1"/>
+ <svg class="syntax" viewBox="0 0 376 229" aria-hidden="true" focusable="false">
+ <g fill="#202437" text-anchor="middle" font-weight="700" font-size="19">
+ <text x="188" y="27">The fox put the book down.</text>
+ <g class="mini-fox"><rect x="12" y="49" width="155" height="47" rx="5" fill="#DCEBFF" stroke="#202437" stroke-width="1.65"/>
+ <rect id="fox-bg" x="12" y="49" width="155" height="47" rx="5" fill="#E6E1FF" stroke="#4F40B8" stroke-width="3" opacity="0"/>
+ <text x="89" y="79">fox</text></g>
+ <g class="mini-book"><rect x="209" y="49" width="155" height="47" rx="5" fill="#DCEBFF" stroke="#202437" stroke-width="1.65"/>
+ <rect id="book-bg" x="209" y="49" width="155" height="47" rx="5" fill="#E6E1FF" stroke="#4F40B8" stroke-width="3"/>
+ <text x="286" y="79">book</text></g>
+ <g fill="none" stroke="#4F40B8" stroke-linejoin="round">
+ <path id="fox-link" d="M95 171V107" pathLength="1" stroke-width="2" opacity="0"/>
+ <path id="book-link" d="M95 171V133H286V107" pathLength="1" stroke-width="3" opacity="1"/>
  </g>
- <g fill="#7046d0"><path class="fox-tip" d="M94 102L88 117L78 106Z"/><path class="book-tip" d="M254 101L245 114H263Z"/></g>
- <circle cx="108" cy="152" r="5" fill="#7046d0"/>
- <g font-size="23" fill="#202238" text-anchor="middle" font-weight="600">
- <text x="34" y="87">The</text><text x="88" y="87">fox</text><text x="141" y="87">put</text><text x="191" y="87">the</text><text x="254" y="87">book</text>
- <text x="327" y="87">down.</text><text x="108" y="186">It</text><text x="163" y="186">was</text><text id="last" x="244" y="186" fill="#6141c8" font-weight="800">heavy.</text>
+ <g fill="#4F40B8"><path class="fox-tip" d="M95 97L89 109H101Z"/><path class="book-tip" d="M286 97L280 109H292Z"/></g>
+ <rect x="65" y="171" width="60" height="45" rx="5" fill="#FFEBB8" stroke="#202437" stroke-width="1.65"/>
+ <text x="95" y="200">It</text><text x="162" y="200">was</text><text id="last" x="244" y="200" fill="#4F40B8">heavy.</text>
  </g></svg>
  <p class="sentence" id="sentence">The fox put the <strong>book</strong> down. <mark>It</mark> was heavy.</p>
- <p class="reason" id="reason" aria-live="polite">“Heavy” describes the book. The link points back to “book.”</p>
- <p class="note">This drawing illustrates a possible connection. A Transformer learns how much weight to give each word from examples.</p>
+ <p class="reason" id="reason" aria-live="polite">“Heavy” makes the book a plausible referent for “it.”</p>
+ <p class="note">The arrow shows one reading of the sentence. It does not measure a model’s attention weights.</p>
  <a href="${root}/papers/attention">Explore self-attention ${arrow}</a></div>
  </section>
  <section class="block start"><h2>Pick a question to start</h2>
@@ -186,16 +180,15 @@ function marketing(guides){
 }
 
 function launch(){
- const fonts=read('assets/fonts.css').replace(/url\(([^)]+\.woff2)\)/g,(_,file)=>'url(data:font/woff2;base64,'+b64(fs.readFileSync('assets/'+file))+')')
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>AI papers, illustrated · decodeLLMs</title>
- <link rel="icon" href="${svgData(icon)}"><meta property="og:image" content="${root}/share.png"><style>${fonts}
- *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;align-content:center;background:#f2efff;color:#202238;font:600 16px/1.4 DM,Arial,sans-serif}
+ <link rel="icon" href="${svgData(icon)}"><meta property="og:image" content="${root}/share.png"><style>${edition}
+ *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;align-content:center;background:#fff;color:#202437;font:600 16px/1.4 Public,Arial,sans-serif}
  h1,main{margin:0;width:100%}#intro{overflow:hidden}#intro svg{width:100%;display:block;height:auto;max-height:80svh}
  nav,a,button{display:flex;align-items:center;justify-content:center;gap:10px}
  nav{gap:24px;margin:26px auto 48px}a,button{border:0;text-decoration:none;cursor:pointer;font:inherit;min-height:46px}
- a{background:#6141c8;color:white;border-radius:12px;padding:14px 22px}button{color:#51379a;background:none}
- :focus-visible{outline:3px solid #6141c8;outline-offset:4px}a:hover{background:#432596}button:hover{text-decoration:underline}
+ a{background:#4f40b8;color:white;border-radius:12px;padding:14px 22px}button{color:#51379a;background:none}
+ :focus-visible{outline:3px solid #4f40b8;outline-offset:4px}a:hover{background:#432596}button:hover{text-decoration:underline}
  @media(max-width:650px) and (orientation:portrait){body{font-size:14px}nav{margin:42px auto 0;gap:14px}a{padding:12px 15px}#intro svg{width:110%;margin-left:-5%}}
  @media(max-height:540px){nav{margin:8px auto}#intro svg{max-height:73svh}}
  @media(prefers-reduced-motion:reduce){#again{display:none}}

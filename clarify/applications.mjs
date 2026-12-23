@@ -1,277 +1,277 @@
 export default [
   {
-    id:'s1', at:'step-3', heading:'Does a ten-token cap buy a ten-token reply?',
-    text:'Imagine paying for every token the route planner reads or writes. You give it a five-token puzzle and set a hard limit of ten thinking tokens. How many tokens might appear on the bill?\nKeep three separate counts. The puzzle is the **input**. The model spends eight tokens considering routes before it offers to stop. Those eight count against the thinking allowance. The program can accept that stop because the maximum leaves two tokens unused and we have set no minimum.\nThe planner still needs to tell you which route to take. Suppose that takes another four tokens. Before revealing the final row, predict which counter will change when the directions appear.',
+    id:'s1', at:'step-3', heading:'Does a ten-token limit cover the directions?',
+    text:'The planner reads a five-token puzzle and gets a maximum of ten thinking tokens. It offers to stop after eight. With no minimum, the program can accept that stop and leave two tokens unused. Which counter will move when the planner gives directions?\nThe directions take four more tokens. That makes 12 generated tokens and 17 across the exchange, including the five-token **input**. The thinking counter still reads eight.',
     figure:{
       kind:'tiles', label:'Tokens in each part of the exchange', names:['Puzzle','Thinking','Directions'],
       frames:[[5,0,0],[5,8,0],[5,8,4]],
       captions:['The five input tokens are already present before the planner writes anything.','The planner stops thinking at eight. It has used eight of its ten permitted thinking tokens.','Four answer tokens bring generated output to twelve. The thinking counter stays at eight.'],
       note:'Toy token counts that omit formatting and separators. Providers can price different parts of a request differently.'
     },
-    after:'The exchange contains 5 + 8 + 4 = 17 tokens. A service with a separate limit of ten generated tokens in total would have room for just two answer tokens after that same reasoning. Always check which part a quoted budget covers.'
+    after:'A limit of ten on all generated tokens would leave room for only two answer tokens after those eight. Check whether a quoted budget covers thinking, the whole output or both sides of the exchange.'
   },
   {
-    id:'kimi-k15', at:'step-1', heading:'Why does a shared wall cost two corrections?',
-    text:'Draw two square rooms side by side. Each side measures seven meters. The rooms share one complete wall, and you want the length of a single walk around the outside of the building.\nWalking around each room separately gives 4 × 7 = 28 meters per room. Adding those walks gives 56 meters. Imagine marking the shared wall with chalk each time a walk touches it. The first walk leaves one mark and the second leaves another.\nThat wall lies entirely inside the building. Try removing just one seven-meter length from the total. How many chalk marks are still included in the count?',
+    id:'kimi-k15', at:'step-1', heading:'How many times did you count the inside wall?',
+    text:'Draw two adjoining square rooms, each seven meters on a side. Walk the perimeter of each one. Two walks of 28 meters give 56 meters. Put a chalk mark on the shared wall each time you pass it.\nErase one mark and subtract seven. The total drops to 49, but one mark remains on a wall you’d never pass walking outside. Erase the second and subtract seven again to reach 42 meters.',
     figure:{
       kind:'bars', label:'Meters counted on each walk', names:['Room A','Room B','Total'],
       frames:[[28,28,56],[21,28,49],[21,21,42]],
       captions:['The two room walks contribute 28 meters each. The internal wall appears twice.','Removing seven meters from room A leaves 49 meters. Room B still counts the wall.','Remove the second copy. The two outer portions contribute 21 meters each, for 42 meters.'],
       note:'An invented floor plan. Each room row contributes to the total shown beneath it.'
     },
-    after:'Check by a different route. The building is a rectangle fourteen meters long and seven wide, so its perimeter is 14 + 7 + 14 + 7 = 42 meters. The second calculation tests the assumption that caused the error in the first.'
+    after:'Check the result by treating the building as one 14-by-7 rectangle. Its outside edges add to 14 + 7 + 14 + 7 = 42. This route avoids the original double count.'
   },
   {
-    id:'limo', at:'step-1', heading:'Which line makes the familiar formula useful?',
-    text:'A ladder reaches a window eight meters above level ground. Its foot sits six meters from the wall. A student remembers the Pythagorean theorem, yet the sketch shows only a ladder, a window and two measurements. Where is the triangle?\nDrop a line straight down from the window to the ground. Connect its lower end to the foot of the ladder. The vertical drop and the horizontal ground meet at a right angle. The ladder is opposite that angle, making it the **hypotenuse**, the long side we need to find.\nThe theorem adds the squares of the two perpendicular lengths. What should replace the missing value in the last row before we take a square root?',
+    id:'limo', at:'step-1', heading:'Where is the right angle?',
+    text:'A ladder reaches a window eight meters up. Its foot rests six meters from the wall. Draw a vertical line down from the window and connect its base to the foot. On level ground the lines meet at a right angle. The ladder opposite that angle is the **hypotenuse**.\nSquare the two perpendicular lengths. The ground contributes 36 and the wall contributes 64. Enter their sum, 100, before taking the square root. A ten-meter ladder fits.',
     figure:{
       kind:'grid', label:'From the sketch to the squared lengths', names:['Meters','Squared'],rows:['Ground','Height','Ladder'],
       frames:[[[6,36],[8,null],[null,null]],[[6,36],[8,64],[null,null]],[[6,36],[8,64],[10,100]]],
       captions:['The ground segment measures six meters. Its square is 6 × 6 = 36.','The vertical segment contributes 8 × 8 = 64. These sides meet at a right angle.','The ladder’s squared length is 36 + 64 = 100. A ten-meter ladder fits because 10 × 10 = 100.'],
       note:'Invented geometry exercise. Blank cells are still to be calculated. The right column is in square meters.'
     },
-    after:'A sloping yard could break this argument. Six meters measured along a slope may no longer be perpendicular to the wall. A useful demonstration teaches the learner to check that angle before trusting the arithmetic.'
+    after:'Now tilt the yard. Six meters measured along a slope may form a different angle with the wall. Check the geometry that makes the formula valid before reusing the numbers.'
   },
   {
-    id:'long-cot', at:'step-1', heading:'Can the right total hide two mistakes?',
-    text:'The inventory sheet lists 18, 12 and 9 boxes. The answer key says 39. Suppose the robot copies 21 for the first aisle and 9 for the second. Its written calculation, 21 + 9 + 9 = 39, passes a checker that sees only the final number.\nRecalculate that line as many times as you like. The addition works. The vulnerable step was copying the counts, so a useful check goes back to the inventory sheet and compares each row with its source.\nFix the first aisle only. Will the total move closer to the key, stay the same or move farther away?',
+    id:'long-cot', at:'step-1', heading:'Why did fixing one aisle make the answer worse?',
+    text:'The inventory lists 18, 12 and 9 boxes. A robot copies 21, 9 and 9. It adds them correctly and gets the expected 39. What would you learn from checking the addition again?\nCompare each entry with the sheet instead. Restoring 18 drops the total to 36. The first repair exposed the shortage in the second aisle. Restore 12 there and the count returns to 39, this time with every row correct.',
     figure:{
       kind:'grid', label:'Reconcile the aisle counts', names:['A','B','C','Total'], rows:['Sheet','Robot'],
       frames:[[[18,12,9,39],[21,9,9,39]],[[18,12,9,39],[18,9,9,36]],[[18,12,9,39],[18,12,9,39]]],
       captions:['Both totals say 39. An extra three boxes in A conceal a shortage of three in B.','Correcting A alone lowers the total to 36 and exposes the remaining mistake.','Restoring B to 12 brings the total back to 39. Now every aisle also matches.'],
       note:'Fictional counts. The top row stays fixed so each correction can be checked against the source.'
     },
-    after:'The first and last attempts earn identical credit under a final-number check. To find out whether a model learned to reconcile its counts, try fresh inventories where copying errors rarely cancel, or examine the aisle comparisons directly.'
+    after:'A final-number check gives both versions the same credit. Inspect the row comparisons or try new inventories where copying errors are unlikely to cancel.'
   },
   {
-    id:'rag', at:'step-2', heading:'How does a gap of 0.4 turn into a 60–40 split?',
-    text:'The two retrieval scores are 8 and 7.6. Dividing 8 by their sum would give roughly 51%. Where does the larger advantage for the lakes passage come from?\n**Softmax** turns a difference in scores into a ratio of weights. It raises the number e, about 2.718, to each score. The weights are large, but we can shrink both by the same factor without changing their shares. Think of replacing a 6-to-4 vote with a 3-to-2 vote. Both give the winner 60%.\nDivide both weights by the smaller one, e raised to 7.6. Dividing powers of the same number subtracts their exponents. The lakes passage gets e raised to 8 − 7.6 = 0.4, about 1.49. The moon passage gets 1. Divide 1.49 by their total of 2.49 to get about 0.60. Predict what happens if the lakes passage pulls a full point ahead.',
+    id:'rag', at:'step-2', heading:'Why does a 0.4 lead earn about 60%?',
+    text:'Suppose the lakes passage scores 8 and the moon passage 7.6. Dividing 8 by 15.6 would give only 51%. The retriever applies **softmax** first. It raises e, about 2.718, to each score and then divides by the sum of those weights.\nDivide both weights by the smaller one. Just as 6 to 4 gives the same shares as 3 to 2, the shares survive this rescaling. The smaller weight becomes 1. The larger becomes e raised to 8 − 7.6, or about 1.49. Now 1.49 ÷ 2.49 gives 0.60.',
     figure:{
       kind:'shares',label:'Retrieval shares as the score gap grows',names:['Lakes %','Moon %'],
       frames:[[50,50],[60,40],[73,27]],
       captions:['Two scores of 7.6 give identical weights. Each passage gets half the total.','At 8 versus 7.6, the lakes passage has about 1.49 times as much weight, or 60% of the total.','At 8.6 versus 7.6, its advantage grows to a factor of about 2.72. It gets 73%.'],
       note:'Two toy passages, with percentages rounded to whole numbers. The moon score stays at 7.6.'
     },
-    after:'Scores of 98 and 97.6 would give the same split as 8 and 7.6. Neither pair tells us whether the passages actually contain the answer. Their weights describe how strongly the search favors one over the other.'
+    after:'Increase the gap to 1 and the share grows to about 73%. Add 90 to both original scores instead and it stays near 60%. That share tells you which passage the retriever favors. Both passages could still miss the answer.'
   },
   {
-    id:'colbert', at:'step-2', heading:'Can one passage word win two rows?',
-    text:'A shopper searches for “waterproof hiking boots.” Imagine a very short product description containing only “trail shoes.” With three clues and two passage words, must one clue go unmatched?\nColBERT starts a fresh comparison for each clue. Read across a row to find its largest number, then start the next row with both columns available again. A winning passage word stays in the running for later rows.\nLet “waterproof” have weak matches of 0.2 and 0.1. Its contribution is still 0.2. Now suppose “hiking” matches “trail” strongly. Predict whether using “trail” twice costs the second row anything.',
+    id:'colbert', at:'step-2', heading:'Can “trail” win twice?',
+    text:'Compare the query “waterproof hiking boots” with a two-word description, “trail shoes.” Three clues compete for two words. Read across the waterproof row. The larger of 0.2 and 0.1 gives “trail” a weak first win.\nStart the hiking row with both words available again. “Trail” wins another 0.8 without a penalty. “Shoes” earns 0.9 for boots. Add the winning entries to get 1.9.',
     figure:{
       kind:'grid',label:'Which word wins each query row?',names:['Trail','Shoes','Best'],rows:['Dry','Hiking','Boots'],
       frames:[[[0.2,0.1,0.2],[null,null,null],[null,null,null]],[[0.2,0.1,0.2],[0.8,0.3,0.8],[null,null,null]],[[0.2,0.1,0.2],[0.8,0.3,0.8],[0.3,0.9,0.9]]],
       captions:['Trail wins the waterproof row by a narrow margin. Even its best match is weak.','Trail wins again for hiking. The full 0.8 counts despite the earlier match.','Shoes wins for boots. Adding just the Best column gives 0.2 + 0.8 + 0.9 = 1.9.'],
       note:'Invented similarities for three query clues. “Dry” abbreviates the waterproof clue. Blank cells await comparison.'
     },
-    after:'A score of 1.9 can come from two good matches and one very weak one. If waterproofing is essential, inspect the product specification before accepting the result. The sum allows strength on one clue to compensate for weakness on another.'
+    after:'Two strong matches can make up for a weak one in this sum. If the boots must keep water out, check the specification before buying.'
   },
   {
-    id:'mteb', at:'step-3', heading:'How can different numbers earn perfect rank agreement?',
-    text:'Take “ramp door stuck” and pair it with three repair notes. Human readers give a plumbing report 1 point for similarity, a broken door handle 3 points and “entrance jammed” 5 points. That puts the notes in a clear order from least to most similar.\nThe embedding model uses another scale. It gives those pairs 0.1, 0.6 and 0.7. To compare the two judges, replace each score with its **rank**, its position when we sort the scores. Here we give the smallest value rank 1.\nNow imagine the model raising its score for the handle to 0.8. Which two notes have to change rank?',
+    id:'mteb', at:'step-3', heading:'When do 0.7 and 5 agree?',
+    text:'Compare “ramp door stuck” with a plumbing report, a broken handle and “entrance jammed.” Readers score them 1, 3 and 5 for similarity. The embedding model gives them 0.1, 0.6 and 0.7. Which note comes second on each scale?\nReplace each number with its **rank**, starting at 1 for the lowest. Both lists become 1, 2, 3. Raise just the handle score to 0.8. The handle and the jam exchange places, moving two ranks with one edit.',
     figure:{
       kind:'grid',label:'Similarity ranks from low to high',names:['Pipe','Handle','Jam'],rows:['People','Model'],
       frames:[[[1,2,3],[null,null,null]],[[1,2,3],[1,2,3]],[[1,2,3],[1,3,2]]],
       captions:['Human scores of 1, 3 and 5 produce ranks 1, 2 and 3.','The model scores of 0.1, 0.6 and 0.7 give exactly the same ranks.','Changing 0.6 to 0.8 puts the handle above the jam. Two ranks move even though only one score changed.'],
       note:'Invented pairs with no ties. Cells show ranks in each row. A larger rank means greater similarity here.'
     },
-    after:'This is the idea behind Spearman rank correlation. It can reward the model for ordering every pair correctly even if the size of the gap between two scores is misleading. That matters if a later application needs a precise cutoff.'
+    after:'Spearman correlation measures agreement in ordering. A perfect ordering can still hide very different gaps between scores, which matters when a search system uses a cutoff.'
   },
   {
-    id:'graphrag', at:'step-1', heading:'What if two towns both have a River Bridge?',
-    text:'A Northbank meeting note says flooding closed the path beside River Bridge. A Southbank notice says the bus stop at River Bridge has moved. These towns happen to use the same name for two different bridges.\nImagine combining records by name alone. The map now contains a route from the flooded path through one bridge node to the relocated bus stop. A reader could easily infer that both disruptions happened at the same site. Neither original note justifies that inference.\nTry using the town on each notice as an extra clue about identity. Which links should survive once the two places are separated?',
+    id:'graphrag', at:'step-1', heading:'One bridge name, two towns',
+    text:'Northbank reports flooding along the path by River Bridge. Southbank announces a relocated bus stop at River Bridge. Draw one node for that name and follow the path to the stop. What would a reader think happened at a single site?\nCheck the towns on the notices. Splitting the node leaves the path attached to Northbank’s bridge and the bus stop attached to Southbank’s. The apparent connection between the disruptions disappears.',
     figure:{
       kind:'grid',label:'Check each link against its town',names:['Path','Bus stop'],rows:['North','South','Merged'],
       frames:[[[1,null],[null,1],[null,null]],[[1,null],[null,1],[1,1]],[[1,0],[0,1],[null,null]]],
       captions:['The Northbank note links its bridge to the path. The Southbank note links its bridge to the stop.','A single merged bridge appears to connect both places. Both entries in the merged row light up.','After checking the towns, keep two bridge nodes. Each has only its own documented link.'],
       note:'Fictional notes. A 1 marks a link in that row, a 0 means no link recorded, and blanks leave a cell unused or unchecked.'
     },
-    after:'Both source sentences can be perfectly accurate while the combined map is wrong. Before trusting a summary about a shared location, follow its links back to the passages and compare identifiers such as towns or street names.'
+    after:'Combining two accurate sentences can introduce a false link. Trace a shared location back to its passages and compare town names, streets or other identifiers before relying on the summary.'
   },
   {
-    id:'self-rag', at:'step-1', heading:'What is the retrieval threshold comparing?',
-    text:'Suppose the ferry assistant is about to choose between a lookup and answering directly. Its model can assign probability to ordinary words as well as the special decision markers. A small number for the search marker alone can be hard to interpret.\nConsider a simplified decision with two eligible markers. Out of 100 units of probability, 13 go to “search,” 7 to “skip” and 80 to other tokens. Set aside those other tokens. This leaves 20 units for the decision, of which search gets 13. Its **normalized share** is 13 ÷ 20 = 0.65.\nTry doubling both marker amounts. Would the decision change at a threshold of 0.5?',
+    id:'self-rag', at:'step-1', heading:'What does “65% search” measure?',
+    text:'At a ferry timetable decision, give 13 of 100 probability units to “search,” 7 to “skip” and 80 to ordinary tokens. Consider only the two eligible markers. The **normalized share** for search is 13 ÷ (13 + 7) = 65%, above a 50% threshold.\nDouble both marker amounts. Search still wins with 26 of 40. Leave search at 26 and raise skip to 34. Now 26 of 60 is about 43%. The same raw search value leads to a different decision.',
     figure:{
       kind:'bars',label:'Probability available to each marker',names:['Search','Skip','Other'],
       frames:[[13,7,80],[26,14,60],[26,34,40]],
       captions:['Search gets 13 of the 20 units on the two markers. Its 65% share clears the 50% cutoff.','Both marker amounts double. Search still gets 26 of 40, or 65%, so the lookup still runs.','Search stays at 26 while skip rises to 34. The share falls to 26 of 60, about 43%, below the cutoff.'],
       note:'Toy probabilities in percent for a first decision with no earlier passage available for reuse.'
     },
-    after:'The same raw value of 26 led to two different decisions. The competing marker mattered. A 65% search share also gives no estimate of the chance that a timetable will be correct. That requires checking the passage once it arrives.'
+    after:'The share compares two actions. To know whether a timetable supports the answer, inspect the passage that comes back.'
   },
   {
-    id:'ragas', at:'step-1', heading:'Can a note support an answer it never says word for word?',
-    text:'A different library notice reads “On weekdays the entrance ramp opens thirty minutes before the main doors. The main doors open at 9:30 a.m.” A visitor asks when the ramp opens on Tuesday. The answer says nine.\nA word search for “nine” could miss the evidence. To judge support, put the two sentences together. Tuesday satisfies the weekday condition. Counting back thirty minutes from 9:30 gives 9:00. That is enough to justify the answer even though the notice never prints that exact time.\nKeep the answer fixed and change Tuesday to Sunday. Which step in the justification breaks?',
+    id:'ragas', at:'step-1', heading:'Where does the notice say “nine”?',
+    text:'A library notice says the main doors open at 9:30 a.m. On weekdays the ramp opens half an hour earlier. The answer to a visitor’s Tuesday question says “nine.” Can you support it without finding that exact word?\nTuesday is a weekday. Subtracting 30 minutes from 9:30 gives 9:00. Now leave the answer alone and ask about Sunday. Which part of the argument fails?',
     figure:{
       kind:'tokens',label:'Follow the opening-time evidence',names:['Day','Doors','Offset','Ramp'],
       frames:[[2,1,0,0],[2,2,2,2],[3,2,4,4]],
       captions:['Tuesday fits the weekday rule. Look up the opening time for the doors.','The doors open at 9:30. Subtracting thirty minutes gives a supported ramp time of nine.','Sunday fails the weekday condition. The door time remains available, but the offset and ramp time are unresolved.'],
       note:'Invented notice and ideal support judgments. Checks mark established steps, the cross marks a failed condition and dots mark uncertainty.'
     },
-    after:'The Sunday answer could still happen to be true. These two sentences leave it open. An automated judge can miss a condition like “on weekdays,” so looking at which evidence it used can explain a surprising faithfulness score.'
+    after:'The weekday rule no longer supplies an offset. Nine might still be correct on Sunday, but these sentences leave it open. When a faithfulness score looks surprising, check which conditions the judge used.'
   },
   {
-    id:'extrinsic-hallucinations', at:'step-1', heading:'What exactly happened in 1910?',
-    text:'You find three records bearing the archive’s name. A newspaper says the city approved the archive in 1910. A lease records its move into the station in 1918. A visitor register says it first opened to the public in 1920. Which records support the claim “The archive first admitted visitors in 1910”?\nCheck the **event** as carefully as the name and year. Approving a plan, occupying a building and admitting visitors can all happen to the same institution on different dates. A search for the archive’s name and “1910” might rank the newspaper first because both terms appear together.\nRead each record against the proposed claim. Predict which record can actually settle the date.',
+    id:'extrinsic-hallucinations', at:'step-1', heading:'What happened at the archive in 1910?',
+    text:'Test the claim that the archive first admitted visitors in 1910. A newspaper matches the name and year, so a search might put it first. Read the verb. The city approved the archive that year. Did anyone walk through its doors?\nA lease places the move into the station in 1918. A register dates the first public opening to 1920. Only the last record addresses the **event** in the claim, and its date contradicts the proposed answer.',
     figure:{
       kind:'tokens',label:'Match the event in the record',names:['Archive','Visitors','1910'],
       frames:[[2,3,2],[2,3,3],[2,2,3]],
       captions:['The newspaper matches the archive and year. Its event is approval, so the visitor date remains open.','The lease describes moving in during 1918. It also leaves the visitor date open.','The register identifies the first public opening. Its date of 1920 contradicts the claimed 1910.'],
       note:'Invented documents. A cross marks a field that differs from the proposed claim. The event determines whether the date is relevant.'
     },
-    after:'The newspaper and lease can remain entirely reliable sources for other questions. Only the register in this exercise makes a claim about first admission. Narrowing the question before searching can prevent a correct date from being attached to the wrong event.'
+    after:'The newspaper and lease can settle other questions. Name the event before searching so a correct date for one milestone doesn’t migrate to another.'
   },
   {
-    id:'react', at:'step-2', heading:'Why does the same lookup return a different sentence?',
-    text:'Imagine a browser with one open tab. A successful search opens a page in that tab. A lookup works like “find next” inside the page. The name of the open page is part of the **state**, the information the tool keeps between requests.\nTry a version of the museum puzzle where the opening lines of the Port Vale article cover population and history. The river appears farther down. There are no mentions of “river” anywhere in the museum article.\nBegin on the museum page and request a lookup for “river.” After that fails, which action would make it worth trying the identical lookup again?',
+    id:'react', at:'step-2', heading:'What changed between two identical lookups?',
+    text:'Think of the tool as a browser with one tab. A successful search opens an article. Lookup finds the next match inside it. The open article is part of the tool’s **state**, information it carries from one request to the next.\nLook for “river” on the museum page. There’s no match. Search for Port Vale. This time, let the city article open with population and history. Try “river” again. This time the tool reaches a sentence farther down the city page.',
     figure:{
       kind:'tokens', label:'Which page does lookup inspect?',names:['Museum','Lookup','City','Lookup'],
       frames:[[2,3,0,0],[2,3,1,0],[2,3,2,2]],
       captions:['The museum article gives Port Vale. Looking for “river” on that page yields no match.','Search for Port Vale to open the city article. The first few sentences still leave the river unnamed.','Lookup now searches the city article and finds the sentence naming the Lark River.'],
       note:'Invented pages. The cross marks a miss and the arrow marks the change of page. The two lookup requests use the same word.'
     },
-    after:'A failed lookup tells us something about the current page and the wording we tried. It gives no reason to conclude the city has no river. To understand a tool call, inspect the state it ran in as well as the written command.'
+    after:'The first failure tells you where the word was missing. To judge a lookup, check both the requested phrase and the page that was open when the tool ran.'
   },
   {
-    id:'toolformer', at:'step-3', heading:'How does a more likely word turn into a smaller loss?',
-    text:'Take one tiny piece of the ticket example. Suppose “486” occupies one token in our exercise. The training passage already tells us this token comes next. We want to measure how surprised the model is to see it.\nA common measure of **prediction loss** takes the natural logarithm of the probability assigned to the observed token and flips the sign. You can read this as a surprise scale. A certainty of 1 costs zero. A probability near 0.135 costs about 2 because e raised to −2 is about 0.135.\nNow let the bare request lift the token’s probability to about 0.202, followed by a rise to about 0.449 with the calculator result. Predict which change removes more surprise.',
+    id:'toolformer', at:'step-3', heading:'How much did the calculator help?',
+    text:'Treat “486” as one token in a ticket calculation. The training passage tells us it comes next. Measure the model’s surprise by taking the negative natural log of the probability it assigns to that token. This **prediction loss** is zero at certainty and about 2 at probability 0.135.\nThe calculator request alone lifts the probability to 0.202, dropping loss to about 1.6. With the result visible it reaches 0.449 and loss falls to 0.8. Which step bought the larger reduction?',
     figure:{
       kind:'trace',label:'Loss on the original number token',names:['No call','Request','Result'],
       frames:[[2,null,null],[2,1.6,null],[2,1.6,0.8]],
       captions:['Without a call, the model assigns about 13.5% to the observed number. Its loss is about 2.0.','The request alone raises the probability to about 20.2%. Loss falls by 0.4.','Seeing the returned value raises the probability to about 44.9%. Loss drops another 0.8.'],
       note:'Toy natural-log losses for one token. The full filter combines weighted losses across several upcoming tokens.'
     },
-    after:'Even the last probability is below one half. The tool still made the known continuation much easier to predict. The training filter measures that improvement relative to what the model could already predict from the request.'
+    after:'The returned value removed another 0.8 units of surprise even though the probability stayed below half. Comparing with the bare request isolates the extra help the result supplied.'
   },
   {
-    id:'voyager', at:'step-1', heading:'Do five planks add up to a pickaxe?',
-    text:'Suppose a crafting table is already within reach. The explorer carries five wooden planks and nothing else. A wooden pickaxe needs three planks and two sticks. Comparing that recipe directly with the inventory makes the task look blocked.\nA second recipe changes the picture. Two planks make a batch of four sticks. Work backward from the pickaxe and reserve the three planks needed for its head. Exactly two remain available for the sticks.\nFollow the inventory through the two crafting actions. How many sticks should still be in the explorer’s pack when the pickaxe appears?',
+    id:'voyager', at:'step-1', heading:'Can five planks become a pickaxe?',
+    text:'A crafting table is within reach. The pack contains five planks and no sticks. The pickaxe recipe calls for three planks and two sticks. Before searching for wood, check what else the explorer can make.\nReserve three planks for the head. The other two make four sticks. Spend two of those with the reserved planks and count what remains. You have a wooden pickaxe and two spare sticks.',
     figure:{
       kind:'tiles',label:'Resources through two recipes',names:['Planks','Sticks','Pickaxes'],
       frames:[[5,0,0],[3,4,0],[0,2,1]],
       captions:['Five planks are available. Three must survive the first craft for the pickaxe head.','Spend two planks to make four sticks. The remaining three planks are just enough.','Spend three planks and two sticks. One wooden pickaxe and two spare sticks remain.'],
       note:'An illustrative inventory using the game recipes. A nearby crafting table is assumed throughout.'
     },
-    after:'Start with four planks instead and making sticks leaves just two planks. Now the explorer really needs another source of material. This difference between a missing ingredient and an unreachable ingredient helps explain why a curriculum can propose intermediate tasks.'
+    after:'Start with four planks and making sticks leaves only two planks for the head. The first inventory needed an intermediate task. The second also needs another source of wood. That distinction can guide a curriculum.'
   },
   {
-    id:'memgpt', at:'step-3', heading:'Should “mint today” replace “usually jasmine”?',
-    text:'Suppose the assistant’s standing note says you prefer jasmine tea. On a trip you write “I’ll have mint today because the café is out of jasmine.” The next morning you ask for your usual tea. Which detail belongs in the answer?\nThere are two separate decisions here. The conversation log can preserve what you said about mint. The editable working note needs to capture what should guide future orders. A one-day substitution can be worth remembering without becoming a standing instruction.\nNow change the message to “Please make mint my usual tea from now on.” Predict which part of memory should change this time.',
+    id:'memgpt', at:'step-3', heading:'Does mint become the usual order?',
+    text:'The standing preference says jasmine. On a trip you write, “I’ll have mint today because the café is out of jasmine.” Tomorrow you ask for your usual tea. Which order should the assistant place?\nKeep the substitution in the conversation log and leave jasmine in the working note. Now try “Please make mint my usual tea from now on.” This time the note should change as well. Both teas still appear in the log.',
     figure:{
       kind:'grid', label:'Which tea is the standing choice?',names:['Jasmine','Mint'],rows:['Logged','Usual'],
       frames:[[[1,0],[1,0]],[[1,1],[1,0]],[[1,1],[0,1]]],
       captions:['Jasmine appears in the conversation log and in the standing preference.','The trip adds a mention of mint to the log. The usual order stays jasmine.','An explicit change updates the standing choice to mint. Both teas still appear in the history.'],
       note:'A 1 means the tea appears in that row. This illustrates a desired editing decision, which a model can get wrong.'
     },
-    after:'A search for “mint” succeeds after either message. To decide what that hit means, read the surrounding words. “Today” limits the request to one occasion, while “from now on” changes how the assistant should respond in later conversations.'
+    after:'Searching for “mint” finds both messages. Read the words around the match. “Today” limits the request to one order, while “from now on” gives it a role in later decisions.'
   },
   {
-    id:'effective-agents', at:'step-2', heading:'What if one message needs two routes?',
-    text:'A shopper asks “Can I return my book, and do you have the paperback in stock?” The router recognizes a return and sends the message to the policy branch. The reply explains the return window perfectly. Half the request is still unanswered.\nBreak the message into two decisions about evidence. The written policy can answer the first part. Current inventory can answer the second once the edition is identified. A **router**, the part that sends requests to different branches, can mark both needs if the program allows more than one label per message.\nTry each route alone before combining them. Which missing piece could a clearer explanation of the return policy supply?',
+    id:'effective-agents', at:'step-2', heading:'Can a single ticket take two routes?',
+    text:'A shopper asks about returning a book and buying the paperback. The **router** sends the message to the branch that knows the return policy. Even a perfect account of the return window leaves the shopper wondering if a paperback is available.\nTry inventory alone. Once the edition is known, it can settle availability, but the return question stays open. Let the router mark both needs and wait for both branches before composing the reply.',
     figure:{
       kind:'tokens',label:'Coverage of a two-part request',names:['Returns','Stock','Reply'],
       frames:[[2,0,4],[0,2,4],[2,2,2]],
       captions:['With policy alone, the return question is covered and stock is still open.','With inventory alone, availability is known and the return question remains open.','Both checks together provide the evidence for a complete response.'],
       note:'Three alternative workflows for one invented request. Checks mean evidence is present. A dot marks an incomplete reply.'
     },
-    after:'No wording change can establish the live stock count. The shop can support this request with two predefined branches and a rule to wait for both. A useful test is to count how many requested parts each response resolves.'
+    after:'Count the parts of the request that the answer resolves. In this case two predefined checks and a rule for combining them supply all the evidence the shopper asked for.'
   },
   {
-    id:'generative-agents', at:'step-2', heading:'How can a memory be old and recently used?',
-    text:'A resident hears about the café party at noon. At five in the afternoon, a neighbor asks about evening plans. The memory system retrieves the noon invitation to help answer. At six, the resident makes a dinner plan.\nWhich time should the recency calculation use for the invitation? The observation was written at noon, but it was **last accessed** at five. Reading the entry refreshed its access time without changing the event it describes.\nCompare that invitation with a greeting recorded at four and never retrieved again. At six, which memory has gone longer without use?',
+    id:'generative-agents', at:'step-2', heading:'Which memory did the resident use last?',
+    text:'At noon a resident learns about a café party. At four a neighbor says hello. Just before five the greeting has the advantage on recency. Then a conversation about evening plans brings the invitation back to mind.\nAt six the resident plans dinner. Compare when each memory was **last accessed**. The invitation was read an hour ago. The greeting has gone untouched for two hours. The older event now has the more recent access time.',
     figure:{
       kind:'bars', label:'Hours since each memory was used',names:['Invitation','Greeting'],
       frames:[[5,1],[0,1],[1,2]],
       captions:['Just before the five o’clock conversation, the invitation has been untouched for five hours. The greeting is an hour old.','Retrieving the invitation resets its time since use to zero. The greeting remains untouched.','By six, the invitation was used one hour ago and the greeting two hours ago. The older event now has the recency advantage.'],
       note:'An invented afternoon. Bars show elapsed hours, so a shorter bar gives a stronger recency signal before normalization.'
     },
-    after:'Retrieving the invitation never moves the party itself. The start time stays in the text. Even with the recency advantage, the invitation could still lose a place in the next prompt if the resident is considering an unrelated question.'
+    after:'Retrieval refreshed the timestamp used for scoring. The party time in the text stayed put. A different topic could still push the invitation out of the next prompt.'
   },
   {
-    id:'swe-agent', at:'step-3', heading:'Why can deleting the legend look like a fix?',
-    text:'Suppose you can reproduce the reported bug by drawing a chart with the legend setting turned off. The key still appears because the program always draws it.\nAn agent deletes the drawing instruction. The file passes its syntax check and the reported chart now looks right. Before accepting the change, try the same chart with the switch turned on. What should a reader see?\nA **regression** is a feature that used to work and stops working after an edit. We can catch this one with two nearly identical charts. Change only the setting between them.',
+    id:'swe-agent', at:'step-3', heading:'What did removing the legend break?',
+    text:'Set the chart legend to Off. A key appears anyway because the program draws it unconditionally. Delete the drawing instruction. The syntax check passes and the reported chart looks right. What happens when you turn the legend back on?\nNow both charts have no key. The On case used to work, so losing it is a **regression**. Hold the data fixed and send both results to the agent. Together they point to the condition around the drawing instruction.',
     figure:{
       kind:'grid',label:'Legend visible under each setting',names:['Off','On'],rows:['Wanted','Actual'],
       frames:[[[0,1],[1,1]],[[0,1],[0,0]],[[0,1],[0,1]]],
       captions:['The original chart shows a legend in both cases. The Off column exposes the bug.','Deleting the drawing instruction hides both legends. The On column now exposes a regression.','Drawing the legend only when requested makes both columns agree with the desired behavior.'],
       note:'Invented chart test. A 1 means the legend is visible and a 0 means it is hidden.'
     },
-    after:'The failing example tells the agent what needs to change. The passing example tells it what to preserve. Sending both observations back gives the agent a reason to inspect the condition controlling the legend before it edits again.'
+    after:'The Off example identifies the behavior to repair. The On example identifies what to preserve. Drawing the key only when requested satisfies both tests.'
   },
   {
-    id:'codex', at:'step-1', heading:'Where does a function send its answer?',
-    text:'Feed the receipt function a list containing 4, 7 and 3. It adds correctly and the number 14 appears on your screen. Could a test for the expected total of 14 still fail?\nThe program that uses this function is its **caller**. Imagine a checkout that needs the total so it can apply a two-unit voucher. Printing 14 sends characters to the screen. Returning 14 hands a number back to the checkout, which can then calculate 14 − 2.\nIn Python, a function that finishes without returning a value gives the caller a special value called None. Try following the total through both versions of the function.',
+    id:'codex', at:'step-1', heading:'How can a test fail when 14 is on the screen?',
+    text:'Add the receipt entries 4, 7 and 3. The function prints 14. Now apply a two-unit voucher in the checkout program. Where does the checkout get the number it needs?\nTrace the two paths. Printing sends characters to the screen. Returning a number hands it to the **caller**, the program that invoked the function. In Python, falling off the end of the function without a return statement gives the caller None.',
     figure:{
       kind:'tokens',label:'Follow the receipt total',names:['Sum','Screen','Caller','Voucher'],
       frames:[[2,2,3,0],[2,0,2,1],[2,0,2,2]],
       captions:['The print-only version calculates and displays 14. The caller gets None, so its check for 14 fails.','A version that returns 14 sends it to the caller. The checkout can now apply the voucher.','The checkout subtracts two and gets 12, even though the function printed nothing.'],
       note:'Illustrative Python behavior. A check marks a successful operation. A plain card is unused or pending.'
     },
-    after:'A unit test can capture the returned value and compare it with 14. If the original task instead asked for a printed receipt, the test would need to inspect the displayed text. The specification tells us where to look.'
+    after:'A test that compares the return value with 14 fails on the printed version. The returning version lets the checkout compute 14 − 2 = 12 without printing a thing. If the task specified a printed receipt, the test should inspect the screen output instead.'
   },
   {
-    id:'starcoder', at:'step-1', heading:'Can a wrong variable name still produce a number?',
-    text:'Imagine the earlier lines already set **subtotal** to zero. The missing line should add up two items priced at seven and five. The later line reads “return subtotal.” A proposed completion writes the correct sum into a variable named **total**.\nA variable is a name the program uses to find a value. Think of subtotal and total as two different labeled drawers. Writing twelve in the second drawer leaves the first drawer untouched. Since the first drawer already contains zero, the program can finish without reporting a missing name.\nPredict the number that reaches the customer before checking the last column.',
+    id:'starcoder', at:'step-1', heading:'Why did a correct sum return zero?',
+    text:'A program starts with **subtotal** set to zero. The missing line must add prices of seven and five. Below the gap a line returns subtotal. One completion writes 12 into **total**. Which name will the return instruction read?\nPicture two labeled drawers. The second holds 12 and the first still holds zero. Both names exist, so the program can quietly hand the customer a zero bill. Write the sum into subtotal instead and 12 reaches the return line.',
     figure:{
       kind:'grid',label:'Read the name on the return line',names:['Subtotal','Total','Returned'],rows:['Try A','Try B'],
       frames:[[[0,null,null],[0,null,null]],[[0,12,null],[12,null,null]],[[0,12,0],[12,null,12]]],
       captions:['Both attempts begin with subtotal set to zero. Neither has calculated the item sum yet.','A writes twelve into total. B writes twelve into subtotal. The arithmetic agrees.','Both return subtotal. A silently returns zero, while B returns twelve.'],
       note:'Toy assignments. A blank means that name has no assigned value yet or the return line has not run.'
     },
-    after:'Try testing only an empty basket. Both versions could return zero and look correct. The suffix tells the model which name a later line reads, and a nonempty example helps a reviewer see whether the value actually reached that name.'
+    after:'The code after the gap tells the model which name matters. Test a nonempty basket to expose the mistake. With an empty basket both versions could return the expected zero.'
   },
   {
-    id:'deepseek-coder', at:'step-1', heading:'How can a valid tax call be off by a factor of 100?',
-    text:'The invoice file records a twenty-dollar purchase as 20. A helper in the tax file expects **cents** and returns the tax alone in cents. Assume a rate of ten percent. What will the helper make of an input of 20?\nIt sees twenty cents and returns two cents. The arithmetic is sound for the input it received. The invoice needed to convert twenty dollars to 2,000 cents before the call, then interpret the returned 200 cents as two dollars.\nTry one more variation. If the corrected helper result is already in cents, can we add that number directly to the original dollar amount?',
+    id:'deepseek-coder', at:'step-1', heading:'A $20 purchase earns two cents of tax',
+    text:'The invoice records dollars. A helper in another file expects **cents** and returns only the tax, also in cents. Send it 20 at a rate of 10% and it correctly charges two cents on what it sees as a twenty-cent purchase.\nConvert $20 to 2,000 cents before the call. Now the helper returns 200. What would happen if the invoice added that number straight to 20? It would print $220. Divide the tax by 100 first and the bill comes to $22.',
     figure:{
       kind:'grid',label:'Check the units at the file boundary',names:['Cents in','Tax cents','Tax $'],rows:['As sent','Fixed'],
       frames:[[[20,2,0.02],[null,null,null]],[[20,2,0.02],[2000,200,null]],[[20,2,0.02],[2000,200,2]]],
       captions:['Sending 20 directly gives a tax of two cents, or $0.02.','Converting the purchase first gives 2,000 cents in and 200 cents of tax out.','Divide by 100 on the way back. The intended tax is $2, one hundred times the original result.'],
       note:'Invented ten-percent tax with no rounding needed. Each column names its unit. Darker cells show larger numerical values.'
     },
-    after:'Adding 200 directly to 20 would produce a bill of $220. Converting both amounts to dollars gives $22. Seeing the helper’s definition and an existing caller gives the model clues about both conversions, even if the function accepts any number.'
+    after:'A numeric argument can pass a type check in either unit. Read the helper definition and an existing caller to find the conversions on both sides of the call.'
   },
   {
-    id:'alphacode', at:'step-1', heading:'What does a long list cost before the first repeat?',
-    text:'Imagine a contest input whose first eight words are all different. One draft checks each incoming word against every earlier word until it finds a repeat. The first word costs zero comparisons, the second costs one, and the third costs two. The eighth needs seven more.\nA different draft keeps a **set**, a collection that can answer “Have I seen this word?” It asks once per word, then inserts that word if it is new. A hash table can usually answer that question quickly by using the word to locate its storage area.\nIf we double the number of distinct words from four to eight, will both counts double?',
+    id:'alphacode', at:'step-1', heading:'What if the first eight words are different?',
+    text:'One contest entry scans every earlier word for a match. Four distinct words cost 0 + 1 + 2 + 3 = 6 comparisons. Extend the input to eight and the last word alone needs seven. The total reaches 28. Did doubling the input double the work?\nAnother entry keeps a **set** of words already seen. It asks one membership question per word and inserts each new arrival. That takes four lookups, then eight. A hash table usually makes each lookup quick.',
     figure:{
       kind:'bars',label:'Work before a repeated word appears',names:['Pair checks','Set queries'],
       frames:[[6,4],[28,8],[120,16]],
       captions:['Four distinct words cost 0 + 1 + 2 + 3 = 6 pair comparisons, or four set queries.','Eight distinct words cost 28 pair comparisons. The set makes eight membership queries.','Sixteen distinct words cost 15 × 16 ÷ 2 = 120 comparisons. The set makes sixteen queries.'],
       note:'Toy operation counts for two different algorithms. A set query can involve several machine operations. Insertions and memory costs are omitted.'
     },
-    after:'The first count grows roughly fourfold each time we double a long list. A short public example may finish quickly with either draft. The input limit tells us whether that difference in growth deserves attention before choosing a submission.'
+    after:'On long lists of distinct words the pair count roughly quadruples with each doubling. Look at the contest input limit before choosing between drafts that both finish a short public example quickly.'
   },
   {
-    id:'qwen25-coder', at:'step-1', heading:'How can a complete file teach the next token?',
-    text:'Consider a training line that returns the price after subtracting a discount. The whole line already exists in the file. If the model can read that file, what stops it from copying the answer at each position?\nIn ordinary next-token training, each position can use only the earlier pieces to predict the next one. This restriction is called a **causal mask**. The training program has the complete line so it can score each prediction. The information available to a particular prediction stops just before its target.\nSuppose the model guesses a plus sign where the file has a minus sign. Which sign should appear in the training context for the next prediction?',
+    id:'qwen25-coder', at:'step-1', heading:'Who gets to see the minus sign?',
+    text:'The training file contains a complete line subtracting a discount from a price. To predict the operator, the model can use the earlier pieces. A **causal mask** keeps later pieces out of reach. The training program can still read the minus sign to grade the guess.\nSuppose the model predicts plus. Which operator appears in the context for the next training prediction? The program supplies the minus sign from the file. Now try the same line in an editor with no reference completion.',
     figure:{
       kind:'tokens',label:'Move the next-token target',names:['return','price','−','discount'],
       frames:[[2,1,0,0],[2,2,1,0],[2,2,2,1]],
       captions:['After “return,” the target is “price.” The operator and discount are still hidden from this prediction.','Given “return price,” the model is scored on whether it predicts subtraction.','The recorded minus sign is now visible when predicting “discount,” even if the earlier guess favored addition.'],
       note:'Illustrative pieces of a code line. Checks mark supplied context, the arrow marks the target and plain cards are later text. Actual token boundaries can differ.'
     },
-    after:'During generation in an editor, there may be no answer key. A plus sign the model actually writes becomes part of its next input. This difference explains how one early choice can steer the rest of a generated line.'
+    after:'During generation the plus sign the model writes becomes part of its next input. An early mistake can steer later predictions even though training used the correct prefixes.'
   },
   {
-    id:'alphacodium', at:'step-1', heading:'Should we change case before or after counting?',
-    text:'Suppose the statement asks for distinct words while ignoring capitalization. “Tea tea” should count once. A proposed plan says to remove duplicates and convert to lowercase. It mentions both requirements. Does the order matter?\nUse the longer input “Tea tea Tea mint.” A **set** keeps one copy of each distinct value it receives. If the program builds the set before changing case, the names Tea and tea occupy two entries. Converting the surviving entries into a lowercase list leaves two copies of tea in that list.\nFollow the same input through both orders. Predict how many entries each program counts if it removes duplicates only once.',
+    id:'alphacodium', at:'step-1', heading:'When should “Tea” become “tea”?',
+    text:'Count distinct words in “Tea tea Tea mint” while ignoring case. A **set** keeps one copy of each distinct input. Insert the original words first and it holds Tea, tea and mint. Lowercase that result into a list. How many entries remain?\nThere are still three entries because the list now contains tea twice. Try converting each word before inserting it. Both spellings land on the same entry and the count drops to two.',
     figure:{
       kind:'tiles',label:'Entries left after each operation',names:['Set first','Case first'],
       frames:[[4,4],[3,4],[3,2]],
       captions:['Both plans receive four words, including two identical copies of “Tea.”','Set first keeps Tea, tea and mint. Lowercasing first keeps all four positions for now.','The first plan produces a list of three entries. The second builds its set from the lowercase words and counts two.'],
       note:'Invented test with one deduplication step per plan. Each tile is an entry still present, including any duplicates.'
     },
-    after:'A more precise checklist can say “Convert every word to lowercase before inserting it into the set.” This small example exposes a sequencing error that an all-lowercase public example would never reveal.'
+    after:'Write the order into the plan. Lowercase every word before adding it to the set. A mixed-case example catches this slip even when both versions pass every lowercase example.'
   },
   {
-    id:'swe-bench', at:'step-1', heading:'What does it mean for a patch to apply?',
-    text:'Picture an old chart file with the instruction “read the first point” between two familiar lines. The proposed **patch** asks to insert an empty-input check just above that instruction. It includes a few nearby lines so the editing tool can recognize the location.\nA patch can fail before the chart function ever runs. Perhaps it names a file that only exists in a later release, or the lines near the proposed edit differ from the old checkout. The evaluator first needs a version of the project containing the proposed change.\nTry fixing the path while leaving the unfamiliar surrounding lines untouched. Is the evaluator ready to test the chart yet?',
+    id:'swe-bench', at:'step-1', heading:'Can the evaluator put the edit in place?',
+    text:'An old chart function reads its first point before checking for empty input. A proposed **patch** supplies a guard, a file path and nearby lines to identify the insertion point. Which version of the file does the evaluator have?\nA path from a later release may lead nowhere in the test checkout. Fix the path and try again. The tool still needs to recognize the surrounding text. A shift of a few line numbers can be harmless if that text still identifies the location.',
     figure:{
       kind:'tokens', label:'From a proposed edit to a runnable checkout',names:['File','Lines','Apply','Test'],
       frames:[[3,0,0,0],[2,3,0,0],[2,2,2,1]],
       captions:['The proposed file path does not exist in this checkout. The editing tool cannot place the change.','The file now exists, but the target lines still fail to match anywhere in it.','The file and surrounding lines match. The patch applies and the evaluator can start the tests.'],
       note:'Illustrative text patch. A cross marks a failed check and the final arrow marks the next action, with its outcome still unknown.'
     },
-    after:'Moving a function a few lines down may be harmless if its surrounding text still identifies the right place. Conversely, an edit can fit perfectly and still return the wrong chart. Application and behavioral correctness answer two separate questions.'
+    after:'Once the patch applies, the evaluator can run tests against the changed program. A perfectly placed edit can still draw the wrong chart.'
   },
 ]

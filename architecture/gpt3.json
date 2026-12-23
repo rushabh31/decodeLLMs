@@ -1,0 +1,24 @@
+{
+  "title": "How do examples change Noor’s next word?",
+  "kind": "compare",
+  "labels": [
+    "Instruction only",
+    "Toy next token",
+    "Two worked shots",
+    "Toy next token"
+  ],
+  "details": [
+    "Same rain question",
+    "Umbrella 32%",
+    "Same rain question",
+    "Umbrella 66%"
+  ],
+  "caption": "The invented probabilities compare two prefixes using the same pretrained weights. Changing the demonstrations can redistribute probability before decoding picks an answer.",
+  "steps": [
+    1,
+    3,
+    1,
+    3
+  ],
+  "page": 7
+}

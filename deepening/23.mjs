@@ -7,10 +7,10 @@ export default {
   "sections": [
     {
       "heading": "Nudge the route while preserving the score used for mixing",
-      "text": "Three toy experts have affinities A 0.60, B 0.55 and C 0.50. Select the best two after adding a routing bias to C. At zero it stays out. At plus 0.10 it joins A, and at plus 0.20 it places first. Once selection is done, the model uses original affinities for the mix. With A and C selected, their respective shares are 0.60 divided by 1.10 and 0.50 divided by 1.10.",
+      "text": "A, B and C have raw affinities 0.60, 0.55 and 0.50. With no bias A and B win. Give C another 0.10 for selection and it joins A. Give C 0.20 and it takes first place, still alongside A.",
       "page": 9,
       "ref": "§2.1.2 · Equation 16",
-      "after": "The bias matters for deciding which work runs. It never substitutes for the learned affinity inside the averaging weights, so C’s share stays the same when its bias changes from 0.10 to 0.20.\n\nCompare the last two frames and note where the first-place routing score moves. Expert C can outrank A for selection without having a larger original affinity. The mix still favors A. If you conflated the two scores, that stable percentage would look puzzling.",
+      "after": "Once A and C are selected, their weights are 0.60 ÷ 1.10 ≈ 0.545 and 0.50 ÷ 1.10 ≈ 0.455. The larger shift in C’s selection score does not change either operand of the blend.",
       "figure": {
         "label": "Bias added to C",
         "min": 0,
@@ -19,7 +19,7 @@ export default {
         "value": 10,
         "h": 237,
         "alt": "The routing score for expert C grows and crosses the other scores. Output share labels depend only on the original scores of the two winners.",
-        "note": "A tops any tie in this invented example. V3 updates biases by monitoring batch load and retains a small complementary sequence-wise loss.",
+        "note": "The affinities and biases are invented. The ordering and the normalized weights use distinct scores.",
         draw(v,g){
          const {text,rect}=g
          const p=[.60,.55,.50],a=[p[0],p[1],p[2]+v/100],selected=v===0?[0,1]:[0,2]
@@ -40,10 +40,10 @@ export default {
     },
     {
       "heading": "Give the extra training module the actual intervening token",
-      "text": "Read a sequence “the red train slows”. The base hidden representation at “red” predicts “train”. The extra module receives that hidden representation and the observed “train” embedding, combines them with a learned projection, and predicts “slows”. Training can supply the observed token as a condition for the extra loss. That token is still invisible when forecasting “train” itself.",
+      "text": "At “red” the base state predicts the word “train.” The auxiliary module takes that same state and the observed embedding for “train” to predict “slows.” The supplied training token is the answer to the base task and input to the second task.",
       "page": 11,
       "ref": "§2.2 · Equations 21–25",
-      "after": "One module adds one extra depth in V3. Standard inference may discard this module, while a speculative method can use it to draft tokens for verification.\n\nTreat the known intervening word like a bridge available to the auxiliary target. The original last position cannot cross that bridge when guessing the word on it. This is why giving the module one more target does not show that the base sees future tokens.",
+      "after": "You can start learning the auxiliary prediction without feeding the base model its own answer. Their input boundaries are shifted by one token.",
       "figure": {
         "label": "Two causal prediction losses",
         "kind": "tokens",
@@ -70,19 +70,19 @@ export default {
           ]
         ],
         "captions": [
-          "The base model reads the prefix and predicts the next observed token.",
-          "The observed next token is supplied to the auxiliary module, which predicts the following one.",
-          "Record separate losses for the two targets and combine them with a weight."
+          "The base state predicts “train” from the old prefix.",
+          "Supply observed “train” to the extra module and request “slows.”",
+          "The two targets supply supervision at different depths."
         ],
-        "note": "The boxes are schematic sequence pieces rather than the model’s actual tokenization."
+        "note": "The invented three words display the distinct conditions for the two losses."
       }
     },
     {
       "heading": "Fit small values without letting one outlier set the scale",
-      "text": "In a toy number format, choose one spacing for a group and round values to the closest multiple. If the group includes 0.2, 0.4 and 100, spacing 10 preserves 100 but rounds the small numbers to zero. Give the small values their own group with spacing 0.1 and both can survive. V3 uses tile and block scales for low-precision representations and higher precision where needed.",
+      "text": "With an invented grid spacing of 10, small numbers 0.2 and 0.4 round to zero. A much larger value 100 fits that grid. A separate group with spacing 0.1 keeps both small values while the large number retains a coarse scale.",
       "page": 16,
       "ref": "§3.3.2 · Fine-grained quantization",
-      "after": "The drawing uses decimal steps to show the effect of choosing separate scales. FP8 has exponents and its rounding grid is not uniform in the same way.\n\nThe toy spacing illustrates a problem with choosing a single scale for a wide range of values. A single large value determines what counts as small enough to round away. Grouping values locally makes it possible for a pair of small values to retain distinct representations.",
+      "after": "The example illustrates why formats can use multiple scales at once. The report uses tile and block scales and keeps some work in higher precision. FP8’s actual levels are not the uniform grid in the drawing.",
       "figure": {
         "label": "Toy rounding scales",
         "kind": "tokens",
@@ -109,19 +109,19 @@ export default {
           ]
         ],
         "captions": [
-          "The small values start as two and four tenths.",
-          "With a shared coarse spacing, both round to zero while the outlier can survive.",
-          "Separate scaling preserves both small values without changing how the large value is represented."
+          "One coarse scale keeps the large value visible.",
+          "The small values can suffer coarse rounding in the same group.",
+          "Separate scales preserve both small and large values in the toy case."
         ],
-        "note": "Crossed-out small values round to zero in the coarse toy grid. FP8 does not use these decimal spacings."
+        "note": "The toy values illustrate rounding loss under different groupings."
       }
     },
     {
       "heading": "Cover communication with a different chunk’s work",
-      "text": "When experts live on different nodes, a token’s activations have to reach the selected experts and their outputs travel back. Imagine computation takes four time units and data movement three. If both must run serially, the total is seven. When a ready chunk can compute during another’s transfer, and resources support that overlap, the ideal lower bound becomes four.",
+      "text": "If a chunk uses four units of computation and three of transfer in sequence, the two tasks span seven units. Overlapping two units leaves five. With full overlap of the shorter transfer under other ready work, a steady-state example could span four.",
       "page": 13,
       "ref": "§3.2.1 · Figures 4–5",
-      "after": "DualPipe arranges forward and backward chunks to create such opportunities in the real pipeline. Overlap can shrink exposed waiting time even when the same number of bytes are sent.\n\nThe transfer bar stays at three in all frames. Overlap reduces how much time it adds to the overall schedule, without reducing the amount of traffic in this example. A busy network and a busy worker can therefore show useful overlap even when neither task became simpler.",
+      "after": "The lower bound requires other chunks that are ready to run and capacity to do both operations together. Dependencies and competing device work can give a larger realized time.",
       "figure": {
         "label": "Toy overlap scenarios",
         "kind": "bars",
@@ -148,19 +148,19 @@ export default {
           ]
         ],
         "captions": [
-          "Serial computation and transfer cost seven time units.",
-          "Hiding two transfer units behind compute reduces the total to five.",
-          "Hiding all three reduces the critical path to four."
+          "Serial phases add to 7 units.",
+          "Two units of overlap leave 5.",
+          "Fully covering the transfer leaves the 4-unit compute interval."
         ],
-        "note": "The paper shows a more complex schedule with two directions, several ranks and real synchronization costs."
+        "note": "The durations illustrate partial and ideal overlap. They are not timing measurements from DualPipe."
       }
     },
     {
       "heading": "Check the extra-loss effect at two model sizes",
-      "text": "The MTP ablation trains two smaller model scales with and without the auxiliary module and discards that module at inference. For small-scale GSM8K, reported exact match rises from 25.4 to 31.4. At the larger scale it moves from 72.3 to 74.0. The same table shows a small HumanEval change from 20.7 to 26.8 and a larger-scale change from 44.5 to 53.7.",
+      "text": "On small-scale GSM8K, adding MTP raises 25.4 to 31.4, and at the larger scale it moves 72.3 to 74.0. HumanEval moves from 20.7 to 26.8 and 44.5 to 53.7 across the two scales. Five-shot MMLU grows from 50.0 to 53.3 at the smaller scale and decreases from 67.5 to 66.6 at the larger scale.",
       "page": 26,
       "ref": "§4.5.1 · Table 4",
-      "after": "The comparison holds other architecture and data choices fixed within each size. Gains differ across tasks, and the example does not prove every metric improves when adding the loss.\n\nRead each pair as a matched training comparison at one model size. The small variant’s gain on a test can appear different from the large variant’s gain. That is exactly why reporting both sizes and multiple tasks is more informative than citing one favorable percentage.",
+      "after": "The extra loss is useful in several cells without producing a uniform gain. Both benchmark variants remove the extra module at inference in this ablation, helping isolate a training effect.",
       "figure": {
         "label": "Reported ablation pairs",
         "kind": "bars",
@@ -191,11 +191,11 @@ export default {
           ]
         ],
         "captions": [
-          "GSM8K exact match improves in both size comparisons.",
-          "HumanEval pass-at-one also improves in both, with a bigger gain for the larger variant.",
-          "The larger MMLU result falls from 67.5 to 66.6 despite an increase for the small variant."
+          "GSM8K improves at both sizes, with a larger change at the smaller scale.",
+          "HumanEval gains 6.1 and 9.2 points respectively.",
+          "Five-shot MMLU goes from 50.0 to 53.3 and from 67.5 to 66.6."
         ],
-        "note": "The metrics and prompting setups differ by benchmark. Compare the two versions within a task and size."
+        "note": "The frames show Table 4 scores in matched no-MTP and MTP pairs at each model scale."
       }
     }
   ]

@@ -7,11 +7,11 @@ export default {
   sections:[
     {
       heading:'Use parallel workers for latency or for agreement',page:1,ref:'Workflow: Parallelization',
-      text:"The article distinguishes sectioning from voting. For a room reservation request, independent reviewers might check date, headcount, and accessibility simultaneously. For a disputed date, several reviewers might instead work on the same question and vote. Move through an invented three-worker trace to compare the division of work, the slowest currently completed worker, and the differing results of two routing choices.\nIn the first stages the bars represent different checks, and each check must finish before combining the result. In the final state they represent several judgments about one value. Read the labels before comparing the two kinds of parallel work.",
+      text:"Assign three workers to independently check date, headcount and accessibility. They produce different facts for one reservation decision. If you instead ask each worker for the same uncertain date, combine votes to estimate which date is most likely.",
       figure:{
         label:'Worker snapshot',min:1,max:4,step:1,value:2,h:255,
         alt:'Bars fill as independent workers finish. In the last view three result chips group under their voted date.',
-        note:'Parallel calls can still raise total cost. The slowest required branch controls when the result can be combined.',
+        note:"The workers and times are invented to show two parallelization patterns.",
         draw(v,g){
           if(v===4){
             let s=g.text(320,36,'Same question, three readings',25);
@@ -37,46 +37,62 @@ export default {
           return ['Three independent work items start together.','The date check finishes at two seconds. The remaining checks continue.','All checks finish at five seconds. Sequentially they would have taken ten seconds.','Voting sends the same question to three workers. Tuesday wins two votes to one.'][v-1];
         }
       },
-      after:'Sectioning divides the information needed for the result. Voting repeats a judgment. Agreement can be misleading when reviewers share the same evidence or failure mode.'
+      after:"Parallel sections can reduce latency, with combined readiness set by the slowest needed result. Voting spends resources on redundant judgments of one item."
     },
     {
       heading:'Find when a cheap routing decision pays off',page:1,ref:'Workflow: Routing',
-      text:"Routing sends cases to specialized follow-up instructions, tools, or models. Suppose a toy batch contains ten requests. A large path costs five credits per request and a small path costs one. Routing itself costs one credit per request. If six requests can safely take the small path, the combined cost is 36 credits, compared with 50 for the all-large path. The savings disappear if routing sends answers to unsuitable branches.\nThe routing charge is incurred for every request in the example. Sending only two requests to the cheap path saves eight credits on model choice and adds ten in classification, so it costs two credits more overall.",
+      text:"Ten requests cost 50 credits on an all-large path at five credits each. Routing costs ten credits. With two small-path requests, the total is 10 + 2 + 40 = 52. With six small, it is 10 + 6 + 20 = 36.\n\nThe economics only work if the cheaper branch still serves the routed tasks. A false assignment can erase savings through errors or repeated work.",
       figure:{
         label:'Routing mix',kind:'bars',names:['Router','Small','Large'],
         frames:[[0,0,50],[10,2,40],[10,6,20]],
-        captions:['Send all ten requests to the large path for 50 credits.','Routing two to the small path costs 52 credits after classification.','Routing six to the small path costs 36 credits when the branch choices are sound.'],
-        note:'Costs are invented and omit retry, quality, and maintenance costs. A classifier needs its own evaluation.'
+        "captions": [
+          "The all-large path costs 50 credits.",
+          "Two cheap assignments plus routing cost 52 credits.",
+          "Six cheap assignments reduce the total to 36."
+        ],
+        note:"Costs and task counts are invented."
       }
     },
     {
       heading:'Decide when a failed check should stop a chain',page:1,ref:'Workflow: Prompt chaining',
-      text:"Prompt chaining gives one model call’s output to the next. A program-controlled gate can reject an invalid intermediate result before any downstream action uses it. A toy receipt workflow must extract the amount, check that a currency is present, and write a record. If the extraction says only 30, recording the result could corrupt a report that combines amounts across currencies.\nThe missing field is a reason to stop rather than guess a currency. If the receipt has both USD and EUR amounts, even an extracted currency symbol needs to be tied to the amount recorded in the next step.",
+      text:"A receipt chain extracts amount, checks currency and stores the result. A parsed value of 30 with no currency should stop at the gate. If the receipt says 30 euros, the program can continue with both fields bound together.\n\nThe check uses a requirement known before running the workflow. It prevents an incomplete extraction from growing into inconsistent stored data.",
       figure:{
         label:'Validation state',kind:'tokens',names:['Extract','Currency','Store'],
         frames:[[2,1,0],[2,3,0],[2,2,4]],
-        captions:['The model extracts the amount 30. The currency check still needs evidence.','The required field is missing and the chain stops before storage.','Finding USD in the receipt lets validation pass and enables storage.'],
-        note:'Choose a gate with a concrete condition. It should fail in a visible way that the surrounding program can handle.'
+        "captions": [
+          "Extract an amount from the receipt.",
+          "Stop when the currency field is missing.",
+          "Save only once both amount and currency pass validation."
+        ],
+        note:"The receipt records place a validation gate before the save action."
       }
     },
     {
       heading:'Choose a tool interface that prevents ambiguity',page:1,ref:'Appendix 2 · Prompt engineering your tools',
-      text:"A tool needs input fields the model can supply reliably as its context changes. Anthropic describes a file-operations example where using absolute paths reduced errors after moving across directories. Here, an invented editing session begins in the project root and then switches to a reports folder. The same relative path refers to two different targets after the switch, while a root-qualified path still names the intended report.\nThe environment’s working directory can change between calls, while a path written earlier in the conversation stays the same string. One reason to specify full locations is that the model may otherwise act on a path whose meaning quietly changed.",
+      text:"An editing tool starts at the project root and moves into reports. A relative path can now identify a different file even though the input string stayed fixed. The article’s example uses an absolute path to keep the target unambiguous across tool calls.\n\nThe choice of argument shape can prevent errors stemming from state changes. Clear descriptions also help the model predict how the same argument will be interpreted later.",
       figure:{
         label:'Path resolution',kind:'tokens',names:['Root','Change dir','Relative','Absolute'],
         frames:[[2,0,1,0],[2,2,3,0],[2,2,3,4]],
-        captions:['A relative path appears to work while the process stays at the project root.','Changing folders makes that same path resolve against a different working location.','A root-qualified path reaches the intended file independent of the current folder.'],
-        note:'The broader design principle is to pick arguments with predictable meaning and give the model testable examples.'
+        "captions": [
+          "Start with an intended file relative to the root.",
+          "Change the working directory and the path resolves elsewhere.",
+          "Use an absolute path to preserve the intended target."
+        ],
+        note:"The folder names illustrate the paper’s tool design example."
       }
     },
     {
       heading:'Budget for a route that may need human input',page:1,ref:'Agents · Working with human input and stopping conditions',
-      text:"An agent can choose its own steps while a program limits the time or actions. In an invented event-booking task it can inspect three venue listings, but its final choice depends on whether the guest needs step-free entry. The agent can gather comparable facts and pause when the missing preference would change the booking. A working limit bounds the cost of any later search.\nCompare the inventory of information with the action gate. It is possible to have every public fact about the venues and still lack the private constraint that decides between them. Asking for that constraint is part of finishing the task correctly.",
+      text:"A venue request lacks an accessibility requirement. The model can read three listings and prepare comparable options. It must ask whether step-free access is required before committing if the answer could change the booking.\n\nA stopping condition can allow evidence gathering without forcing an irreversible decision. Additional public listings cannot substitute for the user’s private constraint.",
       figure:{
         label:'Decision readiness',kind:'tiles',names:['Listings','Needs known','Book action'],
         frames:[[1,0,0],[3,0,0],[3,1,1]],
-        captions:['One listing gives a starting point for the comparison.','Three listings are available, but the accessibility choice still needs a user answer.','The user confirms step-free entry and the workflow can act on the matching venue.'],
-        note:'Use the pause to request the decisive input. Continuing to search cannot discover a private user preference on its own.'
+        "captions": [
+          "Inspect the first listing.",
+          "Compare all three but keep the booking on hold.",
+          "Once the preference is known, evaluate the booking gate."
+        ],
+        note:"The counts are invented. The article asks for checkpoints and bounded agent action."
       }
     }
   ]

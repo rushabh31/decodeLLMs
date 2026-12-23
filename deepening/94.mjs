@@ -7,13 +7,13 @@ export default {
   "sections": [
     {
       "heading": "Find when another draft guess slows you down",
-      "text": "Imagine a target step takes 100 milliseconds and a draft step takes 25, with independent 60% proposal acceptance. The target verifies each draft block in its usual one-step time. Vary the number of guesses. At two guesses the expected progress is 1.96 tokens for 150 milliseconds. Another guess improves progress and also costs another draft step.\nExpected tokens are an average over successful and unsuccessful draft blocks. With two guesses, the example advances 1 + .6 + .36 = 1.96 tokens on average. Divide 150 milliseconds by that progress, then compare your result with the one-token target baseline of 100 milliseconds.",
+      "text": "A target step costs 100 ms and a draft step costs 25 ms. With two guesses and acceptance 0.6, expected progress is 1 + 0.6 + 0.36 = 1.96 tokens, and time is 150 ms. That is about 76.5 ms per token. Another guess increases expected progress but can increase per-token cost because the draft keeps running.",
       "page": 4,
       "ref": "§3.3 · Theorem 3.8, wall-time improvement",
       "figure": {
         "label": "Draft guesses",
         "alt": "A marker moves along a speed curve that rises at first and then declines.",
-        "note": "Timing and acceptance values are invented. The curve applies Theorem 3.8.",
+        "note": "The constants are invented. Theorem 3.8 gives the model used to calculate the curve.",
         "min": 0,
         "max": 5,
         "step": 1,
@@ -34,21 +34,21 @@ export default {
         },
         readout(v) {
           const progress=Array.from({length:v+1},(_,i)=>.6**i).reduce((a,b)=>a+b,0)
-          return `${v} guesses: ${100+25*v} ms per block ÷ ${progress.toFixed(3)} expected tokens = ${((100+25*v)/progress).toFixed(1)} ms per token.`
+          return `${v} ${v === 1 ? "guess" : "guesses"}: ${100+25*v} ms per block ÷ ${progress.toFixed(3)} expected tokens = ${((100+25*v)/progress).toFixed(1)} ms per token.`
         }
       },
-      "after": "The speed optimum balances extra progress against extra drafting. The paper’s formula assumes verification parallelism and sufficiently long generation. In this setup the five-guess case does more work for only a small additional amount of expected progress. Its throughput comes close to the undrafted target again."
+      "after": "The throughput maximum follows the balance between agreement and added draft time. Measure both on the task and hardware before setting a block size."
     },
     {
       "heading": "Check what happens to parallel arithmetic",
-      "text": "The wall-time model lets multiple large-model evaluations run together. A draft of three guesses needs target scores at four candidate prefixes, including the one after the last guess. In a toy block that rejects the first guess, just one correction is emitted even though all four target predictions were prepared. In a fully accepted block all four resulting token positions can be used.\nAt the first rejection, the later target calculations were feasible but unavailable for use on the corrected path. Many operations may run at once, which lowers serial time. Count the total candidate positions as well as emitted tokens to understand why total arithmetic and latency can move in different directions.",
+      "text": "A three-token draft produces target scores for four prefixes, counting the distribution after the final guess. If guess one fails, emit one correction and abandon the other computed results. If one guess survives, emit it plus one correction. If all survive, use all three and the extra target token.",
       "page": 5,
       "ref": "§3.4–3.6 · Figure 4 and Table 1",
       "figure": {
         "label": "Verification outcome",
         "kind": "tiles",
         "names": [
-          "Target calls",
+          "Prefixes scored",
           "Emitted"
         ],
         "frames": [
@@ -66,17 +66,17 @@ export default {
           ]
         ],
         "captions": [
-          "Four parallel predictions yield only a correction after the first rejection.",
-          "One accepted guess plus a correction yields two tokens.",
-          "When all three guesses pass, the extra target token brings progress to four."
+          "First rejection yields a single correction.",
+          "One accepted guess plus a correction emits two tokens.",
+          "Three accepts and the extra target token emit four."
         ],
-        "note": "The diagram counts evaluations inside one invented block."
+        "note": "These cases apply the paper’s rule to an invented three-token draft."
       },
-      "after": "Latency can fall while total operations rise. A busy accelerator or a strict compute budget changes which benefit matters."
+      "after": "Preparing four predictions at once saves sequential work only when enough of the speculative path is accepted."
     },
     {
       "heading": "Compute agreement from overlapping mass",
-      "text": "For an invented A, B, C distribution, the target assigns 0.5, 0.4, and 0.1. The draft assigns 0.3, 0.2, and 0.5. Each token contributes the smaller of its two probabilities to accepted mass. Summing 0.3, 0.2, and 0.1 gives 0.6. This expected agreement is a distribution overlap, even when the highest-scoring candidates differ.\nCompare each column separately. A contributes .3, B contributes .2, and C contributes .1, the smallest amount from each draft/target pair. Those accepted contributions add to .6. An agreement statistic based only on the top-ranked token would overlook this partial overlap.",
+      "text": "At one prefix the target probabilities for A, B, C are 0.5, 0.4, 0.1, while the draft uses 0.3, 0.2, 0.5. Minima are 0.3, 0.2, 0.1, totaling 0.6. The residual target mass is 0.2 on A and 0.2 on B and none on C.",
       "page": 3,
       "ref": "§3.2 · Lemma 3.3",
       "figure": {
@@ -105,17 +105,17 @@ export default {
           ]
         ],
         "captions": [
-          "Read target probabilities across the three tokens.",
-          "The draft puts half its mass on token C.",
-          "Taking tokenwise minima leaves 0.6 total accepted mass."
+          "Read the target’s three probabilities.",
+          "Read the draft, which favors C.",
+          "Sum the minima to get total acceptance 0.6."
         ],
-        "note": "All probabilities are invented and unrounded."
+        "note": "The token probabilities are invented."
       },
-      "after": "Acceptance probability at a prefix depends on the full sampling distributions. Comparing only their top choices can miss most of the overlap."
+      "after": "Acceptance depends on overlap across the full distributions, not just whether the highest-probability candidate agrees."
     },
     {
       "heading": "Trace what makes greedy a special case",
-      "text": "At zero temperature, a greedy target uses all probability on its top token. Suppose its choice is B while a greedy draft chooses A. The draft first guess is rejected and the correction must emit B. When both choose B, verification accepts it, then moves the same test one position farther along the draft path. The underlying exact mechanism covers both cases.\nA greedy distribution assigns all of its probability to a single choice. If greedy target B has probability one, a proposed A has zero accepted mass and the correction becomes B. The same logic checks the next position after B if the draft originally chose B and both models agree.",
+      "text": "With greedy decoding, the target distribution puts all its mass on its selected token B. A proposal of A from a greedy draft then has target mass zero and cannot be accepted. Correction emits B. When both pick B, the algorithm advances to the next guessed position.",
       "page": 2,
       "ref": "§2.2 · Standardized sampling",
       "figure": {
@@ -148,17 +148,17 @@ export default {
           ]
         ],
         "captions": [
-          "The toy draft predicts A, while the greedy target predicts B.",
-          "The proposed A has zero probability under the greedy target.",
-          "The correction emits the target’s chosen B and discards later draft work."
+          "The draft chooses A while the target chooses B.",
+          "A has zero target probability and is rejected.",
+          "The residual emits B."
         ],
-        "note": "The result is deterministic in this greedy example."
+        "note": "The chosen tokens are invented."
       },
-      "after": "A greedy target makes equality especially easy to check. Agreement across several positions can still change after the first successful token."
+      "after": "Greedy configurations are the one-hot case of the same exact-sampling logic."
     },
     {
       "heading": "Read the optional lenience guarantee carefully",
-      "text": "Suppose the target puts 5% probability on a particular token. The appendix considers accepting against a scaled draft probability with factor ℓ. At ℓ equal to 0.5, the paper guarantees that final probability is at most 10% for this token. At ℓ equal to 0.25 the ceiling becomes 20%. These ceilings are upper bounds, not predicted output probabilities.\nThe optional factor gives an upper bound on any token’s final probability, rather than assigning all tokens that much mass. An upper bound of 10% for a token with target probability 5% describes what is permitted. Check which experiment uses exact sampling before comparing its outputs.",
+      "text": "The appendix explores optional nonexact lenience through a factor ℓ that discounts the draft in checking its overprediction. If a token has target probability 5%, the stated ceiling is 10% at ℓ = 0.5 and 20% at ℓ = 0.25. These bounds permit drift from the target and do not predict the actual probability.",
       "page": 12,
       "ref": "Appendix A.5 · Lenience",
       "figure": {
@@ -187,13 +187,13 @@ export default {
           ]
         ],
         "captions": [
-          "Exact sampling restores the toy target probability of five percent.",
-          "At one half, the guarantee allows a probability as high as ten percent.",
-          "At one quarter, the guarantee allows up to twenty percent."
+          "Strict sampling restores 5%.",
+          "At ℓ = 0.5 the ceiling is 10%.",
+          "At ℓ = 0.25 the ceiling is 20%."
         ],
-        "note": "The last two points are ceilings in percent, rather than actual sampling rates."
+        "note": "The token probability is an invented input to the appendix’s upper bound."
       },
-      "after": "The main experiments use exact verification. A looser bound can permit more guesses while changing the produced distribution and reducing some outputs’ diversity."
+      "after": "The main exact method uses ℓ = 1. The paper reports optional lenience separately from the strict results."
     }
   ]
 }

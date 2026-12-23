@@ -1,0 +1,24 @@
+{
+  "title": "Which tests establish a successful repository repair?",
+  "kind": "chain",
+  "labels": [
+    "Issue + checkout",
+    "Apply candidate",
+    "Run both test sets",
+    "Resolve issue"
+  ],
+  "details": [
+    "Empty chart crashes",
+    "Same pre-fix version",
+    "Empty and filled chart",
+    "Fix + preserve"
+  ],
+  "caption": "The invented chart change receives both fail-to-pass and pass-to-pass checks. A cleanly applied diff can fail either set, so the benchmark counts resolution across the entire task pool.",
+  "steps": [
+    1,
+    2,
+    2,
+    4
+  ],
+  "page": 2
+}

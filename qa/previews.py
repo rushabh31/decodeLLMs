@@ -1,6 +1,7 @@
 """Play the real tile timelines and check their drawings, captions and controls."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
+from asset_server import AssetServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
@@ -38,7 +39,7 @@ inspect_stage="""(svg,ms)=>{
 }"""
 root=Path(sys.argv[1] if len(sys.argv)>1 else 'dist')
 ids=[p['id'] for p in json.loads(Path('coverage.json').read_text())['articles']]
-with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(root))) as srv,sync_playwright() as p:
+with AssetServer(('127.0.0.1',0),partial(Handler,directory=str(root))) as srv,sync_playwright() as p:
     Thread(target=srv.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{srv.server_port}/'
     browser=p.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox'])
@@ -47,7 +48,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(root))) a
         t=browser.new_page(**kwargs)
         t.set_default_timeout(3500)
         t.on('pageerror',lambda e:errors.append(str(e)))
-        t.on('console',lambda m:errors.append(m.text[:140]) if m.type=='error' else None)
+        t.on('console',lambda m:errors.append((m.location,m.text[:140])) if m.type=='error' else None)
         t.goto(url+'?size=all')
         t.evaluate("document.fonts.ready")
         return t

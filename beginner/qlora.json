@@ -1,0 +1,22 @@
+{
+  "why": "Adapting a large model can need more working memory than one graphics chip has. QLoRA tries to make the original model cheaper to store while learning a smaller adjustment.",
+  "start": "You want to take a large book of recipes into a small kitchen. There is room on the counter for a compact card file, and the kitchen has a few recipes it wants to adjust.",
+  "change": "Copy common measures onto cards using the nearest marked spoon size. Keep that card file fixed. Put local changes on a few removable notes. When cooking, read the short code for each measure, recover the amount it stands for, and apply any adjustment from the note.",
+  "idea": "QLoRA stores most of a model’s learned numbers using shorter codes and trains a smaller set of changes. Representing numbers using a limited set of codes is called quantization. The model decodes those stored numbers when it performs a calculation.",
+  "question": "If you want to change one recipe for this kitchen, need you rewrite every card?",
+  "answer": "No. The note can carry that small change. The original cards still supply the common recipe.",
+  "visual": [
+    "Recipes in short codes",
+    "Local notes are added",
+    "Decode and cook"
+  ],
+  "finding": "The authors stored the fixed model’s numbers as short codes and trained small added parts. They report adapting a 65-billion-setting model on one graphics chip with 48 gigabytes of memory.",
+  "limit": "The short codes reduce weight storage. The arithmetic and the working records needed for training still take memory of their own.",
+  "evidence": "paper-4",
+  "cues": [
+    "Track 1.20 from a number to a short code.",
+    "Which path can learn a new correction?",
+    "What takes memory besides the stored codes?",
+    "Compare codes alone with codes plus scales."
+  ]
+}

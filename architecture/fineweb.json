@@ -1,0 +1,24 @@
+{
+  "title": "What survives from bike page to training text?",
+  "kind": "chain",
+  "labels": [
+    "Archived HTML",
+    "Extract article",
+    "Dedup one crawl",
+    "Training text"
+  ],
+  "details": [
+    "Guide + cookie notice",
+    "Repair paragraphs",
+    "Keep one of two URLs",
+    "Within-crawl mix"
+  ],
+  "caption": "Invented repair pages. The deduplication step groups near copies within one snapshot. The optional educational filter narrows the resulting mixture further.",
+  "steps": [
+    1,
+    1,
+    3,
+    "paper-6"
+  ],
+  "page": 4
+}

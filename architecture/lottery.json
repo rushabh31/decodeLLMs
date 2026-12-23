@@ -1,0 +1,24 @@
+{
+  "title": "Which weights go back to the beginning?",
+  "kind": "chain",
+  "labels": [
+    "Train dense model",
+    "Prune small ones",
+    "Restore originals",
+    "Train sparse model"
+  ],
+  "details": [
+    "Save initial weights",
+    "Drop −0.10 and +0.05",
+    "Three wires rewind",
+    "Compare to fresh start"
+  ],
+  "caption": "The invented trained magnitudes select a mask. The tested sparse candidate begins at the recorded initialization for the survivors. A separate run on the same mask draws new initial values.",
+  "steps": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "page": 4
+}

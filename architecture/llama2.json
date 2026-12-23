@@ -1,0 +1,24 @@
+{
+  "title": "Where did the later reminder go?",
+  "kind": "chain",
+  "labels": [
+    "Teacher prompt",
+    "Teacher dialogue",
+    "Drop repeats",
+    "Last-reply loss"
+  ],
+  "details": [
+    "One sentence each turn",
+    "Short reply each turn",
+    "First rule stays",
+    "Final reply is scored"
+  ],
+  "caption": "Synthetic generation repeats the invented brevity rule for the teacher. The learner’s edited transcript retains it only once and scores the final assistant reply, so the example asks for persistence across turns.",
+  "steps": [
+    "paper-2",
+    "paper-5",
+    "paper-5",
+    "paper-5"
+  ],
+  "page": 16
+}

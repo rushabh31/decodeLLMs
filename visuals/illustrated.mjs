@@ -15,7 +15,7 @@ export default [
       return s+text(320,276,v===1?'One of four queries shown':'No new links between rows',22)
     },
     readout:v=>v===1?'The third row can read every source row.':'The third row uses only its own updated description.',
-    note:'Now We’re Encoding! We isolate the paths within each operation. The stack’s shortcuts are shown separately.'
+    note:"Now We’re Encoding! The toy follows a token first into shared attention and then into an independent per-token transformation."
   },
   {
     section:2,refs:[],h:309,label:'Query row in the source sentence',min:1,max:4,step:1,value:3,
@@ -37,7 +37,7 @@ export default [
       return s
     },
     readout:v=>['Rosa gives herself 55%.','“Missed” gives half its attention to “train”.','“Her” gives 40% to Rosa and 20% to each remaining word.','“Train” gives 40% to itself.'][v-1]+' The row totals 100%.',
-    note:'Matrix Calculation of Self-Attention. Each short bar measures a share out of 100%. All four rows are invented.'
+    note:"Toy attention matrix after softmax. Move the query from “her” to Rosa and track who receives each weighted value. Every row normalizes over its own keys."
   },
   {
     section:3,refs:[],h:271,label:'Head to inspect at “her”',min:1,max:2,step:1,value:1,
@@ -54,7 +54,7 @@ export default [
       return s+tag(177,225,'Head 1 output',v===1?'#6141c8':'#eee8ff',v===1?'#fff':'#4935a0',271)+tag(463,225,'Head 2 output',v===2?'#00796e':'#d9f8f0',v===2?'#fff':'#00796e',271)
     },
     readout:v=>v===1?'Head 1 emphasizes Rosa at 40%. Its output occupies the first strip.':'Head 2 emphasizes “train” at 60%. The first strip remains available.',
-    note:'The Beast With Many Heads. Two illustrative heads stand in for eight. Both strips enter the output projection together.'
+    note:"The Beast With Many Heads. The two shown outputs are illustrative and concatenate before a learned projection, as the base model does with eight."
   },
   {
     section:4,refs:[],h:300,label:'Channel arrangement',min:1,max:2,step:1,value:1,
@@ -74,7 +74,7 @@ export default [
       return s+text(320,290,'S = sine     C = cosine     Rows = positions',22)
     },
     readout:v=>v===1?'S0 and C0 occupy columns 1 and 5.':'S0 and C0 occupy columns 1 and 2. Their values have stayed the same.',
-    note:'Representing The Order of The Sequence Using Positional Encoding. Eight channels use periods set by the paper’s formula. Blue shows positive values, pink negative, and pale cells are close to zero. Compare the labeled column positions.'
+    note:"The essay’s two position layouts. Both contain the same eight channels in this drawing. Blue marks positive values and pink marks negative ones."
   },
   {
     section:5,refs:[],h:242,label:'Update to the middle entry',min:-2,max:4,step:1,value:3,
@@ -90,7 +90,7 @@ export default [
       return s+line(40,y(m),504,y(m),'#00796e',5)+text(558,y(m)-6,'Mean',22,'#00796e')+text(558,y(m)+21,m.toFixed(2),22,'#00796e')
     },
     readout:v=>'The sum is [1, '+(2+v)+', 3]. Centering subtracts '+(2+v/3).toFixed(2)+' from all three entries.',
-    note:'The Residuals. The bars start at zero. They show a single token’s invented shortcut sum before normalization.'
+    note:"Toy residual sum from The Residuals, before normalization. The middle entry moves directly, and the new mean affects how all entries are normalized."
   },
   {
     section:6,refs:[],h:289,label:'Target position to predict',min:1,max:5,step:1,value:3,
@@ -104,7 +104,7 @@ export default [
       return s+line(21,213,21+122*v-13,213,'#6141c8',4)+text(320,261,'Predict  '+['Rosa','perdió','su','tren','End'][v-1],25,'#00796e')
     },
     readout:v=>'Position '+v+' reads '+v+' shifted inputs and predicts '+['“Rosa”.','“perdió”.','“su”.','“tren”.','the end marker.'][v-1],
-    note:'The Decoder Side. A cross hides a future input, including the token being predicted. The answer key appears below the mask.'
+    note:"The Decoder Side. The mask hides future input tokens from each prediction, with the reference answer shown beneath the mask for this walkthrough."
   },
   {
     section:7,refs:[],h:260,label:'Probability of the correct token (%)',min:5,max:95,step:5,value:50,
@@ -119,7 +119,7 @@ export default [
         +line(x(v),201,x(v),y(v),'#00796e',3)+circle(x(v),y(v),9,'#00796e','#fff')
     },
     readout:v=>'Loss '+(-Math.log(v/100)).toFixed(3)+' nats. The gradient for the correct token’s logit is '+(v/100-1).toFixed(2)+'.',
-    note:'The Loss Function. This curve computes the penalty for a single reference token using natural logarithms.'
+    note:"The Loss Function. Observe how the same increase in probability cuts more log loss when the correct token starts from a low probability."
   },
   {
     section:8,refs:[],h:246,label:'Chance of “tren” after “su” (%)',min:10,max:100,step:5,value:50,
@@ -135,7 +135,7 @@ export default [
       return s
     },
     readout:v=>'“Su tren” scores '+(.006*v).toFixed(2)+' against 0.36 for “el tren”. '+(v>60?'“Su tren” leads.':v===60?'The paths tie.':'“El tren” leads.'),
-    note:'The Loss Function, closing discussion of beam search. Each bar encodes a product of two invented conditional probabilities.'
+    note:"Invented branch probabilities for the beam search discussion. Compare the two equal-length products while the early preference stays fixed."
   },
   {
     section:3,refs:[],h:311,label:'First coordinate from the second head',min:0,max:2,step:.2,value:.4,

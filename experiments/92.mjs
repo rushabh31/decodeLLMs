@@ -1,10 +1,10 @@
 export default {
-  heading: "Rescale a salient channel before rounding",
-  text: "An invented weight of 0.64 multiplies an activation of 5. Scale the weight and divide the activation by the same factor, then round the new weight to a grid spaced by 0.5.\nUse the control to move the unrounded scaled weight along the grid. The purple marker starts from the exact rescaled value and connects to a rounded mark. Read the green box for the divided activation. Before changing from scale one to scale two, predict why the original product stays fixed and why the rounded product can jump. Then try a third scale and decide whether the error decreases again.",
+  heading: "Which setting gets closest to 3.20?",
+  text: "Keep the original result 0.64 × 5 = 3.20. Multiply the first number by the slider setting and divide the second by that setting. Now round the first number to the nearest half and check how close the product is to 3.20.",
   figure: {
     label: "Channel scale factor",
-    alt: "The rescaled weight and rounded mark move along the quantizer grid.",
-    note: "The fixed grid here isolates the scaling idea. AWQ calibrates at layer level.",
+    alt: "The weight moves across grid boundaries as the input decreases. The rounded output error need not improve monotonically.",
+    note: "Here we round to halves. AWQ tests how closely a whole stage of calculations reproduces its old results.",
     min: 1, max: 5, step: 1, value: 3, h: 248,
     draw(v, PI) {
 const x = w => 60 + 147 * w
@@ -28,5 +28,5 @@ const q = Math.round(0.64 * v * 2) / 2
       return `Rounded weight ${q.toFixed(1)} × ${(5 / v).toFixed(2)} gives ${output.toFixed(2)}. Error magnitude ${Math.abs(output - 3.2).toFixed(2)}.`
     }
   },
-  after: "The same unrounded product stays at 3.20. Rounding after the rescaling changes output error in steps, so this weight alone gives no rule that more scaling always helps a layer.\nAt scale two the weight 1.28 rounds to 1.5, and the activation is 2.5. At scale three, 1.92 rounds to 2.0, while the activation is 5 divided by 3. That gives a rounded product near 3.33. The levels are discrete, so increases in scale can jump across a rounding boundary or fail to cross one at all."
+  after: "At 2, round 1.28 to 1.5 and multiply by 2.5 to get 3.75. At 3, round 1.92 to 2 and multiply by about 1.67 to get about 3.33. That is closer to 3.20."
 }

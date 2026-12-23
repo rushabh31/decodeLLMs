@@ -1,0 +1,22 @@
+{
+  "why": "Training a very large model takes so much work that a bad forecast is expensive. The GPT-4 team asked if cheaper runs could tell them something about the full run before it finished.",
+  "start": "You want to predict the time for a large printing job before the printer finishes. Running the whole job twice to find out would take too long.",
+  "change": "Print ten pages, then twenty, then forty, and record how long each takes. Draw the three measurements on a chart and extend the pattern to one hundred pages. When the big job finishes, compare its real time with your forecast.",
+  "idea": "The GPT-4 authors used measurements from smaller training runs to forecast a result for a much larger one. Extending a measured trend beyond the points you already have is called extrapolation.",
+  "question": "Would adding a new printer halfway through the hundred-page job make the old forecast less trustworthy?",
+  "answer": "Yes. The early runs describe how the first printer worked. A change in equipment can change the trend the forecast depends on.",
+  "visual": [
+    "Print 10, 20, 40 pages",
+    "Forecast 100 pages",
+    "Check the actual time"
+  ],
+  "finding": "The authors measured how well smaller runs predicted unfamiliar code. Extending that trend gave a close forecast for the finished GPT-4 run, which they kept out of the calculation.",
+  "limit": "A good forecast for guessing the next piece of code does not forecast exam results or whether a spoken answer will be correct.",
+  "evidence": "paper-1",
+  "cues": [
+    "Which input supplies what the system can see?",
+    "Where do people’s preferences enter?",
+    "Which box holds the full-run error?",
+    "Find when 80% confidence matches the results."
+  ]
+}

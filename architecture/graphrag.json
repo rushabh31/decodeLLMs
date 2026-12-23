@@ -1,0 +1,24 @@
+{
+  "title": "Where does the global answer get its evidence?",
+  "kind": "chain",
+  "labels": [
+    "Meeting notes",
+    "Entity graph",
+    "Community reports",
+    "Map and reduce"
+  ],
+  "details": [
+    "Bridge, bus, park",
+    "Bridge links topics",
+    "Transit and parks",
+    "Answer across years"
+  ],
+  "caption": "An invented bridge links facts extracted from two notes. The offline report index captures such connections, and query-time calls combine useful partial answers derived from those reports.",
+  "steps": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "page": 4
+}

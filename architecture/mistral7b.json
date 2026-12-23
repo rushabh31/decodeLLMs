@@ -1,0 +1,24 @@
+{
+  "title": "How can a clue move beyond one window?",
+  "kind": "chain",
+  "labels": [
+    "Original token",
+    "Layer 1 state",
+    "Layer 2 state",
+    "Later query"
+  ],
+  "details": [
+    "Pos 0: Platform 2",
+    "Pos 2 carries clue",
+    "Pos 4 can read pos 2",
+    "Clue may reach pos 6"
+  ],
+  "caption": "The invented layer window reaches back two positions. Each operation reads a representation from the previous layer, expanding a possible information path without giving any one layer a wider direct window.",
+  "steps": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "page": 2
+}

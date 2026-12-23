@@ -1,0 +1,24 @@
+{
+  "title": "How does T5 know which words fill each gap?",
+  "kind": "chain",
+  "labels": [
+    "Corrupted source",
+    "Encoder",
+    "Causal decoder",
+    "Span target"
+  ],
+  "details": [
+    "the A arrives at B",
+    "Reads A and B",
+    "Writes A, then words",
+    "A … B platform five C"
+  ],
+  "caption": "A and B in the invented source identify two missing spans. Matching sentinels in the target mark the recovered words without requiring the decoder to copy the surviving text.",
+  "steps": [
+    2,
+    "paper-6",
+    "paper-5",
+    4
+  ],
+  "page": 13
+}
